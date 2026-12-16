@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.3</title>
+<title>Vida Brasileira — 0.4</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -60,87 +60,151 @@ input,select{font:16px Inter,system-ui;min-height:46px;padding:0 12px;border-rad
 .big{min-height:56px;font:800 18px Rubik;background:var(--y);color:#2a2000;border:0;border-radius:16px;box-shadow:0 4px 0 #d9a91c}
 .big:active{transform:translateY(2px);box-shadow:0 2px 0 #d9a91c}
 
-/* ===== jogo ===== */
-#game{max-width:1000px;margin:0 auto;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:var(--card);box-shadow:0 0 60px rgba(0,0,0,.3);position:relative;overflow:hidden}
-.top{background:var(--g);color:#fff;display:flex;align-items:center;gap:14px;padding:14px 20px}
-.top .av{width:68px;height:68px;border-radius:50%;box-shadow:0 0 0 3px #fff;cursor:pointer;flex:none;background:none;padding:0;border:0;min-height:0;overflow:hidden}
-.who{flex:1}
-.who h2{font-size:22px}
-.who div{font-size:13px;color:#d6efe0}
-.cash{background:var(--y);color:#2a2000;border-radius:999px;padding:6px 14px;font:800 18px Rubik;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cash.neg{background:#ffd9d9;color:#a01818}
-.top .menu{background:rgba(255,255,255,.12);color:#fff;border:0;min-height:38px;font-size:13px}
-#log{overflow:auto;padding:18px 22px 24px;background:var(--bg)}
-.yr{background:var(--card);border-radius:16px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 0 var(--ln)}
-.yr h4{display:flex;gap:8px;align-items:center;font:700 14px Rubik;margin-bottom:6px}
-.yr h4 b{background:var(--g);color:#fff;border-radius:999px;padding:2px 10px}
-.yr h4 span{color:var(--mu);font-weight:500}
-.yr p{margin:0 0 3px}
-.yr p.r{color:var(--mu);padding-left:12px;border-left:3px solid var(--ln)}
+/* ===== interface 0.4 ===== */
+:root{
+  --g:#137a57;--gd:#0b5d41;--y:#f1c453;--bl:#4279c7;--pk:#b95a79;--pu:#8166c4;--or:#c88b43;
+  --red:light-dark(#ac3538,#fc888b);--ok:light-dark(#22744f,#79d8a5);
+  --bg:light-dark(#f1f0eb,#101815);--card:light-dark(#fffefa,#18231f);--soft:light-dark(#f1f4ed,#202e28);
+  --ln:light-dark(#dce3d8,#33473d);--ink:light-dark(#20342a,#ecf2eb);--mu:light-dark(#647469,#9caea4);
+  --accent:light-dark(#1e7352,#8ed6ac);--accentBg:light-dark(#e0efe5,#244237);--borderFocus:light-dark(#366b50,#b7e1c0);
+}
+body{background:var(--bg);background-image:none;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:hidden}
+button,input,select{font-family:inherit}
+button{transition:background .15s,border-color .15s,transform .15s}
+button:not(:disabled):active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--borderFocus);outline-offset:2px}
+button:disabled{opacity:.58}
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ink);font:700 17px Rubik,system-ui,sans-serif;letter-spacing:-.4px}
+.brandmark{display:block;width:29px;height:29px;background:var(--g);border-radius:9px;position:relative;flex:none}
+.brandmark:before{content:"";display:block;background:var(--y);width:16px;height:16px;transform:rotate(45deg);border-radius:3px;position:absolute;left:6.5px;top:6.5px}
+.brandmark:after{content:"";display:block;background:#245d63;width:9px;height:9px;border-radius:50%;position:absolute;left:10px;top:10px}
+.creation-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.hero h1{color:var(--ink);font-size:clamp(30px,4vw,52px);font-weight:700;letter-spacing:-.06em;margin-top:34px}
+.hero p{color:var(--mu);font-size:16px}
+#start{max-width:1170px;padding:24px 20px 44px;gap:24px;grid-template-columns:minmax(0,1fr) 330px}
+.panel,.prev{box-shadow:0 3px 20px rgba(0,0,0,.05);border:1px solid var(--ln);border-radius:18px}
+.q h2{font-size:17px;letter-spacing:-.3px}.q h2 b{background:var(--accentBg);color:var(--accent);width:28px;height:28px}
+.card,.opt,.chip{border:1px solid var(--ln);border-radius:12px;background:var(--soft)}
+.card[aria-pressed=true],.opt[aria-pressed=true],.chip[aria-pressed=true]{background:var(--accentBg);border:2px solid var(--accent);color:var(--ink)}
+.big{background:var(--g);color:white;box-shadow:none;border-radius:12px;min-height:50px}.big:active{box-shadow:none}
+.theme-btn,.menu,.quiet-btn{border:1px solid var(--ln);background:var(--card);color:var(--ink);font-size:13px;font-weight:700;min-height:38px;border-radius:10px;padding:8px 13px}
+.theme-btn:hover,.menu:hover,.quiet-btn:hover{background:var(--soft)}
+#game{width:100%;max-width:1500px;margin:0 auto;height:100vh;height:100dvh;display:grid;grid-template-columns:250px minmax(0,1fr) 282px;grid-template-rows:65px minmax(0,1fr);grid-template-areas:"header header header" "sidebar stage rail";background:var(--bg);overflow:hidden}
+.appbar{grid-area:header;display:flex;align-items:center;gap:20px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--ln)}
+.appdate{font-size:13px;color:var(--mu);font-weight:600;margin-left:auto}.headtools{display:flex;gap:8px;align-items:center}
+.sidebar{grid-area:sidebar;display:flex;flex-direction:column;gap:22px;padding:22px 15px;border-right:1px solid var(--ln);background:var(--card);min-height:0;overflow:auto}
+.profile-card{display:flex;flex-direction:column;gap:12px;padding:17px;border:1px solid var(--ln);border-radius:14px;background:var(--soft)}
+.profile-card .av{width:72px;height:72px;background:transparent;min-height:0;border:0;padding:0;border-radius:50%;overflow:hidden}
+.who h2{font-size:19px;letter-spacing:-.5px;overflow-wrap:anywhere}
+#sub{font-size:12px;line-height:1.45;color:var(--mu);margin-top:3px;overflow-wrap:anywhere}
+.balance{border-top:1px solid var(--ln);padding-top:12px;display:flex;flex-direction:column;gap:3px}
+.balance>span{font-size:12px;color:var(--mu);font-weight:600}.cash{font:700 clamp(15px,1.65vw,24px) Rubik,system-ui;letter-spacing:-.4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:var(--accent)}
+.cash.neg{color:var(--red)}
+.dock{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.db{background:transparent;border:1px solid transparent;display:flex;align-items:center;gap:12px;min-height:48px;padding:9px 13px;text-align:left;font-size:14px;font-weight:650;color:var(--mu);border-radius:10px}
+.db i{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:transparent!important;color:var(--mu);box-shadow:none;flex:none}
+.db i svg{width:21px;height:21px}.db i.navtext{font:700 23px system-ui}
+.db:hover{background:var(--soft);color:var(--ink)}.db[aria-current=page]{background:var(--accentBg);color:var(--accent);border-color:var(--ln)}.db[aria-current=page] i{color:var(--accent)}
+.db.age{margin-top:auto;background:var(--g);border-color:transparent;color:white;min-height:62px;padding:12px;box-shadow:0 2px 7px rgba(0,0,0,.1);align-items:center}
+.db.age i{color:white;background:rgba(255,255,255,.17)!important;width:35px;height:35px}.db.age i svg{width:23px;height:23px}.db.age strong,.db.age small{display:block}
+.db.age small{font-size:11px;opacity:.84;font-weight:500;margin-top:2px}.db.age:hover:not(:disabled){background:var(--gd)}
+.stage{grid-area:stage;min-height:0;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#timeline,.sheet{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;background:var(--bg)}
+.stage-head,.sh-h{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:23px 25px 16px;border-bottom:1px solid var(--ln);background:var(--card);flex:none}
+.stage-head h1,.sh-h h1{font:700 clamp(20px,1.7vw,27px) Rubik,system-ui;letter-spacing:-.65px}
+.stage-head p{margin:3px 0 0;font-size:12px;color:var(--mu)}
+#jumpLatest{white-space:nowrap}
+.sh-h{justify-content:flex-start;gap:12px}.section-accent{width:5px;height:25px;background:var(--sectionAccent,var(--g));border-radius:6px;flex:none}
+.sh-h h1{flex:1}.sh-h button{font-size:12px;color:var(--mu);min-height:38px;flex:none}
+#log,#acts{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--ln) transparent}
+#log{padding:20px 25px 30px}
+.yr{position:relative;background:var(--card);border:1px solid var(--ln);border-radius:14px;margin:0 0 15px;padding:16px 18px;box-shadow:0 2px 4px rgba(0,0,0,.035)}
+.yr.current{border-left:4px solid var(--g);padding-left:15px}
+.yr h4{display:flex;align-items:center;gap:10px;margin:0 0 13px;font-size:16px;font-weight:700}
+.yr h4 span{font-size:12px;font-weight:600;color:var(--mu);margin-left:auto;font-variant-numeric:tabular-nums}
+.yr p{font-size:14px;line-height:1.58;margin:0;padding:7px 0;border-bottom:1px solid var(--ln);overflow-wrap:anywhere}
+.yr p:last-child{border-bottom:none}
+.yr p.r{border-left:3px solid var(--ln);border-bottom:0;margin:5px 0;padding:6px 10px;background:var(--soft);border-radius:0 8px 8px 0}
 .yr p.good{color:var(--ok)}.yr p.bad{color:var(--red)}
 .yr p.r.good{border-left-color:var(--ok)}.yr p.r.bad{border-left-color:var(--red)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;padding:12px 22px;border-top:1px solid var(--ln)}
-.st{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 8px;align-items:center;font-size:13px;font-weight:600}
-.st svg{width:20px;height:20px}
-.st span{font-variant-numeric:tabular-nums;color:var(--mu)}
-.st .tr{grid-column:1/-1;height:10px;border-radius:6px;background:var(--soft);overflow:hidden}
-.st .tr div{height:100%;border-radius:6px;transition:width .35s}
-.dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 16px 14px;background:var(--card);border-top:1px solid var(--ln)}
-.db{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;padding:4px;font-size:12px;font-weight:700;color:var(--ink)}
-.db i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
-.db i svg{width:26px;height:26px}
-.db:active i{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.db.age i{width:84px;height:84px;background:var(--g);margin-top:-34px;box-shadow:0 0 0 6px var(--card),0 6px 0 6px var(--gd)}
-.db.age i svg{width:40px;height:40px}
-.sheet{position:absolute;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--card);box-shadow:-10px 0 40px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;z-index:5}
-.sheet.open{transform:none}
-.sh-h{display:flex;align-items:center;gap:12px;padding:16px 18px;color:#fff}
-.sh-h h3{flex:1;font-size:22px}
-.sh-h button{background:rgba(255,255,255,.18);color:#fff;border:0;min-height:38px}
-#acts{overflow:auto;padding:12px 16px 20px;display:flex;flex-direction:column;gap:8px}
-#acts h5{margin:10px 0 0;font:700 12px Inter;color:var(--mu)}
-.act{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:10px 14px;min-height:54px;border-radius:14px;background:var(--soft);border:0}
-.act small{color:var(--mu);font-weight:500;font-size:12px;grid-column:1}
-.act::after{content:"›";grid-column:2;grid-row:1/3;font-size:22px;color:var(--mu)}
-.act:disabled::after{content:""}
-.person{display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 12px;padding:12px;background:var(--soft);border-radius:14px;align-items:center}
-.person .av{width:48px;height:48px;grid-row:1/3}
-.person b{font-size:15px}.person small{color:var(--mu);grid-column:2}
-.person .btns{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.person .btns button{min-height:36px;font-size:13px;padding:0 12px;border-radius:999px}
-.minitrack{height:6px;background:var(--ln);border-radius:3px;grid-column:1/-1;margin-top:6px}
-.minitrack div{height:100%;background:var(--pk);border-radius:3px}
-.facts div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}
-.facts span{color:var(--mu)}.facts b{text-align:right}
-#modal{position:fixed;inset:0;background:rgba(5,25,15,.6);display:grid;place-items:center;padding:16px;z-index:20}
-#modal[hidden]{display:none}
-.dlg{background:var(--card);border-radius:22px;max-width:560px;width:100%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:92vh;display:flex;flex-direction:column}
-.dlg header{background:var(--g);color:#fff;padding:16px 22px;display:flex;align-items:center;gap:14px}
-.dlg header .av{width:54px;height:54px;border-radius:50%;box-shadow:0 0 0 3px #fff;flex:none;overflow:hidden}
-.dlg h3{font-size:22px}
-.dlg .bd{padding:18px 22px 22px;overflow:auto}
-.dlg .bd>p{margin:0 0 16px;white-space:pre-line;font-size:16px}
-.ch{display:flex;flex-direction:column;gap:8px}
-.ch button{text-align:left;min-height:48px;border-radius:14px;background:var(--soft);border:2px solid transparent;font-size:15px}
-.ch button:hover:not(:disabled){border-color:var(--g)}
-.ch.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
-.ch.grid button{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px;font-size:12px;gap:4px}
-.ch.grid .av{width:66px;height:66px}
-.ch.grid .sw{width:44px;height:44px;margin:8px}
-@media(max-width:860px){#start{grid-template-columns:minmax(0,1fr)}.prev{position:static}}
-@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{flex-wrap:wrap}.db i{width:46px;height:46px}.db.age i{width:70px;height:70px}}
-@media(prefers-reduced-motion:reduce){.sheet,.st .tr div{transition:none}}
-.relcard{display:grid;grid-template-columns:48px minmax(0,1fr) 16px;align-items:center;gap:12px;width:100%;text-align:left;background:var(--soft);border:1px solid transparent;border-radius:14px;color:var(--ink);padding:12px;margin-bottom:6px}
-.relcard:hover,.relcard:focus-visible{border-color:var(--pk)}.relcard>.av{width:48px;height:48px}.relname{min-width:0;display:block}.relname strong{font-size:15px;display:block;overflow-wrap:anywhere}.relname>small{font-size:12px;color:var(--mu);display:block;margin:3px 0 7px}.relchev{font-size:26px;color:var(--mu)}
-.relstat{display:grid;grid-template-columns:1fr auto;gap:3px;font-size:12px;color:var(--mu);text-align:left}.relstat b{color:inherit;font-size:12px}.relstat .minitrack{grid-column:1/-1;margin:0;height:5px}
-.relsummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--soft);padding:14px 8px;border-radius:14px;text-align:center}.relsummary b,.relsummary small{display:block}.relsummary b{font-size:22px}.relsummary small{font-size:11px;color:var(--mu)}
-.relhero{display:flex;align-items:center;gap:15px;background:var(--soft);border-radius:16px;padding:16px}.relhero .av{width:76px;height:76px;flex-shrink:0}.relhero h3{margin:0;font-size:20px;line-height:1.15;overflow-wrap:anywhere}.relhero p{margin:5px 0}.relhero small,.relmuted{color:var(--mu);font-size:13px}.relmetrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 4px}.relmetrics .relstat .minitrack{height:8px}.relactions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.relactions .act{width:100%;min-width:0;overflow-wrap:anywhere;margin:0}.relback{font-weight:700}
+.year-detail{border:1px solid var(--ln);background:var(--soft);border-radius:10px;margin-top:10px}
+.year-detail summary{cursor:pointer;color:var(--mu);padding:10px 12px;font-size:12px;font-weight:650}
+.year-detail .detail-content{padding:0 12px 10px}.year-detail p{font-size:12px;line-height:1.55;color:var(--mu)}
+.rail{grid-area:rail;padding:22px 16px;display:flex;flex-direction:column;gap:13px;overflow:auto;min-height:0;background:var(--bg);border-left:1px solid var(--ln)}
+.rail-card{border:1px solid var(--ln);background:var(--card);border-radius:14px;padding:15px;min-width:0}
+.rail-card h2{font:700 15px Rubik,system-ui;letter-spacing:-.2px;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:1fr;gap:14px}
+.st{display:grid;grid-template-columns:19px minmax(0,1fr) auto;align-items:center;column-gap:7px;row-gap:6px;font-size:12px;font-weight:650;color:var(--ink)}
+.st svg{width:18px;height:18px}.st span{color:var(--mu);font-variant-numeric:tabular-nums;font-size:12px}
+.st .tr,.pointtrack{grid-column:1/-1;height:7px;border-radius:99px;background:var(--soft);overflow:hidden}
+.st .tr div,.pointtrack>span{height:100%;border-radius:99px;display:block;transition:width .28s ease}
+.schedule-title{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:12px}.schedule-title h2{margin:0}
+.schedule-title b{font-size:12px;color:var(--mu);white-space:nowrap}
+.pointrow{display:flex;justify-content:space-between;gap:6px;color:var(--mu);font-size:12px;align-items:center;margin:10px 0 5px}
+.pointrow strong{color:var(--ink);font-weight:650}.pointtrack span{background:var(--g)}
+.schedule-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:13px}
+.schedule-actions button{min-height:41px;padding:7px;font-size:11px;border-radius:10px;background:var(--soft)}
+.finance-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:9px 0;align-items:flex-start}.finance-row span{color:var(--mu)}.finance-row b{text-align:right;overflow-wrap:anywhere}
+.finance-card .quiet-btn{width:100%;margin-top:8px}
+#acts{padding:18px 25px 28px;display:flex;flex-direction:column;gap:9px}
+#acts h5{font:700 14px Rubik,system-ui;color:var(--ink);margin:16px 0 1px;border-bottom:1px solid var(--ln);padding-bottom:9px}
+#acts h5:first-child{margin-top:0}
+.act{display:grid;grid-template-columns:minmax(0,1fr) 18px;align-items:center;gap:3px 8px;text-align:left;padding:13px 14px;min-height:54px;border-radius:11px;background:var(--card);border:1px solid var(--ln);font-weight:650;overflow-wrap:anywhere}
+.act:not(:disabled):hover{background:var(--accentBg);border-color:var(--accent)}.act:disabled{opacity:.68;background:var(--soft);cursor:default}
+.act small{grid-column:1;color:var(--mu);font-size:12px;font-weight:500;line-height:1.4}
+.act::after{content:"›";grid-column:2;grid-row:1/3;color:var(--mu);font-size:20px}.act:disabled:after{content:""}
+.facts{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:6px 14px}
+.facts div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:13px;align-items:start}
+.facts div:last-child{border-bottom:0}.facts span{color:var(--mu);overflow-wrap:anywhere}.facts b{text-align:right;overflow-wrap:anywhere}
+.relcard{display:grid;grid-template-columns:48px minmax(0,1fr) 16px;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px}
+.relcard:hover,.relcard:focus-visible{background:var(--accentBg);border-color:var(--accent)}
+.relcard>.av{width:48px;height:48px}.relname{min-width:0;display:block}.relname strong{font-size:15px;display:block;overflow-wrap:anywhere}.relname>small{font-size:12px;color:var(--mu);display:block;margin:3px 0 7px;overflow-wrap:anywhere}.relchev{font-size:25px;color:var(--mu)}
+.relstat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;font-size:12px;color:var(--mu);text-align:left}.relstat b{font-size:12px}
+.minitrack{height:6px;background:var(--ln);border-radius:99px;grid-column:1/-1;overflow:hidden}.minitrack div{height:100%;background:var(--pk);border-radius:99px}
+.relstat .minitrack{margin:0;height:5px}.relsummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--card);border:1px solid var(--ln);padding:14px 8px;border-radius:12px;text-align:center}.relsummary b,.relsummary small{display:block}.relsummary b{font-size:22px;color:var(--accent)}.relsummary small{font-size:11px;color:var(--mu)}
+.relhero{display:flex;align-items:center;gap:15px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px}.relhero .av{width:76px;height:76px;flex-shrink:0}.relhero h3{margin:0;font-size:20px;line-height:1.15;overflow-wrap:anywhere}.relhero p{margin:5px 0}.relhero small,.relmuted{color:var(--mu);font-size:13px}
+.relmetrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px;background:var(--card);border:1px solid var(--ln);border-radius:12px}.relmetrics .relstat .minitrack{height:8px}
+.relactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.relactions .act{width:100%;margin:0}
+.relback{font-size:13px}
+#modal{position:fixed;inset:0;background:rgba(9,18,14,.68);display:grid;place-items:center;padding:18px;z-index:30;overscroll-behavior:contain}
+.dlg{background:var(--card);border:1px solid var(--ln);border-radius:18px;max-width:570px;width:100%;max-height:calc(100dvh - 36px);min-height:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 22px 70px rgba(0,0,0,.3)}
+.dlg header{background:var(--accentBg);color:var(--ink);padding:17px 19px;display:flex;align-items:center;gap:13px;flex:none}
+.dlg header .av{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none}.dlg h3{font-size:19px;overflow-wrap:anywhere}
+.dlg .bd{padding:18px 19px 20px;overflow:auto;min-height:0;overscroll-behavior:contain}
+.dlg .bd>p{margin:0 0 16px;white-space:pre-line;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.ch{display:flex;flex-direction:column;gap:9px}.ch button{text-align:left;min-height:49px;border-radius:11px;background:var(--card);border:1px solid var(--ln);font-size:14px;padding:13px;overflow-wrap:anywhere}
+.ch button:hover:not(:disabled){background:var(--accentBg);border-color:var(--accent)}.ch.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(93px,1fr))}
+.ch.grid button{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px;font-size:12px;gap:4px}.ch.grid .av{width:63px;height:63px}.ch.grid .sw{width:42px;height:42px;margin:7px}
+@media(max-width:1100px) and (min-width:881px){#game{grid-template-columns:202px minmax(0,1fr) 250px}.sidebar{padding:16px 11px}.rail{padding:16px 11px}.profile-card{padding:13px}.stage-head,.sh-h{padding:18px}.stage-head h1,.sh-h h1{font-size:21px}#log,#acts{padding:16px}}
+@media(max-width:880px){
+#start{grid-template-columns:minmax(0,1fr);max-width:740px;padding:18px 14px 32px}.prev{position:static}.panel,.prev{padding:18px}.hero h1{margin-top:25px}
+#game{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"header" "profile" "rail" "stage" "dock";max-width:100%;height:100vh;height:100dvh}
+.appbar{padding:9px 13px;gap:9px}.brand{font-size:15px;gap:7px}.brandmark{transform:scale(.86);transform-origin:left center;margin-right:-4px}.headtools{gap:5px;margin-left:auto}.headtools button{min-height:34px;font-size:11px;padding:6px 9px}.appdate{display:none}
+.sidebar{display:contents}.profile-card{grid-area:profile;border:0;border-bottom:1px solid var(--ln);border-radius:0;background:var(--card);padding:10px 14px;display:grid;grid-template-columns:49px minmax(0,1fr) minmax(80px,auto);gap:9px;align-items:center}
+.profile-card .av{width:49px;height:49px}.who h2{font-size:16px;line-height:1.2}#sub{font-size:11px;line-height:1.3}.balance{border:0;padding:0;text-align:right;gap:2px}.balance>span{font-size:10px}.cash{font-size:15px;max-width:120px}
+.rail{grid-area:rail;border:0;overflow:visible;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;background:var(--bg)}
+.rail-card{padding:9px;border-radius:11px}.rail-card h2{font-size:11px;margin:0 0 8px}.attributes h2{margin-bottom:7px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px}.st{grid-template-columns:minmax(0,1fr) auto;gap:3px;font-size:10px}.st svg{display:none}.st span{font-size:10px}.st .tr,.pointtrack{height:4px}.st .tr{min-width:0}.schedule-title{margin:0 0 7px;gap:2px}.schedule-title h2{margin:0}.schedule-title b{font-size:10px}.pointrow{font-size:10px;margin:4px 0 3px}.schedule-actions{margin-top:6px;gap:4px}.schedule-actions button{min-height:32px;padding:4px 5px;font-size:10px}
+.finance-card{display:none}
+.stage-head,.sh-h{padding:12px 14px;gap:8px}.stage-head h1,.sh-h h1{font-size:20px}.stage-head p{font-size:11px;margin-top:2px}.stage-head button,.sh-h button{font-size:11px;min-height:34px;padding:5px 10px}
+#log,#acts{padding:10px 12px 18px}.yr{padding:12px 13px;margin-bottom:10px}.yr.current{padding-left:10px}.yr h4{font-size:15px;margin-bottom:8px}.yr p{font-size:13px;padding:5px 0}.year-detail summary{font-size:11px;padding:8px 10px}
+.dock{grid-area:dock;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px 9px max(7px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--ln)}
+.db{min-height:44px;padding:4px 2px;font-size:10px;gap:3px;text-align:center;flex-direction:column;justify-content:center;border-radius:9px;line-height:1.15}
+.db i{width:22px;height:22px}.db i svg{width:19px;height:19px}.db i.navtext{font-size:19px}
+.db.age{grid-column:1/-1;min-height:43px;flex-direction:row;gap:10px;justify-content:center;padding:5px 10px;margin-top:0;font-size:13px}.db.age i{width:27px;height:27px;border-radius:6px}.db.age i svg{width:17px;height:17px}.db.age span{display:flex;align-items:center;gap:8px}.db.age strong{font-size:13px}.db.age small{margin:0;font-size:10px}
+.act{padding:11px;min-height:48px;font-size:13px}.act small{font-size:11px}.facts{padding:3px 12px}.facts div{font-size:12px}
+.relactions{grid-template-columns:repeat(2,minmax(0,1fr))}.relactions .act{grid-template-columns:minmax(0,1fr);padding:10px;min-height:58px}.relactions .act:after{display:none}
+.relhero .av{width:62px;height:62px}.relhero h3{font-size:18px}.relsummary{padding:10px 5px}
+}
+@media(max-width:360px){.appbar{padding:8px 10px}.brand{font-size:14px}.headtools button{padding:5px 6px}.profile-card{padding:9px 10px;grid-template-columns:43px minmax(0,1fr) minmax(72px,auto)}.profile-card .av{width:43px;height:43px}.who h2{font-size:14px}.cash{font-size:13px;max-width:100px}.rail{padding:6px 8px;gap:5px}.rail-card{padding:7px 6px}.st{font-size:9px}.st span{font-size:9px}.schedule-actions button{font-size:10px;padding:4px 2px}.db{font-size:9px}}
+@media(max-width:880px) and (max-height:580px){#game{height:auto;min-height:100dvh;grid-template-rows:auto auto auto minmax(300px,1fr) auto;overflow:visible}.stage{min-height:300px;max-height:530px}.dock{position:sticky;bottom:0;z-index:5}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <section id="start">
-  <div class="hero"><div class="logo"><i></i>Vida Brasileira</div><h1>Monte quem você vai ser <span>no Brasil</span></h1><p>Escolha onde nasce, em que família e com que cara. Depois é ano a ano: escola, ENEM, trabalho, amor, São João ou CTG, até a aposentadoria.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Região</h2><p>Cada região tem sua comida, sua música, suas festas e seus perrengues.</p><div class="cards" id="qreg"></div></div>
     <div class="q"><h2><b>2</b>Estado e cidade</h2><p>Capital ou interior.</p><select id="quf" aria-label="Estado e cidade"></select></div>
@@ -163,18 +227,46 @@ input,select{font:16px Inter,system-ui;min-height:46px;padding:0 12px;border-rad
   </aside>
 </section>
 
-<section id="game" hidden>
-  <div class="top"><button class="av" id="av" aria-label="Ver ficha do personagem"></button><div class="who"><h2 id="nm"></h2><div id="sub"></div></div><div class="cash" id="mon"></div><button class="menu" id="newb">Nova vida</button></div>
-  <div id="log" aria-live="polite"></div>
-  <div class="stats" id="bars"></div>
-  <nav class="dock">
-    <button class="db" data-s="c"><i style="background:var(--bl)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></i>Carreira</button>
-    <button class="db" data-s="p"><i style="background:var(--or)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg></i>Bens</button>
-    <button class="db age" id="age"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span id="agel">Envelhecer</span></button>
-    <button class="db" data-s="r"><i style="background:var(--pk)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Relações</button>
-    <button class="db" data-s="a"><i style="background:var(--pu)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/></svg></i>Atividades</button>
-  </nav>
-  <div class="sheet" id="sheet"><div class="sh-h" id="shh"><h3 id="sht"></h3><button id="shx">Fechar</button></div><div id="acts"></div></div>
+<section id="game" data-view="d" hidden>
+  <header class="appbar">
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong></div>
+    <div class="appdate" id="headerYear"></div>
+    <div class="headtools"><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
+  </header>
+  <aside class="sidebar">
+    <section class="profile-card">
+      <button class="av" id="av" aria-label="Ver ficha do personagem"></button>
+      <div class="who"><h2 id="nm"></h2><div id="sub"></div></div>
+      <div class="balance"><span>Saldo</span><strong class="cash" id="mon"></strong></div>
+    </section>
+    <nav class="dock" aria-label="Seções do jogo">
+      <button class="db" data-s="d" aria-current="page"><i class="navtext" aria-hidden="true">▤</i>Diário</button>
+      <button class="db" data-s="c"><i style="background:var(--bl)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></i>Carreira</button>
+      <button class="db" data-s="r"><i style="background:var(--pk)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Relações</button>
+      <button class="db" data-s="p"><i style="background:var(--or)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg></i>Bens</button>
+      <button class="db" data-s="a"><i style="background:var(--pu)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/></svg></i>Atividades</button>
+      <button class="db age" id="age"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span><strong id="agel">Avançar um ano</strong><small id="ageTarget"></small></span></button>
+    </nav>
+  </aside>
+  <main class="stage">
+    <section id="timeline" aria-labelledby="diaryTitle">
+      <div class="stage-head"><div><h1 id="diaryTitle">Diário de vida</h1><p id="diarySubtitle"></p></div><button class="quiet-btn" id="jumpLatest">Ano atual ↑</button></div>
+      <div id="log" aria-label="Histórico de acontecimentos"></div>
+    </section>
+    <section class="sheet" id="sheet" aria-labelledby="sht" hidden>
+      <div class="sh-h" id="shh"><div class="section-accent" aria-hidden="true"></div><h1 id="sht"></h1><button id="shx" aria-label="Voltar ao diário">Diário ↗</button></div>
+      <div id="acts" aria-label="Opções da seção"></div>
+    </section>
+  </main>
+  <aside class="rail" aria-label="Estado do personagem">
+    <section class="rail-card attributes"><h2>Seus atributos</h2><div class="stats" id="bars"></div></section>
+    <section class="rail-card schedule"><div class="schedule-title"><h2>Agenda</h2><b id="todayLabel"></b></div>
+      <div class="pointrow"><span>Hoje</span><strong id="dailyLabel"></strong></div><div class="pointtrack"><span id="dailyTrack"></span></div>
+      <div class="pointrow year-points"><span>No ano</span><strong id="annualLabel"></strong></div><div class="pointtrack year-points"><span id="annualTrack"></span></div>
+      <div class="schedule-actions"><button id="dayButton">Próximo dia</button><button id="planButton">Planejar</button></div>
+    </section>
+    <section class="rail-card finance-card"><h2>Seu patrimônio</h2><div class="finance-row"><span>Líquido</span><b id="netLabel"></b></div><div class="finance-row"><span>Dívidas</span><b id="debtLabel"></b></div><button class="quiet-btn" id="financeLink">Ver patrimônio</button></section>
+  </aside>
 </section>
 
 <div id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt"><header><div class="av" id="mav"></div><h3 id="mt"></h3></header><div class="bd"><p id="mx"></p><div class="ch" id="mc"></div></div></div></div>
@@ -605,12 +697,13 @@ function next(){
   if(!Q.length){
     open=false;
     $('modal').hidden=true;
+    $('game').inert=false;$('start').inert=false;
     if(P?.vivo&&P.episodio){render();save();abrirEpisodio();return}
     finalizarRelatorio();
     render();save();
     return;
   }
-  open=true;const q=Q[0];$('mt').textContent=q.t;$('mx').textContent=q.x;$('mav').innerHTML=P?meAv('#ffe9a8'):'';
+  open=true;if(P)render();$('game').inert=true;$('start').inert=true;const q=Q[0];$('mt').textContent=q.t;$('mx').textContent=q.x;$('mav').innerHTML=P?meAv('#ffe9a8'):'';
   const mc=$('mc');mc.className='ch'+(q.grid?' grid':'');mc.innerHTML='';
   q.ch.forEach(([l,fn,dis,ico])=>{const b=document.createElement('button');if(ico){b.innerHTML=ico;b.append(l)}else b.textContent=l;b.disabled=typeof dis==='function'?!!dis():!!dis;
     b.onclick=()=>{if(Q[0]!==q||b.disabled||(typeof dis==='function'&&dis()))return;b.disabled=true;Q.shift();const r=fn&&fn();if(r){if(q.t.startsWith('Aos '))log(q.x);const[t,c]=Array.isArray(r)?r:[r];log(t,'r '+(c||''))}next()};mc.append(b)});
@@ -895,7 +988,7 @@ function enfileirarNordeste(e,eleitoral=false){
   let resolvido=false;
   let texto=e.texto+(alvo?' Pessoa envolvida: '+alvo.npc.n+'.':'');
   if(!eleitoral&&modificadorFesta(e)>1)texto='As ruas estão em clima de festa depois da eleição. '+texto;
-  ask('Aos '+P.age+' anos — '+e.titulo,texto,ordem.map(o=>[o.acao,()=>{
+  ask('Aos '+P.age+(P.age===1?' ano':' anos')+' — '+e.titulo,texto,ordem.map(o=>[o.acao,()=>{
     if(resolvido)return '';resolvido=true;return aplicarDesfechoNordeste(e,o,alvo);
   }]));
   return true;
@@ -913,17 +1006,124 @@ function processarEleicao(resultado=null){
   return true;
 }
 
+// ---------- cotidiano ampliado ----------
+const CENAS_VIDA=[
+  {"id":"primeira-palavra","a":[0,3],"tema":"familia","texto":"Você descobriu uma palavra nova e repete sem parar.","opcoes":[{"tipo":"positivo","acao":"Sua família ensina outra palavra brincando","resultado":"A conversa virou uma brincadeira.","efeitos":{"int":3,"fel":2}},{"tipo":"negativo","acao":"A palavra que você repete vira um pequeno escândalo no almoço","resultado":"Foi um dia de confusão.","efeitos":{"fel":-2}},{"tipo":"neutro","acao":"Continuar fazendo sons","resultado":"Cada palavra veio em seu tempo.","efeitos":{}}]},
+  {"id":"festa-bebe","a":[0,4],"tema":"familia","texto":"O bolo de aniversário chegou torto e todo mundo quer tirar uma foto.","opcoes":[{"tipo":"positivo","acao":"Sua família improvisa uma festa no tapete","resultado":"O bolo feio virou a melhor foto.","efeitos":{"fel":4}},{"tipo":"negativo","acao":"Insistem em uma foto perfeita enquanto você chora","resultado":"A comemoração perdeu a graça.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Guardar o bolo para depois","resultado":"A festa foi pequena e tranquila.","efeitos":{}}]},
+  {"id":"primeiros-passos","a":[0,3],"tema":"saude","texto":"Você tenta alcançar um brinquedo do outro lado do sofá.","opcoes":[{"tipo":"positivo","acao":"Os adultos ajudam a explorar com segurança","resultado":"Você ficou contente com a descoberta.","efeitos":{"sau":2,"fel":2}},{"tipo":"negativo","acao":"A brincadeira fica agitada demais","resultado":"Você ficou assustado com a confusão.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Brincar no colo","resultado":"Foi uma tarde sem novidades.","efeitos":{}}]},
+  {"id":"brinquedo-caixa","a":[1,6],"tema":"cotidiano","texto":"Ganham um brinquedo caro para você. A caixa de papelão parece muito mais interessante.","opcoes":[{"tipo":"positivo","acao":"Transformar a caixa em uma casa imaginária","resultado":"Uma caixa rendeu dias de brincadeiras.","efeitos":{"int":2,"fel":3}},{"tipo":"negativo","acao":"Disputar o brinquedo aos gritos","resultado":"O brinquedo acabou guardado.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Guardar os dois","resultado":"O dia seguiu normal.","efeitos":{}}]},
+  {"id":"mesinha","a":[2,7],"tema":"familia","texto":"Na festa da família você recebeu uma tarefa: ajudar a pôr a mesa.","opcoes":[{"tipo":"positivo","acao":"Organizar os guardanapos com calma","resultado":"Todos elogiaram sua ajuda.","efeitos":{"fel":3,"int":2}},{"tipo":"negativo","acao":"Fazer uma torre de copos","resultado":"A torre não chegou à sobremesa.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Observar os adultos","resultado":"O almoço aconteceu normalmente.","efeitos":{}}]},
+  {"id":"creche","a":[2,5],"tema":"estudo","texto":"Uma atividade infantil pede para desenhar a família.","opcoes":[{"tipo":"positivo","acao":"Desenhar as pessoas ao seu jeito","resultado":"Você adorou mostrar o desenho.","efeitos":{"fel":3,"int":2}},{"tipo":"negativo","acao":"Rasgar o desenho quando alguém comenta","resultado":"A brincadeira perdeu a graça.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Deixar o desenho incompleto","resultado":"Você ficou brincando no seu canto.","efeitos":{}}]},
+  {"id":"avental","a":[2,8],"tema":"familia","texto":"Você quer ajudar a preparar o lanche em casa.","opcoes":[{"tipo":"positivo","acao":"Ajudar com uma tarefa simples acompanhado","resultado":"A cozinha virou um momento divertido.","efeitos":{"fel":3,"int":1}},{"tipo":"negativo","acao":"Derrubar o pacote e fazer birra","resultado":"Sobrou trabalho e um pouco de chateação.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Assistir","resultado":"O lanche ficou pronto do mesmo jeito.","efeitos":{}}]},
+  {"id":"livro-pijama","a":[1,8],"tema":"estudo","texto":"Alguém encontra um livro antigo de histórias na estante.","opcoes":[{"tipo":"positivo","acao":"Pedir mais uma história antes de dormir","resultado":"Você aprendeu uma história favorita.","efeitos":{"int":3,"fel":2}},{"tipo":"negativo","acao":"Reclamar o tempo inteiro","resultado":"O livro foi guardado antes do final.","efeitos":{"fel":-2}},{"tipo":"neutro","acao":"Folhear sem pressa","resultado":"Foi uma noite comum.","efeitos":{}}]},
+  {"id":"recreio-chuva","a":[5,12],"tema":"escola","texto":"A chuva transformou o recreio em uma festa improvisada na sala.","opcoes":[{"tipo":"positivo","acao":"Inventar uma brincadeira que inclui todos","resultado":"A turma embarcou na ideia.","efeitos":{"fel":3,"int":2}},{"tipo":"negativo","acao":"Disputar a primeira vez até a brincadeira acabar","resultado":"Você saiu chateado.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Ficar desenhando","resultado":"O recreio passou tranquilo.","efeitos":{}}]},
+  {"id":"projeto-escolar","a":[6,17],"tema":"escola","texto":"A escola pediu uma apresentação em grupo. Só um integrante leu o enunciado.","opcoes":[{"tipo":"positivo","acao":"Organizar as tarefas antes do ensaio","resultado":"A turma entregou um bom trabalho.","efeitos":{"int":4}},{"tipo":"negativo","acao":"Deixar tudo para o último minuto","resultado":"A apresentação virou uma bagunça.","efeitos":{"int":-2,"fel":-2}},{"tipo":"neutro","acao":"Fazer apenas sua parte","resultado":"O grupo entregou o básico.","efeitos":{}}]},
+  {"id":"achado-lanche","a":[5,12],"tema":"amizade","texto":"Seu lanche veio duplicado e um colega esqueceu o dele.","opcoes":[{"tipo":"positivo","acao":"Oferecer um dos lanches","resultado":"Você ganhou um sorriso e uma boa conversa.","efeitos":{"fel":3}},{"tipo":"negativo","acao":"Fazer piada com a fome do colega","resultado":"O recreio perdeu a graça.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Guardar o lanche restante","resultado":"Nada mudou depois do intervalo.","efeitos":{}}]},
+  {"id":"time-inusitado","a":[6,15],"tema":"lazer","texto":"O campeonato da escola aceita uma equipe sem uniforme igual.","opcoes":[{"tipo":"positivo","acao":"Montar uma equipe com os colegas","resultado":"O time improvisado se divertiu muito.","efeitos":{"fel":3,"sau":2}},{"tipo":"negativo","acao":"Acusar o juiz de tudo","resultado":"A discussão encerrou a pelada.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Assistir à partida","resultado":"Você torceu da arquibancada.","efeitos":{}}]},
+  {"id":"castigo-net","a":[7,15],"tema":"familia","texto":"Na casa de um parente, a internet caiu justo na hora do seu vídeo preferido.","opcoes":[{"tipo":"positivo","acao":"Propor jogos sem internet","resultado":"Todo mundo acabou brincando junto.","efeitos":{"fel":3,"int":1}},{"tipo":"negativo","acao":"Reclamar até alguém desligar o aparelho","resultado":"O fim de semana ficou chato.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Descansar","resultado":"A conexão voltou mais tarde.","efeitos":{}}]},
+  {"id":"primeiro-palco","a":[6,17],"tema":"escola","texto":"A turma precisa de alguém para apresentar uma música na festa.","opcoes":[{"tipo":"positivo","acao":"Ensaiar e participar","resultado":"Você fez uma apresentação memorável.","efeitos":{"fel":3,"apa":2}},{"tipo":"negativo","acao":"Inventar tudo sem ensaiar","resultado":"O nervosismo tomou conta.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Aplaudir da plateia","resultado":"A festa seguiu normalmente.","efeitos":{}}]},
+  {"id":"caderno-arte","a":[6,17],"tema":"estudo","texto":"Um professor sugere um concurso de arte com materiais reciclados.","opcoes":[{"tipo":"positivo","acao":"Reaproveitar materiais e criar uma ideia","resultado":"Seu projeto ficou criativo.","efeitos":{"int":3,"fel":2}},{"tipo":"negativo","acao":"Copiar o projeto de outra turma","resultado":"O professor percebeu a semelhança.","efeitos":{"fel":-4,"int":-1}},{"tipo":"neutro","acao":"Visitar a exposição","resultado":"Você viu os projetos sem participar.","efeitos":{}}]},
+  {"id":"foto-grupo","a":[12,17],"tema":"amizade","texto":"Uma foto engraçada sua começou a circular no grupo da turma.","opcoes":[{"tipo":"positivo","acao":"Conversar sobre o que incomodou","resultado":"A turma entendeu o seu limite.","efeitos":{"fel":3}},{"tipo":"negativo","acao":"Brigar com todo mundo no grupo","resultado":"A discussão ficou muito maior.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Silenciar o grupo","resultado":"O assunto logo mudou.","efeitos":{}}]},
+  {"id":"prova-surpresa","a":[10,17],"tema":"estudo","texto":"A prova surpresa caiu na matéria que vocês acabaram de estudar.","opcoes":[{"tipo":"positivo","acao":"Rever o conteúdo com calma","resultado":"Você resolveu as questões sem desespero.","efeitos":{"int":3,"fel":1}},{"tipo":"negativo","acao":"Entregar antes de terminar por nervosismo","resultado":"Você percebeu os erros só depois.","efeitos":{"int":-2,"fel":-2}},{"tipo":"neutro","acao":"Fazer o que lembrava","resultado":"A nota ficou na média.","efeitos":{}}]},
+  {"id":"futuro-amigos","a":[13,20],"tema":"estudo","texto":"Seus colegas discutem o que vão fazer depois da escola.","opcoes":[{"tipo":"positivo","acao":"Trocar ideias e montar uma lista de caminhos","resultado":"Você encontrou opções que não conhecia.","efeitos":{"int":3}},{"tipo":"negativo","acao":"Medir seu valor pelos planos dos outros","resultado":"A comparação deixou você frustrado.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Ouvir sem decidir","resultado":"Você ficou com mais tempo para pensar.","efeitos":{}}]},
+  {"id":"mensagem-audio","a":[12,95],"tema":"cotidiano","texto":"Seu grupo recebeu um áudio de oito minutos para explicar um recado de dez segundos.","opcoes":[{"tipo":"positivo","acao":"Resumir a informação com bom humor","resultado":"O grupo agradeceu a síntese.","efeitos":{"fel":2,"int":1}},{"tipo":"negativo","acao":"Responder sem ouvir o recado","resultado":"Você comentou sobre o assunto errado.","efeitos":{"fel":-2}},{"tipo":"neutro","acao":"Esperar alguém responder","resultado":"O áudio acabou esquecido.","efeitos":{}}]},
+  {"id":"aniversario-surpresa","a":[10,110],"tema":"amizade","texto":"O grupo quer organizar uma surpresa de aniversário, mas ninguém sabe o horário.","opcoes":[{"tipo":"positivo","acao":"Combinar um horário realista com o grupo","resultado":"A surpresa foi um sucesso.","efeitos":{"fel":4}},{"tipo":"negativo","acao":"Aparecer no endereço errado e culpar os outros","resultado":"A surpresa virou confusão.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Mandar parabéns depois","resultado":"A data passou tranquila.","efeitos":{}}]},
+  {"id":"entrevista-perdida","a":[16,65],"tema":"carreira","texto":"Uma oficina de carreira convida jovens e adultos para simular uma entrevista.","opcoes":[{"tipo":"positivo","acao":"Preparar uma apresentação simples","resultado":"Você aprendeu a explicar suas experiências.","efeitos":{"int":3}},{"tipo":"negativo","acao":"Inventar uma experiência que não tem","resultado":"A simulação ficou constrangedora.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Assistir as apresentações","resultado":"Você observou os colegas.","efeitos":{}}]},
+  {"id":"planilhas","a":[16,65],"tema":"trabalho","texto":"Em uma atividade comunitária, duas listas trazem números diferentes para a mesma encomenda.","opcoes":[{"tipo":"positivo","acao":"Conferir os registros e combinar a solução","resultado":"A organização ganhou um elogio.","efeitos":{"int":3}},{"tipo":"negativo","acao":"Escolher o resultado que parece melhor","resultado":"O retrabalho rendeu reclamações.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Pedir para outra pessoa conferir","resultado":"Nada mudou para você.","efeitos":{}}]},
+  {"id":"turno-mudou","a":[18,70],"tema":"trabalho","texto":"Uma mudança inesperada de horário bagunça seus planos da semana.","opcoes":[{"tipo":"positivo","acao":"Reorganizar compromissos e conversar com antecedência","resultado":"Você encontrou um acordo.","efeitos":{"fel":3}},{"tipo":"negativo","acao":"Prometer estar em dois lugares ao mesmo tempo","resultado":"Você chegou atrasado e ficou frustrado.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Remarcar os planos pessoais","resultado":"A semana ficou normal.","efeitos":{}}]},
+  {"id":"vizinho","a":[16,110],"tema":"comunidade","texto":"O vizinho começa a montar um móvel e não consegue entender o manual.","opcoes":[{"tipo":"positivo","acao":"Ajudar com as instruções","resultado":"O móvel ficou de pé e o vizinho agradeceu.","efeitos":{"int":2,"fel":3}},{"tipo":"negativo","acao":"Forçar as peças sem conferir","resultado":"O móvel ficou torto; sobrou climão.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Desejar boa sorte","resultado":"O vizinho chamou outra pessoa.","efeitos":{}}]},
+  {"id":"fatura","a":[18,110],"tema":"dinheiro","texto":"Uma compra antiga aparece numa lista de despesas que você está organizando.","opcoes":[{"tipo":"positivo","acao":"Conferir e anotar o orçamento do mês","resultado":"Você se sentiu no controle.","efeitos":{"int":2,"fel":2}},{"tipo":"negativo","acao":"Ignorar as próprias anotações","resultado":"O descontrole trouxe estresse.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Deixar para outro dia","resultado":"Nada mudou nas contas.","efeitos":{}}]},
+  {"id":"fila","a":[18,110],"tema":"cotidiano","texto":"Uma fila anda devagar porque só um guichê está funcionando.","opcoes":[{"tipo":"positivo","acao":"Aproveitar o tempo e tratar os funcionários com respeito","resultado":"A espera acabou mais leve.","efeitos":{"fel":2}},{"tipo":"negativo","acao":"Discutir com a pessoa errada","resultado":"O dia ficou mais cansativo.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Esperar em silêncio","resultado":"Você foi atendido normalmente.","efeitos":{}}]},
+  {"id":"churrasco","a":[16,110],"tema":"familia","texto":"No churrasco da família, todo mundo tem uma opinião sobre sua vida.","opcoes":[{"tipo":"positivo","acao":"Mudar o assunto e aproveitar a conversa","resultado":"Você encontrou um jeito de rir da situação.","efeitos":{"fel":3}},{"tipo":"negativo","acao":"Transformar cada pergunta em discussão","resultado":"O almoço acabou em silêncio.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Ficar no seu canto","resultado":"A família continuou conversando.","efeitos":{}}]},
+  {"id":"curso-vizinhanca","a":[14,110],"tema":"estudo","texto":"O centro comunitário abriu uma oficina gratuita de habilidades práticas.","opcoes":[{"tipo":"positivo","acao":"Participar e fazer perguntas","resultado":"Você saiu com uma habilidade a mais.","efeitos":{"int":3}},{"tipo":"negativo","acao":"Desistir antes de experimentar e reclamar","resultado":"Você perdeu a vontade de tentar.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Pegar o calendário das próximas turmas","resultado":"Você ficou sabendo das novas datas.","efeitos":{}}]},
+  {"id":"reforma-sala","a":[18,110],"tema":"moradia","texto":"Alguém oferece uma ideia para reorganizar um cômodo de casa sem comprar móveis.","opcoes":[{"tipo":"positivo","acao":"Medir o espaço antes de começar","resultado":"O ambiente ficou mais confortável.","efeitos":{"fel":3}},{"tipo":"negativo","acao":"Mover tudo sem combinar e atrapalhar a passagem","resultado":"O resultado deu mais trabalho.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Manter tudo onde estava","resultado":"A casa ficou igual.","efeitos":{}}]},
+  {"id":"notificacao","a":[16,110],"tema":"digital","texto":"Chega uma corrente dizendo que todo mundo ganhou um prêmio, mas não há fonte confiável.","opcoes":[{"tipo":"positivo","acao":"Conferir as informações antes de repassar","resultado":"Você evitou espalhar a confusão.","efeitos":{"int":3}},{"tipo":"negativo","acao":"Repassar antes de ler","resultado":"O grupo cobrou explicações.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Apagar a mensagem","resultado":"A corrente não passou por você.","efeitos":{}}]},
+  {"id":"musica-antiga","a":[25,110],"tema":"cultura","texto":"Uma música de anos atrás toca na rádio e traz uma lembrança inesperada.","opcoes":[{"tipo":"positivo","acao":"Compartilhar a lembrança com alguém","resultado":"Vocês riram das histórias antigas.","efeitos":{"fel":4}},{"tipo":"negativo","acao":"Ficar comparando a vida de hoje com uma versão idealizada","resultado":"O saudosismo pesou.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Ouvir a música até o fim","resultado":"Foi só um momento de nostalgia.","efeitos":{}}]},
+  {"id":"reuniao-amigos","a":[25,110],"tema":"amizade","texto":"Pessoas da sua época de escola tentam marcar uma reunião.","opcoes":[{"tipo":"positivo","acao":"Ajudar a encontrar uma data que funcione","resultado":"Velhas histórias renderam boas risadas.","efeitos":{"fel":4}},{"tipo":"negativo","acao":"Criar uma discussão sobre quem não respondeu","resultado":"O grupo perdeu o entusiasmo.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Desejar um bom encontro","resultado":"A reunião aconteceu sem você.","efeitos":{}}]},
+  {"id":"passeio-praca","a":[40,110],"tema":"lazer","texto":"Uma praça da região recebeu uma pequena exposição e apresentações.","opcoes":[{"tipo":"positivo","acao":"Conhecer o espaço e conversar com os visitantes","resultado":"O passeio trouxe ânimo.","efeitos":{"fel":3,"sau":1}},{"tipo":"negativo","acao":"Insistir em um programa que já estava encerrado","resultado":"Você voltou desapontado.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Passar pela praça e seguir seu caminho","resultado":"O dia seguiu normal.","efeitos":{}}]},
+  {"id":"receita-memoria","a":[40,110],"tema":"familia","texto":"Um familiar quer registrar uma receita que só existe na memória.","opcoes":[{"tipo":"positivo","acao":"Anotar o modo de preparo com a família","resultado":"Uma lembrança ficou preservada.","efeitos":{"fel":4,"int":2}},{"tipo":"negativo","acao":"Desinteressar-se e fazer comentários desagradáveis","resultado":"A conversa terminou cedo.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Provar o prato","resultado":"A receita ficou guardada na lembrança.","efeitos":{}}]},
+  {"id":"tecnologia-idosa","a":[55,110],"tema":"digital","texto":"Um aplicativo mudou de aparência sem avisar e ninguém consegue encontrar os botões.","opcoes":[{"tipo":"positivo","acao":"Pedir ajuda e aprender um recurso novo","resultado":"Você se sentiu mais confiante.","efeitos":{"int":3,"fel":2}},{"tipo":"negativo","acao":"Desistir irritado e descontar em quem tentou ajudar","resultado":"O problema continuou.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Deixar para usar depois","resultado":"Você esperou se acostumar.","efeitos":{}}]},
+  {"id":"album","a":[60,110],"tema":"memoria","texto":"Uma caixa de fotografias e documentos antigos apareceu no armário.","opcoes":[{"tipo":"positivo","acao":"Organizar as fotos e contar histórias","resultado":"Você relembrou momentos importantes.","efeitos":{"fel":4,"int":2}},{"tipo":"negativo","acao":"Discutir sobre lembranças diferentes","resultado":"A nostalgia acabou triste.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Olhar algumas fotografias","resultado":"A caixa foi guardada outra vez.","efeitos":{}}]},
+  {"id":"horta","a":[55,110],"tema":"cotidiano","texto":"A vizinhança vai cuidar de um canteiro comum.","opcoes":[{"tipo":"positivo","acao":"Colaborar com uma tarefa que cabe na sua rotina","resultado":"Você se sentiu parte do bairro.","efeitos":{"fel":3,"sau":2}},{"tipo":"negativo","acao":"Brigar pela organização do espaço","resultado":"A convivência ficou desconfortável.","efeitos":{"fel":-3}},{"tipo":"neutro","acao":"Assistir à mudança","resultado":"O canteiro ganhou vida.","efeitos":{}}]},
+  {"id":"carta","a":[65,110],"tema":"memoria","texto":"Você encontra uma carta que nunca enviou, escrita muitos anos atrás.","opcoes":[{"tipo":"positivo","acao":"Escrever sobre o que aprendeu desde então","resultado":"Foi bom perceber sua trajetória.","efeitos":{"fel":4,"int":1}},{"tipo":"negativo","acao":"Julgar todas as decisões antigas sem contexto","resultado":"A lembrança doeu.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Guardar a carta","resultado":"Você relembrou aquele momento.","efeitos":{}}]}
+];
+const RELATOS_VIDA=[
+  {"id":"visita-inesperada","a":[0,110],"tema":"familia","textos":["Uma visita inesperada trouxe uma tarde cheia de conversa.","Uma visita inesperada bagunçou a rotina e deixou todo mundo cansado.","Uma visita apareceu e foi embora antes do jantar."]},
+  {"id":"dia-chuva","a":[0,110],"tema":"clima","textos":["A chuva deu uma trégua e o dia ficou agradável.","Choveu bem na hora de sair. O dia complicou.","Choveu durante a tarde, sem grandes transtornos."]},
+  {"id":"feira-bairro","a":[2,110],"tema":"cotidiano","textos":["A feira do bairro estava animada e todo mundo voltou com boas histórias.","A fila da feira ficou enorme e a paciência terminou cedo.","A feira ocupou a rua de costume."]},
+  {"id":"internet","a":[8,110],"tema":"digital","textos":["O grupo da vizinhança resolveu um problema com uma boa conversa.","O grupo da vizinhança discutiu por horas sobre uma mensagem sem contexto.","O grupo da vizinhança passou o dia mandando figurinhas."]},
+  {"id":"radio","a":[2,110],"tema":"cultura","textos":["Uma música animada tocou em todo canto, melhorando o dia.","O som repetiu a mesma música até cansar.","As músicas habituais tocaram na rádio."]},
+  {"id":"mercado","a":[5,110],"tema":"cotidiano","textos":["Uma ida ao mercado terminou com uma conversa simpática no caixa.","A fila parou justo quando era sua vez.","A ida ao mercado aconteceu sem novidades."]},
+  {"id":"conversa-portao","a":[0,110],"tema":"comunidade","textos":["Um encontro no portão rendeu histórias engraçadas.","Uma discussão pequena na rua deixou o ambiente pesado.","Os vizinhos se cumprimentaram como sempre."]},
+  {"id":"transporte","a":[6,110],"tema":"transporte","textos":["O transporte chegou no horário e sobrou tempo para descansar.","Um atraso no transporte atrapalhou os planos.","O trânsito ficou lento, mas o passeio aconteceu."]},
+  {"id":"domingo","a":[0,110],"tema":"familia","textos":["O almoço de domingo reuniu todo mundo em paz.","O almoço de domingo virou uma discussão sobre assuntos antigos.","O almoço de domingo terminou na hora de sempre."]},
+  {"id":"evento-cidade","a":[5,110],"tema":"cultura","textos":["Uma pequena festa da cidade animou a região.","Uma atividade prevista na cidade foi cancelada de última hora.","A programação da cidade terminou sem grandes mudanças."]},
+  {"id":"parque","a":[0,110],"tema":"lazer","textos":["O dia no parque rendeu uma memória boa.","O passeio ao ar livre terminou cedo por causa do tempo.","O passeio foi tranquilo."]},
+  {"id":"luz","a":[0,110],"tema":"moradia","textos":["A luz e a internet funcionaram até durante a tempestade.","A energia acabou bem na hora do programa favorito.","A luz piscou algumas vezes; nada mais aconteceu."]},
+  {"id":"encomenda","a":[16,110],"tema":"cotidiano","textos":["Uma encomenda chegou antes do prazo.","A encomenda foi parar no endereço errado e precisou ser reenviada.","O pacote chegou no horário informado."]},
+  {"id":"feriado","a":[4,110],"tema":"lazer","textos":["Um feriado rendeu uma tarde para relaxar.","O feriado passou rápido em meio a tarefas atrasadas.","O feriado foi um dia comum."]},
+  {"id":"lembranca","a":[40,110],"tema":"memoria","textos":["Uma lembrança antiga trouxe uma sensação de carinho.","Uma lembrança difícil deixou o dia melancólico.","Uma lembrança passou pela cabeça e ficou por ali."]},
+  {"id":"brinquedo","a":[0,5],"tema":"infancia","textos":["Uma brincadeira simples alegrou a casa inteira.","Um brinquedo perdeu uma peça e você ficou chateado.","Os brinquedos de sempre ocuparam a tarde."]},
+  {"id":"primeira-chuva","a":[0,6],"tema":"infancia","textos":["Você se divertiu observando a chuva pela janela.","Um trovão assustou você.","Você dormiu enquanto chovia."]},
+  {"id":"mensagem","a":[14,110],"tema":"amizade","textos":["Uma mensagem inesperada de alguém conhecido animou seu dia.","Uma conversa atravessada deixou um pequeno mal-estar.","Uma mensagem de cumprimento encerrou a conversa."]}
+];
+function disponivelVida(e,prefixo,temas){
+  const ultimo=P.eventosVida[prefixo+e.id];
+  if((e.tema==='escola'||['caderno-arte','prova-surpresa','futuro-amigos','achado-lanche','foto-grupo'].includes(e.id))&&!P.sch&&!P.fac)return false;
+  if(e.id==='turno-mudou'&&!P.job&&!P.biz&&!P.sch&&!P.fac)return false;
+  return P.age>=e.a[0]&&P.age<=e.a[1]&&(ultimo==null||year()-ultimo>=3)&&!temas.has(e.tema);
+}
+function registrarCena(e,temas){
+  P.eventosVida['c:'+e.id]=year();temas.add(e.tema);
+  const ordem=e.opcoes.slice();for(let i=ordem.length-1;i>0;i--){const j=rnd(0,i);[ordem[i],ordem[j]]=[ordem[j],ordem[i]]}
+  ask('Aos '+P.age+(P.age===1?' ano':' anos')+' — '+(e.tema==='familia'?'Família':e.tema==='estudo'||e.tema==='escola'?'Aprendizado':'Cotidiano'),e.texto,ordem.map(o=>[o.acao,()=>{
+    if(!P.vivo)return '';
+    for(const [k,delta] of Object.entries(o.efeitos))S(k,Math.sign(delta)*Math.round(Math.abs(delta)*1.25));
+    return [o.resultado,o.tipo==='positivo'?G:o.tipo==='negativo'?B:''];
+  }]));
+}
+function relatoVida(temas){
+  let pool=RELATOS_VIDA.filter(e=>disponivelVida(e,'r:',temas));
+  if(!pool.length)pool=RELATOS_VIDA.filter(e=>P.age>=e.a[0]&&P.age<=e.a[1]&&P.eventosVida['r:'+e.id]!==year());
+  if(!pool.length)return false;
+  const e=pick(pool);P.eventosVida['r:'+e.id]=year();temas.add(e.tema);
+  const sorte=random(),indice=sorte<.40?0:sorte<.68?1:2;
+  if(indice!==2)S('fel',indice===0?2:-2);
+  log(e.textos[indice],indice===0?G:indice===1?B:'');return true;
+}
+function eventoLegado(temas){
+  const todos=[...EV.map((e,i)=>({e,id:'ev:'+i})),...RE[P.reg].map((e,i)=>({e,id:'reg:'+P.reg+':'+i}))];
+  const pool=todos.filter(({e,id})=>P.age>=e.a[0]&&P.age<=e.a[1]&&(!e.ok||e.ok())&&!(e.once&&P.flags['o_'+e.once])&&(P.eventosVida[id]==null||year()-P.eventosVida[id]>=3));
+  if(!pool.length)return false;
+  const ws=pool.map(({e})=>e.w*(e.wf?e.wf():1)),tot=ws.reduce((a,b)=>a+b,0);if(tot<=0)return false;
+  let r=random()*tot,i=0;while(i<ws.length-1&&r>=ws[i]){r-=ws[i];i++}
+  const {e,id}=pool[i];P.eventosVida[id]=year();if(e.once)P.flags['o_'+e.once]=1;
+  if(e.c)ask('Aos '+P.age+' anos',e.t(),e.c.map(([nome,fn,dis,ico])=>[nome,()=>{
+    if(!P.vivo)return '';
+    if(e.ok&&!e.ok())return 'A situação mudou antes que você pudesse agir.';
+    return fn();
+  },dis,ico]));
+  else {const r=e.fx(),[t,c]=Array.isArray(r)?r:[r];if(t)log(t,c)}
+  temas.add('legado');return true;
+}
 function pickEvents(){
-  const pool=[...EV,...RE[P.reg]].filter(e=>P.age>=e.a[0]&&P.age<=e.a[1]&&(!e.ok||e.ok())&&!(e.once&&P.flags['o_'+e.once]));
-  const n=P.age<2?(chance(.3)?1:0):chance(.35)?2:1,out=[];
-  const local=n?escolherNordeste():null;
-  const vagaLocal=local&&enfileirarNordeste(local)?1:0;
-  for(let k=0;k<n-vagaLocal&&pool.length;k++){
-    const ws=pool.map(e=>e.w*(e.wf?e.wf():1)),tot=ws.reduce((a,b)=>a+b,0);let r=random()*tot,i=0;while(r>ws[i]){r-=ws[i];i++}
-    out.push(pool.splice(i,1)[0]);
+  if(!P.vivo)return 0;
+  const temas=new Set(),total=P.age<4?2+(chance(.4)?1:0):P.age<13?3+(chance(.45)?1:0):3+(chance(.7)?1:0)+(chance(.3)?1:0);
+  let feitos=0,interativos=0;
+  const local=escolherNordeste();
+  if(local&&enfileirarNordeste(local)){feitos++;interativos++;temas.add(local.tema)}
+  if(relatoVida(temas))feitos++;
+  while(feitos<total){
+    const pool=CENAS_VIDA.filter(e=>disponivelVida(e,'c:',temas));
+    if(pool.length&&interativos<3&&(!temas.has('legado')?interativos<2:chance(.75))){
+      registrarCena(pick(pool),temas);feitos++;interativos++;continue;
+    }
+    if(!temas.has('legado')&&interativos<3&&eventoLegado(temas)){feitos++;interativos++;continue}
+    if(relatoVida(temas)){feitos++;continue}
+    if(pool.length){registrarCena(pick(pool),temas);feitos++;continue}
+    break;
   }
-  for(const e of out){if(e.once)P.flags['o_'+e.once]=1;
-    if(e.c)ask(`Aos ${P.age} anos`,e.t(),e.c);else{const r=e.fx(),[t,c]=Array.isArray(r)?r:[r];log(t,c)}}
+  return feitos;
 }
 
 // ---------- crônicas do cotidiano ----------
@@ -972,7 +1172,8 @@ function abrirEpisodio(){
 function confirmarAno(){
   if(!P?.vivo||open||P.episodio)return;
   const p=previsao();
-  ask('Envelhecer',`Avançar para ${year()+1}?\nReceita prevista: ${R$(p.receita)} (salário proporcional + previdência/mesada).\nDespesas previstas: ${R$(p.despesa)}. Caixa previsto: ${R$(P.m+p.receita-p.despesa)}.\nEventos, renda do negócio e presentes são incertos. Os pontos não utilizados expiram.`,[
+  const resumo=P.age<17?'':`\nReceitas previstas: ${R$(p.receita)} · Despesas: ${R$(p.despesa)}.\nCaixa previsto: ${R$(P.m+p.receita-p.despesa)}.`;
+  ask('Avançar um ano',`Você vai completar ${P.age+1} ${P.age===0?'ano':'anos'} em ${year()+1}.`+resumo,[
     ['Avançar um ano',ageUp],['Continuar neste ano',()=>{}]
   ]);
 }
@@ -1092,6 +1293,7 @@ function finalizarRelatorio(){
   log('Resumo da virada: '+Object.entries(r.deltas).map(([k,d])=>nomes[k]+' '+(d>=0?'+':'')+d).join(' · ')+'.');
 }
 function die(c){
+  Q.length=0;open=false;
   P.vivo=false;P.episodio=null;const tot=reais(patrimonio());
   log(`Você faleceu aos ${P.age} anos, de ${c}.`,B);
   const ob=`${P.nome} (${ANO0}–${year()})\nNasceu ${P.cid.startsWith('interior')?'no ':'em '}${P.cid}, ${R().nome}, numa família de classe ${CLS[P.cls].n.toLowerCase()}.\n\nEscolaridade: ${ED[P.ed]}${P.cur?' em '+P.cur:''}\nÚltima ocupação: ${P.apos?'aposentad'+o_a():P.job?P.job.n:'nenhuma'}\nFilhos: ${P.fil.length}\nPatrimônio deixado: ${R$(tot)}\nFelicidade no fim da vida: ${P.s.fel}%${P.flags.boi?`\nTorcia para o boi ${P.flags.boi}.`:''}${P.flags.pet?`\nNunca esqueceu ${P.flags.pet}.`:''}`;
@@ -1507,21 +1709,72 @@ function PAT(){
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
 function occ(){if(!P.vivo)return'Falecid'+o_a();if(P.apos)return'Aposentad'+o_a();if(P.job)return P.job.n;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
+function renderDiary(){
+  const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
+  if(ultimaVista===P&&ultimoLog===assinatura)return;
+  const mesmaVida=ultimaVista===P,mesmoAno=ultimoAnoVista===P.age;
+  const pos=el.scrollTop||0,detalhes=new Set(mesmaVida?Array.from(el.querySelectorAll?.('details[open][data-year]')||[],x=>x.dataset.year):[]);
+  const tecnico=t=>t.startsWith('Sem convivência no ano anterior:')||t.startsWith('Fechamento:')||t.startsWith('Resumo da virada:')||t.startsWith('Sem treino:');
+  const paragrafo=([t,c])=>`<p class="${esc(c||'')}">${esc(t)}</p>`;
+  el.innerHTML=P.log.slice().reverse().map(y=>{
+    const cotidiano=y.l.filter(([t])=>!tecnico(t)),relatorio=y.l.filter(([t])=>tecnico(t));
+    return `<article class="yr${y.a===P.age?' current':''}" aria-label="${ANO0+y.a}"><h4><b>${y.a===0?'Nascimento':y.a+(y.a===1?' ano':' anos')}</b><span>${ANO0+y.a}</span></h4>
+    ${cotidiano.map(paragrafo).join('')||'<p>Sem novos relatos por enquanto.</p>'}
+    ${relatorio.length?`<details class="year-detail" data-year="${y.a}" ${detalhes.has(String(y.a))?'open':''}><summary>Resumo e vínculos · ${relatorio.length} registros</summary><div class="detail-content">${relatorio.map(paragrafo).join('')}</div></details>`:''}</article>`
+  }).join('');
+  el.scrollTop=mesmaVida&&mesmoAno?pos:0;
+  ultimaVista=P;ultimoLog=assinatura;ultimoAnoVista=P.age;
+}
 function render(){
   if(!P)return;
   $('av').innerHTML=meAv('#ffe9a8');$('nm').textContent=P.nome;
   $('sub').textContent=`${P.vivo?P.age+(P.age===1?' ano':' anos'):'Viveu '+P.age+' anos'} · ${P.cid.startsWith('interior')?'Interior de '+P.uf:P.cid} · ${occ()}`;
   $('mon').textContent=R$(P.m);$('mon').classList.toggle('neg',P.m<0);
-  $('bars').innerHTML=BARS.map(([k,n,c])=>`<div class="st"><svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>${n}<span>${P.s[k]}%</span><div class="tr"><div style="width:${P.s[k]}%;background:${c}"></div></div></div>`).join('');
-  $('log').innerHTML=P.log.map(y=>`<div class="yr"><h4><b>${y.a===0?'Nascimento':y.a+(y.a===1?' ano':' anos')}</b><span>${ANO0+y.a}</span></h4>${y.l.map(([t,c])=>`<p class="${c}">${esc(t)}</p>`).join('')}</div>`).join('');
-  $('log').scrollTop=1e9;
-  $('age').disabled=!P.vivo||!!P.episodio;$('agel').textContent=P.vivo?'Envelhecer':'Fim';
+  $('headerYear').textContent=year()+' · dia '+P.tempo.dia;
+  $('diarySubtitle').textContent=P.vivo?'Sua história em '+year():'Memórias de uma vida';
+  $('todayLabel').textContent='Dia '+P.tempo.dia;
+  const dia=Math.max(0,TEMPO_DIA-P.tempo.gastoDia),ano=Math.max(0,TEMPO_ANO-P.tempo.gastoAno);
+  $('dailyLabel').textContent=dia+'/'+TEMPO_DIA;$('annualLabel').textContent=ano+'/'+TEMPO_ANO;
+  $('dailyTrack').style.width=(dia/TEMPO_DIA*100)+'%';$('annualTrack').style.width=(ano/TEMPO_ANO*100)+'%';
+  $('dayButton').disabled=$('planButton').disabled=!P.vivo||P.tempo.dia>=DIAS_ANO||!!P.episodio;
+  $('netLabel').textContent=R$(reais(patrimonio()));$('debtLabel').textContent=R$(reais(totalDividas()));
+  $('bars').innerHTML=BARS.map(([k,n,c])=>`<div class="st"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg><span class="stat-name">${n}</span><span>${P.s[k]}%</span><div class="tr" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${P.s[k]}"><div style="width:${cl(P.s[k])}%;background:${c}"></div></div></div>`).join('');
+  renderDiary();
+  $('age').disabled=!P.vivo||!!P.episodio;$('agel').textContent=P.vivo?'Avançar um ano':'Fim da vida';$('ageTarget').textContent=P.vivo?'→ '+(year()+1):'';
   if(sheet)renderSheet();
 }
-const SH_T={c:['Carreira e estudos','var(--bl)'],p:['Bens e moradia','var(--or)'],r:['Relações','var(--pk)'],a:['Atividades','var(--pu)'],f:['Sua ficha','var(--g)']};
-function openSheet(k){sheet=k;relPerfil=null;$('sheet').classList.add('open');renderSheet();$('shx').focus()}
-function closeSheet(){sheet=null;relPerfil=null;$('sheet').classList.remove('open')}
-$('shx').onclick=closeSheet;
+const SH_T={c:['Carreira e estudos','var(--bl)'],p:['Bens e moradia','var(--or)'],r:['Relacionamentos','var(--pk)'],a:['Atividades','var(--pu)'],f:['Sua ficha','var(--g)']};
+function atualizarNavegacao(){
+  const view=sheet||'d';$('game').dataset.view=view;
+  $('timeline').hidden=!!sheet;$('sheet').hidden=!sheet;
+  for(const b of document.querySelectorAll('.db[data-s]')){
+    if(b.dataset.s===view)b.setAttribute?.('aria-current','page');
+    else b.removeAttribute?.('aria-current');
+  }
+}
+function openSheet(k){
+  if(!P||open||!SH_T[k])return;sheet=k;relPerfil=null;atualizarNavegacao();renderSheet(true);$('shx').focus();
+}
+function closeSheet(){sheet=null;relPerfil=null;atualizarNavegacao();$('acts').innerHTML=''}
+$('shx').onclick=()=>{if(!open)closeSheet()};
+$('jumpLatest').onclick=()=>{$('log').scrollTop=0};
+$('dayButton').onclick=()=>executarAcao('dia');
+$('planButton').onclick=()=>executarAcao('agenda');
+$('financeLink').onclick=()=>openSheet('p');
+function aplicarTema(tema){
+  if(!document.documentElement)return;
+  document.documentElement.dataset.theme=tema;
+  for(const id of ['themeGame','themeStart']){$(id).textContent=tema==='dark'?'Claro':tema==='light'?'Escuro':'Tema'}
+}
+function alternarTema(){
+  const raiz=document.documentElement;if(!raiz)return;
+  const escuro=raiz.dataset.theme==='dark'||(!raiz.dataset.theme&&typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const tema=escuro?'light':'dark';aplicarTema(tema);
+  try{localStorage.setItem('vida-br-tema',tema)}catch(e){}
+}
+$('themeStart').onclick=$('themeGame').onclick=alternarTema;
+try{const tema=localStorage.getItem('vida-br-tema');if(tema==='dark'||tema==='light')aplicarTema(tema)}catch(e){}
 function bloqueioRelacao(x,j){
   const tipo=x.b[j]?.[2],n=x.p;
   if(!tipo||!n.vivo)return 'Ação indisponível';
@@ -1577,14 +1830,11 @@ function motivoAcao(x){
   if(x.k==='aum')return 'Exige desempenho de 65%';
   return x.sub||'Requisito não atendido';
 }
-function renderSheet(){
-  const[t,c]=SH_T[sheet];$('sht').textContent=t;$('shh').style.background=c;
-  const box=$('acts'),tempo=P.tempo;
-  let h=sheet==='f'?'':`<div class="facts">
-    <div><span>Dia ${tempo.dia} de ${DIAS_ANO}</span><b>${TEMPO_DIA-tempo.gastoDia}/${TEMPO_DIA} pontos hoje</b></div>
-    <div><span>${year()}</span><b>${TEMPO_ANO-tempo.gastoAno}/${TEMPO_ANO} pontos no ano</b></div>
-  </div><button class="act" data-k="dia" ${P.vivo&&tempo.dia<DIAS_ANO?'':'disabled'}>Próximo dia
-    <small>${tempo.dia===DIAS_ANO?'Último dia do ano':'Recupera os pontos do dia'}</small></button><button class="act" data-k="agenda" ${P.vivo&&tempo.dia<DIAS_ANO?'':'disabled'}>Planejar uma data<small>Pular semanas ou meses</small></button>`;
+function renderSheet(reset=false){
+  if(!sheet||!P)return;
+  const[t,c]=SH_T[sheet];$('sht').textContent=t;$('shh').style.setProperty?.('--sectionAccent',c);
+  const box=$('acts'),scroll=box.scrollTop||0;
+  let h='';
   const list=L=>{let g='';for(const x of L){if(x.grp!==g){g=x.grp;h+=`<h5>${esc(g)}</h5>`}const livre=['emp','curso','est','promocao'].includes(x.k),motivo=!x.ok?(x.motivo||motivoAcao(x)):livre?'':bloqueioTempo(x.k),custo=custoTempo(x.k);h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc(x.t)}<small>${esc(motivo||[x.sub,livre?'':custo+(custo===1?' ponto':' pontos')].filter(Boolean).join(' · '))}</small></button>`}};
   const facts=rows=>`<div class="facts">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
   if(sheet==='a')list(ACTS());
@@ -1605,7 +1855,7 @@ function renderSheet(){
     const r=P.ultimoRelatorio;
     h+='<h5>Último fechamento anual</h5>'+facts([['Ano',r.ano],['Salário',R$(reais(r.salarioCent))],['Receitas',R$(reais(r.receitaCent))],['Despesas',R$(reais(r.despesasCent))],['Caixa ao encerrar',R$(reais(r.caixaDepoisCent??P.caixaCent))],['Patrimônio líquido',R$(reais(r.patrimonioCent??patrimonio()))]]);
   }
-  box.innerHTML=h;
+  box.innerHTML=h;box.scrollTop=reset?0:scroll;
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
@@ -1617,7 +1867,7 @@ function executarAcao(k){
     return true;
   }
   if(k==='dia'){proximoDia();return true}
-  if(k==='rel-voltar'){relPerfil=null;renderSheet();return true}
+  if(k==='rel-voltar'){relPerfil=null;renderSheet(true);return true}
   if(k==='escola'&&P.age>=5&&(P.sch||P.fac)){escolherContato(k);save();return true}
   if(k==='trabalho'&&P.job){escolherContato(k);save();return true}
   if(k==='amor'&&RELS().can){act(k,encontroRomantico);return true}
@@ -1638,20 +1888,24 @@ function executarRelacao(id,j){
 }
 $('acts').addEventListener('click',e=>{
   const b=e.target.closest('button');
-  if(!b||b.disabled||!P||!P.vivo||open)return;
-  if(b.dataset.relId!=null){relPerfil=b.dataset.relId;renderSheet();return}
+  if(!b||b.disabled||!P||open||!sheet)return;
+  if(b.dataset.relId!=null){relPerfil=b.dataset.relId;renderSheet(true);return}
+  if(b.dataset.k==='rel-voltar'){relPerfil=null;renderSheet(true);return}
+  if(!P.vivo)return;
   if(b.dataset.p!=null){executarRelacao(b.dataset.p,+b.dataset.j);return}
   executarAcao(b.dataset.k);
 });
-document.querySelectorAll('.db[data-s]').forEach(b=>b.onclick=()=>{if(!P)return;sheet===b.dataset.s?closeSheet():openSheet(b.dataset.s)});
+document.querySelectorAll('.db[data-s]').forEach(b=>b.onclick=()=>{if(!P||open)return;b.dataset.s==='d'?closeSheet():openSheet(b.dataset.s)});
 $('av').onclick=()=>openSheet('f');
 $('age').onclick=confirmarAno;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!open)closeSheet();if(e.key===' '&&!open&&P&&!$('game').hidden&&e.target===document.body){e.preventDefault();if(!e.repeat)confirmarAno()}});
 
 // ---------- salvar ----------
 function save(){try{if(P)localStorage.setItem('vida-br',JSON.stringify(P))}catch(e){}}
-function toStart(){P=null;closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');C.nome='';preview()}
-$('newb').onclick=()=>{const b=$('newb');if(b.dataset.c){delete b.dataset.c;b.textContent='Nova vida';Q.length=0;open=false;$('modal').hidden=true;toStart()}else{b.dataset.c=1;b.textContent='Confirmar?';setTimeout(()=>{delete b.dataset.c;b.textContent='Nova vida'},3000)}};
+function toStart(){P=null;ultimaVista=null;ultimoLog='';closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');C.nome='';preview()}
+$('newb').onclick=()=>{if(open||!P)return;ask('Começar uma nova vida','A vida atual será substituída. Quer continuar?',[
+  ['Continuar jogando',()=>''],['Começar nova vida',()=>{Q.length=0;toStart();return''}]
+])};
 function migrate(p){
   const legado=p.versao!==2;
   p.used??=[];
@@ -1678,7 +1932,7 @@ function migrate(p){
   p.amigos??=[];
   p.par??=null;p.pais??=[];p.fil??=[];
   p.exRelacoes??=[];
-  p.eventosNordeste??={};p.eleicoes??={};
+  p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};
   p.bens??={};
@@ -1743,3 +1997,4 @@ hot?.ready?hot.ready(boot):boot(hot?.data??{});
 </script>
 </body>
 </html>
+
