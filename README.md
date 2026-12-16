@@ -4,6 +4,46 @@ Simulador de vida focado no Brasil. Você escolhe região, estado, classe social
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.3 — Nordeste e conexões
+
+- **105 acontecimentos nordestinos:** 30 cotidianos, 72 cenas ficcionais inspiradas em 18 pautas reais e 3 cenas eleitorais. As 9 UFs têm conteúdo próprio, com filtros de idade, residência, estudo e trabalho.
+- Cada ficha nova tem três escolhas e efeitos internos positivos, negativos ou neutros. A saída neutra não altera atributos, dinheiro ou relações. Os pesos e modificadores ficam fora da interface.
+- Eleições e seus resultados fazem parte do calendário **ficcional**. O comportamento de personagens não representa as opiniões de toda uma região.
+- Rework da vida social: fichas pessoais, avós, irmãos, filhos, netos, colegas, amizades, romances, noivados, casamentos, separações, ex-parceiros, conflitos, lembranças e 10 histórias sociais com três variações.
+- Agenda, estudo, carreira, patrimônio, dívidas e viradas do 0.2 continuam disponíveis.
+
+**Ainda não incluído:** salvamento transacional de escolhas pendentes, migração de todo o catálogo legado para três desfechos, guarda e herança detalhadas. Nascimento e adoção são abstrações ficcionais, não orientação jurídica ou médica.
+
+### Testes
+
+```sh
+node tests/tempo.test.cjs
+```
+
+### Referências de inspiração do catálogo Nordeste
+
+Os acontecimentos do jogo são ficcionais, inclusive as decisões e seus efeitos; estas fontes são apenas referências de contexto.
+
+- Bahia: O VLT de Salvador passou a embarcar e desembarcar passageiros na parada Itacaranha. [Governo da Bahia](https://www.ba.gov.br/comunicacao/noticias/2026-09/384194/vlt-de-salvador-e-regiao-metropolitana-inicia-operacao-na-parada-itacaranha)
+- Bahia: A Festa de Iemanjá reuniu participantes no Rio Vermelho, em Salvador. [Governo da Bahia](https://www.ba.gov.br/comunicacao/noticias/2026-02/378144/fe-e-tradicao-marcam-festa-de-iemanja-em-salvador)
+- Pernambuco: O Recife ofereceu atividades gratuitas de tecnologia, educação e economia criativa no REC’n’Play. [Prefeitura do Recife](https://www2.recife.pe.gov.br/node/299429)
+- Pernambuco: O Recife publicou um balanço das fortes chuvas de maio de 2022. [Prefeitura do Recife](https://www2.recife.pe.gov.br/noticias/28/05/2022/nota-balanco-das-chuvas)
+- Ceará: O governo cearense noticiou a autorização de início das obras da planta de dessalinização em Fortaleza. [Governo do Ceará](https://www.ce.gov.br/2026/10/05/inicio-das-obras-da-dessal-do-ceara-e-autorizado/)
+- Ceará: O Ceará recebeu fósseis devolvidos pela Itália, destinados à pesquisa e à preservação no Cariri. [Governo do Ceará](https://www.sct.ce.gov.br/2026/04/06/ceara-recebe-fosseis-devolvidos-pela-italia-e-fortalece-pesquisa-cientifica-no-cariri/)
+- Maranhão: Os Lençóis Maranhenses foram reconhecidos como Patrimônio Mundial Natural. [Governo do Maranhão](https://turismo.ma.gov.br/noticias/unesco-reconhece-lencois-maranhenses-como-patrimonio-mundial-natural)
+- Maranhão: O Complexo Cultural do Bumba-meu-boi do Maranhão recebeu certificado de Patrimônio Cultural Imaterial da Humanidade. [Iphan](https://www.gov.br/iphan/pt-br/assuntos/noticias/complexo-cultural-bumba-meu-boi-do-maranhao-recebe-certificado-de-patrimonio-cultural-imaterial-da-humanidade)
+- Piauí: Foi sancionada a criação da Rota Turística da Serra da Capivara. [Câmara dos Deputados](https://www.camara.leg.br/noticias/1276306-LEI-QUE-CRIA-ROTA-TURISTICA-DA-SERRA-DA-CAPIVARA-E-SANCIONADA)
+- Piauí: A Secretaria do Turismo do Piauí divulgou um marco de visitação do Museu da Natureza. [Setur Piauí](https://turismo.pi.gov.br/museu-da-natureza-alcanca-marca-de-180-mil-visitantes-na-serra-da-capivara/)
+- Paraíba: Campina Grande divulgou uma ação de inclusão e acessibilidade ligada ao artesanato no São João. [Prefeitura de Campina Grande](https://campinagrande.pb.gov.br/campina-feita-a-mao-reforca-inclusao-e-acessibilidade-com-desfile-de-pcds-nesta-quarta-feira-no-maior-sao-joao-do-mundo/)
+- Paraíba: A Sudene divulgou um projeto audiovisual sobre a caprinocultura sertaneja na Paraíba. [Sudene](https://www.gov.br/sudene/pt-br/assuntos/noticias/sudene-apresentara-projetos-de-inovacao-cultural-durante-o-recnplay)
+- Rio Grande do Norte: O MPF abriu apuração sobre medidas de proteção à fauna marinha na Via Costeira de Natal. [Ministério Público Federal](https://www.mpf.mp.br/o-mpf/unidades/pr-rn/noticias/mpf-apura-medidas-para-proteger-fauna-marinha-na-via-costeira-de-natal-rn)
+- Rio Grande do Norte: O MEC noticiou a formação e a pesquisa em energia eólica no IFRN. [Ministério da Educação](https://portal.mec.gov.br/todas-as-noticias-consulta-teste/12-acoes-programas-e-projetos-637152388/78651-ifrn-investe-em-formacao-e-pesquisa-em-energia-eolica)
+- Alagoas: Maceió discutiu a valorização e a indicação geográfica do bordado filé no entorno das lagoas. [Prefeitura de Maceió](https://maceio.al.gov.br/noticias/fmac/cultura-e-turismo-discutem-registro-de-indicacao-geografica-do-bordado-de-file)
+- Alagoas: A Prefeitura de Maceió divulgou atualização do mapa de risco e medidas de realocação relacionadas ao afundamento do solo. [Prefeitura de Maceió](https://maceio.al.gov.br/noticias/defesacivil/prefeitura-de-maceio-atualiza-mapa-de-risco-e-justica-federal-inclui-bom-parto-em-realocacao)
+- Sergipe: Sergipe anunciou uma feira de agricultura familiar e economia solidária com expositores de vários territórios. [Governo de Sergipe](https://www.se.gov.br/agencia/secom/noticia/feira_sergipana_da_agricultura_familiar_e_economia_solidaria_inicia_nesta_quinta_feira)
+- Sergipe: O BNDES anunciou apoio à requalificação de espaços culturais, à acessibilidade e à criação de memoriais em Sergipe. [BNDES](https://agenciadenoticias.bndes.gov.br/noticia/BNDES-aprova-R%24-1055-milhoes-para-equipamentos-culturais-e-economia-criativa-em-Sergipe/)
+- [TSE: totalização de 2022](https://www.tse.jus.br/comunicacao/noticias/2022/Outubro/100-das-secoes-totalizadas-confira-como-ficou-o-quadro-eleitoral-apos-o-2o-turno), referência histórica; nenhum resultado real futuro é reproduzido ou previsto.
+
 ## Como rodar
 
 O jogo inteiro está em `index.html`. Basta abrir o arquivo no navegador. Não precisa instalar nada.
@@ -29,6 +69,8 @@ Combine com quem mais estiver mexendo quem cuida de qual parte, para evitar conf
 | Cursos e empregos | `const CURSOS=`, `const JOBS=` |
 | Eventos gerais, de classe e de cor ou raça | `const EV=` |
 | Eventos de cada região | `const RE=` |
+| Expansão do Nordeste | `const EVENTOS_NORDESTE=` |
+| Eventos e vínculos da vida social | `const HISTORIAS_SOCIAIS=`, `function RELS` |
 | O que acontece a cada ano | `function ageUp` |
 | Dinheiro e despesas | `function finance` |
 | Desenho do personagem | `function avatar` |

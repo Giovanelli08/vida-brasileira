@@ -32,7 +32,7 @@ function jogo(saved) {
       executarAcao,executarRelacao,atualizarCaixa,assumirCargo,sairEmprego,remuneracaoCent,
       adquirirBem,venderBem,patrimonio,atualizarBens,criarDivida,M,ganho,ofertaPromocao,
       oferecerPromocao,vagasCatalogo,requisitoVaga,entrevistar,prepararNPC,matricular,ageUp,PAT,previsao,
-      born,configurar:c=>Object.assign(C,c),openSheet,closeSheet};
+      born,configurar:c=>Object.assign(C,c),openSheet,closeSheet,RELS,renderRelacoes,anoSocial,idadeRomantica,escolherContato,listaRelacoes,eventoSocialAnual,EVENTOS_NORDESTE,elegivelNordeste,escolherNordeste,enfileirarNordeste,processarEleicao,modificadorFesta,pesoEventoNordeste,multiplicarEfeitoNordeste,aplicarDesfechoNordeste,alvoNordeste};
   }`);
   const math = Object.create(Math);
   math.random = () => 0.5;
@@ -48,6 +48,79 @@ function jogo(saved) {
   return { ...api, salvo: () => saved, botoes:()=>elements.get('mc').children,
     responder: i => elements.get('mc').children[i].onclick() };
 }
+
+function pessoa(j,extras={}){
+  return j.prepararNPC({n:'Pessoa de teste',g:'M',a:22,rel:80,confianca:75,romance:65,cor:'Parda',vivo:true,...extras},'Conhecido(a)');
+}
+function interagir(j,n,tipo){
+  const x=j.listaRelacoes().find(x=>x.p===n);
+  assert.ok(x,'a pessoa deve aparecer na lista');
+  const i=x.b.findIndex(b=>b[2]===tipo);
+  assert.notEqual(i,-1,'ação '+tipo+' deve existir');
+  return j.executarRelacao(n.id,i);
+}
+test('perfil individual e contato selecionado sem custo ao cancelar',()=>{
+  const j=jogo(),p=j.personagem();
+  j.openSheet('r');assert.match(j.renderRelacoes(),/Vida amorosa/);
+  assert.equal(j.executarAcao('amor'),true);
+  const ids=p.oportunidades.amor.map(n=>n.id).join(',');
+  j.responder(3);assert.equal(p.tempo.gastoAno,0);
+  j.executarAcao('amor');assert.equal(p.oportunidades.amor.map(n=>n.id).join(','),ids);
+  const idx=p.oportunidades.amor.findIndex(n=>n.status==='Solteiro(a)');
+  if(idx>=0){j.responder(idx);assert.equal(p.conhecidos.length,1);assert.equal(p.par,null);assert.equal(p.tempo.gastoAno,1)}
+  else j.responder(3);
+});
+test('não há novo romance entre faixas adulta e adolescente',()=>{
+  const j=jogo(),p=j.personagem();p.age=16;
+  assert.equal(j.idadeRomantica(pessoa(j,{a:18})),false);
+  assert.equal(j.idadeRomantica(pessoa(j,{a:15})),true);
+  j.executarAcao('amor');assert.ok(p.oportunidades.amor.every(n=>n.a>=15&&n.a<=17));j.responder(3);
+  p.age=18;assert.equal(j.idadeRomantica(pessoa(j,{a:17})),false);
+});
+test('namoro, noivado, celebração e divórcio preservam o mesmo NPC',()=>{
+  const j=jogo(),p=j.personagem(),n=pessoa(j);p.conhecidos.push(n);j.M(10000);
+  p.seed=1;assert.equal(interagir(j,n,'namoro'),true);assert.equal(p.par,n);assert.equal(p.conhecidos.length,0);
+  j.proximoDia();p.seed=1;assert.equal(interagir(j,n,'noivado'),true);
+  const antes=p.tempo.gastoAno;j.responder(1);assert.equal(p.tempo.gastoAno,antes);assert.equal(n.noivo,false);
+  assert.equal(interagir(j,n,'noivado'),true);j.responder(0);assert.equal(n.noivo,true);
+  j.proximoDia();assert.equal(interagir(j,n,'casamento'),true);j.responder(0);assert.equal(n.cas,1);assert.equal(p.m,9500);
+  j.proximoDia();assert.equal(interagir(j,n,'terminar'),true);j.responder(0);assert.equal(p.par,null);assert.equal(p.exRelacoes[0],n);assert.equal(p.m,4750);assert.equal(n.exCasado,true);
+  assert.ok(n.historico.some(e=>e.tipo==='Casamento'));assert.ok(n.historico.some(e=>e.tipo==='Divórcio'));
+});
+test('presentes cancelados não gastam nem dinheiro nem ponto',()=>{
+  const j=jogo(),p=j.personagem(),n=pessoa(j);p.amigos.push(n);j.M(100);
+  assert.equal(interagir(j,n,'presente'),true);assert.equal(j.botoes()[2].disabled,true);j.responder(3);
+  assert.equal(p.m,100);assert.equal(p.tempo.gastoAno,0);
+  interagir(j,n,'presente');j.responder(1);assert.equal(p.m,65);assert.equal(p.tempo.gastoAno,1);assert.equal(interagir(j,n,'conviver'),false);
+});
+test('conflitos e pedidos de desculpa têm efeito duradouro',()=>{
+  const j=jogo(),p=j.personagem(),n=pessoa(j);p.amigos.push(n);
+  interagir(j,n,'discussao');j.responder(1);assert.equal(n.conflito,true);assert.equal(n.rel,65);
+  j.proximoDia();p.seed=1;interagir(j,n,'desculpa');assert.equal(n.conflito,false);assert.ok(n.rel>65);
+});
+test('planejamento familiar inicia agora e cria criança na virada seguinte',()=>{
+  const j=jogo(),p=j.personagem(),n=pessoa(j);p.par=n;n.vinculo='Namoro';n.status='Em relacionamento';p.seed=1;
+  interagir(j,n,'filho');j.responder(0);assert.equal(p.fil.length,0);assert.ok(p.planoFamilia);
+  j.proximoDia();assert.equal(interagir(j,n,'filho'),false);
+  j.ageUp();assert.equal(p.fil.length,1);assert.equal(p.fil[0].a,0);assert.equal(p.fil[0].parentId,n.id);assert.equal(p.planoFamilia,null);
+});
+test('falecidos não recebem interações e cadastro mantém memória',()=>{
+  const j=jogo(),p=j.personagem(),n=pessoa(j,{vivo:false});p.exRelacoes.push(n);
+  const x=j.RELS().ex[0];assert.equal(x.b.length,0);assert.equal(j.executarRelacao(n.id,0),false);assert.match(j.renderRelacoes(),/Memorial/);
+  j.carregar(JSON.parse(JSON.stringify(p)));assert.equal(j.personagem().exRelacoes[0].id,n.id);
+});
+test('acontecimentos sociais têm resultados positivo, neutro e negativo',()=>{
+  for(const [seed,esperado] of [[1,50],[2,55],[3,44]]){
+    const j=jogo(),p=j.personagem(),n=pessoa(j,{rel:50,confianca:50});p.amigos.push(n);p.seed=seed;
+    j.eventoSocialAnual();assert.equal(n.rel,esperado);assert.equal(n.historico.length,1);assert.equal(p.tempo.gastoAno,0);
+  }
+});
+test('melhor amizade e reconciliação preservam o identificador',()=>{
+  const j=jogo(),p=j.personagem(),n=pessoa(j);p.amigos.push(n);
+  interagir(j,n,'melhorAmigo');assert.equal(n.melhorAmigo,true);
+  j.proximoDia();interagir(j,n,'afastar');j.responder(0);assert.equal(p.afastados[0],n);assert.equal(p.amigos.length,0);
+  j.proximoDia();interagir(j,n,'amizade');assert.equal(p.amigos[0],n);assert.equal(p.afastados.length,0);
+});
 
 test('viagem e consulta esgotam o dia; virar o dia conserva o gasto anual', () => {
   const j = jogo();
@@ -290,6 +363,7 @@ test('amizades têm confiança, contato, limite diário e perda por falta de con
   assert.equal(j.executarRelacao('a1',0),false);
   assert.equal(JSON.stringify(p),antes);
   assert.equal(amigo.rel,60);
+  p.seed=1; // A terceira extração evita um acontecimento social neste teste de desgaste.
   j.ageUp();
   assert.equal(amigo.rel,60);
   assert.equal(distante.rel,46);
@@ -360,5 +434,118 @@ test('nascimento, menus e viradas reais em todas as regiões',()=>{
       assert.ok(Object.values(p.s).every(v=>v>=0&&v<=100));
     }
     assert.ok(p.age>=20,'personagem não atravessou a juventude');
+  }
+});
+
+function baseNE(j,uf='Bahia',cid='Salvador',age=20){
+  const p=j.personagem();p.reg='NE';p.uf=uf;p.cid=cid;p.age=age;p.log=[{a:age,l:[]}];return p;
+}
+test('Nordeste: 105 fichas com IDs únicos, 9 UFs e três saídas de sinais corretos',()=>{
+  const j=jogo(),e=j.EVENTOS_NORDESTE;
+  assert.equal(e.length,105);assert.equal(new Set(e.map(n=>n.id)).size,105);
+  assert.equal(new Set(e.filter(n=>n.uf!=='NE').map(n=>n.uf)).size,9);
+  assert.equal(e.filter(n=>n.eleitoral).length,3);
+  for(const n of e){
+    assert.deepEqual(Array.from(n.opcoes,o=>o.tipo),['positivo','negativo','neutro']);
+    assert.ok(Object.values(n.opcoes[0].efeitos).length&&Object.values(n.opcoes[0].efeitos).every(x=>x>0));
+    assert.ok(Object.values(n.opcoes[1].efeitos).length&&Object.values(n.opcoes[1].efeitos).every(x=>x<0));
+    assert.equal(Object.keys(n.opcoes[2].efeitos).length,0);
+    assert.ok(n.opcoes.every(o=>o.acao&&o.resultado));
+  }
+});
+test('Nordeste: filtro de localidade, idade, vínculo e repetição',()=>{
+  const j=jogo(),p=baseNE(j),e=id=>j.EVENTOS_NORDESTE.find(n=>n.id===id);
+  assert.equal(j.elegivelNordeste(e('BA-01')),true);
+  assert.equal(j.elegivelNordeste(e('PE-01')),false);
+  assert.equal(j.elegivelNordeste(e('BA-02')),false);
+  p.cid='interior de Bahia';assert.equal(j.elegivelNordeste(e('BA-03')),false);
+  p.fac={c:'Computação'};assert.equal(j.elegivelNordeste(e('BA-03')),true);
+  p.eventosNordeste['BA-03']=2026+p.age-3;assert.equal(j.elegivelNordeste(e('BA-03')),false);
+  p.eventosNordeste['BA-03']--;assert.equal(j.elegivelNordeste(e('BA-03')),true);
+  p.cid='Salvador';assert.equal(j.elegivelNordeste(e('BA-NOT-02')),false);
+  const mae=pessoa(j,{g:'F',papel:'Mãe',a:40});p.pais.push(mae);assert.equal(j.elegivelNordeste(e('BA-NOT-02')),true);
+  p.age=3;assert.equal(j.elegivelNordeste(e('BA-01')),false);
+});
+test('Nordeste: multiplicadores ocultos, pesos e proteção do neutro',()=>{
+  const j=jogo(),p=baseNE(j),e=j.EVENTOS_NORDESTE.find(n=>n.id==='BA-01');
+  p.eleicoes[2026+p.age]='esquerda';
+  assert.equal(j.multiplicarEfeitoNordeste(6,'positivo','fel',e),11);
+  assert.equal(j.pesoEventoNordeste(e),6);
+  assert.equal(j.multiplicarEfeitoNordeste(6,'positivo','tecnica',e),8);
+  assert.equal(j.multiplicarEfeitoNordeste(-4,'negativo','fel',e),-5);
+  assert.equal(j.multiplicarEfeitoNordeste(999,'neutro','fel',e),0);
+  p.uf='Pernambuco';p.cid='Recife';assert.equal(j.multiplicarEfeitoNordeste(6,'positivo','rel',e),9);assert.equal(j.pesoEventoNordeste(e),4);
+  p.age++;assert.equal(j.multiplicarEfeitoNordeste(6,'positivo','fel',e),8);
+  p.reg='SE';assert.equal(j.pesoEventoNordeste(e),2);
+});
+test('eleições simuladas: Bahia recebe duas cenas; demais UFs uma e outros resultados nenhuma',()=>{
+  for(const [uf,cid,total,resultado] of [['Bahia','Salvador',2,'esquerda'],['Pernambuco','Recife',1,'esquerda'],['Ceará','Fortaleza',0,'outra']]){
+    const j=jogo(),p=baseNE(j,uf,cid);p.age=8;p.log=[{a:8,l:[]}];
+    assert.equal(j.processarEleicao(resultado),true);assert.equal(j.Q.length,total);
+    assert.equal(j.processarEleicao(resultado),false);
+    for(const q of j.Q)assert.equal(q.ch.length,3);
+    while(j.Q.length)j.responder(0);
+    assert.equal(j.processarEleicao(resultado),false);
+    assert.equal(Object.keys(p.eventosNordeste).length,total);
+    p.age++;assert.equal(j.modificadorFesta(j.EVENTOS_NORDESTE[0]),1);
+  }
+});
+test('Nordeste: opção neutra não cria NPC nem afeta atributos, saldo ou agenda',()=>{
+  const j=jogo(),p=baseNE(j);
+  p.tempo.gastoAno=12;p.tempo.gastoDia=3;
+  const e=j.EVENTOS_NORDESTE.find(n=>n.id==='BA-01');
+  assert.equal(j.enfileirarNordeste(e),true);
+  const escolha=j.Q[0].ch.findIndex(b=>b[0]===e.opcoes[2].acao);
+  assert.ok(escolha>=0);
+  const antes=JSON.stringify({s:p.s,m:p.m,tempo:p.tempo,conhecidos:p.conhecidos,habilidades:p.habilidades});
+  j.responder(escolha);
+  assert.equal(JSON.stringify({s:p.s,m:p.m,tempo:p.tempo,conhecidos:p.conhecidos,habilidades:p.habilidades}),antes);
+  assert.equal(j.enfileirarNordeste(e),false);
+});
+test('Nordeste: desfechos alteram apenas os alvos declarados e mostram deltas reais',()=>{
+  const j=jogo(),p=baseNE(j);p.s.fel=50;p.eleicoes[2026+p.age]='esquerda';
+  const e=j.EVENTOS_NORDESTE.find(n=>n.id==='BA-01'),alvo=j.alvoNordeste(e);
+  const r=j.aplicarDesfechoNordeste(e,e.opcoes[0],alvo);
+  assert.equal(p.s.fel,61);assert.equal(p.conhecidos.length,1);
+  assert.equal(p.conhecidos[0].rel,57);assert.match(r[0],/Felicidade \+11/);
+  const saldo=p.caixaCent,tempo=p.tempo.gastoAno;
+  j.aplicarDesfechoNordeste(e,e.opcoes[1],alvo);
+  assert.equal(p.s.fel,56);assert.equal(p.caixaCent,saldo);assert.equal(p.tempo.gastoAno,tempo);
+});
+test('Nordeste: candidatos acessíveis em cada UF urbana e interiorana',()=>{
+  const ufs=[['Bahia','Salvador'],['Pernambuco','Recife'],['Ceará','Fortaleza'],['Maranhão','São Luís'],['Paraíba','João Pessoa'],['Rio Grande do Norte','Natal'],['Alagoas','Maceió'],['Sergipe','Aracaju'],['Piauí','Teresina']];
+  for(const [uf,cap] of ufs){
+    for(const cid of [cap,'interior de '+uf]){
+      const j=jogo(),p=baseNE(j,uf,cid,32);
+      const n=pessoa(j);p.amigos.push(n);p.pais.push(pessoa(j,{papel:'Mãe',a:62}));
+      const candidatos=j.EVENTOS_NORDESTE.filter(e=>j.elegivelNordeste(e));
+      assert.ok(candidatos.length>0,uf+' '+cid);
+      const esperado={Bahia:'BA',Pernambuco:'PE','Ceará':'CE','Maranhão':'MA','Paraíba':'PB','Rio Grande do Norte':'RN',Alagoas:'AL',Sergipe:'SE','Piauí':'PI'}[uf];
+      for(const e of candidatos)assert.ok(e.uf==='NE'||e.uf===esperado);
+      assert.ok(candidatos.every(e=>e.opcoes.length===3));
+    }
+  }
+});
+
+test('todas as 105 fichas podem entrar na fila e seus três desfechos são executáveis',()=>{
+  const ufs={BA:['Bahia','Salvador'],PE:['Pernambuco','Recife'],CE:['Ceará','Fortaleza'],MA:['Maranhão','São Luís'],PI:['Piauí','Teresina'],PB:['Paraíba','João Pessoa'],RN:['Rio Grande do Norte','Natal'],AL:['Alagoas','Maceió'],SE:['Sergipe','Aracaju'],NE:['Pernambuco','Recife']};
+  const ids=jogo().EVENTOS_NORDESTE.map(e=>e.id);
+  for(const id of ids){
+    for(const tipo of ['positivo','negativo','neutro']){
+      const j=jogo(),e=j.EVENTOS_NORDESTE.find(x=>x.id===id),[uf,cap]=ufs[e.uf];
+      const p=baseNE(j,uf,e.local==='interior'?'interior de '+uf:cap,Math.min(30,e.idade[1]));
+      p.sch='pública';p.job={n:'Cargo de teste',sal:1000};p.s.fel=50;p.s.int=50;
+      p.pais.push(pessoa(j,{papel:'Mãe',g:'F',a:55}));
+      p.amigos.push(pessoa(j,{n:'Amizade',a:p.age}));
+      p.fil.push(pessoa(j,{n:'Criança',a:8}));
+      p.par=pessoa(j,{n:'Par',a:p.age});
+      if(e.eleitoral)p.eleicoes[2026+p.age]='esquerda';
+      assert.equal(j.enfileirarNordeste(e,e.eleitoral),true,id);
+      const opcao=e.opcoes.find(o=>o.tipo===tipo),idx=j.Q[0].ch.findIndex(o=>o[0]===opcao.acao);
+      assert.ok(idx>=0,id+' '+tipo);
+      j.responder(idx);assert.equal(j.Q.length,0,id);
+      assert.ok(Object.values(p.s).every(v=>v>=0&&v<=100),id);
+      assert.equal(p.tempo.gastoAno,0,id);assert.equal(p.m,0,id);
+    }
   }
 });

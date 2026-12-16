@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira</title>
+<title>Vida Brasileira — 0.3</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -130,6 +130,11 @@ input,select{font:16px Inter,system-ui;min-height:46px;padding:0 12px;border-rad
 @media(max-width:860px){#start{grid-template-columns:minmax(0,1fr)}.prev{position:static}}
 @media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{flex-wrap:wrap}.db i{width:46px;height:46px}.db.age i{width:70px;height:70px}}
 @media(prefers-reduced-motion:reduce){.sheet,.st .tr div{transition:none}}
+.relcard{display:grid;grid-template-columns:48px minmax(0,1fr) 16px;align-items:center;gap:12px;width:100%;text-align:left;background:var(--soft);border:1px solid transparent;border-radius:14px;color:var(--ink);padding:12px;margin-bottom:6px}
+.relcard:hover,.relcard:focus-visible{border-color:var(--pk)}.relcard>.av{width:48px;height:48px}.relname{min-width:0;display:block}.relname strong{font-size:15px;display:block;overflow-wrap:anywhere}.relname>small{font-size:12px;color:var(--mu);display:block;margin:3px 0 7px}.relchev{font-size:26px;color:var(--mu)}
+.relstat{display:grid;grid-template-columns:1fr auto;gap:3px;font-size:12px;color:var(--mu);text-align:left}.relstat b{color:inherit;font-size:12px}.relstat .minitrack{grid-column:1/-1;margin:0;height:5px}
+.relsummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--soft);padding:14px 8px;border-radius:14px;text-align:center}.relsummary b,.relsummary small{display:block}.relsummary b{font-size:22px}.relsummary small{font-size:11px;color:var(--mu)}
+.relhero{display:flex;align-items:center;gap:15px;background:var(--soft);border-radius:16px;padding:16px}.relhero .av{width:76px;height:76px;flex-shrink:0}.relhero h3{margin:0;font-size:20px;line-height:1.15;overflow-wrap:anywhere}.relhero p{margin:5px 0}.relhero small,.relmuted{color:var(--mu);font-size:13px}.relmetrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 4px}.relmetrics .relstat .minitrack{height:8px}.relactions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.relactions .act{width:100%;min-width:0;overflow-wrap:anywhere;margin:0}.relback{font-weight:700}
 </style>
 </head>
 <body>
@@ -227,7 +232,7 @@ const JOBS=[
 const ED=['Sem escolaridade','Ensino fundamental','Ensino médio','Ensino superior'];
 const TITULOS=['hexa','hepta','octa','enea','deca'];
 
-let P=null,sheet=null;
+let P=null,sheet=null,relPerfil=null;
 const cent=v=>Math.round(v*100);
 const reais=v=>v/100;
 const ganho=(v,d)=>cl(v+(d>0&&v>=75?Math.max(1,Math.floor(d/2)):d));
@@ -353,31 +358,136 @@ function matricular(c,pay){
   P.fac={c,y:0,pay,anoInicio:year(),resultado:0};
   registrarEducacao(c,'Matrícula');
 }
-function prepararNPC(npc,vinculo){
-  npc.id??=novoId('npc');
+// ---------- vida social ----------
+const PERFIS_SOCIAIS=['Carinhoso(a)','Tranquilo(a)','Reservado(a)','Brincalhão(ona)','Ambicioso(a)','Cabeça-dura','Extrovertido(a)'];
+const INTERESSES_SOCIAIS=['Futebol','Música','Cinema','Tecnologia','Livros','Culinária','Viagens','Jogos','Arte','Dança','Natureza','Esportes'];
+function prepararDadosNPC(npc,vinculo,id){
+  npc.id??=id();
   npc.vinculo=vinculo;
-  npc.confianca??=Math.round(npc.rel*.75);
-  npc.contato??=null;
-  npc.disponivel??=true;
-  npc.historico??=[];
+  npc.rel=cl(npc.rel??50);npc.confianca??=Math.round(npc.rel*.75);
+  npc.contato??=null;npc.disponivel??=true;npc.historico??=[];
+  npc.vivo??=true;npc.saude??=cl(95-Math.max(0,npc.a-40));
+  const h=[...String(npc.id)+String(npc.n)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);
+  npc.personalidade??=PERFIS_SOCIAIS[h%PERFIS_SOCIAIS.length];
+  npc.interesses??=[INTERESSES_SOCIAIS[h%12],INTERESSES_SOCIAIS[(h%12+5)%12]];
+  npc.aparencia??=35+h%61;
+  npc.origem??='Brasil';npc.status??='Solteiro(a)';
+  npc.conflito??=false;npc.romance??=0;
+  npc.nasc??=null;
   return npc;
 }
-function convivio(npc,delta=5){
-  npc.rel=ganho(npc.rel,delta);
-  npc.confianca=ganho(npc.confianca,2);
+function prepararNPC(npc,vinculo){return prepararDadosNPC(npc,vinculo,()=>novoId('npc'))}
+function registrarRelacao(npc,tipo){
   npc.contato={ano:year(),dia:P.tempo.dia};
-  npc.historico.push({ano:year(),dia:P.tempo.dia,tipo:'Convivência'});
-  S('fel',3);
+  npc.historico.push({ano:year(),dia:P.tempo.dia,tipo});
+  if(npc.historico.length>60)npc.historico.shift();
+}
+function efeitoRel(npc,tipo,afin,conf=0,fel=0,rom=0){
+  npc.rel=ganho(npc.rel,afin);npc.confianca=ganho(npc.confianca,conf);
+  npc.romance=ganho(npc.romance,rom);S('fel',fel);
+  registrarRelacao(npc,tipo);
+}
+function convivio(npc,delta=5){
+  efeitoRel(npc,'Convivência',delta,2,3);
   return `Você passou tempo com ${npc.n}. Afinidade ${npc.rel}% · confiança ${npc.confianca}%.`;
 }
+function npcFamilia(g,idade,papel,nome){
+  const npc=prepararNPC({...person(g,idade,P.cls),n:nome||randName(g,P.reg),papel,rel:rnd(65,95)},papel);
+  npc.nasc=year()-idade;npc.origem=P.uf;
+  if(idade<4)npc.prof='Primeira infância';else if(idade<18)npc.prof='Estudante';
+  return npc;
+}
+function iniciarFamilia(){
+  const sob=P.nome.split(' ').pop();
+  for(const p of P.pais){
+    const lado=p.papel==='Mãe'?'materno':'paterno';
+    for(const g of ['F','M']){
+      const papel=(g==='F'?'Avó':'Avô')+' '+lado;
+      P.familia.push(npcFamilia(g,p.a+rnd(19,36),papel,pick(NM[g])+' '+sob));
+    }
+  }
+  if(chance(.55)){
+    const g=pick(['F','M']),idade=rnd(1,8);
+    P.familia.push(npcFamilia(g,idade,g==='F'?'Irmã':'Irmão',pick(NM[g])+' '+sob));
+  }
+}
+function pessoasSociais(){return [...P.pais,...P.familia,...P.fil,...P.netos,...P.amigos,...P.colegas,...P.conhecidos,...P.exRelacoes,...P.afastados,...(P.par?[P.par]:[])]}
 function virarRelacao(npc,anoAnterior){
+  if(npc.vivo===false)return;
   npc.a++;
   if(npc.contato?.ano!==anoAnterior){
-    const perda=npc.vinculo==='Amizade'?4:2;
+    const perda=npc.vinculo==='Amizade'?4:npc.vinculo==='Conhecido(a)'?5:2;
     npc.rel=cl(npc.rel-perda);
-    log(`Sem convivência no ano anterior: afinidade com ${npc.n} −${perda}.`);
+    if(npc.vinculo!=='Ex'&&npc.vinculo!=='Afastado(a)'&&npc.rel>=5)log(`Sem convivência no ano anterior: afinidade com ${npc.n} −${perda}.`);
   }
-  npc.disponivel=chance(.9);
+  npc.disponivel=chance(.94);
+  if(npc.a>=4&&npc.a<18&&npc.prof==='Primeira infância')npc.prof='Estudante';
+  if(npc.a===18&&npc.prof==='Estudante')npc.prof=pick(CLS[P.cls].par);
+  if(npc.a>=55)npc.saude=cl(npc.saude-rnd(0,3));
+  if(npc.a>=75)npc.saude=cl(npc.saude-rnd(1,5));
+}
+function separarPar(npc,motivo){
+  if(P.par!==npc)return '';
+  if(npc.cas&&P.m>0)M(-P.m/2,'Divisão simulada de caixa na separação');
+  npc.exCasado=!!npc.cas;npc.cas=0;npc.noivo=false;npc.vinculo='Ex';npc.status='Solteiro(a)';
+  npc.romance=cl(npc.romance-30);npc.rel=cl(npc.rel-12);
+  registrarRelacao(npc,motivo);P.exRelacoes.push(npc);P.par=null;
+  S('fel',-8);return `Você e ${npc.n} se separaram.`;
+}
+function anoSocial(anterior){
+  for(const npc of [...new Map(pessoasSociais().map(n=>[n.id,n])).values()]){
+    if(!npc.vivo)continue;
+    virarRelacao(npc,anterior);
+    if(npc.a>=62&&chance(cl((npc.a-60)*1.1+(60-npc.saude)*.2,1,75)/100)){
+      npc.vivo=false;npc.disponivel=false;npc.falecimento=year();
+      registrarRelacao(npc,'Falecimento');
+      if(P.par===npc){npc.vinculo='Companheiro(a) falecido(a)';P.afastados.push(npc);P.par=null}
+      S('fel',npc.rel>=50?-15:-5);log(`${npc.n} faleceu aos ${npc.a} anos.`,B);
+    }
+  }
+  if(P.par&&P.par.rel<15&&chance(.5))log(separarPar(P.par,'Término por desgaste'),B);
+  if(P.age<=10&&P.familia.filter(n=>n.papel==='Irmão'||n.papel==='Irmã').length<3&&P.pais[0]?.vivo&&P.pais[0].a<42&&chance(.12)){
+    const g=pick(['F','M']),n=npcFamilia(g,0,g==='F'?'Irmã':'Irmão',pick(NM[g])+' '+P.nome.split(' ').pop());
+    P.familia.push(n);log(`Nasceu ${n.n}, seu novo irmão ou irmã!`,G);S('fel',4);
+  }
+  for(const f of P.fil){
+    if(f.vivo&&f.a>=23&&f.a<=40&&!P.netos.some(n=>n.parentId===f.id)&&chance(.10)){
+      const g=pick(['M','F']),n=npcFamilia(g,0,g==='F'?'Neta':'Neto',pick(NM[g])+' '+P.nome.split(' ').pop());
+      n.parentId=f.id;P.netos.push(n);log(`${f.n} teve uma criança: ${n.n}. Você ganhou um neto ou neta!`,G);S('fel',8);
+    }
+  }
+  if(P.planoFamilia&&P.planoFamilia.ano<=year()){
+    const plano=P.planoFamilia;P.planoFamilia=null;
+    const g=pick(['M','F']),f=npcFamilia(g,plano.tipo==='Adoção'?rnd(0,5):0,g==='F'?'Filha':'Filho',pick(NM[g])+' '+P.nome.split(' ').pop());
+    f.parentId=plano.parId||null;f.adotado=plano.tipo==='Adoção';P.fil.push(f);
+    S('fel',12);log(`${f.adotado?'A família acolheu':'Nasceu'} ${f.n}! Uma nova fase começou.`,G);
+  }
+  P.oportunidades={};
+  if(P.age>=5&&chance(.45))eventoSocialAnual();
+}
+// Pequenos acontecimentos da vida: cada tema pode terminar bem, mal ou sem mudanças.
+const HISTORIAS_SOCIAIS=[
+  {g:'fam',t:'Almoço de domingo',p:'O almoço de família com {n} rendeu risadas e marmita para a semana.',z:'Você e {n} almoçaram em família. O assunto foi o preço do mercado.',m:'Uma discussão na mesa com {n} deixou o almoço de domingo pesado.'},
+  {g:'fam',t:'Grupo da família',p:'{n} mandou uma mensagem de apoio no grupo da família.',z:'{n} mandou uma figurinha de bom dia pela centésima vez.',m:'Uma indireta no grupo da família virou confusão com {n}.'},
+  {g:'fam',t:'Festa de aniversário',p:'{n} preparou uma surpresa simples, mas cheia de carinho.',z:'{n} apareceu na hora do bolo e foi embora cedo.',m:'{n} esqueceu uma data importante para você.'},
+  {g:'par',t:'Rotina do casal',p:'{n} preparou um jantar improvisado. Foi melhor que restaurante caro.',z:'Você e {n} ficaram no sofá assistindo televisão.',m:'As contas e a rotina renderam uma discussão com {n}.'},
+  {g:'par',t:'Planos para o futuro',p:'Você e {n} descobriram que sonham com coisas parecidas.',z:'Você e {n} conversaram sobre o futuro, sem decidir nada.',m:'Você e {n} perceberam que têm planos muito diferentes.'},
+  {g:'amigos',t:'Resenha de amigos',p:'{n} chamou você para uma resenha inesquecível.',z:'Você e {n} trocaram mensagens sobre o fim de semana.',m:'{n} furou um combinado e nem avisou.'},
+  {g:'amigos',t:'Amizade na dificuldade',p:'{n} ficou do seu lado quando você mais precisava.',z:'{n} perguntou como estava a vida e vocês conversaram um pouco.',m:'{n} minimizou um problema que era importante para você.'},
+  {g:'colegas',t:'Convivência',p:'{n} ajudou você com uma tarefa difícil.',z:'Você e {n} conversaram rapidamente durante o intervalo.',m:'Um mal-entendido com {n} virou assunto entre os colegas.'},
+  {g:'fil',t:'Tempo em família',p:'Você e {n} passaram uma tarde especial juntos.',z:'{n} contou como estava o dia, sem grandes novidades.',m:'A falta de tempo fez você e {n} se desentenderem.'},
+  {g:'fil',t:'Nova fase',p:'{n} compartilhou uma conquista e foi um orgulho só.',z:'{n} falou sobre os planos para os próximos meses.',m:'{n} ficou chateado(a) porque sentiu falta da sua atenção.'}
+];
+function eventoSocialAnual(){
+  const r=RELS(),possiveis=HISTORIAS_SOCIAIS.filter(e=>r[e.g]?.some(x=>x.p.vivo&&x.p.a>=5));
+  if(!possiveis.length)return;
+  const e=pick(possiveis),n=pick(r[e.g].filter(x=>x.p.vivo&&x.p.a>=5)).p;
+  const sorte=random(),boa=cl(40+(n.rel-50)*.55+(n.confianca-50)*.18-(n.conflito?15:0),15,75)/100;
+  const resultado=sorte<boa?'p':sorte<boa+.20?'z':'m';
+  if(resultado==='p')efeitoRel(n,e.t,5,3,4,e.g==='par'?4:0);
+  else if(resultado==='m'){efeitoRel(n,e.t,-6,-4,-4,e.g==='par'?-4:0);if(chance(.3))n.conflito=true}
+  else registrarRelacao(n,e.t+' · neutro');
+  log(e[resultado].replaceAll('{n}',n.n),resultado==='p'?G:resultado==='m'?B:'');
 }
 const A=(m,f)=>P.g==='F'?f:m;
 const o_a=()=>A('o','a');
@@ -479,7 +589,8 @@ function born(){
   P.pais=[{...person('F',ma,C.cls),papel:'Mãe'},{...person('M',ma+rnd(-2,6),C.cls),papel:'Pai'}];
   P.pais.forEach(p=>p.n=p.n.split(' ')[0]+' '+sob.split(' ').pop());
   if(C.cls===0&&chance(.35)){P.pais[1].vivo=false;P.pais[1].ausente=1}
-  migrate(P);newYear();
+  if(!P.pais[1].ausente)P.pais.forEach(p=>p.status='Em relacionamento');
+  migrate(P);iniciarFamilia();newYear();
   log(`${r.g}! Você nasceu ${C.cap?'em '+u[1]:'no interior de '+u[0]}, ${r.nome}, em ${ANO0}.`);
   log(`Sua mãe, ${P.pais[0].n}, trabalha como ${P.pais[0].prof}.`+(P.pais[1].ausente?' Seu pai não assumiu a paternidade.':` Seu pai, ${P.pais[1].n}, trabalha como ${P.pais[1].prof}.`));
   log(`Família de classe ${CLS[C.cls].n.toLowerCase()}. Em casa toca ${pick(r.mus)} e o cheiro é de ${pick(r.comida)}.`);
@@ -584,10 +695,230 @@ const RE={
   {a:[3,95],w:1,fx:()=>{S('fel',4);return'Festa da Uva: desfile, uva e suco de uva à vontade.'}}
  ]
 };
+
+/* Expansão Nordeste — histórias ficcionais, com referências históricas no README. */
+const UF_NE={Bahia:'BA',Pernambuco:'PE','Ceará':'CE','Maranhão':'MA','Piauí':'PI','Paraíba':'PB','Rio Grande do Norte':'RN',Alagoas:'AL',Sergipe:'SE'};
+const EVENTOS_NORDESTE=[
+  {"id":"NE-ELE-01","titulo":"A praça ganhou um coro","uf":"NE","local":"qualquer","idade":[5,110],"requisito":null,"alvo":"familiaOuComunidade","tema":"eleicao","peso":0,"intervalo":4,"celebracao":true,"eleitoral":true,"texto":"Ao sair o resultado, vizinhos levam música e mesas para a praça.","opcoes":[{"tipo":"positivo","acao":"Ajudar a organizar a roda","resultado":"Famílias dividem lanche e conversa.","efeitos":{"fel":6,"rel":3}},{"tipo":"negativo","acao":"Assumir que a rua pode ficar toda fechada","resultado":"Quem precisa passar reclama.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Acompanhar pela janela ou seguir o turno de trabalho","resultado":"A festa continua.","efeitos":{}}]},
+  {"id":"BA-ELE-01","titulo":"A noite da apuração","uf":"BA","local":"qualquer","idade":[5,110],"requisito":null,"alvo":"familiaOuComunidade","tema":"eleicao","peso":0,"intervalo":4,"celebracao":true,"eleitoral":true,"texto":"A notícia chega antes de a última leva de salgados ficar pronta. As mesas da rua já estão ocupadas.","opcoes":[{"tipo":"positivo","acao":"Juntar as mesas e abrir passagem","resultado":"Até quem chega tarde encontra lugar.","efeitos":{"fel":7,"rel":3}},{"tipo":"negativo","acao":"Puxar toda a festa para a porta de um comércio aberto","resultado":"A convivência azeda.","efeitos":{"rel":-4}},{"tipo":"neutro","acao":"Ver o movimento de casa","resultado":"A rua festeja até mais tarde.","efeitos":{}}]},
+  {"id":"BA-ELE-02","titulo":"Depois da última música","uf":"BA","local":"qualquer","idade":[5,110],"requisito":null,"alvo":"familiaOuComunidade","tema":"eleicao","peso":0,"intervalo":4,"celebracao":true,"eleitoral":true,"texto":"De manhã, aparecem cadeiras de três ruas diferentes e ninguém sabe de quem é a extensão.","opcoes":[{"tipo":"positivo","acao":"Ajudar na devolução e na limpeza","resultado":"Duas ruas combinam outro encontro.","efeitos":{"fel":6,"confianca":4}},{"tipo":"negativo","acao":"Deixar as caixas fechando a passagem","resultado":"Responsáveis pelo comércio precisam desviar tudo.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Ir direto para os compromissos","resultado":"Vizinhos terminam a arrumação.","efeitos":{}}]},
+  {"id":"BA-01","titulo":"Circuito improvisado","uf":"BA","local":"qualquer","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"celebracao","peso":2,"intervalo":4,"celebracao":true,"eleitoral":false,"texto":"A bateria de um bloco local perde a caixa de som antes da saída.","opcoes":[{"tipo":"positivo","acao":"Organizar um trajeto acústico","resultado":"Vizinhos puxam o coro.","efeitos":{"fel":6,"rel":4}},{"tipo":"negativo","acao":"Insistir num equipamento emprestado sem testar","resultado":"O desfile começa em silêncio.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Assistir de uma janela","resultado":"A rua vira palco.","efeitos":{}}]},
+  {"id":"BA-02","titulo":"Encomenda da Chapada","uf":"BA","local":"interior","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"trabalho","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma pousada pede mais compotas do que a feira costuma vender.","opcoes":[{"tipo":"positivo","acao":"Dividir a encomenda com outra banca","resultado":"Entrega completa.","efeitos":{"confianca":4}},{"tipo":"negativo","acao":"Prometer tudo sozinho","resultado":"Os pedidos atrasam.","efeitos":{"confianca":-4,"fel":-2}},{"tipo":"neutro","acao":"Vender o lote habitual","resultado":"A feira segue.","efeitos":{}}]},
+  {"id":"BA-03","titulo":"A turma do transporte","uf":"BA","local":"interior","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"estudo","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O micro-ônibus para as aulas técnicas sai antes do fim do turno.","opcoes":[{"tipo":"positivo","acao":"Propor um ajuste com a turma","resultado":"O horário encaixa.","efeitos":{"tecnica":5}},{"tipo":"negativo","acao":"Apostar numa carona que não aparece","resultado":"Perde a prática.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Aguardar a turma seguinte","resultado":"Matrícula segue aberta.","efeitos":{}}]},
+  {"id":"PE-01","titulo":"Som nas ladeiras","uf":"PE","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"celebracao","peso":2,"intervalo":4,"celebracao":true,"eleitoral":false,"texto":"O ensaio de frevo na região metropolitana do Recife ganha plateia antes da hora.","opcoes":[{"tipo":"positivo","acao":"Alternar ensaio e passagem de pedestres","resultado":"Moradores se aproximam.","efeitos":{"rel":5,"fel":3}},{"tipo":"negativo","acao":"Bloquear toda a passagem","resultado":"A vizinhança cancela o ensaio.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Assistir de longe","resultado":"A banda termina no horário.","efeitos":{}}]},
+  {"id":"PE-02","titulo":"O estágio do protótipo","uf":"PE","local":"capital","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"trabalho","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma equipe do Recife vai apresentar um aplicativo que ainda falha sem internet.","opcoes":[{"tipo":"positivo","acao":"Demonstrar a versão offline e admitir limites","resultado":"A iniciativa deu certo.","efeitos":{"software":5,"confianca":3}},{"tipo":"negativo","acao":"Prometer a função incompleta ao vivo","resultado":"Tela travada.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Ficar na documentação","resultado":"A apresentação acontece sem você.","efeitos":{}}]},
+  {"id":"PE-03","titulo":"A feira mudou de rua","uf":"PE","local":"interior","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"trabalho","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"A banca do interior perde fluxo depois de uma mudança de endereço.","opcoes":[{"tipo":"positivo","acao":"Organizar encomendas com outras bancas","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Assumir estoque maior antes de testar","resultado":"A situação não saiu como esperado.","efeitos":{"fel":-5}},{"tipo":"neutro","acao":"Manter a produção de sempre","resultado":"O movimento oscila.","efeitos":{}}]},
+  {"id":"CE-01","titulo":"Quintal virando cinema","uf":"CE","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"cotidiano","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O projetor da sessão comunitária em Fortaleza chega sem caixa de som.","opcoes":[{"tipo":"positivo","acao":"Montar uma sessão legendada","resultado":"A rua inteira acompanha.","efeitos":{"fel":6}},{"tipo":"negativo","acao":"Usar arquivos que ninguém testou","resultado":"O filme congela nos créditos iniciais.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Devolver o projetor","resultado":"A sessão fica para sábado.","efeitos":{}}]},
+  {"id":"CE-02","titulo":"O vento não marcou reunião","uf":"CE","local":"qualquer","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"trabalho","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma equipe de manutenção no litoral só tem uma janela curta para checar os sensores.","opcoes":[{"tipo":"positivo","acao":"Reorganizar a visita e revisar os dados","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":5}},{"tipo":"negativo","acao":"Concluir o relatório por palpite","resultado":"A equipe refaz a inspeção.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Ficar no plantão","resultado":"A próxima equipe assume.","efeitos":{}}]},
+  {"id":"CE-03","titulo":"Etiqueta trocada","uf":"CE","local":"interior","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"trabalho","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O pedido de artesanato da região sai com o endereço errado.","opcoes":[{"tipo":"positivo","acao":"Confirmar o destino com a cliente e corrigir a entrega","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Enviar mesmo assim","resultado":"Duas clientes recebem o pedido errado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Pedir mais um dia para conferir","resultado":"Prazo renegociado.","efeitos":{}}]},
+  {"id":"MA-01","titulo":"O refrão que ninguém sabia","uf":"MA","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"celebracao","peso":2,"intervalo":4,"celebracao":true,"eleitoral":false,"texto":"No ensaio de bumba meu boi em São Luís, falta alguém para puxar a resposta do coro.","opcoes":[{"tipo":"positivo","acao":"Ensinar o refrão antes de começar","resultado":"Todo mundo entra junto.","efeitos":{"fel":6,"rel":3}},{"tipo":"negativo","acao":"Começar sem combinar","resultado":"Metade canta outra versão.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Acompanhar nas palmas","resultado":"O ensaio segue.","efeitos":{}}]},
+  {"id":"MA-02","titulo":"A ponte de papelão","uf":"MA","local":"interior","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"estudo","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"No interior, a escola convida as turmas a construir uma maquete de ponte.","opcoes":[{"tipo":"positivo","acao":"Testar os apoios antes da exposição","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":6}},{"tipo":"negativo","acao":"Montar na véspera","resultado":"A ponte desaba quando chega o júri.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Visitar a mostra","resultado":"A turma entrega seu projeto.","efeitos":{}}]},
+  {"id":"MA-03","titulo":"O roteiro B","uf":"MA","local":"interior","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"cotidiano","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O grupo marca uma saída num destino turístico do interior, mas os horários não fecham.","opcoes":[{"tipo":"positivo","acao":"Rever o roteiro com a pessoa responsável e fazer um passeio mais curto","resultado":"A iniciativa deu certo.","efeitos":{"fel":5}},{"tipo":"negativo","acao":"Comprar o pacote antes de ler os horários","resultado":"Perde parte do dia.","efeitos":{"fel":-5}},{"tipo":"neutro","acao":"Adiar a saída","resultado":"Os planos ficam no grupo.","efeitos":{}}]},
+  {"id":"PI-01","titulo":"Sombra disputada","uf":"PI","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"cotidiano","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma feira de Teresina tem um único toldo para seis bancas.","opcoes":[{"tipo":"positivo","acao":"Dividir o espaço por turnos","resultado":"O público permanece.","efeitos":{"rel":4,"fel":3}},{"tipo":"negativo","acao":"Guardar todo o espaço para a própria banca","resultado":"Comerciantes reclamam.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Trabalhar no horário mais fresco","resultado":"Sem mudança nos vínculos.","efeitos":{}}]},
+  {"id":"PI-02","titulo":"A rádio do interior","uf":"PI","local":"interior","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"cotidiano","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O estúdio comunitário recebe uma mensagem de voz de nove minutos para um aviso de trinta segundos.","opcoes":[{"tipo":"positivo","acao":"Confirmar os dados e editar só o essencial","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Cortar o endereço junto com o silêncio","resultado":"O anúncio perde a função.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Passar o aviso completo no próximo programa","resultado":"Sem alteração.","efeitos":{}}]},
+  {"id":"PI-03","titulo":"A horta apertada","uf":"PI","local":"qualquer","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"estudo","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma horta escolar precisa reorganizar a água disponível para duas turmas.","opcoes":[{"tipo":"positivo","acao":"Combinar turnos e registrar o uso","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":5,"rel":2}},{"tipo":"negativo","acao":"Distribuir no improviso","resultado":"Um canteiro fica esquecido.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Deixar a escala para a próxima reunião","resultado":"Rotina mantida.","efeitos":{}}]},
+  {"id":"PB-01","titulo":"Quadrilha sem marcador","uf":"PB","local":"interior","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"celebracao","peso":2,"intervalo":4,"celebracao":true,"eleitoral":false,"texto":"No arraial do interior, a pessoa que chama os passos perde a voz.","opcoes":[{"tipo":"positivo","acao":"Dividir as chamadas com a turma","resultado":"A iniciativa deu certo.","efeitos":{"fel":6,"rel":3}},{"tipo":"negativo","acao":"Inventar passos sem aviso","resultado":"Duas filas seguem em direções opostas.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Aplaudir da barraquinha","resultado":"Ninguém muda a programação.","efeitos":{}}]},
+  {"id":"PB-02","titulo":"A última página do zine","uf":"PB","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"cotidiano","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma oficina em João Pessoa precisa fechar o zine antes que a gráfica desligue a máquina.","opcoes":[{"tipo":"positivo","acao":"Revisar com os autores e publicar uma tiragem menor","resultado":"A iniciativa deu certo.","efeitos":{"confianca":4,"fel":3}},{"tipo":"negativo","acao":"Mandar o arquivo errado","resultado":"A página de agradecimento sai duas vezes.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Deixar para a próxima tiragem","resultado":"Material preservado.","efeitos":{}}]},
+  {"id":"PB-03","titulo":"A feira e a estrada","uf":"PB","local":"interior","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"estudo","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma escola do interior vai levar projetos à capital e há menos espaço no ônibus que caixas.","opcoes":[{"tipo":"positivo","acao":"Desmontar as maquetes e dividir o espaço","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":5}},{"tipo":"negativo","acao":"Empilhar sem proteger","resultado":"O projeto chega amassado.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Mandar só o relatório","resultado":"A turma apresenta outro projeto.","efeitos":{}}]},
+  {"id":"RN-01","titulo":"O caiaque e a maré","uf":"RN","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"cotidiano","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O passeio de Natal muda de horário por orientação da equipe local.","opcoes":[{"tipo":"positivo","acao":"Aceitar a nova janela e aproveitar o roteiro curto","resultado":"A iniciativa deu certo.","efeitos":{"fel":6}},{"tipo":"negativo","acao":"Insistir no horário antigo e perder a reserva","resultado":"A situação não saiu como esperado.","efeitos":{"fel":-5}},{"tipo":"neutro","acao":"Remarcar para outra semana","resultado":"Sem efeito.","efeitos":{}}]},
+  {"id":"RN-02","titulo":"Peça de reposição","uf":"RN","local":"interior","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"trabalho","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma oficina no interior recebe uma peça parecida com a do catálogo, mas incompatível.","opcoes":[{"tipo":"positivo","acao":"Medir a peça e registrar a diferença","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":5,"confianca":3}},{"tipo":"negativo","acao":"Montar sem conferir","resultado":"A oficina perde uma tarde.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Separar a peça para devolução","resultado":"Serviço em espera.","efeitos":{}}]},
+  {"id":"RN-03","titulo":"O campeonato da praça","uf":"RN","local":"qualquer","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"cotidiano","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O time do bairro descobre que duas partidas foram marcadas na mesma quadra.","opcoes":[{"tipo":"positivo","acao":"Negociar rodadas mais curtas","resultado":"Todo mundo joga.","efeitos":{"fel":6,"rel":3}},{"tipo":"negativo","acao":"Ocupar a quadra antes da hora","resultado":"O torneio se desfaz.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Torcer sem disputar","resultado":"O outro jogo segue.","efeitos":{}}]},
+  {"id":"AL-01","titulo":"Pedido na Lagoa","uf":"AL","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"cotidiano","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma associação perto da Lagoa Mundaú precisa organizar uma encomenda de artesanato.","opcoes":[{"tipo":"positivo","acao":"Acertar prazo e crédito com as artesãs","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5,"atendimento":3}},{"tipo":"negativo","acao":"Anunciar entrega sem consultar quem faz","resultado":"O pedido é cancelado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Levar o catálogo e voltar em outra data","resultado":"Sem efeito.","efeitos":{}}]},
+  {"id":"AL-02","titulo":"A aula sem gelo","uf":"AL","local":"capital","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"estudo","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"A feira de ciências de Maceió fica sem gelo para uma demonstração.","opcoes":[{"tipo":"positivo","acao":"Trocar por um experimento que funcione à temperatura ambiente","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":5}},{"tipo":"negativo","acao":"Manter a demonstração como estava","resultado":"A montagem falha.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Ajudar na mesa ao lado","resultado":"Nada muda.","efeitos":{}}]},
+  {"id":"AL-03","titulo":"O palco cabe na praça?","uf":"AL","local":"interior","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"celebracao","peso":2,"intervalo":4,"celebracao":true,"eleitoral":false,"texto":"No interior, a caixa de som do sarau chega maior que a bancada.","opcoes":[{"tipo":"positivo","acao":"Montar um ponto menor e revezar leituras","resultado":"A iniciativa deu certo.","efeitos":{"fel":5,"rel":3}},{"tipo":"negativo","acao":"Aguardar um palco que não vem","resultado":"A primeira turma volta para casa.","efeitos":{"fel":-5}},{"tipo":"neutro","acao":"Somente assistir à leitura final","resultado":"Sem efeito.","efeitos":{}}]},
+  {"id":"SE-01","titulo":"O caderno da feira","uf":"SE","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"cotidiano","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um feirante de Aracaju perde a página das encomendas.","opcoes":[{"tipo":"positivo","acao":"Reconstituir a lista com clientes e organizar um registro simples","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5,"confianca":3}},{"tipo":"negativo","acao":"Confiar na memória e confundir dois pedidos","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Ajudar a fechar a banca","resultado":"Encomendas ficam para amanhã.","efeitos":{}}]},
+  {"id":"SE-02","titulo":"Som de ensaio","uf":"SE","local":"interior","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"celebracao","peso":2,"intervalo":4,"celebracao":true,"eleitoral":false,"texto":"Um grupo cultural no interior ensaia para uma mostra e recebe um horário menor.","opcoes":[{"tipo":"positivo","acao":"Montar um repertório curto que preserve o contexto","resultado":"A iniciativa deu certo.","efeitos":{"rel":5,"fel":4}},{"tipo":"negativo","acao":"Cortar a fala de abertura sem avisar o grupo","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Ajudar na organização nos bastidores","resultado":"Sem efeito.","efeitos":{}}]},
+  {"id":"SE-03","titulo":"A sala dos computadores","uf":"SE","local":"interior","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"estudo","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O laboratório de uma escola do interior tem mais alunos que máquinas.","opcoes":[{"tipo":"positivo","acao":"Fazer rodízio em duplas e salvar os trabalhos por turma","resultado":"A iniciativa deu certo.","efeitos":{"software":6}},{"tipo":"negativo","acao":"Dar a senha da máquina para a fila inteira","resultado":"Arquivos se misturam.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Usar a aula para planejar o projeto no papel","resultado":"Sem efeito.","efeitos":{}}]},
+  {"id":"NE-01","titulo":"A saudade do ônibus","uf":"NE","local":"qualquer","idade":[5,110],"requisito":null,"alvo":"familia","tema":"cotidiano","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um familiar se muda para trabalhar e a casa fica quieta no fim de semana.","opcoes":[{"tipo":"positivo","acao":"Combinar ligações curtas e regulares","resultado":"A iniciativa deu certo.","efeitos":{"rel":5,"confianca":2}},{"tipo":"negativo","acao":"Prometer visitas sem conversar sobre horários","resultado":"Desencontros.","efeitos":{"rel":-4}},{"tipo":"neutro","acao":"Deixar que a pessoa procure quando se instalar","resultado":"Sem efeito.","efeitos":{}}]},
+  {"id":"NE-02","titulo":"O áudio da escola","uf":"NE","local":"qualquer","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"estudo","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um áudio mal cortado diz que a aula foi cancelada.","opcoes":[{"tipo":"positivo","acao":"Checar com a escola e avisar a turma","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Repassar no impulso","resultado":"Colegas perdem a primeira aula.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Esperar confirmação no canal oficial","resultado":"Sem efeito.","efeitos":{}}]},
+  {"id":"NE-03","titulo":"Mutirão depois da chuva","uf":"NE","local":"qualquer","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"cotidiano","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"A chuva estraga o acervo de um centro comunitário.","opcoes":[{"tipo":"positivo","acao":"Reunir ajuda e recuperar o que secou","resultado":"A iniciativa deu certo.","efeitos":{"rel":5,"confianca":3}},{"tipo":"negativo","acao":"Mover tudo de uma vez sem combinar","resultado":"Caixas recuperáveis se perdem.","efeitos":{"fel":-5}},{"tipo":"neutro","acao":"Ficar fora e respeitar a área isolada","resultado":"Sem efeito.","efeitos":{}}]},
+  {"id":"BA-NOT-01","titulo":"O crachá ficou em casa","uf":"BA","local":"capital","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"BA-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Você estreia o trem no dia da integração e só lembra do crachá no portão da empresa.","opcoes":[{"tipo":"positivo","acao":"Falar com a supervisão e pedir acesso provisório","resultado":"Ainda dá tempo de entrar.","efeitos":{"confianca":4}},{"tipo":"negativo","acao":"Pedir que outra pessoa bata o ponto","resultado":"A chefia descobre.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Usar o atendimento normal da portaria e esperar","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"BA-NOT-02","titulo":"A rota da mãe","uf":"BA","local":"capital","idade":[5,110],"requisito":null,"alvo":"mae","tema":"BA-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Sua mãe quer testar o trajeto novo, mas duas mensagens mostram paradas diferentes.","opcoes":[{"tipo":"positivo","acao":"Conferir o mapa atualizado e fazer a primeira viagem junto","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Mandar só a captura antiga","resultado":"Ela espera na parada errada.","efeitos":{"rel":-4}},{"tipo":"neutro","acao":"Deixar a visita para o fim de semana","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"BA-NOT-03","titulo":"A vitrine na saída","uf":"BA","local":"capital","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"BA-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"A dona de uma padaria pede ajuda para receber gente que desce na nova parada.","opcoes":[{"tipo":"positivo","acao":"Criar combos pequenos e ver o que vende","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Encher a vitrine antes de medir o movimento","resultado":"Sobra produção.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Manter o cardápio do dia","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"BA-NOT-04","titulo":"Álbum da estação","uf":"BA","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"BA-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma antiga passageira leva fotos da ferrovia a um encontro de bairro.","opcoes":[{"tipo":"positivo","acao":"Pedir autorização e gravar os relatos com data","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Publicar as imagens com nomes trocados","resultado":"A família pede correção.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Ouvir a história e devolver as fotos","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"BA-NOT-05","titulo":"A visitante de primeira viagem","uf":"BA","local":"capital","idade":[5,110],"requisito":null,"alvo":"amigo","tema":"BA-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma amiga conhece a celebração do Rio Vermelho só por vídeos.","opcoes":[{"tipo":"positivo","acao":"Ouvir as orientações de quem recebe as pessoas e acompanhá-la com respeito","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Tratar a cerimônia como cenário e interromper quem participa","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Encontrar a amiga depois da celebração","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"BA-NOT-06","titulo":"O retrato que não era público","uf":"BA","local":"capital","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"BA-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"A escola pede um registro da celebração; uma senhora aceita conversar, mas prefere ficar fora das fotos.","opcoes":[{"tipo":"positivo","acao":"Entregar um relato escrito com o consentimento dela","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Publicar o retrato sem combinar","resultado":"Ela pede que retire.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Registrar apenas o entorno em desenho","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"BA-NOT-07","titulo":"A entrega do vizinho","uf":"BA","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"BA-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"No dia da festa, uma moradora precisa receber uma compra e a rua está cheia.","opcoes":[{"tipo":"positivo","acao":"Combinar que o entregador ligue ao chegar e acompanhar a vizinha","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Confirmar a entrega antes de receber","resultado":"A compra fica em outro prédio.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Marcar a entrega para a manhã seguinte","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"BA-NOT-08","titulo":"O último ensaio","uf":"BA","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"BA-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O grupo de percussão tem pouco tempo para acertar a ordem das entradas.","opcoes":[{"tipo":"positivo","acao":"Ensaiar as transições com quem chegou agora","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Trocar o repertório sem aviso","resultado":"O grupo entra desencontrado.","efeitos":{"fel":-5}},{"tipo":"neutro","acao":"Assistir ao ensaio sem assumir função","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PE-NOT-01","titulo":"O crachá de visitante","uf":"PE","local":"capital","idade":[5,110],"requisito":null,"alvo":"amigo","tema":"PE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Em um festival de tecnologia no Recife, um amigo tenta entrar numa oficina que lotou.","opcoes":[{"tipo":"positivo","acao":"Ajudá-lo a achar outra atividade e apresentar a turma","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Anunciar vaga garantida sem falar com a organização","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Separar os roteiros e se encontrar depois","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PE-NOT-02","titulo":"Seu currículo virou QR","uf":"PE","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"PE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Você consegue dois minutos com uma recrutadora e o link da carteira de projetos pede login.","opcoes":[{"tipo":"positivo","acao":"Mostrar uma demonstração salva no telefone","resultado":"A iniciativa deu certo.","efeitos":{"software":5}},{"tipo":"negativo","acao":"Prometer acesso e mandar o mesmo link fechado","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Pedir o contato para retomar outro dia","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PE-NOT-03","titulo":"O jogo de um botão","uf":"PE","local":"capital","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"PE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma professora da rede pública sugere adaptar sua demo para quem usa teclado.","opcoes":[{"tipo":"positivo","acao":"Testar com o grupo e corrigir o foco","resultado":"A iniciativa deu certo.","efeitos":{"software":6}},{"tipo":"negativo","acao":"Guardar o comentário sem testar e anunciar compatibilidade total","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Anotar o pedido para uma próxima versão","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PE-NOT-04","titulo":"Dois minutos de palco","uf":"PE","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"PE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma apresentação sobre comércio local perde o slide com os preços.","opcoes":[{"tipo":"positivo","acao":"Fazer a conta em voz alta com os dados anotados","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Inventar um preço para parecer seguro","resultado":"A conta desanda no fim.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Passar o microfone à pessoa que preparou o orçamento","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PE-NOT-05","titulo":"A lista das chaves","uf":"PE","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"PE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Depois da chuva, famílias chegam a um abrigo fictício em horários diferentes.","opcoes":[{"tipo":"positivo","acao":"Organizar os registros com a equipe, sem expor dados pessoais","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Compartilhar a planilha inteira num grupo aberto","resultado":"Precisam refazer a lista.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Encaminhar quem chega à equipe responsável","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PE-NOT-06","titulo":"O caderno molhado","uf":"PE","local":"capital","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"PE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma estudante perde anotações antes de fazer a prova de conclusão.","opcoes":[{"tipo":"positivo","acao":"Reconstruir o caderno com colegas e pedir reposição à escola","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Copiar um resumo errado sem checar","resultado":"Estuda os tópicos trocados.","efeitos":{"fel":-5}},{"tipo":"neutro","acao":"Aguardar a nova data orientada pela escola","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PE-NOT-07","titulo":"As doações do tamanho errado","uf":"PE","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"PE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O centro comunitário recebe roupas em tamanhos que já sobravam.","opcoes":[{"tipo":"positivo","acao":"Conferir a lista de necessidades com a equipe","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Mandar mais do mesmo por pressa","resultado":"A equipe perde tempo triando.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Deixar a caixa fechada na área indicada pela equipe","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PE-NOT-08","titulo":"Cheiro de casa","uf":"PE","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"PE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma moradora volta autorizada ao imóvel e encontra o álbum da família encharcado.","opcoes":[{"tipo":"positivo","acao":"Oferecer companhia e encaminhar as fotos a quem pode ajudar","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Insistir em filmar o reencontro","resultado":"Ela encerra a conversa.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Guardar silêncio e respeitar o momento","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"CE-NOT-01","titulo":"A pergunta da conta de água","uf":"CE","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"CE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma reunião explica o projeto de dessalinização e surgem dúvidas sobre os prazos.","opcoes":[{"tipo":"positivo","acao":"Registrar perguntas distintas e pedir resposta por escrito","resultado":"A iniciativa deu certo.","efeitos":{"confianca":4}},{"tipo":"negativo","acao":"Repassar uma previsão como data confirmada","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Ler a ata quando sair","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"CE-NOT-02","titulo":"A turma mede duas vezes","uf":"CE","local":"qualquer","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"CE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Numa feira científica, a turma compara amostras de água num protótipo escolar.","opcoes":[{"tipo":"positivo","acao":"Medir novamente e indicar a incerteza do resultado","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":6}},{"tipo":"negativo","acao":"Omitir a medição que saiu diferente","resultado":"Professor pede tudo de novo.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Apresentar apenas o cartaz teórico","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"CE-NOT-03","titulo":"A planilha dos turnos","uf":"CE","local":"qualquer","idade":[16,110],"requisito":"trabalhoEstudo","alvo":"trabalho","tema":"CE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um curso fictício abre visitas técnicas e o seu horário coincide com trabalho.","opcoes":[{"tipo":"positivo","acao":"Negociar troca de turno sem sobrecarregar a colega","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Faltar sem aviso","resultado":"A equipe precisa cobrir sua função.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Aguardar uma nova turma","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"CE-NOT-04","titulo":"O boato do bairro","uf":"CE","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"CE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um vídeo diz que a usina resolveu a falta de água antes mesmo da obra terminar.","opcoes":[{"tipo":"positivo","acao":"Conferir o estágio divulgado e corrigir o grupo","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Anunciar normalização e apagar a mensagem quando desmentida","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Silenciar o grupo e esperar atualização","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"CE-NOT-05","titulo":"A caixa chegou ao Cariri","uf":"CE","local":"interior","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"CE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma mostra fictícia recebe réplicas enquanto pesquisadores preparam o material repatriado.","opcoes":[{"tipo":"positivo","acao":"Identificar nas etiquetas o que é réplica e o que é original","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":6}},{"tipo":"negativo","acao":"Trocar as fichas e atribuir a descoberta ao lugar errado","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Acompanhar a visita guiada","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"CE-NOT-06","titulo":"Dinossauro de papelão","uf":"CE","local":"interior","idade":[6,17],"requisito":"estudo","alvo":"estudo","tema":"CE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma criança leva à escola um desenho gigante, mas as medidas não cabem no corredor.","opcoes":[{"tipo":"positivo","acao":"Fazer o desenho em módulos com os colegas","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Colar tudo de uma vez","resultado":"Na hora de montar o rabo fica do lado errado.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Expor só a folha de estudos","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"CE-NOT-07","titulo":"A legenda impossível","uf":"CE","local":"interior","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"CE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma museóloga pede que você explique um fóssil em duas linhas para o público infantil.","opcoes":[{"tipo":"positivo","acao":"Trocar termos técnicos por uma comparação testada na turma","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Encurtar tanto que a legenda descreve outro animal","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Manter a versão completa para leitura posterior","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"CE-NOT-08","titulo":"Achado na trilha","uf":"CE","local":"interior","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"CE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Durante passeio no interior, uma pessoa aponta uma pedra que pode ter impressão fóssil.","opcoes":[{"tipo":"positivo","acao":"Avisar a equipe local sem remover o objeto","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Divulgar como descoberta confirmada sem consulta","resultado":"A notícia é corrigida.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Continuar o percurso acompanhado","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"MA-NOT-01","titulo":"O roteiro da lotação","uf":"MA","local":"interior","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"MA-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O interesse por um destino turístico do interior lota os horários preferidos de uma pequena agência.","opcoes":[{"tipo":"positivo","acao":"Limitar reservas e divulgar horários verificáveis","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Aceitar mais gente do que cabe no veículo","resultado":"Clientes voltam sem passeio.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Trabalhar só com as reservas feitas","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"MA-NOT-02","titulo":"A foto do cartão-postal","uf":"MA","local":"interior","idade":[5,110],"requisito":null,"alvo":"familia","tema":"MA-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um familiar quer repetir uma foto sem considerar as regras da visita.","opcoes":[{"tipo":"positivo","acao":"Montar outra composição numa área permitida","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Prometer a imagem exata e perder o horário do retorno","resultado":"A situação não saiu como esperado.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Deixar o telefone na mochila","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"MA-NOT-03","titulo":"A mochila da temporada","uf":"MA","local":"interior","idade":[16,35],"requisito":"trabalho","alvo":"trabalho","tema":"MA-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma jovem que mora perto de um parque regional é convidada para ajudar a atender turistas nas férias.","opcoes":[{"tipo":"positivo","acao":"Preparar respostas e combinar horários com a família","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Aceitar turnos sobrepostos","resultado":"Deixa dois grupos esperando.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Continuar com quem já contratou sua ajuda","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"MA-NOT-04","titulo":"O nome no mapa","uf":"MA","local":"interior","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"MA-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma associação quer que serviços comunitários apareçam no roteiro turístico.","opcoes":[{"tipo":"positivo","acao":"Checar os consentimentos antes de acrescentar os pontos","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Publicar endereços particulares sem consulta","resultado":"Retiram o material.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Levar a proposta à próxima reunião","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"MA-NOT-05","titulo":"Costura até de madrugada","uf":"MA","local":"qualquer","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"MA-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O grupo de boi encontra uma peça danificada antes da apresentação.","opcoes":[{"tipo":"positivo","acao":"Ajudar na oficina e adaptar a sequência com o grupo","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Prometer acabamento impossível","resultado":"A equipe perde a noite.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Apoiar a apresentação da plateia","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"MA-NOT-06","titulo":"O gravador sumiu","uf":"MA","local":"qualquer","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"MA-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um mestre concorda em conversar sobre a história do grupo, mas o aparelho fica sem bateria.","opcoes":[{"tipo":"positivo","acao":"Perguntar se é possível remarcar e preparar perguntas melhores","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Inventar citações a partir da memória","resultado":"O mestre pede correção.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Conversar apenas, sem registrar material","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"MA-NOT-07","titulo":"A camisa nova","uf":"MA","local":"qualquer","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"MA-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"A turma quer criar camisas com um motivo associado à brincadeira do boi.","opcoes":[{"tipo":"positivo","acao":"Pedir autorização e creditar quem fez o desenho","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Imprimir a arte de outra pessoa como se fosse do grupo","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Usar uma camiseta lisa para ajudar no dia","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"MA-NOT-08","titulo":"A mala dos brincantes","uf":"MA","local":"qualquer","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"MA-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O ônibus que levará o grupo tem compartimento menor que o planejado.","opcoes":[{"tipo":"positivo","acao":"Separar os volumes e alinhar prioridades com a coordenação","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Carregar fora da ordem","resultado":"O material da abertura fica para trás.","efeitos":{"fel":-5}},{"tipo":"neutro","acao":"Ir por conta própria e encontrar o grupo lá","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PI-NOT-01","titulo":"A primeira turma na rota","uf":"PI","local":"interior","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"PI-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Escola do interior ganha chance de visitar a rota turística.","opcoes":[{"tipo":"positivo","acao":"Construir uma lista de perguntas para a visita","resultado":"A iniciativa deu certo.","efeitos":{"int":5}},{"tipo":"negativo","acao":"Confundir a reserva com o horário da saída","resultado":"Perde o começo do roteiro.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Participar da atividade alternativa na escola","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PI-NOT-02","titulo":"O almoço de trinta","uf":"PI","local":"interior","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"PI-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um restaurante pequeno recebe aviso de uma excursão para um parque do interior.","opcoes":[{"tipo":"positivo","acao":"Montar um menu curto com encomenda confirmada","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Preparar trinta pratos sem confirmação","resultado":"A turma muda de parada.","efeitos":{"fel":-5}},{"tipo":"neutro","acao":"Atender o movimento habitual","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PI-NOT-03","titulo":"Rotas em conflito","uf":"PI","local":"interior","idade":[5,110],"requisito":null,"alvo":"par","tema":"PI-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Você e seu par querem conhecer tudo em uma tarde, mas precisa pegar o ônibus de volta.","opcoes":[{"tipo":"positivo","acao":"Organizar um percurso possível e confirmar os horários","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Insistir em todas as paradas","resultado":"A última só é vista pelo vidro do ônibus.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Escolher só a atividade que já estava confirmada","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PI-NOT-04","titulo":"Quem conta a história","uf":"PI","local":"interior","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"PI-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O grupo de visitantes confunde duas explicações sobre o sítio arqueológico.","opcoes":[{"tipo":"positivo","acao":"Perguntar ao guia e corrigir o próprio caderno","resultado":"A iniciativa deu certo.","efeitos":{"int":5}},{"tipo":"negativo","acao":"Recitar um palpite em vídeo como fato","resultado":"Colegas pedem retratação.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Continuar a visita sem gravar","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PI-NOT-05","titulo":"A visita que encheu","uf":"PI","local":"interior","idade":[5,110],"requisito":null,"alvo":"familia","tema":"PI-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O acesso ao museu da região tem um grupo escolar logo antes da sua família.","opcoes":[{"tipo":"positivo","acao":"Combinar outro horário e aproveitar o espaço externo permitido","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Pressionar a equipe a encaixar todo mundo","resultado":"Perde a janela de entrada.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Aguardar a próxima disponibilidade","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PI-NOT-06","titulo":"O guia das avós","uf":"PI","local":"interior","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"PI-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma voluntária percebe que as letras do folheto fictício estão pequenas demais.","opcoes":[{"tipo":"positivo","acao":"Fazer versão de letra ampliada com a equipe","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Imprimir o mesmo texto em folha menor","resultado":"Fica ainda menos legível.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Indicar o material que já está disponível","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PI-NOT-07","titulo":"A maquete que ficou quente","uf":"PI","local":"interior","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"PI-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma turma prepara uma atividade sobre mudanças ambientais depois de visitar o museu.","opcoes":[{"tipo":"positivo","acao":"Comparar dois modelos e explicar a diferença","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":5}},{"tipo":"negativo","acao":"Trocar as legendas na exposição","resultado":"A apresentação fica invertida.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Assistir às demonstrações das outras turmas","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PI-NOT-08","titulo":"A criança das perguntas","uf":"PI","local":"interior","idade":[18,110],"requisito":null,"alvo":"criancaFamilia","tema":"PI-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma criança da família pergunta por que a paisagem mudou tanto ao longo do tempo.","opcoes":[{"tipo":"positivo","acao":"Pedir ajuda à mediação e desenhar a resposta junto com ele","resultado":"A iniciativa deu certo.","efeitos":{"rel":5,"int":2}},{"tipo":"negativo","acao":"Responder com certeza usando uma história inventada","resultado":"Ele chega à sala com a explicação errada.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Anotar a pergunta para outra visita","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PB-NOT-01","titulo":"Entrada sem degrau","uf":"PB","local":"interior","idade":[5,110],"requisito":null,"alvo":"amigo","tema":"PB-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um grupo de amigos chega ao arraial e a entrada combinada fica impraticável para uma pessoa do grupo.","opcoes":[{"tipo":"positivo","acao":"Checar a rota acessível com a equipe antes de separar a turma","resultado":"A iniciativa deu certo.","efeitos":{"confianca":6}},{"tipo":"negativo","acao":"Prometer passagem fácil sem conferir","resultado":"O grupo precisa retornar.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Optar juntos por outro ponto da festa","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PB-NOT-02","titulo":"O ponto de descanso","uf":"PB","local":"interior","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"PB-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma visitante prefere se afastar do barulho e pede um lugar para pausar.","opcoes":[{"tipo":"positivo","acao":"Acompanhá-la até a área indicada, no ritmo dela","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Pressioná-la a continuar","resultado":"Ela volta mais cedo para casa.","efeitos":{"rel":-5}},{"tipo":"neutro","acao":"Respeitar a decisão dela de buscar ajuda com sua companhia","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PB-NOT-03","titulo":"A foto que pegou só o chapéu","uf":"PB","local":"interior","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"PB-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um desfile de artesanato termina antes de sua foto ficar pronta.","opcoes":[{"tipo":"positivo","acao":"Combinar novo registro com os expositores, valorizando quem fez cada peça","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Publicar os nomes por adivinhação","resultado":"Duas legendas saem erradas.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Guardar a foto só para si","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PB-NOT-04","titulo":"A barraca das placas","uf":"PB","local":"interior","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"PB-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma barraca de comidas tem nomes impressos, mas os preços estão atrás do balcão.","opcoes":[{"tipo":"positivo","acao":"Reorganizar as placas e facilitar perguntas","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Anunciar preços antes de conferir","resultado":"Fila e caixa discordam.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Manter o cardápio original sem assumir o atendimento","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PB-NOT-05","titulo":"O microfone e o bode","uf":"PB","local":"interior","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"PB-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma equipe vai filmar produtores do sertão e cada resposta é interrompida pelos animais.","opcoes":[{"tipo":"positivo","acao":"Gravar depoimentos curtos em horário combinado","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Repetir a tomada sem parar e ignorar a rotina das famílias","resultado":"Ninguém termina.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Voltar depois com agendamento","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PB-NOT-06","titulo":"Três gerações no mesmo vídeo","uf":"PB","local":"interior","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"PB-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um registro da criação de caprinos precisa escolher quais vozes entram no corte.","opcoes":[{"tipo":"positivo","acao":"Ouvir quem cuida dos animais e quem comercializa, com autorizações","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Mudar o sentido de um depoimento para caber na edição","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Guardar a entrevista completa para revisão","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PB-NOT-07","titulo":"O queijo no filme","uf":"PB","local":"interior","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"PB-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma família quer divulgar a produção, mas a legenda mistura propriedades diferentes.","opcoes":[{"tipo":"positivo","acao":"Conferir atribuições antes de publicar o material fictício","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Associar o produto à pessoa errada","resultado":"Os produtores pedem correção.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Manter o vídeo em revisão","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"PB-NOT-08","titulo":"Cinema na escola rural","uf":"PB","local":"interior","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"PB-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"A turma vê o documentário e quer comparar as rotinas mostradas com as do lugar onde mora.","opcoes":[{"tipo":"positivo","acao":"Montar um mapa de relatos autorizados","resultado":"A iniciativa deu certo.","efeitos":{"int":5}},{"tipo":"negativo","acao":"Publicar nomes e histórias sem consulta","resultado":"A escola precisa retirar o trabalho.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Assistir à discussão sem coletar depoimentos","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"RN-NOT-01","titulo":"Luz na faixa de areia","uf":"RN","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"RN-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Perto de uma área de desova, um grupo planeja fotos à noite.","opcoes":[{"tipo":"positivo","acao":"Conferir as orientações locais e mudar o ponto do encontro","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Levar luz forte para a área sinalizada","resultado":"A equipe interrompe a atividade do grupo.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Cancelar a sessão noturna","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"RN-NOT-02","titulo":"A placa derrubada","uf":"RN","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"RN-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Na caminhada, você vê sinalização de proteção fora do lugar.","opcoes":[{"tipo":"positivo","acao":"Avisar o posto responsável sem mexer na área","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Mover a faixa por conta própria","resultado":"Outras pessoas interpretam mal a passagem.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Usar apenas o trecho liberado","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"RN-NOT-03","titulo":"O passeio da turma","uf":"RN","local":"capital","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"RN-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma escola planeja visita que permita falar de fauna sem chegar perto dos ninhos.","opcoes":[{"tipo":"positivo","acao":"Escolher atividade de observação orientada","resultado":"A iniciativa deu certo.","efeitos":{"int":5}},{"tipo":"negativo","acao":"Prometer encontro com filhotes","resultado":"Turma se frustra com a expectativa inventada.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Trocar a atividade por uma aula na escola","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"RN-NOT-04","titulo":"A legenda do vídeo","uf":"RN","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"RN-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um vídeo antigo de tartarugas circula como se tivesse sido gravado hoje em Natal.","opcoes":[{"tipo":"positivo","acao":"Conferir origem e corrigir a legenda","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Circular o vídeo com endereço inventado","resultado":"O grupo se confunde sobre a área monitorada.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Não participar da corrente","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"RN-NOT-05","titulo":"A prática ficou para sexta","uf":"RN","local":"qualquer","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"RN-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O laboratório de energia eólica tem menos bancadas do que a turma precisa.","opcoes":[{"tipo":"positivo","acao":"Organizar rodízio e registrar as medições","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":6}},{"tipo":"negativo","acao":"Reservar bancada em dois horários","resultado":"A turma perde um turno.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Aguardar a aula seguinte","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"RN-NOT-06","titulo":"Um gráfico sem unidade","uf":"RN","local":"qualquer","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"RN-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Você recebe dados de vento para um trabalho e precisa apresentar amanhã.","opcoes":[{"tipo":"positivo","acao":"Checar unidades e refazer as legendas","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":6}},{"tipo":"negativo","acao":"Apresentar números sem referência","resultado":"A banca não consegue comparar.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Entregar somente a parte descritiva","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"RN-NOT-07","titulo":"Currículo de manutenção","uf":"RN","local":"qualquer","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"RN-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma seleção para estágio pede prática que você só viu no curso introdutório.","opcoes":[{"tipo":"positivo","acao":"Descrever a experiência real e levar o exercício que concluiu","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Dizer que operou um equipamento que só viu em foto","resultado":"A entrevista trava.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Esperar uma vaga compatível com o nível atual","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"RN-NOT-08","titulo":"A turma do último ônibus","uf":"RN","local":"interior","idade":[6,110],"requisito":"estudo","alvo":"estudo","tema":"RN-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"A disciplina acaba tarde e o transporte para o interior fica apertado.","opcoes":[{"tipo":"positivo","acao":"Combinar bloco prático mais cedo com os colegas","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Sair levando o caderno da equipe sem avisar","resultado":"Trabalho fica incompleto.","efeitos":{"confianca":-4}},{"tipo":"neutro","acao":"Pedir à coordenação outro horário para a próxima turma","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"AL-NOT-01","titulo":"A assinatura do filé","uf":"AL","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"AL-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um catálogo fictício está pronto, mas omite quem bordou cada peça.","opcoes":[{"tipo":"positivo","acao":"Rever os créditos com as artesãs","resultado":"A iniciativa deu certo.","efeitos":{"confianca":6}},{"tipo":"negativo","acao":"Imprimir o catálogo com uma autoria genérica sem consulta","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Adiar a impressão até a revisão","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"AL-NOT-02","titulo":"O desenho que atravessou a lagoa","uf":"AL","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"AL-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma aprendiz quer mudar as cores de uma peça encomendada.","opcoes":[{"tipo":"positivo","acao":"Conferir o pedido e negociar a alteração antes de começar","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Mudar de surpresa","resultado":"A cliente recusa a peça.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Manter o desenho combinado","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"AL-NOT-03","titulo":"O preço da hora","uf":"AL","local":"capital","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"AL-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma feira pede orçamento de uma peça que exige várias tardes de bordado.","opcoes":[{"tipo":"positivo","acao":"Separar tempo, material e margem com quem produz","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Copiar o valor de outra peça menor e depois rever o preço na entrega","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Apresentar só os itens com orçamento confirmado","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"AL-NOT-04","titulo":"A oficina do avesso","uf":"AL","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"AL-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma visita quer aprender bordado, mas o instrutor preparou o material para poucas pessoas.","opcoes":[{"tipo":"positivo","acao":"Combinar uma rodada de demonstração respeitando a capacidade","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Inscrever mais gente de improviso","resultado":"O material não chega para a turma.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Assistir apenas à conversa de abertura","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"AL-NOT-05","titulo":"A rua na planta","uf":"AL","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"AL-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Em um bairro fictício inspirado pelas vistorias reais, um mapa antigo confunde duas ruas com nomes parecidos.","opcoes":[{"tipo":"positivo","acao":"Confirmar a orientação com a equipe responsável e apoiar a família","resultado":"A iniciativa deu certo.","efeitos":{"confianca":6}},{"tipo":"negativo","acao":"Compartilhar um mapa antigo como se fosse aviso novo","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Esperar que a atualização chegue pelo canal responsável","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"AL-NOT-06","titulo":"A caixa dos documentos","uf":"AL","local":"capital","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"AL-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma família do cenário fictício precisa reunir papéis depois de mudar de endereço.","opcoes":[{"tipo":"positivo","acao":"Ajudar a montar cópias e guardar originais com a família","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Publicar fotos dos documentos para pedir ajuda","resultado":"Precisam apagar a exposição.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Indicar o atendimento responsável sem manusear os papéis","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"AL-NOT-07","titulo":"A mercearia de longe","uf":"AL","local":"capital","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"AL-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma antiga cliente se mudou e agora precisa de dois ônibus para chegar à mercearia.","opcoes":[{"tipo":"positivo","acao":"Montar retirada agrupada com moradores do novo endereço","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Prometer entrega distante sem combinar rota","resultado":"Pedidos chegam atrasados.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Manter apenas o atendimento no balcão","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"AL-NOT-08","titulo":"O portão azul","uf":"AL","local":"capital","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"AL-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Num encontro de antigas vizinhas, uma moradora mostra a foto da casa onde viveu.","opcoes":[{"tipo":"positivo","acao":"Perguntar se ela quer guardar a história num caderno comunitário","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Usar a foto em uma homenagem sem permissão","resultado":"Ela se afasta do encontro.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Ouvir a lembrança sem registrar nada","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"SE-NOT-01","titulo":"Etiqueta de território","uf":"SE","local":"qualquer","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"SE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma feira de agricultura familiar abre com potes de origens diferentes na mesma mesa.","opcoes":[{"tipo":"positivo","acao":"Identificar a procedência com cada produtor","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Usar uma única etiqueta para os potes","resultado":"Clientes recebem informações trocadas.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Ajudar só no transporte das caixas fechadas","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"SE-NOT-02","titulo":"Goiaba ou goiabada?","uf":"SE","local":"qualquer","idade":[16,110],"requisito":"trabalho","alvo":"trabalho","tema":"SE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"A lista enviada ao comprador não deixa claro se o lote é de fruta fresca ou doce.","opcoes":[{"tipo":"positivo","acao":"Confirmar unidade, produto e retirada antes de separar a compra","resultado":"A iniciativa deu certo.","efeitos":{"atendimento":5}},{"tipo":"negativo","acao":"Despachar doce para quem pediu fruta","resultado":"Terá de corrigir o pedido.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Esperar o comprador voltar ao estande","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"SE-NOT-03","titulo":"A última banca do dia","uf":"SE","local":"qualquer","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"SE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma cooperativa vizinha precisa encerrar cedo por causa do transporte.","opcoes":[{"tipo":"positivo","acao":"Dividir o tempo de atendimento e acertar quem registra as vendas","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Misturar cadernos de venda","resultado":"Ninguém consegue fechar o caixa a tempo.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Ajudar a guardar o mostruário","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"SE-NOT-04","titulo":"A receita de três casas","uf":"SE","local":"qualquer","idade":[5,110],"requisito":null,"alvo":"comunidade","tema":"SE-pauta-1","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma demonstração na feira reúne três famílias que fazem o mesmo prato de jeitos diferentes.","opcoes":[{"tipo":"positivo","acao":"Explicar as três versões e creditar as famílias","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Vender a própria versão como oficial sem ouvir as colegas","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Acompanhar só a degustação","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"SE-NOT-05","titulo":"A fita sem etiqueta","uf":"SE","local":"qualquer","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"SE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Um museu fictício recebe gravações de memória oral durante a preparação de uma mostra.","opcoes":[{"tipo":"positivo","acao":"Organizar autorizações e metadados com quem fez as entrevistas","resultado":"A iniciativa deu certo.","efeitos":{"tecnica":6}},{"tipo":"negativo","acao":"Publicar áudio sem saber quem autorizou","resultado":"A equipe retira a gravação.","efeitos":{"confianca":-6}},{"tipo":"neutro","acao":"Deixar o acervo para triagem da equipe","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"SE-NOT-06","titulo":"Rampa nas plantas","uf":"SE","local":"qualquer","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"SE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"O desenho de circulação de uma exposição provisória esquece a altura de uma soleira.","opcoes":[{"tipo":"positivo","acao":"Conferir o trajeto com usuários e comunicar o problema","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Validar a planta sem testar","resultado":"A abertura precisa mudar de sala.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Aguardar retorno da equipe de montagem","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"SE-NOT-07","titulo":"O traje e o vidro","uf":"SE","local":"qualquer","idade":[18,110],"requisito":null,"alvo":"comunidade","tema":"SE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"A equipe quer expor uma peça e discute se tira de circulação por uma temporada.","opcoes":[{"tipo":"positivo","acao":"Ouvir quem usa a peça e propor uma réplica","resultado":"A iniciativa deu certo.","efeitos":{"confianca":5}},{"tipo":"negativo","acao":"Anunciar empréstimo antes de obter concordância","resultado":"A situação não saiu como esperado.","efeitos":{"confianca":-5}},{"tipo":"neutro","acao":"Manter a exposição sem aquela peça","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]},
+  {"id":"SE-NOT-08","titulo":"Mapa dos museus","uf":"SE","local":"interior","idade":[5,110],"requisito":null,"alvo":"familia","tema":"SE-pauta-2","peso":2,"intervalo":4,"celebracao":false,"eleitoral":false,"texto":"Uma família tenta encaixar dois museus do interior no mesmo roteiro escolar.","opcoes":[{"tipo":"positivo","acao":"Conferir horários e planejar pausas","resultado":"A iniciativa deu certo.","efeitos":{"rel":5}},{"tipo":"negativo","acao":"Copiar o horário de um museu para o outro","resultado":"Chega durante o fechamento.","efeitos":{"fel":-4}},{"tipo":"neutro","acao":"Visitar só a parada que já está confirmada","resultado":"A situação seguiu sem mudar sua trajetória.","efeitos":{}}]}
+];
+function ufNordeste(){return P.reg==='NE'?UF_NE[P.uf]:null}
+function eleicaoEmCurso(){return P.eleicoes?.[year()]==='esquerda'}
+function modificadorFesta(e){
+  return eleicaoEmCurso()&&e.celebracao&&ufNordeste()?(ufNordeste()==='BA'?1.4:1.2):1;
+}
+function pesoEventoNordeste(e){
+  return e.peso*(modificadorFesta(e)>1?(ufNordeste()==='BA'?3:2):1);
+}
+function multiplicarEfeitoNordeste(base,tipo,campo,e){
+  if(tipo==='neutro'||!base)return 0;
+  const extra=tipo==='positivo'&&['fel','rel','confianca'].includes(campo)?modificadorFesta(e):1;
+  return Math.sign(base)*Math.round(Math.abs(base)*1.25*extra);
+}
+function candidatosAlvoNordeste(e){
+  const vivos=lista=>lista.filter(n=>n&&n.vivo!==false&&!n.ausente);
+  const familia=vivos([...P.pais,...P.familia,...P.fil,...P.netos]),amigos=vivos(P.amigos);
+  if(e.alvo==='mae')return familia.filter(n=>n.papel==='Mãe');
+  if(e.alvo==='par')return vivos([P.par]);
+  if(e.alvo==='amigo')return amigos;
+  if(e.alvo==='criancaFamilia')return familia.filter(n=>n.a>=4&&n.a<=14);
+  if(e.alvo==='familia')return familia;
+  if(e.alvo==='familiaOuComunidade')return familia.filter(n=>n.a>=5);
+  if(e.alvo==='trabalho')return vivos(P.colegas.filter(n=>n.vinculo==='Colega de trabalho'&&n.a>=16));
+  if(e.alvo==='estudo')return vivos(P.colegas.filter(n=>n.vinculo==='Colega de escola'&&n.a>=5));
+  return vivos([...P.amigos,...P.conhecidos]).filter(n=>n.a>=5&&(P.age<18?Math.abs(n.a-P.age)<=5:n.a>=18));
+}
+function exigeAlvoConhecido(e){return ['mae','par','amigo','familia','criancaFamilia'].includes(e.alvo)}
+function elegivelNordeste(e,eleitoral=false){
+  const uf=ufNordeste(),idade=P.age,interior=P.cid.startsWith('interior');
+  if(!uf||!P.vivo||e.eleitoral!==eleitoral||idade<e.idade[0]||idade>e.idade[1])return false;
+  if(e.uf!=='NE'&&e.uf!==uf)return false;
+  if(eleitoral&&(!eleicaoEmCurso()||(uf==='BA'&&e.uf==='NE')))return false;
+  if(e.local==='capital'&&interior||e.local==='interior'&&!interior)return false;
+  if((e.requisito==='estudo'||e.requisito==='trabalhoEstudo')&&!(P.sch||P.fac))return false;
+  if((e.requisito==='trabalho'||e.requisito==='trabalhoEstudo')&&!P.job&&!P.biz)return false;
+  const ultimo=P.eventosNordeste[e.id];
+  if(ultimo!=null&&year()-ultimo<e.intervalo)return false;
+  if(exigeAlvoConhecido(e)&&!candidatosAlvoNordeste(e).length)return false;
+  return true;
+}
+function sortearPonderadoNordeste(lista){
+  if(!lista.length)return null;
+  let r=random()*lista.reduce((s,e)=>s+pesoEventoNordeste(e),0);
+  for(const e of lista){r-=pesoEventoNordeste(e);if(r<0)return e}
+  return lista[lista.length-1];
+}
+function escolherNordeste(){
+  const uf=ufNordeste();if(!uf)return null;
+  const elegiveis=EVENTOS_NORDESTE.filter(e=>elegivelNordeste(e)&&!EVENTOS_NORDESTE.some(x=>x.tema===e.tema&&P.eventosNordeste[x.id]===year()));
+  const locais=elegiveis.filter(e=>e.uf===uf),regionais=elegiveis.filter(e=>e.uf==='NE');
+  if(locais.length&&chance(.65))return sortearPonderadoNordeste(locais);
+  if(regionais.length)return sortearPonderadoNordeste(regionais);
+  return null;
+}
+function alvoNordeste(e){
+  if(!e.opcoes.some(o=>'rel' in o.efeitos||'confianca' in o.efeitos))return null;
+  const candidatos=candidatosAlvoNordeste(e);
+  if(candidatos.length)return {npc:pick(candidatos),novo:false};
+  if(exigeAlvoConhecido(e))return null;
+  // A pessoa é apresentada na cena. Só entra na lista de vínculos se houver efeito.
+  const g=pick(['M','F']),a=e.alvo==='estudo'?Math.max(6,Math.min(110,P.age+rnd(-1,2))):rnd(20,55);
+  return {npc:{n:randName(g,P.reg),g,a,rel:50,confianca:40,vivo:true,cor:P.cor,prof:e.alvo==='estudo'?'Estudante':'Morador(a) da região',origem:e.alvo==='trabalho'?'Trabalho':e.alvo==='estudo'?'Escola':'Comunidade'},novo:true};
+}
+const NOMES_EFEITO_NE={fel:'Felicidade',int:'Inteligência',rel:'Afinidade',confianca:'Confiança',tecnica:'Habilidade técnica',software:'Software',atendimento:'Atendimento'};
+function aplicarDesfechoNordeste(e,o,alvo){
+  if(o.tipo==='neutro')return [o.resultado,''];
+  let n=alvo?.npc;
+  if(Object.keys(o.efeitos).some(k=>k==='rel'||k==='confianca')&&alvo?.novo){
+    n.look=npcLook(n.g);prepararNPC(n,'Conhecido(a)');P.conhecidos.push(n);alvo.novo=false;
+  }
+  const deltas=[];
+  for(const [k,b] of Object.entries(o.efeitos)){
+    const d=multiplicarEfeitoNordeste(b,o.tipo,k,e);
+    let anterior,depois;
+    if(k==='rel'||k==='confianca'){if(!n||!n.vivo)continue;anterior=n[k];n[k]=ganho(n[k],d);depois=n[k]}
+    else if(k==='fel'||k==='int'){anterior=P.s[k];S(k,d);depois=P.s[k]}
+    else{anterior=P.habilidades[k];habilidade(k,d);depois=P.habilidades[k]}
+    deltas.push(NOMES_EFEITO_NE[k]+' '+(depois-anterior>=0?'+':'')+(depois-anterior));
+  }
+  if(n&&Object.keys(o.efeitos).some(k=>k==='rel'||k==='confianca'))registrarRelacao(n,e.titulo);
+  return [o.resultado+(deltas.length?' ('+deltas.join(' · ')+').':''),o.tipo==='positivo'?G:B];
+}
+function enfileirarNordeste(e,eleitoral=false){
+  if(!elegivelNordeste(e,eleitoral))return false;
+  const alvo=alvoNordeste(e),ordem=e.opcoes.slice();
+  for(let i=ordem.length-1;i>0;i--){const j=rnd(0,i);[ordem[i],ordem[j]]=[ordem[j],ordem[i]]}
+  P.eventosNordeste[e.id]=year();
+  let resolvido=false;
+  let texto=e.texto+(alvo?' Pessoa envolvida: '+alvo.npc.n+'.':'');
+  if(!eleitoral&&modificadorFesta(e)>1)texto='As ruas estão em clima de festa depois da eleição. '+texto;
+  ask('Aos '+P.age+' anos — '+e.titulo,texto,ordem.map(o=>[o.acao,()=>{
+    if(resolvido)return '';resolvido=true;return aplicarDesfechoNordeste(e,o,alvo);
+  }]));
+  return true;
+}
+function processarEleicao(resultado=null){
+  if(year()%4!==2||P.age<1||P.eleicoes[year()]!=null)return false;
+  const eleita=resultado??(chance(.5)?'esquerda':'outra');
+  P.eleicoes[year()]=eleita;
+  log(eleita==='esquerda'?'A esquerda venceu as eleições para a Presidência do Brasil.':'A eleição presidencial simulada terminou com vitória de outra corrente política.');
+  if(eleita==='esquerda'&&ufNordeste()&&P.age>=5){
+    log(ufNordeste()==='BA'?'Na Bahia, as praças, as ruas e os grupos de bairro entraram em clima de muita festa.':'No Nordeste, várias comunidades organizaram festas e encontros depois da apuração.');
+    const ids=ufNordeste()==='BA'?['BA-ELE-01','BA-ELE-02']:['NE-ELE-01'];
+    for(const id of ids)enfileirarNordeste(EVENTOS_NORDESTE.find(e=>e.id===id),true);
+  }
+  return true;
+}
+
 function pickEvents(){
   const pool=[...EV,...RE[P.reg]].filter(e=>P.age>=e.a[0]&&P.age<=e.a[1]&&(!e.ok||e.ok())&&!(e.once&&P.flags['o_'+e.once]));
   const n=P.age<2?(chance(.3)?1:0):chance(.35)?2:1,out=[];
-  for(let k=0;k<n&&pool.length;k++){
+  const local=n?escolherNordeste():null;
+  const vagaLocal=local&&enfileirarNordeste(local)?1:0;
+  for(let k=0;k<n-vagaLocal&&pool.length;k++){
     const ws=pool.map(e=>e.w*(e.wf?e.wf():1)),tot=ws.reduce((a,b)=>a+b,0);let r=random()*tot,i=0;while(r>ws[i]){r-=ws[i];i++}
     out.push(pool.splice(i,1)[0]);
   }
@@ -667,10 +998,7 @@ function ageUp(){
   if(P.job)P.intervalos.push({diaInicio:1,diaFim:null,anualCent:cent(P.job.sal*13),cargo:P.job.n,trilha:P.job.trilha});
   if(P.age>=50&&!tempoAnterior.contagem.treino){P.condicionamento=cl(P.condicionamento-2);log('Sem treino: condicionamento −2.')}
   P.ultimoRelatorio={ano:anterior,idade:idadeAnterior,antes,caixaAntesCent:caixaAntes,salarioCent,despesasCent:0,receitaCent:0,livroInicio:P.livro.length,pendente:true};
-  for(const p of P.pais){if(!p.vivo)continue;virarRelacao(p,anterior);
-    if(p.a>62&&chance((p.a-60)*.012)){p.vivo=false;S('fel',-20);log(`${p.papel==='Mãe'?'Sua mãe':'Seu pai'}, ${p.n}, faleceu aos ${p.a} anos.`,B)}}
-  if(P.par){virarRelacao(P.par,anterior);if(P.par.rel<15&&chance(.5)){log(`${P.par.n} terminou com você.`,B);if(P.par.cas&&P.m>0)M(-P.m/2);P.exRelacoes.push({...P.par,vinculo:'Ex'});P.par=null;S('fel',-12)}}
-  P.fil.forEach(f=>virarRelacao(f,anterior));P.amigos.forEach(f=>virarRelacao(f,anterior));P.exRelacoes.forEach(f=>{f.a++});
+  anoSocial(anterior);
   if(P.age===4){registrarEducacao('Pré-escola','Matrícula');log('Você entrou na pré-escola.');}
   if(P.age===6){P.sch=P.cls>=2?'particular':'pública';registrarEducacao('Ensino fundamental','Matrícula');if(P.sch==='particular')P.flags.part=1;log(`Você entrou no ensino fundamental, numa escola ${P.sch}.`)}
   if(P.age>=6&&P.age<=17&&P.sch)S('int',rnd(0,P.sch==='particular'?3:2));
@@ -689,6 +1017,7 @@ function ageUp(){
   if(P.s.apa>30&&P.age>40)S('apa',-rnd(0,1));
   if(year()%4===2&&P.age>=4){if(chance(.2)){const t=TITULOS[Math.min(P.copas,4)];P.copas++;S('fel',10);log(`Copa do Mundo de ${year()}: o Brasil é ${t}campeão! Feriado nacional na prática.`,G)}else{S('fel',-3);log(`Copa do Mundo de ${year()}: a seleção caiu nas ${pick(['oitavas','quartas','semifinais'])}. Luto nacional por uma semana.`)}}
   if(P.age>=65&&P.job&&!P.apos&&P.wy>=15)ask('Aposentadoria',`Você tem ${P.age} anos e ${P.wy} anos de contribuição. Pode se aposentar pelo INSS.`,[['Me aposentar',()=>{P.apos=Math.round(Math.min(Math.max(P.job.sal*.8,1518),8157));sairEmprego('Aposentadoria');S('fel',10);return[`Aposentadoria aprovada: ${R$(P.apos)} por mês.`,G]}],['Continuar trabalhando',()=>'Ainda tem lenha para queimar.']]);
+  processarEleicao();
   pickEvents();
   if(P.s.sau<=0)return die('problemas de saúde');
   if(P.age>=68&&chance((P.age-66)*.014))return die('causas naturais');
@@ -704,7 +1033,7 @@ function custoVida(inc,idade){
   if(idade<18)return 0;
   if(P.casaP)return Math.round(inc*.2);
   if(!inc&&!P.biz)return 6000+(P.bens.casa?0:R().alug*6);
-  return 14000+(P.bens.casa?0:R().alug*12)+Math.round(inc*.25)+P.fil.filter(f=>f.a<22).length*7000+(P.par?.cas?4000:0);
+  return 14000+(P.bens.casa?0:R().alug*12)+Math.round(inc*.25)+P.fil.filter(f=>f.vivo&&f.a<22).length*7000+(P.par?.cas?4000:0);
 }
 function parcela(d,inc){
   if(d.fies&&P.fac)return 0;
@@ -800,7 +1129,7 @@ function grupoTempo(k){
   return GRUPOS[k]||(/^p(?:par|f\d+|\d+)\d$/.test(k)?k.slice(0,-1):k);
 }
 function bloqueioTempo(k){
-  const t=P.tempo,grupo=grupoTempo(k),repetivel=grupo==='estudo'||grupo==='treino'||(k.startsWith('rel:')&&k.endsWith(':conviver'));
+  const t=P.tempo,grupo=grupoTempo(k),repetivel=grupo==='estudo'||grupo==='treino'||(k.startsWith('rel:')&&['conviver','conversa','elogio','desculpa','presente','encontro','discussao'].includes(k.split(':').pop()));
   if(t.hoje.includes(grupo))return 'Atividade já feita hoje';
   if((grupo==='estudo'||grupo==='treino')&&t.contagem[grupo]>=3)return 'Limite de 3 sessões neste ano';
   if(!repetivel&&P.used.includes(k))return 'Feito este ano';
@@ -977,63 +1306,167 @@ function vagas(){
   });
   ask('Vagas abertas',`Escolaridade: ${ED[P.ed]}. Habilidades: ${Object.entries(TRILHAS).map(([k,n])=>n+' '+P.habilidades[k]+'%').join(' · ')}.`,[...opcoes,['Voltar',()=>'']]);
 }
-function novaAmizade(){
-  if(P.age<5)return '';
-  const g=pick(['M','F']),p=prepararNPC(person(g,cl(P.age+rnd(-2,3),5,99),rnd(0,3),pick(COR)),'Amizade');
-  p.rel=rnd(35,65);
-  ask('Uma nova amizade',`Você conheceu ${p.n}, ${p.a} anos, ${P.age<18?'na vizinhança':'numa fila que parecia não andar'}.`,[
-    ['Conversar e trocar contato',()=>{
-      if(!gastarTempo('amigo'))return '';
-      p.confianca=35;p.contato={ano:year(),dia:P.tempo.dia};
-      p.historico.push({ano:year(),dia:P.tempo.dia,tipo:'Nova amizade'});
-      P.amigos.push(p);S('fel',3);return `Fez amizade com ${p.n}.`;
-    },!!bloqueioTempo('amigo')],
-    ['Deixar passar',()=>'']
-  ]);
-  return '';
-}
+// Ações sociais: abrir menus é grátis; confirmar uma ação gasta tempo.
 function chaveRelacao(x,j){return 'rel:'+x.p.id+':'+x.b[j][2]}
-function RELS(){
-  const a=P.age;
-  const fam=P.pais.map((p,i)=>({p,i,b:p.vivo?[
-    ['Passar tempo junto',()=>convivio(p),'conviver'],
-    ['Pedir dinheiro',()=>{const v=CLS[P.cls].ped;if(chance(p.rel/130)){M(v,'Ajuda da família');return[`Ganhou ${R$(v)}.`,G]}p.rel=cl(p.rel-5);return['Levou um sermão sobre dinheiro.',B]},'dinheiro']
-  ]:[]}));
-  const par=P.par?[{p:P.par,i:'par',b:[
-    ['Sair junto',()=>{M(-150,'Encontro');return convivio(P.par,6)},'conviver'],
-    ...(!P.par.cas&&a>=18?[['Pedir em casamento',()=>{
-      if(chance(P.par.rel/110)){
-        ask('Casamento','Vai ser como?',[
-          ['Só no cartório (R$ 500)',()=>{M(-500,'Casamento');P.par.cas=1;P.par.vinculo='Cônjuge';S('fel',10);return['Casad'+o_a()+' no cartório, almoço com a família.',G]},()=>(!temSaldo(500))],
-          ['Festa completa (R$ 30.000)',()=>{M(-30000,'Casamento');P.par.cas=1;P.par.vinculo='Cônjuge';S('fel',15);return['Festa até de manhã, com bem-casado na saída.',G]},()=>(!temSaldo(30000))],
-          ['Cancelar',()=>'Vocês decidiram esperar um pouco mais.']
-        ]);return `${P.par.n} disse sim!`;
-      }P.par.rel=cl(P.par.rel-10);return['Levou um "ainda não estou pronto(a)".',B];
-    },'casamento']]:[]),
-    ...(a>=18&&a<=(P.g==='F'?45:60)?[[P.par.g===P.g?'Adotar uma criança':'Tentar ter um filho',()=>{
-      if(chance(.5)){const g=pick(['M','F']),f=prepararNPC({n:pick(NM[g]),g,a:0,rel:90,look:npcLook(g),cor:P.cor,vivo:true},'Filho(a)');P.fil.push(f);S('fel',12);return[`Chegou ${f.n}!`,G]}return'Ainda não foi dessa vez.';
-    },'filho']]:[]),
-    [P.par.cas?'Pedir divórcio':'Terminar',()=>{const n=P.par.n;if(P.par.cas&&P.m>0)M(-P.m/2,'Divisão de bens em dinheiro');P.exRelacoes.push({...P.par,vinculo:'Ex'});P.par=null;S('fel',-8);return `Você e ${n} se separaram.`},'terminar']
-  ]}]:[];
-  const fil=P.fil.map((f,i)=>({p:f,i:'f'+i,b:[['Passar tempo junto',()=>convivio(f),'conviver']]}));
-  const amigos=P.amigos.map((f,i)=>({p:f,i:'a'+i,b:[
-    ['Encontrar o amigo',()=>convivio(f),'conviver']
-  ]}));
-  return{fam,par,fil,amigos,can:!P.par&&a>=15};
-}
-function encontroRomantico(){
-  if(!RELS().can)return '';
-  const g=P.g==='F'?(chance(.88)?'M':'F'):(chance(.88)?'F':'M'),cor=pick(COR),p=prepararNPC({...person(g,cl(P.age+rnd(-3,4),15,99),rnd(0,3),cor),rel:rnd(45,75)},'Namoro');
-  ask('Alguém novo',`Você conheceu ${p.n}, ${p.a} anos, ${p.prof}, num ${pick(['forró','aniversário de um amigo','aplicativo de namoro','churrasco','culto','trabalho'])}.`,[
-    ['Chamar para sair',()=>{
-      if(!gastarTempo('amor'))return '';
-      if(chance(.35+P.s.apa/200)){P.par=p;p.contato={ano:year(),dia:P.tempo.dia};S('fel',8);return['Vocês começaram a namorar.',G]}
-      S('fel',-3);return['Não rolou.',B];
-    },!!bloqueioTempo('amor')],
-    ['Deixar quieto',()=>'']
+function removerNPC(lista,n){const i=lista.indexOf(n);if(i>=0)lista.splice(i,1)}
+function escolherContato(tipo){
+  if(P.age<5||(tipo==='amor'&&P.age<15))return '';
+  const chave=tipo==='amizade'?'amigo':tipo;
+  const origem=tipo==='escola'?'Escola':tipo==='trabalho'?'Trabalho':tipo==='amor'?'Encontro':'Vizinhança';
+  if(!P.oportunidades[chave]){
+    P.oportunidades[chave]=Array.from({length:3},()=>{
+      const g=pick(['M','F']);
+      let min=Math.max(5,P.age-3),max=Math.min(110,P.age+5);
+      if(tipo==='amor'){min=P.age<18?15:Math.max(18,P.age-8);max=P.age<18?17:Math.min(110,P.age+8)}
+      else if(P.age<18)max=Math.min(17,max);else min=Math.max(18,min);
+      const cor=pick(COR),p=prepararNPC({...person(g,rnd(min,max),rnd(0,3),cor),rel:rnd(35,60)},'Conhecido(a)');
+      p.origem=origem;p.confianca=30;p.romance=tipo==='amor'?rnd(18,35):0;p.potencialRomance=tipo==='amor';
+      if(p.a<18)p.prof='Estudante';
+      if(tipo==='amor')p.status=chance(.2)?'Em relacionamento':'Solteiro(a)';
+      return p;
+    });
+  }
+  const candidatos=P.oportunidades[chave];
+  ask(tipo==='amor'?'Quem você quer conhecer?':'Pessoas por perto',
+    tipo==='amor'?'Cada pessoa tem uma história e suas próprias preferências. Escolha com quem quer conversar.':'Escolha alguém para puxar assunto.',[
+    ...candidatos.map(n=>[`${n.n} · ${n.a} anos · ${n.personalidade}${tipo==='amor'?' · '+n.status:''}`,()=>{
+      if(!gastarTempo(chave))return '';
+      removerNPC(candidatos,n);
+      if(tipo==='escola'||tipo==='trabalho'){n.vinculo='Colega de '+origem.toLowerCase();P.colegas.push(n)}
+      else if(tipo==='amizade'){n.vinculo='Amizade';P.amigos.push(n)}
+      else P.conhecidos.push(n);
+      registrarRelacao(n,'Primeiro contato');S('fel',3);
+      return `Você conversou com ${n.n} e trocou contato.`;
+    },()=>!!bloqueioTempo(chave)||(tipo==='amor'&&n.status!=='Solteiro(a)')]),
+    ['Voltar',()=>'']
   ]);
   return '';
 }
+function novaAmizade(){return escolherContato('amizade')}
+function encontroRomantico(){return escolherContato('amor')}
+function idadeRomantica(n){return P.age>=15&&n.a>=15&&((P.age<18&&n.a<18)||(P.age>=18&&n.a>=18))}
+function podeNamorar(n){return idadeRomantica(n)&&n.status==='Solteiro(a)'&&n.vivo&&n.disponivel&&n.rel>=55&&n.confianca>=45&&n.romance>=35&&!P.par&&!n.conflito}
+function comecarNamoro(n){
+  if(!podeNamorar(n))return '';
+  if(!chance(cl(45+(n.rel-55)+(n.confianca-45)*.45+n.romance*.2,45,95)/100)){
+    efeitoRel(n,'Convite recusado',-5,-2,-3,-5);return [`${n.n} prefere que vocês continuem como estão.`,B];
+  }
+  for(const l of [P.amigos,P.colegas,P.conhecidos,P.exRelacoes,P.afastados])removerNPC(l,n);
+  n.vinculo='Namoro';n.status='Em relacionamento';n.cas=0;n.noivo=false;P.par=n;
+  efeitoRel(n,'Início de namoro',8,8,10,10);
+  return [`Você e ${n.n} começaram a namorar!`,G];
+}
+function respostaSocial(n,tipo,bom,ruim){
+  const ajuste=n.personalidade==='Carinhoso(a)'?8:n.personalidade==='Reservado(a)'&&tipo==='Flertou'?-12:n.personalidade==='Cabeça-dura'&&tipo==='Conversa difícil'?-12:0;
+  const prob=cl(55+(n.rel-50)*.45+(n.confianca-50)*.15+ajuste-(n.conflito&&tipo!=='Pedido de desculpas'?10:0),25,85)/100;
+  const sorte=random();
+  if(sorte<prob){if(tipo==='Pedido de desculpas'||tipo==='Conversa difícil')n.conflito=false;efeitoRel(n,tipo,bom[0],bom[1],bom[2],bom[3]||0);return [bom[4],G]}
+  if(sorte<prob+.12){registrarRelacao(n,tipo+' · sem mudança');return `Foi uma interação tranquila com ${n.n}, sem mudança na relação.`}
+  efeitoRel(n,tipo,ruim[0],ruim[1],ruim[2],ruim[3]||0);return [ruim[4],B];
+}
+function confirmarRel(n,tipo,titulo,descricao,opcoes){
+  const k='rel:'+n.id+':'+tipo;
+  ask(titulo,descricao,[...opcoes.map(([nome,fn,restricao])=>[nome,()=>{
+    if(!P.vivo||!n.vivo||restricao?.()||!gastarTempo(k))return '';
+    return fn();
+  },()=>!!bloqueioTempo(k)||!!restricao?.()]),['Voltar',()=>'']]);
+  return '';
+}
+function presenteRel(n){
+  return confirmarRel(n,'presente','Escolher presente',`O que você quer dar a ${n.n}?`,[
+    ['Cartão feito à mão (grátis)',()=>respostaSocial(n,'Presente',[4,3,2,0,'Gostou do carinho.'],[0,0,0,0,'Agradeceu educadamente.'])],
+    ['Caixa de doces (R$ 35)',()=>{M(-35,'Presente');efeitoRel(n,'Presente',6,3,2);return `${n.n} adorou a lembrança.`},()=>!temSaldo(35)],
+    ['Presente especial (R$ 250)',()=>{M(-250,'Presente');return respostaSocial(n,'Presente',[11,5,4,0,'O presente fez sucesso!'],[-2,0,-2,0,'Não era bem o gosto da pessoa.'])},()=>!temSaldo(250)]
+  ]);
+}
+function noivar(n){
+  return confirmarRel(n,'noivado','Fazer o pedido',`Você quer pedir ${n.n} em casamento?`,[
+    ['Fazer o pedido',()=>{
+      if(chance(cl(n.rel*.65+n.confianca*.23,20,95)/100)){n.noivo=true;n.vinculo='Noivado';efeitoRel(n,'Noivado',7,6,10,8);return [`${n.n} aceitou! Agora vocês estão noivos.`,G]}
+      efeitoRel(n,'Pedido recusado',-8,-3,-5,-3);return ['A resposta foi: ainda não.',B]
+    },()=>P.par!==n||n.noivo||n.cas||P.age<18||n.a<18||n.rel<70||n.confianca<60]
+  ]);
+}
+function casamentoRel(n){
+  return confirmarRel(n,'casamento','Planejar casamento','Escolha como vocês querem celebrar.',[
+    ...[[500,'Cartório'],[4500,'Almoço com a família'],[30000,'Festa completa']].map(([valor,nome])=>[nome+' · '+R$(valor),()=>{
+      M(-valor,'Casamento');n.cas=1;n.noivo=false;n.vinculo='Cônjuge';efeitoRel(n,'Casamento',8,8,12,8);return [`Casamento celebrado! ${nome} e muitas histórias para contar.`,G];
+    },()=>P.par!==n||!n.noivo||!temSaldo(valor)||P.age<18||n.a<18])
+  ]);
+}
+function familiaPlanejada(n,tipo){
+  const bloqueio=()=>P.age<18||!n.vivo||P.par!==n||n.a<18||!!P.planoFamilia||n.rel<55||n.confianca<50||(tipo==='Nascimento'&&(n.g===P.g||(P.g==='F'?P.age:n.a)>45));
+  return confirmarRel(n,'filho','Aumentar a família',tipo==='Nascimento'?'Vocês querem conversar sobre ter uma criança?':'Iniciar uma adoção na simulação? A chegada não é imediata.',[
+    [tipo==='Nascimento'?'Tentar ter uma criança':'Iniciar processo',()=>{
+      if(!chance(.72)){efeitoRel(n,'Plano de família adiado',0,0,-2);return 'Vocês resolveram esperar mais um pouco.'}
+      P.planoFamilia={tipo,ano:year()+1,parId:n.id};
+      efeitoRel(n,'Planejamento familiar',4,5,5);
+      return [`Plano iniciado. A expectativa é para o próximo ano.`,G];
+    },bloqueio]
+  ]);
+}
+function acoesPessoa(n,grupo){
+  if(!n.vivo)return [];
+  const b=[
+    [grupo==='amigos'?'Encontrar o amigo':'Passar tempo junto',()=>convivio(n),'conviver'],
+    ['Conversar e desabafar',()=>respostaSocial(n,'Conversa',[5,6,3,0,`${n.n} ouviu você com atenção.`],[-1,-2,-1,0,'A conversa ficou meio atravessada.']),'conversa'],
+    ['Elogiar',()=>respostaSocial(n,'Elogio',[4,2,2,0,'O elogio arrancou um sorriso.'],[0,-1,0,0,'A pessoa não soube muito bem como reagir.']),'elogio'],
+    ['Dar um presente',()=>presenteRel(n),'presente',true],
+    ['Discutir',()=>confirmarRel(n,'discussao','Conversa difícil',`O que você quer fazer com ${n.n}?`,[
+      ['Expor o incômodo com calma',()=>respostaSocial(n,'Conversa difícil',[4,6,1,0,'Vocês conseguiram se entender.'],[-4,-3,-2,0,'O assunto ficou pendente.'])],
+      ['Perder a paciência',()=>{n.conflito=true;efeitoRel(n,'Discussão',-15,-12,-5,-6);return ['A discussão saiu do controle.',B]}]
+    ]),'discussao',true]
+  ];
+  if(n.conflito||n.rel<50)b.push(['Pedir desculpas',()=>respostaSocial(n,'Pedido de desculpas',[8,7,3,0,'O pedido foi ouvido.'],[-2,-2,-2,0,'Ainda precisa de tempo.']),'desculpa']);
+  if((grupo==='fam'&&n.a>=18&&P.age<30)||(grupo==='fil'&&n.a>=18))b.push(['Pedir dinheiro',()=>{
+    const v=grupo==='fil'?200:CLS[P.cls].ped;
+    if(chance(n.rel/130)){M(v,'Ajuda familiar');efeitoRel(n,'Ajuda financeira',0,2,3);return [`Ganhou ${R$(v)}.`,G]}
+    efeitoRel(n,'Pedido de dinheiro recusado',-5,-2,-2);return ['Levou um sermão sobre dinheiro.',B];
+  },'dinheiro']);
+  if(P.age>=18)b.push(['Ajudar financeiramente',()=>confirmarRel(n,'ajuda','Ajudar alguém','Quanto deseja oferecer?',[
+    ...[100,500,1000].map(v=>[R$(v),()=>{M(-v,'Ajuda a '+n.n);efeitoRel(n,'Ajuda financeira',8,7,3);return `${n.n} agradeceu pela ajuda.`},()=>!temSaldo(v)])
+  ]),'ajuda',true]);
+  if(['colegas','conhecidos','afastados'].includes(grupo))b.push(['Construir amizade',()=>{
+    for(const l of [P.colegas,P.conhecidos,P.afastados])removerNPC(l,n);
+    n.vinculo='Amizade';P.amigos.push(n);efeitoRel(n,'Amizade',6,5,4);return `Você e ${n.n} se tornaram amigos.`;
+  },'amizade']);
+  if(grupo==='amigos'&&!n.melhorAmigo)b.push(['Tornar melhor amigo(a)',()=>{n.melhorAmigo=true;efeitoRel(n,'Melhor amizade',5,7,5);return `${n.n} agora é seu melhor amigo ou amiga!`},'melhorAmigo']);
+  if(grupo==='amigos'&&n.melhorAmigo)b.push(['Pedir conselho',()=>respostaSocial(n,'Conselho',[4,6,5,0,'O conselho ajudou você a enxergar a situação de outro jeito.'],[-2,-1,0,0,'O conselho não fez muito sentido para você.']),'conselho']);
+  if(grupo==='fil'&&n.a<18&&P.age>=18)b.push(['Acompanhar os estudos',()=>{efeitoRel(n,'Atenção aos estudos',6,5,4);return `Você ajudou ${n.n} com a rotina escolar.`},'orientar']);
+  if(['colegas','conhecidos','amigos','ex'].includes(grupo)&&idadeRomantica(n)&&!P.par){
+    b.push(['Flertar',()=>respostaSocial(n,'Flertou',[5,3,3,14,'A conversa ganhou um clima especial.'],[-3,-2,-2,-5,'O clima não estava para romance.']),'flerte']);
+    b.push([grupo==='ex'?'Tentar reatar':'Pedir em namoro',()=>comecarNamoro(n),'namoro']);
+  }
+  if(grupo==='amigos'||grupo==='colegas'||grupo==='conhecidos')b.push(['Se afastar',()=>confirmarRel(n,'afastar','Dar um tempo',`Você quer se afastar de ${n.n}?`,[['Confirmar',()=>{
+    for(const l of [P.amigos,P.colegas,P.conhecidos])removerNPC(l,n);
+    n.vinculo='Afastado(a)';P.afastados.push(n);efeitoRel(n,'Afastamento',-12,-12,-2);return 'Vocês deixaram de manter contato regular.';
+  }]]),'afastar',true]);
+  if(grupo==='par'){
+    b.push(['Encontro a dois',()=>confirmarRel(n,'encontro','Combinar um encontro','Escolha o programa.',[
+      ['Passeio na praça (grátis)',()=>{efeitoRel(n,'Encontro',6,5,5,8);return 'Vocês caminharam juntos e esqueceram do tempo.'}],
+      ['Lanche e cinema (R$ 100)',()=>{M(-100,'Encontro');efeitoRel(n,'Encontro',8,6,6,10);return 'O encontro terminou com boas risadas.'},()=>!temSaldo(100)],
+      ['Jantar especial (R$ 250)',()=>{M(-250,'Encontro');efeitoRel(n,'Encontro',10,8,8,10);return 'Foi uma noite para guardar na memória.'},()=>!temSaldo(250)]
+    ]),'encontro',true]);
+    if(P.age>=18&&n.a>=18&&!n.cas&&!n.noivo)b.push(['Pedir em casamento',()=>noivar(n),'noivado',true]);
+    if(n.noivo&&!n.cas)b.push(['Organizar casamento',()=>casamentoRel(n),'casamento',true]);
+    if(P.age>=18&&n.a>=18){
+      if(n.g!==P.g&&(P.g==='F'?P.age:n.a)<=45)b.push(['Tentar ter um filho',()=>familiaPlanejada(n,'Nascimento'),'filho',true]);
+      b.push(['Planejar adoção',()=>familiaPlanejada(n,'Adoção'),'filho',true]);
+    }
+    b.push([n.cas?'Pedir divórcio':'Terminar relacionamento',()=>confirmarRel(n,'terminar','Encerrar relacionamento','Esta decisão muda a relação de vocês. Se casados, haverá divisão simulada de caixa.',[
+      ['Confirmar término',()=>separarPar(n,n.cas?'Divórcio':'Término')]
+    ]),'terminar',true]);
+  }
+  return b;
+}
+function RELS(){
+  const grupo=(lista,prefixo,tipo)=>lista.map((p,i)=>({p,i:prefixo+i,b:acoesPessoa(p,tipo),grupo:tipo}));
+  const fam=[...grupo(P.pais,'','fam'),...grupo(P.familia,'fa','fam')];
+  const par=P.par?[{p:P.par,i:'par',b:acoesPessoa(P.par,'par'),grupo:'par'}]:[];
+  return {fam,par,fil:[...grupo(P.fil,'f','fil'),...grupo(P.netos,'n','fil')],amigos:grupo(P.amigos,'a','amigos'),
+    colegas:grupo(P.colegas,'c','colegas'),conhecidos:grupo(P.conhecidos,'co','conhecidos'),ex:grupo(P.exRelacoes,'ex','ex'),afastados:grupo(P.afastados,'af','afastados'),can:!P.par&&P.age>=15};
+}
+function listaRelacoes(r=RELS()){return [...r.fam,...r.par,...r.fil,...r.amigos,...r.colegas,...r.conhecidos,...r.ex,...r.afastados]}
 function PAT(){
   const L=[],a=P.age,ren=P.job?P.job.sal:0;
   const add=(k,t,sub,ok,fn,motivo='',grp='Comprar e morar')=>L.push({grp,k,t,sub,ok,fn,motivo});
@@ -1086,20 +1519,53 @@ function render(){
   if(sheet)renderSheet();
 }
 const SH_T={c:['Carreira e estudos','var(--bl)'],p:['Bens e moradia','var(--or)'],r:['Relações','var(--pk)'],a:['Atividades','var(--pu)'],f:['Sua ficha','var(--g)']};
-function openSheet(k){sheet=k;$('sheet').classList.add('open');renderSheet();$('shx').focus()}
-function closeSheet(){sheet=null;$('sheet').classList.remove('open')}
+function openSheet(k){sheet=k;relPerfil=null;$('sheet').classList.add('open');renderSheet();$('shx').focus()}
+function closeSheet(){sheet=null;relPerfil=null;$('sheet').classList.remove('open')}
 $('shx').onclick=closeSheet;
 function bloqueioRelacao(x,j){
-  const tipo=x.b[j]?.[2];
-  if(!tipo)return 'Ação indisponível';
-  if(!x.p.disponivel&&tipo==='conviver')return 'Pessoa indisponível';
-  if(x.i==='par'&&tipo==='conviver'&&!temSaldo(150))return 'Precisa de R$ 150';
-  if(tipo==='dinheiro'&&P.age>=30)return 'Até 29 anos';
-  if(tipo==='casamento'){
-    if(!temSaldo(500))return 'Precisa de R$ 500';
-    if(x.p.rel<65||x.p.confianca<50)return 'Exige afinidade 65% e confiança 50%';
-  }
+  const tipo=x.b[j]?.[2],n=x.p;
+  if(!tipo||!n.vivo)return 'Ação indisponível';
+  if(!n.disponivel&&!['desculpa','afastar','terminar'].includes(tipo))return 'Pessoa indisponível';
+  if(tipo==='ajuda'&&!temSaldo(100))return 'Precisa de R$ 100';
+  if(tipo==='amizade'&&(n.rel<45||n.confianca<35))return 'Exige afinidade 45% e confiança 35%';
+  if(tipo==='melhorAmigo'&&(n.rel<80||n.confianca<70))return 'Exige afinidade 80% e confiança 70%';
+  if(tipo==='flerte'&&(!idadeRomantica(n)||n.status!=='Solteiro(a)'||n.conflito))return 'Não disponível para romance';
+  if(tipo==='namoro'&&!podeNamorar(n))return 'Exige solteiros, afinidade 55%, confiança 45%, romance 35% e boa convivência';
+  if(tipo==='noivado'&&(n.rel<70||n.confianca<60))return 'Exige afinidade 70% e confiança 60%';
+  if(tipo==='casamento'&&!temSaldo(500))return 'Precisa de R$ 500';
+  if(tipo==='filho'&&(P.planoFamilia||n.rel<55||n.confianca<50))return P.planoFamilia?'Já existe um plano familiar':'Exige afinidade 55% e confiança 50%';
   return bloqueioTempo(chaveRelacao(x,j));
+}
+function renderRelacoes(){
+  const r=RELS(),todos=listaRelacoes(r),perfil=todos.find(x=>x.p.id===relPerfil);
+  const avatarNPC=n=>n.look?avatar(n.look,n.g,n.a,n.cor||P.cor,80,'#fde2ea'):'';
+  const barra=(nome,v,cor)=>`<div class="relstat"><span>${esc(nome)}</span><b>${v}%</b><div class="minitrack"><div style="width:${cl(v)}%;background:${cor}"></div></div></div>`;
+  const estado=n=>n.ausente?'Ausente':n.vivo===false?'Falecido(a)':n.disponivel?'Disponível':'Ocupado(a)';
+  const titulo=x=>x.grupo==='amigos'&&x.p.melhorAmigo?'Melhor amizade':x.p.papel||x.p.vinculo;
+  const mini=x=>`<button class="relcard" data-rel-id="${esc(x.p.id)}"><span class="av">${avatarNPC(x.p)}</span><span class="relname"><strong>${esc(x.p.n)}</strong><small>${esc(titulo(x))} · ${esc(x.p.a+' anos')} · ${esc(estado(x.p))}</small>${x.p.vivo?barra('Afinidade',x.p.rel,'var(--pk)'):''}</span><span class="relchev" aria-hidden="true">›</span></button>`;
+  if(perfil){
+    const x=perfil,n=x.p;
+    return `<button class="act relback" data-k="rel-voltar">← Todos os relacionamentos</button>
+      <div class="relhero"><span class="av">${avatarNPC(n)}</span><div><h3>${esc(n.n)}</h3><p>${esc(titulo(x))} · ${n.a} anos</p><small>${esc(estado(n))}</small></div></div>
+      <div class="relmetrics">${barra('Afinidade',n.rel,'var(--pk)')}${barra('Confiança',n.confianca,'var(--bl)')}${barra('Saúde',n.saude,'var(--g)')}${(x.grupo==='par'||n.romance>0)?barra('Romance',n.romance,'var(--or)'):''}</div>
+      <div class="facts">${[['Ocupação',n.prof||'Não informada'],['Origem',n.origem],['Personalidade',n.personalidade],['Interesses',n.interesses.join(' · ')],['Aparência',n.aparencia+'%'],...(n.a>=15?[['Situação amorosa',n.status]]:[]),['Convivência',n.conflito?'Em conflito':'Sem conflito registrado'],['Último contato',n.contato?n.contato.ano+' · dia '+n.contato.dia:'Sem registro']].map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+      ${x.b.length?'<h5>Interagir</h5><div class="relactions">'+x.b.map(([l],j)=>{const m=bloqueioRelacao(x,j);return `<button class="act" data-p="${esc(n.id)}" data-j="${j}" ${!m&&P.vivo?'':'disabled'}>${esc(l)}<small>${esc(m||'1 ponto ao confirmar')}</small></button>`}).join('')+'</div>':''}
+      <h5>Memórias</h5>${n.historico.length?`<div class="facts">${n.historico.slice(-12).reverse().map(e=>`<div><span>${e.ano} · dia ${e.dia}</span><b>${esc(e.tipo)}</b></div>`).join('')}</div>`:'<p class="relmuted">Ainda não há memórias registradas.</p>'}`;
+  }
+  const grupo=(nome,a)=>a.length?'<h5>'+esc(nome)+'</h5>'+a.map(mini).join(''):'';
+  const procurar=(k,t,sub)=>`<button class="act" data-k="${k}" ${bloqueioTempo(k)||!P.vivo?'disabled':''}>${esc(t)}<small>${esc(bloqueioTempo(k)||sub)}</small></button>`;
+  const vivos=a=>a.filter(x=>x.p.vivo),mortos=todos.filter(x=>!x.p.vivo&&!x.p.ausente);
+  const fila=P.planoFamilia?`<div class="facts"><div><span>Plano familiar</span><b>${esc(P.planoFamilia.tipo)} · ${P.planoFamilia.ano}</b></div></div>`:'';
+  return `<div class="relsummary"><div><b>${todos.filter(x=>x.p.vivo).length}</b><small>Pessoas</small></div><div><b>${P.amigos.filter(n=>n.vivo).length}</b><small>Amizades</small></div><div><b>${P.fil.length}</b><small>Filhos</small></div></div>`+
+    grupo('Família',r.fam.filter(x=>x.p.vivo||x.p.ausente))+
+    '<h5>Vida amorosa</h5>'+(r.par.length?mini(r.par[0]):r.can?procurar('amor','Conhecer alguém','Escolher entre pessoas novas'):'<p class="relmuted">O romance começa aos 15 anos.</p>')+fila+
+    grupo('Filhos e netos',vivos(r.fil))+
+    grupo('Pessoas que você conheceu',vivos(r.conhecidos))+
+    '<h5>Amizades</h5>'+vivos(r.amigos).map(mini).join('')+(P.age>=5?procurar('amigo','Conhecer novas pessoas','Vizinhança e vida social'):'')+
+    grupo('Colegas',vivos(r.colegas))+
+    (P.age>=5&&(P.sch||P.fac)?procurar('escola','Conhecer colegas de estudo','Na escola ou faculdade'):'')+
+    (P.job?procurar('trabalho','Conhecer colegas de trabalho','No seu emprego'):'')+
+    grupo('Ex-relacionamentos',vivos(r.ex))+grupo('Contatos afastados',vivos(r.afastados))+grupo('Memorial',mortos);
 }
 function motivoAcao(x){
   const idade={est:5,acad:14,vis:10,pel:5,des:6,festa:3,com:2,mus:3,via:18,bal:18,mega:18,passeio:12,emp:16,conc:17,enem:18,fura:14,biz:18};
@@ -1133,13 +1599,8 @@ function renderSheet(){
     list(PAT());
     if(P.livro.length){h+='<h5>Livro-caixa (últimos lançamentos)</h5>'+facts(P.livro.slice(-10).reverse().map(x=>[esc(x.motivo)+' · '+x.ano+'/'+x.dia,R$(reais(x.valorCent))]))}
   }
-  if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],['Dinheiro',R$(P.m)],['Condicionamento',P.condicionamento+'%'],['Patrimônio líquido',R$(reais(patrimonio()))],...(P.migracao?[['Nota de migração',P.migracao]]:[]),...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
-  if(sheet==='r'){const r=RELS(),pp=(x,lab)=>{const dead=x.p.vivo===false;return`<div class="person"><span class="av">${x.p.look?avatar(x.p.look,x.p.g,x.p.a,x.p.cor||P.cor,80,'#fde2ea'):''}</span><b>${esc(x.p.n)}</b><small>${lab} · ${dead?(x.p.ausente?'ausente':'falecid'+(x.p.g==='F'?'a':'o')):x.p.a+' anos'}${x.p.prof?' · '+esc(x.p.prof):''}</small>${dead?'':`<div class="minitrack"><div style="width:${x.p.rel}%"></div></div><small>Afinidade ${x.p.rel}% · Confiança ${x.p.confianca}% · ${x.p.contato?'Último encontro '+x.p.contato.ano+'/'+x.p.contato.dia:'Sem registro de encontro'}</small>`}<div class="btns">${x.b.map(([l],j)=>`<button data-p="${x.i}" data-j="${j}" ${P.vivo&&!bloqueioRelacao(x,j)?'':'disabled'}>${esc(l)} · ${esc(bloqueioRelacao(x,j)||'1 ponto')}</button>`).join('')}</div></div>`};
-    h+='<h5>Família</h5>'+r.fam.map(x=>pp(x,x.p.papel)).join('');
-    h+='<h5>Amor</h5>'+(r.par.length?pp(r.par[0],r.par[0].p.cas?'Cônjuge':'Namoro'):'')+(r.can?`<button class="act" data-k="amor" ${bloqueioTempo('amor')||!P.vivo?'disabled':''}>Procurar alguém<small>${bloqueioTempo('amor')||'Conhecer gente nova · 1 ponto'}</small></button>`:(P.par?'':'<p style="margin:0;color:var(--mu);font-size:14px">A partir dos 15 anos.</p>'));
-    if(r.fil.length)h+='<h5>Filhos</h5>'+r.fil.map(x=>pp(x,x.p.g==='F'?'Filha':'Filho')).join('');
-    h+='<h5>Amizades</h5>'+r.amigos.map(x=>pp(x,'Amizade')).join('')+(P.age>=5?`<button class="act" data-k="amigo" ${P.vivo?'':'disabled'}>Conhecer gente nova<small>Ver oportunidade de amizade · 1 ponto ao confirmar</small></button>`:'');
-  }
+  if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':P.par.noivo?'Noiv'+o_a()+' de ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],['Dinheiro',R$(P.m)],['Condicionamento',P.condicionamento+'%'],['Patrimônio líquido',R$(reais(patrimonio()))],...(P.migracao?[['Nota de migração',P.migracao]]:[]),...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
+  if(sheet==='r')h+=renderRelacoes();
   if(sheet==='f'&&P.ultimoRelatorio){
     const r=P.ultimoRelatorio;
     h+='<h5>Último fechamento anual</h5>'+facts([['Ano',r.ano],['Salário',R$(reais(r.salarioCent))],['Receitas',R$(reais(r.receitaCent))],['Despesas',R$(reais(r.despesasCent))],['Caixa ao encerrar',R$(reais(r.caixaDepoisCent??P.caixaCent))],['Patrimônio líquido',R$(reais(r.patrimonioCent??patrimonio()))]]);
@@ -1156,6 +1617,9 @@ function executarAcao(k){
     return true;
   }
   if(k==='dia'){proximoDia();return true}
+  if(k==='rel-voltar'){relPerfil=null;renderSheet();return true}
+  if(k==='escola'&&P.age>=5&&(P.sch||P.fac)){escolherContato(k);save();return true}
+  if(k==='trabalho'&&P.job){escolherContato(k);save();return true}
   if(k==='amor'&&RELS().can){act(k,encontroRomantico);return true}
   if(k==='amigo'&&P.age>=5){act(k,novaAmizade);return true}
   const x=[...ACTS(),...CARR(),...PAT()].find(z=>z.k===k);
@@ -1167,14 +1631,15 @@ function executarAcao(k){
 function executarRelacao(id,j){
   if(!P?.vivo||open||P.episodio)return false;
   const r=RELS();
-  const x=[...r.fam,...r.par,...r.fil,...r.amigos].find(x=>String(x.i)===String(id));
+  const x=listaRelacoes(r).find(x=>String(x.i)===String(id)||x.p.id===id);
   if(!x?.b[j]||bloqueioRelacao(x,j))return false;
-  act(chaveRelacao(x,j),x.b[j][1]);
+  if(x.b[j][3])x.b[j][1]();else act(chaveRelacao(x,j),x.b[j][1]);
   return true;
 }
 $('acts').addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b||b.disabled||!P||!P.vivo||open)return;
+  if(b.dataset.relId!=null){relPerfil=b.dataset.relId;renderSheet();return}
   if(b.dataset.p!=null){executarRelacao(b.dataset.p,+b.dataset.j);return}
   executarAcao(b.dataset.k);
 });
@@ -1211,7 +1676,10 @@ function migrate(p){
   p.candidaturas??={};
   p.educacao??=[];
   p.amigos??=[];
+  p.par??=null;p.pais??=[];p.fil??=[];
   p.exRelacoes??=[];
+  p.eventosNordeste??={};p.eleicoes??={};
+  p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};
   p.bens??={};
   p.encargosBens??={};
@@ -1228,11 +1696,8 @@ function migrate(p){
     p.intervalos=p.job?[{diaInicio:p.tempo?.dia||1,diaFim:null,anualCent:cent(p.job.sal*13),cargo:p.job.n,trilha:p.job.trilha}]:[];
     if(legado&&p.job)p.migracao='Emprego antigo: dias trabalhados a partir da agenda registrada; histórico de experiência por trilha começa agora.';
   }
-  const pessoas=[...(p.pais||[]).map(x=>[x,'Família']),...(p.fil||[]).map(x=>[x,'Filho(a)']),...(p.amigos||[]).map(x=>[x,'Amizade']),...(p.par?[[p.par,p.par.cas?'Cônjuge':'Namoro']]:[])];
-  for(const [npc,vinculo] of pessoas){
-    npc.id??='npc-'+(++p.sequencia);npc.vinculo=vinculo;
-    npc.confianca??=Math.round(npc.rel*.75);npc.contato??=null;npc.disponivel??=true;npc.historico??=[];
-  }
+  const pessoas=[...(p.pais||[]).map(x=>[x,'Família']),...(p.familia||[]).map(x=>[x,x.papel||'Família']),...(p.fil||[]).map(x=>[x,x.papel||'Filho(a)']),...(p.netos||[]).map(x=>[x,x.papel||'Neto(a)']),...p.amigos.map(x=>[x,'Amizade']),...p.colegas.map(x=>[x,x.vinculo||'Colega']),...p.conhecidos.map(x=>[x,'Conhecido(a)']),...p.exRelacoes.map(x=>[x,'Ex']),...p.afastados.map(x=>[x,x.vinculo||'Afastado(a)']),...(p.par?[[p.par,p.par.cas?'Cônjuge':p.par.noivo?'Noivado':'Namoro']]:[])];
+  for(const [npc,vinculo] of pessoas)prepararDadosNPC(npc,vinculo,()=> 'npc-'+(++p.sequencia));
   if(p.fac){p.fac.anoInicio??=ANO0+p.age-p.fac.y;p.fac.resultado??=Math.min(100,p.fac.y*20)}
   if(!p.educacao.length&&p.ed>0)p.educacao.push({curso:ED[p.ed],tipo:'Escolaridade registrada no save anterior',ano:ANO0+p.age});
   if(!p.tempo){
