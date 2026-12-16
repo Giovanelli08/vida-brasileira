@@ -32,7 +32,8 @@ function jogo(saved) {
       executarAcao,executarRelacao,atualizarCaixa,assumirCargo,sairEmprego,remuneracaoCent,
       adquirirBem,venderBem,patrimonio,atualizarBens,criarDivida,M,ganho,ofertaPromocao,
       oferecerPromocao,vagasCatalogo,requisitoVaga,entrevistar,prepararNPC,matricular,ageUp,PAT,previsao,
-      born,configurar:c=>Object.assign(C,c),openSheet,closeSheet,RELS,renderRelacoes,anoSocial,idadeRomantica,escolherContato,listaRelacoes,eventoSocialAnual,EVENTOS_NORDESTE,elegivelNordeste,escolherNordeste,enfileirarNordeste,processarEleicao,modificadorFesta,pesoEventoNordeste,multiplicarEfeitoNordeste,aplicarDesfechoNordeste,alvoNordeste};
+      born,configurar:c=>Object.assign(C,c),openSheet,closeSheet,RELS,renderRelacoes,anoSocial,idadeRomantica,escolherContato,listaRelacoes,eventoSocialAnual,EVENTOS_NORDESTE,elegivelNordeste,escolherNordeste,enfileirarNordeste,processarEleicao,modificadorFesta,pesoEventoNordeste,multiplicarEfeitoNordeste,aplicarDesfechoNordeste,alvoNordeste,
+      CENAS_VIDA,RELATOS_VIDA,pickEvents,disponivelVida,render,renderDiary};
   }`);
   const math = Object.create(Math);
   math.random = () => 0.5;
@@ -45,9 +46,66 @@ function jogo(saved) {
     bens: {}, div: [], flags: {}, used: [], tempo: api.novoTempo(), log: [{ a: 21, l: [] }],
     look: { h: 'longo', hc: '#222222', sh: '#223322' }, ed: 2, casaP: 1
   });
-  return { ...api, salvo: () => saved, botoes:()=>elements.get('mc').children,
+  return { ...api, salvo: () => saved, el:id=>document.getElementById(id), botoes:()=>elements.get('mc').children,
     responder: i => elements.get('mc').children[i].onclick() };
 }
+
+test('HUD alterna diario e secoes e bloqueia o fundo do modal',()=>{
+  const j=jogo();j.render();j.openSheet('r');
+  assert.equal(j.el('timeline').hidden,true);
+  assert.equal(j.el('sheet').hidden,false);
+  j.closeSheet();
+  assert.equal(j.el('timeline').hidden,false);
+  assert.equal(j.el('sheet').hidden,true);
+  assert.equal(j.el('acts').innerHTML,'');
+  j.confirmarAno();
+  assert.equal(j.el('game').inert,true);
+  assert.doesNotMatch(j.Q[0].x,/pontos/i);
+  j.responder(1);
+  assert.equal(j.el('game').inert,false);
+  assert.equal(j.el('modal').hidden,true);
+});
+test('diario abre ano mais recente e recolhe registros tecnicos',()=>{
+  const j=jogo(),p=j.personagem();
+  p.log=[{a:20,l:[['Ano antigo','']]},{a:21,l:[['Ano recente',''],['Fechamento: resumo','']]}];
+  j.renderDiary();
+  const h=j.el('log').innerHTML;
+  assert.ok(h.indexOf('Ano recente')<h.indexOf('Ano antigo'));
+  assert.match(h,/<details[^>]*>[\s\S]*Resumo e vínculos/);
+});
+test('novos eventos têm os três perfis e desfecho neutro sem efeito',()=>{
+  const j=jogo();
+  assert.equal(j.CENAS_VIDA.length,38);assert.equal(j.RELATOS_VIDA.length,18);
+  for(const e of j.CENAS_VIDA){
+    assert.equal(new Set(e.opcoes.map(o=>o.tipo)).size,3);
+    assert.equal(Object.keys(e.opcoes.find(o=>o.tipo==='neutro').efeitos).length,0);
+  }
+  for(const e of j.RELATOS_VIDA)assert.equal(e.textos.length,3);
+});
+test('cadencia anual varia por idade e sorte; nao repete eventos no mesmo ano',()=>{
+  const j=jogo();const contagens=new Set();
+  for(const age of [1,8,16,25,45,73])for(let seed=1;seed<=6;seed++){
+    const p=j.personagem();p.age=age;p.seed=seed;p.log=[{a:age,l:[]}];p.eventosVida={};p.sch=age>=6&&age<=17?'Pública':null;
+    const n=j.pickEvents();contagens.add(n);
+    assert.ok(n>=2&&n<=(age<4?3:age<13?4:5),age+': '+n);
+    assert.equal(Object.keys(p.eventosVida).length,n);
+    for(let cycle=0;j.Q.length&&cycle<20;cycle++){
+      const i=j.botoes().findIndex(b=>!b.disabled);
+      assert.ok(i>=0);j.responder(i);
+    }
+    assert.equal(j.Q.length,0);
+  }
+  assert.ok(contagens.size>=2);
+});
+test('eventos escolares exigem matricula e respeitam intervalo de repeticao',()=>{
+  const j=jogo(),p=j.personagem(),e=j.CENAS_VIDA.find(x=>x.id==='recreio-chuva');
+  p.age=10;p.sch=null;p.fac=null;
+  assert.equal(j.disponivelVida(e,'c:',new Set()),false);
+  p.sch='Pública';
+  assert.equal(j.disponivelVida(e,'c:',new Set()),true);
+  p.eventosVida['c:'+e.id]=2035;
+  assert.equal(j.disponivelVida(e,'c:',new Set()),false);
+});
 
 function pessoa(j,extras={}){
   return j.prepararNPC({n:'Pessoa de teste',g:'M',a:22,rel:80,confianca:75,romance:65,cor:'Parda',vivo:true,...extras},'Conhecido(a)');
@@ -549,3 +607,4 @@ test('todas as 105 fichas podem entrar na fila e seus três desfechos são execu
     }
   }
 });
+
