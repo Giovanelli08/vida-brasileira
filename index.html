@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vida Brasileira</title>
+<meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#0f8a4f;--gd:#0a5f37;--y:#ffd23f;--bl:#2f6fe4;--pk:#e8467c;--pu:#7b4fe0;--or:#f08c24;--red:#e04848;--ok:#17a35e;
+--bg:light-dark(#f1f5f1,#0b130f);--card:light-dark(#ffffff,#141f19);--soft:light-dark(#f3f7f3,#1b2a22);--ln:light-dark(#e2e9e3,#24372c);--ink:light-dark(#17221c,#e9f1ec);--mu:light-dark(#64736a,#9aaea1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;background:var(--gd);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px);min-height:100vh;overflow-x:clip}
+h1,h2,h3,h4{font-family:Rubik,system-ui;line-height:1.1;margin:0}
+button{font:600 14px Inter,system-ui;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--ln);border-radius:12px;min-height:44px;padding:0 14px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+input,select{font:16px Inter,system-ui;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);width:100%}
+.av{display:block}
+.av svg{display:block;width:100%;height:100%}
+
+/* ===== criação ===== */
+#start{max-width:1180px;margin:0 auto;padding:24px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+#start[hidden],#game[hidden]{display:none}
+.hero{grid-column:1/-1;color:#fff}
+.hero h1{font-size:clamp(34px,4.4vw,52px);font-weight:800;margin-top:10px}
+.hero h1 span{color:var(--y)}
+.hero p{margin:6px 0 0;color:#d6efe0;max-width:60ch}
+.logo{display:inline-flex;align-items:center;gap:10px;font:800 18px Rubik;color:#fff}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--y);box-shadow:inset 0 0 0 7px var(--g);display:inline-block}
+.panel{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:24px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.q h2{font-size:19px;display:flex;align-items:center;gap:10px}
+.q h2 b{width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font:700 13px Rubik;display:grid;place-items:center}
+.q>p{margin:4px 0 12px;color:var(--mu);font-size:14px}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.card{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;min-height:90px;border-radius:14px;background:var(--soft);border:2px solid transparent;font-weight:500}
+.card b{font:700 16px Rubik}
+.card small{color:var(--mu);font-size:13px;line-height:1.35}
+.card[aria-pressed=true],.opt[aria-pressed=true]{border-color:var(--g);background:light-dark(#e3f5ea,#173527)}
+.sw{width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,0,0,.12);flex:none;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:0 14px 0 8px;background:var(--soft);border:2px solid transparent}
+.chip[aria-pressed=true]{border-color:var(--g);background:light-dark(#e3f5ea,#173527)}
+.dot{width:38px;height:38px;min-height:38px;border-radius:50%;padding:0;border:3px solid var(--card);box-shadow:0 0 0 2px var(--ln)}
+.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--g)}
+.optgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:14px;background:var(--soft);border:2px solid transparent;min-height:0;font-size:12px;font-weight:600}
+.opt .av{width:64px;height:64px}
+.sub2{font:700 13px Inter;color:var(--mu);margin:16px 0 8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+.prev{position:sticky;top:16px;background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.prev .av{width:190px;height:190px;align-self:center}
+.prev h3{font-size:24px;text-align:center}
+.prev p{margin:0;color:var(--mu);font-size:14px;text-align:center}
+.prev ul{margin:0;padding:0;list-style:none;font-size:14px}
+.prev li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--ln)}
+.prev li span{color:var(--mu)}
+.big{min-height:56px;font:800 18px Rubik;background:var(--y);color:#2a2000;border:0;border-radius:16px;box-shadow:0 4px 0 #d9a91c}
+.big:active{transform:translateY(2px);box-shadow:0 2px 0 #d9a91c}
+
+/* ===== jogo ===== */
+#game{max-width:1000px;margin:0 auto;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:var(--card);box-shadow:0 0 60px rgba(0,0,0,.3);position:relative;overflow:hidden}
+.top{background:var(--g);color:#fff;display:flex;align-items:center;gap:14px;padding:14px 20px}
+.top .av{width:68px;height:68px;border-radius:50%;box-shadow:0 0 0 3px #fff;cursor:pointer;flex:none;background:none;padding:0;border:0;min-height:0;overflow:hidden}
+.who{flex:1}
+.who h2{font-size:22px}
+.who div{font-size:13px;color:#d6efe0}
+.cash{background:var(--y);color:#2a2000;border-radius:999px;padding:6px 14px;font:800 18px Rubik;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cash.neg{background:#ffd9d9;color:#a01818}
+.top .menu{background:rgba(255,255,255,.12);color:#fff;border:0;min-height:38px;font-size:13px}
+#log{overflow:auto;padding:18px 22px 24px;background:var(--bg)}
+.yr{background:var(--card);border-radius:16px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 0 var(--ln)}
+.yr h4{display:flex;gap:8px;align-items:center;font:700 14px Rubik;margin-bottom:6px}
+.yr h4 b{background:var(--g);color:#fff;border-radius:999px;padding:2px 10px}
+.yr h4 span{color:var(--mu);font-weight:500}
+.yr p{margin:0 0 3px}
+.yr p.r{color:var(--mu);padding-left:12px;border-left:3px solid var(--ln)}
+.yr p.good{color:var(--ok)}.yr p.bad{color:var(--red)}
+.yr p.r.good{border-left-color:var(--ok)}.yr p.r.bad{border-left-color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;padding:12px 22px;border-top:1px solid var(--ln)}
+.st{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 8px;align-items:center;font-size:13px;font-weight:600}
+.st svg{width:20px;height:20px}
+.st span{font-variant-numeric:tabular-nums;color:var(--mu)}
+.st .tr{grid-column:1/-1;height:10px;border-radius:6px;background:var(--soft);overflow:hidden}
+.st .tr div{height:100%;border-radius:6px;transition:width .35s}
+.dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 16px 14px;background:var(--card);border-top:1px solid var(--ln)}
+.db{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;padding:4px;font-size:12px;font-weight:700;color:var(--ink)}
+.db i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.db i svg{width:26px;height:26px}
+.db:active i{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.db.age i{width:84px;height:84px;background:var(--g);margin-top:-34px;box-shadow:0 0 0 6px var(--card),0 6px 0 6px var(--gd)}
+.db.age i svg{width:40px;height:40px}
+.sheet{position:absolute;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--card);box-shadow:-10px 0 40px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;z-index:5}
+.sheet.open{transform:none}
+.sh-h{display:flex;align-items:center;gap:12px;padding:16px 18px;color:#fff}
+.sh-h h3{flex:1;font-size:22px}
+.sh-h button{background:rgba(255,255,255,.18);color:#fff;border:0;min-height:38px}
+#acts{overflow:auto;padding:12px 16px 20px;display:flex;flex-direction:column;gap:8px}
+#acts h5{margin:10px 0 0;font:700 12px Inter;color:var(--mu)}
+.act{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:10px 14px;min-height:54px;border-radius:14px;background:var(--soft);border:0}
+.act small{color:var(--mu);font-weight:500;font-size:12px;grid-column:1}
+.act::after{content:"›";grid-column:2;grid-row:1/3;font-size:22px;color:var(--mu)}
+.act:disabled::after{content:""}
+.person{display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 12px;padding:12px;background:var(--soft);border-radius:14px;align-items:center}
+.person .av{width:48px;height:48px;grid-row:1/3}
+.person b{font-size:15px}.person small{color:var(--mu);grid-column:2}
+.person .btns{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.person .btns button{min-height:36px;font-size:13px;padding:0 12px;border-radius:999px}
+.minitrack{height:6px;background:var(--ln);border-radius:3px;grid-column:1/-1;margin-top:6px}
+.minitrack div{height:100%;background:var(--pk);border-radius:3px}
+.facts div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.facts span{color:var(--mu)}.facts b{text-align:right}
+#modal{position:fixed;inset:0;background:rgba(5,25,15,.6);display:grid;place-items:center;padding:16px;z-index:20}
+#modal[hidden]{display:none}
+.dlg{background:var(--card);border-radius:22px;max-width:560px;width:100%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:92vh;display:flex;flex-direction:column}
+.dlg header{background:var(--g);color:#fff;padding:16px 22px;display:flex;align-items:center;gap:14px}
+.dlg header .av{width:54px;height:54px;border-radius:50%;box-shadow:0 0 0 3px #fff;flex:none;overflow:hidden}
+.dlg h3{font-size:22px}
+.dlg .bd{padding:18px 22px 22px;overflow:auto}
+.dlg .bd>p{margin:0 0 16px;white-space:pre-line;font-size:16px}
+.ch{display:flex;flex-direction:column;gap:8px}
+.ch button{text-align:left;min-height:48px;border-radius:14px;background:var(--soft);border:2px solid transparent;font-size:15px}
+.ch button:hover:not(:disabled){border-color:var(--g)}
+.ch.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.ch.grid button{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px;font-size:12px;gap:4px}
+.ch.grid .av{width:66px;height:66px}
+.ch.grid .sw{width:44px;height:44px;margin:8px}
+@media(max-width:860px){#start{grid-template-columns:minmax(0,1fr)}.prev{position:static}}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{flex-wrap:wrap}.db i{width:46px;height:46px}.db.age i{width:70px;height:70px}}
+@media(prefers-reduced-motion:reduce){.sheet,.st .tr div{transition:none}}
+</style>
+</head>
+<body>
+
+<section id="start">
+  <div class="hero"><div class="logo"><i></i>Vida Brasileira</div><h1>Monte quem você vai ser <span>no Brasil</span></h1><p>Escolha onde nasce, em que família e com que cara. Depois é ano a ano: escola, ENEM, trabalho, amor, São João ou CTG, até a aposentadoria.</p></div>
+  <div class="panel">
+    <div class="q"><h2><b>1</b>Região</h2><p>Cada região tem sua comida, sua música, suas festas e seus perrengues.</p><div class="cards" id="qreg"></div></div>
+    <div class="q"><h2><b>2</b>Estado e cidade</h2><p>Capital ou interior.</p><select id="quf" aria-label="Estado e cidade"></select></div>
+    <div class="q"><h2><b>3</b>Classe social</h2><p>Define a renda da família, a escola e o acesso a saúde. Faixas aproximadas de renda familiar.</p><div class="cards" id="qcls"></div></div>
+    <div class="q"><h2><b>4</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
+    <div class="q"><h2><b>5</b>Gênero e nome</h2><div class="row"><div class="chips" id="qgen" style="flex:0 1 auto"></div><div class="row" style="flex:2 1 280px"><input id="qname" aria-label="Nome" placeholder="Nome e sobrenome"><button id="qrand" style="flex:0 0 auto">Sortear nome</button></div></div></div>
+    <div class="q"><h2><b>6</b>Aparência</h2><p>Dá para mudar depois, no salão ou na barbearia.</p>
+      <div class="sub2" style="margin-top:0">Cabelo</div><div class="optgrid" id="qhair"></div>
+      <div class="sub2">Cor do cabelo</div><div class="chips" id="qhc"></div>
+      <div id="qbw"><div class="sub2">Barba</div><div class="optgrid" id="qbeard"></div></div>
+      <div class="sub2">Cor da roupa</div><div class="chips" id="qsh"></div>
+    </div>
+  </div>
+  <aside class="prev">
+    <div class="av" id="pav"></div>
+    <h3 id="pname"></h3>
+    <p id="pdesc"></p>
+    <ul id="plist"></ul>
+    <button class="big" id="go">Nascer</button>
+  </aside>
+</section>
+
+<section id="game" hidden>
+  <div class="top"><button class="av" id="av" aria-label="Ver ficha do personagem"></button><div class="who"><h2 id="nm"></h2><div id="sub"></div></div><div class="cash" id="mon"></div><button class="menu" id="newb">Nova vida</button></div>
+  <div id="log" aria-live="polite"></div>
+  <div class="stats" id="bars"></div>
+  <nav class="dock">
+    <button class="db" data-s="c"><i style="background:var(--bl)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></i>Carreira</button>
+    <button class="db" data-s="p"><i style="background:var(--or)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg></i>Bens</button>
+    <button class="db age" id="age"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span id="agel">Envelhecer</span></button>
+    <button class="db" data-s="r"><i style="background:var(--pk)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Relações</button>
+    <button class="db" data-s="a"><i style="background:var(--pu)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/></svg></i>Atividades</button>
+  </nav>
+  <div class="sheet" id="sheet"><div class="sh-h" id="shh"><h3 id="sht"></h3><button id="shx">Fechar</button></div><div id="acts"></div></div>
+</section>
+
+<div id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt"><header><div class="av" id="mav"></div><h3 id="mt"></h3></header><div class="bd"><p id="mx"></p><div class="ch" id="mc"></div></div></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const chance=p=>Math.random()<p;
+const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const R$=v=>(v<0?'-':'')+'R$ '+Math.round(Math.abs(v)).toLocaleString('pt-BR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ANO0=2026;
+
+const REG={
+ N:{nome:'Norte',d:'Amazônia, rios gigantes, açaí de verdade e boi-bumbá.',uf:[['Pará','Belém'],['Amazonas','Manaus'],['Acre','Rio Branco'],['Rondônia','Porto Velho'],['Roraima','Boa Vista'],['Amapá','Macapá'],['Tocantins','Palmas']],g:'Égua',comida:['tacacá bem quente','açaí com peixe frito','maniçoba','pato no tucupi','tambaqui assado'],mus:['carimbó','tecnobrega','toada de boi-bumbá'],festa:['o Festival de Parintins','o Círio de Nazaré','uma festa de aparelhagem','o Festival do Açaí'],sob:['Tavares','Monteiro','Pinheiro','Cardoso','Brito'],neg:'uma barraca de açaí e tacacá',casa:190000,alug:900},
+ NE:{nome:'Nordeste',d:'São João, forró, praias e a comida mais temperada do país.',uf:[['Bahia','Salvador'],['Pernambuco','Recife'],['Ceará','Fortaleza'],['Maranhão','São Luís'],['Paraíba','João Pessoa'],['Rio Grande do Norte','Natal'],['Alagoas','Maceió'],['Sergipe','Aracaju'],['Piauí','Teresina']],g:'Oxente',comida:['acarajé','baião de dois','cuscuz com ovo','tapioca de coco','carne de sol com macaxeira'],mus:['forró pé-de-serra','frevo','axé','maracatu','piseiro'],festa:['o São João','o Carnaval de Olinda','o Carnaval de Salvador','o Bumba meu boi'],sob:['Cavalcanti','Bezerra','Albuquerque','Nunes','Araújo'],neg:'uma barraca de tapioca e acarajé',casa:210000,alug:950},
+ CO:{nome:'Centro-Oeste',d:'Cerrado, Pantanal, agro, sertanejo e a capital federal.',uf:[['Distrito Federal','Brasília'],['Goiás','Goiânia'],['Mato Grosso','Cuiabá'],['Mato Grosso do Sul','Campo Grande']],g:'Uai, sô',comida:['arroz com pequi','chipa','sopa paraguaia','pamonha','pintado na brasa'],mus:['sertanejo','moda de viola','rasqueado'],festa:['uma festa de peão','as Cavalhadas de Pirenópolis','um show de sertanejo','uma pescaria no Pantanal'],sob:['Rezende','Borges','Machado','Prado','Queiroz'],neg:'um carrinho de espetinho e pamonha',casa:270000,alug:1300},
+ SE:{nome:'Sudeste',d:'Metrópoles, samba, funk, carnaval e pão de queijo.',uf:[['São Paulo','São Paulo'],['Rio de Janeiro','Rio de Janeiro'],['Minas Gerais','Belo Horizonte'],['Espírito Santo','Vitória']],g:'Caraca',comida:['pão de queijo','feijoada de sábado','pastel com caldo de cana','moqueca capixaba','virado à paulista'],mus:['samba','funk','pagode','MPB'],festa:['o Carnaval','um bloco de rua','uma roda de samba','uma festa junina de bairro'],sob:['Andrade','Moreira','Teixeira','Freitas','Mendes'],neg:'uma pastelaria de feira',casa:430000,alug:1800},
+ S:{nome:'Sul',d:'Frio de verdade, chimarrão, churrasco e festas de imigrantes.',uf:[['Rio Grande do Sul','Porto Alegre'],['Santa Catarina','Florianópolis'],['Paraná','Curitiba']],g:'Bah, tchê',comida:['churrasco','cuca de banana','barreado','galeto com polenta','chimarrão'],mus:['música nativista','vanerão','rock gaúcho'],festa:['a Semana Farroupilha','a Oktoberfest de Blumenau','a Festa da Uva','um baile no CTG'],sob:['Schmidt','Rossi','Zanella','Becker','Bortolini'],neg:'uma churrascaria de bairro',casa:330000,alug:1400}
+};
+const CLS=[
+ {n:'Baixa',sub:'Até 2 salários mínimos',d:'Escola pública, SUS e muito jeitinho para fechar o mês.',mes:0,pres:0,ped:150,par:['diarista','ajudante de obra','vendedor(a) ambulante','catador(a) de recicláveis','auxiliar de limpeza']},
+ {n:'Média-baixa',sub:'De 2 a 5 salários mínimos',d:'Contas no limite, mas com algum respiro.',mes:60,pres:500,ped:600,par:['caixa de supermercado','motorista de ônibus','técnico(a) de enfermagem','vendedor(a)','auxiliar administrativo']},
+ {n:'Média',sub:'De 5 a 15 salários mínimos',d:'Escola particular, plano de saúde e viagem de férias.',mes:300,pres:5000,ped:3000,par:['professor(a)','analista','gerente de loja','enfermeiro(a)','servidor(a) público(a)']},
+ {n:'Alta',sub:'Acima de 15 salários mínimos',d:'Herança, intercâmbio e portas que já nascem abertas.',mes:1500,pres:60000,ped:20000,par:['médico(a)','empresário(a)','juiz(a)','engenheiro(a)','advogado(a)']}
+];
+const COR=['Branca','Parda','Preta','Amarela','Indígena'];
+const TONE={Branca:['#f8e1cf','#f1d3bd','#e3bc9c'],Parda:['#d7a37b','#c08a62','#a6714c'],Preta:['#85573c','#6b4430','#4e3022'],Amarela:['#f5e0bd','#efd2a8','#e0bd8c'],Indígena:['#bf8459','#a86f4a','#8f5c3b']};
+const HAIR=[['curto','Curto'],['raspado','Raspado'],['afro','Black power'],['cacheado','Cacheado'],['trancas','Tranças'],['coque','Coque'],['longo','Longo liso'],['franja','Chanel com franja'],['rabo','Rabo de cavalo'],['moicano','Moicano'],['careca','Careca']];
+const BEARD=[['nenhuma','Sem barba'],['bigode','Bigode'],['cavanhaque','Cavanhaque'],['curta','Barba curta'],['cheia','Barba cheia']];
+const HC=[['#1d1410','Preto'],['#3a2418','Castanho escuro'],['#6b4a2b','Castanho'],['#c9a24a','Loiro'],['#a8461f','Ruivo'],['#e2ddd3','Platinado'],['#2f5bd3','Azul'],['#c2378a','Rosa']];
+const SH=['#0f8a4f','#2f6fe4','#e04848','#7b4fe0','#f08c24','#222831','#e8467c','#ffd23f'];
+const PPI=c=>c==='Preta'||c==='Parda'||c==='Indígena';
+const NM={M:['Miguel','Arthur','Gael','Heitor','Theo','Davi','Gabriel','Bernardo','Samuel','João','Pedro','Lucas','Rafael','Enzo','Matheus','Caio','Luiz','Ravi','Thiago','Wesley','Kauã','Ícaro','Ubiratã','Kauê'],F:['Helena','Alice','Laura','Maria','Valentina','Heloísa','Sophia','Cecília','Júlia','Lívia','Manuela','Isabela','Ana','Beatriz','Larissa','Yasmin','Vitória','Camila','Iara','Raíssa','Ester','Luana','Tainá','Jaci']};
+const SOB=['Silva','Santos','Oliveira','Souza','Lima','Pereira','Ferreira','Costa','Rodrigues','Almeida','Nascimento','Carvalho','Gomes','Ribeiro','Barbosa','Rocha','Alves','Martins'];
+const CURSOS={Medicina:[790,9500,6],Direito:[700,1900,5],Engenharia:[720,2300,5],Computação:[710,1700,4],Enfermagem:[650,1300,5],Administração:[640,1100,4],Pedagogia:[600,700,4],Agronomia:[660,1500,5],Artes:[620,900,4]};
+const JOBS=[
+ {n:'Entregador(a) de app',ed:0,sal:1900},{n:'Vendedor(a) ambulante',ed:0,sal:1400},{n:'Ajudante de obra',ed:0,sal:1700},{n:'Diarista',ed:0,sal:1800},
+ {n:'Motorista de aplicativo',ed:0,sal:2900,car:1},{n:'Pescador(a)',ed:0,sal:1500,r:['N','NE']},{n:'Peão de fazenda',ed:0,sal:2100,r:['CO','S']},{n:'Trabalhador(a) de vinícola',ed:0,sal:2300,r:['S']},
+ {n:'Barbeiro(a)',ed:0,sal:2200},{n:'Caixa de supermercado',ed:2,sal:1650},{n:'Atendente de telemarketing',ed:2,sal:1550},{n:'Vendedor(a) de loja',ed:2,sal:2100},{n:'Auxiliar administrativo',ed:2,sal:2300},
+ {n:'Guia de ecoturismo',ed:2,sal:2600,r:['N','CO']},{n:'Guia de turismo',ed:2,sal:2400,r:['NE','S']},{n:'Técnico(a) de enfermagem',ed:2,sal:3200,df:.35},
+ {n:'Policial militar',ed:2,sal:5200,conc:1,df:.5},{n:'Professor(a) da rede pública',ed:3,cur:'Pedagogia',sal:4900,conc:1,df:.4},
+ {n:'Enfermeiro(a)',ed:3,cur:'Enfermagem',sal:5800,df:.3},{n:'Analista administrativo',ed:3,cur:'Administração',sal:6200,df:.35},{n:'Desenvolvedor(a) de software',ed:3,cur:'Computação',sal:8800,df:.45},
+ {n:'Engenheiro(a)',ed:3,cur:'Engenharia',sal:10500,df:.45},{n:'Advogado(a)',ed:3,cur:'Direito',sal:8500,df:.4},{n:'Médico(a)',ed:3,cur:'Medicina',sal:19000,df:.3},
+ {n:'Agrônomo(a)',ed:3,cur:'Agronomia',sal:9500,df:.35},{n:'Artista independente',ed:0,sal:2000,art:1},{n:'Analista de banco',ed:3,cur:'Administração',sal:14000,df:.75,r:['SE']},
+ {n:'Servidor(a) federal',ed:3,sal:13500,conc:1,df:.8},{n:'Juiz(a)',ed:3,cur:'Direito',sal:35000,conc:1,df:.95}
+];
+const ED=['Sem escolaridade','Ensino fundamental','Ensino médio','Ensino superior'];
+const TITULOS=['hexa','hepta','octa','enea','deca'];
+
+let P=null,sheet=null;
+const S=(k,d)=>{P.s[k]=cl(P.s[k]+d)};
+const M=d=>{P.m+=d};
+const A=(m,f)=>P.g==='F'?f:m;
+const o_a=()=>A('o','a');
+const R=()=>REG[P.reg];
+const year=()=>ANO0+P.age;
+function log(t,c){P.log[P.log.length-1].l.push([t,c||''])}
+function newYear(){P.log.push({a:P.age,l:[]});if(P.log.length>200)P.log.shift()}
+
+// ---------- retrato ----------
+function avatar(L,g,age,cor,mood,bg){
+  const tone=TONE[cor][L.t??1],old=age>=60,baby=age<2,kid=age<13;
+  const hc=old&&L.h!=='careca'?'#cfcac2':L.hc,bc=old?'#cfcac2':L.hc,h=baby?'bebe':L.h;
+  const sc=baby?.78:kid?.88:1;
+  let s=`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="${bg||'#cdeed9'}"/><g transform="translate(60 70) scale(${sc}) translate(-60 -70)">`;
+  s+={longo:`<path d="M36 50q-6 46 4 62h40q10-16 4-62z" fill="${hc}"/>`,
+      trancas:`<path d="M38 50q-2 20 2 30h40q4-10 2-30z" fill="${hc}"/><g stroke="${hc}" stroke-width="5" stroke-linecap="round"><path d="M40 62v44M47 66v44M73 66v44M80 62v44"/></g>`,
+      rabo:`<path d="M78 38q24 6 15 42q-4 10-10 6q6-22-8-36z" fill="${hc}"/>`,
+      afro:`<circle cx="60" cy="46" r="33" fill="${hc}"/>`,
+      cacheado:`<g fill="${hc}">${[[38,46],[41,32],[51,24],[64,22],[77,26],[84,36],[85,50],[35,60],[86,62]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10"/>`).join('')}</g>`,
+      franja:`<path d="M35 48q-4 30 2 40h46q6-10 2-40z" fill="${hc}"/>`,
+      coque:`<circle cx="60" cy="25" r="10" fill="${hc}"/>`}[h]||'';
+  s+=`<path d="M20 120q3-28 40-32q37 4 40 32z" fill="${L.sh}"/><path d="M52 89l8 9 8-9" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  s+=`<rect x="52" y="74" width="16" height="17" rx="3" fill="${tone}"/><rect x="52" y="82" width="16" height="8" fill="rgba(0,0,0,.1)"/>`;
+  s+=`<ellipse cx="38" cy="58" rx="4" ry="6" fill="${tone}"/><ellipse cx="82" cy="58" rx="4" ry="6" fill="${tone}"/><ellipse cx="60" cy="56" rx="22" ry="26" fill="${tone}"/>`;
+  const cap=`<path d="M38 52q-1-24 22-24q23 0 22 24q-5-12-22-13q-17 1-22 13z" fill="${hc}"/>`;
+  s+={bebe:`<path d="M55 32q5-8 10 0" stroke="${L.hc}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+      curto:cap,
+      raspado:`<path d="M38.5 50q0-21 21.5-21q21.5 0 21.5 21q-6-10-21.5-11q-15.5 1-21.5 11z" fill="${hc}" opacity=".55"/>`,
+      afro:`<path d="M38 54q-2-26 22-26q24 0 22 26q-4-10-22-11q-18 1-22 11z" fill="${hc}"/>`,
+      cacheado:`<path d="M38 54q-2-26 22-26q24 0 22 26q-4-10-22-11q-18 1-22 11z" fill="${hc}"/><g fill="${hc}"><circle cx="46" cy="33" r="8"/><circle cx="58" cy="29" r="8"/><circle cx="70" cy="32" r="8"/></g>`,
+      trancas:`<path d="M38 54q-1-26 22-26q23 0 22 26q-5-13-22-14q-17 1-22 14z" fill="${hc}"/><path d="M50 30l-4 13M60 28v13M70 30l4 13" stroke="rgba(0,0,0,.25)" stroke-width="1.6"/>`,
+      coque:cap,rabo:cap,
+      longo:`<path d="M37 60q-2-32 23-32q25 0 23 32q-4-18-14-22q-10 9-32 22z" fill="${hc}"/>`,
+      franja:`<path d="M37 56q-2-28 23-28q25 0 23 28l-3-10H40z" fill="${hc}"/>`,
+      moicano:`<path d="M38.5 50q0-21 21.5-21q21.5 0 21.5 21q-6-10-21.5-11q-15.5 1-21.5 11z" fill="${hc}" opacity=".3"/><path d="M54 40q-2-20 6-26q8 6 6 26z" fill="${hc}"/>`,
+      careca:`<path d="M47 37q6-4 13-4" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none" stroke-linecap="round"/>`}[h]||'';
+  const br=L.h==='careca'||L.hc==='#e2ddd3'?'#5a4030':bc;
+  s+=`<path d="M45 ${baby?49:47}q5-3 10 0M65 ${baby?49:47}q5-3 10 0" stroke="${br}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const er=baby?3.6:2.8;
+  s+=`<ellipse cx="51" cy="55" rx="${er}" ry="${er*1.2}" fill="#1b1b1b"/><ellipse cx="69" cy="55" rx="${er}" ry="${er*1.2}" fill="#1b1b1b"/><circle cx="52" cy="53.8" r="1" fill="#fff"/><circle cx="70" cy="53.8" r="1" fill="#fff"/>`;
+  s+=`<circle cx="45" cy="64" r="4.5" fill="#ff6b6b" opacity=".16"/><circle cx="75" cy="64" r="4.5" fill="#ff6b6b" opacity=".16"/><path d="M60 58q-2.5 5 0 7.5" stroke="rgba(0,0,0,.22)" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  if(age>=16&&L.b&&L.b!=='nenhuma'){const mu=`<path d="M51 67.5q9-4.5 18 0q-3 3.5-9 2.4q-6 1.1-9-2.4z" fill="${bc}"/>`;
+    s+={bigode:mu,cavanhaque:mu+`<path d="M54 75q6 3 12 0q-1 8-6 9q-5-1-6-9z" fill="${bc}"/>`,
+        curta:`<path d="M38 58q2 26 22 26q20 0 22-26q-4 14-10 16q-4-6-12-6q-8 0-12 6q-6-2-10-16z" fill="${bc}" opacity=".42"/>`,
+        cheia:`<path d="M38 56q1 30 22 30q21 0 22-30q-4 14-10 16q-4-6-12-6q-8 0-12 6q-6-2-10-16z" fill="${bc}"/>`+mu}[L.b]||''}
+  s+=mood<30?`<path d="M53 72q7-4 14 0" stroke="#7a2e2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<path d="M53 70q7 5 14 0" stroke="#7a2e2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  if(old)s+=`<circle cx="51" cy="55" r="7" fill="none" stroke="#4a4a4a" stroke-width="1.6"/><circle cx="69" cy="55" r="7" fill="none" stroke="#4a4a4a" stroke-width="1.6"/><path d="M58 55h4" stroke="#4a4a4a" stroke-width="1.6"/>`;
+  return s+'</g></svg>';
+}
+const meAv=(bg)=>avatar(P.look,P.g,P.age,P.cor,P.s.fel,bg);
+function npcLook(g){return{h:g==='F'?pick(['longo','cacheado','coque','rabo','franja','afro','trancas']):pick(['curto','raspado','careca','cacheado','afro']),hc:pick(HC.slice(0,5))[0],b:g==='M'&&chance(.4)?pick(['bigode','curta','cheia','cavanhaque']):'nenhuma',t:rnd(0,2),sh:pick(SH)}}
+
+// ---------- criação ----------
+const C={reg:'NE',uf:0,cap:1,cls:1,cor:'Parda',g:'F',nome:'',look:{h:'cacheado',hc:'#1d1410',b:'nenhuma',t:1,sh:'#0f8a4f'}};
+function randName(g,reg){return pick(NM[g])+' '+pick(chance(.4)?REG[reg].sob:SOB)}
+function buildStart(){
+  $('qreg').innerHTML=Object.entries(REG).map(([k,r])=>`<button class="card" data-k="${k}"><b>${r.nome}</b><small>${r.d}</small></button>`).join('');
+  $('qcls').innerHTML=CLS.map((c,i)=>`<button class="card" data-k="${i}"><b>Classe ${c.n.toLowerCase()}</b><small>${c.sub}. ${c.d}</small></button>`).join('');
+  $('qgen').innerHTML=`<button class="chip" data-k="F" style="padding:0 18px">Mulher</button><button class="chip" data-k="M" style="padding:0 18px">Homem</button>`;
+  $('qhc').innerHTML=HC.map(([c,n])=>`<button class="dot" data-k="${c}" title="${n}" aria-label="${n}" style="background:${c}"></button>`).join('');
+  $('qsh').innerHTML=SH.map(c=>`<button class="dot" data-k="${c}" aria-label="Cor da roupa" style="background:${c}"></button>`).join('');
+  const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!=null){fn(b.dataset.k);preview()}});
+  on('qreg',k=>{C.reg=k;C.uf=0;C.cap=1;C.nome='';fillUF()});
+  on('qcls',k=>C.cls=+k);
+  on('qcor',k=>C.cor=k);
+  on('qtone',k=>C.look.t=+k);
+  on('qgen',k=>{if(C.g!==k){C.g=k;C.nome='';C.look.h=k==='F'?'cacheado':'curto';C.look.b='nenhuma'}});
+  on('qhair',k=>C.look.h=k);on('qhc',k=>C.look.hc=k);on('qbeard',k=>C.look.b=k);on('qsh',k=>C.look.sh=k);
+  $('quf').onchange=e=>{const[u,c]=e.target.value.split('|');C.uf=+u;C.cap=+c;preview()};
+  $('qname').oninput=e=>{C.nome=e.target.value.trim();preview(1)};
+  $('qrand').onclick=()=>{C.nome=randName(C.g,C.reg);preview()};
+  $('go').onclick=born;
+  fillUF();preview();
+}
+function fillUF(){$('quf').innerHTML=REG[C.reg].uf.map((u,i)=>`<option value="${i}|1">${u[1]} (capital de ${u[0]})</option><option value="${i}|0">Interior de ${u[0]}</option>`).join('');$('quf').value=C.uf+'|'+C.cap}
+function preview(typing){
+  if(!C.nome)C.nome=randName(C.g,C.reg);
+  if(!typing)$('qname').value=C.nome;
+  const L=C.look,av=(l)=>avatar(l,C.g,28,C.cor,80);
+  $('qcor').innerHTML=COR.map(c=>`<button class="chip" data-k="${c}" aria-pressed="${C.cor===c}"><span class="sw" style="background:${TONE[c][1]}"></span>${c}</button>`).join('');
+  $('qtone').innerHTML=TONE[C.cor].map((c,i)=>`<button class="dot" data-k="${i}" aria-label="Tom ${i+1}" aria-pressed="${L.t===i}" style="background:${c}"></button>`).join('');
+  $('qhair').innerHTML=HAIR.map(([k,n])=>`<button class="opt" data-k="${k}" aria-pressed="${L.h===k}"><span class="av">${av({...L,h:k,b:'nenhuma'})}</span>${n}</button>`).join('');
+  $('qbw').hidden=C.g!=='M';
+  $('qbeard').innerHTML=BEARD.map(([k,n])=>`<button class="opt" data-k="${k}" aria-pressed="${L.b===k}"><span class="av">${av({...L,b:k})}</span>${n}</button>`).join('');
+  for(const[id,v]of[['qreg',C.reg],['qcls',C.cls],['qgen',C.g],['qhc',L.hc],['qsh',L.sh]])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==String(v)));
+  const r=REG[C.reg],u=r.uf[C.uf];
+  $('pav').innerHTML=avatar(L,C.g,28,C.cor,80,'#ffe9a8');$('pname').textContent=C.nome||'Sem nome';
+  $('pdesc').textContent=`${r.g}! Você vai nascer ${C.cap?'em '+u[1]:'no interior de '+u[0]}, numa família de classe ${CLS[C.cls].n.toLowerCase()}.`;
+  $('plist').innerHTML=[['Região',r.nome],['Cidade',C.cap?u[1]:'Interior de '+u[0]],['Classe',CLS[C.cls].n],['Cor ou raça',C.cor],['Comida da terra',r.comida[0]],['Trilha sonora',r.mus[0]]].map(([a,b])=>`<li><span>${a}</span><b>${esc(b)}</b></li>`).join('');
+}
+function person(g,age,cls,cor){return{n:randName(g,P.reg),g,a:age,rel:rnd(60,90),vivo:true,prof:pick(CLS[cls].par),cor:cor||P.cor,look:npcLook(g)}}
+function born(){
+  const r=REG[C.reg],u=r.uf[C.uf],sob=C.nome.split(' ').slice(1).join(' ')||pick(SOB);
+  P={nome:C.nome||randName(C.g,C.reg),g:C.g,reg:C.reg,uf:u[0],cid:C.cap?u[1]:'interior de '+u[0],cls:C.cls,cor:C.cor,age:0,vivo:true,look:{...C.look},
+    s:{fel:rnd(65,90),sau:rnd(70,100),int:rnd(20,90),apa:rnd(25,90)},m:0,
+    ed:0,sch:null,fac:null,study:0,conc:0,job:null,wy:0,apos:0,biz:null,casaP:1,
+    pais:[],par:null,fil:[],bens:{casa:0,carro:0,moto:0},div:[],used:[],flags:{},log:[],copas:0,sujo:0};
+  const ma=rnd(18,38);
+  P.pais=[{...person('F',ma,C.cls),papel:'Mãe'},{...person('M',ma+rnd(-2,6),C.cls),papel:'Pai'}];
+  P.pais.forEach(p=>p.n=p.n.split(' ')[0]+' '+sob.split(' ').pop());
+  if(C.cls===0&&chance(.35)){P.pais[1].vivo=false;P.pais[1].ausente=1}
+  newYear();
+  log(`${r.g}! Você nasceu ${C.cap?'em '+u[1]:'no interior de '+u[0]}, ${r.nome}, em ${ANO0}.`);
+  log(`Sua mãe, ${P.pais[0].n}, trabalha como ${P.pais[0].prof}.`+(P.pais[1].ausente?' Seu pai não assumiu a paternidade.':` Seu pai, ${P.pais[1].n}, trabalha como ${P.pais[1].prof}.`));
+  log(`Família de classe ${CLS[C.cls].n.toLowerCase()}. Em casa toca ${pick(r.mus)} e o cheiro é de ${pick(r.comida)}.`);
+  show('game');render();save();
+}
+function show(w){$('start').hidden=w!=='start';$('game').hidden=w!=='game';scrollTo(0,0)}
+
+// ---------- modal / fila ----------
+const Q=[];let open=false;
+function ask(t,x,ch,grid){Q.push({t,x,ch,grid});if(!open)next()}
+function next(){
+  if(!Q.length){open=false;$('modal').hidden=true;render();save();return}
+  open=true;const q=Q[0];$('mt').textContent=q.t;$('mx').textContent=q.x;$('mav').innerHTML=P?meAv('#ffe9a8'):'';
+  const mc=$('mc');mc.className='ch'+(q.grid?' grid':'');mc.innerHTML='';
+  q.ch.forEach(([l,fn,dis,ico])=>{const b=document.createElement('button');if(ico){b.innerHTML=ico;b.append(l)}else b.textContent=l;b.disabled=!!dis;
+    b.onclick=()=>{Q.shift();const r=fn&&fn();if(r){if(q.t.startsWith('Aos '))log(q.x);const[t,c]=Array.isArray(r)?r:[r];log(t,'r '+(c||''))}next()};mc.append(b)});
+  $('modal').hidden=false;mc.querySelector('button:not(:disabled)')?.focus();
+}
+
+// ---------- eventos ----------
+const G='good',B='bad';
+const EV=[
+ {a:[1,7],w:2,once:'pet',t:()=>'Apareceu um vira-lata caramelo no portão e sua família adotou.',c:[['Chamar de Caramelo',()=>{P.flags.pet='Caramelo';S('fel',8);return['Caramelo virou o xodó da casa.',G]}],['Chamar de Paçoca',()=>{P.flags.pet='Paçoca';S('fel',8);return['Paçoca dorme no seu pé toda noite.',G]}]]},
+ {a:[3,12],w:2,fx:()=>{S('sau',-4);return['Você caiu da bicicleta e ralou o joelho. Ardeu, mas passou.',B]}},
+ {a:[6,14],w:2,t:()=>'Um colega começou a zoar você todo dia na escola.',c:[['Contar para a professora',()=>{S('fel',2);return'A professora chamou os pais dele. A zoeira parou.'}],['Revidar no recreio',()=>{if(chance(.5)){S('fel',3);return'Ele nunca mais mexeu com você.'}S('fel',-4);return['Vocês dois foram suspensos.',B]}],['Ignorar',()=>{S('fel',-5);return['Doeu calado. Um dia passou.',B]}]]},
+ {a:[13,17],w:2,t:()=>'Você está com um crush daqueles em alguém da sua sala.',c:[['Se declarar',()=>{if(chance(P.s.apa/130+.15)){S('fel',10);return['Foi correspondido! Primeiro beijo atrás da quadra.',G]}S('fel',-6);return['Levou um "te vejo como amigo". Doeu.',B]}],['Guardar segredo',()=>{S('fel',-1);return'Ficou só nos olhares.'}]]},
+ {a:[14,17],w:2,t:()=>'Uns colegas chamaram você para matar aula e ir ao shopping.',c:[['Ir junto',()=>{S('fel',4);S('int',-2);if(chance(.3)){S('fel',-6);return['A escola ligou para sua família. Ficou de castigo.',B]}return'Ninguém percebeu.'}],['Ficar na aula',()=>{S('int',2);return'Caiu justamente aquela matéria na prova.'}]]},
+ {a:[16,95],w:2,t:()=>'Mensagem no celular: "Oi, troquei de número! Pode me fazer um Pix urgente de R$ 800? Te devolvo amanhã."',c:[['Fazer o Pix',()=>{M(-800);S('fel',-6);return['Era golpe. R$ 800 a menos.',B]}],['Ligar para confirmar',()=>{S('fel',1);return['Era golpe. Você bloqueou o número.',G]}]]},
+ {a:[14,95],w:2,fx:()=>{M(-1200);S('fel',-6);return['Você foi assaltad'+o_a()+' no ônibus e levaram seu celular.',B]}},
+ {a:[5,95],w:2,fx:()=>{S('fel',6);return['Seu time foi campeão estadual! Buzinaço na cidade inteira.',G]}},
+ {a:[1,95],w:3,fx:()=>{S('fel',4);return'Almoço de domingo na casa da vó, com a família toda falando ao mesmo tempo.'}},
+ {a:[18,95],w:2,t:()=>'Um amigo pediu R$ 500 emprestados "só até o fim do mês".',c:[['Emprestar',()=>{if(chance(.5))return'Ele devolveu certinho.';M(-500);return['Ele sumiu. E o dinheiro também.',B]}],['Recusar',()=>{S('fel',-1);return'Ficou um climão.'}]]},
+ {a:[6,95],w:1,t:()=>'Você achou uma nota de R$ 50 no chão.',c:[['Ficar com ela',()=>{M(50);return'Dia de sorte.'}],['Procurar o dono',()=>{S('fel',3);return'Era de uma senhora, que te abraçou chorando.'}]]},
+ {a:[0,95],w:2,fx:()=>{S('sau',-6);return['Você pegou uma gripe forte e passou uma semana de cama.',B]}},
+ {a:[30,95],w:1,t:()=>'Exame de rotina: sua pressão está alta.',c:[['Mudar a alimentação e caminhar',()=>{S('sau',4);S('fel',-2);return'A pressão voltou ao normal.'}],['Deixar pra lá',()=>{S('sau',-7);return['A pressão continua alta.',B]}]]},
+ {a:[18,64],w:2,ok:()=>P.job&&!P.apos,fx:()=>{P.job.sal=Math.round(P.job.sal*1.15);S('fel',6);return['Você foi promovid'+o_a()+'! Novo salário: '+R$(P.job.sal)+'.',G]}},
+ {a:[18,64],w:1,ok:()=>P.job&&!P.job.conc&&!P.apos,fx:()=>{const r=P.job.sal*2;M(r);P.job=null;S('fel',-10);return['A empresa fez cortes e você foi demitid'+o_a()+'. Rescisão e FGTS: '+R$(r)+'.',B]}},
+ {a:[55,110],w:2,ok:()=>P.fil.some(f=>f.a>=22),fx:()=>{S('fel',8);return['Seus netos passaram o fim de semana com você.',G]}},
+ {a:[18,95],w:1,t:()=>'Black Friday: a TV de 65 polegadas está "pela metade do dobro".',c:[['Comprar por R$ 3.500',()=>{M(-3500);S('fel',4);return'Agora o futebol é em tela grande.'}],['Passar',()=>'Nem era desconto de verdade.']]},
+ {a:[8,95],w:1,fx:()=>{S('fel',3);return'Você ganhou a rifa da quermesse: um kit churrasco.'}},
+ {a:[16,95],w:1,ok:()=>year()%2===0,t:()=>'Ano de eleição. Dia de ir à urna.',c:[['Votar depois de pesquisar os candidatos',()=>{S('int',1);return'Você fez sua parte.'}],['Votar em quem o tio indicou no grupo da família',()=>{S('int',-1);return'Depois se arrependeu.'}]]},
+ {a:[25,60],w:1,ok:()=>P.job,t:()=>'Seu chefe pediu para você fazer hora extra no fim de semana. De novo.',c:[['Fazer',()=>{M(Math.round(P.job.sal*.3));S('fel',-3);return'Dinheiro a mais, paciência a menos.'}],['Recusar',()=>{S('fel',2);return'Ele não gostou, mas aceitou.'}]]},
+ {a:[0,17],w:2,ok:()=>P.cls===0,fx:()=>{S('fel',-3);return['O dinheiro acabou antes do fim do mês. A janta foi arroz com ovo a semana toda.',B]}},
+ {a:[0,14],w:2,once:'bf',ok:()=>P.cls===0,fx:()=>{S('fel',2);S('int',1);return['Sua família entrou no Bolsa Família. Agora a frequência na escola é sagrada.',G]}},
+ {a:[14,17],w:2,once:'ja',ok:()=>P.cls<=1&&!P.job,t:()=>'Apareceu uma vaga de Jovem Aprendiz numa empresa perto de casa.',c:[['Aceitar',()=>{M(9000);S('int',1);S('fel',-1);P.wy++;return['Um ano de Jovem Aprendiz: experiência e R$ 9.000 juntos.',G]}],['Focar só na escola',()=>{S('int',2);return'Mais tempo para estudar.'}]]},
+ {a:[6,17],w:2,ok:()=>P.cls===3,fx:()=>{S('fel',8);S('int',2);return['Férias de julho na Europa com a família.',G]}},
+ {a:[15,17],w:1,once:'int',ok:()=>P.cls>=2,t:()=>'Seus pais ofereceram um intercâmbio de 6 meses no Canadá.',c:[['Ir',()=>{S('int',6);S('fel',6);return['Voltou falando inglês e com saudade de feijão.',G]}],['Ficar com os amigos',()=>'Fica para a próxima.']]},
+ {a:[18,25],w:2,once:'carroP',ok:()=>P.cls===3&&!P.bens.carro,fx:()=>{P.bens.carro=1;S('fel',6);return['Seus pais te deram um carro zero de presente.',G]}},
+ {a:[12,95],w:2,ok:()=>PPI(P.cor),wf:()=>P.cor==='Preta'?2.2:1.2,t:()=>'Um segurança ficou te seguindo pela loja, sem motivo nenhum.',c:[['Questionar o gerente na hora',()=>{S('fel',-2);return'O gerente pediu desculpas, sem jeito.'}],['Registrar boletim de ocorrência (racismo é crime)',()=>{if(chance(.45)){S('fel',3);return['A loja foi notificada e teve que responder na Justiça.',G]}S('fel',-2);return'O processo anda devagar, mas você não deixou passar.'}],['Ir embora',()=>{S('fel',-6);return['Você saiu com o dia estragado.',B]}]]},
+ {a:[15,95],w:1,ok:()=>P.cor==='Preta'||P.cor==='Parda',wf:()=>P.cor==='Preta'?1.8:1,t:()=>'Você foi parad'+o_a()+' numa abordagem policial voltando para casa.',c:[['Manter a calma e mostrar os documentos',()=>{S('fel',-4);return['Liberad'+o_a()+' depois de 20 minutos. O dia ficou pesado.',B]}],['Pedir para um amigo filmar',()=>{S('fel',-2);return'A abordagem foi rápida. Ter um registro deu mais segurança.'}]]},
+ {a:[8,30],w:1,once:'cabelo',ok:()=>(P.cor==='Preta'||P.cor==='Parda')&&!['afro','cacheado','trancas','careca','raspado'].includes(P.look.h),t:()=>'Você está pensando em parar de alisar e assumir o cabelo natural.',c:[['Assumir o black power',()=>{S('fel',7);S('apa',3);P.look.h='afro';return['Transição capilar feita. Você se reconheceu no espelho.',G]}],['Assumir os cachos',()=>{S('fel',7);S('apa',3);P.look.h='cacheado';return['Cachos definidos e autoestima lá em cima.',G]}],['Ainda não',()=>'Cada um no seu tempo.']]},
+ {a:[17,30],w:2,once:'col',ok:()=>PPI(P.cor)&&P.fac,fx:()=>{S('fel',6);S('int',2);return['Você entrou num coletivo de estudantes '+(P.cor==='Indígena'?'indígenas':'negros')+' na faculdade. Fez amigos para a vida.',G]}},
+ {a:[4,95],w:2,ok:()=>P.cor==='Indígena',fx:()=>{S('fel',6);return['Você participou de um encontro do seu povo, com cantos, pinturas e comida tradicional.',G]}},
+ {a:[8,95],w:1,ok:()=>P.cor==='Amarela',t:()=>'Alguém te chamou de "japa" de novo, sem nem saber de onde sua família veio.',c:[['Explicar com bom humor',()=>{S('fel',1);return'A pessoa ficou sem graça e aprendeu.'}],['Deixar pra lá',()=>{S('fel',-2);return'Já cansou de explicar.'}]]}
+];
+const RE={
+ N:[
+  {a:[4,95],w:2,once:'boi',t:()=>'Chegou o Festival de Parintins. Para qual boi você torce?',c:[['Garantido, o boi vermelho',()=>{P.flags.boi='Garantido';S('fel',6);return['Agora você é Garantido até morrer.',G]}],['Caprichoso, o boi azul',()=>{P.flags.boi='Caprichoso';S('fel',6);return['Agora você é Caprichoso até morrer.',G]}]]},
+  {a:[3,95],w:2,t:()=>'Domingo de Círio de Nazaré: mais de um milhão de pessoas nas ruas de Belém.',c:[['Acompanhar a procissão',()=>{S('fel',6);S('sau',-1);return['Horas de caminhada, muita emoção e maniçoba no almoço.',G]}],['Ver de casa, com o almoço do Círio',()=>{S('fel',3);return'Pato no tucupi na mesa.'}]]},
+  {a:[5,95],w:2,t:()=>'A cheia do rio deste ano foi histórica e alagou o bairro.',c:[['Ajudar os vizinhos de canoa',()=>{S('fel',4);S('sau',-2);return['O bairro inteiro se ajudou.',G]}],['Proteger as coisas de casa',()=>{M(-800);return'Perdeu alguns móveis, mas salvou o principal.'}]]},
+  {a:[1,95],w:2,fx:()=>{S('fel',-2);return'Égua, que quentura! 37 graus com umidade de sauna.'}},
+  {a:[3,95],w:2,fx:()=>{S('fel',5);return['Fim de semana de banho de rio e tambaqui na brasa.',G]}},
+  {a:[15,60],w:1,t:()=>'Vai ter festa de aparelhagem de tecnobrega no bairro.',c:[['Ir e dançar até o sol nascer',()=>{S('fel',6);S('sau',-1);return['A aparelhagem tinha uma nave espacial de luz.',G]}],['Ficar em casa',()=>'O som chegou na sua casa do mesmo jeito.']]}
+ ],
+ NE:[
+  {a:[2,95],w:3,t:()=>'É São João! A cidade inteira virou arraial.',c:[['Dançar quadrilha',()=>{S('fel',6);return['Anarriê! Você foi o destaque da quadrilha.',G]}],['Forró pé-de-serra até de manhã',()=>{S('fel',7);S('sau',-2);return['Sanfona, zabumba e triângulo a noite toda.',G]}],['Só comer pamonha, canjica e milho',()=>{S('fel',4);return'Barriga cheia de festa junina.'}]]},
+  {a:[12,80],w:2,t:()=>'Carnaval chegando. Qual vai ser?',c:[['Frevo nas ladeiras de Olinda',()=>{S('fel',7);return['Bonecos gigantes, sombrinha e ladeira.',G]}],['Atrás do trio elétrico em Salvador',()=>{S('fel',7);S('sau',-2);return['Pipoca do trio, suor e axé.',G]}],['Descansar na praia',()=>{S('fel',3);return'Carnaval tranquilo.'}]]},
+  {a:[16,95],w:1,t:()=>'Seca forte no sertão: a família da sua avó está sem água.',c:[['Mandar R$ 500',()=>{M(-500);S('fel',3);return'A cisterna foi abastecida.'}],['Não tenho como ajudar agora',()=>{S('fel',-3);return'Ficou a preocupação.'}]]},
+  {a:[10,95],w:1,fx:()=>{S('fel',4);return['Um cordelista da feira escreveu um cordel sobre a sua vida. Você comprou dez cópias.',G]}},
+  {a:[1,95],w:2,fx:()=>{S('fel',5);return['Domingo de praia com caldinho, água de coco e queijo coalho na brasa.',G]}},
+  {a:[15,60],w:1,fx:()=>{S('fel',4);return'Show de piseiro na praça. O paredão tremeu a cidade.'}}
+ ],
+ CO:[
+  {a:[4,95],w:2,t:()=>'Arroz com pequi no almoço. Seu primo desafia você a morder o caroço.',c:[['Morder com vontade',()=>{S('sau',-3);S('fel',-2);return['Os espinhos do pequi. Aprendeu do jeito difícil: pequi se rói, não se morde.',B]}],['Roer com cuidado',()=>{S('fel',3);return'Sabor do cerrado.'}]]},
+  {a:[12,80],w:2,t:()=>'Vai ter festa de peão na cidade, com rodeio e show sertanejo.',c:[['Ir com a turma',()=>{M(-200);S('fel',6);return['Cantou modão até ficar sem voz.',G]}],['Ficar em casa',()=>'Ouviu o show de longe.']]},
+  {a:[1,95],w:2,fx:()=>{S('sau',-3);return['Época de seca: fumaça das queimadas e umidade de 12%. Nariz sangrando.',B]}},
+  {a:[6,95],w:1,fx:()=>{S('fel',7);return['Passeio de barco no Pantanal: tuiuiús, jacarés e até uma onça-pintada.',G]}},
+  {a:[18,45],w:2,ok:()=>P.uf==='Distrito Federal',t:()=>'Em Brasília, todo mundo estuda para concurso. Você também vai?',c:[['Entrar num cursinho (R$ 3.000)',()=>{M(-3000);P.conc+=2;return'Agora você fala de edital no almoço.'}],['Não é pra mim',()=>'Por enquanto.']]},
+  {a:[3,95],w:2,fx:()=>{S('fel',4);return'Pamonhada da família: 200 pamonhas num dia só.'}}
+ ],
+ SE:[
+  {a:[10,80],w:2,t:()=>'Carnaval: os blocos de rua tomaram a cidade.',c:[['Sair no bloco de fantasia',()=>{S('fel',7);S('sau',-1);return['Glitter até o meio do ano.',G]}],['Fugir para o interior',()=>{S('fel',2);return'Silêncio e rede.'}]]},
+  {a:[16,95],w:2,fx:()=>{S('fel',-3);return['Três horas parad'+o_a()+' no trânsito por causa de uma chuva de 15 minutos.',B]}},
+  {a:[15,60],w:2,t:()=>'Sábado à noite: baile funk ou roda de samba?',c:[['Baile funk',()=>{S('fel',6);return['O grave bateu no peito.',G]}],['Roda de samba',()=>{S('fel',6);return['Cerveja gelada e pagode de mesa.',G]}]]},
+  {a:[2,95],w:2,fx:()=>{S('fel',5);return['Sua tia mineira fez pão de queijo e café coado na hora.',G]}},
+  {a:[3,95],w:1,t:()=>'Temporal de verão alagou a rua.',c:[['Ajudar a desentupir o bueiro',()=>{S('sau',-2);S('fel',2);return'Virou herói da rua.'}],['Esperar baixar',()=>'Baixou de madrugada.']]},
+  {a:[6,95],w:1,fx:()=>{S('fel',5);return['Clássico no estádio lotado. Gol no último minuto.',G]}}
+ ],
+ S:[
+  {a:[2,95],w:2,t:()=>'Frente fria: fez 1 °C de manhã.',c:[['Chimarrão debaixo do cobertor',()=>{S('fel',4);return['Bah, que tri!',G]}],['Reclamar do frio',()=>{S('fel',-1);return'Ninguém te ouviu, todo mundo estava reclamando também.'}]]},
+  {a:[5,95],w:2,t:()=>'Semana Farroupilha: o CTG está com baile e churrasco.',c:[['Pilchar e dançar vanerão',()=>{S('fel',6);return['Bombacha, lenço e muita roda.',G]}],['Só ir pelo churrasco',()=>{S('fel',4);return'Costela de fogo de chão.'}]]},
+  {a:[18,70],w:1,t:()=>'Oktoberfest em Blumenau.',c:[['Ir com os amigos (R$ 400)',()=>{M(-400);S('fel',6);return['Chope, chucrute e música típica.',G]}],['Ficar em casa',()=>'Viu as fotos dos outros.']]},
+  {a:[3,95],w:1,t:()=>'Nevou na serra! Notícia em todo o país.',c:[['Pegar a estrada para ver (R$ 500)',()=>{M(-500);S('fel',8);return['Seu primeiro boneco de neve.',G]}],['Ver pela TV',()=>'Viu pela TV mesmo.']]},
+  {a:[16,95],w:2,t:()=>'Churrasco de domingo: chamaram você para assar.',c:[['Assumir a churrasqueira',()=>{if(chance(.6)){S('fel',6);return['Ponto perfeito. Virou o assador oficial.',G]}S('fel',-3);return['Passou do ponto. Vão falar disso por anos.',B]}],['Ficar na salada de maionese',()=>'Ninguém reclamou.']]},
+  {a:[3,95],w:1,fx:()=>{S('fel',4);return'Festa da Uva: desfile, uva e suco de uva à vontade.'}}
+ ]
+};
+function pickEvents(){
+  const pool=[...EV,...RE[P.reg]].filter(e=>P.age>=e.a[0]&&P.age<=e.a[1]&&(!e.ok||e.ok())&&!(e.once&&P.flags['o_'+e.once]));
+  const n=P.age<2?(chance(.3)?1:0):chance(.35)?2:1,out=[];
+  for(let k=0;k<n&&pool.length;k++){
+    const ws=pool.map(e=>e.w*(e.wf?e.wf():1)),tot=ws.reduce((a,b)=>a+b,0);let r=Math.random()*tot,i=0;while(r>ws[i]){r-=ws[i];i++}
+    out.push(pool.splice(i,1)[0]);
+  }
+  for(const e of out){if(e.once)P.flags['o_'+e.once]=1;
+    if(e.c)ask(`Aos ${P.age} anos`,e.t(),e.c);else{const r=e.fx(),[t,c]=Array.isArray(r)?r:[r];log(t,c)}}
+}
+
+// ---------- envelhecer ----------
+function ageUp(){
+  if(!P||!P.vivo||open)return;
+  closeSheet();
+  P.age++;P.used=[];newYear();
+  for(const p of P.pais){if(!p.vivo)continue;p.a++;p.rel=cl(p.rel-rnd(0,2));
+    if(p.a>62&&chance((p.a-60)*.012)){p.vivo=false;S('fel',-20);log(`${p.papel==='Mãe'?'Sua mãe':'Seu pai'}, ${p.n}, faleceu aos ${p.a} anos.`,B)}}
+  if(P.par){P.par.a++;P.par.rel=cl(P.par.rel-rnd(0,3));if(P.par.rel<15&&chance(.5)){log(`${P.par.n} terminou com você.`,B);if(P.par.cas&&P.m>0)M(-P.m/2);P.par=null;S('fel',-12)}}
+  P.fil.forEach(f=>{f.a++;f.rel=cl(f.rel-rnd(0,2))});
+  if(P.age===4)log('Você entrou na pré-escola.');
+  if(P.age===6){P.sch=P.cls>=2?'particular':'pública';if(P.sch==='particular')P.flags.part=1;log(`Você entrou no ensino fundamental, numa escola ${P.sch}.`)}
+  if(P.age>=6&&P.age<=17&&P.sch)S('int',rnd(0,P.sch==='particular'?3:2));
+  if(P.age===15&&P.sch){P.ed=1;log('Terminou o ensino fundamental e começou o ensino médio.')}
+  if(P.age===18&&P.sch){P.ed=2;P.sch=null;const pr=CLS[P.cls].pres;if(pr){M(pr);log(`Presente de 18 anos da família: ${R$(pr)}.`,G)}
+    ask('Fim do ensino médio','Você terminou o ensino médio. E agora?',[['Fazer o ENEM e tentar a faculdade',()=>{enem();return''}],['Começar a trabalhar',()=>'Hora de procurar emprego. Abra a Carreira.'],['Tirar um ano sabático',()=>{S('fel',5);return'Um ano para descobrir o que quer da vida.'}]])}
+  if(P.fac){P.fac.y++;S('int',rnd(1,3));
+    if(P.fac.pay==='fies')P.div.push({n:'FIES',s:CURSOS[P.fac.c][1]*12,p:0,j:.034,fies:1});
+    if(P.fac.pay==='pago')M(-CURSOS[P.fac.c][1]*12);
+    if(P.fac.y>=CURSOS[P.fac.c][2]){P.ed=3;P.cur=P.fac.c;log(`Você se formou em ${P.fac.c}! Diploma na parede da sala.`,G);S('fel',10);P.fac=null}}
+  finance();
+  if(P.age>45)S('sau',-rnd(0,2));
+  if(P.age>70)S('sau',-rnd(1,5));
+  P.s.fel=cl(P.s.fel+(P.s.fel<55?1:-1));
+  if(P.s.apa>30&&P.age>40)S('apa',-rnd(0,1));
+  if(year()%4===2&&P.age>=4){if(chance(.2)){const t=TITULOS[Math.min(P.copas,4)];P.copas++;S('fel',10);log(`Copa do Mundo de ${year()}: o Brasil é ${t}campeão! Feriado nacional na prática.`,G)}else{S('fel',-3);log(`Copa do Mundo de ${year()}: a seleção caiu nas ${pick(['oitavas','quartas','semifinais'])}. Luto nacional por uma semana.`)}}
+  if(P.age>=65&&P.job&&!P.apos&&P.wy>=15)ask('Aposentadoria',`Você tem ${P.age} anos e ${P.wy} anos de contribuição. Pode se aposentar pelo INSS.`,[['Me aposentar',()=>{P.apos=Math.round(Math.min(Math.max(P.job.sal*.8,1518),8157));P.job=null;S('fel',10);return[`Aposentadoria aprovada: ${R$(P.apos)} por mês.`,G]}],['Continuar trabalhando',()=>'Ainda tem lenha para queimar.']]);
+  pickEvents();
+  if(P.s.sau<=0)return die('problemas de saúde');
+  if(P.age>=68&&chance((P.age-66)*.014))return die('causas naturais');
+  if(P.age>=16&&P.age<=70&&chance(.002))return die('um acidente de trânsito');
+  if(!open){render();save()}
+}
+function income(){return(P.job?P.job.sal*13:0)+(P.apos?P.apos*13:0)}
+function finance(){
+  let inc=income(),cost=0,bz=0;
+  if(P.job)P.wy++;
+  if(P.biz){bz=Math.round(rnd(-10000,32000)*(1+P.s.int/200));if(chance(.07)){log(`${P.biz.n[0].toUpperCase()+P.biz.n.slice(1)} faliu.`,B);P.biz=null;S('fel',-8);bz=0}else log(`Seu negócio ${bz>=0?'lucrou':'deu prejuízo de'} ${R$(Math.abs(bz))} este ano.`,bz>=0?G:B)}
+  if(P.age<18){if(P.age>=10)M(CLS[P.cls].mes*12)}
+  else if(P.casaP)cost=Math.round(inc*.2);
+  else if(!inc&&!P.biz)cost=6000+(P.bens.casa?0:R().alug*6);
+  else cost=14000+(P.bens.casa?0:R().alug*12)+Math.round(inc*.25)+P.fil.filter(f=>f.a<22).length*7000+(P.par&&P.par.cas?4000:0);
+  if(inc||cost)log(`No ano: entrou ${R$(inc+bz)}, saiu ${R$(cost)} em despesas.`);
+  M(inc+bz-cost);
+  for(const d of P.div){d.s=Math.round(d.s*(1+d.j));if(d.fies&&P.fac)continue;
+    const p=d.fies?Math.max(2400,Math.round(income()*.1)):d.p,pay=Math.min(p,d.s);M(-pay);d.s-=pay}
+  P.div=P.div.filter(d=>d.s>0);
+  if(P.m<0&&P.age>=18){P.sujo=1;S('fel',-4);log('Você está no vermelho. Seu nome foi para o cadastro de inadimplentes.',B)}else if(P.m>=0)P.sujo=0;
+}
+function die(c){
+  P.vivo=false;const tot=P.m+(P.bens.casa?R().casa:0);
+  log(`Você faleceu aos ${P.age} anos, de ${c}.`,B);
+  const ob=`${P.nome} (${ANO0}–${year()})\nNasceu ${P.cid.startsWith('interior')?'no ':'em '}${P.cid}, ${R().nome}, numa família de classe ${CLS[P.cls].n.toLowerCase()}.\n\nEscolaridade: ${ED[P.ed]}${P.cur?' em '+P.cur:''}\nÚltima ocupação: ${P.apos?'aposentad'+o_a():P.job?P.job.n:'nenhuma'}\nFilhos: ${P.fil.length}\nPatrimônio deixado: ${R$(tot)}\nFelicidade no fim da vida: ${P.s.fel}%${P.flags.boi?`\nTorcia para o boi ${P.flags.boi}.`:''}${P.flags.pet?`\nNunca esqueceu ${P.flags.pet}.`:''}`;
+  ask('Fim da vida',ob,[['Começar uma nova vida',()=>{toStart();return''}],['Ver o diário desta vida',()=>'']]);
+  render();save();
+}
+
+// ---------- ENEM e faculdade ----------
+function enem(){
+  const nota=Math.min(980,Math.round(300+P.s.int*4.3+rnd(0,190)+(P.flags.part?35:0)+P.study*7));
+  const pub=!P.flags.part,cota=pub?(PPI(P.cor)?65:40):0;
+  ask('Resultado do ENEM',`Sua nota média: ${nota}.\n${cota?`Você estudou em escola pública${PPI(P.cor)?' e se autodeclara '+P.cor.toLowerCase():''}: pela Lei de Cotas, concorre com nota de corte menor nas federais.`:'Você concorre na ampla concorrência.'}\n\nEscolha um curso. A nota de corte da federal aparece ao lado.`,
+    Object.entries(CURSOS).map(([c,[corte]])=>{const ef=corte-cota;return[`${c} · corte ${ef}${nota>=ef?' (você passa)':''}`,()=>{pay(c,nota>=ef,nota,pub);return''}]}));
+}
+function pay(c,fed,nota,pub){
+  const mens=CURSOS[c][1];
+  if(fed){P.fac={c,y:0,pay:'fed'};S('fel',12);log(`Aprovad${o_a()} em ${c} na universidade federal! Ensino gratuito.`,G);return}
+  const ch=[];
+  if(pub&&P.cls<=1&&nota>=600)ch.push([`ProUni: bolsa integral numa particular`,()=>{P.fac={c,y:0,pay:'prouni'};S('fel',10);return[`Bolsa do ProUni garantida em ${c}.`,G]}]);
+  const fam=P.cls===3||(P.cls===2&&mens<=2500);
+  ch.push([`Particular, ${R$(mens)} por mês${fam?' (família paga)':' do seu bolso'}`,()=>{P.fac={c,y:0,pay:fam?'fam':'pago'};S('fel',6);return`Matriculad${o_a()} em ${c} numa particular.`},!fam&&P.m<mens*12]);
+  ch.push([`Particular com FIES (vira dívida)`,()=>{P.fac={c,y:0,pay:'fies'};S('fel',5);return`Matriculad${o_a()} em ${c} com financiamento estudantil.`}]);
+  ch.push(['Desistir por enquanto e trabalhar',()=>'Fica para o próximo ENEM.']);
+  ask('Não passou na federal',`A nota não deu para ${c} na federal. Outras opções:`,ch);
+}
+
+// ---------- ações ----------
+const done=k=>P.used.includes(k);
+const use=k=>P.used.push(k);
+function act(k,fn){if(!P.vivo||open||done(k))return;use(k);if(P.log[P.log.length-1].a!==P.age)newYear();const r=fn();if(r){const[t,c]=Array.isArray(r)?r:[r];log(t,c)}render();save()}
+function visual(){
+  const L=P.look,av=l=>`<span class="av">${avatar(l,P.g,P.age,P.cor,80)}</span>`;
+  ask('Cabelo','Escolha o corte.',HAIR.map(([k,n])=>[n,()=>{L.h=k;Q.forEach(q=>q.refresh&&q.refresh());return''},0,av({...L,h:k})]),1);
+  ask('Cor do cabelo','Escolha a cor.',HC.map(([c,n])=>[n,()=>{L.hc=c;Q.forEach(q=>q.refresh&&q.refresh());return''},0,`<span class="sw" style="background:${c}"></span>`]),1);
+  if(P.g==='M'&&P.age>=16){const q={t:'Barba',x:'Como fica a barba?',grid:1};q.refresh=()=>{q.ch=BEARD.map(([k,n])=>[n,()=>{L.b=k;return''},0,av({...L,b:k})])};q.refresh();Q.push(q)}
+  ask('Visual novo','Gostou?',[['Ficou ótimo',()=>{S('apa',rnd(2,5));S('fel',3);return[P.g==='M'?'Saiu da barbearia se achando. E com razão.':'Saiu do salão se achando. E com razão.',G]}]]);
+}
+function ACTS(){
+  const a=P.age,r=R(),L=[];
+  const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok:ok&&!done(k),fn});
+  add('Corpo e mente','est','Estudar e ler',a<18?'Inteligência e nota do ENEM':'Inteligência',a>=5,()=>{S('int',rnd(2,4));if(a<18)P.study++;return'Você passou o ano com o nariz nos livros.'});
+  add('Corpo e mente','acad','Academia',a>=18?'R$ 1.200 no ano · saúde e aparência':'Saúde e aparência',a>=14&&(a<18||P.m>=1200),()=>{if(a>=18)M(-1200);S('sau',rnd(3,6));S('apa',rnd(1,3));return'Treinou firme o ano todo.'});
+  add('Corpo e mente','vis',P.g==='M'?'Ir à barbearia':'Ir ao salão',(a>=18?'R$ 80 · ':'')+'Mudar cabelo, cor'+(P.g==='M'&&a>=16?' e barba':''),a>=10&&(a<18||P.m>=80),()=>{if(a>=18)M(-80);visual();return''});
+  add('Corpo e mente','pel','Bater uma pelada','Saúde e felicidade',a>=5&&a<75,()=>{S('sau',2);S('fel',4);if(chance(.08)){S('sau',-6);return['Torceu o tornozelo na pelada.',B]}return'Pelada no campinho, gol de canela.'});
+  add('Corpo e mente','des','Descansar e maratonar séries','Felicidade',a>=6,()=>{S('fel',5);return'Ano de sofá merecido.'});
+  add('Saúde','sus','Consulta no SUS','Grátis · espera longa',true,()=>{const g=rnd(2,7);S('sau',g);return`Depois de ${rnd(2,6)} meses de espera, foi atendid${o_a()}. Saúde +${g}.`});
+  const plano=P.cls>=2&&a<24||(P.job&&P.job.sal>=6000);
+  add('Saúde','part','Médico particular',plano?'Coberto pelo plano de saúde':'R$ 450',plano||P.m>=450,()=>{if(!plano)M(-450);const g=rnd(6,12);S('sau',g);return`Consulta e exames em dia. Saúde +${g}.`});
+  add(`Cultura do ${r.nome}`,'festa','Ir a uma festa da região',r.festa.join(', '),a>=3,()=>{const f=pick(r.festa);M(a>=18?-150:0);S('fel',rnd(5,9));return[`Você foi a ${f} e voltou com a alma lavada.`,G]});
+  add(`Cultura do ${r.nome}`,'com','Comer comida típica',r.comida.join(', '),a>=2,()=>{const f=pick(r.comida);S('fel',3);return`Comeu ${f}. ${r.g}, que delícia!`});
+  add(`Cultura do ${r.nome}`,'mus','Ouvir e dançar música da terra',r.mus.join(', '),a>=3,()=>{const f=pick(r.mus);S('fel',4);return`Ano embalado por ${f}.`});
+  add('Lazer','via','Viajar para outra região','R$ 3.000',a>=18&&P.m>=3000,()=>{ask('Para onde?','Escolha a região da viagem.',Object.entries(REG).filter(([k])=>k!==P.reg).map(([k,x])=>[x.nome,()=>{M(-3000);S('fel',rnd(7,11));return[`Você viajou para o ${x.nome}: comeu ${pick(x.comida)}, curtiu ${pick(x.festa)} e voltou falando "${x.g}".`,G]}]));return''});
+  add('Lazer','bal','Sair para a balada','R$ 200',a>=18&&a<60&&P.m>=200,()=>{M(-200);S('fel',5);if(chance(.15)){S('sau',-3);return['Ressaca de dois dias.',B]}return'Noite boa, voltou de app às 5 da manhã.'});
+  add('Lazer','mega','Jogar na Mega-Sena','R$ 6 · chance de 1 em 50 milhões',a>=18&&P.m>=6,()=>{M(-6);const x=Math.random();if(x<2e-8){M(60e6);S('fel',30);return['VOCÊ GANHOU A MEGA-SENA! R$ 60 milhões!',G]}if(x<1/17000){M(45000);return['Acertou a quina: R$ 45.000!',G]}if(x<1/2300){M(1000);return['Acertou a quadra: R$ 1.000.',G]}return'Nenhum número. Como sempre.'});
+  return L;
+}
+function CARR(){
+  const a=P.age,L=[];const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok:ok&&!done(k),fn});
+  if(P.sch)add('Escola','fura','Estudar para o ENEM','Mais pontos na prova',a>=14,()=>{P.study+=2;S('int',2);S('fel',-2);return'Simulado todo sábado.'});
+  if(P.ed>=2&&!P.fac)add('Estudos','enem','Fazer o ENEM','Tentar uma faculdade',a>=18,()=>{enem();return''});
+  if(P.fac)add('Estudos','tr','Trancar a faculdade','Você para de estudar',true,()=>{const c=P.fac.c;P.fac=null;S('fel',-4);return[`Você trancou ${c}.`,B]});
+  add('Trabalho','emp','Procurar emprego',P.job?'Trocar de emprego':'Ver vagas',a>=16&&!P.apos,()=>{vagas();return''});
+  if(P.job){add('Trabalho','aum','Pedir aumento','Pode dar certo ou não',true,()=>{if(chance(.3+P.s.int/400)){P.job.sal=Math.round(P.job.sal*1.1);return[`Aumento aprovado: ${R$(P.job.sal)}.`,G]}S('fel',-3);return['O chefe disse que "o momento não é bom".',B]});
+    add('Trabalho','dem','Pedir demissão','Você fica sem salário',true,()=>{const n=P.job.n;P.job=null;return`Você pediu demissão do cargo de ${n}.`})}
+  add('Trabalho','conc','Estudar para concurso',`Preparação atual: ${P.conc}`,a>=17,()=>{P.conc++;S('int',1);S('fel',-2);return'Mais um ano de apostila e videoaula.'});
+  add('Negócio próprio','biz',P.biz?'Fechar o negócio':`Abrir ${R().neg}`,P.biz?'Encerrar as atividades':'Investimento de R$ 15.000',a>=18&&(P.biz||P.m>=15000),()=>{if(P.biz){const n=P.biz.n;P.biz=null;return`Você fechou ${n}.`}M(-15000);P.biz={n:R().neg};S('fel',5);return[`Você abriu ${R().neg}!`,G]});
+  return L;
+}
+function vagas(){
+  const ok=JOBS.filter(j=>(!j.r||j.r.includes(P.reg))&&(!j.car||P.bens.carro)&&P.ed>=j.ed&&(!j.cur||j.cur===P.cur));
+  const all=ok.sort((x,y)=>x.sal-y.sal).slice(-9);
+  ask('Vagas abertas',`Sua escolaridade: ${ED[P.ed]}${P.cur?' em '+P.cur:''}.\nConcursos dependem da preparação (atual: ${P.conc}).`,
+   [...all.map(j=>[`${j.n} · ${R$(j.sal)}/mês${j.conc?' · concurso':''}`,()=>{
+     const p=j.conc?Math.max(.03,.05+P.conc*.07+P.s.int/400-j.df*.35):cl(.75-(j.df||0)*.5+P.s.int/300+(j.art&&P.cur==='Artes'?.2:0),0,1)*(P.sujo?.8:1);
+     if(chance(p)){P.job={n:j.n,sal:j.sal,conc:!!j.conc};S('fel',8);return[j.conc?`Passou no concurso! Agora você é ${j.n}.`:`Contratad${o_a()} como ${j.n}.`,G]}
+     S('fel',-3);return[j.conc?'Não passou no concurso desta vez.':'Não foi chamad'+o_a()+' para a vaga.',B]}]),['Voltar',()=>'']]);
+}
+function RELS(){
+  const a=P.age;
+  const fam=P.pais.map((p,i)=>({p,i,b:p.vivo?[['Passar tempo junto',()=>{p.rel=cl(p.rel+rnd(5,12));S('fel',3);return`Tarde boa com ${p.papel==='Mãe'?'sua mãe':'seu pai'}.`}],['Pedir dinheiro',()=>{if(a>=30)return'Você já é bem grandinh'+o_a()+' para isso.';const v=CLS[P.cls].ped;if(chance(p.rel/130)){M(v);return[`Ganhou ${R$(v)}.`,G]}p.rel=cl(p.rel-5);return['Levou um sermão sobre dinheiro.',B]}]]:[]}));
+  const par=P.par?[{p:P.par,i:'par',b:[['Sair junto',()=>{P.par.rel=cl(P.par.rel+rnd(6,12));M(-150);S('fel',4);return`Jantar com ${P.par.n}.`}],
+     ...(!P.par.cas&&a>=18?[['Pedir em casamento',()=>{if(chance(P.par.rel/110)){ask('Casamento','Vai ser como?',[['Só no cartório (R$ 500)',()=>{M(-500);P.par.cas=1;S('fel',10);return['Casad'+o_a()+' no cartório, almoço com a família.',G]}],['Festa completa (R$ 30.000)',()=>{M(-30000);P.par.cas=1;S('fel',15);return['Festa de casamento até de manhã, com bem-casado na saída.',G]},P.m<30000]]);return`${P.par.n} disse sim!`}P.par.rel=cl(P.par.rel-10);return['Levou um "ainda não estou pronto(a)".',B]}]]:[]),
+     ...(a>=18&&a<=(P.g==='F'?45:60)?[[P.par.g===P.g?'Adotar uma criança':'Tentar ter um filho',()=>{if(chance(.5)){const g=pick(['M','F']),f={n:pick(NM[g]),g,a:0,rel:90,look:npcLook(g),cor:P.cor};P.fil.push(f);S('fel',12);return[`Chegou ${f.n}!`,G]}return'Ainda não foi dessa vez.'}]]:[]),
+     [P.par.cas?'Pedir divórcio':'Terminar',()=>{const n=P.par.n;if(P.par.cas&&P.m>0)M(-P.m/2);P.par=null;S('fel',-8);return`Você e ${n} se separaram.`}]]}]:[];
+  const fil=P.fil.map((f,i)=>({p:f,i:'f'+i,b:[['Passar tempo junto',()=>{f.rel=cl(f.rel+rnd(6,12));S('fel',4);return`Dia inteiro com ${f.n}.`}]]}));
+  return{fam,par,fil,can:!P.par&&a>=15};
+}
+function PAT(){
+  const L=[],add=(k,t,sub,ok,fn)=>L.push({grp:'Comprar e morar',k,t,sub,ok:ok&&!done(k),fn}),a=P.age,ren=P.job?P.job.sal:0;
+  if(P.casaP&&a>=18)add('sai','Sair da casa dos pais',`Aluguel de ${R$(R().alug)} por mês`,true,()=>{P.casaP=0;S('fel',6);return'Seu primeiro canto. Miojo na janta.'});
+  if(!P.bens.moto)add('moto','Comprar moto',R$(16000),a>=18&&P.m>=16000,()=>{M(-16000);P.bens.moto=1;return'Moto na garagem.'});
+  if(!P.bens.carro){add('car','Comprar carro popular',R$(78000)+' à vista',a>=18&&P.m>=78000,()=>{M(-78000);P.bens.carro=1;S('fel',5);return['Carro na garagem!',G]});
+    add('carf','Financiar carro popular',`Entrada de ${R$(16000)} + 5 anos de parcelas`,a>=18&&ren>=2500&&P.m>=16000&&!P.sujo,()=>{M(-16000);P.bens.carro=1;P.div.push({n:'Carro',s:62000,p:16500,j:.12});return'Carro financiado. Parcela todo ano.'})}
+  if(!P.bens.casa){const v=R().casa;
+    add('casa','Comprar imóvel à vista',R$(v),a>=18&&P.m>=v,()=>{M(-v);P.bens.casa=1;P.casaP=0;S('fel',12);return['Casa própria!',G]});
+    add('casaf','Financiar imóvel',`Entrada de ${R$(v*.2)} + 30 anos`,a>=21&&ren>=3500&&P.m>=v*.2&&!P.sujo,()=>{M(-v*.2);P.bens.casa=1;P.casaP=0;P.div.push({n:'Imóvel',s:v*.8,p:Math.round(v*.8*.1),j:.09});S('fel',10);return['Imóvel financiado. A chave é sua.',G]});
+    add('mcmv','Minha Casa, Minha Vida',`Imóvel de ${R$(190000)} com subsídio e entrada de ${R$(8000)}`,a>=18&&ren>0&&ren<=8600&&P.m>=8000&&!P.sujo,()=>{M(-8000);P.bens.casa=1;P.casaP=0;P.div.push({n:'Minha Casa, Minha Vida',s:150000,p:9000,j:.05});S('fel',12);return['Casa própria pelo Minha Casa, Minha Vida!',G]})}
+  return L;
+}
+
+// ---------- render ----------
+const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
+const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(P.apos)return'Aposentad'+o_a();if(P.job)return P.job.n;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function render(){
+  if(!P)return;
+  $('av').innerHTML=meAv('#ffe9a8');$('nm').textContent=P.nome;
+  $('sub').textContent=`${P.vivo?P.age+(P.age===1?' ano':' anos'):'Viveu '+P.age+' anos'} · ${P.cid.startsWith('interior')?'Interior de '+P.uf:P.cid} · ${occ()}`;
+  $('mon').textContent=R$(P.m);$('mon').classList.toggle('neg',P.m<0);
+  $('bars').innerHTML=BARS.map(([k,n,c])=>`<div class="st"><svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>${n}<span>${P.s[k]}%</span><div class="tr"><div style="width:${P.s[k]}%;background:${c}"></div></div></div>`).join('');
+  $('log').innerHTML=P.log.map(y=>`<div class="yr"><h4><b>${y.a===0?'Nascimento':y.a+(y.a===1?' ano':' anos')}</b><span>${ANO0+y.a}</span></h4>${y.l.map(([t,c])=>`<p class="${c}">${esc(t)}</p>`).join('')}</div>`).join('');
+  $('log').scrollTop=1e9;
+  $('age').disabled=!P.vivo;$('agel').textContent=P.vivo?'Envelhecer':'Fim';
+  if(sheet)renderSheet();
+}
+const SH_T={c:['Carreira e estudos','var(--bl)'],p:['Bens e moradia','var(--or)'],r:['Relações','var(--pk)'],a:['Atividades','var(--pu)'],f:['Sua ficha','var(--g)']};
+function openSheet(k){sheet=k;$('sheet').classList.add('open');renderSheet();$('shx').focus()}
+function closeSheet(){sheet=null;$('sheet').classList.remove('open')}
+$('shx').onclick=closeSheet;
+function renderSheet(){
+  const[t,c]=SH_T[sheet];$('sht').textContent=t;$('shh').style.background=c;
+  const box=$('acts');let h='';
+  const list=L=>{let g='';for(const x of L){if(x.grp!==g){g=x.grp;h+=`<h5>${esc(g)}</h5>`}h+=`<button class="act" data-k="${x.k}" ${x.ok&&P.vivo?'':'disabled'}>${esc(x.t)}<small>${done(x.k)?'Feito este ano':esc(x.sub||'')}</small></button>`}};
+  const facts=rows=>`<div class="facts">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
+  if(sheet==='a')list(ACTS());
+  if(sheet==='c'){h+=facts([['Ocupação',occ()],['Salário',P.job?R$(P.job.sal)+'/mês':P.apos?R$(P.apos)+'/mês (INSS)':'—'],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Anos de contribuição',P.wy]]);list(CARR())}
+  if(sheet==='p'){h+=facts([['Moradia',P.bens.casa?'Casa própria':P.casaP?'Com a família':'Aluguel'],['Bens',[P.bens.casa&&'Imóvel',P.bens.carro&&'Carro',P.bens.moto&&'Moto',P.biz&&'Negócio'].filter(Boolean).join(', ')||'Nada ainda'],...P.div.map(d=>['Dívida: '+d.n,R$(d.s)])]);list(PAT())}
+  if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],['Dinheiro',R$(P.m)],...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
+  if(sheet==='r'){const r=RELS(),pp=(x,lab)=>{const dead=x.p.vivo===false;return`<div class="person"><span class="av">${x.p.look?avatar(x.p.look,x.p.g,x.p.a,x.p.cor||P.cor,80,'#fde2ea'):''}</span><b>${esc(x.p.n)}</b><small>${lab} · ${dead?(x.p.ausente?'ausente':'falecid'+(x.p.g==='F'?'a':'o')):x.p.a+' anos'}${x.p.prof?' · '+esc(x.p.prof):''}</small>${dead?'':`<div class="minitrack"><div style="width:${x.p.rel}%"></div></div>`}<div class="btns">${x.b.map(([l],j)=>`<button data-p="${x.i}" data-j="${j}" ${P.vivo&&!done('p'+x.i+j)?'':'disabled'}>${esc(l)}</button>`).join('')}</div></div>`};
+    h+='<h5>Família</h5>'+r.fam.map(x=>pp(x,x.p.papel)).join('');
+    h+='<h5>Amor</h5>'+(r.par.length?pp(r.par[0],r.par[0].p.cas?'Cônjuge':'Namoro'):'')+(r.can?`<button class="act" data-k="amor" ${done('amor')||!P.vivo?'disabled':''}>Procurar alguém<small>${done('amor')?'Feito este ano':'Conhecer gente nova'}</small></button>`:(P.par?'':'<p style="margin:0;color:var(--mu);font-size:14px">A partir dos 15 anos.</p>'));
+    if(r.fil.length)h+='<h5>Filhos</h5>'+r.fil.map(x=>pp(x,x.p.g==='F'?'Filha':'Filho')).join('')}
+  box.innerHTML=h;
+}
+$('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!P)return;
+  if(b.dataset.p!=null){const r=RELS(),id=b.dataset.p,x=id==='par'?r.par[0]:id[0]==='f'?r.fil[+id.slice(1)]:r.fam[+id],j=+b.dataset.j;act('p'+id+j,x.b[j][1]);return}
+  if(b.dataset.k==='amor'){act('amor',()=>{const g=P.g==='F'?(chance(.88)?'M':'F'):(chance(.88)?'F':'M'),cor=pick(COR),p={...person(g,cl(P.age+rnd(-3,4),15,99),rnd(0,3),cor),rel:rnd(45,75)};
+    ask('Alguém novo',`Você conheceu ${p.n}, ${p.a} anos, ${p.prof}, num ${pick(['forró','aniversário de um amigo','aplicativo de namoro','churrasco','culto','trabalho'])}.`,[['Chamar para sair',()=>{if(chance(.35+P.s.apa/200)){P.par=p;S('fel',8);return['Vocês começaram a namorar.',G]}S('fel',-3);return['Não rolou.',B]}],['Deixar quieto',()=>'Talvez em outra hora.']]);return''});return}
+  const x=(sheet==='a'?ACTS():sheet==='c'?CARR():PAT()).find(z=>z.k===b.dataset.k);if(x)act(x.k,x.fn)});
+document.querySelectorAll('.db[data-s]').forEach(b=>b.onclick=()=>{if(!P)return;sheet===b.dataset.s?closeSheet():openSheet(b.dataset.s)});
+$('av').onclick=()=>openSheet('f');
+$('age').onclick=ageUp;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!open)closeSheet();if(e.key===' '&&!open&&P&&!$('game').hidden&&e.target===document.body){e.preventDefault();ageUp()}});
+
+// ---------- salvar ----------
+function save(){try{if(P)localStorage.setItem('vida-br',JSON.stringify(P))}catch(e){}}
+function toStart(){P=null;closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');C.nome='';preview()}
+$('newb').onclick=()=>{const b=$('newb');if(b.dataset.c){delete b.dataset.c;b.textContent='Nova vida';Q.length=0;open=false;$('modal').hidden=true;toStart()}else{b.dataset.c=1;b.textContent='Confirmar?';setTimeout(()=>{delete b.dataset.c;b.textContent='Nova vida'},3000)}};
+function migrate(p){
+  if(!p.look)p.look={h:p.g==='F'?'longo':(p.hs?'afro':'curto'),hc:p.hair||'#1d1410',b:'nenhuma',t:1,sh:p.shirt||'#0f8a4f'};
+  for(const x of [...(p.pais||[]),...(p.fil||[]),...(p.par?[p.par]:[])])if(!x.look)x.look=npcLook(x.g);
+  return p;
+}
+
+buildStart();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({P}));
+function boot(d){let p=d&&d.P;if(!p)try{p=JSON.parse(localStorage.getItem('vida-br'))}catch(e){}
+  if(p&&p.s){P=migrate(p);show('game');render()}}
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>
