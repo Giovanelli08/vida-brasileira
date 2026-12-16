@@ -177,11 +177,16 @@ input,select{font:16px Inter,system-ui;min-height:46px;padding:0 12px;border-rad
 <script>
 {
 const $=i=>document.getElementById(i);
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const chance=p=>Math.random()<p;
+const random=()=>{
+  if(!P?.seed)return Math.random();
+  P.seed=(Math.imul(P.seed,1664525)+1013904223)>>>0;
+  return P.seed/4294967296;
+};
+const rnd=(a,b)=>a+Math.floor(random()*(b-a+1));
+const pick=a=>a[Math.floor(random()*a.length)];
+const chance=p=>random()<p;
 const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
-const R$=v=>(v<0?'-':'')+'R$ '+Math.round(Math.abs(v)).toLocaleString('pt-BR');
+const R$=v=>(v<0?'-':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ANO0=2026;
 
@@ -223,8 +228,157 @@ const ED=['Sem escolaridade','Ensino fundamental','Ensino médio','Ensino superi
 const TITULOS=['hexa','hepta','octa','enea','deca'];
 
 let P=null,sheet=null;
-const S=(k,d)=>{P.s[k]=cl(P.s[k]+d)};
-const M=d=>{P.m+=d};
+const cent=v=>Math.round(v*100);
+const reais=v=>v/100;
+const ganho=(v,d)=>cl(v+(d>0&&v>=75?Math.max(1,Math.floor(d/2)):d));
+const S=(k,d)=>{P.s[k]=ganho(P.s[k],d)};
+function atualizarCaixa(valor){
+  P.caixaCent=valor;
+  P.m=reais(valor);
+}
+function lancar(valor,motivo){
+  P.livro.push({ano:year(),dia:P.tempo.dia,valorCent:valor,motivo,saldoCent:P.caixaCent});
+}
+function criarDivida(n,s,p=0,j=0,extra={}){
+  P.div.push({n,sCent:cent(s),pCent:cent(p),j,...extra});
+  if(extra.atrasada)P.sujo=1;
+}
+function M(valor,motivo='Movimentação do cotidiano'){
+  const d=cent(valor);
+  if(!d)return;
+  const pago=d<0?Math.min(P.caixaCent,-d):0;
+  const aplicado=d<0?-pago:d;
+  atualizarCaixa(P.caixaCent+aplicado);
+  if(aplicado)lancar(aplicado,motivo);
+  if(d<0&&pago<-d){
+    const falta=-d-pago;
+    criarDivida(motivo,reais(falta),0,0,{atrasada:true});
+    log(`Conta pendente: ${motivo} · ${R$(reais(falta))} em dívida.`, 'bad');
+  }
+}
+const temSaldo=valor=>P.caixaCent>=cent(valor);
+const totalDividas=()=>P.div.reduce((total,d)=>total+d.sCent,0);
+const patrimonio=()=>P.caixaCent+Object.values(P.ativos).reduce((total,b)=>total+b.valorCent,0)-totalDividas();
+const novoId=prefixo=>prefixo+'-'+(++P.sequencia);
+const TRILHAS={atendimento:'Atendimento',tecnica:'Área técnica',software:'Software'};
+function trilhaCargo(j){
+  if(j.trilha)return j.trilha;
+  if(j.cur==='Computação'||/software|programador/i.test(j.n))return 'software';
+  if(/técnic|engenheir|enfermeir|médic|obra|agronom/i.test(j.n))return 'tecnica';
+  return 'atendimento';
+}
+function habilidade(k,delta){
+  P.habilidades[k]=ganho(P.habilidades[k]||0,delta);
+}
+function intervaloAtual(){
+  return P.intervalos.find(i=>i.diaFim===null);
+}
+function fecharEmprego(dia=P.tempo.dia){
+  const atual=intervaloAtual();
+  if(atual)atual.diaFim=Math.max(atual.diaInicio,dia);
+}
+function assumirCargo(j){
+  fecharEmprego();
+  if(P.job)P.historicoCarreira.push({ano:year(),dia:P.tempo.dia,cargo:P.job.n,tipo:'Saída'});
+  const trilha=trilhaCargo(j);
+  if(!P.job||P.job.trilha!==trilha)P.desempenho=50;
+  P.job={...j,trilha,nivel:j.nivel||1};
+  P.intervalos.push({diaInicio:P.tempo.dia,diaFim:null,anualCent:cent(P.job.sal*13),cargo:P.job.n,trilha:P.job.trilha});
+  P.historicoCarreira.push({ano:year(),dia:P.tempo.dia,cargo:P.job.n,tipo:'Entrada'});
+}
+function sairEmprego(motivo){
+  if(!P.job)return;
+  fecharEmprego();
+  P.historicoCarreira.push({ano:year(),dia:P.tempo.dia,cargo:P.job.n,tipo:motivo});
+  P.job=null;
+}
+function remuneracaoCent(intervalos=P.intervalos){
+  return intervalos.reduce((total,i)=>total+Math.round(i.anualCent*Math.max(0,(i.diaFim??366)-i.diaInicio)/365),0);
+}
+function ofertaPromocao(){
+  if(!P.job||P.job.nivel>=3)return 'Sem próximo cargo disponível';
+  if(P.flags['promo:'+P.age])return 'Já recebeu uma proposta de promoção neste ano';
+  const k=P.job.trilha;
+  if((P.experiencia[k]||0)<730)return 'Exige 2 anos de experiência na trilha';
+  if(P.desempenho<75)return 'Exige desempenho de 75%';
+  if(P.habilidades[k]<45)return 'Exige habilidade de 45%';
+  return '';
+}
+function oferecerPromocao(){
+  if(ofertaPromocao())return '';
+  P.flags['promo:'+P.age]=1;
+  const atual=P.job.n;
+  const cargo={...P.job,nivel:P.job.nivel+1,sal:Math.round(P.job.sal*1.22)};
+  cargo.n=(P.job.base||P.job.n.replace(/ · (Pleno|Sênior)$/,''))+' · '+(cargo.nivel===2?'Pleno':'Sênior');
+  cargo.base=P.job.base||P.job.n;
+  ask('Oferta de promoção',`${cargo.n} · ${R$(cargo.sal)}/mês. Aceitar esta responsabilidade?`,[
+    ['Aceitar promoção',()=>{if(P.job?.n!==atual)return 'A oferta expirou após a mudança de cargo.';assumirCargo(cargo);S('fel',6);return[`Promoção aceita: ${cargo.n}.`,G]}],
+    ['Recusar',()=>'Você preferiu continuar no cargo atual.']
+  ]);
+  return '';
+}
+function custosBem(tipo,preco){
+  return Math.round(preco*({carro:.06,moto:.06,casa:.01,equip:.04}[tipo]));
+}
+function adquirirBem(tipo,preco,pago=preco,origem='Compra'){
+  if(P.ativos[tipo]||!temSaldo(pago))return false;
+  M(-pago,origem+' de '+tipo);
+  const id=novoId('bem'),bem={id,tipo,proprietario:P.nome,pagoCent:cent(pago),valorCent:cent(preco),condicao:100,custoCent:cent(custosBem(tipo,preco))};
+  P.ativos[tipo]=bem;P.bens[tipo]=1;
+  P.encargosBens[id]={valorCent:bem.custoCent,tipo};
+  if(tipo==='casa')P.casaP=0;
+  return true;
+}
+function venderBem(tipo,id){
+  const bem=P.ativos[tipo];
+  if(!bem||bem.id!==id)return false;
+  M(reais(bem.valorCent),'Venda de '+tipo);
+  delete P.ativos[tipo];P.bens[tipo]=0;
+  return true;
+}
+function atualizarBens(){
+  for(const bem of Object.values(P.ativos)){
+    const antes=bem.valorCent;
+    const indice=bem.tipo==='casa'?1.02:.90;
+    bem.valorCent=Math.round(antes*indice);
+    bem.condicao=cl(bem.condicao-(bem.tipo==='casa'?1:5));
+    if(antes!==bem.valorCent)log(`${bem.tipo}: valor estimado ${R$(reais(antes))} → ${R$(reais(bem.valorCent))}.`);
+  }
+  P.encargosBens=Object.fromEntries(Object.values(P.ativos).map(b=>[b.id,{tipo:b.tipo,valorCent:b.custoCent}]));
+}
+function registrarEducacao(c,tipo){
+  P.educacao.push({curso:c,tipo,ano:year()});
+}
+function matricular(c,pay){
+  P.fac={c,y:0,pay,anoInicio:year(),resultado:0};
+  registrarEducacao(c,'Matrícula');
+}
+function prepararNPC(npc,vinculo){
+  npc.id??=novoId('npc');
+  npc.vinculo=vinculo;
+  npc.confianca??=Math.round(npc.rel*.75);
+  npc.contato??=null;
+  npc.disponivel??=true;
+  npc.historico??=[];
+  return npc;
+}
+function convivio(npc,delta=5){
+  npc.rel=ganho(npc.rel,delta);
+  npc.confianca=ganho(npc.confianca,2);
+  npc.contato={ano:year(),dia:P.tempo.dia};
+  npc.historico.push({ano:year(),dia:P.tempo.dia,tipo:'Convivência'});
+  S('fel',3);
+  return `Você passou tempo com ${npc.n}. Afinidade ${npc.rel}% · confiança ${npc.confianca}%.`;
+}
+function virarRelacao(npc,anoAnterior){
+  npc.a++;
+  if(npc.contato?.ano!==anoAnterior){
+    const perda=npc.vinculo==='Amizade'?4:2;
+    npc.rel=cl(npc.rel-perda);
+    log(`Sem convivência no ano anterior: afinidade com ${npc.n} −${perda}.`);
+  }
+  npc.disponivel=chance(.9);
+}
 const A=(m,f)=>P.g==='F'?f:m;
 const o_a=()=>A('o','a');
 const R=()=>REG[P.reg];
@@ -317,15 +471,15 @@ function preview(typing){
 function person(g,age,cls,cor){return{n:randName(g,P.reg),g,a:age,rel:rnd(60,90),vivo:true,prof:pick(CLS[cls].par),cor:cor||P.cor,look:npcLook(g)}}
 function born(){
   const r=REG[C.reg],u=r.uf[C.uf],sob=C.nome.split(' ').slice(1).join(' ')||pick(SOB);
-  P={nome:C.nome||randName(C.g,C.reg),g:C.g,reg:C.reg,uf:u[0],cid:C.cap?u[1]:'interior de '+u[0],cls:C.cls,cor:C.cor,age:0,vivo:true,look:{...C.look},
-    s:{fel:rnd(65,90),sau:rnd(70,100),int:rnd(20,90),apa:rnd(25,90)},m:0,
+  P={versao:2,nome:C.nome||randName(C.g,C.reg),g:C.g,reg:C.reg,uf:u[0],cid:C.cap?u[1]:'interior de '+u[0],cls:C.cls,cor:C.cor,age:0,vivo:true,look:{...C.look},
+    seed:(Math.random()*4294967296)>>>0||1,s:{fel:rnd(65,90),sau:rnd(70,100),int:rnd(20,90),apa:rnd(25,90)},m:0,
     ed:0,sch:null,fac:null,study:0,conc:0,job:null,wy:0,apos:0,biz:null,casaP:1,
-    pais:[],par:null,fil:[],bens:{casa:0,carro:0,moto:0},div:[],used:[],flags:{},log:[],copas:0,sujo:0};
+    pais:[],par:null,fil:[],bens:{casa:0,carro:0,moto:0},div:[],used:[],tempo:novoTempo(),flags:{},log:[],copas:0,sujo:0};
   const ma=rnd(18,38);
   P.pais=[{...person('F',ma,C.cls),papel:'Mãe'},{...person('M',ma+rnd(-2,6),C.cls),papel:'Pai'}];
   P.pais.forEach(p=>p.n=p.n.split(' ')[0]+' '+sob.split(' ').pop());
   if(C.cls===0&&chance(.35)){P.pais[1].vivo=false;P.pais[1].ausente=1}
-  newYear();
+  migrate(P);newYear();
   log(`${r.g}! Você nasceu ${C.cap?'em '+u[1]:'no interior de '+u[0]}, ${r.nome}, em ${ANO0}.`);
   log(`Sua mãe, ${P.pais[0].n}, trabalha como ${P.pais[0].prof}.`+(P.pais[1].ausente?' Seu pai não assumiu a paternidade.':` Seu pai, ${P.pais[1].n}, trabalha como ${P.pais[1].prof}.`));
   log(`Família de classe ${CLS[C.cls].n.toLowerCase()}. Em casa toca ${pick(r.mus)} e o cheiro é de ${pick(r.comida)}.`);
@@ -337,11 +491,18 @@ function show(w){$('start').hidden=w!=='start';$('game').hidden=w!=='game';scrol
 const Q=[];let open=false;
 function ask(t,x,ch,grid){Q.push({t,x,ch,grid});if(!open)next()}
 function next(){
-  if(!Q.length){open=false;$('modal').hidden=true;render();save();return}
+  if(!Q.length){
+    open=false;
+    $('modal').hidden=true;
+    if(P?.vivo&&P.episodio){render();save();abrirEpisodio();return}
+    finalizarRelatorio();
+    render();save();
+    return;
+  }
   open=true;const q=Q[0];$('mt').textContent=q.t;$('mx').textContent=q.x;$('mav').innerHTML=P?meAv('#ffe9a8'):'';
   const mc=$('mc');mc.className='ch'+(q.grid?' grid':'');mc.innerHTML='';
-  q.ch.forEach(([l,fn,dis,ico])=>{const b=document.createElement('button');if(ico){b.innerHTML=ico;b.append(l)}else b.textContent=l;b.disabled=!!dis;
-    b.onclick=()=>{Q.shift();const r=fn&&fn();if(r){if(q.t.startsWith('Aos '))log(q.x);const[t,c]=Array.isArray(r)?r:[r];log(t,'r '+(c||''))}next()};mc.append(b)});
+  q.ch.forEach(([l,fn,dis,ico])=>{const b=document.createElement('button');if(ico){b.innerHTML=ico;b.append(l)}else b.textContent=l;b.disabled=typeof dis==='function'?!!dis():!!dis;
+    b.onclick=()=>{if(Q[0]!==q||b.disabled||(typeof dis==='function'&&dis()))return;b.disabled=true;Q.shift();const r=fn&&fn();if(r){if(q.t.startsWith('Aos '))log(q.x);const[t,c]=Array.isArray(r)?r:[r];log(t,'r '+(c||''))}next()};mc.append(b)});
   $('modal').hidden=false;mc.querySelector('button:not(:disabled)')?.focus();
 }
 
@@ -353,18 +514,18 @@ const EV=[
  {a:[6,14],w:2,t:()=>'Um colega começou a zoar você todo dia na escola.',c:[['Contar para a professora',()=>{S('fel',2);return'A professora chamou os pais dele. A zoeira parou.'}],['Revidar no recreio',()=>{if(chance(.5)){S('fel',3);return'Ele nunca mais mexeu com você.'}S('fel',-4);return['Vocês dois foram suspensos.',B]}],['Ignorar',()=>{S('fel',-5);return['Doeu calado. Um dia passou.',B]}]]},
  {a:[13,17],w:2,t:()=>'Você está com um crush daqueles em alguém da sua sala.',c:[['Se declarar',()=>{if(chance(P.s.apa/130+.15)){S('fel',10);return['Foi correspondido! Primeiro beijo atrás da quadra.',G]}S('fel',-6);return['Levou um "te vejo como amigo". Doeu.',B]}],['Guardar segredo',()=>{S('fel',-1);return'Ficou só nos olhares.'}]]},
  {a:[14,17],w:2,t:()=>'Uns colegas chamaram você para matar aula e ir ao shopping.',c:[['Ir junto',()=>{S('fel',4);S('int',-2);if(chance(.3)){S('fel',-6);return['A escola ligou para sua família. Ficou de castigo.',B]}return'Ninguém percebeu.'}],['Ficar na aula',()=>{S('int',2);return'Caiu justamente aquela matéria na prova.'}]]},
- {a:[16,95],w:2,t:()=>'Mensagem no celular: "Oi, troquei de número! Pode me fazer um Pix urgente de R$ 800? Te devolvo amanhã."',c:[['Fazer o Pix',()=>{M(-800);S('fel',-6);return['Era golpe. R$ 800 a menos.',B]}],['Ligar para confirmar',()=>{S('fel',1);return['Era golpe. Você bloqueou o número.',G]}]]},
+ {a:[16,95],w:2,t:()=>'Mensagem no celular: "Oi, troquei de número! Pode me fazer um Pix urgente de R$ 800? Te devolvo amanhã."',c:[['Fazer o Pix',()=>{M(-800,'Pix do evento');S('fel',-6);return['Era golpe. R$ 800 a menos.',B]},()=>(!temSaldo(800))],['Ligar para confirmar',()=>{S('fel',1);return['Era golpe. Você bloqueou o número.',G]}]]},
  {a:[14,95],w:2,fx:()=>{M(-1200);S('fel',-6);return['Você foi assaltad'+o_a()+' no ônibus e levaram seu celular.',B]}},
  {a:[5,95],w:2,fx:()=>{S('fel',6);return['Seu time foi campeão estadual! Buzinaço na cidade inteira.',G]}},
  {a:[1,95],w:3,fx:()=>{S('fel',4);return'Almoço de domingo na casa da vó, com a família toda falando ao mesmo tempo.'}},
- {a:[18,95],w:2,t:()=>'Um amigo pediu R$ 500 emprestados "só até o fim do mês".',c:[['Emprestar',()=>{if(chance(.5))return'Ele devolveu certinho.';M(-500);return['Ele sumiu. E o dinheiro também.',B]}],['Recusar',()=>{S('fel',-1);return'Ficou um climão.'}]]},
+ {a:[18,95],w:2,t:()=>'Um amigo pediu R$ 500 emprestados "só até o fim do mês".',c:[['Emprestar',()=>{if(chance(.5))return'Ele devolveu certinho.';M(-500,'Empréstimo ao amigo');return['Ele sumiu. E o dinheiro também.',B]},()=>(!temSaldo(500))],['Recusar',()=>{S('fel',-1);return'Ficou um climão.'}]]},
  {a:[6,95],w:1,t:()=>'Você achou uma nota de R$ 50 no chão.',c:[['Ficar com ela',()=>{M(50);return'Dia de sorte.'}],['Procurar o dono',()=>{S('fel',3);return'Era de uma senhora, que te abraçou chorando.'}]]},
  {a:[0,95],w:2,fx:()=>{S('sau',-6);return['Você pegou uma gripe forte e passou uma semana de cama.',B]}},
  {a:[30,95],w:1,t:()=>'Exame de rotina: sua pressão está alta.',c:[['Mudar a alimentação e caminhar',()=>{S('sau',4);S('fel',-2);return'A pressão voltou ao normal.'}],['Deixar pra lá',()=>{S('sau',-7);return['A pressão continua alta.',B]}]]},
- {a:[18,64],w:2,ok:()=>P.job&&!P.apos,fx:()=>{P.job.sal=Math.round(P.job.sal*1.15);S('fel',6);return['Você foi promovid'+o_a()+'! Novo salário: '+R$(P.job.sal)+'.',G]}},
- {a:[18,64],w:1,ok:()=>P.job&&!P.job.conc&&!P.apos,fx:()=>{const r=P.job.sal*2;M(r);P.job=null;S('fel',-10);return['A empresa fez cortes e você foi demitid'+o_a()+'. Rescisão e FGTS: '+R$(r)+'.',B]}},
+ {a:[18,64],w:2,ok:()=>P.job&&!P.apos,fx:()=>{if(!ofertaPromocao()){oferecerPromocao();return'Abriu uma oportunidade de promoção.'}return'O chefe elogiou seu trabalho, mas a promoção ainda exige os critérios do cargo.'}},
+ {a:[18,64],w:1,ok:()=>P.job&&!P.job.conc&&!P.apos,fx:()=>{const r=P.job.sal*2;M(r,'Rescisão e FGTS');sairEmprego('Demissão');S('fel',-10);return['A empresa fez cortes e você foi demitid'+o_a()+'. Rescisão e FGTS: '+R$(r)+'.',B]}},
  {a:[55,110],w:2,ok:()=>P.fil.some(f=>f.a>=22),fx:()=>{S('fel',8);return['Seus netos passaram o fim de semana com você.',G]}},
- {a:[18,95],w:1,t:()=>'Black Friday: a TV de 65 polegadas está "pela metade do dobro".',c:[['Comprar por R$ 3.500',()=>{M(-3500);S('fel',4);return'Agora o futebol é em tela grande.'}],['Passar',()=>'Nem era desconto de verdade.']]},
+ {a:[18,95],w:1,t:()=>'Black Friday: a TV de 65 polegadas está "pela metade do dobro".',c:[['Comprar por R$ 3.500',()=>{M(-3500,'TV');S('fel',4);return'Agora o futebol é em tela grande.'},()=>(!temSaldo(3500))],['Passar',()=>'Nem era desconto de verdade.']]},
  {a:[8,95],w:1,fx:()=>{S('fel',3);return'Você ganhou a rifa da quermesse: um kit churrasco.'}},
  {a:[16,95],w:1,ok:()=>year()%2===0,t:()=>'Ano de eleição. Dia de ir à urna.',c:[['Votar depois de pesquisar os candidatos',()=>{S('int',1);return'Você fez sua parte.'}],['Votar em quem o tio indicou no grupo da família',()=>{S('int',-1);return'Depois se arrependeu.'}]]},
  {a:[25,60],w:1,ok:()=>P.job,t:()=>'Seu chefe pediu para você fazer hora extra no fim de semana. De novo.',c:[['Fazer',()=>{M(Math.round(P.job.sal*.3));S('fel',-3);return'Dinheiro a mais, paciência a menos.'}],['Recusar',()=>{S('fel',2);return'Ele não gostou, mas aceitou.'}]]},
@@ -373,7 +534,7 @@ const EV=[
  {a:[14,17],w:2,once:'ja',ok:()=>P.cls<=1&&!P.job,t:()=>'Apareceu uma vaga de Jovem Aprendiz numa empresa perto de casa.',c:[['Aceitar',()=>{M(9000);S('int',1);S('fel',-1);P.wy++;return['Um ano de Jovem Aprendiz: experiência e R$ 9.000 juntos.',G]}],['Focar só na escola',()=>{S('int',2);return'Mais tempo para estudar.'}]]},
  {a:[6,17],w:2,ok:()=>P.cls===3,fx:()=>{S('fel',8);S('int',2);return['Férias de julho na Europa com a família.',G]}},
  {a:[15,17],w:1,once:'int',ok:()=>P.cls>=2,t:()=>'Seus pais ofereceram um intercâmbio de 6 meses no Canadá.',c:[['Ir',()=>{S('int',6);S('fel',6);return['Voltou falando inglês e com saudade de feijão.',G]}],['Ficar com os amigos',()=>'Fica para a próxima.']]},
- {a:[18,25],w:2,once:'carroP',ok:()=>P.cls===3&&!P.bens.carro,fx:()=>{P.bens.carro=1;S('fel',6);return['Seus pais te deram um carro zero de presente.',G]}},
+ {a:[18,25],w:2,once:'carroP',ok:()=>P.cls===3&&!P.bens.carro,fx:()=>{adquirirBem('carro',78000,0,'Presente');S('fel',6);return['Seus pais te deram um carro zero de presente.',G]}},
  {a:[12,95],w:2,ok:()=>PPI(P.cor),wf:()=>P.cor==='Preta'?2.2:1.2,t:()=>'Um segurança ficou te seguindo pela loja, sem motivo nenhum.',c:[['Questionar o gerente na hora',()=>{S('fel',-2);return'O gerente pediu desculpas, sem jeito.'}],['Registrar boletim de ocorrência (racismo é crime)',()=>{if(chance(.45)){S('fel',3);return['A loja foi notificada e teve que responder na Justiça.',G]}S('fel',-2);return'O processo anda devagar, mas você não deixou passar.'}],['Ir embora',()=>{S('fel',-6);return['Você saiu com o dia estragado.',B]}]]},
  {a:[15,95],w:1,ok:()=>P.cor==='Preta'||P.cor==='Parda',wf:()=>P.cor==='Preta'?1.8:1,t:()=>'Você foi parad'+o_a()+' numa abordagem policial voltando para casa.',c:[['Manter a calma e mostrar os documentos',()=>{S('fel',-4);return['Liberad'+o_a()+' depois de 20 minutos. O dia ficou pesado.',B]}],['Pedir para um amigo filmar',()=>{S('fel',-2);return'A abordagem foi rápida. Ter um registro deu mais segurança.'}]]},
  {a:[8,30],w:1,once:'cabelo',ok:()=>(P.cor==='Preta'||P.cor==='Parda')&&!['afro','cacheado','trancas','careca','raspado'].includes(P.look.h),t:()=>'Você está pensando em parar de alisar e assumir o cabelo natural.',c:[['Assumir o black power',()=>{S('fel',7);S('apa',3);P.look.h='afro';return['Transição capilar feita. Você se reconheceu no espelho.',G]}],['Assumir os cachos',()=>{S('fel',7);S('apa',3);P.look.h='cacheado';return['Cachos definidos e autoestima lá em cima.',G]}],['Ainda não',()=>'Cada um no seu tempo.']]},
@@ -393,17 +554,17 @@ const RE={
  NE:[
   {a:[2,95],w:3,t:()=>'É São João! A cidade inteira virou arraial.',c:[['Dançar quadrilha',()=>{S('fel',6);return['Anarriê! Você foi o destaque da quadrilha.',G]}],['Forró pé-de-serra até de manhã',()=>{S('fel',7);S('sau',-2);return['Sanfona, zabumba e triângulo a noite toda.',G]}],['Só comer pamonha, canjica e milho',()=>{S('fel',4);return'Barriga cheia de festa junina.'}]]},
   {a:[12,80],w:2,t:()=>'Carnaval chegando. Qual vai ser?',c:[['Frevo nas ladeiras de Olinda',()=>{S('fel',7);return['Bonecos gigantes, sombrinha e ladeira.',G]}],['Atrás do trio elétrico em Salvador',()=>{S('fel',7);S('sau',-2);return['Pipoca do trio, suor e axé.',G]}],['Descansar na praia',()=>{S('fel',3);return'Carnaval tranquilo.'}]]},
-  {a:[16,95],w:1,t:()=>'Seca forte no sertão: a família da sua avó está sem água.',c:[['Mandar R$ 500',()=>{M(-500);S('fel',3);return'A cisterna foi abastecida.'}],['Não tenho como ajudar agora',()=>{S('fel',-3);return'Ficou a preocupação.'}]]},
+  {a:[16,95],w:1,t:()=>'Seca forte no sertão: a família da sua avó está sem água.',c:[['Mandar R$ 500',()=>{M(-500,'Ajuda à família');S('fel',3);return'A cisterna foi abastecida.'},()=>(!temSaldo(500))],['Não tenho como ajudar agora',()=>{S('fel',-3);return'Ficou a preocupação.'}]]},
   {a:[10,95],w:1,fx:()=>{S('fel',4);return['Um cordelista da feira escreveu um cordel sobre a sua vida. Você comprou dez cópias.',G]}},
   {a:[1,95],w:2,fx:()=>{S('fel',5);return['Domingo de praia com caldinho, água de coco e queijo coalho na brasa.',G]}},
   {a:[15,60],w:1,fx:()=>{S('fel',4);return'Show de piseiro na praça. O paredão tremeu a cidade.'}}
  ],
  CO:[
   {a:[4,95],w:2,t:()=>'Arroz com pequi no almoço. Seu primo desafia você a morder o caroço.',c:[['Morder com vontade',()=>{S('sau',-3);S('fel',-2);return['Os espinhos do pequi. Aprendeu do jeito difícil: pequi se rói, não se morde.',B]}],['Roer com cuidado',()=>{S('fel',3);return'Sabor do cerrado.'}]]},
-  {a:[12,80],w:2,t:()=>'Vai ter festa de peão na cidade, com rodeio e show sertanejo.',c:[['Ir com a turma',()=>{M(-200);S('fel',6);return['Cantou modão até ficar sem voz.',G]}],['Ficar em casa',()=>'Ouviu o show de longe.']]},
+  {a:[12,80],w:2,t:()=>'Vai ter festa de peão na cidade, com rodeio e show sertanejo.',c:[['Ir com a turma',()=>{M(-200,'Festa de peão');S('fel',6);return['Cantou modão até ficar sem voz.',G]},()=>(!temSaldo(200))],['Ficar em casa',()=>'Ouviu o show de longe.']]},
   {a:[1,95],w:2,fx:()=>{S('sau',-3);return['Época de seca: fumaça das queimadas e umidade de 12%. Nariz sangrando.',B]}},
   {a:[6,95],w:1,fx:()=>{S('fel',7);return['Passeio de barco no Pantanal: tuiuiús, jacarés e até uma onça-pintada.',G]}},
-  {a:[18,45],w:2,ok:()=>P.uf==='Distrito Federal',t:()=>'Em Brasília, todo mundo estuda para concurso. Você também vai?',c:[['Entrar num cursinho (R$ 3.000)',()=>{M(-3000);P.conc+=2;return'Agora você fala de edital no almoço.'}],['Não é pra mim',()=>'Por enquanto.']]},
+  {a:[18,45],w:2,ok:()=>P.uf==='Distrito Federal',t:()=>'Em Brasília, todo mundo estuda para concurso. Você também vai?',c:[['Entrar num cursinho (R$ 3.000)',()=>{M(-3000,'Cursinho');P.conc+=2;return'Agora você fala de edital no almoço.'},()=>(!temSaldo(3000))],['Não é pra mim',()=>'Por enquanto.']]},
   {a:[3,95],w:2,fx:()=>{S('fel',4);return'Pamonhada da família: 200 pamonhas num dia só.'}}
  ],
  SE:[
@@ -417,8 +578,8 @@ const RE={
  S:[
   {a:[2,95],w:2,t:()=>'Frente fria: fez 1 °C de manhã.',c:[['Chimarrão debaixo do cobertor',()=>{S('fel',4);return['Bah, que tri!',G]}],['Reclamar do frio',()=>{S('fel',-1);return'Ninguém te ouviu, todo mundo estava reclamando também.'}]]},
   {a:[5,95],w:2,t:()=>'Semana Farroupilha: o CTG está com baile e churrasco.',c:[['Pilchar e dançar vanerão',()=>{S('fel',6);return['Bombacha, lenço e muita roda.',G]}],['Só ir pelo churrasco',()=>{S('fel',4);return'Costela de fogo de chão.'}]]},
-  {a:[18,70],w:1,t:()=>'Oktoberfest em Blumenau.',c:[['Ir com os amigos (R$ 400)',()=>{M(-400);S('fel',6);return['Chope, chucrute e música típica.',G]}],['Ficar em casa',()=>'Viu as fotos dos outros.']]},
-  {a:[3,95],w:1,t:()=>'Nevou na serra! Notícia em todo o país.',c:[['Pegar a estrada para ver (R$ 500)',()=>{M(-500);S('fel',8);return['Seu primeiro boneco de neve.',G]}],['Ver pela TV',()=>'Viu pela TV mesmo.']]},
+  {a:[18,70],w:1,t:()=>'Oktoberfest em Blumenau.',c:[['Ir com os amigos (R$ 400)',()=>{M(-400,'Oktoberfest');S('fel',6);return['Chope, chucrute e música típica.',G]},()=>(!temSaldo(400))],['Ficar em casa',()=>'Viu as fotos dos outros.']]},
+  {a:[3,95],w:1,t:()=>'Nevou na serra! Notícia em todo o país.',c:[['Pegar a estrada para ver (R$ 500)',()=>{M(-500,'Viagem à serra');S('fel',8);return['Seu primeiro boneco de neve.',G]},()=>(!temSaldo(500))],['Ver pela TV',()=>'Viu pela TV mesmo.']]},
   {a:[16,95],w:2,t:()=>'Churrasco de domingo: chamaram você para assar.',c:[['Assumir a churrasqueira',()=>{if(chance(.6)){S('fel',6);return['Ponto perfeito. Virou o assador oficial.',G]}S('fel',-3);return['Passou do ponto. Vão falar disso por anos.',B]}],['Ficar na salada de maionese',()=>'Ninguém reclamou.']]},
   {a:[3,95],w:1,fx:()=>{S('fel',4);return'Festa da Uva: desfile, uva e suco de uva à vontade.'}}
  ]
@@ -427,63 +588,182 @@ function pickEvents(){
   const pool=[...EV,...RE[P.reg]].filter(e=>P.age>=e.a[0]&&P.age<=e.a[1]&&(!e.ok||e.ok())&&!(e.once&&P.flags['o_'+e.once]));
   const n=P.age<2?(chance(.3)?1:0):chance(.35)?2:1,out=[];
   for(let k=0;k<n&&pool.length;k++){
-    const ws=pool.map(e=>e.w*(e.wf?e.wf():1)),tot=ws.reduce((a,b)=>a+b,0);let r=Math.random()*tot,i=0;while(r>ws[i]){r-=ws[i];i++}
+    const ws=pool.map(e=>e.w*(e.wf?e.wf():1)),tot=ws.reduce((a,b)=>a+b,0);let r=random()*tot,i=0;while(r>ws[i]){r-=ws[i];i++}
     out.push(pool.splice(i,1)[0]);
   }
   for(const e of out){if(e.once)P.flags['o_'+e.once]=1;
     if(e.c)ask(`Aos ${P.age} anos`,e.t(),e.c);else{const r=e.fx(),[t,c]=Array.isArray(r)?r:[r];log(t,c)}}
 }
 
+// ---------- crônicas do cotidiano ----------
+const EPISODIOS={
+  8:{
+    titulo:'A eleição do recreio',
+    texto:'A turma prometeu votar em quem conseguisse colocar pão de queijo na merenda. Só esqueceram de perguntar à diretora.',
+    escolhas:[
+      ['Entregar um abaixo-assinado',0,{int:3,fel:2},'A diretora leu a proposta e chamou a turma para escolher o cardápio de sexta.'],
+      ['Prometer pão de queijo todo dia',0,{fel:-3},'Você ganhou a eleição. Na segunda, inauguraram a primeira CPI do recreio.']
+    ]
+  },
+  17:{
+    titulo:'O portão fechou',
+    texto:'O ônibus que levava você ao simulado quebrou. Quando você chegou, o portão estava fechado. Meses de preparação não compraram cinco minutos.',
+    escolhas:[
+      ['Montar um grupo de estudos com os atrasados',0,{int:4,fel:-2},'Vocês estudaram juntos, mas aquela chance ficou para trás.'],
+      ['Voltar para casa e descansar',0,{fel:2},'Em casa, sua família guardou o almoço. Hoje, isso foi o suficiente.']
+    ]
+  },
+  22:{
+    titulo:'Mudança de última hora',
+    texto:'Uma enchente atingiu a rua onde você cresceu. Uma antiga vizinha perdeu os móveis. No grupo do bairro, o anúncio de um mutirão ficou soterrado por figurinhas de bom dia.',
+    escolhas:[
+      ['Ajudar no mutirão',0,{fel:4,sau:-2},'Vocês retiraram os móveis molhados. O álbum de fotos da vizinha secou no varal.'],
+      ['Contribuir com R$ 150',150,{fel:3},'O dinheiro ajudou a comprar produtos de limpeza e um jantar quente.'],
+      ['Ficar em casa',0,{fel:-3},'À noite, chegaram as fotos da rua. Você ficou pensando no que poderia ter feito.']
+    ]
+  }
+};
+function abrirEpisodio(){
+  const id=P.episodio;
+  const episodio=EPISODIOS[id];
+  ask(episodio.titulo,episodio.texto,episodio.escolhas.map(([rotulo,custo,efeitos,resultado])=>[
+    rotulo,()=>{
+      if(P.episodio!==id||(custo>0&&P.m<custo))return '';
+      if(custo)M(-custo);
+      for(const [atributo,delta] of Object.entries(efeitos))S(atributo,delta);
+      P.episodio=null;
+      return resultado;
+    },custo>0&&P.m<custo
+  ]));
+}
+
 // ---------- envelhecer ----------
+function confirmarAno(){
+  if(!P?.vivo||open||P.episodio)return;
+  const p=previsao();
+  ask('Envelhecer',`Avançar para ${year()+1}?\nReceita prevista: ${R$(p.receita)} (salário proporcional + previdência/mesada).\nDespesas previstas: ${R$(p.despesa)}. Caixa previsto: ${R$(P.m+p.receita-p.despesa)}.\nEventos, renda do negócio e presentes são incertos. Os pontos não utilizados expiram.`,[
+    ['Avançar um ano',ageUp],['Continuar neste ano',()=>{}]
+  ]);
+}
+
 function ageUp(){
-  if(!P||!P.vivo||open)return;
+  if(!P?.vivo||Q.length||P.episodio)return;
+  open=false;
   closeSheet();
-  P.age++;P.used=[];newYear();
-  for(const p of P.pais){if(!p.vivo)continue;p.a++;p.rel=cl(p.rel-rnd(0,2));
+  const anterior=year(),tempoAnterior=P.tempo,idadeAnterior=P.age,antes={...P.s,cond:P.condicionamento,desempenho:P.desempenho,...P.habilidades},caixaAntes=P.caixaCent;
+  fecharEmprego(366);
+  const salarioCent=remuneracaoCent();
+  for(const intervalo of P.intervalos){
+    const dias=intervalo.diaFim-intervalo.diaInicio;
+    P.experiencia[intervalo.trilha]=(P.experiencia[intervalo.trilha]||0)+dias;
+    P.diasContribuicao+=dias;
+    P.historicoCarreira.push({...intervalo,ano:anterior,tipo:'Período trabalhado'});
+  }
+  const mesesAtivos=P.intervalos.reduce((t,i)=>t+i.diaFim-i.diaInicio,0);
+  P.wy=Math.floor(P.diasContribuicao/365);
+  if(mesesAtivos>0)P.desempenho=cl(P.desempenho+5-(P.s.sau<35?10:0));
+  P.intervalos=[];
+  P.age++;P.used=[];P.tempo=novoTempo();newYear();
+  if(P.job)P.intervalos.push({diaInicio:1,diaFim:null,anualCent:cent(P.job.sal*13),cargo:P.job.n,trilha:P.job.trilha});
+  if(P.age>=50&&!tempoAnterior.contagem.treino){P.condicionamento=cl(P.condicionamento-2);log('Sem treino: condicionamento −2.')}
+  P.ultimoRelatorio={ano:anterior,idade:idadeAnterior,antes,caixaAntesCent:caixaAntes,salarioCent,despesasCent:0,receitaCent:0,livroInicio:P.livro.length,pendente:true};
+  for(const p of P.pais){if(!p.vivo)continue;virarRelacao(p,anterior);
     if(p.a>62&&chance((p.a-60)*.012)){p.vivo=false;S('fel',-20);log(`${p.papel==='Mãe'?'Sua mãe':'Seu pai'}, ${p.n}, faleceu aos ${p.a} anos.`,B)}}
-  if(P.par){P.par.a++;P.par.rel=cl(P.par.rel-rnd(0,3));if(P.par.rel<15&&chance(.5)){log(`${P.par.n} terminou com você.`,B);if(P.par.cas&&P.m>0)M(-P.m/2);P.par=null;S('fel',-12)}}
-  P.fil.forEach(f=>{f.a++;f.rel=cl(f.rel-rnd(0,2))});
-  if(P.age===4)log('Você entrou na pré-escola.');
-  if(P.age===6){P.sch=P.cls>=2?'particular':'pública';if(P.sch==='particular')P.flags.part=1;log(`Você entrou no ensino fundamental, numa escola ${P.sch}.`)}
+  if(P.par){virarRelacao(P.par,anterior);if(P.par.rel<15&&chance(.5)){log(`${P.par.n} terminou com você.`,B);if(P.par.cas&&P.m>0)M(-P.m/2);P.exRelacoes.push({...P.par,vinculo:'Ex'});P.par=null;S('fel',-12)}}
+  P.fil.forEach(f=>virarRelacao(f,anterior));P.amigos.forEach(f=>virarRelacao(f,anterior));P.exRelacoes.forEach(f=>{f.a++});
+  if(P.age===4){registrarEducacao('Pré-escola','Matrícula');log('Você entrou na pré-escola.');}
+  if(P.age===6){P.sch=P.cls>=2?'particular':'pública';registrarEducacao('Ensino fundamental','Matrícula');if(P.sch==='particular')P.flags.part=1;log(`Você entrou no ensino fundamental, numa escola ${P.sch}.`)}
   if(P.age>=6&&P.age<=17&&P.sch)S('int',rnd(0,P.sch==='particular'?3:2));
-  if(P.age===15&&P.sch){P.ed=1;log('Terminou o ensino fundamental e começou o ensino médio.')}
-  if(P.age===18&&P.sch){P.ed=2;P.sch=null;const pr=CLS[P.cls].pres;if(pr){M(pr);log(`Presente de 18 anos da família: ${R$(pr)}.`,G)}
+  if(P.age===15&&P.sch){P.ed=1;registrarEducacao('Ensino fundamental','Conclusão');registrarEducacao('Ensino médio','Matrícula');log('Terminou o ensino fundamental e começou o ensino médio.')}
+  if(P.age===18&&P.sch){P.ed=2;P.sch=null;registrarEducacao('Ensino médio','Conclusão');const pr=CLS[P.cls].pres;if(pr){M(pr);log(`Presente de 18 anos da família: ${R$(pr)}.`,G)}
     ask('Fim do ensino médio','Você terminou o ensino médio. E agora?',[['Fazer o ENEM e tentar a faculdade',()=>{enem();return''}],['Começar a trabalhar',()=>'Hora de procurar emprego. Abra a Carreira.'],['Tirar um ano sabático',()=>{S('fel',5);return'Um ano para descobrir o que quer da vida.'}]])}
-  if(P.fac){P.fac.y++;S('int',rnd(1,3));
-    if(P.fac.pay==='fies')P.div.push({n:'FIES',s:CURSOS[P.fac.c][1]*12,p:0,j:.034,fies:1});
-    if(P.fac.pay==='pago')M(-CURSOS[P.fac.c][1]*12);
-    if(P.fac.y>=CURSOS[P.fac.c][2]){P.ed=3;P.cur=P.fac.c;log(`Você se formou em ${P.fac.c}! Diploma na parede da sala.`,G);S('fel',10);P.fac=null}}
-  finance();
+  const mensalidades=P.fac?.pay==='pago'?CURSOS[P.fac.c][1]*12:0;
+  if(P.fac){P.fac.y++;P.fac.resultado=cl((P.fac.resultado||0)+Math.max(10,Math.floor(P.s.int/2)));S('int',rnd(1,3));
+    if(P.fac.pay==='fies')criarDivida('FIES',CURSOS[P.fac.c][1]*12,0,.034,{fies:1});
+    if(P.fac.y>=CURSOS[P.fac.c][2]&&P.fac.resultado>=60){P.ed=3;P.cur=P.fac.c;registrarEducacao(P.cur,'Conclusão');habilidade(P.cur==='Computação'?'software':['Engenharia','Medicina','Enfermagem','Agronomia'].includes(P.cur)?'tecnica':'atendimento',30);log(`Você se formou em ${P.fac.c}! Diploma na parede da sala.`,G);S('fel',10);P.fac=null}}
+  finance(salarioCent,mensalidades);
+  atualizarBens();
   if(P.age>45)S('sau',-rnd(0,2));
   if(P.age>70)S('sau',-rnd(1,5));
   P.s.fel=cl(P.s.fel+(P.s.fel<55?1:-1));
   if(P.s.apa>30&&P.age>40)S('apa',-rnd(0,1));
   if(year()%4===2&&P.age>=4){if(chance(.2)){const t=TITULOS[Math.min(P.copas,4)];P.copas++;S('fel',10);log(`Copa do Mundo de ${year()}: o Brasil é ${t}campeão! Feriado nacional na prática.`,G)}else{S('fel',-3);log(`Copa do Mundo de ${year()}: a seleção caiu nas ${pick(['oitavas','quartas','semifinais'])}. Luto nacional por uma semana.`)}}
-  if(P.age>=65&&P.job&&!P.apos&&P.wy>=15)ask('Aposentadoria',`Você tem ${P.age} anos e ${P.wy} anos de contribuição. Pode se aposentar pelo INSS.`,[['Me aposentar',()=>{P.apos=Math.round(Math.min(Math.max(P.job.sal*.8,1518),8157));P.job=null;S('fel',10);return[`Aposentadoria aprovada: ${R$(P.apos)} por mês.`,G]}],['Continuar trabalhando',()=>'Ainda tem lenha para queimar.']]);
+  if(P.age>=65&&P.job&&!P.apos&&P.wy>=15)ask('Aposentadoria',`Você tem ${P.age} anos e ${P.wy} anos de contribuição. Pode se aposentar pelo INSS.`,[['Me aposentar',()=>{P.apos=Math.round(Math.min(Math.max(P.job.sal*.8,1518),8157));sairEmprego('Aposentadoria');S('fel',10);return[`Aposentadoria aprovada: ${R$(P.apos)} por mês.`,G]}],['Continuar trabalhando',()=>'Ainda tem lenha para queimar.']]);
   pickEvents();
   if(P.s.sau<=0)return die('problemas de saúde');
   if(P.age>=68&&chance((P.age-66)*.014))return die('causas naturais');
   if(P.age>=16&&P.age<=70&&chance(.002))return die('um acidente de trânsito');
-  if(!open){render();save()}
+  if(P.job&&!ofertaPromocao())oferecerPromocao();
+  if(EPISODIOS[P.age]){
+    P.episodio=P.age;
+    log(EPISODIOS[P.age].texto);
+  }
 }
-function income(){return(P.job?P.job.sal*13:0)+(P.apos?P.apos*13:0)}
-function finance(){
-  let inc=income(),cost=0,bz=0;
-  if(P.job)P.wy++;
-  if(P.biz){bz=Math.round(rnd(-10000,32000)*(1+P.s.int/200));if(chance(.07)){log(`${P.biz.n[0].toUpperCase()+P.biz.n.slice(1)} faliu.`,B);P.biz=null;S('fel',-8);bz=0}else log(`Seu negócio ${bz>=0?'lucrou':'deu prejuízo de'} ${R$(Math.abs(bz))} este ano.`,bz>=0?G:B)}
-  if(P.age<18){if(P.age>=10)M(CLS[P.cls].mes*12)}
-  else if(P.casaP)cost=Math.round(inc*.2);
-  else if(!inc&&!P.biz)cost=6000+(P.bens.casa?0:R().alug*6);
-  else cost=14000+(P.bens.casa?0:R().alug*12)+Math.round(inc*.25)+P.fil.filter(f=>f.a<22).length*7000+(P.par&&P.par.cas?4000:0);
-  if(inc||cost)log(`No ano: entrou ${R$(inc+bz)}, saiu ${R$(cost)} em despesas.`);
-  M(inc+bz-cost);
-  for(const d of P.div){d.s=Math.round(d.s*(1+d.j));if(d.fies&&P.fac)continue;
-    const p=d.fies?Math.max(2400,Math.round(income()*.1)):d.p,pay=Math.min(p,d.s);M(-pay);d.s-=pay}
-  P.div=P.div.filter(d=>d.s>0);
-  if(P.m<0&&P.age>=18){P.sujo=1;S('fel',-4);log('Você está no vermelho. Seu nome foi para o cadastro de inadimplentes.',B)}else if(P.m>=0)P.sujo=0;
+function income(){return reais(remuneracaoCent())+(P.apos?P.apos*13:0)}
+function custoVida(inc,idade){
+  if(idade<18)return 0;
+  if(P.casaP)return Math.round(inc*.2);
+  if(!inc&&!P.biz)return 6000+(P.bens.casa?0:R().alug*6);
+  return 14000+(P.bens.casa?0:R().alug*12)+Math.round(inc*.25)+P.fil.filter(f=>f.a<22).length*7000+(P.par?.cas?4000:0);
+}
+function parcela(d,inc){
+  if(d.fies&&P.fac)return 0;
+  return Math.min(Math.round(d.sCent*(1+d.j)),d.atrasada?d.sCent:d.fies?cent(Math.max(2400,Math.round(inc*.1))):d.pCent);
+}
+function previsao(){
+  const inc=income(),idade=P.age+1;
+  const mesada=idade>=10&&idade<18?CLS[P.cls].mes*12:0;
+  const custo=custoVida(inc,idade)+Object.values(P.encargosBens).reduce((t,b)=>t+reais(b.valorCent),0)
+    +(P.fac?.pay==='pago'?CURSOS[P.fac.c][1]*12:0)+P.div.reduce((t,d)=>t+reais(parcela(d,inc)),0);
+  return {receita:inc+mesada,despesa:custo};
+}
+function finance(salarioCent,mensalidades){
+  const inc=reais(salarioCent)+(P.apos?P.apos*13:0),cost=custoVida(inc,P.age);
+  let bz=0;
+  if(salarioCent)M(reais(salarioCent),'Salário proporcional');
+  if(P.apos)M(P.apos*13,'Aposentadoria');
+  if(P.biz){
+    bz=Math.round(rnd(-10000,32000)*(1+P.s.int/200));
+    if(chance(.07)){log(`${P.biz.n} faliu.`,B);P.biz=null;S('fel',-8);bz=0}
+    else {M(bz,'Resultado do negócio');log(`Seu negócio ${bz>=0?'lucrou':'deu prejuízo de'} ${R$(Math.abs(bz))} este ano.`,bz>=0?G:B)}
+  }
+  if(P.age>=10&&P.age<18)M(CLS[P.cls].mes*12,'Mesada anual');
+  // Contas novas não são cobradas duas vezes no mesmo fechamento.
+  const dividasExistentes=[...P.div];
+  if(cost)M(-cost,'Custo de vida e moradia');
+  if(mensalidades)M(-mensalidades,'Mensalidades da faculdade');
+  for(const bem of Object.values(P.encargosBens))M(-reais(bem.valorCent),'Manutenção de '+bem.tipo);
+  for(const d of dividasExistentes){
+    const devido=parcela(d,inc);
+    d.sCent=Math.round(d.sCent*(1+d.j));
+    const pago=Math.min(devido,P.caixaCent,d.sCent);
+    if(pago){M(-reais(pago),'Parcela de '+d.n);d.sCent-=pago}
+    if(pago<devido){d.emAtraso=true;log(`Parcela em atraso: ${d.n} · ${R$(reais(devido-pago))}.`,B)}
+    else d.emAtraso=false;
+  }
+  P.div=P.div.filter(d=>d.sCent>0);
+  P.sujo=P.div.some(d=>d.atrasada||d.emAtraso)?1:0;
+  if(P.sujo){S('fel',-4);log('Há contas em atraso no seu nome.',B)}
+  const mov=P.livro.filter(x=>x.ano===year()&&x.dia===1);
+  P.ultimoRelatorio.receitaCent=mov.filter(x=>x.valorCent>0).reduce((t,x)=>t+x.valorCent,0);
+  P.ultimoRelatorio.despesasCent=-mov.filter(x=>x.valorCent<0).reduce((t,x)=>t+x.valorCent,0);
+  log(`Fechamento: salário ${R$(reais(salarioCent))}, caixa atual ${R$(P.m)}, dívida ${R$(reais(totalDividas()))}.`);
+}
+function finalizarRelatorio(){
+  const r=P?.ultimoRelatorio;
+  if(!r?.pendente)return;
+  const depois={...P.s,cond:P.condicionamento,desempenho:P.desempenho,...P.habilidades};
+  const nomes={fel:'Felicidade',sau:'Saúde',int:'Inteligência',apa:'Aparência',cond:'Condicionamento',desempenho:'Desempenho',...TRILHAS};
+  r.deltas=Object.fromEntries(Object.keys(depois).map(k=>[k,depois[k]-r.antes[k]]));
+  const movimentos=P.livro.slice(r.livroInicio??P.livro.length);
+  r.receitaCent=movimentos.filter(x=>x.valorCent>0).reduce((t,x)=>t+x.valorCent,0);
+  r.despesasCent=-movimentos.filter(x=>x.valorCent<0).reduce((t,x)=>t+x.valorCent,0);
+  r.caixaDepoisCent=P.caixaCent;r.patrimonioCent=patrimonio();r.dividaCent=totalDividas();
+  r.pendente=false;
+  log('Resumo da virada: '+Object.entries(r.deltas).map(([k,d])=>nomes[k]+' '+(d>=0?'+':'')+d).join(' · ')+'.');
 }
 function die(c){
-  P.vivo=false;const tot=P.m+(P.bens.casa?R().casa:0);
+  P.vivo=false;P.episodio=null;const tot=reais(patrimonio());
   log(`Você faleceu aos ${P.age} anos, de ${c}.`,B);
   const ob=`${P.nome} (${ANO0}–${year()})\nNasceu ${P.cid.startsWith('interior')?'no ':'em '}${P.cid}, ${R().nome}, numa família de classe ${CLS[P.cls].n.toLowerCase()}.\n\nEscolaridade: ${ED[P.ed]}${P.cur?' em '+P.cur:''}\nÚltima ocupação: ${P.apos?'aposentad'+o_a():P.job?P.job.n:'nenhuma'}\nFilhos: ${P.fil.length}\nPatrimônio deixado: ${R$(tot)}\nFelicidade no fim da vida: ${P.s.fel}%${P.flags.boi?`\nTorcia para o boi ${P.flags.boi}.`:''}${P.flags.pet?`\nNunca esqueceu ${P.flags.pet}.`:''}`;
   ask('Fim da vida',ob,[['Começar uma nova vida',()=>{toStart();return''}],['Ver o diário desta vida',()=>'']]);
@@ -499,20 +779,60 @@ function enem(){
 }
 function pay(c,fed,nota,pub){
   const mens=CURSOS[c][1];
-  if(fed){P.fac={c,y:0,pay:'fed'};S('fel',12);log(`Aprovad${o_a()} em ${c} na universidade federal! Ensino gratuito.`,G);return}
+  if(fed){matricular(c,'fed');S('fel',12);log(`Aprovad${o_a()} em ${c} na universidade federal! Ensino gratuito.`,G);return}
   const ch=[];
-  if(pub&&P.cls<=1&&nota>=600)ch.push([`ProUni: bolsa integral numa particular`,()=>{P.fac={c,y:0,pay:'prouni'};S('fel',10);return[`Bolsa do ProUni garantida em ${c}.`,G]}]);
+  if(pub&&P.cls<=1&&nota>=600)ch.push([`ProUni: bolsa integral numa particular`,()=>{matricular(c,'prouni');S('fel',10);return[`Bolsa do ProUni garantida em ${c}.`,G]}]);
   const fam=P.cls===3||(P.cls===2&&mens<=2500);
-  ch.push([`Particular, ${R$(mens)} por mês${fam?' (família paga)':' do seu bolso'}`,()=>{P.fac={c,y:0,pay:fam?'fam':'pago'};S('fel',6);return`Matriculad${o_a()} em ${c} numa particular.`},!fam&&P.m<mens*12]);
-  ch.push([`Particular com FIES (vira dívida)`,()=>{P.fac={c,y:0,pay:'fies'};S('fel',5);return`Matriculad${o_a()} em ${c} com financiamento estudantil.`}]);
+  ch.push([`Particular, ${R$(mens)} por mês${fam?' (família paga)':' do seu bolso'}`,()=>{matricular(c,fam?'fam':'pago');S('fel',6);return`Matriculad${o_a()} em ${c} numa particular.`},!fam&&P.m<mens*12]);
+  ch.push([`Particular com FIES (vira dívida)`,()=>{matricular(c,'fies');S('fel',5);return`Matriculad${o_a()} em ${c} com financiamento estudantil.`}]);
   ch.push(['Desistir por enquanto e trabalhar',()=>'Fica para o próximo ENEM.']);
   ask('Não passou na federal',`A nota não deu para ${c} na federal. Outras opções:`,ch);
 }
 
 // ---------- ações ----------
-const done=k=>P.used.includes(k);
-const use=k=>P.used.push(k);
-function act(k,fn){if(!P.vivo||open||done(k))return;use(k);if(P.log[P.log.length-1].a!==P.age)newYear();const r=fn();if(r){const[t,c]=Array.isArray(r)?r:[r];log(t,c)}render();save()}
+const TEMPO_DIA=3,TEMPO_ANO=12,DIAS_ANO=365;
+const GRUPOS={est:'estudo',fura:'estudo',acad:'treino',pel:'treino'};
+const custoTempo=k=>k==='via'||k==='curso'||k==='passeio'?2:1;
+const novoTempo=()=>({dia:1,gastoDia:0,gastoAno:0,hoje:[],contagem:{}});
+function grupoTempo(k){
+  if(k==='est'||k.startsWith('est:'))return 'estudo';
+  if(k.startsWith('rel:'))return k.split(':').slice(0,2).join(':');
+  return GRUPOS[k]||(/^p(?:par|f\d+|\d+)\d$/.test(k)?k.slice(0,-1):k);
+}
+function bloqueioTempo(k){
+  const t=P.tempo,grupo=grupoTempo(k),repetivel=grupo==='estudo'||grupo==='treino'||(k.startsWith('rel:')&&k.endsWith(':conviver'));
+  if(t.hoje.includes(grupo))return 'Atividade já feita hoje';
+  if((grupo==='estudo'||grupo==='treino')&&t.contagem[grupo]>=3)return 'Limite de 3 sessões neste ano';
+  if(!repetivel&&P.used.includes(k))return 'Feito este ano';
+  if(t.gastoAno+custoTempo(k)>TEMPO_ANO)return 'Sem pontos neste ano';
+  if(t.gastoDia+custoTempo(k)>TEMPO_DIA)return 'Sem pontos hoje';
+  return '';
+}
+function gastarTempo(k){
+  if(bloqueioTempo(k))return false;
+  const t=P.tempo,grupo=grupoTempo(k),custo=custoTempo(k);
+  t.gastoDia+=custo;
+  t.gastoAno+=custo;
+  t.hoje.push(grupo);
+  t.contagem[grupo]=(t.contagem[grupo]||0)+1;
+  P.used.push(k);
+  return true;
+}
+function proximoDia(destino=P.tempo.dia+1){
+  if(!P?.vivo||open||P.episodio||!Number.isInteger(destino)||destino<=P.tempo.dia||destino>DIAS_ANO)return;
+  P.tempo.dia=destino;
+  P.tempo.gastoDia=0;
+  P.tempo.hoje=[];
+  render();save();
+}
+function act(k,fn){
+  if(!P?.vivo||open||P.episodio)return;
+  if(!['emp','curso','est','amigo','promocao','amor'].includes(k)&&!gastarTempo(k))return;
+  const r=fn();
+  if(r){const[t,c]=Array.isArray(r)?r:[r];log(t,c)}
+  if(P.job&&['conc','fura'].includes(k))P.desempenho=cl(P.desempenho+2);
+  render();save();
+}
 function visual(){
   const L=P.look,av=l=>`<span class="av">${avatar(l,P.g,P.age,P.cor,80)}</span>`;
   ask('Cabelo','Escolha o corte.',HAIR.map(([k,n])=>[n,()=>{L.h=k;Q.forEach(q=>q.refresh&&q.refresh());return''},0,av({...L,h:k})]),1);
@@ -522,67 +842,234 @@ function visual(){
 }
 function ACTS(){
   const a=P.age,r=R(),L=[];
-  const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok:ok&&!done(k),fn});
-  add('Corpo e mente','est','Estudar e ler',a<18?'Inteligência e nota do ENEM':'Inteligência',a>=5,()=>{S('int',rnd(2,4));if(a<18)P.study++;return'Você passou o ano com o nariz nos livros.'});
-  add('Corpo e mente','acad','Academia',a>=18?'R$ 1.200 no ano · saúde e aparência':'Saúde e aparência',a>=14&&(a<18||P.m>=1200),()=>{if(a>=18)M(-1200);S('sau',rnd(3,6));S('apa',rnd(1,3));return'Treinou firme o ano todo.'});
+  const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok,fn});
+  add('Corpo e mente','est','Estudar um tema','Inteligência e habilidade · 1 ponto',a>=5,()=>{estudar();return ''});
+  add('Corpo e mente','acad','Academia',a>=18?'R$ 1.200 · saúde e aparência':'Saúde e aparência',a>=14&&(a<18||P.m>=1200),()=>{if(a>=18)M(-1200);S('sau',rnd(3,6));S('apa',rnd(1,3));P.condicionamento=ganho(P.condicionamento,3);return'Você saiu do treino com as pernas bambas.'});
   add('Corpo e mente','vis',P.g==='M'?'Ir à barbearia':'Ir ao salão',(a>=18?'R$ 80 · ':'')+'Mudar cabelo, cor'+(P.g==='M'&&a>=16?' e barba':''),a>=10&&(a<18||P.m>=80),()=>{if(a>=18)M(-80);visual();return''});
-  add('Corpo e mente','pel','Bater uma pelada','Saúde e felicidade',a>=5&&a<75,()=>{S('sau',2);S('fel',4);if(chance(.08)){S('sau',-6);return['Torceu o tornozelo na pelada.',B]}return'Pelada no campinho, gol de canela.'});
-  add('Corpo e mente','des','Descansar e maratonar séries','Felicidade',a>=6,()=>{S('fel',5);return'Ano de sofá merecido.'});
-  add('Saúde','sus','Consulta no SUS','Grátis · espera longa',true,()=>{const g=rnd(2,7);S('sau',g);return`Depois de ${rnd(2,6)} meses de espera, foi atendid${o_a()}. Saúde +${g}.`});
+  add('Corpo e mente','pel','Bater uma pelada','Saúde e felicidade',a>=5&&a<75,()=>{S('sau',2);S('fel',4);P.condicionamento=ganho(P.condicionamento,3);if(chance(.08)){S('sau',-6);return['Torceu o tornozelo na pelada.',B]}return'Pelada no campinho, gol de canela.'});
+  add('Corpo e mente','des','Descansar e maratonar séries','Felicidade',a>=6,()=>{S('fel',5);return'Um dia de sofá merecido.'});
+  add('Saúde','sus','Consulta no SUS','Grátis · espera longa',true,()=>{const antes=P.s.sau;if(chance(.7))S('sau',rnd(2,7));return `Depois de ${rnd(2,6)} meses de espera, foi atendid${o_a()}. ${P.s.sau>antes?'O tratamento ajudou.':'Exames em análise; sem melhora imediata.'}`});
   const plano=P.cls>=2&&a<24||(P.job&&P.job.sal>=6000);
-  add('Saúde','part','Médico particular',plano?'Coberto pelo plano de saúde':'R$ 450',plano||P.m>=450,()=>{if(!plano)M(-450);const g=rnd(6,12);S('sau',g);return`Consulta e exames em dia. Saúde +${g}.`});
-  add(`Cultura do ${r.nome}`,'festa','Ir a uma festa da região',r.festa.join(', '),a>=3,()=>{const f=pick(r.festa);M(a>=18?-150:0);S('fel',rnd(5,9));return[`Você foi a ${f} e voltou com a alma lavada.`,G]});
+  add('Saúde','part','Médico particular',plano?'Coberto pelo plano de saúde':'R$ 450',plano||P.m>=450,()=>{if(!plano)M(-450);const antes=P.s.sau;if(chance(.85))S('sau',rnd(3,8));return `Consulta e exames em dia. ${P.s.sau>antes?'O tratamento ajudou.':'Ainda precisa de acompanhamento.'}`});
+  add(`Cultura do ${r.nome}`,'festa','Ir a uma festa da região',(a>=18?'R$ 150 · ':'')+r.festa.join(', '),a>=3&&(a<18||P.m>=150),()=>{const f=pick(r.festa);M(a>=18?-150:0);S('fel',rnd(5,9));return[`Você foi a ${f} e voltou com a alma lavada.`,G]});
   add(`Cultura do ${r.nome}`,'com','Comer comida típica',r.comida.join(', '),a>=2,()=>{const f=pick(r.comida);S('fel',3);return`Comeu ${f}. ${r.g}, que delícia!`});
   add(`Cultura do ${r.nome}`,'mus','Ouvir e dançar música da terra',r.mus.join(', '),a>=3,()=>{const f=pick(r.mus);S('fel',4);return`Ano embalado por ${f}.`});
+  add('Lazer','passeio','Passeio no fim de semana','R$ 80 · 2 pontos',a>=12&&temSaldo(80),()=>{M(-80,'Passeio');S('fel',6);return'Foi passear e a previsão de chuva acertou bem no meio do passeio.'});
   add('Lazer','via','Viajar para outra região','R$ 3.000',a>=18&&P.m>=3000,()=>{ask('Para onde?','Escolha a região da viagem.',Object.entries(REG).filter(([k])=>k!==P.reg).map(([k,x])=>[x.nome,()=>{M(-3000);S('fel',rnd(7,11));return[`Você viajou para o ${x.nome}: comeu ${pick(x.comida)}, curtiu ${pick(x.festa)} e voltou falando "${x.g}".`,G]}]));return''});
   add('Lazer','bal','Sair para a balada','R$ 200',a>=18&&a<60&&P.m>=200,()=>{M(-200);S('fel',5);if(chance(.15)){S('sau',-3);return['Ressaca de dois dias.',B]}return'Noite boa, voltou de app às 5 da manhã.'});
-  add('Lazer','mega','Jogar na Mega-Sena','R$ 6 · chance de 1 em 50 milhões',a>=18&&P.m>=6,()=>{M(-6);const x=Math.random();if(x<2e-8){M(60e6);S('fel',30);return['VOCÊ GANHOU A MEGA-SENA! R$ 60 milhões!',G]}if(x<1/17000){M(45000);return['Acertou a quina: R$ 45.000!',G]}if(x<1/2300){M(1000);return['Acertou a quadra: R$ 1.000.',G]}return'Nenhum número. Como sempre.'});
+  add('Lazer','mega','Jogar na Mega-Sena','R$ 6 · chance de 1 em 50 milhões',a>=18&&P.m>=6,()=>{M(-6);const x=random();if(x<2e-8){M(60e6);S('fel',30);return['VOCÊ GANHOU A MEGA-SENA! R$ 60 milhões!',G]}if(x<1/17000){M(45000);return['Acertou a quina: R$ 45.000!',G]}if(x<1/2300){M(1000);return['Acertou a quadra: R$ 1.000.',G]}return'Nenhum número. Como sempre.'});
   return L;
 }
+const CURSOS_INTENSIVOS={
+  atendimento:{nome:'Atendimento e vendas',preco:300,idade:14,escolaridade:1},
+  tecnica:{nome:'Fundamentos técnicos',preco:600,idade:16,escolaridade:1},
+  software:{nome:'Lógica e programação',preco:450,idade:14,escolaridade:1}
+};
+function estudar(){
+  ask('O que estudar?','Cada sessão custa 1 ponto e conta para o limite de três estudos por ano.',[
+    ...Object.entries(TRILHAS).map(([k,n])=>[n,()=>{
+      if(P.age<5||!gastarTempo('est:'+k))return '';
+      S('int',3);habilidade(k,2);
+      if(P.age<18)P.study++;
+      if(P.job?.trilha===k)P.desempenho=cl(P.desempenho+2);
+      return `Estudou ${n}. A habilidade chegou a ${P.habilidades[k]}%.`;
+    },P.age<5||!!bloqueioTempo('est:'+k)]),
+    ['Voltar',()=>'']
+  ]);
+}
+function bloqueioCurso(c){
+  if(P.age<c.idade)return `Idade mínima: ${c.idade}`;
+  if(P.ed<c.escolaridade)return 'Exige ensino fundamental';
+  if(!temSaldo(c.preco))return 'Saldo insuficiente';
+  return bloqueioTempo('curso');
+}
+function cursoIntensivo(){
+  ask('Cursos intensivos','Cada curso ocupa 2 pontos. Um curso por ano.',[
+    ...Object.entries(CURSOS_INTENSIVOS).map(([k,c])=>[`${c.nome} · ${R$(c.preco)}${bloqueioCurso(c)?' · '+bloqueioCurso(c):''}`,()=>{
+      if(bloqueioCurso(c)||!gastarTempo('curso'))return '';
+      M(-c.preco,'Curso de '+c.nome);habilidade(k,18);S('int',4);
+      registrarEducacao(c.nome,'Certificado intensivo');
+      if(P.job?.trilha===k)P.desempenho=cl(P.desempenho+10);
+      return `Concluiu ${c.nome}. Certificado no histórico; habilidade de ${P.habilidades[k]}%.`;
+    },!!bloqueioCurso(c)]),
+    ['Voltar',()=>'']
+  ]);
+}
 function CARR(){
-  const a=P.age,L=[];const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok:ok&&!done(k),fn});
-  if(P.sch)add('Escola','fura','Estudar para o ENEM','Mais pontos na prova',a>=14,()=>{P.study+=2;S('int',2);S('fel',-2);return'Simulado todo sábado.'});
+  const a=P.age,L=[];const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok,fn});
+  add('Estudos','curso','Catálogo de cursos intensivos','2 pontos por curso · um por ano',true,()=>{cursoIntensivo();return ''});
+  if(P.sch)add('Escola','fura','Estudar para o ENEM','Mais pontos na prova',a>=14,()=>{P.study+=2;S('int',2);habilidade('atendimento',2);S('fel',-2);return'Simulado todo sábado.'});
   if(P.ed>=2&&!P.fac)add('Estudos','enem','Fazer o ENEM','Tentar uma faculdade',a>=18,()=>{enem();return''});
-  if(P.fac)add('Estudos','tr','Trancar a faculdade','Você para de estudar',true,()=>{const c=P.fac.c;P.fac=null;S('fel',-4);return[`Você trancou ${c}.`,B]});
-  add('Trabalho','emp','Procurar emprego',P.job?'Trocar de emprego':'Ver vagas',a>=16&&!P.apos,()=>{vagas();return''});
-  if(P.job){add('Trabalho','aum','Pedir aumento','Pode dar certo ou não',true,()=>{if(chance(.3+P.s.int/400)){P.job.sal=Math.round(P.job.sal*1.1);return[`Aumento aprovado: ${R$(P.job.sal)}.`,G]}S('fel',-3);return['O chefe disse que "o momento não é bom".',B]});
-    add('Trabalho','dem','Pedir demissão','Você fica sem salário',true,()=>{const n=P.job.n;P.job=null;return`Você pediu demissão do cargo de ${n}.`})}
-  add('Trabalho','conc','Estudar para concurso',`Preparação atual: ${P.conc}`,a>=17,()=>{P.conc++;S('int',1);S('fel',-2);return'Mais um ano de apostila e videoaula.'});
+  if(P.fac)add('Estudos','tr','Trancar a faculdade','Você para de estudar',true,()=>{const c=P.fac.c;registrarEducacao(c,'Trancamento');P.fac=null;S('fel',-4);return[`Você trancou ${c}.`,B]});
+  add('Trabalho','emp','Procurar emprego','Ver vagas sem gastar pontos',a>=16&&!P.apos,()=>{vagas();return''});
+  if(P.job){
+    add('Trabalho','desempenho','Dedicar-se ao trabalho','Desempenho +10 · habilidade +3',true,()=>{P.desempenho=cl(P.desempenho+10);habilidade(P.job.trilha,3);S('fel',-2);return'Entregou tudo no prazo. O chefe chamou de senso de dono.'});
+    add('Trabalho','aum','Pedir aumento','Desempenho mínimo de 65%',P.desempenho>=65,()=>{
+      if(chance(.3+P.desempenho/200)){
+        const cargo={...P.job,sal:Math.round(P.job.sal*1.1)};
+        ask('Proposta de reajuste',`Novo salário: ${R$(cargo.sal)} por mês.`,[
+          ['Aceitar',()=>{assumirCargo(cargo);return[A('Reajuste aceito.','Reajuste aceito.'),G]}],
+          ['Recusar',()=>'Você manteve o contrato atual.']
+        ]);return '';
+      }
+      S('fel',-3);return['O chefe disse que "o momento não é bom".',B];
+    });
+    add('Trabalho','promocao','Consultar promoção',ofertaPromocao()||'Elegível para o próximo nível',true,()=>{return oferecerPromocao()});
+    add('Trabalho','dem','Pedir demissão','Salário acumulado será pago na virada',true,()=>{const n=P.job.n;sairEmprego('Pedido de demissão');return `Você pediu demissão do cargo de ${n}.`;});
+  }
+  add('Trabalho','conc','Estudar para concurso',`Preparação atual: ${P.conc}`,a>=17,()=>{P.conc++;S('int',1);habilidade('atendimento',2);S('fel',-2);return'Mais um ano de apostila e videoaula.'});
   add('Negócio próprio','biz',P.biz?'Fechar o negócio':`Abrir ${R().neg}`,P.biz?'Encerrar as atividades':'Investimento de R$ 15.000',a>=18&&(P.biz||P.m>=15000),()=>{if(P.biz){const n=P.biz.n;P.biz=null;return`Você fechou ${n}.`}M(-15000);P.biz={n:R().neg};S('fel',5);return[`Você abriu ${R().neg}!`,G]});
   return L;
 }
-function vagas(){
-  const ok=JOBS.filter(j=>(!j.r||j.r.includes(P.reg))&&(!j.car||P.bens.carro)&&P.ed>=j.ed&&(!j.cur||j.cur===P.cur));
-  const all=ok.sort((x,y)=>x.sal-y.sal).slice(-9);
-  ask('Vagas abertas',`Sua escolaridade: ${ED[P.ed]}${P.cur?' em '+P.cur:''}.\nConcursos dependem da preparação (atual: ${P.conc}).`,
-   [...all.map(j=>[`${j.n} · ${R$(j.sal)}/mês${j.conc?' · concurso':''}`,()=>{
-     const p=j.conc?Math.max(.03,.05+P.conc*.07+P.s.int/400-j.df*.35):cl(.75-(j.df||0)*.5+P.s.int/300+(j.art&&P.cur==='Artes'?.2:0),0,1)*(P.sujo?.8:1);
-     if(chance(p)){P.job={n:j.n,sal:j.sal,conc:!!j.conc};S('fel',8);return[j.conc?`Passou no concurso! Agora você é ${j.n}.`:`Contratad${o_a()} como ${j.n}.`,G]}
-     S('fel',-3);return[j.conc?'Não passou no concurso desta vez.':'Não foi chamad'+o_a()+' para a vaga.',B]}]),['Voltar',()=>'']]);
+function vagasCatalogo(){
+  const novas=[
+    {n:'Assistente de atendimento',ed:1,sal:1850,trilha:'atendimento',min:10},
+    {n:'Auxiliar técnico',ed:2,sal:2600,trilha:'tecnica',min:20},
+    {n:'Programador(a) júnior',ed:2,sal:3200,trilha:'software',min:25}
+  ];
+  return [...novas,...JOBS].map((job,i)=>({...job,id:`${year()}-${i}`,trilha:trilhaCargo(job),min:job.min??(job.ed===3?35:job.ed===2?10:0)}));
 }
+function requisitoVaga(j){
+  if(P.age<16)return 'Idade mínima: 16';
+  if(P.apos)return 'Personagem aposentado';
+  if(j.r&&!j.r.includes(P.reg))return 'Vaga em outra região';
+  if(j.car&&!P.bens.carro)return 'Exige carro';
+  if(P.ed<j.ed)return 'Exige '+ED[j.ed];
+  if(j.cur&&j.cur!==P.cur)return 'Exige formação em '+j.cur;
+  if(P.habilidades[j.trilha]<j.min)return `Exige ${j.min}% em ${TRILHAS[j.trilha]}`;
+  if(P.job?.n===j.n)return 'Já ocupa este cargo';
+  if(P.candidaturas[j.id])return 'Já se candidatou neste ano';
+  return '';
+}
+function entrevistar(j){
+  if(requisitoVaga(j)||!gastarTempo('vaga:'+j.id))return '';
+  P.candidaturas[j.id]={ano:year(),cargo:j.n,status:'Entrevista'};
+  const p=j.conc?Math.max(.03,.05+P.conc*.07+P.s.int/400-(j.df||0)*.35):cl(.30+P.habilidades[j.trilha]/200+P.s.int/300-(j.df||0)*.45,0,1)*(P.sujo?.8:1);
+  if(!chance(p)){
+    P.candidaturas[j.id].status='Recusada';
+    S('fel',-3);return[j.conc?'Não passou no concurso desta vez.':'Recebeu a temida mensagem: vamos guardar seu currículo.',B];
+  }
+  P.candidaturas[j.id].status='Oferta';
+  ask('Oferta de emprego',`${j.n} · ${R$(j.sal)}/mês. Início no dia ${P.tempo.dia}. Aceita?`,[
+    ['Aceitar oferta',()=>{
+      if(P.candidaturas[j.id].status!=='Oferta')return '';
+      P.candidaturas[j.id].status='Aceita';assumirCargo(j);
+      S('fel',8);return [`Contratad${o_a()} como ${j.n}.`,G];
+    }],
+    ['Recusar oferta',()=>{P.candidaturas[j.id].status='Recusada pelo candidato';return 'Você recusou a oferta e manteve a situação atual.'}]
+  ]);
+  return '';
+}
+function candidatar(j){
+  const motivo=requisitoVaga(j)||bloqueioTempo('vaga:'+j.id);
+  if(motivo)return '';
+  ask('Candidatura',`${j.n} · ${TRILHAS[j.trilha]} · entrevista custa 1 ponto.`,[
+    ['Enviar candidatura e fazer entrevista',()=>entrevistar(j)],
+    ['Voltar',()=>'']
+  ]);
+  return '';
+}
+function vagas(){
+  const catalogo=vagasCatalogo().filter(j=>!j.r||j.r.includes(P.reg));
+  const opcoes=catalogo.map(j=>{
+    const motivo=requisitoVaga(j)||bloqueioTempo('vaga:'+j.id);
+    return [`${j.n} · ${R$(j.sal)}/mês${motivo?' · '+motivo:' · Candidatar-se'}`,()=>candidatar(j),!!motivo];
+  });
+  ask('Vagas abertas',`Escolaridade: ${ED[P.ed]}. Habilidades: ${Object.entries(TRILHAS).map(([k,n])=>n+' '+P.habilidades[k]+'%').join(' · ')}.`,[...opcoes,['Voltar',()=>'']]);
+}
+function novaAmizade(){
+  if(P.age<5)return '';
+  const g=pick(['M','F']),p=prepararNPC(person(g,cl(P.age+rnd(-2,3),5,99),rnd(0,3),pick(COR)),'Amizade');
+  p.rel=rnd(35,65);
+  ask('Uma nova amizade',`Você conheceu ${p.n}, ${p.a} anos, ${P.age<18?'na vizinhança':'numa fila que parecia não andar'}.`,[
+    ['Conversar e trocar contato',()=>{
+      if(!gastarTempo('amigo'))return '';
+      p.confianca=35;p.contato={ano:year(),dia:P.tempo.dia};
+      p.historico.push({ano:year(),dia:P.tempo.dia,tipo:'Nova amizade'});
+      P.amigos.push(p);S('fel',3);return `Fez amizade com ${p.n}.`;
+    },!!bloqueioTempo('amigo')],
+    ['Deixar passar',()=>'']
+  ]);
+  return '';
+}
+function chaveRelacao(x,j){return 'rel:'+x.p.id+':'+x.b[j][2]}
 function RELS(){
   const a=P.age;
-  const fam=P.pais.map((p,i)=>({p,i,b:p.vivo?[['Passar tempo junto',()=>{p.rel=cl(p.rel+rnd(5,12));S('fel',3);return`Tarde boa com ${p.papel==='Mãe'?'sua mãe':'seu pai'}.`}],['Pedir dinheiro',()=>{if(a>=30)return'Você já é bem grandinh'+o_a()+' para isso.';const v=CLS[P.cls].ped;if(chance(p.rel/130)){M(v);return[`Ganhou ${R$(v)}.`,G]}p.rel=cl(p.rel-5);return['Levou um sermão sobre dinheiro.',B]}]]:[]}));
-  const par=P.par?[{p:P.par,i:'par',b:[['Sair junto',()=>{P.par.rel=cl(P.par.rel+rnd(6,12));M(-150);S('fel',4);return`Jantar com ${P.par.n}.`}],
-     ...(!P.par.cas&&a>=18?[['Pedir em casamento',()=>{if(chance(P.par.rel/110)){ask('Casamento','Vai ser como?',[['Só no cartório (R$ 500)',()=>{M(-500);P.par.cas=1;S('fel',10);return['Casad'+o_a()+' no cartório, almoço com a família.',G]}],['Festa completa (R$ 30.000)',()=>{M(-30000);P.par.cas=1;S('fel',15);return['Festa de casamento até de manhã, com bem-casado na saída.',G]},P.m<30000]]);return`${P.par.n} disse sim!`}P.par.rel=cl(P.par.rel-10);return['Levou um "ainda não estou pronto(a)".',B]}]]:[]),
-     ...(a>=18&&a<=(P.g==='F'?45:60)?[[P.par.g===P.g?'Adotar uma criança':'Tentar ter um filho',()=>{if(chance(.5)){const g=pick(['M','F']),f={n:pick(NM[g]),g,a:0,rel:90,look:npcLook(g),cor:P.cor};P.fil.push(f);S('fel',12);return[`Chegou ${f.n}!`,G]}return'Ainda não foi dessa vez.'}]]:[]),
-     [P.par.cas?'Pedir divórcio':'Terminar',()=>{const n=P.par.n;if(P.par.cas&&P.m>0)M(-P.m/2);P.par=null;S('fel',-8);return`Você e ${n} se separaram.`}]]}]:[];
-  const fil=P.fil.map((f,i)=>({p:f,i:'f'+i,b:[['Passar tempo junto',()=>{f.rel=cl(f.rel+rnd(6,12));S('fel',4);return`Dia inteiro com ${f.n}.`}]]}));
-  return{fam,par,fil,can:!P.par&&a>=15};
+  const fam=P.pais.map((p,i)=>({p,i,b:p.vivo?[
+    ['Passar tempo junto',()=>convivio(p),'conviver'],
+    ['Pedir dinheiro',()=>{const v=CLS[P.cls].ped;if(chance(p.rel/130)){M(v,'Ajuda da família');return[`Ganhou ${R$(v)}.`,G]}p.rel=cl(p.rel-5);return['Levou um sermão sobre dinheiro.',B]},'dinheiro']
+  ]:[]}));
+  const par=P.par?[{p:P.par,i:'par',b:[
+    ['Sair junto',()=>{M(-150,'Encontro');return convivio(P.par,6)},'conviver'],
+    ...(!P.par.cas&&a>=18?[['Pedir em casamento',()=>{
+      if(chance(P.par.rel/110)){
+        ask('Casamento','Vai ser como?',[
+          ['Só no cartório (R$ 500)',()=>{M(-500,'Casamento');P.par.cas=1;P.par.vinculo='Cônjuge';S('fel',10);return['Casad'+o_a()+' no cartório, almoço com a família.',G]},()=>(!temSaldo(500))],
+          ['Festa completa (R$ 30.000)',()=>{M(-30000,'Casamento');P.par.cas=1;P.par.vinculo='Cônjuge';S('fel',15);return['Festa até de manhã, com bem-casado na saída.',G]},()=>(!temSaldo(30000))],
+          ['Cancelar',()=>'Vocês decidiram esperar um pouco mais.']
+        ]);return `${P.par.n} disse sim!`;
+      }P.par.rel=cl(P.par.rel-10);return['Levou um "ainda não estou pronto(a)".',B];
+    },'casamento']]:[]),
+    ...(a>=18&&a<=(P.g==='F'?45:60)?[[P.par.g===P.g?'Adotar uma criança':'Tentar ter um filho',()=>{
+      if(chance(.5)){const g=pick(['M','F']),f=prepararNPC({n:pick(NM[g]),g,a:0,rel:90,look:npcLook(g),cor:P.cor,vivo:true},'Filho(a)');P.fil.push(f);S('fel',12);return[`Chegou ${f.n}!`,G]}return'Ainda não foi dessa vez.';
+    },'filho']]:[]),
+    [P.par.cas?'Pedir divórcio':'Terminar',()=>{const n=P.par.n;if(P.par.cas&&P.m>0)M(-P.m/2,'Divisão de bens em dinheiro');P.exRelacoes.push({...P.par,vinculo:'Ex'});P.par=null;S('fel',-8);return `Você e ${n} se separaram.`},'terminar']
+  ]}]:[];
+  const fil=P.fil.map((f,i)=>({p:f,i:'f'+i,b:[['Passar tempo junto',()=>convivio(f),'conviver']]}));
+  const amigos=P.amigos.map((f,i)=>({p:f,i:'a'+i,b:[
+    ['Encontrar o amigo',()=>convivio(f),'conviver']
+  ]}));
+  return{fam,par,fil,amigos,can:!P.par&&a>=15};
+}
+function encontroRomantico(){
+  if(!RELS().can)return '';
+  const g=P.g==='F'?(chance(.88)?'M':'F'):(chance(.88)?'F':'M'),cor=pick(COR),p=prepararNPC({...person(g,cl(P.age+rnd(-3,4),15,99),rnd(0,3),cor),rel:rnd(45,75)},'Namoro');
+  ask('Alguém novo',`Você conheceu ${p.n}, ${p.a} anos, ${p.prof}, num ${pick(['forró','aniversário de um amigo','aplicativo de namoro','churrasco','culto','trabalho'])}.`,[
+    ['Chamar para sair',()=>{
+      if(!gastarTempo('amor'))return '';
+      if(chance(.35+P.s.apa/200)){P.par=p;p.contato={ano:year(),dia:P.tempo.dia};S('fel',8);return['Vocês começaram a namorar.',G]}
+      S('fel',-3);return['Não rolou.',B];
+    },!!bloqueioTempo('amor')],
+    ['Deixar quieto',()=>'']
+  ]);
+  return '';
 }
 function PAT(){
-  const L=[],add=(k,t,sub,ok,fn)=>L.push({grp:'Comprar e morar',k,t,sub,ok:ok&&!done(k),fn}),a=P.age,ren=P.job?P.job.sal:0;
+  const L=[],a=P.age,ren=P.job?P.job.sal:0;
+  const add=(k,t,sub,ok,fn,motivo='',grp='Comprar e morar')=>L.push({grp,k,t,sub,ok,fn,motivo});
   if(P.casaP&&a>=18)add('sai','Sair da casa dos pais',`Aluguel de ${R$(R().alug)} por mês`,true,()=>{P.casaP=0;S('fel',6);return'Seu primeiro canto. Miojo na janta.'});
-  if(!P.bens.moto)add('moto','Comprar moto',R$(16000),a>=18&&P.m>=16000,()=>{M(-16000);P.bens.moto=1;return'Moto na garagem.'});
-  if(!P.bens.carro){add('car','Comprar carro popular',R$(78000)+' à vista',a>=18&&P.m>=78000,()=>{M(-78000);P.bens.carro=1;S('fel',5);return['Carro na garagem!',G]});
-    add('carf','Financiar carro popular',`Entrada de ${R$(16000)} + 5 anos de parcelas`,a>=18&&ren>=2500&&P.m>=16000&&!P.sujo,()=>{M(-16000);P.bens.carro=1;P.div.push({n:'Carro',s:62000,p:16500,j:.12});return'Carro financiado. Parcela todo ano.'})}
-  if(!P.bens.casa){const v=R().casa;
-    add('casa','Comprar imóvel à vista',R$(v),a>=18&&P.m>=v,()=>{M(-v);P.bens.casa=1;P.casaP=0;S('fel',12);return['Casa própria!',G]});
-    add('casaf','Financiar imóvel',`Entrada de ${R$(v*.2)} + 30 anos`,a>=21&&ren>=3500&&P.m>=v*.2&&!P.sujo,()=>{M(-v*.2);P.bens.casa=1;P.casaP=0;P.div.push({n:'Imóvel',s:v*.8,p:Math.round(v*.8*.1),j:.09});S('fel',10);return['Imóvel financiado. A chave é sua.',G]});
-    add('mcmv','Minha Casa, Minha Vida',`Imóvel de ${R$(190000)} com subsídio e entrada de ${R$(8000)}`,a>=18&&ren>0&&ren<=8600&&P.m>=8000&&!P.sujo,()=>{M(-8000);P.bens.casa=1;P.casaP=0;P.div.push({n:'Minha Casa, Minha Vida',s:150000,p:9000,j:.05});S('fel',12);return['Casa própria pelo Minha Casa, Minha Vida!',G]})}
+  const itens=[['moto','Moto',16000],['carro','Carro popular',78000],['casa','Imóvel',R().casa],['equip','Computador',3000]];
+  for(const [tipo,nome,preco] of itens){
+    const bem=P.ativos[tipo],motivo=a<18?'Idade mínima: 18':!temSaldo(preco)?'Saldo insuficiente':'';
+    if(!bem)add('comprar:'+tipo,'Comprar '+nome,`${R$(preco)} · manutenção anual ${R$(custosBem(tipo,preco))}`,!motivo,()=>{
+      if(!adquirirBem(tipo,preco))return '';
+      S('fel',tipo==='casa'?12:5);return [`${nome} comprado à vista.`,G];
+    },motivo);
+    else add('vender:'+bem.id,'Vender '+nome,`Oferta: ${R$(reais(bem.valorCent))} · condição ${bem.condicao}%`,a>=18,()=>{
+      if(!venderBem(tipo,bem.id))return '';
+      return [`${nome} vendido. Contas já devidas continuam registradas.`,G];
+    },a<18?'Idade mínima: 18':'','Seu patrimônio');
+  }
+  if(!P.ativos.carro)add('carf','Financiar carro popular','Entrada de R$ 16.000 + parcelas',a>=18&&ren>=2500&&temSaldo(16000)&&!P.sujo,()=>{
+    if(!adquirirBem('carro',78000,16000,'Entrada'))return '';
+    criarDivida('Carro',62000,16500,.12);
+    return 'Carro financiado. Parcela todo ano.';
+  },'Exige 18 anos, renda de R$ 2.500, entrada e contas em dia');
+  if(!P.ativos.casa){
+    const v=R().casa;
+    add('casaf','Financiar imóvel',`Entrada de ${R$(v*.2)} + 30 anos`,a>=21&&ren>=3500&&temSaldo(v*.2)&&!P.sujo,()=>{
+      if(!adquirirBem('casa',v,v*.2,'Entrada'))return '';
+      criarDivida('Imóvel',v*.8,Math.round(v*.8*.1),.09);S('fel',10);
+      return ['Imóvel financiado. A chave é sua.',G];
+    },'Exige 21 anos, renda de R$ 3.500, entrada e contas em dia');
+    add('mcmv','Minha Casa, Minha Vida','Imóvel de R$ 190.000 com subsídio e entrada de R$ 8.000',a>=18&&ren>0&&ren<=8600&&temSaldo(8000)&&!P.sujo,()=>{
+      if(!adquirirBem('casa',190000,8000,'Entrada'))return '';
+      criarDivida('Minha Casa, Minha Vida',150000,9000,.05);S('fel',12);
+      return ['Casa própria pelo Minha Casa, Minha Vida!',G];
+    },'Exige 18 anos, renda elegível, entrada e contas em dia');
+  }
   return L;
 }
-
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
@@ -595,43 +1082,187 @@ function render(){
   $('bars').innerHTML=BARS.map(([k,n,c])=>`<div class="st"><svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>${n}<span>${P.s[k]}%</span><div class="tr"><div style="width:${P.s[k]}%;background:${c}"></div></div></div>`).join('');
   $('log').innerHTML=P.log.map(y=>`<div class="yr"><h4><b>${y.a===0?'Nascimento':y.a+(y.a===1?' ano':' anos')}</b><span>${ANO0+y.a}</span></h4>${y.l.map(([t,c])=>`<p class="${c}">${esc(t)}</p>`).join('')}</div>`).join('');
   $('log').scrollTop=1e9;
-  $('age').disabled=!P.vivo;$('agel').textContent=P.vivo?'Envelhecer':'Fim';
+  $('age').disabled=!P.vivo||!!P.episodio;$('agel').textContent=P.vivo?'Envelhecer':'Fim';
   if(sheet)renderSheet();
 }
 const SH_T={c:['Carreira e estudos','var(--bl)'],p:['Bens e moradia','var(--or)'],r:['Relações','var(--pk)'],a:['Atividades','var(--pu)'],f:['Sua ficha','var(--g)']};
 function openSheet(k){sheet=k;$('sheet').classList.add('open');renderSheet();$('shx').focus()}
 function closeSheet(){sheet=null;$('sheet').classList.remove('open')}
 $('shx').onclick=closeSheet;
+function bloqueioRelacao(x,j){
+  const tipo=x.b[j]?.[2];
+  if(!tipo)return 'Ação indisponível';
+  if(!x.p.disponivel&&tipo==='conviver')return 'Pessoa indisponível';
+  if(x.i==='par'&&tipo==='conviver'&&!temSaldo(150))return 'Precisa de R$ 150';
+  if(tipo==='dinheiro'&&P.age>=30)return 'Até 29 anos';
+  if(tipo==='casamento'){
+    if(!temSaldo(500))return 'Precisa de R$ 500';
+    if(x.p.rel<65||x.p.confianca<50)return 'Exige afinidade 65% e confiança 50%';
+  }
+  return bloqueioTempo(chaveRelacao(x,j));
+}
+function motivoAcao(x){
+  const idade={est:5,acad:14,vis:10,pel:5,des:6,festa:3,com:2,mus:3,via:18,bal:18,mega:18,passeio:12,emp:16,conc:17,enem:18,fura:14,biz:18};
+  const custo={acad:1200,vis:80,part:450,festa:150,via:3000,bal:200,mega:6,passeio:80,biz:15000};
+  if(idade[x.k]&&P.age<idade[x.k])return 'Idade mínima: '+idade[x.k];
+  if(x.k==='pel'&&P.age>=75||x.k==='bal'&&P.age>=60)return 'Fora da faixa etária';
+  if(custo[x.k]&&!temSaldo(custo[x.k]))return 'Saldo insuficiente: '+R$(custo[x.k]);
+  if(x.k==='emp'&&P.apos)return 'Aposentadoria ativa';
+  if(x.k==='aum')return 'Exige desempenho de 65%';
+  return x.sub||'Requisito não atendido';
+}
 function renderSheet(){
   const[t,c]=SH_T[sheet];$('sht').textContent=t;$('shh').style.background=c;
-  const box=$('acts');let h='';
-  const list=L=>{let g='';for(const x of L){if(x.grp!==g){g=x.grp;h+=`<h5>${esc(g)}</h5>`}h+=`<button class="act" data-k="${x.k}" ${x.ok&&P.vivo?'':'disabled'}>${esc(x.t)}<small>${done(x.k)?'Feito este ano':esc(x.sub||'')}</small></button>`}};
+  const box=$('acts'),tempo=P.tempo;
+  let h=sheet==='f'?'':`<div class="facts">
+    <div><span>Dia ${tempo.dia} de ${DIAS_ANO}</span><b>${TEMPO_DIA-tempo.gastoDia}/${TEMPO_DIA} pontos hoje</b></div>
+    <div><span>${year()}</span><b>${TEMPO_ANO-tempo.gastoAno}/${TEMPO_ANO} pontos no ano</b></div>
+  </div><button class="act" data-k="dia" ${P.vivo&&tempo.dia<DIAS_ANO?'':'disabled'}>Próximo dia
+    <small>${tempo.dia===DIAS_ANO?'Último dia do ano':'Recupera os pontos do dia'}</small></button><button class="act" data-k="agenda" ${P.vivo&&tempo.dia<DIAS_ANO?'':'disabled'}>Planejar uma data<small>Pular semanas ou meses</small></button>`;
+  const list=L=>{let g='';for(const x of L){if(x.grp!==g){g=x.grp;h+=`<h5>${esc(g)}</h5>`}const livre=['emp','curso','est','promocao'].includes(x.k),motivo=!x.ok?(x.motivo||motivoAcao(x)):livre?'':bloqueioTempo(x.k),custo=custoTempo(x.k);h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc(x.t)}<small>${esc(motivo||[x.sub,livre?'':custo+(custo===1?' ponto':' pontos')].filter(Boolean).join(' · '))}</small></button>`}};
   const facts=rows=>`<div class="facts">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
   if(sheet==='a')list(ACTS());
-  if(sheet==='c'){h+=facts([['Ocupação',occ()],['Salário',P.job?R$(P.job.sal)+'/mês':P.apos?R$(P.apos)+'/mês (INSS)':'—'],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Anos de contribuição',P.wy]]);list(CARR())}
-  if(sheet==='p'){h+=facts([['Moradia',P.bens.casa?'Casa própria':P.casaP?'Com a família':'Aluguel'],['Bens',[P.bens.casa&&'Imóvel',P.bens.carro&&'Carro',P.bens.moto&&'Moto',P.biz&&'Negócio'].filter(Boolean).join(', ')||'Nada ainda'],...P.div.map(d=>['Dívida: '+d.n,R$(d.s)])]);list(PAT())}
-  if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],['Dinheiro',R$(P.m)],...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
-  if(sheet==='r'){const r=RELS(),pp=(x,lab)=>{const dead=x.p.vivo===false;return`<div class="person"><span class="av">${x.p.look?avatar(x.p.look,x.p.g,x.p.a,x.p.cor||P.cor,80,'#fde2ea'):''}</span><b>${esc(x.p.n)}</b><small>${lab} · ${dead?(x.p.ausente?'ausente':'falecid'+(x.p.g==='F'?'a':'o')):x.p.a+' anos'}${x.p.prof?' · '+esc(x.p.prof):''}</small>${dead?'':`<div class="minitrack"><div style="width:${x.p.rel}%"></div></div>`}<div class="btns">${x.b.map(([l],j)=>`<button data-p="${x.i}" data-j="${j}" ${P.vivo&&!done('p'+x.i+j)?'':'disabled'}>${esc(l)}</button>`).join('')}</div></div>`};
+  if(sheet==='c'){
+    h+=facts([['Ocupação',occ()],['Salário',P.job?R$(P.job.sal)+'/mês':P.apos?R$(P.apos)+'/mês (INSS)':'—'],['Salário previsto na virada',R$(reais(remuneracaoCent()))],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Anos de contribuição',P.wy],['Desempenho',P.desempenho+'%'],...Object.entries(TRILHAS).map(([k,n])=>[n,P.habilidades[k]+'% · '+(P.experiencia[k]/365).toFixed(1)+' anos de experiência']),...(P.fac?[['Progresso acadêmico',P.fac.y+'/'+CURSOS[P.fac.c][2]+' anos · resultado '+P.fac.resultado+'%']]:[])]);
+    list(CARR());
+    if(P.educacao.length){h+='<h5>Histórico escolar</h5>'+facts(P.educacao.slice(-8).map(e=>[e.ano+' · '+esc(e.tipo),e.curso]))}
+    if(P.historicoCarreira.length){h+='<h5>Histórico profissional</h5>'+facts(P.historicoCarreira.slice(-8).map(e=>[e.ano+' · '+esc(e.tipo),e.cargo]))}
+  }
+  if(sheet==='p'){
+    h+=facts([['Moradia',P.bens.casa?'Casa própria':P.casaP?'Com a família':'Aluguel'],['Caixa',R$(P.m)],['Patrimônio líquido',R$(reais(patrimonio()))],['Dívida total',R$(reais(totalDividas()))],...Object.values(P.ativos).flatMap(b=>[[esc(b.tipo)+' · '+b.condicao+'% · '+esc(b.id),R$(reais(b.valorCent))],['Proprietário',b.proprietario],['Preço pago',b.pagoCent===null?'Não registrado':R$(reais(b.pagoCent))],['Manutenção anual',R$(reais(b.custoCent))]]),...P.div.map(d=>['Dívida: '+esc(d.n),R$(reais(d.sCent))])]);
+    list(PAT());
+    if(P.livro.length){h+='<h5>Livro-caixa (últimos lançamentos)</h5>'+facts(P.livro.slice(-10).reverse().map(x=>[esc(x.motivo)+' · '+x.ano+'/'+x.dia,R$(reais(x.valorCent))]))}
+  }
+  if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],['Dinheiro',R$(P.m)],['Condicionamento',P.condicionamento+'%'],['Patrimônio líquido',R$(reais(patrimonio()))],...(P.migracao?[['Nota de migração',P.migracao]]:[]),...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
+  if(sheet==='r'){const r=RELS(),pp=(x,lab)=>{const dead=x.p.vivo===false;return`<div class="person"><span class="av">${x.p.look?avatar(x.p.look,x.p.g,x.p.a,x.p.cor||P.cor,80,'#fde2ea'):''}</span><b>${esc(x.p.n)}</b><small>${lab} · ${dead?(x.p.ausente?'ausente':'falecid'+(x.p.g==='F'?'a':'o')):x.p.a+' anos'}${x.p.prof?' · '+esc(x.p.prof):''}</small>${dead?'':`<div class="minitrack"><div style="width:${x.p.rel}%"></div></div><small>Afinidade ${x.p.rel}% · Confiança ${x.p.confianca}% · ${x.p.contato?'Último encontro '+x.p.contato.ano+'/'+x.p.contato.dia:'Sem registro de encontro'}</small>`}<div class="btns">${x.b.map(([l],j)=>`<button data-p="${x.i}" data-j="${j}" ${P.vivo&&!bloqueioRelacao(x,j)?'':'disabled'}>${esc(l)} · ${esc(bloqueioRelacao(x,j)||'1 ponto')}</button>`).join('')}</div></div>`};
     h+='<h5>Família</h5>'+r.fam.map(x=>pp(x,x.p.papel)).join('');
-    h+='<h5>Amor</h5>'+(r.par.length?pp(r.par[0],r.par[0].p.cas?'Cônjuge':'Namoro'):'')+(r.can?`<button class="act" data-k="amor" ${done('amor')||!P.vivo?'disabled':''}>Procurar alguém<small>${done('amor')?'Feito este ano':'Conhecer gente nova'}</small></button>`:(P.par?'':'<p style="margin:0;color:var(--mu);font-size:14px">A partir dos 15 anos.</p>'));
-    if(r.fil.length)h+='<h5>Filhos</h5>'+r.fil.map(x=>pp(x,x.p.g==='F'?'Filha':'Filho')).join('')}
+    h+='<h5>Amor</h5>'+(r.par.length?pp(r.par[0],r.par[0].p.cas?'Cônjuge':'Namoro'):'')+(r.can?`<button class="act" data-k="amor" ${bloqueioTempo('amor')||!P.vivo?'disabled':''}>Procurar alguém<small>${bloqueioTempo('amor')||'Conhecer gente nova · 1 ponto'}</small></button>`:(P.par?'':'<p style="margin:0;color:var(--mu);font-size:14px">A partir dos 15 anos.</p>'));
+    if(r.fil.length)h+='<h5>Filhos</h5>'+r.fil.map(x=>pp(x,x.p.g==='F'?'Filha':'Filho')).join('');
+    h+='<h5>Amizades</h5>'+r.amigos.map(x=>pp(x,'Amizade')).join('')+(P.age>=5?`<button class="act" data-k="amigo" ${P.vivo?'':'disabled'}>Conhecer gente nova<small>Ver oportunidade de amizade · 1 ponto ao confirmar</small></button>`:'');
+  }
+  if(sheet==='f'&&P.ultimoRelatorio){
+    const r=P.ultimoRelatorio;
+    h+='<h5>Último fechamento anual</h5>'+facts([['Ano',r.ano],['Salário',R$(reais(r.salarioCent))],['Receitas',R$(reais(r.receitaCent))],['Despesas',R$(reais(r.despesasCent))],['Caixa ao encerrar',R$(reais(r.caixaDepoisCent??P.caixaCent))],['Patrimônio líquido',R$(reais(r.patrimonioCent??patrimonio()))]]);
+  }
   box.innerHTML=h;
 }
-$('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!P)return;
-  if(b.dataset.p!=null){const r=RELS(),id=b.dataset.p,x=id==='par'?r.par[0]:id[0]==='f'?r.fil[+id.slice(1)]:r.fam[+id],j=+b.dataset.j;act('p'+id+j,x.b[j][1]);return}
-  if(b.dataset.k==='amor'){act('amor',()=>{const g=P.g==='F'?(chance(.88)?'M':'F'):(chance(.88)?'F':'M'),cor=pick(COR),p={...person(g,cl(P.age+rnd(-3,4),15,99),rnd(0,3),cor),rel:rnd(45,75)};
-    ask('Alguém novo',`Você conheceu ${p.n}, ${p.a} anos, ${p.prof}, num ${pick(['forró','aniversário de um amigo','aplicativo de namoro','churrasco','culto','trabalho'])}.`,[['Chamar para sair',()=>{if(chance(.35+P.s.apa/200)){P.par=p;S('fel',8);return['Vocês começaram a namorar.',G]}S('fel',-3);return['Não rolou.',B]}],['Deixar quieto',()=>'Talvez em outra hora.']]);return''});return}
-  const x=(sheet==='a'?ACTS():sheet==='c'?CARR():PAT()).find(z=>z.k===b.dataset.k);if(x)act(x.k,x.fn)});
+function executarAcao(k){
+  if(!P?.vivo||open||P.episodio)return false;
+  if(k==='agenda'){
+    ask('Planejar uma data',`Dia atual: ${P.tempo.dia}. Avance dentro deste ano sem aumentar a idade nem recuperar pontos anuais.`,[
+      ...[7,30,100].map(n=>[`Avançar ${n} dias`,()=>{open=false;proximoDia(P.tempo.dia+n);return ''},P.tempo.dia+n>DIAS_ANO]),
+      ['Voltar',()=>'']
+    ]);
+    return true;
+  }
+  if(k==='dia'){proximoDia();return true}
+  if(k==='amor'&&RELS().can){act(k,encontroRomantico);return true}
+  if(k==='amigo'&&P.age>=5){act(k,novaAmizade);return true}
+  const x=[...ACTS(),...CARR(),...PAT()].find(z=>z.k===k);
+  if(!x?.ok)return false;
+  if(!['emp','curso','est','promocao'].includes(k)&&bloqueioTempo(k))return false;
+  act(x.k,x.fn);
+  return true;
+}
+function executarRelacao(id,j){
+  if(!P?.vivo||open||P.episodio)return false;
+  const r=RELS();
+  const x=[...r.fam,...r.par,...r.fil,...r.amigos].find(x=>String(x.i)===String(id));
+  if(!x?.b[j]||bloqueioRelacao(x,j))return false;
+  act(chaveRelacao(x,j),x.b[j][1]);
+  return true;
+}
+$('acts').addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b||b.disabled||!P||!P.vivo||open)return;
+  if(b.dataset.p!=null){executarRelacao(b.dataset.p,+b.dataset.j);return}
+  executarAcao(b.dataset.k);
+});
 document.querySelectorAll('.db[data-s]').forEach(b=>b.onclick=()=>{if(!P)return;sheet===b.dataset.s?closeSheet():openSheet(b.dataset.s)});
 $('av').onclick=()=>openSheet('f');
-$('age').onclick=ageUp;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!open)closeSheet();if(e.key===' '&&!open&&P&&!$('game').hidden&&e.target===document.body){e.preventDefault();ageUp()}});
+$('age').onclick=confirmarAno;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!open)closeSheet();if(e.key===' '&&!open&&P&&!$('game').hidden&&e.target===document.body){e.preventDefault();if(!e.repeat)confirmarAno()}});
 
 // ---------- salvar ----------
 function save(){try{if(P)localStorage.setItem('vida-br',JSON.stringify(P))}catch(e){}}
 function toStart(){P=null;closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');C.nome='';preview()}
 $('newb').onclick=()=>{const b=$('newb');if(b.dataset.c){delete b.dataset.c;b.textContent='Nova vida';Q.length=0;open=false;$('modal').hidden=true;toStart()}else{b.dataset.c=1;b.textContent='Confirmar?';setTimeout(()=>{delete b.dataset.c;b.textContent='Nova vida'},3000)}};
 function migrate(p){
+  const legado=p.versao!==2;
+  p.used??=[];
+  p.seed??=(Math.random()*4294967296)>>>0||1;
+  p.sequencia??=0;
+  p.versao=2;
+  p.livro??=[];
+  p.caixaCent??=cent(Math.max(0,p.m||0));
+  p.div??=[];
+  if(p.m<0&&!p.div.some(d=>d.n==='Saldo negativo legado')){
+    p.div.push({n:'Saldo negativo legado',sCent:cent(-p.m),pCent:0,j:0,atrasada:true});
+    p.sujo=1;
+  }
+  p.m=reais(p.caixaCent);
+  for(const d of p.div){d.sCent??=cent(d.s||0);d.pCent??=cent(d.p||0);delete d.s;delete d.p}
+  p.habilidades??={atendimento:Math.min(35,10+(p.study||0)),tecnica:p.cur&&p.cur!=='Computação'?35:10,software:p.cur==='Computação'?35:5};
+  p.condicionamento??=Math.round((p.s.sau+p.s.apa)/2);
+  p.desempenho??=50;
+  p.experiencia??={atendimento:0,tecnica:0,software:0};
+  p.diasContribuicao??=(p.wy||0)*365;
+  p.historicoCarreira??=[];
+  p.candidaturas??={};
+  p.educacao??=[];
+  p.amigos??=[];
+  p.exRelacoes??=[];
+  p.ativos??={};
+  p.bens??={};
+  p.encargosBens??={};
+  const valores={carro:78000,moto:16000,casa:REG[p.reg].casa,equip:3000};
+  for(const [tipo,valor] of Object.entries(valores)){
+    if(p.bens[tipo]&&!p.ativos[tipo]){
+      const id='bem-'+(++p.sequencia);
+      p.ativos[tipo]={id,tipo,proprietario:p.nome,pagoCent:null,valorCent:cent(valor),condicao:100,custoCent:cent(custosBem(tipo,valor))};
+      p.encargosBens[id]={tipo,valorCent:p.ativos[tipo].custoCent};
+    }
+  }
+  if(p.job){p.job.trilha??=trilhaCargo(p.job);p.job.nivel??=1}
+  if(!p.intervalos){
+    p.intervalos=p.job?[{diaInicio:p.tempo?.dia||1,diaFim:null,anualCent:cent(p.job.sal*13),cargo:p.job.n,trilha:p.job.trilha}]:[];
+    if(legado&&p.job)p.migracao='Emprego antigo: dias trabalhados a partir da agenda registrada; histórico de experiência por trilha começa agora.';
+  }
+  const pessoas=[...(p.pais||[]).map(x=>[x,'Família']),...(p.fil||[]).map(x=>[x,'Filho(a)']),...(p.amigos||[]).map(x=>[x,'Amizade']),...(p.par?[[p.par,p.par.cas?'Cônjuge':'Namoro']]:[])];
+  for(const [npc,vinculo] of pessoas){
+    npc.id??='npc-'+(++p.sequencia);npc.vinculo=vinculo;
+    npc.confianca??=Math.round(npc.rel*.75);npc.contato??=null;npc.disponivel??=true;npc.historico??=[];
+  }
+  if(p.fac){p.fac.anoInicio??=ANO0+p.age-p.fac.y;p.fac.resultado??=Math.min(100,p.fac.y*20)}
+  if(!p.educacao.length&&p.ed>0)p.educacao.push({curso:ED[p.ed],tipo:'Escolaridade registrada no save anterior',ano:ANO0+p.age});
+  if(!p.tempo){
+    p.tempo=novoTempo();
+    // Saves antigos não guardavam o dia em que a ação foi realizada.
+    for(const k of p.used){
+      if(k==='emp')continue;
+      const grupo=grupoTempo(k);
+      p.tempo.gastoAno=Math.min(TEMPO_ANO,p.tempo.gastoAno+custoTempo(k));
+      p.tempo.contagem[grupo]=(p.tempo.contagem[grupo]||0)+1;
+    }
+  }
+  // Preserva bloqueios das vagas e compras registradas na versão anterior.
+  for(const k of [...p.used]){
+    const m=k.match(/^p(par|f\d+|\d+)(\d)$/);
+    if(m&&legado){
+      const npc=m[1]==='par'?p.par:m[1].startsWith('f')?p.fil[+m[1].slice(1)]:p.pais[+m[1]];
+      if(npc&&+m[2]===0&&(!p.tempo.hoje.length||p.tempo.hoje.includes(k.slice(0,-1)))){
+        const id='rel:'+npc.id;
+        if(!p.tempo.hoje.includes(id))p.tempo.hoje.push(id);
+      }
+    }
+    const compras={moto:'comprar:moto',car:'comprar:carro',casa:'comprar:casa'};
+    if(compras[k]&&!p.used.includes(compras[k]))p.used.push(compras[k]);
+    if(k.startsWith('vaga:')){
+      const nomes=['Assistente de atendimento','Auxiliar técnico','Programador(a) júnior',...JOBS.map(j=>j.n)];
+      const i=nomes.indexOf(k.slice(5));
+      if(i>=0)p.candidaturas[(ANO0+p.age)+'-'+i]??={ano:ANO0+p.age,cargo:nomes[i],status:'Registrada anteriormente'};
+    }
+  }
   if(!p.look)p.look={h:p.g==='F'?'longo':(p.hs?'afro':'curto'),hc:p.hair||'#1d1410',b:'nenhuma',t:1,sh:p.shirt||'#0f8a4f'};
   for(const x of [...(p.pais||[]),...(p.fil||[]),...(p.par?[p.par]:[])])if(!x.look)x.look=npcLook(x.g);
   return p;
@@ -641,7 +1272,7 @@ buildStart();
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({P}));
 function boot(d){let p=d&&d.P;if(!p)try{p=JSON.parse(localStorage.getItem('vida-br'))}catch(e){}
-  if(p&&p.s){P=migrate(p);show('game');render()}}
+  if(p&&p.s){P=migrate(p);show('game');render();if(P.vivo&&EPISODIOS[P.episodio])abrirEpisodio()}}
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
 }
 </script>
