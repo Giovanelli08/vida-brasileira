@@ -552,18 +552,15 @@ body{background-color:var(--tela);background-image:repeating-linear-gradient(45d
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.12</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.12</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser. O Brasil escolhe onde e em que família você nasce.</p></div>
   <div class="panel">
-    <div class="q"><h2><b>1</b>Região</h2><p>Cada região tem sua comida, sua música, suas festas e seus perrengues.</p><div class="cards" id="qreg"></div></div>
-    <div class="q"><h2><b>2</b>Estado e cidade</h2><p>Capital ou interior.</p><select id="quf" aria-label="Estado e cidade"></select></div>
-    <div class="q"><h2><b>3</b>Classe social</h2><p>Define a renda da família, a escola e o acesso a saúde. Faixas aproximadas de renda familiar.</p><div class="cards" id="qcls"></div></div>
-    <div class="q"><h2><b>4</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
-    <div class="q"><h2><b>5</b>Gênero e nome</h2><div class="row"><div class="chips" id="qgen" style="flex:0 1 auto"></div><div class="row" style="flex:2 1 280px"><input id="qname" aria-label="Nome" placeholder="Nome e sobrenome"><button id="qrand" style="flex:0 0 auto">Sortear nome</button></div></div></div>
-    <div class="q"><h2><b>6</b>Aparência</h2><p>Dá para mudar depois, no salão ou na barbearia.</p>
+    <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
+    <div class="q"><h2><b>2</b>Gênero e nome</h2><div class="row"><div class="chips" id="qgen" style="flex:0 1 auto"></div><div class="row" style="flex:2 1 280px"><input id="qname" aria-label="Nome" placeholder="Nome e sobrenome"><button id="qrand" style="flex:0 0 auto">Sortear nome</button></div></div></div>
+    <div class="q"><h2><b>3</b>Aparência</h2><p>Dá para mudar depois, no salão ou na barbearia.</p><div class="row" style="margin-bottom:6px"><button id="qsortear" style="flex:0 0 auto">🎲 Sortear aparência</button></div>
       <div class="sub2" style="margin-top:0">Cabelo</div><div class="optgrid" id="qhair"></div>
       <div class="sub2">Cor do cabelo</div><div class="chips" id="qhc"></div>
       <div id="qbw"><div class="sub2">Barba</div><div class="optgrid" id="qbeard"></div></div>
-      <div class="sub2">Cor da roupa</div><div class="chips" id="qsh"></div>
+      <div class="sub2">Cor da roupa</div><div class="chips" id="qsh"></div><div class="sub2">Detalhes</div><div class="chips" id="qacc"></div>
     </div>
   </div>
   <aside class="prev">
@@ -1002,6 +999,73 @@ function vagaComMemoria(j){
   return {...j,base,nivel:nv,sal:Math.round(j.sal*FATOR_NIVEL[nv-1]),n:tituloCargo({...j,base},nv)};
 }
 const profissoesDoCurso=c=>JOBS.filter(j=>j.cur===c).map(j=>j.n);
+// 0.15: mais de 80 profissões novas, cada uma com uma área (cat) para o filtro de vagas.
+JOBS.push(
+ // construção e ofícios
+ {n:'Soldador(a)',ed:0,sal:3100,trilha:'tecnica',cat:'obra',g:'Supervisor(a) de soldagem'},{n:'Encanador(a)',ed:0,sal:2700,trilha:'tecnica',cat:'obra',g:'Encarregado(a) hidráulico(a)'},
+ {n:'Pintor(a) de obras',ed:0,sal:2400,trilha:'tecnica',cat:'obra',g:'Mestre de pintura'},{n:'Marceneiro(a)',ed:0,sal:2800,trilha:'tecnica',cat:'obra',g:'Dono(a) de marcenaria'},
+ {n:'Gesseiro(a)',ed:0,sal:2500,trilha:'tecnica',cat:'obra',g:'Mestre de acabamento'},{n:'Serralheiro(a)',ed:0,sal:2600,trilha:'tecnica',cat:'obra',g:'Dono(a) de serralheria'},
+ {n:'Técnico(a) em edificações',ed:2,sal:3700,trilha:'tecnica',cat:'obra',g:'Coordenador(a) de obras'},{n:'Técnico(a) em segurança do trabalho',ed:2,sal:3900,trilha:'tecnica',cat:'obra',g:'Coordenador(a) de segurança'},
+ {n:'Instalador(a) de ar-condicionado',ed:0,sal:3000,trilha:'tecnica',cat:'obra',g:'Dono(a) de assistência técnica'},{n:'Instalador(a) de painéis solares',ed:2,sal:4200,trilha:'tecnica',cat:'obra',g:'Gerente de instalação'},
+ // transporte e logística
+ {n:'Motorista de ônibus',ed:2,sal:3100,cat:'transp',car:0,trilha:'atendimento',g:'Fiscal de linha'},{n:'Motorista de caminhão',ed:2,sal:3800,trilha:'atendimento',cat:'transp',g:'Gestor(a) de frota'},
+ {n:'Mototaxista',ed:0,sal:2000,trilha:'atendimento',cat:'transp',g:'Dono(a) de ponto'},{n:'Operador(a) de empilhadeira',ed:2,sal:2600,trilha:'tecnica',cat:'transp',g:'Supervisor(a) de armazém'},
+ {n:'Carteiro(a)',ed:2,sal:2900,conc:1,trilha:'atendimento',cat:'transp',df:.5,g:'Chefe de agência'},{n:'Despachante aduaneiro',ed:3,sal:6000,trilha:'atendimento',cat:'transp',g:'Diretor(a) de comércio exterior'},
+ {n:'Comissário(a) de bordo',ed:2,sal:4800,trilha:'atendimento',cat:'transp',df:.4,g:'Chefe de cabine'},{n:'Piloto(a) comercial',ed:3,cur:'Engenharia',sal:18000,df:.6,trilha:'tecnica',cat:'transp',g:'Comandante'},
+ // campo e natureza
+ {n:'Agricultor(a) familiar',ed:0,sal:1800,trilha:'tecnica',cat:'campo',g:'Presidente da cooperativa'},{n:'Tratorista',ed:0,sal:2500,trilha:'tecnica',cat:'campo',r:['CO','S','SE'],g:'Gerente de fazenda'},
+ {n:'Cortador(a) de cana',ed:0,sal:2100,cat:'campo',r:['SE','NE','CO'],trilha:'tecnica',g:'Fiscal de turma'},{n:'Seringueiro(a)',ed:0,sal:1700,cat:'campo',r:['N'],trilha:'tecnica',g:'Líder extrativista'},
+ {n:'Coletor(a) de açaí',ed:0,sal:2000,cat:'campo',r:['N'],trilha:'tecnica',g:'Dono(a) de cooperativa'},{n:'Vaqueiro(a)',ed:0,sal:2200,cat:'campo',r:['NE','CO','S'],trilha:'tecnica',g:'Capataz'},
+ {n:'Técnico(a) agrícola',ed:2,sal:3600,cat:'campo',trilha:'tecnica',g:'Coordenador(a) agrícola'},{n:'Guarda-parque',ed:2,sal:3200,conc:1,df:.5,cat:'campo',trilha:'tecnica',g:'Chefe de unidade de conservação'},
+ {n:'Engenheiro(a) ambiental',ed:3,cur:'Engenharia',sal:9000,df:.4,cat:'campo',trilha:'tecnica',g:'Gerente de sustentabilidade'},
+ // comércio e atendimento
+ {n:'Manicure',ed:0,sal:1900,cat:'comercio',trilha:'atendimento',g:'Dono(a) de espaço de beleza'},{n:'Esteticista',ed:2,sal:2600,cat:'comercio',trilha:'atendimento',g:'Dono(a) de clínica estética'},
+ {n:'Personal trainer',ed:2,sal:3400,cat:'comercio',trilha:'atendimento',g:'Dono(a) de studio'},{n:'Tatuador(a)',ed:0,sal:3200,cat:'comercio',trilha:'atendimento',g:'Dono(a) de estúdio'},
+ {n:'Corretor(a) de imóveis',ed:2,sal:3800,cat:'comercio',trilha:'atendimento',g:'Diretor(a) de imobiliária'},{n:'Corretor(a) de seguros',ed:2,sal:4000,cat:'comercio',trilha:'atendimento',g:'Diretor(a) de corretora'},
+ {n:'Gerente de loja',ed:2,sal:4500,cat:'comercio',trilha:'atendimento',min:25,g:'Gerente regional'},{n:'Atendente de padaria',ed:0,sal:1700,cat:'alim',trilha:'atendimento',g:'Gerente de padaria'},
+ {n:'Promotor(a) de vendas',ed:2,sal:2300,cat:'comercio',trilha:'atendimento',g:'Supervisor(a) de vendas'},{n:'Florista',ed:0,sal:1800,cat:'comercio',trilha:'atendimento',g:'Dono(a) de floricultura'},
+ {n:'Cuidador(a) de idosos',ed:0,sal:2200,cat:'saude',trilha:'atendimento',g:'Coordenador(a) de cuidados'},{n:'Babá',ed:0,sal:2100,cat:'comercio',trilha:'atendimento',g:'Dono(a) de agência'},
+ // alimentação
+ {n:'Açougueiro(a)',ed:0,sal:2500,cat:'alim',trilha:'atendimento',g:'Dono(a) de açougue'},{n:'Confeiteiro(a)',ed:0,sal:2600,cat:'alim',trilha:'atendimento',g:'Dono(a) de confeitaria'},
+ {n:'Pizzaiolo(a)',ed:0,sal:2800,cat:'alim',trilha:'atendimento',g:'Dono(a) de pizzaria'},{n:'Sushiman',ed:2,sal:3800,cat:'alim',trilha:'atendimento',g:'Chef de sushi'},
+ {n:'Churrasqueiro(a)',ed:0,sal:2700,cat:'alim',trilha:'atendimento',g:'Dono(a) de churrascaria'},{n:'Sommelier',ed:2,sal:4500,cat:'alim',trilha:'atendimento',df:.35,g:'Diretor(a) de vinhos'},
+ // saúde
+ {n:'Agente comunitário(a) de saúde',ed:2,sal:2800,conc:1,cat:'saude',trilha:'atendimento',df:.45,g:'Coordenador(a) de agentes'},{n:'Técnico(a) em radiologia',ed:2,sal:3500,cat:'saude',trilha:'tecnica',g:'Chefe de radiologia'},
+ {n:'Auxiliar de farmácia',ed:2,sal:1900,cat:'saude',trilha:'atendimento',g:'Gerente de farmácia'},{n:'Massagista',ed:2,sal:2600,cat:'saude',trilha:'atendimento',g:'Dono(a) de spa'},
+ {n:'Fonoaudiólogo(a)',ed:3,cur:'Psicologia',sal:4500,df:.35,cat:'saude',trilha:'atendimento',g:'Coordenador(a) clínico(a)'},{n:'Psiquiatra',ed:3,cur:'Medicina',sal:21000,df:.4,cat:'saude',trilha:'tecnica',g:'Diretor(a) clínico(a)'},
+ {n:'Cirurgião(ã)',ed:3,cur:'Medicina',sal:28000,df:.55,cat:'saude',trilha:'tecnica',g:'Chefe de cirurgia'},{n:'Pediatra',ed:3,cur:'Medicina',sal:17000,df:.35,cat:'saude',trilha:'tecnica',g:'Diretor(a) de hospital infantil'},
+ // educação
+ {n:'Monitor(a) escolar',ed:2,sal:1900,cat:'edu',trilha:'atendimento',g:'Coordenador(a) de turno'},{n:'Professor(a) de matemática',ed:3,cur:'Pedagogia',sal:4000,df:.3,cat:'edu',trilha:'atendimento',g:'Coordenador(a) pedagógico(a)'},
+ {n:'Professor(a) universitário(a)',ed:3,cur:'Letras',sal:9500,conc:1,df:.7,cat:'edu',trilha:'atendimento',g:'Reitor(a)'},{n:'Instrutor(a) de autoescola',ed:2,sal:3000,cat:'edu',trilha:'atendimento',g:'Dono(a) de autoescola'},
+ {n:'Professor(a) de inglês',ed:3,cur:'Letras',sal:3800,df:.3,cat:'edu',trilha:'atendimento',g:'Diretor(a) de escola de idiomas'},
+ // segurança
+ {n:'Vigilante',ed:2,sal:2400,cat:'seg',trilha:'atendimento',g:'Supervisor(a) de vigilância'},{n:'Porteiro(a)',ed:0,sal:1900,cat:'seg',trilha:'atendimento',g:'Síndico(a) profissional'},
+ {n:'Zelador(a)',ed:0,sal:2100,cat:'seg',trilha:'tecnica',g:'Gestor(a) predial'},{n:'Guarda municipal',ed:2,sal:3600,conc:1,df:.55,cat:'seg',trilha:'atendimento',g:'Inspetor(a) da guarda'},
+ {n:'Segurança de eventos',ed:2,sal:2500,cat:'seg',trilha:'atendimento',g:'Chefe de segurança'},{n:'Detetive particular',ed:2,sal:4200,cat:'seg',trilha:'atendimento',df:.4,g:'Dono(a) de agência'},
+ // tecnologia
+ {n:'Desenvolvedor(a) mobile',ed:3,cur:'Computação',sal:9200,df:.45,cat:'tec',trilha:'software',g:'Head de aplicativos'},{n:'Analista de segurança da informação',ed:3,cur:'Computação',sal:11000,df:.5,cat:'tec',trilha:'software',g:'CISO'},
+ {n:'DevOps',ed:3,cur:'Sistemas de Informação',sal:12500,df:.5,cat:'tec',trilha:'software',g:'Head de plataforma'},{n:'Engenheiro(a) de dados',ed:3,cur:'Ciência de Dados',sal:13500,df:.55,cat:'tec',trilha:'software',g:'Head de engenharia de dados'},
+ {n:'Suporte de TI',ed:2,sal:2600,cat:'tec',trilha:'software',min:15,g:'Coordenador(a) de suporte'},{n:'Designer de interfaces (UX)',ed:3,cur:'Design',sal:7800,df:.4,cat:'tec',trilha:'software',g:'Head de design'},
+ {n:'Gamer profissional',ed:0,sal:3500,df:.7,cat:'arte',trilha:'software',min:30,g:'Dono(a) de equipe'},
+ // finanças e direito
+ {n:'Analista financeiro(a)',ed:3,cur:'Economia',sal:9500,df:.45,cat:'fin',trilha:'atendimento',g:'Diretor(a) financeiro(a)'},{n:'Auditor(a)',ed:3,cur:'Contabilidade',sal:8800,df:.5,cat:'fin',trilha:'atendimento',g:'Sócio(a) de auditoria'},
+ {n:'Analista de recursos humanos',ed:3,cur:'Administração',sal:5200,df:.3,cat:'fin',trilha:'atendimento',g:'Diretor(a) de pessoas'},{n:'Analista de marketing',ed:3,cur:'Publicidade',sal:5600,df:.35,cat:'fin',trilha:'atendimento',g:'Diretor(a) de marketing'},
+ {n:'Defensor(a) público(a)',ed:3,cur:'Direito',sal:26000,conc:1,df:.9,cat:'fin',trilha:'atendimento'},{n:'Delegado(a) concursado(a) (carreira civil)',ed:3,cur:'Direito',sal:24000,conc:1,df:.9,cat:'fin',trilha:'atendimento'},
+ {n:'Tabelião(ã)',ed:3,cur:'Direito',sal:30000,conc:1,df:.92,cat:'fin',trilha:'atendimento'},{n:'Atendente de banco',ed:2,sal:3200,conc:1,df:.5,cat:'fin',trilha:'atendimento',g:'Gerente de agência'},
+ // arte, mídia e esporte
+ {n:'Fotógrafo(a)',ed:2,sal:2800,cat:'arte',trilha:'atendimento',g:'Diretor(a) de fotografia'},{n:'Músico(a) de bar',ed:0,sal:2300,art:1,cat:'arte',trilha:'atendimento',g:'Bandleader'},
+ {n:'DJ',ed:0,sal:2700,art:1,cat:'arte',trilha:'atendimento',g:'Produtor(a) de eventos'},{n:'Radialista',ed:3,cur:'Jornalismo',sal:4200,df:.4,cat:'arte',trilha:'atendimento',g:'Diretor(a) de rádio'},
+ {n:'Tradutor(a)',ed:3,cur:'Letras',sal:5000,df:.35,cat:'arte',trilha:'atendimento',g:'Coordenador(a) de tradução'},{n:'Designer gráfico',ed:2,sal:3300,cat:'arte',trilha:'atendimento',g:'Diretor(a) de arte'},
+ {n:'Ator/Atriz de teatro',ed:0,sal:2200,art:1,cat:'arte',trilha:'atendimento',g:'Diretor(a) de companhia'},{n:'Árbitro(a) de futebol',ed:2,sal:4500,df:.5,cat:'arte',trilha:'atendimento',g:'Árbitro(a) da Fifa'},
+ // indústria e engenharia
+ {n:'Operador(a) de linha de montagem',ed:2,sal:2700,cat:'ind',trilha:'tecnica',g:'Supervisor(a) de produção'},{n:'Torneiro(a) mecânico(a)',ed:2,sal:3400,cat:'ind',trilha:'tecnica',g:'Supervisor(a) de usinagem'},
+ {n:'Engenheiro(a) mecânico(a)',ed:3,cur:'Engenharia',sal:10500,df:.45,cat:'ind',trilha:'tecnica',g:'Gerente de manufatura'},{n:'Engenheiro(a) de produção',ed:3,cur:'Engenharia',sal:10000,df:.45,cat:'ind',trilha:'tecnica',g:'Diretor(a) industrial'},
+ {n:'Técnico(a) em mecatrônica',ed:2,sal:4000,cat:'ind',trilha:'tecnica',g:'Coordenador(a) de automação'},{n:'Operador(a) de plataforma de petróleo',ed:2,sal:8500,cat:'ind',r:['SE','NE','N'],df:.55,trilha:'tecnica',g:'Gerente de plataforma'},
+ // serviços gerais
+ {n:'Auxiliar de limpeza',ed:0,sal:1700,cat:'serv',trilha:'atendimento',g:'Encarregado(a) de limpeza'},{n:'Gari',ed:0,sal:2000,cat:'serv',trilha:'tecnica',g:'Fiscal de limpeza urbana'},
+ {n:'Lavador(a) de carros',ed:0,sal:1600,cat:'serv',trilha:'atendimento',g:'Dono(a) de lava-jato'},{n:'Dedetizador(a)',ed:0,sal:2300,cat:'serv',trilha:'tecnica',g:'Dono(a) de dedetizadora'}
+);
+
 const PROMO=[null,{exp:730,des:70,hab:40,f:1.25},{exp:1460,des:75,hab:55,f:1.28},{exp:2555,des:80,hab:68,f:1.375}];
 const ED=['Sem escolaridade','Ensino fundamental','Ensino médio','Ensino superior'];
 const TITULOS=['hexa','hepta','octa','enea','deca'];
@@ -1394,6 +1458,12 @@ function avatar(L,g,age,cor,mood,bg){
     :`<path d="M54 71.4q6 1.6 12 0" stroke="${lab}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
   if(age>=40)s+=`<path d="M47 41.5q13-3 26 0M47 44q13-2.4 26 0" stroke="rgba(0,0,0,.11)" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M45.6 66q-2.6 5 .8 9.4M74.4 66q2.6 5-.8 9.4" stroke="rgba(0,0,0,.15)" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
   if(age>=55)s+=`<path d="M46 60.5q3 1.6 6 0M68 60.5q3 1.6 6 0" stroke="rgba(0,0,0,.14)" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+  const ac=L.acc||[];
+  if(ac.includes('sardas')&&!baby)s+=`<g fill="rgba(120,60,20,.4)">${[[49,62],[53,64],[46,66],[71,62],[67,64],[74,66],[60,61]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1"/>`).join('')}</g>`;
+  if(ac.includes('brinco')&&age>=8)s+=`<circle cx="38" cy="66" r="2.2" fill="#f5c542"/><circle cx="82" cy="66" r="2.2" fill="#f5c542"/>`;
+  if(ac.includes('piercing')&&age>=14)s+=`<circle cx="57" cy="64.5" r="1.2" fill="#d9dde3"/>`;
+  if(ac.includes('tatuagem')&&age>=16)s+=`<path d="M54 82q3-2 6 0q3 2 6 0" stroke="#2b3a67" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  if(ac.includes('oculos')&&!old&&!baby)s+=`<circle cx="51" cy="55" r="7" fill="rgba(180,220,255,.12)" stroke="#222" stroke-width="1.6"/><circle cx="69" cy="55" r="7" fill="rgba(180,220,255,.12)" stroke="#222" stroke-width="1.6"/><path d="M58 55h4" stroke="#222" stroke-width="1.6"/>`;
   if(old)s+=`<circle cx="51" cy="55" r="7" fill="none" stroke="#4a4a4a" stroke-width="1.6"/><circle cx="69" cy="55" r="7" fill="none" stroke="#4a4a4a" stroke-width="1.6"/><path d="M58 55h4" stroke="#4a4a4a" stroke-width="1.6"/>`;
   return s+'</g></svg>';
 }
@@ -1401,28 +1471,35 @@ const meAv=(bg)=>avatar(P.look,P.g,P.age,P.cor,P.s.fel,bg);
 function npcLook(g){return{h:g==='F'?pick(['longo','cacheado','coque','rabo','franja','afro','trancas']):pick(['curto','raspado','careca','cacheado','afro']),hc:pick(HC.slice(0,5))[0],b:g==='M'&&chance(.4)?pick(['bigode','curta','cheia','cavanhaque']):'nenhuma',t:rnd(0,2),sh:pick(SH)}}
 
 // ---------- criação ----------
-const C={reg:'NE',uf:0,cap:1,cls:1,cor:'Parda',g:'F',nome:'',look:{h:'cacheado',hc:'#1d1410',b:'nenhuma',t:1,sh:'#0f8a4f'}};
+const C={reg:'NE',uf:0,cap:1,cls:1,cor:'Parda',g:'F',nome:'',look:{h:'cacheado',hc:'#1d1410',b:'nenhuma',t:1,sh:'#0f8a4f',acc:[]}};
+// Lugar e família de nascimento são sorteados (pesos aproximados da população e da renda no país). Quem muda de estado depois é a própria vida.
+const PESO_REG={SE:42,NE:27,S:14,N:8,CO:9},PESO_CLS=[30,44,21,5];
+function sorteio(pesos){const t=pesos.reduce((s,[,p])=>s+p,0);let x=Math.random()*t;for(const [k,p] of pesos){if((x-=p)<0)return k}return pesos[0][0]}
+function sortearNascimento(){
+  C.reg=sorteio(Object.entries(PESO_REG));
+  C.uf=Math.floor(Math.random()*REG[C.reg].uf.length);C.cap=Math.random()<.45?1:0;
+  C.cls=+sorteio(PESO_CLS.map((p,i)=>[i,p]));C.nome='';
+}
+const ACESSORIOS=[['oculos','Óculos'],['sardas','Sardas'],['brinco','Brinco'],['piercing','Piercing no nariz'],['tatuagem','Tatuagem no pescoço']];
 function randName(g,reg){return pick(NM[g])+' '+pick(chance(.4)?REG[reg].sob:SOB)}
 function buildStart(){
-  $('qreg').innerHTML=Object.entries(REG).map(([k,r])=>`<button class="card" data-k="${k}"><b>${r.nome}</b><small>${r.d}</small></button>`).join('');
-  $('qcls').innerHTML=CLS.map((c,i)=>`<button class="card" data-k="${i}"><b>Classe ${c.n.toLowerCase()}</b><small>${c.sub}. ${c.d}</small></button>`).join('');
+  sortearNascimento();
+  $('qacc').innerHTML=ACESSORIOS.map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
   $('qgen').innerHTML=`<button class="chip" data-k="F" style="padding:0 18px">Mulher</button><button class="chip" data-k="M" style="padding:0 18px">Homem</button>`;
   $('qhc').innerHTML=HC.map(([c,n])=>`<button class="dot" data-k="${c}" title="${n}" aria-label="${n}" style="background:${c}"></button>`).join('');
   $('qsh').innerHTML=SH.map(c=>`<button class="dot" data-k="${c}" aria-label="Cor da roupa" style="background:${c}"></button>`).join('');
   const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!=null){fn(b.dataset.k);preview()}});
-  on('qreg',k=>{C.reg=k;C.uf=0;C.cap=1;C.nome='';fillUF()});
-  on('qcls',k=>C.cls=+k);
+  on('qacc',k=>{const a=C.look.acc||(C.look.acc=[]);const i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k)});
+  $('qsortear').onclick=()=>{C.look.h=pick(C.g==='F'?HAIR.filter(([k])=>k!=='moicano'):HAIR)[0];C.look.hc=pick(HC)[0];C.look.sh=pick(SH);C.look.t=rnd(0,2);C.look.b=C.g==='M'&&chance(.4)?pick(BEARD)[0]:'nenhuma';C.look.acc=ACESSORIOS.filter(()=>chance(.18)).map(([k])=>k);preview()};
   on('qcor',k=>C.cor=k);
   on('qtone',k=>C.look.t=+k);
   on('qgen',k=>{if(C.g!==k){C.g=k;C.nome='';C.look.h=k==='F'?'cacheado':'curto';C.look.b='nenhuma'}});
   on('qhair',k=>C.look.h=k);on('qhc',k=>C.look.hc=k);on('qbeard',k=>C.look.b=k);on('qsh',k=>C.look.sh=k);
-  $('quf').onchange=e=>{const[u,c]=e.target.value.split('|');C.uf=+u;C.cap=+c;preview()};
   $('qname').oninput=e=>{C.nome=e.target.value.trim();preview(1)};
   $('qrand').onclick=()=>{C.nome=randName(C.g,C.reg);preview()};
   $('go').onclick=born;
-  fillUF();preview();
+  preview();
 }
-function fillUF(){$('quf').innerHTML=REG[C.reg].uf.map((u,i)=>`<option value="${i}|1">${u[1]} (capital de ${u[0]})</option><option value="${i}|0">Interior de ${u[0]}</option>`).join('');$('quf').value=C.uf+'|'+C.cap}
 function preview(typing){
   if(!C.nome)C.nome=randName(C.g,C.reg);
   if(!typing)$('qname').value=C.nome;
@@ -1432,11 +1509,11 @@ function preview(typing){
   $('qhair').innerHTML=HAIR.map(([k,n])=>`<button class="opt" data-k="${k}" aria-pressed="${L.h===k}"><span class="av">${av({...L,h:k,b:'nenhuma'})}</span>${n}</button>`).join('');
   $('qbw').hidden=C.g!=='M';
   $('qbeard').innerHTML=BEARD.map(([k,n])=>`<button class="opt" data-k="${k}" aria-pressed="${L.b===k}"><span class="av">${av({...L,b:k})}</span>${n}</button>`).join('');
-  for(const[id,v]of[['qreg',C.reg],['qcls',C.cls],['qgen',C.g],['qhc',L.hc],['qsh',L.sh]])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==String(v)));
-  const r=REG[C.reg],u=r.uf[C.uf];
+  for(const[id,v]of[['qgen',C.g],['qhc',L.hc],['qsh',L.sh]])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==String(v)));
+  $('qacc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(L.acc||[]).includes(b.dataset.k)));
   $('pav').innerHTML=avatar(L,C.g,28,C.cor,80,'#ffe9a8');$('pname').textContent=C.nome||'Sem nome';
-  $('pdesc').textContent=`${r.g}! Você vai nascer ${C.cap?'em '+u[1]:'no interior de '+u[0]}, numa família de classe ${CLS[C.cls].n.toLowerCase()}.`;
-  $('plist').innerHTML=[['Região',r.nome],['Cidade',C.cap?u[1]:'Interior de '+u[0]],['Classe',CLS[C.cls].n],['Cor ou raça',C.cor],['Comida da terra',culturaDe(C.reg,u[0]).comida[0]],['Trilha sonora',culturaDe(C.reg,u[0]).mus[0]]].map(([a,b])=>`<li><span>${a}</span><b>${esc(b)}</b></li>`).join('');
+  $('pdesc').textContent='Local de nascimento e família: surpresa. O Brasil decide quando você nascer.';
+  $('plist').innerHTML=[['Cor ou raça',C.cor],['Gênero',C.g==='F'?'Mulher':'Homem'],['Nascimento','Sorteado'],['Família','Sorteada']].map(([a,b])=>`<li><span>${a}</span><b>${esc(b)}</b></li>`).join('');
 }
 function person(g,age,cls,cor){return{n:randName(g,P.reg),g,a:age,rel:rnd(60,90),vivo:true,prof:pick(CLS[cls].par),cor:cor||P.cor,look:npcLook(g)}}
 function born(){
@@ -3096,6 +3173,7 @@ function sortearIstNpc(n,risco){
 function mulherDoEncontro(n){return P.g==='F'?{eu:true,idade:P.age}:n.g==='F'?{eu:false,idade:n.a}:null}
 function fertil(n){
   if(n.g===P.g)return 0;
+  if(P.trans?.assumida&&P.g==='F'&&P.trans.sexoBio==='M')return 0;
   const m=mulherDoEncontro(n);if(!m||m.idade>45)return 0;
   if(P.intimo.contracepcao==='vasectomia'&&P.g==='M')return 0;
   const metodo=m.eu?P.intimo.contracepcao:(n.contracepcao??=chance(.45)?'pilula':null);
@@ -3250,7 +3328,7 @@ function encerrarLance(n){
 }
 // Pessoas novas para encontros casuais
 function pessoaCasual(origem){
-  const g=pick(['M','F']),n=prepararNPC({...person(g,rnd(Math.max(18,P.age-8),Math.max(18,Math.min(80,P.age+8))),rnd(0,3),pick(COR)),rel:rnd(40,60)},'Conhecido(a)');
+  const g=generoInteresse(),n=prepararNPC({...person(g,rnd(Math.max(18,P.age-8),Math.max(18,Math.min(80,P.age+8))),rnd(0,3),pick(COR)),rel:rnd(40,60)},'Conhecido(a)');
   n.origem=origem;n.confianca=25;n.romance=rnd(20,40);n.status='Solteiro(a)';n.bio=pick(BIOS);
   return n;
 }
@@ -3298,6 +3376,243 @@ function golpeDoAmor(n){
     ['Bloquear e denunciar o perfil',()=>{S('fel',3);return ['Perfil denunciado. A plataforma removeu a conta falsa.',G]}]
   ]);
 }
+// ---------- 0.15: orientação sexual, identidade de gênero e profissionais do sexo ----------
+// Todo mundo nasce heterossexual e cisgênero no jogo. Com o tempo, existe uma chance pequena de se descobrir LGBT e a pessoa decide entre assumir ou reprimir.
+// Reprimir protege da reação dos outros no começo, mas cobra tristeza todo ano.
+function novaSexualidade(){return {orient:'hetero',descoberta:null,assumida:false,reprimida:false,anos:0,reacoes:0}}
+function novaIdentidade(){return {id:false,descoberta:null,assumida:false,reprimida:false,sexoBio:null,nomeCivil:null,acomp:null,hormonio:null,custoHormonio:0,procs:[],fila:{},anos:0,retificado:false}}
+const orientacaoTexto=(o=P.sexual?.orient)=>o==='gay'?A('Gay','Lésbica'):o==='bi'?'Bissexual':'Heterossexual';
+const identidadeTexto=()=>{const t=P.trans;if(!t?.assumida)return 'Cisgênero';return P.g==='F'?'Mulher trans':'Homem trans'};
+// Por quem a pessoa se interessa (para sortear quem aparece nos apps, bares e encontros). Quem reprime vive como hétero.
+function generoInteresse(){
+  const s=P.sexual||{orient:'hetero'},contra=P.g==='F'?'M':'F';
+  if(s.orient==='hetero'||s.reprimida)return contra;
+  if(s.orient==='gay')return P.g;
+  return pick(['M','F']);
+}
+function reacaoFamilia(tema){
+  const out=[];
+  for(const p of P.pais.filter(x=>x.vivo)){
+    const aceita=chance(cl(.55+P.cls*.05+(P.reg==='SE'||P.reg==='S'?.03:0)-(P.age<18?.05:0),.2,.85));
+    if(aceita){p.rel=ganho(p.rel,8);out.push(`${p.papel||p.n} acolheu você`)}
+    else{p.rel=ganho(p.rel,-25);out.push(`${p.papel||p.n} não aceitou bem (${tema})`)}
+  }
+  return out.length?out.join('; ')+'.':'';
+}
+function anoIdentidade(){
+  if(!P.sexual)P.sexual=novaSexualidade();if(!P.trans)P.trans=novaIdentidade();
+  const s=P.sexual,t=P.trans;
+  // Descobertas
+  if(P.age>=12&&P.age<=40&&s.orient==='hetero'&&!s.descoberta&&chance(.0045)){
+    s.descoberta=year();const novo=chance(.55)?'gay':'bi';
+    ask('Algo mudou dentro de você',novo==='gay'?`Nos últimos meses, o seu coração dispara por pessoas do mesmo gênero que o seu. Você percebe que é ${A('gay','lésbica')}, e não sabe o que fazer com isso.`:'Nos últimos meses você percebeu que se interessa por pessoas de gêneros diferentes: é bissexual. A cabeça está a mil.',[
+      ['Aceitar quem eu sou, sem pressa de contar',()=>{s.orient=novo;S('fel',6);return ['Você se aceitou. Ainda não contou para ninguém, mas respira mais leve.',G]}],
+      ['Assumir para a família e os amigos',()=>{s.orient=novo;s.assumida=true;const r=reacaoFamilia('orientação');S('fel',4);return [`Você se assumiu. ${r} Algumas pessoas sumiram, outras ficaram mais próximas.`,r.includes('não aceitou')?B:G]}],
+      ['Reprimir isso e seguir como se nada fosse',()=>{s.orient=novo;s.reprimida=true;S('fel',-3);return ['Você enterrou o assunto. Ninguém vai saber. Mas o peso fica: enquanto se reprimir, a tristeza vai cobrar todo ano.',B]}]
+    ]);
+  }
+  if(P.age>=10&&P.age<=40&&!t.descoberta&&chance(.0006)){
+    t.descoberta=year();t.id=true;t.sexoBio=P.g;
+    const alvo=P.g==='F'?'homem':'mulher';
+    ask('Esse corpo não é o meu',`Há um tempo, você sente que o gênero que lhe deram ao nascer não é o seu. Quando se imagina como ${alvo}, tudo faz sentido. É uma sensação que não vai passar.`,[
+      ['Procurar entender: pesquisar e conversar',()=>{S('fel',3);return 'Você passou noites lendo relatos de outras pessoas trans. Pela primeira vez, se sentiu menos sozinh'+o_a()+'. Em Vida amorosa > Identidade você pode dar os próximos passos.'}],
+      ['Assumir agora e iniciar a transição social',()=>{iniciarAssuncaoTrans();return ''}],
+      ['Reprimir. Isso vai passar',()=>{t.reprimida=true;S('fel',-4);return ['Você tentou calar o que sente. A disforia não passa: ela só esconde, e aperta mais a cada ano.',B]}]
+    ]);
+  }
+  // Custos e consequências
+  if(s.reprimida&&s.orient!=='hetero'){
+    s.anos++;S('fel',-rnd(2,4));if(chance(.35))S('sau',-1);
+    log(pick(['Viver escondend'+o_a()+' quem você é pesa mais a cada ano.','Você sorriu em fotos de família, mas por dentro não era verdade.','Mais um ano fingindo ser quem você não é.']),B);
+    if(s.anos%4===0)ask('O peso de se esconder','A tristeza vem de longe. Uma amiga de confiança percebeu e abriu espaço para você falar.',[
+      ['Me abrir e me assumir',()=>assumirOrientacao()],['Continuar escondend'+o_a(),()=>{S('fel',-3);return ['Você agradeceu e mudou de assunto.',B]}]
+    ]);
+  }
+  if(t.id&&!t.assumida&&t.reprimida){
+    t.anos++;S('fel',-rnd(3,5));S('sau',-1);
+    log('A disforia continua. Cada espelho é um lembrete de que a vida que você mostra não é a sua.',B);
+  }
+  if(t.id&&t.assumida)anoTrans();
+  if((s.assumida&&s.orient!=='hetero'||t.assumida)&&P.age>=12&&chance(.09))preconceito();
+}
+function assumirOrientacao(){
+  const s=P.sexual;s.assumida=true;s.reprimida=false;const r=reacaoFamilia('orientação');S('fel',8);
+  return [`Você se assumiu. ${r} A leveza de não esconder mais compensa o frio na barriga.`,r.includes('não aceitou')?B:G];
+}
+function preconceito(){
+  const trans=P.trans?.assumida;
+  const casos=[
+    ['Colegas de trabalho fazem piadas e te isolam do grupo.',P.job],
+    ['Um grupo na rua grita ofensas quando você passa de mãos dadas.',P.par||!trans],
+    ['A família de um namorado ou namorada se recusa a te receber.',P.par],
+    ['Você foi barrad'+o_a()+' na entrevista de emprego depois que perguntaram sobre a sua vida pessoal.',!P.job&&P.age>=16],
+    ['Na escola, um grupo de colegas passou a te perseguir nos corredores.',P.sch&&P.age<19],
+    [trans?'No banheiro de um shopping, um segurança te barrou e expôs você na frente de todo mundo.':'Um desconhecido te xingou na fila do mercado.',true]
+  ].filter(([,ok])=>ok);
+  const [texto]=pick(casos);
+  ask(trans?'Transfobia':'Preconceito',texto,[
+    ['Denunciar (a LGBTfobia é crime desde 2019)',()=>{S('fel',-2);P.sexual.reacoes++;return chance(.5)?['A denúncia foi registrada e o agressor foi chamado para depor. Você se sentiu amparad'+o_a()+'.',G]:['O boletim de ocorrência foi registrado, mas a investigação não andou.',B]}],
+    ['Buscar apoio em um grupo ou coletivo',()=>{S('fel',3);return ['Um grupo de acolhimento LGBT te recebeu com café e abraços. Você não está sozinh'+o_a()+'.',G]}],
+    ['Engolir e seguir',()=>{S('fel',-6);S('sau',-1);return ['Você fingiu que não ouviu. Mas o corpo guardou.',B]}],
+    ['Revidar na hora',()=>{S('fel',-1);if(chance(.3)){S('sau',-rnd(5,15));return ['A discussão virou briga. Você saiu machucad'+o_a()+', mas sem abaixar a cabeça.',B]}return ['Você respondeu à altura, e o agressor recuou.',G]}]
+  ]);
+}
+
+// ---- transição de gênero ----
+const PROC_TRANS={
+  F:[ // quem faz transição para mulher
+    {k:'laser',n:'Depilação a laser no rosto',preco:3500,sus:false,idade:16,fel:3,risco:0,acomp:0},
+    {k:'voz',n:'Fonoterapia para a voz',preco:1800,sus:true,idade:16,fel:3,risco:0,acomp:0},
+    {k:'pomo',n:'Redução do pomo de Adão',preco:14000,sus:false,idade:18,fel:4,risco:.03,acomp:1},
+    {k:'facial',n:'Feminilização facial',preco:45000,sus:false,idade:18,fel:6,risco:.05,acomp:1},
+    {k:'mamas',n:'Implante mamário',preco:15000,sus:true,idade:18,fel:6,risco:.03,acomp:1},
+    {k:'afirmacao',n:'Cirurgia de afirmação de gênero',preco:60000,sus:true,idade:18,fel:14,risco:.06,acomp:2}
+  ],
+  M:[ // quem faz transição para homem
+    {k:'mastec',n:'Mastectomia masculinizadora',preco:18000,sus:true,idade:18,fel:12,risco:.03,acomp:1},
+    {k:'histero',n:'Histerectomia',preco:20000,sus:true,idade:21,fel:6,risco:.03,acomp:2},
+    {k:'metoidio',n:'Metoidioplastia',preco:50000,sus:true,idade:21,fel:12,risco:.07,acomp:2},
+    {k:'faloplastia',n:'Faloplastia',preco:90000,sus:true,idade:21,fel:13,risco:.1,acomp:2}
+  ]
+};
+function iniciarAssuncaoTrans(){
+  const t=P.trans;if(!t.id)return;
+  t.assumida=true;t.reprimida=false;t.sexoBio=t.sexoBio||P.g;
+  const novoG=P.g==='F'?'M':'F',antigo=P.nome;
+  if(!t.nomeCivil)t.nomeCivil=antigo;
+  const sobrenome=P.nome.split(' ').slice(1).join(' ');
+  const primeiro=randName(novoG,P.reg).split(' ')[0];
+  P.g=novoG;P.nome=primeiro+(sobrenome?' '+sobrenome:'');
+  P.look.h=novoG==='F'?pick(['longo','cacheado','coque','rabo','franja']):pick(['curto','raspado','cacheado']);
+  P.look.b='nenhuma';
+  P.intimo.contracepcao=null;
+  const r=reacaoFamilia('transição');S('fel',10);
+  log(`Você assumiu a sua identidade e passou a usar o nome social ${primeiro}. ${r} Não é fácil, mas pela primeira vez o espelho devolve alguém que você reconhece.`,r.includes('não aceitou')?B:G);
+}
+function anoTrans(){
+  const t=P.trans;t.anos++;
+  if(t.acomp)S('fel',1);
+  // hormônio: custo anual (particular) ou SUS
+  if(t.hormonio){
+    if(t.custoHormonio){
+      if(temSaldo(t.custoHormonio))M(-t.custoHormonio,'Hormonioterapia');
+      else{t.hormonio=null;log('Sem dinheiro para a hormonioterapia particular: você precisou interromper o tratamento.',B);S('fel',-4)}
+    }
+    if(t.hormonio)S('fel',2);
+  }
+  // fila do SUS
+  for(const [k,ano] of Object.entries({...t.fila})){
+    const esperou=year()-ano;
+    if(esperou>=(k==='horm'?1:3)&&chance(.55)){
+      delete t.fila[k];
+      if(k==='horm'){t.hormonio=year();t.custoHormonio=0;S('fel',6);log('Chamaram você no ambulatório trans do SUS: a hormonioterapia começou, sem custo.',G)}
+      else{const proc=[...PROC_TRANS.F,...PROC_TRANS.M].find(p=>p.k===k);if(proc)aplicarProc(proc,'SUS')}
+    }
+  }
+}
+function aplicarProc(proc,via){
+  const t=P.trans;if(t.procs.includes(proc.k))return;
+  t.procs.push(proc.k);
+  if(chance(proc.risco)){S('sau',-rnd(10,25));S('fel',proc.fel-6);log(`${proc.n} (${via}): houve complicações e a recuperação foi longa, mas o resultado final foi positivo.`,B)}
+  else{S('fel',proc.fel);S('sau',-rnd(1,4));log(`${proc.n} (${via}): deu tudo certo. A recuperação foi tranquila e a sensação é de alívio.`,G)}
+  P.s.apa=cl(P.s.apa+(proc.k==='facial'||proc.k==='laser'?4:2));
+}
+function bloqueioIdentidade(k){
+  const t=P.trans,s=P.sexual;
+  if(k==='idn:assumir')return t.assumida?'Você já assumiu':'';
+  if(k==='idn:orient')return '';
+  if(!t.assumida)return 'Primeiro assuma a sua identidade';
+  if(k==='idn:acomp')return t.acomp?'Você já está em acompanhamento desde '+t.acomp:'';
+  if(k==='idn:nome')return t.retificado?'Registro já retificado':P.age<18?'A partir dos 18 anos (antes disso, só com os responsáveis)':'';
+  if(k==='idn:horm')return t.hormonio?'Em uso':t.fila.horm?'Na fila do SUS desde '+t.fila.horm:P.age<16?'A partir dos 16 anos':!t.acomp||year()-t.acomp<1?'Exige 1 ano de acompanhamento':'';
+  if(k==='idn:cir')return P.age<18?'A partir dos 18 anos':!t.acomp?'Exige acompanhamento':'';
+  return '';
+}
+function renderIdentidade(){
+  const s=P.sexual,t=P.trans;if(!s||!t||P.age<12)return '';
+  const btn=(k,tx,sub)=>{const m=bloqueioIdentidade(k);return `<button class="act" data-k="${k}" ${m||!P.vivo?'disabled':''}>${esc(tx)}<small>${esc(m||sub)}</small></button>`};
+  const fatos=[['Orientação',orientacaoTexto()+(s.reprimida?' (reprimida)':s.orient!=='hetero'&&!s.assumida?' (em segredo)':'')],['Identidade',identidadeTexto()+(t.id&&!t.assumida?' (em dúvida)':'')],
+    ...(t.assumida?[['Acompanhamento',t.acomp?'Desde '+t.acomp:'Não iniciado'],['Hormonioterapia',t.hormonio?'Em uso desde '+t.hormonio:t.fila.horm?'Na fila do SUS':'Não'],['Procedimentos',t.procs.length?String(t.procs.length):'Nenhum']]:[]),
+    ...(P.sexual.orient!=='hetero'||t.id?[]:[])];
+  let h='<h5>Identidade</h5><div class="facts">'+fatos.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')+'</div>';
+  if(s.reprimida)h+=btn('idn:orient','Assumir minha orientação','Abre o jogo com a família e os amigos');
+  if(t.id&&!t.assumida)h+=btn('idn:assumir','Assumir a minha identidade de gênero','Nome social, família e vida nova');
+  if(t.assumida)h+=btn('idn:acomp','Acompanhamento psicológico','SUS (fila) ou particular · primeiro passo para hormônios e cirurgias')
+    +btn('idn:nome','Retificar nome e gênero no registro','Cartório · desde 2018 não exige cirurgia')
+    +btn('idn:horm','Hormonioterapia','SUS (fila, grátis) ou particular (R$ 3.000 por ano)')
+    +btn('idn:cir','Cirurgias e procedimentos de afirmação','SUS (fila de anos) ou particular');
+  return h;
+}
+function executarIdentidade(k){
+  const t=P.trans,s=P.sexual;if(!t||P.age<12||bloqueioIdentidade(k))return false;
+  if(k==='idn:orient'){const r=assumirOrientacao();log(r[0],r[1]);render();save();return true}
+  if(k==='idn:assumir'){iniciarAssuncaoTrans();render();save();return true}
+  if(k==='idn:acomp'){
+    ask('Acompanhamento psicológico','Psicólogo e psiquiatra acompanham a transição e emitem os laudos. É o caminho para hormônios e cirurgias.',[
+      ['Ambulatório trans do SUS (grátis, fila de meses)',()=>{t.acomp=year();S('fel',3);return ['Você entrou no ambulatório. A espera foi longa, mas o acolhimento valeu.',G]}],
+      ['Psicólogo particular (R$ 3.600 por ano)',()=>{if(!temSaldo(3600))return '';M(-3600,'Acompanhamento psicológico');t.acomp=year();S('fel',4);return ['Você começou o acompanhamento particular.',G]},()=>!temSaldo(3600)],
+      ['Voltar',()=>'']
+    ]);return true;
+  }
+  if(k==='idn:nome'){
+    ask('Retificação de nome e gênero','Desde 2018, o STF garante a mudança no cartório, sem cirurgia e sem laudo. Os documentos passam a refletir quem você é.',[
+      ['Fazer a retificação (R$ 300 de taxas)',()=>{if(!temSaldo(300))return '';M(-300,'Retificação de registro');t.retificado=true;S('fel',10);return ['Os novos documentos chegaram. Ver o seu nome certo no RG foi uma das maiores alegrias da sua vida.',G]},()=>!temSaldo(300)],
+      ['Voltar',()=>'']
+    ]);return true;
+  }
+  if(k==='idn:horm'){
+    ask('Hormonioterapia','A terapia hormonal muda o corpo ao longo de anos. Exige acompanhamento médico e exames regulares.',[
+      ['Pelo SUS (grátis, fila de cerca de um ano)',()=>{t.fila.horm=year();S('fel',2);return 'Você entrou na fila do ambulatório. Em cerca de um ano, devem te chamar.'}],
+      ['Particular (R$ 3.000 por ano)',()=>{if(!temSaldo(3000))return '';t.hormonio=year();t.custoHormonio=3000;S('fel',8);return ['Você começou a hormonioterapia. Os primeiros meses são cheios de emoção e de pequenas mudanças.',G]},()=>!temSaldo(3000)],
+      ['Voltar',()=>'']
+    ]);return true;
+  }
+  if(k==='idn:cir'){
+    const lista=PROC_TRANS[P.g==='F'?'F':'M'].filter(p=>!t.procs.includes(p.k));
+    ask('Procedimentos de afirmação de gênero','Cada procedimento tem idade mínima, tempo de acompanhamento e risco próprios. O SUS oferece parte deles, com fila de anos.',[
+      ...lista.map(p=>{
+        const m=P.age<p.idade?'a partir dos '+p.idade+' anos':(p.acomp&&(!t.acomp||year()-t.acomp<p.acomp))?'exige '+p.acomp+' ano(s) de acompanhamento':t.fila[p.k]?'na fila do SUS':'';
+        return [`${p.n} · particular ${R$(p.preco)}${p.sus?' ou SUS (fila)':''}${m?' · '+m:''}`,()=>{
+          ask(p.n,'Como você quer fazer?',[
+            ...(p.sus?[['Entrar na fila do SUS',()=>{t.fila[p.k]=year();return 'Você entrou na fila. Devem levar alguns anos para chamar.'}]]:[]),
+            [`Particular (${R$(p.preco)})`,()=>{if(!temSaldo(p.preco))return '';M(-p.preco,p.n);aplicarProc(p,'particular');return ''},()=>!temSaldo(p.preco)],
+            ['Voltar',()=>'']
+          ]);return '';
+        },!!m];
+      }),
+      ['Voltar',()=>'']
+    ]);return true;
+  }
+  return false;
+}
+
+// ---- profissionais do sexo (adultos) ----
+function contratarAcompanhante(){
+  ask('Contratar uma profissional ou um profissional do sexo','Serviço entre adultos, combinado e pago. Escolha com quem e quanto gastar. Sem camisinha, os riscos de IST são bem maiores.',[
+    ['Uma mulher',()=>{menuAcompanhante('F');return ''}],['Um homem',()=>{menuAcompanhante('M');return ''}],['Desistir',()=>'']
+  ]);return '';
+}
+function menuAcompanhante(g){
+  const faixas=[
+    {n:'Econômica',preco:150,risco:.18,golpe:.15,fel:0,d:'Rápido e sem muito charme'},
+    {n:'Padrão',preco:500,risco:.09,golpe:.06,fel:2,d:'Boa avaliação, local limpo'},
+    {n:'Luxo',preco:2000,risco:.03,golpe:.01,fel:4,d:'Discrição, exames em dia e muito charme'}
+  ];
+  ask('Escolha a faixa','Preços e riscos variam muito. Quanto mais barato, menos segurança.',[
+    ...faixas.map(f=>[`${f.n} · ${R$(f.preco)} · ${f.d}`,()=>{
+      M(-f.preco,'Profissional do sexo');
+      const n=prepararNPC({...person(g,rnd(21,45),rnd(0,3),pick(COR)),rel:rnd(30,45)},'Profissional');
+      n.origem='Contratado(a)';n.confianca=15;n.romance=rnd(10,25);n.status='Solteiro(a)';n.profissional=true;
+      sortearIstNpc(n,f.risco);
+      if(chance(f.golpe)){S('fel',-4);const v=rnd(300,1500);M(-Math.min(v,Math.max(0,P.m)),'Golpe no encontro');return ['Era golpe: você foi roubad'+o_a()+' no meio do encontro e a pessoa sumiu com o dinheiro.',B]}
+      if(P.par){S('fel',-1)}
+      momentoIntimo(n,'Encontro contratado',()=>{S('fel',f.fel);if(P.par)log('Isso é traição, e se o seu parceiro ou parceira descobrir, a relação pode acabar.',B)});return '';
+    },()=>!temSaldo(f.preco)]),
+    ['Voltar',()=>'']
+  ]);
+}
+// ---- fim da 0.15 identidade ----
+
 // Gravidez
 function gravidez(n){
   const I=P.intimo,eu=P.g==='F',par=n===P.par,nome=n.n;
@@ -3709,6 +4024,7 @@ function renderIntimo(){
   const fatos=[['Camisinhas em casa',String(I.camisinhas)],['Parceiros na vida',String(I.parceiros)],['Contatinhos',String(contatinhos)],['Contracepção',CONTRACEPCAO[I.contracepcao]||'Nenhuma'],['PrEP',I.prep?'Em uso':'Não usa'],['Vacina de HPV',I.vacinaHPV?'Tomada':'Não tomada'],['Última testagem',I.ultimaTestagem?String(I.ultimaTestagem):'Nunca fez'],...(diag.length?[['Acompanhamento',diag.join(', ')]]:[]),...I.pensoes.map(p=>['Pensão de '+p.nome.split(' ')[0],(p.tipo==='paga'?'Paga ':'Recebe ')+R$(p.valor)+' por ano'])];
   return '<h5>Vida íntima</h5>'+`<div class="facts">${fatos.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`+
     btn('int:app','Abrir o Chamego','App de paquera · 1 ponto')+
+    btn('int:acomp','Contratar um profissional do sexo','Apenas adultos · de R$ 150 a R$ 2.000 · 1 ponto')+
     btn('int:paquera','Sair para paquerar','R$ 120 · barzinho, forró ou balada · 1 ponto')+
     btn('int:posto','Pegar camisinhas no posto','Grátis · 24 unidades · 1 ponto')+
     btn('int:farmacia','Comprar camisinhas na farmácia','R$ 25 · caixa com 12')+
@@ -3720,6 +4036,7 @@ function renderIntimo(){
 function executarIntimo(k){
   const I=P.intimo;if(!I||P.age<18||bloqueioIntimo(k))return false;
   if(k==='int:app'){act(k,abrirApp);return true}
+  if(k==='int:acomp'){act(k,contratarAcompanhante);return true}
   if(k==='int:paquera'){act(k,sairPaquera);return true}
   if(k==='int:posto'){act(k,()=>{I.camisinhas+=24;return ['Pegou 24 camisinhas no posto, sem pagar nada e sem precisar mostrar documento.',G]});return true}
   if(k==='int:farmacia'){M(-25,'Camisinhas');I.camisinhas+=12;log('Comprou uma caixa com 12 camisinhas.');render();save();return true}
@@ -3871,7 +4188,12 @@ const PARTIDOS={
   mcd:{n:'Movimento do Centro Democrático',s:'MCD',ideo:'centro',cor:'#f59e0b',fundo:1.6,corrupcao:1,forca:{N:1.1,NE:1.1,CO:1.1,SE:1,S:1},d:'O famoso centrão. Muito dinheiro e muitos cargos, e as propostas indecentes aparecem toda hora.'},
   al:{n:'Aliança Liberal',s:'AL',ideo:'direita',cor:'#2563eb',fundo:1,corrupcao:.5,forca:{N:.9,NE:.8,CO:1.1,SE:1.15,S:1.15},d:'Direita liberal na economia. Forte entre empresários do Sul e do Sudeste.'},
   pop:{n:'Partido Ordem e Progresso',s:'POP',ideo:'direita',cor:'#1e3a8a',fundo:1.2,corrupcao:.6,forca:{N:1.05,NE:.8,CO:1.35,SE:1.05,S:1.25},d:'Direita conservadora. Forte no agro, nas igrejas e no Centro-Oeste.'},
-  pna:{n:'Partido Novo Amanhã',s:'PNA',ideo:'centro',cor:'#ea580c',fundo:.45,corrupcao:.1,forca:{N:.7,NE:.75,CO:.9,SE:1.2,S:1.1},d:'Renovação e ficha limpa. Quase não tem fundo eleitoral: a campanha sai do seu bolso.'}
+  pna:{n:'Partido Novo Amanhã',s:'PNA',ideo:'centro',cor:'#ea580c',fundo:.45,corrupcao:.1,forca:{N:.7,NE:.75,CO:.9,SE:1.2,S:1.1},d:'Renovação e ficha limpa. Quase não tem fundo eleitoral: a campanha sai do seu bolso.'},
+  // 0.15: os partidos mais famosos do país, do extremo da esquerda ao extremo da direita
+  psol:{n:'Partido Socialismo e Liberdade',s:'PSOL',ideo:'esquerda',espectro:'Esquerda radical',cor:'#facc15',fundo:.55,corrupcao:.1,forca:{N:.8,NE:.8,CO:.7,SE:1.25,S:.9},d:'Esquerda radical. Militância jovem, pautas de direitos e minorias, pouco dinheiro e muito barulho nas redes.'},
+  pt:{n:'Partido dos Trabalhadores',s:'PT',ideo:'esquerda',espectro:'Esquerda',cor:'#dc2626',fundo:1.3,corrupcao:.55,forca:{N:1.05,NE:1.5,CO:.7,SE:.95,S:.8},d:'Esquerda. Base sindical, programas sociais e força enorme no Nordeste. Rejeição alta no agro e no Sul.'},
+  pdt:{n:'Partido Democrático Trabalhista',s:'PDT',ideo:'centro',espectro:'Centro-esquerda',cor:'#ea1d2c',fundo:.85,corrupcao:.4,forca:{N:.9,NE:1.1,CO:.9,SE:.95,S:1.2},d:'Trabalhismo e educação. Tradição no Sul e no Rio de Janeiro e uma bandeira histórica: escola em tempo integral.'},
+  pl:{n:'Partido Liberal',s:'PL',ideo:'direita',espectro:'Direita radical',cor:'#1d4ed8',fundo:1.5,corrupcao:.6,forca:{N:1.1,NE:.6,CO:1.5,SE:1.15,S:1.35},d:'Direita radical e conservadora. Forte no agro, nas igrejas e entre as forças de segurança, com muito fundo eleitoral.'}
 };
 const CARGOS_POL={
   vereador:{n:['Vereador','Vereadora'],nivel:1,idade:18,tipo:'municipal',sal:15000,anos:4,exec:false,dif:41,custo:[6000,35000,150000],ico:'🏘️'},
@@ -5984,6 +6306,7 @@ function ageUp(){
   anoFarda();
   anoArmas();
   anoDoencas();if(!P.vivo)return;
+  anoIdentidade();
   if(P.age>45)S('sau',-rnd(0,2));
   if(P.age>70)S('sau',-rnd(1,5));
   recuperacaoNatural();
@@ -6120,11 +6443,49 @@ function finalizarRelatorio(){
   r.pendente=false;
   log('Resumo da virada: '+Object.entries(r.deltas).map(([k,d])=>nomes[k]+' '+(d>=0?'+':'')+d).join(' · ')+'.');
 }
+// 0.15: a morte explica o que aconteceu e por que (doença sem tratamento, violência, acidente, desgaste da idade...).
+function explicarMorte(c){
+  c=String(c||'').replace(/\.$/,'')||'problemas de saúde';
+  const f=P.flags||{},idade=P.age,L=P.doencas||[],cr=L.filter(d=>DOENCAS[d.id]?.cron);
+  const semTrat=cr.filter(d=>!d.tratada),comTrat=cr.filter(d=>d.tratada);
+  const nome=d=>DOENCAS[d.id].n.toLowerCase();
+  const fatores=[];
+  const sedentario=(P.condicionamento??50)<30;
+  if(sedentario)fatores.push('anos de sedentarismo e pouco condicionamento físico');
+  if(P.s.fel<35)fatores.push('uma tristeza que se arrastou por muito tempo e minou o corpo');
+  if(P.m<2000&&P.age>=18)fatores.push('a falta de dinheiro para cuidar da saúde');
+  if(!temPlano()&&idade>=40)fatores.push('a ausência de plano de saúde e as longas filas do SUS');
+  const lista=fatores.length?` Pesaram também ${fatores.slice(0,3).join(', ')}.`:'';
+  let porque;
+  if(/confronto|ferimento|tiro|baleado|atingid|disparo|facada|esfaque|opera[cç][aã]o|ocorr[eê]ncia|combat|luta/i.test(c)){
+    if(P.crime?.faccao&&!P.crime.saiu)porque=`A vida no crime cobrou o preço: ${P.crime.calor>=60?'o calor da polícia e dos rivais estava no limite':'a rotina de risco e as dívidas de guerra'} e, num momento de descuido, a violência chegou até você.`;
+    else if(P.farda?.corp)porque=`Você morreu em serviço, cumprindo a missão que escolheu. O risco da farda é real, e dessa vez ele venceu.`;
+    else porque=`Foi um episódio de violência: ${f.briga?'uma briga que saiu do controle':'você estava no lugar errado, na hora errada'}. A saúde não aguentou os ferimentos.`;
+  }else if(/acidente|tr[aâ]nsito|atropel|colis/i.test(c)){
+    const veic=(P.ativos?.moto||P.bens?.moto)?'de moto':(P.ativos?.carro||P.bens?.carro)?'de carro':'a pé, atravessando a rua';
+    porque=`Você estava ${veic} quando o acidente aconteceu. ${idade>=55?'Os reflexos já não eram os mesmos e o corpo não resistiu ao impacto.':'Foi tudo muito rápido: um instante de distração, um motorista apressado, e a vida acabou aos '+idade+' anos.'}`;
+  }else if(/complica|c[aâ]ncer|aids|hiv|diabet|hipert|infarto|avc/i.test(c)){
+    if(semTrat.length)porque=`A doença avançou sem tratamento. ${semTrat.some(d=>!d.diag)?'Os sintomas foram adiados, o diagnóstico nunca saiu a tempo':'Você sabia do problema, mas o tratamento ficou para depois'}, e ${nome(semTrat[0])} cobrou a conta.${lista}`;
+    else if(comTrat.length)porque=`Mesmo com o tratamento em dia, ${nome(comTrat[0])} foi mais forte. Às vezes a medicina faz tudo certo e o corpo não responde.${lista}`;
+    else porque=`Uma doença grave surgiu e evoluiu rápido demais para qualquer tratamento fazer efeito.${lista}`;
+  }else if(/natura|idade|velhice|sono/i.test(c)){
+    porque=`Aos ${idade} anos, o corpo simplesmente chegou ao limite. ${pick(['O coração parou durante o sono, em paz.','Foi uma gripe mal curada que virou pneumonia, e a saúde já frágil não reagiu.','Depois de uma queda em casa e da internação que veio depois, o organismo não se recuperou.','Foi sem sofrimento: você foi dormir e não acordou.'])}`;
+  }else if(/aids|hiv/i.test(c)){
+    porque='O vírus avançou sem tratamento. Hoje existe medicação gratuita pelo SUS que mudaria o final, mas o diagnóstico chegou tarde demais.';
+  }else{
+    // saúde zerada sem uma causa específica: explica pelo que o corpo acumulou
+    const base=idade>=70?`Aos ${idade} anos, décadas de desgaste cobraram a conta.`:idade>=45?`Aos ${idade} anos, o corpo foi acumulando problemas que nunca foram tratados a fundo.`:`Aos ${idade} anos, a saúde foi ladeira abaixo e ninguém viu a tempo.`;
+    const doen=cr.length?` ${nome(cr[0]).replace(/^./,x=>x.toUpperCase())} ${cr[0].tratada?'estava sob controle, mas pesou':'nunca foi bem tratada'}.`:'';
+    porque=base+doen+(lista||' Faltou consulta de rotina, exame preventivo e um pouco de cuidado.');
+  }
+  return {causa:c,porque};
+}
 function die(c){
   Q.length=0;open=false;
   P.vivo=false;P.episodio=null;const tot=reais(patrimonio());
-  log(`Você faleceu aos ${P.age} anos, de ${c}.`,B);
-  const ob=`${P.nome} (${ANO0}–${year()})\nNasceu ${P.cid.startsWith('interior')?'no ':'em '}${P.cid}, ${R().nome}, numa família de classe ${CLS[P.cls].n.toLowerCase()}.\n\nEscolaridade: ${ED[P.ed]}${P.cur?' em '+P.cur:''}\nÚltima ocupação: ${P.apos?'aposentad'+o_a():P.job?P.job.n:'nenhuma'}\nFilhos: ${P.fil.length}\nPatrimônio deixado: ${R$(tot)}\nFelicidade no fim da vida: ${P.s.fel}%${P.flags.boi?`\nTorcia para o boi ${P.flags.boi}.`:''}${P.flags.pet?`\nNunca esqueceu ${P.flags.pet}.`:''}`;
+  const mor=explicarMorte(c);P.morte={idade:P.age,ano:year(),causa:mor.causa,porque:mor.porque};
+  log(`Você faleceu aos ${P.age} anos, de ${mor.causa}. ${mor.porque}`,B);
+  const ob=`${P.nome} (${ANO0}–${year()})\nCausa da morte: ${mor.causa}.\n${mor.porque}\n\nNasceu ${P.cid.startsWith('interior')?'no ':'em '}${P.cid}, ${R().nome}, numa família de classe ${CLS[P.cls].n.toLowerCase()}.\n\nEscolaridade: ${ED[P.ed]}${P.cur?' em '+P.cur:''}\nÚltima ocupação: ${P.apos?'aposentad'+o_a():P.job?P.job.n:'nenhuma'}\nFilhos: ${P.fil.length}\nPatrimônio deixado: ${R$(tot)}\nFelicidade no fim da vida: ${P.s.fel}%${P.flags.boi?`\nTorcia para o boi ${P.flags.boi}.`:''}${P.flags.pet?`\nNunca esqueceu ${P.flags.pet}.`:''}`;
   ask('Fim da vida',ob,[['Começar uma nova vida',()=>{toStart();return''}],['Ver o diário desta vida',()=>'']]);
   render();save();
 }
@@ -6371,13 +6732,50 @@ function candidatar(j){
   ]);
   return '';
 }
+// 0.15: com centenas de vagas, a busca começa por um filtro de área. Cada vaga tem uma área (cat) ou cai numa pela palavra do nome.
+const CAT_VAGA={saude:'🩺 Saúde',tec:'💻 Tecnologia',obra:'🧱 Construção e ofícios',comercio:'🛍️ Comércio e atendimento',alim:'🍽️ Alimentação',edu:'📚 Educação',fin:'⚖️ Finanças, direito e gestão',transp:'🚚 Transporte e logística',campo:'🌾 Campo e natureza',arte:'🎭 Arte, mídia e esporte',seg:'🛡️ Segurança',ind:'🏭 Indústria e engenharia',serv:'🧹 Serviços gerais'};
+function categoriaVaga(j){
+  if(j.cat)return j.cat;
+  const n=j.n;
+  if(/enferm|m[eé]dic|dentista|psic[oó]log|fisioter|nutricion|farmac|veterin[aá]r|t[eé]cnic[oa]\(a\) de enferm/i.test(n))return 'saude';
+  if(/software|desenvolvedor|programador|dados|sistemas|inform[aá]tica|social media|editor\(a\) de v[ií]deo|computa/i.test(n))return 'tec';
+  if(/pedreiro|eletricista|mec[aâ]nic|ajudante de obra|operador\(a\) de m[aá]quinas|eletrot[eé]cnic|costureir/i.test(n))return 'obra';
+  if(/cozinheir|gar[cç]om|padeir|barista|chef|restaurante/i.test(n))return 'alim';
+  if(/professor|pedagog|educa[cç][aã]o/i.test(n))return 'edu';
+  if(/advogad|ju[ií]z|promotor|contad|econom|financeir|cont[aá]bil|analista|banco|servidor|administrativ|publicit/i.test(n))return 'fin';
+  if(/entregador|motorista|log[ií]stic|frentista/i.test(n))return 'transp';
+  if(/pescador|pe[aã]o|vin[ií]cola|agr[oô]nom|ecoturismo|bi[oó]log|qu[ií]mic/i.test(n))return 'campo';
+  if(/artista|jornalis|curador|ilustrador|designer|guia de turismo/i.test(n))return 'arte';
+  if(/seguran/i.test(n))return 'seg';
+  if(/engenheir|arquitet/i.test(n))return 'ind';
+  return 'comercio';
+}
 function vagas(){
   const catalogo=vagasCatalogo().filter(j=>!j.r||j.r.includes(P.reg));
-  const opcoes=catalogo.map(j=>{
-    const motivo=requisitoVaga(j)||bloqueioTempo('vaga:'+j.id),v=vagaComMemoria(j),minha=!!P.cur&&j.cur===P.cur;
-    return [`${minha?'⭐ ':''}${tituloCargo({...v,base:j.n},v.nivel||1)} · ${R$(v.sal)}/mês${minha?' · sua formação':''}${motivo?' · '+motivo:' · Candidatar-se'}`,()=>candidatar(j),!!motivo,(motivo?0:2)+(minha?1:0)];
-  }).sort((a,b)=>b[3]-a[3]).map(o=>o.slice(0,3));
-  ask('Vagas abertas',`Escolaridade: ${ED[P.ed]}${P.cur?' · formação em '+P.cur+' (vagas da sua área vêm primeiro, com ⭐)':''}. Habilidades: ${Object.entries(TRILHAS).map(([k,n])=>n+' '+P.habilidades[k]+'%').join(' · ')}.`,[...opcoes,['Voltar',()=>'']]);
+  const cont={},livres={};
+  for(const j of catalogo){const c=categoriaVaga(j);cont[c]=(cont[c]||0)+1;if(!requisitoVaga(j))livres[c]=(livres[c]||0)+1}
+  const total=Object.values(livres).reduce((s,n)=>s+n,0),minhas=P.cur?catalogo.filter(j=>j.cur===P.cur).length:0;
+  const cab=`Escolaridade: ${ED[P.ed]}${P.cur?' · formação em '+P.cur:''}. Habilidades: ${Object.entries(TRILHAS).map(([k,n])=>n+' '+P.habilidades[k]+'%').join(' · ')}.\n\nHá ${catalogo.length} vagas na sua região e você já pode disputar ${total}. Escolha uma área:`;
+  ask('Vagas abertas',cab,[
+    [`🔎 Tudo o que posso disputar agora (${total})`,()=>{listarVagas('todas',false);return ''}],
+    ...(minhas?[[`⭐ Da minha formação (${minhas})`,()=>{listarVagas('formacao',true);return ''}]]:[]),
+    ...Object.entries(CAT_VAGA).filter(([k])=>cont[k]).map(([k,nome])=>[`${nome} (${livres[k]||0} de ${cont[k]})`,()=>{listarVagas(k,false);return ''}]),
+    ['Voltar',()=>'']
+  ]);
+}
+function listarVagas(cat,todas){
+  const catalogo=vagasCatalogo().filter(j=>(!j.r||j.r.includes(P.reg))&&(cat==='todas'||(cat==='formacao'?!!P.cur&&j.cur===P.cur:categoriaVaga(j)===cat)));
+  const itens=catalogo.map(j=>{
+    const req=requisitoVaga(j),motivo=req||bloqueioTempo('vaga:'+j.id),v=vagaComMemoria(j),minha=!!P.cur&&j.cur===P.cur;
+    return {j,v,req,motivo,minha,peso:(motivo?0:2)+(minha?1:0)};
+  }).sort((a,b)=>b.peso-a.peso||b.v.sal-a.v.sal);
+  const mostrar=itens.filter(x=>todas||!x.req),escondidas=itens.length-mostrar.length;
+  const nome=cat==='todas'?'Tudo o que posso disputar':cat==='formacao'?'Da minha formação':CAT_VAGA[cat];
+  const op=mostrar.slice(0,40).map(x=>[`${x.minha?'⭐ ':''}${tituloCargo({...x.v,base:x.j.n},x.v.nivel||1)} · ${R$(x.v.sal)}/mês${x.motivo?' · '+x.motivo:' · Candidatar-se'}`,()=>candidatar(x.j),!!x.motivo]);
+  if(mostrar.length>40)op.push([`(mais ${mostrar.length-40} vagas: afunile por outra área)`,()=>{vagas();return ''},true]);
+  if(escondidas>0)op.push([`Ver também as ${escondidas} que exigem mais de você`,()=>{listarVagas(cat,true);return ''}]);
+  op.push(['Mudar de área',()=>{vagas();return ''}],['Voltar',()=>'']);
+  ask('Vagas · '+nome,mostrar.length?`${mostrar.length} vaga(s). As que dão para disputar agora aparecem primeiro.`:'Nenhuma vaga dessa área está ao seu alcance agora. Estude, ganhe experiência ou escolha outra área.',op);
 }
 // Ações sociais: abrir menus é grátis; confirmar uma ação gasta tempo.
 function chaveRelacao(x,j){return 'rel:'+x.p.id+':'+x.b[j][2]}
@@ -6388,7 +6786,7 @@ function escolherContato(tipo){
   const origem=tipo==='escola'?'Escola':tipo==='trabalho'?'Trabalho':tipo==='amor'?'Encontro':'Vizinhança';
   if(!P.oportunidades[chave]){
     P.oportunidades[chave]=Array.from({length:3},()=>{
-      const g=pick(['M','F']);
+      const g=tipo==='amor'?generoInteresse():pick(['M','F']);
       let min=Math.max(5,P.age-3),max=Math.min(110,P.age+5);
       if(tipo==='amor'){min=P.age<18?15:Math.max(18,P.age-8);max=P.age<18?17:Math.min(110,P.age+8)}
       else if(P.age<18)max=Math.min(17,max);else min=Math.max(18,min);
@@ -6673,6 +7071,11 @@ function render(){
 }
 const ICO_ACAO=[
   [/\barma\b|armas|estande|mercado negro/i,'🔫'],
+  // 0.15: bens têm emoji próprio (antes carro e moto caíam no ícone da casa)
+  [/\bmotos?\b|motocicleta|biz\b|scooter/i,'🏍️'],[/caminh[aã]o|picape|pick-?up/i,'🛻'],[/\bcarros?\b|autom[oó]vel|ve[ií]culo|financiar o carro|habilita[cç][aã]o|autoescola/i,'🚗'],
+  [/bicicleta|\bbike\b/i,'🚲'],[/barco|lancha|iate|veleiro/i,'🛥️'],[/avi[aã]o|jatinho|helic[oó]ptero/i,'🛩️'],
+  [/apartamento|kitnet|conjugado|condom[ií]nio/i,'🏢'],[/\balug(ar|uel|ue)\b|quitinete|república/i,'🔑'],[/terreno|lote\b|ch[aá]cara|s[ií]tio|fazenda/i,'🏞️'],
+  [/mans[aã]o|cobertura|casa de luxo|im[oó]vel de alto/i,'🏰'],[/reform(ar|a) (a )?casa|obra|pedreiro|construir/i,'🧱'],[/\bcasa (pr[oó]pria|nova|popular)|comprar (uma )?casa|casinha/i,'🏡'],
   [/presente/i,'🎁'],[/elogi/i,'😘'],[/conversar|desabaf|conselho/i,'💬'],[/discut|brigar|confront|combate|lutar/i,'🥊'],
   [/desculp/i,'🤝'],[/insult/i,'🤬'],[/passar tempo|encontrar o amigo|conviv/i,'🕰️'],[/pedir dinheiro|ajudar financ|empr[eé]stimo/i,'💸'],
   [/flert|namoro|reatar|casament|noiv|rom[aâ]nc|\bamor\b|conhecer algu[eé]m/i,'❤️'],[/cama|noite juntos|picante|lance|motel/i,'🔥'],
@@ -6685,7 +7088,7 @@ const ICO_ACAO=[
   [/pol[ií]tic|elei|candidat|vereador|prefeit|deputad|partido|campanha/i,'🏛️'],[/militar|ex[eé]rcito|pol[ií]cia|fardad|concurso|quartel/i,'🎖️'],
   [/crime|assalto|furto|tr[aá]fic|fac[cç]|pris[aã]o|advog|justi/i,'⚖️'],
   [/emprego|trabalh|carreira|promo|vaga|sal[aá]rio|neg[oó]cio|empres|curr[ií]culo/i,'💼'],
-  [/computador|notebook|celular|eletr[oô]nic/i,'💻'],[/casa|im[oó]vel|alug|morad|apartamento|terreno/i,'🏠'],[/carro|moto|ve[ií]culo|habilita/i,'🚗'],
+  [/computador|notebook|celular|eletr[oô]nic/i,'💻'],[/\bcasa\b(?!ment)|im[oó]vel|morad|moradia/i,'🏠'],
   [/invest|poupan|banco|financ|d[ií]vida|patrim|dinheiro|caixa|pagar/i,'💰'],[/luxo|iate|joia|avi[aã]o|mans/i,'💎'],[/pet|cachorro|animal|gato/i,'🐶']
 ];
 const ICO_ABA={c:'💼',p:'🏠',a:'✨',r:'💬',s:'📱',f:'🙂'};
@@ -6773,7 +7176,7 @@ function renderRelacoes(){
   const fila=P.planoFamilia?`<div class="facts"><div><span>Plano familiar</span><b>${esc(P.planoFamilia.tipo)} · ${P.planoFamilia.ano}</b></div></div>`:'';
   return `<div class="relsummary"><div><b>${todos.filter(x=>x.p.vivo).length}</b><small>Pessoas</small></div><div><b>${P.amigos.filter(n=>n.vivo).length}</b><small>Amizades</small></div><div><b>${P.fil.length}</b><small>Filhos</small></div></div>`+
     grupo('Família',r.fam.filter(x=>x.p.vivo||x.p.ausente))+
-    '<h5>Vida amorosa</h5>'+(r.par.length?mini(r.par[0]):r.can?procurar('amor','Conhecer alguém','Escolher entre pessoas novas'):'<p class="relmuted">O romance começa aos 15 anos.</p>')+fila+(estaPreso()?'':renderIntimo())+
+    '<h5>Vida amorosa</h5>'+(r.par.length?mini(r.par[0]):r.can?procurar('amor','Conhecer alguém','Escolher entre pessoas novas'):'<p class="relmuted">O romance começa aos 15 anos.</p>')+fila+(estaPreso()?'':renderIntimo())+(estaPreso()?'':renderIdentidade())+
     grupo('Filhos e netos',vivos(r.fil))+
     grupo('Pessoas que você conheceu',vivos(r.conhecidos))+
     '<h5>Amizades</h5>'+vivos(r.amigos).map(mini).join('')+(P.age>=5?procurar('amigo','Conhecer novas pessoas','Vizinhança e vida social'):'')+
@@ -6850,6 +7253,7 @@ function executarAcao(k){
   if(k.startsWith('crime:'))return executarCrime(k);
   if(k.startsWith('farda:'))return executarFarda(k);
   if(k.startsWith('int:'))return executarIntimo(k);
+  if(k.startsWith('idn:'))return executarIdentidade(k);
   if(k==='rel-voltar'){relPerfil=null;renderSheet(true);return true}
   if(k==='escola'&&P.age>=5&&(P.sch||P.fac)){escolherContato(k);save();return true}
   if(k==='trabalho'&&P.job){escolherContato(k);save();return true}
@@ -6885,7 +7289,7 @@ addEventListener('keydown',e=>{const pop=$('resultPop');if(e.key==='Escape'&&pop
 
 // ---------- salvar ----------
 function save(){try{if(P)localStorage.setItem('vida-br',JSON.stringify(P))}catch(e){}}
-function toStart(){P=null;ultimaVista=null;ultimoLog='';closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');C.nome='';preview()}
+function toStart(){P=null;ultimaVista=null;ultimoLog='';closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');sortearNascimento();preview()}
 $('newb').onclick=()=>{if(open||!P)return;ask('Começar uma nova vida','A vida atual será substituída. Quer continuar?',[
   ['Continuar jogando',()=>''],['Começar nova vida',()=>{Q.length=0;toStart();return''}]
 ])};
@@ -6920,7 +7324,7 @@ function migrate(p){
   if(!p.escola){p.escola=novaEscola();if(p.sch){p.escola.nivel=p.age>=15?'medio':'fund';p.escola.serie=p.age>=15?Math.max(1,p.age-14):Math.max(1,p.age-5)}else if(p.age>=4&&p.age<6)p.escola.nivel='pre'}
   if(p.fac&&p.fac.sem===undefined)Object.assign(p.fac,{sem:p.fac.y*2,periodo:p.fac.y*2,cr:Math.max(5,Math.min(9,(p.fac.resultado||60)/10)),notas:[],atrasos:0,estagio:false,ic:false});
   p.doencas??=[];p.historicoDoencas??=[];p.armas??={legal:0,ilegal:0,treino:0};p.carreiras??={};if(p.job&&!p.job.pol&&!p.job.farda)lembrarCarreira(p.job,p);
-  p.social??=novoSocial();for(const [k,v] of Object.entries({equipe:{},produtos:[],metas:[],hist:[],colabs:0,freq:{ano:0,n:0}}))p.social[k]??=v;p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.crime??=novoCrime();p.farda??=novaFarda();p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;
+  p.social??=novoSocial();for(const [k,v] of Object.entries({equipe:{},produtos:[],metas:[],hist:[],colabs:0,freq:{ano:0,n:0}}))p.social[k]??=v;p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.crime??=novoCrime();p.farda??=novaFarda();p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;p.sexual??=novaSexualidade();p.trans??=novaIdentidade();
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};

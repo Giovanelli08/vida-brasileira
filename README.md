@@ -1,8 +1,19 @@
 # Vida Brasileira
 
-Simulador de vida focado no Brasil. Você escolhe região, estado, classe social, cor ou raça e a aparência do personagem, e vive ano a ano: escola, ENEM com cotas, faculdade, trabalho, concurso, amor, filhos e aposentadoria pelo INSS, com eventos da cultura de cada região.
+Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a aparência do personagem (o Brasil sorteia o estado e a família em que você nasce), e vive ano a ano: escola, ENEM com cotas, faculdade, trabalho, concurso, amor, filhos e aposentadoria pelo INSS, com eventos da cultura de cada região.
 
 No ar em: https://vida-brasileira-alpha.vercel.app
+
+## Versão 0.15 — Nascimento sorteado, filtro de vagas e identidade
+
+- **Criação de personagem:** não dá mais para escolher região, estado nem classe social. O lugar e a família são sorteados com peso pela população real (Sudeste, Nordeste e classe baixa e média saem mais). Em troca, há botão de sortear aparência e detalhes (óculos, sardas, brinco, piercing e tatuagem).
+- **Partidos:** PSOL (esquerda radical), PT (esquerda), PDT (centro-esquerda) e PL (direita radical) entram ao lado dos partidos fictícios.
+- **Emojis:** carro, moto, caminhão, apartamento, terreno, mansão e casa própria têm ícones próprios, e não aparecem mais com o emoji de casa.
+- **Mortes explicadas:** o obituário e o diário dizem a causa e o porquê (doença sem tratamento, falta de plano, tristeza prolongada, sedentarismo, violência, trânsito, velhice).
+- **Quase 100 profissões novas e filtro de vagas:** a tela de vagas agora começa por área (saúde, tecnologia, construção, comércio, alimentação, educação, finanças e gestão, transporte, campo, arte e esporte, segurança, indústria, serviços gerais), com contagem do que você já pode disputar, atalho para a sua formação e opção de ver as vagas que exigem mais.
+- **Orientação sexual e identidade de gênero:** todo mundo nasce heterossexual e cisgênero. Ao longo da vida há uma chance pequena de se descobrir gay, lésbica, bissexual ou trans. É possível assumir ou reprimir: reprimir protege no começo, mas cobra tristeza e saúde todo ano. Quem aparece nos apps e encontros respeita a orientação. Há eventos de preconceito, com denúncia, apoio ou revide.
+- **Transição de gênero:** nome social, acompanhamento psicológico (SUS com fila ou particular), hormonioterapia, retificação de nome no cartório (sem exigir cirurgia, como desde 2018) e procedimentos de afirmação, com idade mínima, custo, fila do SUS e risco.
+- **Profissionais do sexo (só adultos):** três faixas de preço, com risco de IST e de golpe maior nas mais baratas.
 
 ## Versão 0.12 — HUD em coluna, inspirada em simuladores de vida
 
