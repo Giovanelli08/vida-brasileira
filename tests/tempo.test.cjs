@@ -33,7 +33,8 @@ function jogo(saved) {
       adquirirBem,venderBem,patrimonio,atualizarBens,criarDivida,M,ganho,ofertaPromocao,
       oferecerPromocao,vagasCatalogo,requisitoVaga,entrevistar,prepararNPC,matricular,ageUp,PAT,previsao,
       born,configurar:c=>Object.assign(C,c),openSheet,closeSheet,RELS,renderRelacoes,anoSocial,idadeRomantica,escolherContato,listaRelacoes,eventoSocialAnual,EVENTOS_NORDESTE,elegivelNordeste,escolherNordeste,enfileirarNordeste,processarEleicao,modificadorFesta,pesoEventoNordeste,multiplicarEfeitoNordeste,aplicarDesfechoNordeste,alvoNordeste,
-      CENAS_VIDA,RELATOS_VIDA,pickEvents,disponivelVida,render,renderDiary};
+      CENAS_VIDA,RELATOS_VIDA,pickEvents,disponivelVida,render,renderDiary,
+      MOV_COMBATE,statsMov,ACTS,iniciarCombate,estaPreso,recolherPrisao,anoPrisao};
   }`);
   const math = Object.create(Math);
   math.random = () => 0.5;
@@ -608,3 +609,75 @@ test('todas as 105 fichas podem entrar na fila e seus três desfechos são execu
   }
 });
 
+
+test('Combate: quatro ações diferentes, taxas limitadas e treino disponível a adultos',()=>{
+  const j=jogo(),p=j.personagem();
+  assert.equal(j.MOV_COMBATE.length,4);
+  assert.equal(new Set(j.MOV_COMBATE.map(m=>m.acerto)).size,4);
+  for(const m of j.MOV_COMBATE){const x=j.statsMov(m);assert.ok(x.acerto>=12&&x.acerto<=95);assert.ok(x.min<x.max&&x.crit>0)}
+  assert.equal(j.executarAcao('combate-treino'),true);assert.equal(p.combate.treino,4);
+  p.age=17;assert.equal(j.ACTS().some(a=>a.k==='combate-treino'),false);
+});
+test('Combate: confronto contextual, retirada sem dano e restrição a adultos',()=>{
+  const j=jogo(),p=j.personagem(),n=pessoa(j,{a:24,rel:25,conflito:true});
+  p.colegas.push(n);
+  const x=j.RELS().colegas[0],idx=x.b.findIndex(b=>b[2]==='combate');
+  assert.ok(idx>=0);assert.equal(j.executarRelacao(n.id,idx),true);
+  j.responder(1);assert.match(j.Q[0].t,/Confronto/);
+  assert.equal(j.Q[0].ch.length,6);
+  assert.match(j.Q[0].ch[0][0],/% acerto.*dano.*crítico/);
+  j.responder(5);assert.equal(j.Q.length,0);
+  assert.equal(p.combate.encerrados,1);assert.equal(p.s.sau,100);
+  n.a=17;assert.equal(j.RELS().colegas[0].b.some(b=>b[2]==='combate'),false);
+});
+test('Combate: crítico fatal pode ser seguido de prisão simulada',()=>{
+  const j=jogo(),p=j.personagem(),n=pessoa(j,{a:24,rel:25,conflito:true,saude:1});
+  p.colegas.push(n);p.seed=1972;
+  // Deterministic searches avoid assumptions about RNG values.
+  let fatal=false;
+  for(let seed=1;seed<=20000&&!fatal;seed++){
+    const k=jogo(),q=k.personagem(),r=pessoa(k,{a:24,rel:25,conflito:true,saude:1});
+    q.colegas.push(r);q.seed=seed;
+    k.iniciarCombate(r,false);k.responder(2);
+    if(q.combate.fatais){assert.equal(r.vivo,false);assert.ok(k.estaPreso());assert.ok(q.prisao.restantes>=6);fatal=true}
+  }
+  assert.ok(fatal);
+});
+test('Prisão: interrompe emprego, bloqueia ações externas e libera ao cumprir pena',()=>{
+  const j=jogo(),p=j.personagem();
+  j.assumirCargo({n:'Teste',sal:1000,trilha:'atendimento'});
+  j.recolherPrisao(2,'Teste');
+  assert.equal(p.job,null);assert.equal(j.estaPreso(),true);
+  assert.equal(j.executarAcao('academia'),false);
+  assert.equal(j.executarAcao('emp'),false);
+  assert.equal(j.ACTS().every(a=>a.k.startsWith('prisao:')),true);
+  assert.equal(j.executarAcao('prisao:estudo'),true);
+  assert.ok(p.prisao.disciplina>55);
+  j.anoPrisao();assert.equal(p.prisao.restantes,1);assert.match(j.Q[0].t,/Prisão/);
+  j.responder(0);while(j.Q.length)j.responder(0);
+  j.anoPrisao();assert.equal(j.estaPreso(),false);assert.equal(p.prisao.cumpridos,2);
+  assert.ok(j.ACTS().some(a=>a.k==='acad'));
+});
+test('Prisão: minijogo de símbolos permite êxito e falha com efeitos distintos',()=>{
+  for(const sucesso of [true,false]){
+    const j=jogo(),p=j.personagem();
+    j.recolherPrisao(3,'Teste');j.executarAcao('prisao:fuga');
+    for(let i=0;i<3;i++){
+      const q=j.Q[0],linha=q.x.split('\n\n')[1],simbolos=[...linha].filter(c=>'●▲■◆'.includes(c));
+      const correto=q.x.startsWith('Complete')?simbolos[0]:simbolos.find(c=>simbolos.filter(x=>x===c).length===1);
+      const idx=q.ch.findIndex(c=>c[0]===correto);
+      assert.ok(idx>=0);j.responder(sucesso?idx:(idx+1)%4);
+    }
+    assert.equal(p.prisao.foragido,sucesso);assert.equal(p.prisao.fugas,sucesso?1:0);
+    assert.equal(p.prisao.restantes,sucesso?3:4);
+    assert.equal(j.estaPreso(),!sucesso);
+    assert.equal(j.Q.length,0);
+  }
+});
+test('Prisão: estado persiste pela migração e eventos não são os da vida externa',()=>{
+  const j=jogo(),p=j.personagem();
+  j.recolherPrisao(3,'Teste');j.salvar();
+  const k=jogo();k.carregar(JSON.parse(j.salvo()));assert.equal(k.estaPreso(),true);
+  assert.equal(k.personagem().prisao.restantes,3);
+  assert.equal(k.pickEvents(),1);assert.match(k.Q[0].t,/Prisão/);
+});
