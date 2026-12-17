@@ -34,7 +34,8 @@ function jogo(saved) {
       oferecerPromocao,vagasCatalogo,requisitoVaga,entrevistar,prepararNPC,matricular,ageUp,PAT,previsao,
       born,configurar:c=>Object.assign(C,c),openSheet,closeSheet,RELS,renderRelacoes,anoSocial,idadeRomantica,escolherContato,listaRelacoes,eventoSocialAnual,EVENTOS_NORDESTE,elegivelNordeste,escolherNordeste,enfileirarNordeste,processarEleicao,modificadorFesta,pesoEventoNordeste,multiplicarEfeitoNordeste,aplicarDesfechoNordeste,alvoNordeste,
       CENAS_VIDA,RELATOS_VIDA,pickEvents,disponivelVida,render,renderDiary,
-      MOV_COMBATE,statsMov,ACTS,iniciarCombate,estaPreso,recolherPrisao,anoPrisao};
+      MOV_COMBATE,statsMov,ACTS,iniciarCombate,estaPreso,recolherPrisao,anoPrisao,
+      CARR,GRUPOS_FICCAO,CARGOS_FICCAO,crimeAtivo,cargoCrime,entrarCrime,promocaoCrime,eventoCrime,proximoCargo};
   }`);
   const math = Object.create(Math);
   math.random = () => 0.5;
@@ -680,4 +681,62 @@ test('Prisão: estado persiste pela migração e eventos não são os da vida ex
   const k=jogo();k.carregar(JSON.parse(j.salvo()));assert.equal(k.estaPreso(),true);
   assert.equal(k.personagem().prisao.restantes,3);
   assert.equal(k.pickEvents(),1);assert.match(k.Q[0].t,/Prisão/);
+});
+
+test('Carreira: vagas ampliadas, trilhas específicas e promoção exige critérios e aceite',()=>{
+  const j=jogo(),p=j.personagem();
+  const vagas=j.vagasCatalogo();assert.ok(vagas.length>=40);
+  assert.ok(vagas.some(v=>v.n==='Analista de suporte de TI'));
+  j.assumirCargo({n:'Programador(a) júnior',sal:3200,trilha:'software'});
+  assert.equal(j.proximoCargo(p.job),'Programador(a) pleno');
+  assert.match(j.ofertaPromocao(),/2 anos/);
+  p.experiencia.software=730;p.desempenho=75;p.habilidades.software=45;
+  j.oferecerPromocao();assert.equal(p.job.nivel,1);j.responder(0);
+  assert.equal(p.job.n,'Programador(a) pleno');assert.equal(p.job.nivel,2);
+  assert.equal(j.proximoCargo(p.job),'Programador(a) sênior');
+  assert.match(j.ofertaPromocao(),/neste ano/);
+});
+test('Crime: apenas maiores de idade, catálogo fictício e confirmação sem entrada automática',()=>{
+  const j=jogo(),p=j.personagem();
+  p.age=17;assert.equal(j.CARR().some(a=>a.k==='crime:entrar'),false);
+  p.age=21;assert.equal(j.CARR().some(a=>a.k==='crime:entrar'),true);
+  j.executarAcao('crime:entrar');
+  assert.ok(j.Q[0].ch.some(c=>c[0].includes('Grupo miliciano fictício')));
+  j.responder(0);assert.equal(j.crimeAtivo(),false);
+  j.responder(1);assert.equal(j.crimeAtivo(),true);assert.equal(j.cargoCrime(),'Aviãozinho');
+  assert.equal(p.crime.entradas,1);assert.equal(j.CARR().some(a=>a.k==='emp'),false);
+});
+test('Crime: progressão ficcional tem seis posições, aceitação e limite de uma proposta anual',()=>{
+  const j=jogo(),p=j.personagem();j.entrarCrime('ponte');j.responder(1);
+  assert.equal(j.CARGOS_FICCAO.length,6);
+  for(let i=0;i<5;i++){
+    assert.equal(j.promocaoCrime(),true);assert.equal(p.crime.nivel,i);
+    j.responder(0);assert.equal(p.crime.nivel,i+1);
+    assert.equal(j.promocaoCrime(),false);p.age++;
+  }
+  assert.equal(j.cargoCrime(),'Chefe do grupo');assert.equal(j.promocaoCrime(),false);
+});
+test('Crime: prisão interrompe o arco, conserva histórico e reintegração fica disponível após saída',()=>{
+  const j=jogo(),p=j.personagem();j.assumirCargo({n:'Teste',sal:1000,trilha:'atendimento'});
+  j.entrarCrime('vila');j.responder(1);
+  assert.equal(p.job,null);assert.equal(j.crimeAtivo(),true);
+  j.recolherPrisao(1,'Teste');assert.equal(j.crimeAtivo(),false);assert.equal(j.estaPreso(),true);
+  assert.ok(p.crime.historico.some(e=>e.tipo==='Saída'));
+  j.anoPrisao();assert.equal(j.estaPreso(),false);
+  assert.equal(j.CARR().some(a=>a.k==='crime:apoio'),true);
+  j.executarAcao('crime:apoio');assert.equal(p.crime.apoio,1);
+});
+test('Crime: abandonar voluntariamente restitui acesso às profissões convencionais',()=>{
+  const j=jogo(),p=j.personagem();j.entrarCrime('ponte');j.responder(1);
+  assert.match(j.requisitoVaga(j.vagasCatalogo()[0]),/indisponível/);
+  j.executarAcao('crime:sair');j.responder(0);assert.equal(j.crimeAtivo(),false);
+  assert.equal(j.CARR().some(a=>a.k==='emp'),true);assert.equal(p.crime.saidas,1);
+  j.salvar();const k=jogo();k.carregar(JSON.parse(j.salvo()));assert.equal(k.personagem().crime.entradas,1);
+});
+test('Crime: cada ano tem uma única ocorrência narrativa do arco',()=>{
+  const j=jogo(),p=j.personagem();j.entrarCrime('ponte');j.responder(1);
+  assert.equal(j.eventoCrime(),true);assert.equal(p.crime.anos,1);
+  assert.equal(j.eventoCrime(),false);assert.equal(p.crime.anos,1);
+  while(j.Q.length)j.responder(0);
+  assert.ok(p.crime.historico.length>=1);
 });
