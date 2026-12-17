@@ -88,10 +88,11 @@ Regras jurídicas e médicas são simplificadas para o jogo e não substituem or
 - **Cultura por estado:** saudação, comida, música, festas e uma atividade típica de cada estado (Paulista aberta, dia de praia, café no fogão a lenha, Convento da Penha). Fica em `CULTURA_SUD` e `culturaDe()`.
 - **Fama e redes sociais (aba Fama):** perfis em três plataformas fictícias (Fotogram, Vibe e Tela), 9 nichos, 5 formatos de post (incluindo live com Pix e polêmica), viralização, flops, reputação, cancelamento, equipamento, compra de seguidores falsos e detox digital. Cada post gasta 1 ponto da agenda, no máximo um por dia.
 - **Dinheiro nas redes:** monetização do Vibe (10 mil seguidores) e do Tela (1 mil), publis e contratos anuais com marcas fictícias. Algumas marcas são polêmicas e podem gerar escândalo. Os contratos exigem 3 posts por ano e reputação mínima.
-- **Realities fictícios:** Casa Brasil (confinamento), Panela de Pressão (culinária), Canta, Brasil! (música) e Ilhados (sobrevivência). Há inscrição, seleção, provas, berlinda e final. O programa ocupa o resto do ano e continua depois de recarregar a página. São no máximo 3 por vida, um de cada.
+- **Realities:** BBB (confinamento), MasterChef (culinária), The Voice (música) e Largados e Pelados (sobrevivência). Há inscrição, seleção, provas, berlinda e final, com 12 cenas novas por programa na 0.14. O programa ocupa o resto do ano e continua depois de recarregar a página. Não há limite de participações por vida: depois de participar, a pessoa pode voltar ao mesmo programa a cada 4 anos (e continua podendo se inscrever em outros programas normalmente). Saves antigos que guardaram os nomes fictícios anteriores (Casa Brasil, Panela de Pressão, Canta, Brasil! e Ilhados) continuam valendo para o intervalo.
+- **Mais eventos de carreira (0.14):** 21 eventos novos de trabalho corporativo, 20 por cargo do crime (os 8 degraus, de olheiro ao topo da facção), 20 por cargo político (vereador, deputados, prefeito, governador, senador, presidente, secretário, ministro e assessor) e 20 por patamar das carreiras de farda (soldado, cabo, sargento, subtenente, cadete, tenente, capitão, oficial superior e oficial-general, em todas as corporações).
 - 12 acontecimentos da fama: haters, fãs, collabs, golpe da conta hackeada, fake news, paparazzi, cansaço, post antigo, sotaque e família.
 
-Marcas, plataformas e programas são inventados. Qualquer semelhança é paródia.
+As marcas e plataformas de redes sociais são inventadas. Os eventos e as situações dos programas de TV são ficção. Qualquer semelhança com pessoas reais é coincidência.
 
 ## Versão 0.3 — Nordeste e conexões
 

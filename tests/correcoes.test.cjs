@@ -149,7 +149,7 @@ test('a saúde se recupera sozinha até um teto que cai com a idade', () => {
 
 test('a velhice tem pelo menos tantos eventos gerais quanto a meia-idade', () => {
   const j = jogo();
-  const conta = idade => j.EV.filter(e => idade >= e.a[0] && idade <= e.a[1]).length;
+  const conta = idade => j.EV.filter(e => !e.id && idade >= e.a[0] && idade <= e.a[1]).length;
   assert.ok(conta(85) >= conta(50), `85: ${conta(85)} x 50: ${conta(50)}`);
   assert.ok(conta(92) >= 25, '92: ' + conta(92));
 });
