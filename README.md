@@ -4,6 +4,18 @@ Simulador de vida focado no Brasil. Você escolhe região, estado, classe social
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.9 — Política
+
+Fica em **Carreira → Política**, uma sub-aba dentro de Carreira.
+
+- **Começar de baixo:** filiação a partir dos 16 anos em um de 6 partidos fictícios. Cada partido tem ideologia, fundo eleitoral, força por região e frequência de propostas indecentes. Para ganhar nome: militar no partido, liderar a associação de moradores, trabalhar como assessor(a) parlamentar, pré-campanha nas redes, marqueteiro e podcast.
+- **Escada de cargos com idades mínimas reais:** vereador(a) (18), deputado(a) estadual, prefeito(a) e deputado(a) federal (21), governador(a) (30), senador(a) (35, mandato de 8 anos) e Presidente da República (35). Cada degrau exige experiência ou mandatos anteriores. As eleições municipais e gerais se alternam de dois em dois anos, e cargos executivos têm limite de uma reeleição. Também há cargos por nomeação: secretário(a) municipal e ministro(a).
+- **Eleições:** você escolhe o tamanho da campanha (o partido paga uma parte) ou aceita caixa 2. Ações de campanha: comício, debate na TV, santinhos, pastel na feira, jingle, apoio de lideranças, fake news e compra de votos. O resultado depende de popularidade, campanha, partido na região, fama, carisma e escândalos recentes. Há segundo turno.
+- **Mandato:** popularidade, aceitação, influência e suspeita. As ações variam por cargo: projetos de lei, tribuna, emendas, obras, orçamento, programas sociais, pronunciamento em rede nacional, reformas e cúpulas internacionais.
+- **Corrupção opcional:** rachadinha, obra superfaturada, nepotismo, propinas, aumento do próprio salário e lavagem com laranjas. Vem com consequências: operação da Polícia Federal (delação, advogado caro, discurso de perseguição ou fuga), cassação, Ficha Limpa e prisão. Com aceitação muito baixa, vem impeachment ou cassação.
+- **Imprensa investiga a sua vida:** dinheiro sem explicação, caso extraconjugal (o seu par fica sabendo), filho fora do casamento, nepotismo, rachadinha, fake news, passado na Justiça e ostentação incompatível com o salário.
+- **20 eventos por cargo:** cratera na avenida, enchente, greve de professores, rebelião em presídio, dólar disparando, greve dos caminhoneiros, CPI, convite para ministério, briga no plenário, virar meme e outros.
+
 ## Versão 0.8 — Luxo, HUD novo e mais calor
 
 - **Loja de luxo (aba Bens):** 31 itens com marcas e modelos fictícios: carros (do clássico restaurado ao superesportivo V12 e à limusine), motos, imóveis (casa de praia, cobertura, mansão, fazenda com renda, ilha particular), barcos e aeronaves (jet ski, lancha, helicóptero, iate, jatinho) e joias, arte e coleção. Comprar não gasta pontos da agenda. Cada bem tem manutenção, seguro e impostos anuais e valoriza ou desvaloriza. Imóveis podem ser alugados por temporada, e a fazenda dá renda. Mansão, cobertura e apartamento contam como casa própria. Na venda há comissão de 8%. Quem tem perfis nas redes ganha seguidores ao ostentar.
