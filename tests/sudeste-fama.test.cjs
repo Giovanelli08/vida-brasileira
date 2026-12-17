@@ -148,7 +148,7 @@ test('reality do começo ao fim: bloqueia a virada, retoma após recarregar e te
   const p = j.personagem();
   j.iniciarReality('confinamento');
   assert.ok(p.reality);
-  assert.match(j.occ(), /Casa Brasil/);
+  assert.match(j.occ(), /BBB/);
   j.salvar();
   // Recarrega no meio do programa.
   const r = jogo({ saved: j.salvo() });
