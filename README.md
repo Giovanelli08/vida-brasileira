@@ -61,6 +61,8 @@ O jogo inteiro está em `index.html`. Basta abrir o arquivo no navegador. Não p
 
 ## Como contribuir
 
+Ao lançar uma versão nova, troque o número em `<title>` e nas duas etiquetas `class="ver"` de `index.html`. A etiqueta aparece ao lado do nome do jogo, na tela inicial e no topo.
+
 1. Clone o repositório: `git clone <url-do-repositório>`
 2. Crie uma branch para a sua mudança: `git switch -c minha-mudanca`
 3. Edite o `index.html` e teste abrindo no navegador.

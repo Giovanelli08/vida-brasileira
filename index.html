@@ -76,6 +76,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 button:disabled{opacity:.58}
 [hidden]{display:none!important}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ink);font:700 17px Rubik,system-ui,sans-serif;letter-spacing:-.4px}
+.ver{font:600 11px system-ui,sans-serif;letter-spacing:0;color:var(--mu);border:1px solid var(--ln);border-radius:999px;padding:2px 7px}
 .brandmark{display:block;width:29px;height:29px;background:var(--g);border-radius:9px;position:relative;flex:none}
 .brandmark:before{content:"";display:block;background:var(--y);width:16px;height:16px;transform:rotate(45deg);border-radius:3px;position:absolute;left:6.5px;top:6.5px}
 .brandmark:after{content:"";display:block;background:#245d63;width:9px;height:9px;border-radius:50%;position:absolute;left:10px;top:10px}
@@ -214,7 +215,7 @@ button:disabled{opacity:.58}
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.6</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Região</h2><p>Cada região tem sua comida, sua música, suas festas e seus perrengues.</p><div class="cards" id="qreg"></div></div>
     <div class="q"><h2><b>2</b>Estado e cidade</h2><p>Capital ou interior.</p><select id="quf" aria-label="Estado e cidade"></select></div>
@@ -239,7 +240,7 @@ button:disabled{opacity:.58}
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.6</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
