@@ -4,6 +4,18 @@ Simulador de vida focado no Brasil. Você escolhe região, estado, classe social
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.12 — HUD em coluna, inspirada em simuladores de vida
+
+Só a interface mudou. As regras, os saves e os eventos continuam os mesmos.
+
+- **Layout em uma coluna, pensado para o celular:** perfil e saldo no topo, agenda compacta, diário no meio, as quatro barras de atributos sempre visíveis embaixo e uma barra de abas com o botão grande de avançar o ano no centro. Em telas largas a coluna fica centralizada e a agenda e o patrimônio aparecem num painel ao lado.
+- **Diário em texto corrido**, com "Idade: N anos" em destaque, em vez de cartões.
+- **Seções (Carreira, Bens, Relações, Atividades) em tela cheia:** barra azul com ✕ para voltar, faixas cinza por grupo e linhas com ícone, título, subtítulo e "•••". O que ainda não está liberado fica em cinza.
+- **Relações:** lista com foto, "Nome (papel)" e barra de Relacionamento. O perfil da pessoa mostra a barra no topo e as ações em lista, com os detalhes abaixo.
+- **Janela de evento:** etiqueta colorida no topo (categoria deduzida do texto: Crime, Conflito, Saúde, Amor, Carreira e outras), título com emoji e botões azuis empilhados. Nos acontecimentos da vida aparece "Me surpreenda!", que escolhe uma opção ao acaso.
+- **Resultado** em cartão no centro da tela, com título conforme o desfecho (Boa!, Que azar ou Resultado).
+- O botão **Fama** sobe para a barra do topo quando a fama está ativa.
+
 ## Versão 0.11 — Carreiras militares e de segurança
 
 Fica em **Carreira → Militar**, ao lado de Política e Crime.
@@ -94,7 +106,7 @@ Marcas, plataformas e programas são inventados. Qualquer semelhança é paródi
 ### Testes
 
 ```sh
-node --test tests/
+node --test tests/*.test.cjs
 ```
 
 ### Referências de inspiração do catálogo Nordeste
@@ -154,6 +166,9 @@ Combine com quem mais estiver mexendo quem cuida de qual parte, para evitar conf
 | Dinheiro e despesas | `function finance` |
 | Desenho do personagem | `function avatar` |
 | Atividades, carreira, relações e bens | `function ACTS`, `CARR`, `RELS`, `PAT` |
+| Janela de evento (etiqueta, emoji, cor) | `function infoEvento`, `const CAT_EV=`, `function next` |
+| Ícones das listas | `const ICO_ACAO=`, `function decorarAcoes` |
+| CSS da HUD em coluna | bloco `interface 0.12` no fim do `<style>` |
 
 ### Adicionar um evento regional
 
