@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.9</title>
+<title>Vida Brasileira — 0.10</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -287,7 +287,7 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.9</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.10</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Região</h2><p>Cada região tem sua comida, sua música, suas festas e seus perrengues.</p><div class="cards" id="qreg"></div></div>
     <div class="q"><h2><b>2</b>Estado e cidade</h2><p>Capital ou interior.</p><select id="quf" aria-label="Estado e cidade"></select></div>
@@ -312,7 +312,7 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.9</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.10</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -1054,7 +1054,8 @@ function acoesPrisao(){
       if(chance(.45)){pr.restantes--;memoriaPenal('Revisão','Redução simulada de um ano');if(!pr.restantes)libertarPrisao('Revisão da pena');return ['A revisão foi aprovada.',G]}
       return 'O pedido não foi aceito nesta tentativa.';
     },pr.disciplina>=75),
-    item('Situação penal','fuga','Minijogo de fuga','Desafios de símbolos · risco de pena adicional',iniciarFuga)
+    item('Situação penal','fuga','Minijogo de fuga','Desafios de símbolos · risco de pena adicional',iniciarFuga),
+    ...acoesPrisaoCrime()
   ];
 }
 function eventoPrisao(){
@@ -2438,7 +2439,7 @@ function eventoIntimo(){
   ask(e.t.replaceAll('sumid@',A('sumido','sumida')),x,e.c);
   return true;
 }
-function causaSaude(){return P.intimo?.ists.some(x=>x.id==='hiv'&&!x.diag)?'complicações da aids sem tratamento':'problemas de saúde'}
+function causaSaude(){if(P.flags?.causaMorte)return P.flags.causaMorte;return P.intimo?.ists.some(x=>x.id==='hiv'&&!x.diag)?'complicações da aids sem tratamento':'problemas de saúde'}
 // Tela "Vida íntima"
 function bloqueioIntimo(k){
   const I=P.intimo;
@@ -3059,6 +3060,346 @@ function executarPolitica(k){
   act('pol:'+acao,a.fx);return true;
 }
 
+// ---------- vida do crime (ficção inspirada no crime organizado brasileiro) ----------
+const FACCOES={
+  fb:{n:'Família Bandeirante',s:'FB',cor:'#1f2937',forca:{SE:1.4,S:1.1,CO:1.2,N:.9,NE:.9},estilo:'empresa',d:'Nasceu nas cadeias paulistas e funciona como uma empresa: batismo, padrinho, mensalidade, "sintonias" e disciplina rígida. Evita barulho e manda nas rotas do interior e das fronteiras.',chefe:'Sintonia da quebrada',topo:'Sintonia Geral'},
+  cdm:{n:'Comando do Morro',s:'CDM',cor:'#b91c1c',forca:{SE:1.3,N:1.2,NE:1.1,CO:.9,S:.7},estilo:'territorio',d:'Nasceu nos morros do Rio. Cada favela tem o seu dono, com bonde armado, baile funk e guerra por território. Cresce rápido no Norte e no Nordeste.',chefe:'Dono do morro',topo:'Conselho do Comando'},
+  bdn:{n:'Bonde do Norte',s:'BDN',cor:'#047857',forca:{N:1.5,NE:.8,CO:.9,SE:.5,S:.4},estilo:'rota',d:'Facção amazônica que controla rios, portos e a tríplice fronteira. Lancha voadeira, garimpo ilegal e muita água entre a polícia e a carga.',chefe:'Patrão do porto',topo:'Cúpula do Rio'},
+  fm:{n:'Facção Mandacaru',s:'FM',cor:'#a16207',forca:{NE:1.5,N:.9,SE:.4,CO:.5,S:.3},estilo:'territorio',d:'Nasceu nos presídios do Nordeste e muda de aliança conforme o vento. Forte nas periferias das capitais nordestinas.',chefe:'Frente da área',topo:'Conselho Final'},
+  bf:{n:'Bonde da Fronteira',s:'BF',cor:'#1d4ed8',forca:{S:1.5,CO:1.1,SE:.6,N:.4,NE:.3},estilo:'rota',d:'Facção das vilas de Porto Alegre e do contrabando na fronteira com o Uruguai, a Argentina e o Paraguai.',chefe:'Chefe da vila',topo:'Mesa da Fronteira'},
+  mil:{n:'Milícia Irmandade Azul',s:'Milícia',cor:'#334155',forca:{SE:1.2,CO:.3,N:.3,NE:.3,S:.3},estilo:'milicia',d:'Ex-policiais e agentes que cobram "taxa de segurança" e controlam gás, internet clandestina, vans e loteamentos. Têm amigos na política. Só existe no Rio de Janeiro.',chefe:'Chefe da área',topo:'Conselho da Irmandade'}
+};
+const CARGOS_CRIME=[
+  {n:'Olheiro',m:'Olheira',d:'Vigia a entrada da comunidade e solta fogos quando a polícia sobe',renda:2500,calor:4,risco:.006,resp:0},
+  {n:'Avião',m:'Avião',d:'Leva e busca a mercadoria entre os pontos',renda:4500,calor:7,risco:.009,resp:20},
+  {n:'Vapor',m:'Vapor',d:'Vende na boca, no turno da noite',renda:7000,calor:10,risco:.012,resp:35},
+  {n:'Soldado',m:'Soldada',d:'Faz a segurança da boca e do território',renda:10000,calor:12,risco:.025,resp:50},
+  {n:'Gerente da boca',m:'Gerente da boca',d:'Cuida de um ponto de venda, do caixa e da escala',renda:28000,calor:14,risco:.02,resp:62},
+  {n:'Gerente geral',m:'Gerente geral',d:'Responde por todas as bocas da área',renda:80000,calor:16,risco:.022,resp:74},
+  {n:'chefe',m:'chefe',d:'Manda no território inteiro',renda:260000,calor:20,risco:.025,resp:85},
+  {n:'topo',m:'topo',d:'Faz parte do comando da facção no Brasil todo',renda:900000,calor:22,risco:.018,resp:95}
+];
+const CARGOS_MILICIA=['Cobrador','Motorista de van','Segurança da área','Miliciano armado','Gerente de área','Gerente geral','chefe','topo'];
+function novoCrime(){return {faccao:null,cargo:-1,respeito:0,lealdade:60,calor:0,apoio:30,divida:0,batizado:false,fachadas:0,guerra:null,territorios:0,jurado:null,anos:0,faturado:0,prisoes:0,apreensoes:0,saiu:null,historico:[],eventos:{},flags:{}}}
+function rivalDe(fk){const r=Object.keys(FACCOES).filter(k=>k!==fk&&k!=='mil'&&faccaoPresente(k));return r.length?pick(r):Object.keys(FACCOES).find(k=>k!==fk&&k!=='mil')}
+const naCrime=()=>!!(P.crime?.faccao&&P.crime.cargo>=0);
+const faccaoAtual=()=>FACCOES[P.crime?.faccao]||null;
+function nomeCargoCrime(i=P.crime.cargo,fk=P.crime.faccao){
+  const f=FACCOES[fk],c=CARGOS_CRIME[i];if(!c)return '';
+  const base=f?.estilo==='milicia'?CARGOS_MILICIA[i]:P.g==='F'?c.m:c.n;
+  return base==='chefe'?f.chefe:base==='topo'?f.topo:base;
+}
+function faccaoPresente(k,reg=P.reg,uf=P.uf){const f=FACCOES[k];if(k==='mil')return uf==='Rio de Janeiro';return f.forca[reg]>=.8}
+const crS=(k,d)=>{P.crime[k]=Math.max(0,Math.min(100,Math.round(P.crime[k]+d)));return d};
+function registrarCrime(tipo,detalhe=''){P.crime.historico.push({ano:year(),tipo,detalhe});if(P.crime.historico.length>40)P.crime.historico.shift()}
+function rendaCrime(){const c=CARGOS_CRIME[P.crime.cargo];if(!c)return 0;return Math.round(c.renda*(1+P.crime.territorios*.25)*(P.crime.guerra?.6:1))}
+function bloqueioEntrarCrime(){
+  if(P.age<18)return 'Só a partir dos 18 anos';
+  if(estaPreso())return 'Na prisão: fale com a facção do pavilhão';
+  if(naCrime())return 'Você já está no crime';
+  if(P.pol?.cargo)return 'Você tem um mandato político';
+  if(P.crime.flags.convertido&&P.crime.flags.convertido>year()-3)return 'Você saiu pela igreja há pouco tempo';
+  return '';
+}
+function entrarCrime(fk,origem='Entrada'){
+  const c=P.crime,f=FACCOES[fk];
+  if(c.jurado===fk)return ['A '+f.n+' jurou você de morte. Não tem volta lá.',B];
+  if(P.job&&!P.job.pol)sairEmprego('Entrou para o crime');
+  c.faccao=fk;c.cargo=0;c.respeito=10;c.lealdade=60;c.calor=Math.max(c.calor,5);c.anos=0;c.saiu=null;c.territorios=0;c.guerra=null;
+  registrarCrime(origem,f.n);S('fel',-2);
+  return [`Você começou como ${nomeCargoCrime(0,fk).toLowerCase()} da ${f.n}. ${f.estilo==='milicia'?'O chefe deixou claro: "aqui quem manda somos nós, e a polícia é a gente".':'O gerente avisou: "aqui tem regra: não rouba a comunidade, não caguetar e não mexer com família".'}`,B];
+}
+function escolherFaccao(){
+  const disp=Object.entries(FACCOES).filter(([k])=>faccaoPresente(k));
+  ask('Entrar para o crime','Na sua região, estas facções dominam as quebradas. Cada uma tem as suas regras, o seu jeito e os seus inimigos. Entrar é fácil. Sair, nem sempre.',[
+    ...disp.map(([k,f])=>[`${f.s} · ${f.n} — ${f.d}`,()=>entrarCrime(k),P.crime.jurado===k]),
+    ['Pensar melhor e ficar fora',()=>'Você decidiu que essa não é a sua vida.']
+  ]);
+}
+function subirCargo(){
+  const c=P.crime,prox=CARGOS_CRIME[c.cargo+1];
+  if(!prox)return false;
+  const f=faccaoAtual();
+  if(f.estilo==='empresa'&&c.cargo>=3&&!c.batizado){batismo();return true}
+  const novo=nomeCargoCrime(c.cargo+1);
+  ask('A liderança chamou você',`Depois de tudo o que você fez, a ${f.s} quer você como ${novo}. Mais dinheiro, mais poder e mais olhos em cima de você: da polícia e dos inimigos.`,[
+    ['Aceitar a subida',()=>{c.cargo++;c.flags.subiu=year();registrarCrime('Subiu de cargo',novo);S('fel',5);if(c.cargo===6)log(`Você virou ${novo}. Na comunidade, ninguém mais te chama pelo nome.`,B);return [`Agora você é ${novo}.`,G]}],
+    ['Recusar e ficar onde está',()=>{crS('respeito',-6);return 'Você preferiu não subir. Tem gente que achou estranho.'}]
+  ]);
+  return true;
+}
+function batismo(){
+  const c=P.crime;
+  ask('🕯️ Batismo','Para subir, a Família exige o batismo: um padrinho apresenta você, você jura o estatuto e passa a ser "irmão". A partir daí, a mensalidade é obrigatória e a traição não tem perdão.',[
+    ['Aceitar o batismo',()=>{c.batizado=true;c.lealdade=Math.min(100,c.lealdade+15);registrarCrime('Batismo','Agora é irmão da Família');return ['Você foi batizad'+o_a()+'. O padrinho apertou a sua mão: "agora você é da Família, pro que der e vier".',B]}],
+    ['Recusar e continuar como companheiro',()=>{crS('respeito',-8);return 'Você continua trabalhando para a Família, mas sem o batismo não sobe mais.'}]
+  ]);
+}
+function prenderCrime(motivo,base=0){
+  const c=P.crime,anos=Math.min(15,4+Math.max(0,c.cargo)+base+rnd(0,3));
+  c.prisoes++;c.calor=Math.round(c.calor*.4);
+  if(c.cargo>=4)c.cargo=Math.max(4,c.cargo-1);
+  registrarCrime('Prisão',motivo+' · '+anos+' anos');
+  recolherPrisao(anos,motivo);
+  return anos;
+}
+function flagrante(){
+  const c=P.crime,adv=Math.max(15000,rendaCrime()*3);
+  ask('🚔 Flagrante!',`A polícia pegou você ${pick(['na boca, no meio do movimento','numa blitz com a mochila no banco de trás','em casa, depois de uma denúncia anônima','saindo do baile às cinco da manhã'])}. Tráfico de drogas e associação criminosa dão muitos anos de cadeia.`,[
+    ['Aceitar e não falar nada',()=>{const a=prenderCrime('Tráfico de drogas e associação ao tráfico');crS('lealdade',10);crS('respeito',5);return [`Você não abriu a boca. Condenação: ${a} anos. A facção vai lembrar da sua lealdade.`,B]}],
+    [`Pagar advogado da facção (${R$(adv)})`,()=>{if(!temSaldo(adv)){const a=prenderCrime('Tráfico de drogas e associação ao tráfico');return [`Sem dinheiro para o advogado, ficou com o defensor público. Pena: ${a} anos.`,B]}M(-adv,'Advogado criminal');if(chance(.45)){c.calor=Math.round(c.calor*.5);return ['O advogado achou uma falha no flagrante e você respondeu em liberdade. Por enquanto.',G]}const a=prenderCrime('Tráfico de drogas e associação ao tráfico',-2);return [`Nem o advogado deu jeito, mas a pena caiu: ${a} anos.`,B]}],
+    ['Oferecer dinheiro para os policiais',()=>{const v=Math.max(5000,rendaCrime());if(temSaldo(v)&&chance(.5)){M(-v,'Arrego no flagrante');crS('calor',-10);return [`Os policiais aceitaram ${R$(v)} e "não viram nada". Hoje deu certo.`,B]}const a=prenderCrime('Tráfico, associação e corrupção ativa',2);return [`Os policiais gravaram a oferta. Corrupção ativa entrou na conta: ${a} anos.`,B]}],
+    ['Fazer delação premiada',()=>{const f=faccaoAtual();const a=prenderCrime('Tráfico de drogas (pena reduzida por delação)',-4);c.jurado=c.faccao;sairCrime('Delação');return [`Você entregou o esquema. Pena reduzida para ${a} anos, mas a ${f.n} jurou você de morte.`,B]}]
+  ]);
+}
+function baleado(causa,imediato=true){
+  const d=rnd(20,45);S('sau',-d);S('fel',-6);registrarCrime('Baleado',causa);
+  if(P.s.sau<=0){P.flags.causaMorte='ferimentos '+causa;if(imediato){die(P.flags.causaMorte);return ''}return ['Você foi atingid'+o_a()+' '+causa+' e não resistiu.',B]}
+  return [`Você foi atingid${o_a()} ${causa}. Passou dias no hospital, com escolta, e ganhou uma cicatriz para contar história.`,B];
+}
+function sairCrime(motivo){
+  const c=P.crime;if(!c.faccao)return;
+  registrarCrime('Saída',motivo);
+  c.saiu={ano:year(),faccao:c.faccao,motivo};c.faccao=null;c.cargo=-1;c.guerra=null;c.territorios=0;c.divida=0;c.batizado=false;
+}
+function pedirParaSair(){
+  const c=P.crime,f=faccaoAtual(),alto=c.cargo>=4;
+  ask('Sair do crime',`Largar a ${f.s} não é pedir demissão. ${alto?'Quem chega alto sabe demais.':'No começo é mais fácil sair.'} ${c.divida?'E você ainda deve '+R$(c.divida)+' para a facção.':''}`,[
+    ['Se converter e ir para a igreja',()=>{if(c.divida&&chance(.5))return ['O pastor te recebeu, mas a facção mandou avisar: "primeiro paga o que deve".',B];sairCrime('Conversão na igreja');c.flags.convertido=year();c.calor=Math.round(c.calor*.5);S('fel',8);return ['Você aceitou Jesus na frente da igreja inteira. A facção respeita quem sai pela igreja, desde que não volte. Aleluia!',G]}],
+    ['Pedir liberação para a liderança',()=>{if(!alto&&!c.divida&&chance(.75)){sairCrime('Liberado pela liderança');return ['A liderança liberou: "vai lá, mas boca fechada". Você saiu limpo.',G]}if(chance(.35)){sairCrime('Liberado pela liderança');crS('calor',-10);return ['Depois de muita conversa, liberaram. Mas você sabe que estão de olho.',G]}crS('lealdade',-25);return ['A resposta foi não, e a sua lealdade agora está em dúvida.',B]}],
+    ['Fugir para outro estado',()=>{c.jurado=c.faccao;const fk=c.faccao;sairCrime('Fuga');S('fel',-5);escolherEstado(true,fk);return ['Você juntou o que deu e fugiu de madrugada. A facção não perdoa fuga.',B]}],
+    ['Continuar no crime',()=>'Ainda não é a hora.']
+  ]);
+}
+// ---------- ações ----------
+const ACOES_CRIME=[
+  {k:'corre',grp:'O corre',n:'Fazer um corre extra',d:'Dinheiro na hora · calor +',ok:c=>true,fx:()=>{const c=P.crime,v=Math.round(rendaCrime()*rnd(10,25)/10);M(v,'Corre extra');c.faturado+=v;crS('calor',rnd(4,8));crS('respeito',2);if(chance(.06+c.calor/600)){flagrante();return ''}return [pick([`Semana puxada na boca. Faturou ${R$(v)} e voltou para casa com o dia amanhecendo.`,`Movimento de sexta-feira de pagamento. ${R$(v)} no bolso.`,`Você cobriu o turno de um parceiro que foi preso. ${R$(v)} a mais.`]),G]}},
+  {k:'servico',grp:'O corre',n:'Mostrar serviço para a liderança',d:'Respeito +',ok:c=>true,fx:()=>{crS('respeito',rnd(6,10));crS('lealdade',3);return [pick(['Você resolveu uma confusão no baile sem precisar de barulho. A liderança anotou.','Você fechou o caixa da semana certinho, até o último centavo.','Você segurou a boca sozinh'+o_a()+' numa noite de operação. Ninguém esquece.']),G]}},
+  {k:'arrego',grp:'O corre',n:'Pagar o arrego',d:'Propina para a polícia deixar quieto · calor −',ok:c=>c.calor>10,dis:()=>temSaldo(precoArrego())?'':'Saldo insuficiente: '+R$(precoArrego()),fx:()=>{const v=precoArrego();M(-v,'Arrego');if(chance(.12)){crS('calor',10);return ['Pagou o arrego, mas trocaram o comandante do batalhão. O novo não aceita acordo.',B]}crS('calor',-rnd(18,28));return [`${R$(v)} num envelope e a viatura passou a fazer outro caminho.`,G]}},
+  {k:'fachada',grp:'O corre',n:'Abrir um negócio de fachada',d:'Lava-jato, barbearia ou açaiteria · calor menor todo ano',ok:c=>c.cargo>=2&&c.fachadas<4,dis:()=>temSaldo(precoFachada())?'':'Saldo insuficiente: '+R$(precoFachada()),fx:()=>{const v=precoFachada();M(-v,'Negócio de fachada');P.crime.fachadas++;crS('calor',-8);return [`Você abriu ${pick(['um lava-jato','uma barbearia','uma loja de açaí','uma distribuidora de bebidas','uma loja de celular'])} no nome de um parente. No papel, você é empresári${o_a()}.`,G]}},
+  {k:'comunidade',grp:'Território',n:'Ajudar a comunidade',d:'Cesta básica, remédio e festa das crianças · apoio +',ok:c=>c.cargo>=4,dis:()=>temSaldo(Math.round(rendaCrime()*.5))?'':'Saldo insuficiente: '+R$(Math.round(rendaCrime()*.5)),fx:()=>{const v=Math.round(rendaCrime()*.5);M(-v,'Ajuda à comunidade');crS('apoio',rnd(8,12));return [pick(['Você bancou o remédio de uma senhora e o gás de vinte famílias. Na comunidade, ninguém fala nada de você para a polícia.','Festa do Dia das Crianças com pula-pula, algodão-doce e presente para todo mundo.','Você pagou o enterro de um morador que não tinha dinheiro. A comunidade ficou devendo um favor.']),G]}},
+  {k:'baile',grp:'Território',n:'Bancar um baile funk',d:'Paredão, MC famoso e comunidade lotada',ok:c=>c.cargo>=5&&faccaoAtual()?.estilo!=='milicia',fx:()=>{crS('apoio',6);crS('respeito',6);crS('calor',8);S('fel',8);let g=0;if(P.social?.ativo)g=ganharSeguidores(rnd(2000,25000));return [`O baile parou a cidade. O MC cantou uma música com o seu vulgo e o vídeo rodou o Brasil${g?` (+${fmtNum(g)} seguidores)`:''}.`,G]}},
+  {k:'taxa',grp:'Território',n:'Cobrar taxa de segurança',d:'Comerciantes, vans, gás e internet clandestina · apoio −',ok:c=>faccaoAtual()?.estilo==='milicia'&&c.cargo>=1,fx:()=>{const v=Math.round(rendaCrime()*rnd(8,15)/10);M(v,'Taxa da milícia');crS('apoio',-6);crS('calor',3);return [`Você passou recolhendo a "taxa": padaria, mercadinho, van e os gatos de internet. ${R$(v)} no fim do dia.`,B]}},
+  {k:'rota',grp:'Território',n:'Escoltar uma carga grande',d:'Pelo rio, pela estrada ou pela fronteira · muito dinheiro, muito risco',ok:c=>c.cargo>=3&&['rota','empresa'].includes(faccaoAtual()?.estilo),fx:()=>{const c=P.crime;if(chance(.25)){const d=rendaCrime()*4;c.divida+=d;c.apreensoes++;crS('calor',10);registrarCrime('Apreensão','Carga perdida');return [`A Polícia Federal apreendeu a carga ${pick(['numa lancha no meio do rio','num caminhão de soja na rodovia','num fundo falso de ônibus na fronteira'])}. Você escapou, mas agora deve ${R$(d)} para a facção.`,B]}const v=rendaCrime()*rnd(3,5);M(v,'Carga entregue');c.faturado+=v;crS('respeito',8);crS('calor',8);return [`A carga chegou inteira. ${R$(v)} para você e um elogio raro da cúpula.`,G]}},
+  {k:'territorio',grp:'Guerra',n:'Tomar território rival',d:'Começa uma guerra · renda maior se vencer',ok:c=>c.cargo>=5&&!c.guerra,fx:()=>{const c=P.crime,rival=rivalDe(c.faccao);c.guerra={rival,ano:year()};crS('calor',15);if(chance(.45+c.respeito/300+P.combate.treino/400)){c.territorios++;crS('respeito',10);return [`Seu bonde tomou ${pick(['o morro vizinho','a vila do outro lado da avenida','o conjunto habitacional da saída da cidade'])} da ${FACCOES[rival].s}. A guerra continua, mas agora o território é seu.`,G]}if(chance(.3))return baleado('na invasão do território rival');crS('respeito',-8);return [`A ${FACCOES[rival].s} resistiu. Seu bonde recuou com baixas e a guerra começou.`,B]}},
+  {k:'paz',grp:'Guerra',n:'Negociar uma trégua',d:'Encerra a guerra · respeito −',ok:c=>!!c.guerra&&c.cargo>=5,fx:()=>{const c=P.crime;if(chance(.55)){const r=FACCOES[c.guerra.rival].s;c.guerra=null;crS('respeito',-4);crS('calor',-8);return [`Encontro numa igreja neutra, com um pastor de mediador. A ${r} aceitou a trégua.`,G]}return ['O rival não quis conversa. A guerra continua.',B]}},
+  {k:'pagar',grp:'Acertos',n:'Pagar a dívida com a facção',d:'Dívida não paga é sentença',ok:c=>c.divida>0,dis:()=>temSaldo(P.crime.divida)?'':'Saldo insuficiente: '+R$(P.crime.divida),free:1,fx:()=>{const v=P.crime.divida;M(-v,'Dívida com a facção');P.crime.divida=0;crS('lealdade',8);return [`Você acertou ${R$(v)} com a facção. Ficou tudo certo, por enquanto.`,G]}},
+  {k:'sair',grp:'Acertos',n:'Sair do crime',d:'Igreja, liberação ou fuga',ok:c=>true,free:1,fx:()=>{pedirParaSair();return ''}}
+];
+const precoArrego=()=>Math.max(3000,Math.round(rendaCrime()*1.5));
+const precoFachada=()=>40000*(1+Math.max(0,P.crime.cargo-2));
+// ---------- eventos ----------
+const EVENTOS_CRIME=[
+  {id:'operacao',ok:c=>true,t:'🚁 Operação policial',x:()=>`Cinco da manhã: helicóptero, blindado e fogos de aviso. A polícia entrou com tudo na comunidade${P.crime.calor>50?' e a sua foto está na mão dos agentes':''}.`,ch:[
+    ['Se esconder na casa de uma moradora',()=>{const c=P.crime;if(chance(.45+c.apoio/200)){crS('calor',-5);return ['A senhora escondeu você no quarto da neta e ofereceu café. A operação passou.',G]}flagrante();return ''}],
+    ['Fugir pela mata',()=>{if(chance(.6)){S('sau',-3);return ['Você correu morro acima, rasgou a roupa no mato e escapou.',G]}return baleado('na fuga pela mata')}],
+    ['Trocar tiro com a polícia',()=>{crS('respeito',8);crS('calor',20);if(chance(.35))return baleado('numa troca de tiros com a polícia');return ['A operação recuou depois de horas. A comunidade ficou sem aula e sem posto de saúde o dia inteiro.',B]}]]},
+  {id:'apreensao',ok:c=>c.cargo>=2,t:'📦 Apreensão',x:'A polícia estourou o depósito onde ficava a mercadoria da sua área. O prejuízo caiu na sua conta.',ch:[
+    ['Assumir a dívida com a facção',()=>{const d=rendaCrime()*3;P.crime.divida+=d;P.crime.apreensoes++;return [`Agora você deve ${R$(d)} para a facção. Tem até a virada do ano para pagar.`,B]}],
+    ['Culpar um vapor novato',()=>{crS('lealdade',-10);crS('apoio',-5);if(chance(.4)){crS('respeito',-10);return ['A liderança descobriu que você mentiu. A sua palavra perdeu o valor.',B]}return ['Colou. Mas você sabe o que fez.',B]}]]},
+  {id:'x9',ok:c=>c.cargo>=4,t:'⚖️ Tribunal do crime',x:'Descobriram um X9: um morador passava informações para a polícia. Esperam a sua decisão.',ch:[
+    ['Expulsar da comunidade',()=>{crS('apoio',-2);crS('respeito',4);return ['Ele saiu com a família e uma mala, de madrugada. O recado ficou dado.',B]}],
+    ['Dar uma segunda chance',()=>{crS('apoio',6);crS('respeito',-6);return ['Você mandou ele embora com um aviso. Alguns acharam fraqueza; a comunidade achou justiça.',G]}],
+    ['Entregar para a disciplina da facção',()=>{crS('respeito',10);crS('apoio',-8);crS('calor',8);S('fel',-8);return ['A disciplina foi dura, e o medo correu a comunidade. Você não dormiu direito naquela semana.',B]}]]},
+  {id:'salve',ok:c=>c.cargo>=1&&faccaoAtual()?.estilo!=='milicia',t:'📣 Salve geral',x:()=>`A cúpula da ${faccaoAtual().s} mandou um "salve": ataques a ônibus e bases da polícia em resposta a uma transferência de presos.`,ch:[
+    ['Cumprir a ordem',()=>{crS('respeito',8);crS('lealdade',8);crS('calor',22);S('fel',-4);if(chance(.15)){flagrante();return ''}return ['A cidade parou: sem ônibus, comércio fechado e escola sem aula. Você cumpriu o salve.',B]}],
+    ['Dar uma desculpa e ficar de fora',()=>{crS('lealdade',-15);return ['Você sumiu naquela noite. A liderança anotou a ausência.',B]}]]},
+  {id:'guerra',ok:c=>!c.guerra,t:'🔥 Invasão',x:()=>{const r=Object.keys(FACCOES).filter(k=>k!==P.crime.faccao&&faccaoPresente(k));return `Um bonde ${r.length?'da '+FACCOES[pick(r)].s:'rival'} invadiu a área durante a madrugada. Começou a guerra.`},ch:[
+    ['Defender a boca até o fim',()=>{const c=P.crime;c.guerra={rival:rivalDe(c.faccao),ano:year()};crS('respeito',10);if(chance(.3))return baleado('defendendo a boca de uma invasão');return ['Vocês seguraram o território. A rua amanheceu vazia e cheia de marcas.',B]}],
+    ['Recuar e esperar reforço',()=>{crS('respeito',-6);P.crime.territorios=Math.max(0,P.crime.territorios-1);return ['Você recuou. O território ficou com o inimigo por um tempo.',B]}]]},
+  {id:'milicia',ok:c=>P.uf==='Rio de Janeiro'&&c.faccao!=='mil',t:'🚐 A milícia chegou',x:'Homens da Irmandade Azul apareceram dizendo que agora a área é deles: taxa de segurança, gás e internet só com eles.',ch:[
+    ['Enfrentar a milícia',()=>{crS('respeito',10);crS('calor',10);if(chance(.35))return baleado('num confronto com milicianos');return ['A milícia recuou. Por enquanto.',G]}],
+    ['Fazer um acordo e dividir a área',()=>{crS('respeito',-5);crS('calor',-5);return ['Acordo de cavalheiros: eles ficam com as vans, vocês com a boca.',B]}]]},
+  {id:'mae',ok:c=>P.pais.some(p=>p.papel==='Mãe'&&p.vivo),t:'Sua mãe',x:'Sua mãe chorou na cozinha: "eu não criei você pra isso. Eu rezo toda noite com medo de receber a notícia".',ch:[
+    ['Prometer que vai sair',()=>{S('fel',3);P.crime.flags.prometeu=year();return ['Você prometeu. Ela te abraçou como se você tivesse dez anos.',G]}],
+    ['Dar dinheiro e dizer que está tudo bem',()=>{const v=Math.round(rendaCrime()*2);M(-v,'Ajuda para a mãe');S('fel',-3);return ['Ela aceitou o dinheiro para reformar a casa, mas não parou de rezar.',B]}],
+    ['Sair de casa para não envolver a família',()=>{S('fel',-6);crS('calor',-3);return ['Você se mudou para um barraco no alto do morro. A casa da sua mãe ficou mais vazia.',B]}]]},
+  {id:'pastor',ok:c=>true,t:'⛪ O pastor',x:'O pastor da igreja da esquina, que já foi do crime, chamou você para um culto. "Tem saída, meu filho. Eu sou a prova."',ch:[
+    ['Ir ao culto e pensar na vida',()=>{S('fel',4);crS('calor',-2);return ['Você chorou no fundo da igreja sem saber direito por quê. A porta ficou aberta.',G]}],
+    ['Agradecer e seguir no corre',()=>'Você agradeceu. O pastor disse que vai continuar orando por você.']]},
+  {id:'arrego',ok:c=>c.cargo>=4&&faccaoAtual()?.estilo!=='milicia',t:'👮 Proposta da polícia',x:'Um policial do batalhão da área ofereceu um "acordo mensal": a viatura some na hora do movimento.',ch:[
+    ['Aceitar o acordo',()=>{const v=rendaCrime();M(-v,'Arrego mensal');crS('calor',-20);return [`Você pagou ${R$(v)}. A viatura sumiu do mapa.`,B]}],
+    ['Recusar: polícia não é sócia',()=>{crS('calor',8);crS('respeito',3);return ['Você recusou. Na semana seguinte, três blitz na entrada do morro.',B]}]]},
+  {id:'parceiro',ok:c=>c.cargo>=1,t:'Parceiro preso',x:'Seu parceiro de corre foi preso e mandou recado da cadeia: precisa de advogado e de ajuda para a família.',ch:[
+    ['Bancar o advogado e a família',()=>{const v=Math.max(8000,Math.round(rendaCrime()*1.5));if(!temSaldo(v))return ['Você não tinha o dinheiro. Ele vai lembrar disso.',B];M(-v,'Ajuda a parceiro preso');crS('lealdade',8);crS('respeito',6);return ['Você pagou o advogado e a feira da família. Na cadeia, o seu nome ficou bem falado.',G]}],
+    ['Deixar ele se virar',()=>{crS('respeito',-6);return ['Ele não esqueceu. Na cadeia, nada se esquece.',B]}]]},
+  {id:'menor',ok:c=>c.cargo>=3,t:'O moleque da rua',x:'Um menino de 13 anos da comunidade veio pedir para trabalhar com você. Disse que quer ter um tênis igual ao seu.',ch:[
+    ['Mandar de volta para a escola e pagar o material',()=>{crS('apoio',8);S('fel',4);M(-500,'Material escolar');return ['Você comprou a mochila, o caderno e o tênis. "Se eu te ver aqui de novo, conto pra sua mãe." Ele riu e voltou para a escola.',G]}],
+    ['Arrumar um bico honesto no lava-jato',()=>{crS('apoio',5);return ['Ele agora lava carro depois da aula e ganha o próprio dinheiro.',G]}]]},
+  {id:'proibidao',ok:c=>c.cargo>=5,t:'🎤 Música com o seu vulgo',x:'Um MC da comunidade gravou um funk citando o seu vulgo. A música está estourando.',ch:[
+    ['Curtir e bancar o clipe',()=>{M(-20000,'Clipe');crS('respeito',8);crS('calor',12);if(P.social?.ativo)ganharSeguidores(rnd(5000,60000));return ['O clipe bateu milhões de views. A polícia também assistiu.',B]}],
+    ['Pedir para tirar o seu nome',()=>{crS('calor',-4);return ['O MC trocou o vulgo. Discrição é sobrevivência.',G]}]]},
+  {id:'desvio',ok:c=>c.lealdade<40&&c.cargo>=2,t:'Desconfiança',x:'A liderança acha que está faltando dinheiro no caixa da sua área e chamou você para conversar.',ch:[
+    ['Mostrar as contas e devolver o que falta',()=>{const v=Math.round(rendaCrime()*2);M(-Math.min(Math.max(0,P.m),v),'Acerto com a liderança');crS('lealdade',20);return ['Você explicou tudo, devolveu o que faltava e saiu vivo da conversa.',G]}],
+    ['Jurar inocência',()=>{if(chance(.5)){crS('lealdade',10);return ['Acreditaram. Dessa vez.',G]}P.crime.cargo=Math.max(0,P.crime.cargo-2);crS('respeito',-20);return ['Não acreditaram. Você foi rebaixad'+o_a()+' e está sendo vigiad'+o_a()+'.',B]}],
+    ['Fugir antes da conversa',()=>{const c=P.crime;c.jurado=c.faccao;sairCrime('Fuga por desconfiança');escolherEstado(true,c.jurado);return ['Você fugiu. Agora é jurad'+o_a()+' de morte.',B]}]]},
+  {id:'politico',ok:c=>c.cargo>=5,t:'🗳️ Visita de político',x:'Um candidato a vereador quer subir o morro para fazer campanha e oferece "parceria" em troca dos votos da comunidade.',ch:[
+    ['Liberar a campanha em troca de dinheiro',()=>{const v=rendaCrime()*2;M(v,'Acordo com político');crS('calor',-6);return [`O candidato pagou ${R$(v)} e prometeu "olhar pela comunidade". Se ganhar, você tem um amigo na Câmara.`,B]}],
+    ['Proibir político no morro',()=>{crS('apoio',3);return ['Ninguém sobe aqui para fazer palanque.',G]}]]},
+  {id:'patrimonio',ok:c=>(typeof valorLuxoCent==='function')&&valorLuxoCent()>cent(rendaCrime()*12*2)&&c.fachadas<2,t:'🔎 Investigação de patrimônio',x:'A Polícia Civil abriu inquérito para saber de onde vêm o seu carro importado, as joias e os imóveis.',ch:[
+    ['Abrir empresas de fachada às pressas',()=>{P.crime.fachadas++;crS('calor',5);return ['Seu contador "esquentou" tudo no papel. O inquérito andou devagar.',B]}],
+    ['Vender os bens antes do bloqueio',()=>{crS('calor',-10);return ['Você vendeu parte das coisas e sumiu com o resto. Discrição, de novo.',B]}],
+    ['Ignorar',()=>{crS('calor',25);return ['A polícia bloqueou as suas contas e a manchete chamou você de "chefão ostentação".',B]}]]}
+];
+function eventoCrime(){
+  const c=P.crime,pool=EVENTOS_CRIME.filter(e=>(c.eventos[e.id]??-99)<year()-2&&e.ok(c));
+  if(!pool.length)return false;
+  const e=pick(pool);c.eventos[e.id]=year();
+  ask(e.t,typeof e.x==='function'?e.x():e.x,e.ch.map(([l,fn])=>[l,()=>naCrime()?fn():'Isso já não é problema seu: você saiu do crime.']));
+  return true;
+}
+// recrutamento para quem não está no crime
+function convitesCrime(){
+  const c=P.crime;
+  if(naCrime()||P.age<18||P.age>35||P.cls>1||c.flags.convidado>year()-4||bloqueioEntrarCrime())return false;
+  if(!chance(P.job?.03:.08))return false;
+  c.flags.convidado=year();
+  const disp=Object.keys(FACCOES).filter(k=>faccaoPresente(k)&&c.jurado!==k);if(!disp.length)return false;
+  const fk=pick(disp),f=FACCOES[fk];
+  ask('Convite para o corre',`Um conhecido de infância, que hoje é gerente da ${f.s}, te chamou no canto: "tá precisando de dinheiro? Lá na boca tem vaga. ${R$(CARGOS_CRIME[0].renda)} por mês, pagamento toda sexta."`,[
+    ['Aceitar',()=>entrarCrime(fk,'Convite')],
+    ['Recusar com respeito',()=>'Você agradeceu e seguiu o seu caminho. Ele disse que a porta fica aberta.'],
+    ['Avisar que nunca vai entrar',()=>{S('fel',2);return ['Você disse que não quer essa vida. Ele riu e disse "todo mundo fala isso".',G]}]
+  ]);
+  return true;
+}
+// ---------- prisão com facção ----------
+function acoesPrisaoCrime(){
+  const c=P.crime,f=faccaoAtual(),L=[];
+  const item=(k,t,sub,fn)=>L.push({grp:'Facção na cadeia',k:'prisao:'+k,t,sub,fn,ok:true});
+  if(naCrime()){
+    item('sintonia','Fechar com a facção no pavilhão',`${f.s} protege os seus · respeito +`,()=>{crS('respeito',5);P.prisao.convivencia=cl(P.prisao.convivencia+8);return ['Na cadeia, a facção cuida dos seus: comida da família, proteção e advogado.',G]});
+    if(c.cargo>=4)item('comandar','Comandar o corre de dentro',`Renda menor · risco de pena maior`,()=>{const v=Math.round(rendaCrime()*3);M(v,'Corre comandado da cadeia');if(chance(.25)){P.prisao.restantes+=2;memoriaPenal('Aumento da pena','Celular apreendido na cela');return ['Acharam o celular escondido na cela. Mais dois anos.',B]}return [`Mesmo preso, você mandou na sua área. ${R$(v)} chegaram para a família.`,B]});
+  }else if(!c.flags.recusouCadeia||c.flags.recusouCadeia<year()-2){
+    item('fechar','Fechar com a facção que manda no pavilhão','Proteção na cadeia, mas você entra para o crime',()=>{const disp=Object.keys(FACCOES).filter(k=>k!=='mil'&&faccaoPresente(k)&&c.jurado!==k);const fk=pick(disp.length?disp:['cdm']);const r=entrarCrime(fk,'Entrou na cadeia');P.prisao.convivencia=cl(P.prisao.convivencia+15);return r});
+  }
+  return L;
+}
+// ---------- virada do ano ----------
+function anoCrime(){
+  const c=P.crime;if(!c)return;
+  if(c.jurado&&!naCrime()&&faccaoPresente(c.jurado)&&!estaPreso()&&chance(.12)){
+    ask('☠️ Jurad'+o_a()+' de morte',`Homens da ${FACCOES[c.jurado].s} perguntaram por você no bairro. Eles não esqueceram.`,[
+      ['Mudar de estado de novo',()=>{escolherEstado(true,c.jurado);return ''}],
+      ['Pedir proteção na igreja e não sair de casa',()=>{S('fel',-8);if(chance(.6))return ['Passou meses trancad'+o_a()+' em casa. O perigo diminuiu.',B];return baleado('por homens da facção que te jurou')}],
+      ['Pagar para limpar o nome',()=>{const v=50000+Math.round(P.m*.3);if(temSaldo(v)){M(-v,'Acerto com a facção');c.jurado=null;return ['Um intermediário levou o dinheiro. Seu nome saiu da lista.',G]}return ['Você não tinha o dinheiro.',B]}]
+    ]);
+  }
+  if(!naCrime()){convitesCrime();return}
+  const f=faccaoAtual();
+  if(!estaPreso()){
+    const v=c.flags.semRenda===year()-1?0:Math.round(rendaCrime()*12*rnd(70,120)/100);if(v){M(v,'Renda do crime');c.faturado+=v}
+    if(f.estilo==='empresa'&&c.batizado){const m=Math.round(v*.1);M(-m,'Mensalidade da Família');}
+    crS('calor',CARGOS_CRIME[c.cargo].calor-8-c.fachadas*3+(c.guerra?6:0)-c.apoio/20);
+  }
+  c.anos++;
+  if(c.divida>0){
+    if(c.flags.cobrado===year()-1||c.divida>rendaCrime()*6){
+      ask('💀 Cobrança',`A facção mandou cobrar os ${R$(c.divida)} que você deve. Desta vez não é recado.`,[
+        ['Pagar tudo agora',()=>{if(!temSaldo(c.divida))return baleado('numa cobrança da própria facção');M(-c.divida,'Dívida com a facção');c.divida=0;return ['Você pagou até o último centavo.',G]}],
+        ['Fugir para outro estado',()=>{const fk=c.faccao;c.jurado=fk;sairCrime('Fuga por dívida');escolherEstado(true,fk);return ['Você fugiu devendo. Jurad'+o_a()+' de morte.',B]}],
+        ['Trabalhar de graça até quitar',()=>{c.flags.semRenda=year();c.divida=Math.round(c.divida*.4);crS('respeito',-8);return ['Um ano trabalhando sem ver a cor do dinheiro.',B]}]
+      ]);
+      return;
+    }else c.flags.cobrado=year();
+  }
+  if(estaPreso())return;
+  if(c.guerra&&c.guerra.ano<year()-2&&chance(.5)){c.guerra=null;log('A guerra entre facções esfriou na sua área.',G)}
+  // morte e ferimentos
+  const risco=CARGOS_CRIME[c.cargo].risco*(c.guerra?2.5:1);
+  if(chance(risco*3.2)){const r=baleado(pick(['numa troca de tiros','numa emboscada de rivais','durante uma operação policial']),false);log(r[0],B);if(P.s.sau<=0)return}
+  // prisão
+  const p=Math.max(0,(c.calor-25)/240-c.apoio/900)+c.cargo*.006;
+  if(chance(p)){flagrante();return}
+  // subida
+  const prox=CARGOS_CRIME[c.cargo+1];
+  if(prox&&c.respeito>=prox.resp&&c.lealdade>=45&&c.flags.subiu!==year()-1&&chance(.6))subirCargo();
+  else if(chance(.75))eventoCrime();
+  crS('respeito',2);
+  if(c.cargo===7&&!c.flags.topo){c.flags.topo=1;log(`Você chegou ao topo: ${nomeCargoCrime()} da ${f.n}. Seu nome é sussurrado nas cadeias do país inteiro.`,B)}
+}
+// ---------- mudança de estado ----------
+function bloqueioMudanca(){
+  if(P.age<18)return 'A partir dos 18 anos';
+  if(estaPreso())return 'Na prisão';
+  if(P.pol?.cargo)return 'Você tem mandato: renuncie antes de se mudar';
+  if(!temSaldo(5000))return 'Mudança custa R$ 5.000';
+  return '';
+}
+function escolherEstado(fuga=false,fkFuga=null){
+  const regs=Object.entries(REG);
+  (fuga?dialogoPrioritario:ask)(fuga?'Para onde fugir?':'Mudar de estado','Escolha a região.',[
+    ...regs.map(([rk,r])=>[`${r.nome} — ${r.d}`,()=>{
+      dialogoPrioritario('Qual estado?',`Estados do ${r.nome}.`,[
+        ...r.uf.map((u,i)=>[`${u[0]} · ${u[1]}`,()=>{
+          dialogoPrioritario('Capital ou interior?',`Em ${u[0]}, você quer morar onde?`,[
+            [`Na capital, ${u[1]}`,()=>mudarEstado(rk,i,true,fuga,fkFuga),rk===P.reg&&u[0]===P.uf&&!P.cid.startsWith('interior')],
+            [`No interior de ${u[0]}`,()=>mudarEstado(rk,i,false,fuga,fkFuga),rk===P.reg&&u[0]===P.uf&&P.cid.startsWith('interior')]
+          ]);return ''}]),
+      ]);return ''}]),
+    ...(fuga?[]:[['Desistir',()=>'']])
+  ]);
+}
+function mudarEstado(rk,i,capital,fuga=false,fkFuga=null){
+  const r=REG[rk],[uf,cap]=r.uf[i],antes=P.uf,cidAntes=P.cid;
+  M(-Math.min(Math.max(0,P.m),fuga?2000:5000),'Mudança de estado');
+  P.reg=rk;P.uf=uf;P.cid=capital?cap:'interior de '+uf;
+  const L=[];
+  if(P.job&&!P.job.pol){const n=P.job.n;sairEmprego('Mudança de estado');L.push(`deixou o emprego de ${n}`)}
+  if(P.fac)L.push('transferiu a faculdade');
+  for(const a of P.amigos||[])if(a.vivo)a.rel=Math.max(0,(a.rel||50)-15);
+  if(P.par&&(P.par.rel||50)<45&&chance(.5)){L.push(separarPar(P.par,'Não quis se mudar').replace(/\.$/,'').toLowerCase())}
+  const c=P.crime;
+  if(c){
+    c.calor=Math.round(c.calor*(fuga?.3:.6));
+    if(naCrime()){
+      if(faccaoPresente(c.faccao)){if(c.cargo>=5){crS('respeito',5);L.push(`a ${faccaoAtual().s} mandou você abrir frente lá`)}else L.push(`a ${faccaoAtual().s} também manda por lá`)}
+      else{const f=faccaoAtual();sairCrime('Mudou para onde a facção não tem força');L.push(`ficou sem contato com a ${f.s}, que não tem força lá`)}
+    }
+    if(c.jurado&&faccaoPresente(c.jurado))L.push(`cuidado: a ${FACCOES[c.jurado].s} também está lá`);
+  }
+  S('fel',fuga?-4:rnd(2,6));
+  return [`${fuga?'Fuga':'Mudança'}: você saiu de ${cidAntes.startsWith('interior')?'o '+cidAntes:cidAntes} (${antes}) e foi morar ${capital?'em '+cap:'no interior de '+uf}, ${r.nome}. ${r.g}!${L.length?' Você '+L.join(', ')+'.':''}`,fuga?B:G];
+}
+// ---------- tela ----------
+function renderCrime(){
+  const c=P.crime,f=faccaoAtual(),btn=(k,tit,sub,motivo)=>`<button class="act" data-k="${esc(k)}" ${motivo||!P.vivo?'disabled':''}>${esc(tit)}<small>${esc(motivo||sub)}</small></button>`;
+  const barra=(n,v,cor,ico)=>`<div class="pol-meter"><span>${ico} ${n}</span><b>${v}%</b><i><em style="width:${v}%;background:${cor}"></em></i></div>`;
+  let h='';
+  if(!naCrime()){
+    h+=`<div class="pol-hero" style="--pc:#334155"><div class="pol-ico">🌃</div><div><b>Fora do crime</b><small>${c.saiu?'Saiu em '+c.saiu.ano+' · '+esc(c.saiu.motivo):'Vida longe do corre'}${c.jurado?' · jurad'+o_a()+' pela '+FACCOES[c.jurado].s:''}</small></div></div>`;
+    h+='<p class="relmuted">O crime paga rápido e cobra caro: cadeia, guerra, dívida com a facção e a família com medo. Tudo aqui é ficção inspirada no crime organizado brasileiro.</p>';
+    h+=btn('crime:entrar','Entrar para o crime','Escolher uma das facções que dominam a sua região',bloqueioEntrarCrime());
+    const pres=Object.entries(FACCOES).filter(([k])=>faccaoPresente(k)).map(([,x])=>x);
+    h+='<h5>🗺️ Quem manda na sua região</h5>'+`<div class="facts">${pres.map(x=>`<div><span>${esc(x.s)}</span><b>${esc(x.n)}</b></div>`).join('')||'<div><span>—</span><b>Nenhuma facção forte</b></div>'}</div>`;
+  }else{
+    const cargo=nomeCargoCrime();
+    h+=`<div class="pol-hero" style="--pc:${f.cor}"><div class="pol-ico">${c.cargo>=6?'👑':c.cargo>=4?'💼':c.cargo===3?'🛡️':'🌃'}</div><div><b>${esc(cargo)}</b><small>${esc(f.s+' · '+f.n)}${c.batizado?' · batizad'+o_a():''}${c.guerra?' · em guerra':''}</small></div></div>`;
+    h+=`<div class="pol-meters">${barra('Respeito',c.respeito,'linear-gradient(90deg,#f59e0b,#ea580c)','🫡')}${barra('Lealdade da facção',c.lealdade,'linear-gradient(90deg,#22c55e,#15803d)','🤝')}${barra('Calor da polícia',c.calor,'linear-gradient(90deg,#f87171,#b91c1c)','🚨')}${barra('Apoio da comunidade',c.apoio,'linear-gradient(90deg,#0ea5e9,#6366f1)','🏘️')}</div>`;
+    const prox=CARGOS_CRIME[c.cargo+1];
+    h+=`<div class="facts">${[['Função',CARGOS_CRIME[c.cargo].d],['Renda',R$(rendaCrime())+'/mês'],['Próximo cargo',prox?nomeCargoCrime(c.cargo+1)+' · respeito '+prox.resp+'%':'Você está no topo'],['Territórios tomados',String(c.territorios)],['Negócios de fachada',String(c.fachadas)],...(c.divida?[['Dívida com a facção',R$(c.divida)]]:[]),['Anos no crime',String(c.anos)],['Total faturado',R$(c.faturado)],['Prisões',String(c.prisoes)]].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
+    let g='';
+    for(const a of ACOES_CRIME){
+      if(!a.ok(c))continue;
+      if(a.grp!==g){g=a.grp;h+=`<h5>${{'O corre':'💸','Território':'🏚️','Guerra':'🔥','Acertos':'🤝'}[g]} ${g}</h5>`}
+      h+=btn('crime:'+a.k,a.n,a.d+(a.free?'':' · 1 ponto'),(a.dis&&a.dis())||(a.free?'':bloqueioTempo('crime:'+a.k)));
+    }
+  }
+  if(c.historico.length)h+='<h5>📜 Ficha no crime</h5>'+`<div class="facts">${c.historico.slice(-10).reverse().map(x=>`<div><span>${x.ano} · ${esc(x.tipo)}</span><b>${esc(x.detalhe)}</b></div>`).join('')}</div>`;
+  return h;
+}
+function executarCrime(k){
+  const [,acao]=k.split(':'),c=P.crime;
+  if(estaPreso()||P.age<18)return false;
+  if(acao==='entrar'){if(bloqueioEntrarCrime())return false;escolherFaccao();return true}
+  if(!naCrime())return false;
+  const a=ACOES_CRIME.find(x=>x.k===acao);
+  if(!a||!a.ok(c)||(a.dis&&a.dis()))return false;
+  if(a.free){const r=a.fx();if(r){const[t,cor]=r;log(t,cor);mostrarResultado(t,cor)}render();save();return true}
+  if(bloqueioTempo('crime:'+acao))return false;
+  act('crime:'+acao,a.fx);return true;
+}
+
 // ---------- cotidiano ampliado ----------
 const CENAS_VIDA=[
   {"id":"primeira-palavra","a":[0,3],"tema":"familia","texto":"Você descobriu uma palavra nova e repete sem parar.","opcoes":[{"tipo":"positivo","acao":"Sua família ensina outra palavra brincando","resultado":"A conversa virou uma brincadeira.","efeitos":{"int":3,"fel":2}},{"tipo":"negativo","acao":"A palavra que você repete vira um pequeno escândalo no almoço","resultado":"Foi um dia de confusão.","efeitos":{"fel":-2}},{"tipo":"neutro","acao":"Continuar fazendo sons","resultado":"Cada palavra veio em seu tempo.","efeitos":{}}]},
@@ -3276,6 +3617,7 @@ function ageUp(){
   if(!estaPreso())anoIntimo();
   anoJustica();
   anoPolitica(anterior);
+  anoCrime();
   if(P.age>45)S('sau',-rnd(0,2));
   if(P.age>70)S('sau',-rnd(1,5));
   P.s.fel=cl(P.s.fel+(P.s.fel<55?1:-1));
@@ -3459,6 +3801,7 @@ function ACTS(){
   add(r.rotulo,'mus','Ouvir e dançar música da terra',r.mus.join(', '),a>=3,()=>{const f=pick(r.mus);S('fel',4);return`Ano embalado por ${f}.`});
   add('Lazer','passeio','Passeio no fim de semana','R$ 80 · 2 pontos',a>=12&&temSaldo(80),()=>{M(-80,'Passeio');S('fel',6);return'Foi passear e a previsão de chuva acertou bem no meio do passeio.'});
   add('Lazer','via','Viajar para outra região','R$ 3.000',a>=18&&P.m>=3000,()=>{ask('Para onde?','Escolha a região da viagem.',Object.entries(REG).filter(([k])=>k!==P.reg).map(([k,x])=>[x.nome,()=>{M(-3000);S('fel',rnd(7,11));return[`Você viajou para o ${x.nome}: comeu ${pick(x.comida)}, curtiu ${pick(x.festa)} e voltou falando "${x.g}".`,G]}]));return''});
+  add('Lazer','mudar','Mudar de estado',bloqueioMudanca()||'R$ 5.000 · recomeçar a vida em outro estado',!bloqueioMudanca(),()=>{escolherEstado();return ''});
   add('Lazer','bal','Sair para a balada','R$ 200',a>=18&&a<60&&P.m>=200,()=>{M(-200);S('fel',5);if(chance(.15)){S('sau',-3);return['Ressaca de dois dias.',B]}return'Noite boa, voltou de app às 5 da manhã.'});
   add('Lazer','mega','Jogar na Mega-Sena','R$ 6 · chance de 1 em 50 milhões',a>=18&&P.m>=6,()=>{M(-6);const x=random();if(x<2e-8){M(60e6);S('fel',30);return['VOCÊ GANHOU A MEGA-SENA! R$ 60 milhões!',G]}if(x<1/17000){M(45000);return['Acertou a quina: R$ 45.000!',G]}if(x<1/2300){M(1000);return['Acertou a quadra: R$ 1.000.',G]}return'Nenhum número. Como sempre.'});
   return L;
@@ -3942,9 +4285,10 @@ function renderSheet(reset=false){
     if(estaPreso())h+=facts([['Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
     list(ACTS());
   }
-  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba!=='pol'}">💼 Trabalho e estudos</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button></div>`;
+  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button></div>`;
+  if(sheet==='c'&&carreiraAba==='crime')h+=estaPreso()?'<p class="relmuted">Na prisão, a vida no crime continua pelas ações da facção em Atividades.</p>':renderCrime();
   if(sheet==='c'&&carreiraAba==='pol')h+=estaPreso()?'<p class="relmuted">Na prisão não há vida política. Se houve condenação, a Ficha Limpa vai pesar depois.</p>':renderPolitica();
-  if(sheet==='c'&&carreiraAba!=='pol'){
+  if(sheet==='c'&&carreiraAba==='trab'){
     h+=facts([['Ocupação',occ()],['Salário',P.job?R$(P.job.sal)+'/mês':P.apos?R$(P.apos)+'/mês (INSS)':'—'],['Salário previsto na virada',R$(reais(remuneracaoCent()))],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Anos de contribuição',P.wy],['Desempenho',P.desempenho+'%'],...Object.entries(TRILHAS).map(([k,n])=>[n,P.habilidades[k]+'% · '+(P.experiencia[k]/365).toFixed(1)+' anos de experiência']),...(P.fac?[['Progresso acadêmico',P.fac.y+'/'+CURSOS[P.fac.c][2]+' anos · resultado '+P.fac.resultado+'%']]:[])]);
     list(CARR());
     if(P.educacao.length){h+='<h5>Histórico escolar</h5>'+facts(P.educacao.slice(-8).map(e=>[e.ano+' · '+esc(e.tipo),e.curso]))}
@@ -3970,7 +4314,7 @@ function renderSheet(reset=false){
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
-  if(k.startsWith('carr:')){carreiraAba=k.slice(5)==='pol'?'pol':'trab';renderSheet(true);return true}
+  if(k.startsWith('carr:')){const a=k.slice(5);carreiraAba=['pol','crime'].includes(a)?a:'trab';renderSheet(true);return true}
   if(estaPreso()&&!k.startsWith('prisao:')&&!['agenda','dia','rel-voltar'].includes(k))return false;
   if(k==='agenda'){
     ask('Planejar uma data',`Dia atual: ${P.tempo.dia}. Avance dentro deste ano sem aumentar a idade nem recuperar pontos anuais.`,[
@@ -3982,6 +4326,7 @@ function executarAcao(k){
   if(k==='dia'){proximoDia();return true}
   if(k.startsWith('soc:'))return executarSocial(k);
   if(k.startsWith('pol:'))return executarPolitica(k);
+  if(k.startsWith('crime:'))return executarCrime(k);
   if(k.startsWith('int:'))return executarIntimo(k);
   if(k==='rel-voltar'){relPerfil=null;renderSheet(true);return true}
   if(k==='escola'&&P.age>=5&&(P.sch||P.fac)){escolherContato(k);save();return true}
@@ -4050,7 +4395,7 @@ function migrate(p){
   p.amigos??=[];
   p.par??=null;p.pais??=[];p.fil??=[];
   p.exRelacoes??=[];
-  p.social??=novoSocial();p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;
+  p.social??=novoSocial();p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.crime??=novoCrime();p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};

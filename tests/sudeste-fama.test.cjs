@@ -37,7 +37,8 @@ function jogo({ saved, uf = 'Rio de Janeiro', cid = 'Rio de Janeiro', reg = 'SE'
   const responderTudo = (i = 0, limite = 200) => {
     let n = 0;
     while (api.Q.length && n++ < limite) {
-      const bs = mc().filter(b => !b.disabled);
+      const bs = mc().filter(b => !b.disabled && !/nova vida/i.test(b.textContent));
+      if (!bs.length) { api.Q.length = 0; break; }
       (bs[i] || bs[0]).onclick();
     }
     return n;

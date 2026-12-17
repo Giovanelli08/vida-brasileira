@@ -4,6 +4,20 @@ Simulador de vida focado no Brasil. Você escolhe região, estado, classe social
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.10 — Vida do crime e mudança de estado
+
+Fica em **Carreira → Crime**. Tudo é ficção inspirada em pesquisas e reportagens sobre o crime organizado brasileiro, com facções inventadas. Só adultos (18+) entram no crime.
+
+- **6 facções fictícias, cada uma com o seu modelo:** a "empresa" paulista (batismo, padrinho, mensalidade e sintonias), o comando territorial carioca (dono do morro, baile e guerra), a facção amazônica dos rios e da fronteira, a nordestina nascida nos presídios, a gaúcha das vilas e da fronteira sul e a milícia de ex-policiais (só no Rio). Cada uma é forte em algumas regiões.
+- **8 cargos:** olheiro, avião, vapor, soldado, gerente da boca, gerente geral, o chefe do território (dono do morro, sintonia, patrão do porto…) e o topo da facção. A milícia tem cargos próprios.
+- **Medidores:** respeito, lealdade da facção, calor da polícia e apoio da comunidade. Há renda anual, dívida com a facção e territórios.
+- **Ações:** corre extra, mostrar serviço, arrego, negócio de fachada, ajudar a comunidade, baile funk, taxa da milícia, escolta de carga, tomar território, trégua e acertar a dívida.
+- **Eventos:** operação policial, apreensão, tribunal do crime, salve geral, invasão de rival, chegada da milícia, a mãe pedindo para sair, o pastor, arrego da polícia, parceiro preso, o menino que quer entrar (só dá para mandá-lo de volta à escola), música com o seu vulgo, político pedindo votos e investigação de patrimônio.
+- **Consequências:** flagrante (ficar calado, advogado, suborno ou delação), prisão longa, baleamento e morte, jurado de morte por delação ou fuga, e cobrança de dívida.
+- **Na cadeia:** quem é de facção continua no corre e pode comandar de dentro. Quem não é pode "fechar" com a facção do pavilhão.
+- **Sair do crime:** pela igreja, pedindo liberação à liderança ou fugindo para outro estado.
+- **Mudar de estado** (Atividades → Lazer): região, estado e capital ou interior. A mudança tem consequências: emprego, amigos, relacionamento, faculdade, e a facção pode não ter força no lugar novo.
+
 ## Versão 0.9 — Política
 
 Fica em **Carreira → Política**, uma sub-aba dentro de Carreira.
