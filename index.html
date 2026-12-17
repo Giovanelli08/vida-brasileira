@@ -319,7 +319,13 @@ const JOBS=[
  {n:'Enfermeiro(a)',ed:3,cur:'Enfermagem',sal:5800,df:.3},{n:'Analista administrativo',ed:3,cur:'Administração',sal:6200,df:.35},{n:'Desenvolvedor(a) de software',ed:3,cur:'Computação',sal:8800,df:.45},
  {n:'Engenheiro(a)',ed:3,cur:'Engenharia',sal:10500,df:.45},{n:'Advogado(a)',ed:3,cur:'Direito',sal:8500,df:.4},{n:'Médico(a)',ed:3,cur:'Medicina',sal:19000,df:.3},
  {n:'Agrônomo(a)',ed:3,cur:'Agronomia',sal:9500,df:.35},{n:'Artista independente',ed:0,sal:2000,art:1},{n:'Analista de banco',ed:3,cur:'Administração',sal:14000,df:.75,r:['SE']},
- {n:'Servidor(a) federal',ed:3,sal:13500,conc:1,df:.8},{n:'Juiz(a)',ed:3,cur:'Direito',sal:35000,conc:1,df:.95}
+ {n:'Servidor(a) federal',ed:3,sal:13500,conc:1,df:.8},{n:'Juiz(a)',ed:3,cur:'Direito',sal:35000,conc:1,df:.95},
+ {n:'Jovem aprendiz',ed:1,sal:820,trilha:'atendimento'},{n:'Recepcionista',ed:2,sal:1900,trilha:'atendimento'},
+ {n:'Auxiliar de cozinha',ed:0,sal:1700,trilha:'tecnica'},{n:'Cozinheiro(a)',ed:1,sal:2550,trilha:'tecnica'},
+ {n:'Eletricista',ed:2,sal:2900,trilha:'tecnica',min:25},{n:'Mecânico(a)',ed:1,sal:2700,trilha:'tecnica',min:20},
+ {n:'Designer gráfico',ed:2,sal:3100,trilha:'software',min:20},{n:'Analista de suporte de TI',ed:2,sal:3400,trilha:'software',min:25},
+ {n:'Analista de dados',ed:3,cur:'Computação',sal:7100,trilha:'software',min:40},{n:'Técnico(a) de segurança do trabalho',ed:2,sal:3700,trilha:'tecnica',min:30},
+ {n:'Gerente de restaurante',ed:2,sal:4800,trilha:'atendimento',min:45},{n:'Agente administrativo municipal',ed:2,sal:2800,trilha:'atendimento',conc:1,df:.25}
 ];
 const ED=['Sem escolaridade','Ensino fundamental','Ensino médio','Ensino superior'];
 const TITULOS=['hexa','hepta','octa','enea','deca'];
@@ -379,7 +385,7 @@ function assumirCargo(j){
   if(P.job)P.historicoCarreira.push({ano:year(),dia:P.tempo.dia,cargo:P.job.n,tipo:'Saída'});
   const trilha=trilhaCargo(j);
   if(!P.job||P.job.trilha!==trilha)P.desempenho=50;
-  P.job={...j,trilha,nivel:j.nivel||1};
+  P.job={...j,trilha,nivel:j.nivel||1,base:j.base||j.n};
   P.intervalos.push({diaInicio:P.tempo.dia,diaFim:null,anualCent:cent(P.job.sal*13),cargo:P.job.n,trilha:P.job.trilha});
   P.historicoCarreira.push({ano:year(),dia:P.tempo.dia,cargo:P.job.n,tipo:'Entrada'});
 }
@@ -393,12 +399,13 @@ function remuneracaoCent(intervalos=P.intervalos){
   return intervalos.reduce((total,i)=>total+Math.round(i.anualCent*Math.max(0,(i.diaFim??366)-i.diaInicio)/365),0);
 }
 function ofertaPromocao(){
-  if(!P.job||P.job.nivel>=3)return 'Sem próximo cargo disponível';
+  if(!P.job||!proximoCargo(P.job))return 'Sem próximo cargo disponível';
   if(P.flags['promo:'+P.age])return 'Já recebeu uma proposta de promoção neste ano';
   const k=P.job.trilha;
-  if((P.experiencia[k]||0)<730)return 'Exige 2 anos de experiência na trilha';
-  if(P.desempenho<75)return 'Exige desempenho de 75%';
-  if(P.habilidades[k]<45)return 'Exige habilidade de 45%';
+  const nivel=P.job.nivel||1,anos=[2,3,5,7][nivel-1]||7,desempenho=[75,80,85,90][nivel-1]||90,habil=[45,55,65,75][nivel-1]||75;
+  if((P.experiencia[k]||0)<anos*365)return 'Exige '+anos+' anos de experiência na trilha';
+  if(P.desempenho<desempenho)return 'Exige desempenho de '+desempenho+'%';
+  if(P.habilidades[k]<habil)return 'Exige habilidade de '+habil+'%';
   return '';
 }
 function oferecerPromocao(){
@@ -406,7 +413,7 @@ function oferecerPromocao(){
   P.flags['promo:'+P.age]=1;
   const atual=P.job.n;
   const cargo={...P.job,nivel:P.job.nivel+1,sal:Math.round(P.job.sal*1.22)};
-  cargo.n=(P.job.base||P.job.n.replace(/ · (Pleno|Sênior)$/,''))+' · '+(cargo.nivel===2?'Pleno':'Sênior');
+  cargo.n=proximoCargo(P.job);
   cargo.base=P.job.base||P.job.n;
   ask('Oferta de promoção',`${cargo.n} · ${R$(cargo.sal)}/mês. Aceitar esta responsabilidade?`,[
     ['Aceitar promoção',()=>{if(P.job?.n!==atual)return 'A oferta expirou após a mudança de cargo.';assumirCargo(cargo);S('fel',6);return[`Promoção aceita: ${cargo.n}.`,G]}],
@@ -713,6 +720,213 @@ function next(){
 // ---------- eventos ----------
 const G='good',B='bad';
 
+
+// ---------- 0.6: carreiras, promoções e histórias de crime ----------
+const GRUPOS_FICCAO=[
+  {id:'ponte',nome:'União da Ponte',tipo:'Facção fictícia',reg:['N','NE','CO','SE','S']},
+  {id:'horizonte',nome:'Bando do Horizonte',tipo:'Facção fictícia',reg:['N','NE','CO','SE','S']},
+  {id:'mare',nome:'Coalizão da Maré Alta',tipo:'Facção fictícia',reg:['N','NE','SE']},
+  {id:'serra',nome:'Aliança da Serra Cinzenta',tipo:'Facção fictícia',reg:['CO','S','SE']},
+  {id:'vila',nome:'Círculo da Vila',tipo:'Grupo miliciano fictício',reg:['N','NE','CO','SE','S']},
+  {id:'farol',nome:'Conselho do Farol',tipo:'Grupo miliciano fictício',reg:['NE','SE','S']}
+];
+const CARGOS_FICCAO=['Aviãozinho','Integrante','Veterano(a)','Encarregado(a)','Liderança','Chefe do grupo'];
+function crimeAtivo(){return P?.crime?.status==='ativo'}
+function grupoCrime(){return GRUPOS_FICCAO.find(g=>g.id===P.crime.grupo)}
+function cargoCrime(){return CARGOS_FICCAO[P.crime.nivel]||CARGOS_FICCAO[0]}
+function memoriaCrime(tipo,detalhe=''){
+  const c=P.crime;c.historico.push({ano:year(),dia:P.tempo.dia,tipo,detalhe});
+  if(c.historico.length>80)c.historico.shift();
+}
+function tensaoCrime(n){P.crime.tensao=cl(P.crime.tensao+n)}
+function entrarCrime(id){
+  if(!P.vivo||P.age<18||estaPreso()||crimeAtivo()||P.prisao.foragido)return '';
+  const g=GRUPOS_FICCAO.find(x=>x.id===id&&x.reg.includes(P.reg));
+  if(!g)return '';
+  dialogoPrioritario('Escolha com consequências',g.nome+' é uma organização fictícia. Aceitar este arco narrativo pode custar emprego, saúde, vínculos e liberdade. Deseja continuar?',[
+    ['Recusar e seguir a vida',()=> 'Você rejeitou o envolvimento.'],
+    ['Aceitar o arco narrativo',()=>{
+      if(P.job)sairEmprego('Saída para arco criminal');
+      if(P.fac){registrarEducacao(P.fac.c,'Trancamento');P.fac=null}
+      Object.assign(P.crime,{status:'ativo',grupo:g.id,nivel:0,anos:0,anosCargo:0,tensao:35,ultimoEvento:null,ofertaAno:null,ultimoAno:null});
+      P.crime.entradas++;memoriaCrime('Entrada',g.nome+' · '+cargoCrime());S('fel',-5);
+      return ['Você entrou no arco narrativo de '+g.nome+'. Cargo inicial: '+cargoCrime()+'.',B];
+    }]
+  ]);return '';
+}
+function escolherCrime(){
+  if(P.age<18||crimeAtivo()||estaPreso()||P.prisao.foragido)return '';
+  ask('Histórias do mundo do crime','Escolha um cenário de ficção. Os grupos, cargos e desfechos não representam organizações reais ou atividades práticas.',[
+    ...GRUPOS_FICCAO.filter(g=>g.reg.includes(P.reg)).map(g=>[g.nome+' · '+g.tipo,()=>entrarCrime(g.id)]),
+    ['Voltar',()=>'']
+  ]);return '';
+}
+function sairCrime(motivo='Decisão de abandonar o grupo'){
+  if(!crimeAtivo())return '';
+  memoriaCrime('Saída',motivo+' · '+(grupoCrime()?.nome||'Grupo'));
+  P.crime.status='fora';P.crime.saidas++;P.crime.ofertaAno=null;
+  return 'Você deixou o arco criminal. O histórico permanece.';
+}
+function abandonarCrime(){
+  ask('Reconstruir a vida','Abandonar o grupo não apaga o passado, mas abre espaço para estudo, emprego e apoio. Confirma?',[
+    ['Buscar uma vida diferente',()=>{const msg=sairCrime();S('fel',6);return [msg,G]}],
+    ['Continuar por enquanto',()=>'']
+  ]);return '';
+}
+function apoioReintegracao(){
+  if(crimeAtivo()||P.crime.entradas===0&&P.prisao.entradas===0)return '';
+  P.crime.apoio++;S('fel',5);S('int',2);habilidade('atendimento',3);
+  memoriaCrime('Reintegração','Apoio para educação e emprego');
+  return ['Você participou de uma iniciativa fictícia de reintegração. Novas perspectivas apareceram.',G];
+}
+function promocaoCrime(){
+  const c=P.crime;
+  if(!crimeAtivo()||c.nivel>=CARGOS_FICCAO.length-1||c.ofertaAno===year())return false;
+  c.ofertaAno=year();
+  const atual=c.nivel,g=grupoCrime(),proximo=CARGOS_FICCAO[atual+1];
+  ask('Mudança de posição · '+g.nome,'Uma reviravolta na história criou uma vaga de '+proximo+'. Assumir a posição aumenta o peso das decisões e a possibilidade de consequências graves no jogo.',[
+    ['Aceitar a mudança',()=>{
+      if(!crimeAtivo()||c.nivel!==atual)return '';
+      c.nivel++;c.anosCargo=0;tensaoCrime(8);memoriaCrime('Mudança de cargo',cargoCrime());
+      return ['Sua posição narrativa passou a '+cargoCrime()+'. A pressão aumentou.',B];
+    }],
+    ['Recusar a mudança',()=>{S('fel',2);return 'Você permaneceu no mesmo cargo.'}],
+    ['Deixar o grupo',()=>{const msg=sairCrime('Recusou uma mudança de posição');S('fel',4);return [msg,G]}]
+  ]);return true;
+}
+function ocorrenciaCrime(){
+  const c=P.crime,g=grupoCrime(),grupo=g?.nome||'O grupo';
+  const eventos=[
+    {id:'familia',t:'A família percebeu',x:'As mudanças na sua rotina preocuparam pessoas próximas.',op:[
+      ['Conversar com sinceridade',()=>{const n=pick(pessoasSociais().filter(n=>n.vivo&&n.a>=18));if(n)efeitoRel(n,'Conversa sobre escolhas',4,3,3);return 'Você ouviu a preocupação de quem gosta de você.'}],
+      ['Pedir apoio para recomeçar',()=>{const msg=sairCrime('Apoio familiar');S('fel',8);return [msg,G]}],
+      ['Evitar o assunto',()=>{S('fel',-5);tensaoCrime(5);return ['O silêncio aumentou a distância.',B]}]]},
+    {id:'boato',t:'Versões de um boato',x:'Uma notícia sobre '+grupo+' trouxe desconfiança e tensão.',op:[
+      ['Não alimentar o boato',()=>{S('fel',1);return 'Você não participou da discussão.'}],
+      ['Pensar no futuro',()=>{S('int',2);return 'Você refletiu sobre suas escolhas.'}],
+      ['Romper com o grupo',()=>[sairCrime('Desgaste interno'),G]]]},
+    {id:'vizinhanca',t:'O bairro está preocupado',x:'Moradores comentaram que a convivência mudou depois dos conflitos.',op:[
+      ['Ouvir os moradores',()=>{S('fel',1);return 'Você ouviu relatos de pessoas afetadas.'}],
+      ['Apoiar uma atividade comunitária legítima',()=>{S('fel',4);return 'Você ajudou em uma iniciativa local.'}],
+      ['Buscar ajuda para sair',()=>[sairCrime('Recomeço na comunidade'),G]]]},
+    {id:'ruptura',t:'Ruptura interna',x:'Uma divergência entre personagens mudou o clima do grupo.',op:[
+      ['Não participar da disputa',()=>{tensaoCrime(2);return 'Você recusou a disputa.'}],
+      ['Abandonar o grupo',()=>[sairCrime('Ruptura interna'),G]],
+      ['Permanecer sem tomar partido',()=>{tensaoCrime(8);S('fel',-4);return ['A tensão passou a afetar sua vida.',B]}]]},
+    {id:'medo',t:'Dias de medo',x:'A sensação de insegurança tem prejudicado o sono do personagem.',op:[
+      ['Buscar atendimento de saúde',()=>{S('sau',5);S('fel',3);return 'Você procurou apoio.'}],
+      ['Reavaliar a vida',()=>[sairCrime('Saúde e segurança'),G]],
+      ['Adiar a decisão',()=>{S('sau',-3);S('fel',-5);return ['O desgaste continuou.',B]}]]},
+    {id:'dinheiro',t:'Prejuízo inesperado',x:'Uma parte do patrimônio se perdeu em meio à instabilidade da história.',op:[
+      ['Reorganizar as contas',()=>{const v=Math.min(P.m,rnd(150,700));M(-v,'Prejuízo narrativo');return ['Você absorveu um prejuízo de '+R$(v)+'.',B]}],
+      ['Buscar trabalho legítimo',()=>{const msg=sairCrime('Reorganização financeira');S('fel',2);return [msg,G]}],
+      ['Conversar sobre o futuro com a família',()=>{S('fel',2);return 'Você repensou suas prioridades.'}]]},
+    {id:'infancia',t:'Um antigo conhecido',x:'Uma pessoa do passado relembrou os seus planos de infância.',op:[
+      ['Escutar a lembrança',()=>{S('fel',3);return 'A conversa trouxe um pouco de esperança.'}],
+      ['Retomar os antigos planos',()=>[sairCrime('Decidiu retomar os estudos'),G]],
+      ['Encerrar a conversa',()=>{S('fel',-2);return 'A lembrança doeu.'}]]},
+    {id:'recomeco',t:'Chance de recomeço',x:'Uma iniciativa comunitária ofereceu orientação para trabalho e estudos.',op:[
+      ['Aceitar a ajuda',()=>{const msg=sairCrime('Apoio comunitário');apoioReintegracao();return [msg,G]}],
+      ['Perguntar mais sobre o programa',()=>{S('int',2);return 'Você conheceu possibilidades de reintegração.'}],
+      ['Não mudar agora',()=> 'Você adiou a decisão.']]},
+    {id:'saude',t:'Susto de saúde',x:'A tensão e a rotina instável trouxeram um problema de saúde.',op:[
+      ['Procurar atendimento',()=>{S('sau',4);return 'Você recebeu cuidado médico.'}],
+      ['Descansar e buscar apoio',()=>{S('fel',3);return 'Você parou para refletir.'}],
+      ['Ignorar o problema',()=>{S('sau',-8);return ['O problema piorou.',B]}]]},
+    {id:'conflito',t:'Uma noite de confusão',x:'Um conflito fictício no bairro deixou pessoas feridas.',op:[
+      ['Afastar-se e buscar ajuda',()=>{S('fel',2);return 'Você priorizou a segurança.'}],
+      ['Apoiar quem foi afetado',()=>{S('fel',3);return 'Você prestou apoio sem se envolver na violência.'}],
+      ['Abandonar o grupo',()=>[sairCrime('Após um incidente violento'),G]]]},
+    {id:'lider',min:3,t:'O peso do cargo',x:'O personagem percebeu que sua posição trouxe responsabilidade por danos que atingiram outras pessoas.',op:[
+      ['Reconhecer as consequências',()=>{S('int',3);tensaoCrime(4);return 'Você refletiu sobre o impacto de suas escolhas.'}],
+      ['Procurar apoio para deixar a vida criminal',()=>[sairCrime('Decidiu assumir responsabilidade'),G]],
+      ['Recusar pensar sobre o assunto',()=>{S('fel',-7);tensaoCrime(7);return ['A pressão aumentou.',B]}]]},
+    {id:'milicia',tipo:'Grupo miliciano fictício',t:'Relatos da comunidade',x:'Moradores ficaram preocupados com a atuação do grupo miliciano fictício.',op:[
+      ['Ouvir e reconhecer o impacto',()=>{S('int',3);return 'Você ouviu as queixas da população.'}],
+      ['Procurar uma saída',()=>[sairCrime('Preocupação com a comunidade'),G]],
+      ['Adiar a decisão',()=>{tensaoCrime(8);return ['Mais um ano de tensão.',B]}]]}
+  ];
+  const pool=eventos.filter(e=>(e.min??0)<=c.nivel&&(!e.tipo||e.tipo===g?.tipo)&&e.id!==c.ultimoEvento);
+  const e=pick(pool);c.ultimoEvento=e.id;
+  ask('Mundo do crime · '+e.t,e.x,e.op);return true;
+}
+function eventoCrime(){
+  if(!crimeAtivo()||estaPreso())return false;
+  const c=P.crime;if(c.ultimoAno===year())return false;
+  c.ultimoAno=year();c.anos++;c.anosCargo++;tensaoCrime(rnd(2,7));S('fel',-3);
+  // Pacing dramatúrgico; não representa dados policiais nem técnicas de crime.
+  if(chance(.12+c.nivel*.035)){
+    ask('Consequências do envolvimento','O personagem foi envolvido em uma investigação no universo ficcional. A situação chegou a uma decisão penal simulada.',[
+      ['Buscar assistência jurídica',()=>{recolherPrisao(rnd(2,5)+c.nivel,'Envolvimento criminal fictício');return ''}],
+      ['Aceitar apoio da família',()=>{const n=pick(pessoasSociais().filter(x=>x.vivo&&x.a>=18));if(n)efeitoRel(n,'Apoio durante investigação',3,2,1);recolherPrisao(rnd(2,5)+c.nivel,'Envolvimento criminal fictício');return ''}]
+    ]);return true;
+  }
+  if(c.anosCargo>=1&&c.nivel<CARGOS_FICCAO.length-1&&chance(.5))return promocaoCrime();
+  return ocorrenciaCrime();
+}
+function acoesCrime(add){
+  if(P.age<18||estaPreso())return;
+  if(crimeAtivo()){
+    add('Mundo do crime','crime:sair','Abandonar o grupo','Recomeçar a vida',true,abandonarCrime);
+  }else{
+    if(!P.prisao.foragido)add('Histórias e escolhas','crime:entrar','Mundo do crime','Arcos narrativos fictícios · riscos e consequências',true,escolherCrime);
+    if(P.crime.entradas||P.prisao.entradas)add('Reintegração','crime:apoio','Procurar orientação profissional','Apoio para estudo e emprego',true,apoioReintegracao);
+  }
+}
+const PLANOS_PROFISSAO={
+ 'Assistente de atendimento':['Analista de atendimento','Supervisor(a) de atendimento','Coordenador(a) de atendimento','Gerente de atendimento'],
+ 'Programador(a) júnior':['Programador(a) pleno','Programador(a) sênior','Especialista de software','Líder de tecnologia'],
+ 'Auxiliar técnico':['Técnico(a)','Técnico(a) sênior','Especialista técnico(a)','Coordenador(a) técnico(a)'],
+ 'Caixa de supermercado':['Operador(a) líder','Supervisor(a) de caixas','Gerente de loja'],
+ 'Vendedor(a) de loja':['Consultor(a) de vendas','Supervisor(a) de vendas','Gerente comercial'],
+ 'Auxiliar administrativo':['Assistente administrativo','Analista administrativo','Coordenador(a) administrativo','Gerente administrativo'],
+ 'Desenvolvedor(a) de software':['Desenvolvedor(a) pleno','Desenvolvedor(a) sênior','Especialista de tecnologia','Líder de engenharia'],
+ 'Médico(a)':['Médico(a) experiente','Médico(a) especialista','Coordenador(a) clínico(a)'],
+ 'Enfermeiro(a)':['Enfermeiro(a) pleno','Enfermeiro(a) sênior','Coordenador(a) de enfermagem'],
+ 'Professor(a) da rede pública':['Professor(a) experiente','Professor(a) referência','Coordenador(a) pedagógico(a)'],
+ 'Ajudante de obra':['Auxiliar de construção','Profissional de obra','Encarregado(a) de obra'],
+ 'Engenheiro(a)':['Engenheiro(a) pleno','Engenheiro(a) sênior','Coordenador(a) de projetos','Gerente de engenharia'],
+ 'Policial militar':['Policial militar · nível II','Policial militar · nível III','Policial militar · nível IV'],
+ 'Analista de banco':['Analista de banco pleno','Analista de banco sênior','Especialista financeiro(a)','Gerente de equipe'],
+ 'Advogado(a)':['Advogado(a) pleno','Advogado(a) sênior','Especialista jurídico(a)','Coordenador(a) jurídico(a)']
+};
+function planoProfissao(j){
+  if(!j)return [];
+  const base=j.base||j.n.replace(/ · (Pleno|Sênior|Especialista|Líder)$/,'');
+  return PLANOS_PROFISSAO[base]||[base+' · Pleno',base+' · Sênior',base+' · Especialista',base+' · Líder'];
+}
+function proximoCargo(j){
+  return planoProfissao(j)[(j?.nivel||1)-1]||null;
+}
+function eventoTrabalho(){
+  if(!P.job||crimeAtivo()||estaPreso()||!chance(.38))return false;
+  const cargo=P.job.n;
+  const eventos=[
+    ['Feedback inesperado','Seu gestor chamou você para uma conversa.',[
+      ['Ouvir e aplicar o feedback',()=>{P.desempenho=cl(P.desempenho+7);return ['Você recebeu pontos de melhoria.',G]}],
+      ['Perguntar sobre crescimento',()=>{P.desempenho=cl(P.desempenho+3);return 'Você conversou sobre seu futuro.'}],
+      ['Encerrar a conversa',()=>{P.desempenho=cl(P.desempenho-5);return ['O clima ficou estranho.',B]}]]],
+    ['Sobrecarga','Sua equipe recebeu uma demanda adicional.',[
+      ['Priorizar as entregas',()=>{P.desempenho=cl(P.desempenho+5);S('fel',-2);return 'Você organizou o trabalho.'}],
+      ['Pedir apoio da equipe',()=>{P.desempenho=cl(P.desempenho+3);S('fel',2);return 'A equipe dividiu a responsabilidade.'}],
+      ['Proteger seu descanso',()=>{S('sau',3);return 'Você preservou a saúde.'}]]],
+    ['Reconhecimento','A equipe reconheceu a sua contribuição.',[
+      ['Agradecer aos colegas',()=>{P.desempenho=cl(P.desempenho+5);S('fel',3);return ['O reconhecimento foi compartilhado.',G]}],
+      ['Pedir oportunidade de aprendizado',()=>{habilidade(P.job.trilha,4);return 'Você ampliou sua experiência.'}],
+      ['Apenas agradecer',()=> 'Você agradeceu pelo reconhecimento.']]],
+    ['Conflito no expediente','Uma divergência entre colegas afetou a rotina.',[
+      ['Propor mediação',()=>{P.desempenho=cl(P.desempenho+3);return 'A conversa ajudou a equipe.'}],
+      ['Pedir orientação ao gestor',()=>{S('fel',1);return 'O gestor ouviu as preocupações.'}],
+      ['Manter distância',()=> 'Você preferiu se concentrar no trabalho.']]],
+    ['Capacitação interna','Surgiu uma chance de aprender com a equipe.',[
+      ['Participar da capacitação',()=>{habilidade(P.job.trilha,5);return ['Você ganhou experiência.',G]}],
+      ['Acompanhar um colega experiente',()=>{habilidade(P.job.trilha,3);return 'Você aprendeu com o colega.'}],
+      ['Manter a rotina',()=> 'Você continuou suas atividades.']]]
+  ];
+  const e=pick(eventos.filter(x=>x[0]!==P.ultimoEventoTrabalho));P.ultimoEventoTrabalho=e[0];
+  ask('Carreira · '+e[0],cargo+': '+e[1],e[2]);return true;
+}
+
 // ---------- 0.5: confrontos e vida na prisão (regras ficcionais) ----------
 const MOV_COMBATE=[
   {nome:'Movimento rápido',acerto:80,min:8,max:14,crit:5},
@@ -730,6 +944,7 @@ function recolherPrisao(anos,motivo){
   if(estaPreso()){pr.restantes+=anos;memoriaPenal('Aumento da pena',motivo);return}
   Q.length=0;P.episodio=null;
   pr.restantes+=anos;pr.foragido=false;pr.entradas++;pr.disciplina=55;pr.convivencia=50;
+  if(crimeAtivo())sairCrime('Prisão');
   if(P.job)sairEmprego('Prisão');
   if(P.fac){registrarEducacao(P.fac.c,'Interrupção por prisão');P.fac=null}
   memoriaPenal('Entrada na prisão',motivo);S('fel',-16);
@@ -1349,6 +1564,8 @@ function pickEvents(){
   if(estaPreso())return eventoPrisao();
   const temas=new Set(),total=P.age<4?2+(chance(.4)?1:0):P.age<13?3+(chance(.45)?1:0):3+(chance(.7)?1:0)+(chance(.3)?1:0);
   let feitos=0,interativos=0;
+  if(eventoCrime()){feitos++;interativos++;temas.add('crime')}
+  if(eventoTrabalho()){feitos++;interativos++;temas.add('trabalho')}
   if(eventoConfronto()){feitos++;interativos++;temas.add('confronto')}
   const local=escolherNordeste();
   if(local&&enfileirarNordeste(local)){feitos++;interativos++;temas.add(local.tema)}
@@ -1675,6 +1892,7 @@ function cursoIntensivo(){
 function CARR(){
   if(estaPreso())return [];
   const a=P.age,L=[];const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok,fn});
+  if(crimeAtivo()){acoesCrime(add);return L}
   add('Estudos','curso','Catálogo de cursos intensivos','2 pontos por curso · um por ano',true,()=>{cursoIntensivo();return ''});
   if(P.sch)add('Escola','fura','Estudar para o ENEM','Mais pontos na prova',a>=14,()=>{P.study+=2;S('int',2);habilidade('atendimento',2);S('fel',-2);return'Simulado todo sábado.'});
   if(P.ed>=2&&!P.fac)add('Estudos','enem','Fazer o ENEM','Tentar uma faculdade',a>=18,()=>{enem();return''});
@@ -1697,6 +1915,7 @@ function CARR(){
   }
   add('Trabalho','conc','Estudar para concurso',`Preparação atual: ${P.conc}`,a>=17,()=>{P.conc++;S('int',1);habilidade('atendimento',2);S('fel',-2);return'Mais um ano de apostila e videoaula.'});
   add('Negócio próprio','biz',P.biz?'Fechar o negócio':`Abrir ${R().neg}`,P.biz?'Encerrar as atividades':'Investimento de R$ 15.000',a>=18&&(P.biz||P.m>=15000),()=>{if(P.biz){const n=P.biz.n;P.biz=null;return`Você fechou ${n}.`}M(-15000);P.biz={n:R().neg};S('fel',5);return[`Você abriu ${R().neg}!`,G]});
+  acoesCrime(add);
   return L;
 }
 function vagasCatalogo(){
@@ -1708,6 +1927,7 @@ function vagasCatalogo(){
   return [...novas,...JOBS].map((job,i)=>({...job,id:`${year()}-${i}`,trilha:trilhaCargo(job),min:job.min??(job.ed===3?35:job.ed===2?10:0)}));
 }
 function requisitoVaga(j){
+  if(crimeAtivo()||estaPreso())return 'Carreira convencional indisponível';
   if(P.age<16)return 'Idade mínima: 16';
   if(P.apos)return 'Personagem aposentado';
   if(j.r&&!j.r.includes(P.reg))return 'Vaga em outra região';
@@ -1715,7 +1935,7 @@ function requisitoVaga(j){
   if(P.ed<j.ed)return 'Exige '+ED[j.ed];
   if(j.cur&&j.cur!==P.cur)return 'Exige formação em '+j.cur;
   if(P.habilidades[j.trilha]<j.min)return `Exige ${j.min}% em ${TRILHAS[j.trilha]}`;
-  if(P.job?.n===j.n)return 'Já ocupa este cargo';
+  if(P.job&&(P.job.n===j.n||P.job.base===j.n))return 'Já ocupa esta carreira';
   if(P.candidaturas[j.id])return 'Já se candidatou neste ano';
   return '';
 }
@@ -1957,7 +2177,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(estaPreso())return'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.apos)return'Aposentad'+o_a();if(P.job)return P.job.n;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(estaPreso())return'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(crimeAtivo())return cargoCrime()+' · '+(grupoCrime()?.nome||'Grupo fictício');if(P.apos)return'Aposentad'+o_a();if(P.job)return P.job.n;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -2092,7 +2312,10 @@ function renderSheet(reset=false){
   }
   if(sheet==='c'){
     h+=facts([['Ocupação',occ()],['Salário',P.job?R$(P.job.sal)+'/mês':P.apos?R$(P.apos)+'/mês (INSS)':'—'],['Salário previsto na virada',R$(reais(remuneracaoCent()))],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Anos de contribuição',P.wy],['Desempenho',P.desempenho+'%'],...Object.entries(TRILHAS).map(([k,n])=>[n,P.habilidades[k]+'% · '+(P.experiencia[k]/365).toFixed(1)+' anos de experiência']),...(P.fac?[['Progresso acadêmico',P.fac.y+'/'+CURSOS[P.fac.c][2]+' anos · resultado '+P.fac.resultado+'%']]:[])]);
+    if(P.job)h+=facts([['Próximo cargo',proximoCargo(P.job)||'Topo da carreira'],['Promoção',ofertaPromocao()||'Elegível']]);
+    if(crimeAtivo())h+=facts([['Grupo fictício',grupoCrime()?.nome||'Grupo'],['Posição atual',cargoCrime()],['Anos nesta história',String(P.crime.anos)],['Tensão',P.crime.tensao+'%'],['Próxima posição',CARGOS_FICCAO[P.crime.nivel+1]||'Topo da hierarquia narrativa']]);
     list(CARR());
+    if(P.crime.historico.length)h+='<h5>Histórico do arco narrativo</h5>'+facts(P.crime.historico.slice(-10).reverse().map(e=>[e.ano+' · '+esc(e.tipo),e.detalhe]));
     if(P.educacao.length){h+='<h5>Histórico escolar</h5>'+facts(P.educacao.slice(-8).map(e=>[e.ano+' · '+esc(e.tipo),e.curso]))}
     if(P.historicoCarreira.length){h+='<h5>Histórico profissional</h5>'+facts(P.historicoCarreira.slice(-8).map(e=>[e.ano+' · '+esc(e.tipo),e.cargo]))}
   }
@@ -2167,6 +2390,7 @@ function migrate(p){
   const legado=p.versao!==2;
   p.used??=[];
   p.combate??={treino:0,total:0,vitorias:0,derrotas:0,encerrados:0,fatais:0};
+  p.crime??={status:'fora',grupo:null,nivel:0,anos:0,anosCargo:0,tensao:0,entradas:0,saidas:0,apoio:0,ultimoEvento:null,ofertaAno:null,ultimoAno:null,historico:[]};
   p.prisao??={restantes:0,foragido:false,entradas:0,cumpridos:0,tentativas:0,fugas:0,disciplina:55,convivencia:50,historico:[]};
   p.seed??=(Math.random()*4294967296)>>>0||1;
   p.sequencia??=0;
