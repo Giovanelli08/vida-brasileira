@@ -4,6 +4,17 @@ Simulador de vida focado no Brasil. Você escolhe região, estado, classe social
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.6 — Sudeste e fama
+
+- **Rework do Sudeste:** 45 acontecimentos novos, com conteúdo próprio de São Paulo, Rio de Janeiro, Minas Gerais e Espírito Santo, mais cenas comuns à região. Cada ficha tem três escolhas (positiva, negativa e neutra), com filtros de idade, capital ou interior, estudo e trabalho. Usa a mesma estrutura do catálogo do Nordeste (`EVENTOS_SUDESTE`).
+- **Cultura por estado:** saudação, comida, música, festas e uma atividade típica de cada estado (Paulista aberta, dia de praia, café no fogão a lenha, Convento da Penha). Fica em `CULTURA_SUD` e `culturaDe()`.
+- **Fama e redes sociais (aba Fama):** perfis em três plataformas fictícias (Fotogram, Vibe e Tela), 9 nichos, 5 formatos de post (incluindo live com Pix e polêmica), viralização, flops, reputação, cancelamento, equipamento, compra de seguidores falsos e detox digital. Cada post gasta 1 ponto da agenda, no máximo um por dia.
+- **Dinheiro nas redes:** monetização do Vibe (10 mil seguidores) e do Tela (1 mil), publis e contratos anuais com marcas fictícias. Algumas marcas são polêmicas e podem gerar escândalo. Os contratos exigem 3 posts por ano e reputação mínima.
+- **Realities fictícios:** Casa Brasil (confinamento), Panela de Pressão (culinária), Canta, Brasil! (música) e Ilhados (sobrevivência). Há inscrição, seleção, provas, berlinda e final. O programa ocupa o resto do ano e continua depois de recarregar a página. São no máximo 3 por vida, um de cada.
+- 12 acontecimentos da fama: haters, fãs, collabs, golpe da conta hackeada, fake news, paparazzi, cansaço, post antigo, sotaque e família.
+
+Marcas, plataformas e programas são inventados. Qualquer semelhança é paródia.
+
 ## Versão 0.3 — Nordeste e conexões
 
 - **105 acontecimentos nordestinos:** 30 cotidianos, 72 cenas ficcionais inspiradas em 18 pautas reais e 3 cenas eleitorais. As 9 UFs têm conteúdo próprio, com filtros de idade, residência, estudo e trabalho.
@@ -17,7 +28,7 @@ No ar em: https://vida-brasileira-alpha.vercel.app
 ### Testes
 
 ```sh
-node tests/tempo.test.cjs
+node --test tests/
 ```
 
 ### Referências de inspiração do catálogo Nordeste

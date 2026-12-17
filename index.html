@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.4</title>
+<title>Vida Brasileira — 0.6</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -188,7 +188,7 @@ button:disabled{opacity:.58}
 .finance-card{display:none}
 .stage-head,.sh-h{padding:12px 14px;gap:8px}.stage-head h1,.sh-h h1{font-size:20px}.stage-head p{font-size:11px;margin-top:2px}.stage-head button,.sh-h button{font-size:11px;min-height:34px;padding:5px 10px}
 #log,#acts{padding:10px 12px 18px}.yr{padding:12px 13px;margin-bottom:10px}.yr.current{padding-left:10px}.yr h4{font-size:15px;margin-bottom:8px}.yr p{font-size:13px;padding:5px 0}.year-detail summary{font-size:11px;padding:8px 10px}
-.dock{grid-area:dock;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px 9px max(7px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--ln)}
+.dock{grid-area:dock;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:7px 9px max(7px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--ln)}
 .db{min-height:44px;padding:4px 2px;font-size:10px;gap:3px;text-align:center;flex-direction:column;justify-content:center;border-radius:9px;line-height:1.15}
 .db i{width:22px;height:22px}.db i svg{width:19px;height:19px}.db i.navtext{font-size:19px}
 .db.age{grid-column:1/-1;min-height:43px;flex-direction:row;gap:10px;justify-content:center;padding:5px 10px;margin-top:0;font-size:13px}.db.age i{width:27px;height:27px;border-radius:6px}.db.age i svg{width:17px;height:17px}.db.age span{display:flex;align-items:center;gap:8px}.db.age strong{font-size:13px}.db.age small{margin:0;font-size:10px}
@@ -199,6 +199,15 @@ button:disabled{opacity:.58}
 @media(max-width:360px){.appbar{padding:8px 10px}.brand{font-size:14px}.headtools button{padding:5px 6px}.profile-card{padding:9px 10px;grid-template-columns:43px minmax(0,1fr) minmax(72px,auto)}.profile-card .av{width:43px;height:43px}.who h2{font-size:14px}.cash{font-size:13px;max-width:100px}.rail{padding:6px 8px;gap:5px}.rail-card{padding:7px 6px}.st{font-size:9px}.st span{font-size:9px}.schedule-actions button{font-size:10px;padding:4px 2px}.db{font-size:9px}}
 @media(max-width:880px) and (max-height:580px){#game{height:auto;min-height:100dvh;grid-template-rows:auto auto auto minmax(300px,1fr) auto;overflow:visible}.stage{min-height:300px;max-height:530px}.dock{position:sticky;bottom:0;z-index:5}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.rail-card.fame-card[hidden]{display:none}
+.fame-hero{border:1px dashed var(--ln);border-radius:14px;padding:16px;margin-bottom:10px}.fame-hero p{margin:6px 0 0;color:var(--mu);font-size:14px}
+.net-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.net{border:1px solid var(--ln);border-top:4px solid var(--net);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px}.net span{font-weight:700;color:var(--net)}.net b{font:800 20px Rubik,system-ui}.net small{color:var(--mu);font-size:11px;line-height:1.3}
+.deal{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px}.deal small{display:block;color:var(--mu);font-size:12px}.deal-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.deal-btns .act{min-height:44px}
+.feed{display:grid;gap:8px}.post{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:var(--card)}.post.viral{border-color:#d63f86;box-shadow:0 0 0 2px rgba(214,63,134,.15)}
+.post header{display:flex;justify-content:space-between;font-size:12px;font-weight:700}.post header small{color:var(--mu);font-weight:500}.post p{margin:6px 0;font-weight:600}
+.post footer{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mu)}.post footer b{color:#d63f86}
+@media(max-width:620px){.net-grid{grid-template-columns:1fr}}
 .update-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--g);color:#fff;font:600 14px Inter,system-ui;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 </style>
 </head>
@@ -245,6 +254,7 @@ button:disabled{opacity:.58}
       <button class="db" data-s="c"><i style="background:var(--bl)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></i>Carreira</button>
       <button class="db" data-s="r"><i style="background:var(--pk)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Relações</button>
       <button class="db" data-s="p"><i style="background:var(--or)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg></i>Bens</button>
+      <button class="db" data-s="s"><i style="background:#d63f86"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2M9.5 9.5l1.8 1.8 3.2-3.6"/></svg></i>Fama</button>
       <button class="db" data-s="a"><i style="background:var(--pu)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/></svg></i>Atividades</button>
       <button class="db age" id="age"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span><strong id="agel">Avançar um ano</strong><small id="ageTarget"></small></span></button>
     </nav>
@@ -266,6 +276,7 @@ button:disabled{opacity:.58}
       <div class="pointrow year-points"><span>No ano</span><strong id="annualLabel"></strong></div><div class="pointtrack year-points"><span id="annualTrack"></span></div>
       <div class="schedule-actions"><button id="dayButton">Próximo dia</button><button id="planButton">Planejar</button></div>
     </section>
+    <section class="rail-card fame-card" id="fameCard" hidden><h2>Fama</h2><div class="finance-row"><span>Seguidores</span><b id="fameSeg"></b></div><div class="finance-row"><span>Nível</span><b id="fameLvl"></b></div><button class="quiet-btn" id="fameLink">Ver redes</button></section>
     <section class="rail-card finance-card"><h2>Seu patrimônio</h2><div class="finance-row"><span>Líquido</span><b id="netLabel"></b></div><div class="finance-row"><span>Dívidas</span><b id="debtLabel"></b></div><button class="quiet-btn" id="financeLink">Ver patrimônio</button></section>
   </aside>
 </section>
@@ -669,7 +680,7 @@ function preview(typing){
   const r=REG[C.reg],u=r.uf[C.uf];
   $('pav').innerHTML=avatar(L,C.g,28,C.cor,80,'#ffe9a8');$('pname').textContent=C.nome||'Sem nome';
   $('pdesc').textContent=`${r.g}! Você vai nascer ${C.cap?'em '+u[1]:'no interior de '+u[0]}, numa família de classe ${CLS[C.cls].n.toLowerCase()}.`;
-  $('plist').innerHTML=[['Região',r.nome],['Cidade',C.cap?u[1]:'Interior de '+u[0]],['Classe',CLS[C.cls].n],['Cor ou raça',C.cor],['Comida da terra',r.comida[0]],['Trilha sonora',r.mus[0]]].map(([a,b])=>`<li><span>${a}</span><b>${esc(b)}</b></li>`).join('');
+  $('plist').innerHTML=[['Região',r.nome],['Cidade',C.cap?u[1]:'Interior de '+u[0]],['Classe',CLS[C.cls].n],['Cor ou raça',C.cor],['Comida da terra',culturaDe(C.reg,u[0]).comida[0]],['Trilha sonora',culturaDe(C.reg,u[0]).mus[0]]].map(([a,b])=>`<li><span>${a}</span><b>${esc(b)}</b></li>`).join('');
 }
 function person(g,age,cls,cor){return{n:randName(g,P.reg),g,a:age,rel:rnd(60,90),vivo:true,prof:pick(CLS[cls].par),cor:cor||P.cor,look:npcLook(g)}}
 function born(){
@@ -683,10 +694,10 @@ function born(){
   P.pais.forEach(p=>p.n=p.n.split(' ')[0]+' '+sob.split(' ').pop());
   if(C.cls===0&&chance(.35)){P.pais[1].vivo=false;P.pais[1].ausente=1}
   if(!P.pais[1].ausente)P.pais.forEach(p=>p.status='Em relacionamento');
-  migrate(P);iniciarFamilia();newYear();
-  log(`${r.g}! Você nasceu ${C.cap?'em '+u[1]:'no interior de '+u[0]}, ${r.nome}, em ${ANO0}.`);
+  migrate(P);iniciarFamilia();newYear();const cu=culturaDe(C.reg,u[0]);
+  log(`${cu.g}! Você nasceu ${C.cap?'em '+u[1]:'no interior de '+u[0]}, ${r.nome}, em ${ANO0}.`);
   log(`Sua mãe, ${P.pais[0].n}, trabalha como ${P.pais[0].prof}.`+(P.pais[1].ausente?' Seu pai não assumiu a paternidade.':` Seu pai, ${P.pais[1].n}, trabalha como ${P.pais[1].prof}.`));
-  log(`Família de classe ${CLS[C.cls].n.toLowerCase()}. Em casa toca ${pick(r.mus)} e o cheiro é de ${pick(r.comida)}.`);
+  log(`Família de classe ${CLS[C.cls].n.toLowerCase()}. Em casa toca ${pick(cu.mus)} e o cheiro é de ${pick(cu.comida)}.`);
   show('game');render();save();
 }
 function show(w){$('start').hidden=w!=='start';$('game').hidden=w!=='game';scrollTo(0,0)}
@@ -1246,6 +1257,625 @@ function processarEleicao(resultado=null){
   return true;
 }
 
+
+/* 0.6 — Rework do Sudeste: cultura por estado e catálogo próprio de acontecimentos. Tudo ficcional. */
+const UF_SUD={'São Paulo':'SP','Rio de Janeiro':'RJ','Minas Gerais':'MG','Espírito Santo':'ES'};
+const CULTURA_SUD={
+  SP:{rotulo:'Cultura de São Paulo',g:'Meu',comida:['pastel de feira com caldo de cana','virado à paulista','pizza de domingo','sanduíche de mortadela do Mercadão','coxinha de padaria'],mus:['rap paulista','samba paulista','funk de quebrada','sertanejo do interior'],festa:['a Virada Cultural','a Parada do Orgulho LGBT+ na Paulista','a Festa do Peão no interior','o festival das estrelas na Liberdade','o Carnaval do Anhembi'],
+    tipico:['Domingo na Paulista aberta','Grátis · saúde e felicidade',()=>{S('fel',5);S('sau',2);return'Bicicleta, músico de rua e pastel no fim da avenida.'}]},
+  RJ:{rotulo:'Cultura do Rio de Janeiro',g:'Caraca, mermão',comida:['biscoito de polvilho com mate na praia','feijoada de sábado','bolinho de bacalhau no boteco','pastel com caldo de cana','angu à baiana'],mus:['samba de roda','funk carioca','pagode','bossa nova','charme'],festa:['o desfile das escolas de samba','o Réveillon em Copacabana','um bloco de rua','o baile charme de Madureira','a festa literária de Paraty'],
+    tipico:['Dia de praia','Grátis · felicidade',()=>{S('fel',6);if(chance(.15)){S('sau',-2);return['Esqueceu o protetor. Virou camarão.',B]}return'Mergulho, mate gelado e pôr do sol no Arpoador.'}]},
+  MG:{rotulo:'Cultura de Minas Gerais',g:'Uai, sô',comida:['pão de queijo','feijão tropeiro','frango com quiabo','queijo canastra com doce de leite','tutu de feijão'],mus:['música do Clube da Esquina','sertanejo raiz','moda de viola','cantos de congado'],festa:['o concurso de petiscos de boteco em BH','a Semana Santa de Ouro Preto','uma Festa do Rosário com congado','o Carnaval das repúblicas','uma Folia de Reis'],
+    tipico:['Prosa com café no fogão a lenha','Grátis · felicidade',()=>{S('fel',5);return'Café coado, broa de fubá e prosa até escurecer.'}]},
+  ES:{rotulo:'Cultura do Espírito Santo',g:'Ô, rapaz',comida:['moqueca capixaba na panela de barro','torta capixaba','casquinha de siri','bolo de aipim','queijo pomerano'],mus:['congo capixaba','rock capixaba','reggae','samba'],festa:['a Festa da Penha','um encontro de bandas de congo','o festival de inverno na serra','a Festa Pomerana','o Carnaval de Vitória'],
+    tipico:['Subir ao Convento da Penha','Grátis · saúde e felicidade',()=>{S('fel',4);S('sau',2);return'Lá de cima, Vitória e Vila Velha inteiras.'}]}
+};
+function culturaDe(reg,uf){
+  const base=REG[reg],extra=reg==='SE'?CULTURA_SUD[UF_SUD[uf]]:null;
+  return {...base,rotulo:'Cultura do '+base.nome,...(extra||{})};
+}
+// Monta um acontecimento com três saídas: positiva, negativa e neutra (sem efeito).
+const evS=(id,uf,titulo,o,texto,pos,neg,neu)=>({id,uf,titulo,local:o.local||'qualquer',idade:o.idade||[5,110],requisito:o.req||null,alvo:o.alvo||'comunidade',tema:o.tema||'cotidiano',peso:o.peso||2,intervalo:o.intervalo||4,texto,
+  opcoes:[{tipo:'positivo',acao:pos[0],resultado:pos[1],efeitos:pos[2]},{tipo:'negativo',acao:neg[0],resultado:neg[1],efeitos:neg[2]},{tipo:'neutro',acao:neu[0],resultado:neu[1],efeitos:{}}]});
+const EVENTOS_SUDESTE=[
+  // São Paulo
+  evS('SP-01','SP','Virada Cultural',{local:'capital',idade:[12,80],tema:'celebracao'},'São 24 horas de shows espalhados pelo centro de São Paulo. Sua turma quer ver tudo.',
+    ['Montar um roteiro com horários e ponto de encontro','Vocês viram cinco shows e ninguém se perdeu.',{fel:7,rel:3}],['Ir de palco em palco no improviso','A bateria do celular acabou e você passou a madrugada procurando a turma.',{fel:-4,sau:-2}],['Ver só o show principal e voltar cedo','Um show bom e cama antes das duas.']),
+  evS('SP-02','SP','Plataforma lotada',{local:'capital',idade:[16,110],req:'trabalho',alvo:'trabalho',tema:'transporte'},'São 7h30 e a plataforma da Sé parece um formigueiro. Sua reunião é às 8h.',
+    ['Avisar no grupo e pegar o próximo trem','Chegou dez minutos atrasado, mas avisado. Ninguém se importou.',{confianca:4}],['Se espremer no primeiro vagão de qualquer jeito','Chegou na hora, com a camisa amassada e o humor em frangalhos.',{fel:-4}],['Esperar o pico passar tomando um café','O dia começou mais tarde.']),
+  evS('SP-03','SP','Chuva de 40 minutos',{local:'capital',idade:[16,110],tema:'chuva'},'Uma chuva forte travou a Marginal. O aplicativo de mapas diz: três horas até em casa.',
+    ['Esperar a chuva baixar num café perto do trabalho','Leu metade de um livro e chegou em casa sem estresse.',{fel:3,int:2}],['Tentar um atalho por uma rua alagada','O carro de aplicativo apagou na água. Corrida perdida e sapato encharcado.',{fel:-4,dinheiro:-60}],['Encarar o trânsito com um podcast','Chegou tarde, mas chegou.']),
+  evS('SP-04','SP','Domingo de feira',{tema:'comida',idade:[3,110]},'Feira livre de domingo. O pasteleiro anuncia: dois de carne por dez reais.',
+    ['Pedir pastel e caldo de cana','Melhor café da manhã da semana.',{fel:5,dinheiro:-15}],['Comer três pastéis e mais um de vento','Passou a tarde arrependido no sofá.',{sau:-3}],['Comprar só as frutas da semana','A xepa do fim da feira saiu baratinha.']),
+  evS('SP-05','SP','Festival na Liberdade',{local:'capital',tema:'celebracao'},'O festival das estrelas tomou a Liberdade: tiras de papel com desejos penduradas no bambu.',
+    ['Escrever um desejo e provar yakisoba de barraca','Saiu com a barriga cheia e um desejo pendurado.',{fel:6}],['Ir no horário de pico com a família inteira','Duas horas para andar três quarteirões.',{fel:-3}],['Passar só para ver os enfeites','Foi rápido e bonito.']),
+  evS('SP-06','SP','Derby de domingo',{idade:[8,110],alvo:'familia',tema:'futebol'},'Clássico paulista no domingo. Na sua família tem gente dos dois lados.',
+    ['Assistir junto e zoar com respeito','Deu empate e todo mundo falou de futebol até a janta.',{fel:5,rel:3}],['Apostar a sobremesa com o tio','Perdeu a aposta e lavou a louça de todo mundo.',{fel:-3,rel:-1}],['Ver só os gols depois','Ficou de fora da discussão do almoço.']),
+  evS('SP-07','SP','Festa do Peão',{local:'interior',idade:[14,110],tema:'celebracao'},'Chegou a Festa do Peão na sua região: rodeio, show sertanejo e muita bota.',
+    ['Comprar ingresso para o show','Cantou modão até ficar rouco.',{fel:7,dinheiro:-150}],['Encarar o touro mecânico depois do segundo copo','Três segundos no touro e uma semana com dor nas costas.',{sau:-4,fel:-1}],['Ver o rodeio pela TV local','Deu para acompanhar de casa.']),
+  evS('SP-08','SP','A startup "família"',{local:'capital',idade:[18,110],req:'trabalho',alvo:'trabalho',tema:'trabalho'},'Uma startup quer contratar alguém da sua área. O salário é bom, mas "aqui a gente é uma família".',
+    ['Negociar horário e pedir tudo por escrito','Não fechou agora, mas saiu da conversa com um contato valioso.',{software:4,confianca:3}],['Aceitar uma semana de teste sem ler nada','Na primeira semana já pediram para virar a noite.',{fel:-5}],['Agradecer e ficar onde está','A vida segue igual.']),
+  evS('SP-09','SP','Dezembro na 25 de Março',{local:'capital',idade:[10,110],tema:'compras'},'Dezembro na rua de comércio mais cheia do país. Você precisa comprar enfeites e presentes.',
+    ['Ir cedo, com lista e dinheiro trocado','Resolveu tudo em duas horas, gastando pouco.',{fel:3,dinheiro:-120}],['Ir no sábado à tarde','Mal dava para andar. Levou um empurrão e voltou sem metade das compras.',{fel:-4}],['Comprar tudo pela internet','Chegou depois do Natal, mas chegou.']),
+  evS('SP-10','SP','Rodízio de pizza',{idade:[6,110],alvo:'familia',tema:'comida'},'Aniversário de um primo num rodízio. Passa a pizza de brigadeiro com morango.',
+    ['Pegar uma de cada salgada e fechar no doce','Noite perfeita.',{fel:5,rel:2}],['Topar a disputa de quem come mais','Ganhou a disputa e perdeu a noite.',{sau:-3}],['Comer pouco e conversar','A conversa foi melhor que a pizza.']),
+  evS('SP-11','SP','Cidade das flores',{local:'interior',idade:[5,110],tema:'passeio'},'No interior paulista, a festa das flores encheu as estradas de turistas.',
+    ['Ir de manhã cedo com a família','Fotos lindas e um vaso de orquídea na volta.',{fel:5,dinheiro:-40}],['Ir no domingo à tarde','Fila para entrar, fila para comer, fila para sair.',{fel:-3}],['Comprar flores na feira da cidade','Ficou bonito em casa.']),
+  // Rio de Janeiro
+  evS('RJ-01','RJ','Ensaio na quadra',{local:'capital',idade:[12,110],tema:'carnaval'},'A escola de samba do bairro está ensaiando o samba-enredo do próximo desfile.',
+    ['Entrar para a ala da comunidade','Em fevereiro você desfila na avenida!',{fel:8,rel:3}],['Comprar uma fantasia cara sem provar','A fantasia não serviu e o dinheiro não volta.',{dinheiro:-400,fel:-3}],['Assistir ao ensaio da arquibancada','O samba ficou na cabeça a semana inteira.']),
+  evS('RJ-02','RJ','Réveillon em Copacabana',{local:'capital',idade:[6,110],tema:'celebracao'},'Virada do ano em Copacabana: roupa branca, fogos e dois milhões de pessoas na areia.',
+    ['Chegar cedo, pular sete ondas e voltar de metrô','Começou o ano com o pé direito, literalmente.',{fel:8}],['Ir de carro até a orla','Ouviu os fogos preso num engarrafamento em Botafogo.',{fel:-4}],['Ver os fogos da laje de um conhecido','Vista boa, sem aperto.']),
+  evS('RJ-03','RJ','Olha o mate!',{local:'capital',idade:[3,110],tema:'praia'},'Sol de 38 graus. Na areia, passa o vendedor: olha o mate, olha o biscoito!',
+    ['Mate gelado, biscoito de polvilho e protetor','Dia perfeito de praia.',{fel:6,dinheiro:-25}],['Dormir na areia sem protetor','Ficou vermelho como camarão por uma semana.',{sau:-4,apa:-2}],['Ficar na sombra do quiosque','Pegou só o ventinho.']),
+  evS('RJ-04','RJ','Clássico no Maracanã',{local:'capital',idade:[8,110],tema:'futebol'},'Clássico carioca no Maracanã. O ingresso está caro, mas é clássico.',
+    ['Comprar no site oficial e ir de trem com os amigos','Festa bonita na arquibancada.',{fel:7,dinheiro:-100}],['Comprar de um cambista na porta','O ingresso era falso. Ouviu o jogo do lado de fora.',{dinheiro:-200,fel:-5}],['Ver no bar da esquina','O bar inteiro gritou junto.']),
+  evS('RJ-05','RJ','O trem parou',{local:'capital',idade:[14,110],tema:'transporte'},'O trem parou entre duas estações por uma hora, sem aviso.',
+    ['Puxar conversa com quem está do lado','Descobriu que a pessoa trabalha na sua área. Trocaram contato.',{rel:4,fel:2}],['Descer e andar pelos trilhos como os outros','Um susto, um tornozelo torcido e uma bronca do guarda.',{sau:-4}],['Ouvir música e esperar','Chegou atrasado, mas inteiro.']),
+  evS('RJ-06','RJ','Baile charme',{local:'capital',idade:[16,75],tema:'celebracao'},'Sábado tem baile charme embaixo do viaduto de Madureira. Todo mundo dança o mesmo passinho.',
+    ['Aprender o passinho com o pessoal','Na terceira música você já estava na roda.',{fel:7,rel:3}],['Inventar o próprio passo no meio da roda','Esbarrou em metade do baile.',{fel:-2,apa:-1}],['Ficar só olhando e ouvindo','O som era bom demais.']),
+  evS('RJ-07','RJ','Frio na serra',{local:'interior',alvo:'familia',tema:'clima'},'Fez 9 graus na serra fluminense. A cidade virou cenário de inverno.',
+    ['Fondue e chocolate quente com a família','Noite aconchegante.',{fel:5,rel:3,dinheiro:-120}],['Sair de bermuda para provar que não é friorento','Gripe de três dias.',{sau:-4}],['Ficar debaixo do cobertor','Dormiu cedo.']),
+  evS('RJ-08','RJ','Festa literária',{local:'interior',idade:[15,110],tema:'cultura'},'A festa literária encheu as ruas de pedra de Paraty de escritores e leitores.',
+    ['Assistir a um debate e comprar um livro','Voltou cheio de ideias.',{int:5,dinheiro:-60}],['Tentar entrar numa mesa lotada sem senha','Ficou duas horas na fila e não entrou.',{fel:-3}],['Passear pelo centro histórico','As pedras da rua cansaram as pernas.']),
+  evS('RJ-09','RJ','Bloco às 7 da manhã',{idade:[14,80],tema:'carnaval'},'Domingo de Carnaval e o bloco sai às 7 da manhã no centro.',
+    ['Ir de fantasia simples, água e protetor','Cantou marchinha até meio-dia.',{fel:8}],['Esquecer a hidratação','Passou mal no meio do bloco e precisou de ajuda.',{sau:-5}],['Ver o bloco passar da calçada','Foi uma festa curta e boa.']),
+  evS('RJ-10','RJ','Baile no fim de semana',{local:'capital',idade:[16,60],tema:'celebracao'},'Tem baile funk no fim de semana e seus amigos vão.',
+    ['Ir com a turma e combinar a volta juntos','Noite de muito som e risada.',{fel:6}],['Ir sem combinar como voltar','Voltou a pé às 5 da manhã e perdeu o domingo dormindo.',{sau:-3,fel:-2}],['Ficar em casa ouvindo as mesmas músicas','O som chegava até a sua janela.']),
+  // Minas Gerais
+  evS('MG-01','MG','Concurso de petiscos',{local:'capital',idade:[18,110],tema:'comida'},'Concurso de petiscos de boteco em BH: cada bar inventou um tira-gosto.',
+    ['Fazer um roteiro de três bares com amigos','Votou no torresmo com goiabada. Inesquecível.',{fel:6,rel:3,dinheiro:-90}],['Tentar provar todos os petiscos','O estômago pediu demissão.',{sau:-4}],['Ir só no bar da esquina','O de sempre continua o melhor.']),
+  evS('MG-02','MG','A receita da vó',{idade:[5,110],alvo:'familia',tema:'familia'},'Sua avó vai ensinar a receita de pão de queijo que ela nunca escreveu.',
+    ['Anotar tudo e sovar junto','A receita agora tem dono.',{fel:5,rel:4}],['Trocar o polvilho azedo pelo doce sem avisar','Saiu uma bolacha dura. A vó não disse nada, mas olhou.',{fel:-3,rel:-2}],['Só esperar sair do forno','Comeu quentinho, como sempre.']),
+  evS('MG-03','MG','Tapetes de serragem',{local:'interior',tema:'fe'},'Na Semana Santa de Ouro Preto, moradores passam a madrugada montando tapetes coloridos nas ladeiras.',
+    ['Ajudar a montar um trecho do tapete','Seu trecho ficou lindo, e a procissão passou por cima ao amanhecer.',{fel:6,rel:3}],['Atravessar o tapete pronto para cortar caminho','Estragou um desenho de horas de trabalho.',{rel:-5,fel:-2}],['Ver a procissão de longe','Foi bonito de ver.']),
+  evS('MG-04','MG','Cortejo do Congado',{tema:'cultura'},'A guarda de Congado do bairro sai em cortejo na Festa do Rosário, com tambores e bandeiras.',
+    ['Acompanhar o cortejo e ajudar no almoço da festa','Você entendeu por que essa tradição atravessa séculos.',{fel:6,int:2,rel:3}],['Filmar tudo de perto sem pedir licença','Um capitão da guarda pediu, com educação, que você se afastasse.',{fel:-2}],['Ouvir os tambores da janela','O som ficou na memória.']),
+  evS('MG-05','MG','Queijo para a capital',{local:'interior',idade:[18,110],req:'trabalho',tema:'trabalho'},'Um produtor de queijo artesanal precisa de ajuda para vender na capital.',
+    ['Organizar as vendas pela internet','O queijo esgotou em uma semana e você levou uma comissão.',{atendimento:5,dinheiro:400}],['Levar os queijos sem refrigeração no ônibus','Chegaram derretidos. Prejuízo dividido.',{dinheiro:-200}],['Indicar um conhecido','Ele agradeceu a indicação.']),
+  evS('MG-06','MG','"Pega o trem ali"',{tema:'sotaque'},'Um primo de outro estado não entendeu quando você disse "pega o trem ali".',
+    ['Explicar o dicionário mineiro com paciência','Ele adorou e agora fala "uai".',{fel:4}],['Ficar bravo com a piada','O almoço ficou tenso.',{fel:-2}],['Pegar o trem você mesmo','Pronto, resolvido.']),
+  evS('MG-07','MG','Fim de semana no sítio',{local:'interior',idade:[3,110],alvo:'familia',tema:'familia'},'Fim de semana no sítio dos parentes: frango com quiabo no fogão a lenha.',
+    ['Ajudar a cozinhar e ouvir as histórias dos mais velhos','Voltou com histórias e sem fome.',{fel:6,rel:3}],['Mexer no fogo sem saber','Queimou a mão de leve.',{sau:-3}],['Ficar na rede','Sossego total.']),
+  evS('MG-08','MG','Museu a céu aberto',{idade:[10,17],req:'estudo',alvo:'estudo',tema:'estudo'},'A escola organizou uma excursão a um grande museu de arte a céu aberto.',
+    ['Ler sobre as obras antes de ir','Você explicou metade das obras para a turma.',{int:5,rel:2}],['Correr para ver tudo em uma hora','Só lembra do calor.',{fel:-2}],['Seguir o guia','Gostou das obras com água.']),
+  evS('MG-09','MG','Carnaval das repúblicas',{local:'interior',idade:[18,35],tema:'carnaval'},'Estudantes de uma república convidam você para o Carnaval de Ouro Preto.',
+    ['Ir e dividir as despesas da casa','Quatro dias de bloquinho e amizade nova.',{fel:7,rel:4,dinheiro:-250}],['Ficar todas as noites até de manhã','Voltou sem voz e sem energia para o semestre.',{sau:-4}],['Recusar e descansar','Carnaval em silêncio.']),
+  // Espírito Santo
+  evS('ES-01','ES','Moqueca é capixaba',{alvo:'familia',tema:'comida'},'A família discute: moqueca de verdade leva dendê ou não?',
+    ['Defender a receita sem dendê, na panela de barro','A família concordou: moqueca é capixaba, o resto é peixada.',{fel:5,rel:3}],['Pôr dendê só para provocar','A tia não falou com você até a sobremesa.',{rel:-4}],['Comer em silêncio','Estava ótima, independente da briga.']),
+  evS('ES-02','ES','Banda de congo',{tema:'cultura'},'Uma banda de congo vai tocar na praça, com casacas e tambores.',
+    ['Aprender a tocar casaca com os mestres','Deixaram você tocar uma música inteira.',{fel:6,rel:3}],['Pegar uma casaca sem pedir','O mestre explicou, firme, que o instrumento tem dono e tradição.',{fel:-2}],['Dançar na roda','A praça inteira dançou.']),
+  evS('ES-03','ES','Festa da Penha',{local:'capital',tema:'fe'},'É a Festa da Penha: romeiros sobem a ladeira até o convento no alto do morro.',
+    ['Subir a pé de manhã com a família','Vista linda de Vitória lá de cima.',{fel:5,sau:2}],['Subir no horário de sol mais forte','Quase desmaiou na ladeira.',{sau:-4}],['Ver a festa lá de baixo','Tinha muita gente bonita lá em cima.']),
+  evS('ES-04','ES','Torta capixaba',{alvo:'familia',tema:'familia'},'Semana Santa: hora da torta capixaba, com bacalhau, palmito e frutos do mar.',
+    ['Ajudar a desfiar o bacalhau','A torta ficou com seu nome nela.',{fel:5,rel:2}],['Comer um pedaço escondido antes da ceia','A avó ficou sabendo.',{rel:-3}],['Esperar a ceia','Valeu a espera.']),
+  evS('ES-05','ES','A ponte travou',{local:'capital',idade:[16,110],req:'trabalho',tema:'transporte'},'A ponte entre Vila Velha e Vitória travou. Você precisa atravessar.',
+    ['Pegar o barco do transporte aquaviário','Chegou antes de todo mundo, com vista para a baía.',{fel:4}],['Insistir de carro','Duas horas parado em cima da ponte.',{fel:-4}],['Fazer a reunião por vídeo','Deu certo de casa mesmo.']),
+  evS('ES-06','ES','Festa Pomerana',{local:'interior',tema:'celebracao'},'Na serra capixaba, descendentes de pomeranos fazem festa com comida típica e danças.',
+    ['Provar a comida e aprender uma dança','Linguiça, broa e dança até cansar.',{fel:6}],['Rir do idioma dos mais velhos','Pegou mal com o pessoal da festa.',{rel:-4}],['Comprar um queijo e voltar','O queijo era ótimo.']),
+  evS('ES-07','ES','Onda boa',{idade:[12,60],tema:'praia'},'A previsão diz ondas boas no litoral capixaba no fim de semana.',
+    ['Fazer uma aula de surfe','Ficou de pé na prancha na terceira onda.',{sau:4,fel:5,dinheiro:-80}],['Entrar no mar com bandeira vermelha','O salva-vidas teve que buscar você.',{sau:-5,fel:-3}],['Ver os surfistas da areia','Pegou uma cor no sol.']),
+  // Sudeste inteiro
+  evS('SUD-01','SUD','Rua alagada',{tema:'chuva'},'Todo fim de tarde de janeiro chove forte. Hoje alagou sua rua.',
+    ['Ajudar a vizinhança a desentupir o bueiro','A água baixou rápido e os vizinhos agradeceram.',{rel:4,fel:2}],['Atravessar a água de chinelo','Ficou com medo de leptospirose e foi ao posto.',{sau:-3}],['Esperar a água baixar','Baixou de madrugada.']),
+  evS('SUD-02','SUD','Pagode na laje',{idade:[16,110],tema:'celebracao'},'Churrasco e pagode na laje de um amigo, com cavaquinho e pandeiro.',
+    ['Levar a carne e ajudar na churrasqueira','Churrasco no ponto e pagode até tarde.',{fel:6,rel:3,dinheiro:-80}],['Pegar o pandeiro sem saber tocar','Atravessou o samba inteiro.',{fel:-2}],['Ficar só curtindo','Foi bom demais.']),
+  evS('SUD-03','SUD','Bico de entregas',{idade:[16,110],tema:'trabalho'},'Um amigo sugere fazer entregas de bicicleta no fim de semana para ganhar um extra.',
+    ['Fazer as entregas planejando as rotas','Rendeu um dinheiro bom no mês.',{dinheiro:600,sau:2}],['Aceitar pedidos demais de uma vez','Atrasou tudo, levou nota baixa e ganhou quase nada.',{fel:-4}],['Deixar para outra hora','O mês ficou apertado, mas fechou.']),
+  evS('SUD-04','SUD','Frente fria',{idade:[3,110],alvo:'familia',tema:'clima'},'Chegou uma frente fria e fez 12 graus. Para o Sudeste, é quase o Polo Sul.',
+    ['Fazer caldo de feijão para a família','Noite quentinha.',{fel:4,rel:2}],['Sair sem casaco porque "não está tão frio"','Pegou um resfriado.',{sau:-3}],['Tirar o casaco do fundo do armário','Cheiro de guardado, mas esquentou.']),
+  evS('SUD-05','SUD','Arraiá da escola',{idade:[5,14],req:'estudo',alvo:'estudo',tema:'celebracao'},'Festa junina da escola: quadrilha, pescaria e correio elegante.',
+    ['Dançar a quadrilha com a turma','Foi o par mais animado do arraiá.',{fel:6,rel:3}],['Gastar tudo na pescaria','Ganhou três chaveiros e nenhum doce.',{fel:-2}],['Comer pé de moleque e paçoca','Barriga cheia de festa.']),
+  evS('SUD-06','SUD','Show esgotado',{idade:[14,70],tema:'celebracao'},'Um cantor famoso anunciou show na capital. O ingresso esgota em minutos.',
+    ['Entrar na fila virtual na hora certa','Conseguiu! Cantou todas.',{fel:8,dinheiro:-300}],['Comprar de um perfil desconhecido na internet','Era golpe.',{dinheiro:-300,fel:-5}],['Ver os vídeos no dia seguinte','Quase como se estivesse lá.']),
+  evS('SUD-07','SUD','O sotaque viralizou',{idade:[13,110],req:'redes',tema:'redes'},'Um vídeo seu falando com o sotaque da sua cidade começou a circular.',
+    ['Fazer uma série explicando as gírias da região','Os comentários viraram uma aula de Brasil.',{seg:3000,fel:4}],['Responder os deboches com raiva','Virou treta e ninguém lembra do vídeo original.',{seg:-500,fel:-4}],['Deixar o vídeo seguir sozinho','Uns curtiram, outros não.']),
+  evS('SUD-08','SUD','Feriadão no litoral',{idade:[10,110],tema:'viagem'},'Feriadão chegando. Meio Sudeste resolveu descer para o litoral ao mesmo tempo.',
+    ['Sair de madrugada e dividir a casa com amigos','Praia, peixe frito e economia.',{fel:6,dinheiro:-200}],['Sair na sexta às seis da tarde','Oito horas de estrada para três horas de praia.',{fel:-5,dinheiro:-200}],['Ficar na cidade vazia','A cidade sem trânsito foi um presente.'])
+];
+function ufSudeste(){return P.reg==='SE'?UF_SUD[P.uf]:null}
+function elegivelSudeste(e){
+  const uf=ufSudeste(),interior=P.cid.startsWith('interior');
+  if(!uf||!P.vivo||P.age<e.idade[0]||P.age>e.idade[1])return false;
+  if(e.uf!=='SUD'&&e.uf!==uf)return false;
+  if(e.local==='capital'&&interior||e.local==='interior'&&!interior)return false;
+  if(e.requisito==='estudo'&&!(P.sch||P.fac))return false;
+  if(e.requisito==='trabalho'&&!P.job&&!P.biz)return false;
+  if(e.requisito==='redes'&&!P.social?.ativo)return false;
+  const ultimo=P.eventosSudeste[e.id];
+  if(ultimo!=null&&year()-ultimo<e.intervalo)return false;
+  if(exigeAlvoConhecido(e)&&!candidatosAlvoNordeste(e).length)return false;
+  return true;
+}
+function escolherSudeste(){
+  if(!ufSudeste())return null;
+  const ok=EVENTOS_SUDESTE.filter(e=>elegivelSudeste(e)&&!EVENTOS_SUDESTE.some(x=>x.tema===e.tema&&P.eventosSudeste[x.id]===year()));
+  const locais=ok.filter(e=>e.uf!=='SUD'),gerais=ok.filter(e=>e.uf==='SUD');
+  const sortear=l=>{let r=random()*l.reduce((s,e)=>s+e.peso,0);for(const e of l){r-=e.peso;if(r<0)return e}return l[l.length-1]};
+  if(locais.length&&(chance(.65)||!gerais.length))return sortear(locais);
+  return gerais.length?sortear(gerais):null;
+}
+const NOMES_EFEITO_SUD={...NOMES_EFEITO_NE,sau:'Saúde',apa:'Aparência'};
+function aplicarDesfechoSudeste(e,o,alvo){
+  if(o.tipo==='neutro')return [o.resultado,''];
+  const n=alvo?.npc,social=Object.keys(o.efeitos).some(k=>k==='rel'||k==='confianca');
+  if(social&&alvo?.novo){n.look=npcLook(n.g);prepararNPC(n,'Conhecido(a)');P.conhecidos.push(n);alvo.novo=false}
+  const deltas=[];
+  for(const [k,d] of Object.entries(o.efeitos)){
+    if(k==='dinheiro'){M(d,e.titulo);deltas.push('Dinheiro '+(d>=0?'+':'-')+R$(Math.abs(d)));continue}
+    if(k==='seg'){if(!P.social?.ativo)continue;const g=ganharSeguidores(d);deltas.push('Seguidores '+(g>=0?'+':'')+fmtNum(g));continue}
+    let antes,depois;
+    if(k==='rel'||k==='confianca'){if(!n||!n.vivo)continue;antes=n[k];n[k]=ganho(n[k],d);depois=n[k]}
+    else if(k in P.s){antes=P.s[k];S(k,d);depois=P.s[k]}
+    else{antes=P.habilidades[k]||0;habilidade(k,d);depois=P.habilidades[k]}
+    deltas.push(NOMES_EFEITO_SUD[k]+' '+(depois-antes>=0?'+':'')+(depois-antes));
+  }
+  if(n&&social)registrarRelacao(n,e.titulo);
+  return [o.resultado+(deltas.length?' ('+deltas.join(' · ')+').':''),o.tipo==='positivo'?G:B];
+}
+function enfileirarSudeste(e){
+  if(!elegivelSudeste(e))return false;
+  const alvo=alvoNordeste(e),ordem=e.opcoes.slice();
+  for(let i=ordem.length-1;i>0;i--){const j=rnd(0,i);[ordem[i],ordem[j]]=[ordem[j],ordem[i]]}
+  P.eventosSudeste[e.id]=year();
+  let resolvido=false;
+  ask('Aos '+P.age+(P.age===1?' ano':' anos')+' — '+e.titulo,e.texto+(alvo?' Pessoa envolvida: '+alvo.npc.n+'.':''),ordem.map(o=>{
+    // Só a escolha positiva mostra o preço: é um gasto que a pessoa decide fazer.
+    const preco=o.tipo==='positivo'&&o.efeitos.dinheiro<0?-o.efeitos.dinheiro:0;
+    return [o.acao+(preco?' ('+R$(preco)+')':''),()=>{if(resolvido)return '';resolvido=true;return aplicarDesfechoSudeste(e,o,alvo)},preco?()=>!temSaldo(preco):0];
+  }));
+  return true;
+}
+
+/* 0.6 — Fama e redes sociais. Plataformas, marcas e programas são fictícios. */
+const REDES={
+  foto:{n:'Fotogram',d:'Fotos e stories',cor:'#e8467c'},
+  curto:{n:'Vibe',d:'Vídeos curtos',cor:'#17a3a3'},
+  longo:{n:'Tela',d:'Vídeos longos e lives',cor:'#e04848'}
+};
+const NICHOS={
+  humor:{n:'Humor',stat:'fel',rede:'curto',temas:['POV: segunda-feira no ônibus lotado','Imitando a família no almoço de domingo','Tipos de pessoa na fila do banco','Meu tio explicando tudo no churrasco']},
+  beleza:{n:'Beleza e moda',stat:'apa',rede:'foto',temas:['Arrume-se comigo para um casamento','Look de R$ 50 do brechó','Maquiagem que aguenta 40 graus','Testei o produto viral']},
+  games:{n:'Games',stat:'int',rede:'longo',temas:['Zerando um jogo antigo sem morrer','Reagindo à atualização nova','Campeonato com os inscritos','Subindo no ranking até o topo']},
+  fitness:{n:'Fitness',stat:'sau',rede:'foto',temas:['Treino de 15 minutos em casa','O que eu como num dia','Correndo 10 km no calor','Um ano de treino: antes e depois']},
+  culinaria:{n:'Culinária',stat:'int',rede:'longo',temas:['A receita da minha avó','Marmita da semana com R$ 50','Provando {comida}','Testando a receita viral']},
+  musica:{n:'Música',stat:'fel',rede:'curto',temas:['Versão acústica de um sucesso','Cantando no ônibus','Minha composição nova','Desafio de dança']},
+  fofoca:{n:'Fofoca e entretenimento',stat:'int',rede:'curto',temas:['Tudo sobre a treta da semana','Reagindo ao reality','Teoria sobre o casal famoso','Bastidores da novela']},
+  financas:{n:'Finanças',stat:'int',rede:'longo',temas:['Como sair das dívidas','Minha planilha do mês','Investindo R$ 100','Quanto custa morar sozinho']},
+  regional:{n:'Cultura da minha terra',stat:'fel',rede:'curto',temas:['Gírias da minha cidade','Provando {comida}','Um dia em {festa}','Respondendo quem zoa meu sotaque']}
+};
+const FORMATOS={
+  foto:{n:'Foto no Fotogram',rede:'foto',alcance:1,viral:.03},
+  curto:{n:'Vídeo curto no Vibe',rede:'curto',alcance:1.4,viral:.07},
+  longo:{n:'Vídeo longo no Tela',rede:'longo',alcance:.8,viral:.03},
+  live:{n:'Live no Tela',rede:'longo',alcance:.5,viral:.01,minimo:1000},
+  treta:{n:'Polêmica para engajar',rede:'curto',alcance:2.2,viral:.15}
+};
+const EQUIPAMENTOS=[{n:'Celular antigo',preco:0},{n:'Celular com câmera boa',preco:1800},{n:'Ring light e microfone',preco:900},{n:'Computador para edição',preco:6000},{n:'Estúdio em casa',preco:25000}];
+const MARCAS=[
+  {n:'Guaraná Cachoeira',cat:'Refrigerante',risco:0},{n:'Chinelo Pé na Areia',cat:'Moda',risco:0},{n:'Banco Roxão',cat:'Banco digital',risco:0},
+  {n:'Pão de Queijo da Vó Zica',cat:'Comida',risco:0},{n:'Academia Monstrão',cat:'Academia',risco:0},{n:'Celular Barato Já',cat:'Tecnologia',risco:0},
+  {n:'Brilho Tropical',cat:'Cosméticos',risco:0},{n:'Zap Entregas',cat:'Aplicativo de entrega',risco:0},{n:'Café Serra Alta',cat:'Café',risco:0},
+  {n:'Bet do Tigrinho Dourado',cat:'Apostas on-line',risco:3},{n:'Chá Seca-Tudo',cat:'Suplemento milagroso',risco:2},{n:'Curso Rico em 7 Dias',cat:'Curso de enriquecimento',risco:2}
+];
+const REALITIES={
+  confinamento:{n:'Casa Brasil',d:'Confinamento com câmeras 24 horas, provas, festas e votação do público.',premio:1500000,etapas:8,idade:18,nicho:'humor',teste:()=>P.s.apa*.4+P.s.fel*.3},
+  cozinha:{n:'Panela de Pressão',d:'Competição de culinária com provas eliminatórias e júri de chefs.',premio:250000,etapas:6,idade:18,nicho:'culinaria',teste:()=>P.s.int*.5+(P.social.nicho==='culinaria'?25:0)},
+  talentos:{n:'Canta, Brasil!',d:'Show de talentos musicais com júri e voto popular.',premio:500000,etapas:6,idade:16,nicho:'musica',teste:()=>P.s.fel*.4+(P.social.nicho==='musica'?25:0)},
+  ilha:{n:'Ilhados',d:'Sobrevivência numa ilha, com provas físicas e conselho de eliminação.',premio:1000000,etapas:7,idade:18,nicho:'fitness',teste:()=>P.s.sau*.4+(P.condicionamento||50)*.3}
+};
+function novoSocial(){return {ativo:false,nicho:null,redes:{foto:0,curto:0,longo:0},reputacao:70,equipamento:0,posts:[],contador:0,propostas:[],contratos:[],viewsAno:{foto:0,curto:0,longo:0},ganhoAno:0,ganhoTotal:0,cancelamentos:0,virais:0,falsos:0,realities:[],inscricoes:{},marcos:[],eventos:{}}}
+const totalSeg=()=>P?.social?Object.values(P.social.redes).reduce((a,b)=>a+b,0):0;
+function fmtNum(n){
+  const a=Math.abs(Math.round(n)),f=(v,s)=>(Math.round(v*10)/10).toLocaleString('pt-BR')+s;
+  return (n<0?'-':'')+(a>=1e6?f(a/1e6,' mi'):a>=1e3?f(a/1e3,' mil'):String(a));
+}
+const NIVEIS_FAMA=[[0,'Anônimo(a)'],[1000,'Conhecido(a) no bairro'],[10000,'Microinfluenciador(a)'],[100000,'Influenciador(a)'],[1000000,'Celebridade'],[10000000,'Estrela nacional']];
+function nivelFama(t=totalSeg()){let n=NIVEIS_FAMA[0][1];for(const [m,x] of NIVEIS_FAMA)if(t>=m)n=x;return n}
+const TETO_SEG=60000000;
+const saturar=d=>d>0?Math.round(d*Math.max(.02,1-totalSeg()/TETO_SEG)):d;
+function ganharSeguidores(d,rede){
+  const s=P.social;if(!s?.ativo)return 0;
+  d=saturar(d);
+  if(rede){const antes=s.redes[rede];s.redes[rede]=Math.max(0,Math.round(antes+d));return s.redes[rede]-antes}
+  const t=totalSeg();let g=0;
+  for(const k of Object.keys(s.redes)){const antes=s.redes[k],parte=t>0?antes/t:1/3;s.redes[k]=Math.max(0,Math.round(antes+d*parte));g+=s.redes[k]-antes}
+  return g;
+}
+const perderParte=p=>ganharSeguidores(-Math.round(totalSeg()*p));
+function marcosFama(){
+  const s=P.social,t=totalSeg();
+  for(const [m,nome] of NIVEIS_FAMA.slice(1))if(t>=m&&!s.marcos.includes(m)){
+    s.marcos.push(m);S('fel',6);
+    log(`Você chegou a ${fmtNum(m)} seguidores e agora é ${nome.toLowerCase()}.`+(m===100000?' Ganhou o selo de perfil verificado.':''),G);
+  }
+}
+function checarCancelamento(){
+  const s=P.social;
+  if(s.reputacao>=20||totalSeg()<1000)return false;
+  s.cancelamentos++;
+  const perda=perderParte(rnd(15,35)/100);
+  const marcas=s.contratos.length;s.contratos=[];s.propostas=[];s.reputacao=35;S('fel',-15);
+  log(`Você foi cancelad${o_a()} na internet. Perdeu ${fmtNum(-perda)} seguidores`+(marcas?` e ${marcas} contrato(s) de patrocínio`:'')+'.',B);
+  return true;
+}
+function criarContas(){
+  ask('Criar perfis nas redes','Sobre o que vai ser o seu conteúdo? Cada nicho combina com um atributo e com uma rede.',[
+    ...Object.entries(NICHOS).map(([k,n])=>[`${n.n} · combina com ${REDES[n.rede].n}`,()=>{
+      const s=P.social;if(s.ativo)return '';
+      s.ativo=true;s.nicho=k;for(const r of Object.keys(s.redes))s.redes[r]=rnd(15,80);
+      S('fel',3);return [`Você criou perfis no Fotogram, no Vibe e no Tela. Família e amigos já seguem: ${fmtNum(totalSeg())} seguidores.`,G];
+    }]),['Agora não',()=>'']
+  ]);
+}
+function qualidadePost(fmt){
+  const s=P.social,ni=NICHOS[s.nicho],f=FORMATOS[fmt];
+  let q=22+P.s[ni.stat]*.35+s.equipamento*7+(ni.rede===f.rede?8:0)+rnd(0,30);
+  if(fmt==='longo'||fmt==='live')q+=P.s.int*.1;
+  return cl(Math.round(q),5,100);
+}
+function tituloPost(){
+  const cu=culturaDe(P.reg,P.uf);
+  return pick(NICHOS[P.social.nicho].temas).replace('{comida}',pick(cu.comida)).replace('{festa}',pick(cu.festa));
+}
+function postar(fmt){
+  const s=P.social,f=FORMATOS[fmt],seg=s.redes[f.rede],t=totalSeg(),q=qualidadePost(fmt);
+  let views=Math.round(Math.max(40,seg*.6+t*.08)*f.alcance*(.4+q/80)*(.7+random()*.6)*(s.reputacao<30?.6:1)*(s.falsos>t*.3?.6:1));
+  const viral=chance(f.viral+q/1500);
+  if(viral){views=Math.round(views*rnd(4,12)+rnd(5000,40000));s.virais++}
+  let novos=saturar(Math.round(views*((fmt==='treta'?.02:.008)+q/6000)*(viral?.6:1)));
+  const flop=!viral&&q<30&&chance(.35);
+  if(flop)novos=-Math.round(seg*.01);
+  const likes=Math.round(views*(.04+q/1000)),titulo=fmt==='treta'?'Opinião polêmica sobre '+pick(['o reality do momento','a briga de dois famosos','um assunto que divide a internet']):tituloPost();
+  s.redes[f.rede]=Math.max(0,seg+novos);
+  if(novos>0)for(const r of Object.keys(s.redes))if(r!==f.rede)s.redes[r]+=Math.round(novos*.05);
+  s.viewsAno[f.rede]+=views;
+  s.posts.push({ano:year(),dia:P.tempo.dia,fmt,rede:f.rede,titulo,views,likes,novos,viral,q});
+  if(s.posts.length>40)s.posts.shift();
+  let extra='';
+  if(fmt==='live'){const pix=Math.round(views*rnd(2,8)/100);if(pix>0){M(pix,'Pix na live');extra=` Pix na live: ${R$(pix)}.`}}
+  if(fmt==='treta')s.reputacao=cl(s.reputacao-rnd(6,14));else if(q>=60)s.reputacao=cl(s.reputacao+1);
+  S('fel',viral?8:flop?-3:2);
+  if(viral&&t>=3000)gerarPropostas(1);
+  const msg=`${f.n}: "${titulo}". ${fmtNum(views)} visualizações, ${fmtNum(likes)} curtidas, ${novos>=0?'+':''}${fmtNum(novos)} seguidores.${extra}`;
+  const cancelado=checarCancelamento();
+  marcosFama();
+  if(viral)return ['VIRALIZOU! '+msg,G];
+  if(flop)return ['O post flopou. '+msg,B];
+  return [msg,cancelado?B:fmt==='treta'?B:''];
+}
+function gerarPropostas(n){
+  const s=P.social,t=totalSeg();if(t<3000)return;
+  for(let i=0;i<n;i++){
+    const m=pick(MARCAS);if(s.propostas.some(p=>p.marca===m.n)||s.contratos.some(c=>c.marca===m.n))continue;
+    const tipo=t>=50000&&chance(.4)?'contrato':'publi';
+    let valor=Math.round(Math.max(150,t/1000*rnd(12,35))*(1+m.risco*.8)/10)*10;
+    if(tipo==='contrato')valor*=5;
+    s.propostas.push({id:novoId('prop'),marca:m.n,cat:m.cat,risco:m.risco,tipo,valor,anos:tipo==='contrato'?rnd(1,3):0});
+  }
+}
+function escandaloMarca(p){
+  dialogoPrioritario('Polêmica com a '+p.marca,`Seguidores dizem que perderam dinheiro por causa da ${p.marca}, que você divulgou. Os comentários estão pegando fogo.`,[
+    ['Pedir desculpas e devolver o cachê',()=>{M(-p.valor,'Devolução de cachê');P.social.reputacao=cl(P.social.reputacao+6);return ['Você assumiu o erro. Parte do público reconheceu a atitude.',G]}],
+    ['Defender a marca',()=>{P.social.reputacao=cl(P.social.reputacao-15);S('fel',-5);let x='A internet não perdoou.';if(chance(.3)){M(-p.valor*2,'Acordo na Justiça');x+=' Ainda teve que fazer um acordo na Justiça.'}checarCancelamento();return [x,B]}],
+    ['Apagar o post e ficar em silêncio',()=>{P.social.reputacao=cl(P.social.reputacao-6);return ['O silêncio também foi notado.',B]}]
+  ]);
+}
+function aceitarProposta(id){
+  const s=P.social,p=s.propostas.find(x=>x.id===id);if(!p)return false;
+  if(p.tipo==='contrato'){
+    s.propostas=s.propostas.filter(x=>x!==p);s.contratos.push({marca:p.marca,valor:p.valor,anos:p.anos,risco:p.risco});
+    s.reputacao=cl(s.reputacao-p.risco*3);log(`Contrato fechado com a ${p.marca}: ${R$(p.valor)} por ano, por ${p.anos} ano(s). Exige pelo menos 3 posts por ano.`,G);
+    render();save();return true;
+  }
+  if(bloqueioTempo('post:publi'))return false;
+  act('post:'+year()+':'+(++s.contador),()=>{
+    s.propostas=s.propostas.filter(x=>x!==p);
+    M(p.valor,'Publi: '+p.marca);s.ganhoTotal+=p.valor;s.reputacao=cl(s.reputacao-1-p.risco*4);
+    s.posts.push({ano:year(),dia:P.tempo.dia,fmt:'publi',rede:'foto',titulo:'#publi '+p.marca,views:Math.round(totalSeg()*.3),likes:Math.round(totalSeg()*.02),novos:0,viral:false,q:50});
+    if(p.risco>=2&&chance(.25*p.risco))escandaloMarca(p);
+    checarCancelamento();
+    return [`Você fez a publi da ${p.marca} e recebeu ${R$(p.valor)}.`,G];
+  });
+  return true;
+}
+function anoRedes(){
+  const s=P.social;if(!s?.ativo)return;
+  const postsAno=s.posts.filter(p=>p.ano===year()-1).length;
+  let ganhoAno=0;
+  const vibe=s.redes.curto>=10000?Math.round(s.viewsAno.curto/1000*.4):0,tela=s.redes.longo>=1000?Math.round(s.viewsAno.longo/1000*7):0;
+  ganhoAno+=vibe+tela;
+  for(const c of s.contratos){
+    if(s.reputacao>=35&&postsAno>=3){ganhoAno+=c.valor;c.anos--}
+    else{c.anos=0;log(`A ${c.marca} rescindiu o contrato: ${postsAno<3?'poucos posts no ano':'reputação baixa'}.`,B)}
+  }
+  s.contratos=s.contratos.filter(c=>c.anos>0);
+  if(ganhoAno>0){M(ganhoAno,'Redes sociais');s.ganhoTotal+=ganhoAno;log(`As redes sociais renderam ${R$(ganhoAno)} no ano`+(vibe||tela?` (monetização: ${R$(vibe+tela)})`:'')+'.',G)}
+  s.ganhoAno=ganhoAno;
+  const antes=totalSeg(),fator=postsAno===0?.85:postsAno<3?.95:.99;
+  for(const k of Object.keys(s.redes))s.redes[k]=Math.round(s.redes[k]*fator);
+  if(postsAno===0&&antes>=1000)log(`Sem postar no ano, seus perfis perderam ${fmtNum(antes-totalSeg())} seguidores.`,B);
+  if(s.falsos>0&&chance(.35)){const f=Math.min(s.falsos,s.redes.foto);s.redes.foto-=f;s.falsos=0;s.reputacao=cl(s.reputacao-8);log(`O Fotogram removeu contas falsas: ${fmtNum(f)} seguidores comprados sumiram e a história vazou.`,B)}
+  s.reputacao=cl(s.reputacao+(s.reputacao<60?2:s.reputacao>85?-1:0));
+  s.viewsAno={foto:0,curto:0,longo:0};s.propostas=[];
+  const t=totalSeg();gerarPropostas(t>=100000?3:t>=10000?2:1);
+  if(s.propostas.length)log('Chegaram propostas de patrocínio. Veja na seção Fama.');
+}
+const EVENTOS_FAMA=[
+  {id:'hater',min:2000,t:()=>'Um perfil anônimo comenta em todos os seus posts dizendo que você é "a pessoa mais sem graça da internet".',c:[
+    ['Responder com humor',()=>{if(chance(.6)){const g=ganharSeguidores(Math.round(totalSeg()*.02));S('fel',3);return [`A resposta virou meme a seu favor: +${fmtNum(g)} seguidores.`,G]}S('fel',-3);P.social.reputacao=cl(P.social.reputacao-3);return ['Virou bate-boca público.',B]}],
+    ['Bloquear e seguir a vida',()=>{S('fel',1);return 'Paz na caixa de comentários.'}],
+    ['Expor o perfil para os seus seguidores',()=>{P.social.reputacao=cl(P.social.reputacao-5);ganharSeguidores(Math.round(totalSeg()*.01));S('fel',-2);return ['A internet amou o barraco, mas sobrou crítica para você também.',B]}]]},
+  {id:'fa',min:20000,t:()=>'Uma pessoa reconheceu você no mercado e pediu para tirar uma foto.',c:[
+    ['Tirar a foto e conversar um pouco',()=>{P.social.reputacao=cl(P.social.reputacao+3);S('fel',4);return ['A pessoa postou a foto contando como você foi simpátic'+o_a()+'.',G]}],
+    ['Fingir que não é você',()=>{P.social.reputacao=cl(P.social.reputacao-2);return 'A pessoa ficou sem graça.'}]]},
+  {id:'collab',min:10000,t:()=>'Um criador de conteúdo do mesmo tamanho que você propôs um vídeo juntos.',c:[
+    ['Topar a collab',()=>{const g=ganharSeguidores(Math.round(totalSeg()*rnd(5,15)/100));S('fel',3);marcosFama();return [`A collab deu certo: +${fmtNum(g)} seguidores.`,G]}],
+    ['Recusar com educação',()=>'Fica para uma próxima.']]},
+  {id:'hacker',min:5000,t:()=>'Chegou um e-mail: "Sua conta será desativada em 24 horas. Clique aqui para confirmar seus dados."',c:[
+    ['Ignorar e ativar a verificação em duas etapas',()=>{S('fel',1);return ['Era golpe. Sua conta ficou mais segura.',G]}],
+    ['Clicar no link para resolver logo',()=>{const g=ganharSeguidores(-Math.round(P.social.redes.foto*.4),'foto');M(-500,'Golpe da conta hackeada');S('fel',-8);return [`Hackearam seu Fotogram. Até recuperar, perdeu ${fmtNum(-g)} seguidores e R$ 500.`,B]}]]},
+  {id:'fake',min:50000,t:()=>'Um perfil de fofoca inventou que você brigou feio com a própria família.',c:[
+    ['Desmentir com provas e bom humor',()=>{P.social.reputacao=cl(P.social.reputacao+4);return ['O público acreditou em você.',G]}],
+    ['Processar o perfil (R$ 3.000 de advogado)',()=>{M(-3000,'Advogado');if(chance(.6)){M(10000,'Indenização');P.social.reputacao=cl(P.social.reputacao+6);return ['Você ganhou o processo e recebeu R$ 10.000 de indenização.',G]}return ['O processo não deu em nada.',B]},()=>!temSaldo(3000)],
+    ['Ignorar',()=>{P.social.reputacao=cl(P.social.reputacao-3);return 'A mentira circulou por uma semana.'}]]},
+  {id:'festa',min:30000,t:()=>'Você foi convidad'+o_a()+' para a festa de lançamento de uma marca, cheia de famosos.',c:[
+    ['Ir e fazer contatos',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.03));S('fel',5);S('sau',-1);gerarPropostas(1);return [`Fotos com famosos renderam +${fmtNum(g)} seguidores e uma proposta nova.`,G]}],
+    ['Ficar em casa',()=>{S('fel',1);return 'Viu tudo pelos stories dos outros.'}]]},
+  {id:'convite-reality',min:300000,ok:()=>P.age>=18&&!motivoReality('confinamento'),t:()=>'A produção do Casa Brasil ligou: querem você no próximo elenco.',c:[
+    ['Aceitar o convite',()=>{iniciarReality('confinamento');return ''}],
+    ['Recusar',()=>'Não era o momento.']]},
+  {id:'paparazzi',min:1000000,t:()=>'Um site publicou fotos suas na praia, tiradas sem autorização.',c:[
+    ['Postar a sua própria versão com humor',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.02));S('fel',2);return [`Você virou o assunto do dia: +${fmtNum(g)} seguidores.`,G]}],
+    ['Reclamar publicamente do site',()=>{P.social.reputacao=cl(P.social.reputacao+2);S('fel',-2);return 'Muita gente apoiou você.'}],
+    ['Ignorar',()=>{S('fel',-3);return 'Incomodou, mas passou.'}]]},
+  {id:'cansaco',min:5000,ok:()=>P.social.posts.length>=8,t:()=>'Você passou a madrugada comparando seus números com os de outros criadores e acordou exaust'+o_a()+'.',c:[
+    ['Fazer uma pausa de 15 dias',()=>{S('fel',6);perderParte(.03);return ['Voltou com a cabeça leve, mesmo perdendo alguns seguidores.',G]}],
+    ['Procurar terapia (R$ 600)',()=>{M(-600,'Terapia');S('fel',8);S('sau',2);return ['Conversar com uma profissional ajudou muito.',G]},()=>!temSaldo(600)],
+    ['Postar ainda mais para compensar',()=>{S('fel',-6);S('sau',-3);return ['Os números não mudaram. O cansaço, sim.',B]}]]},
+  {id:'post-antigo',min:50000,ok:()=>P.social.reputacao<60,t:()=>'Alguém achou um post seu de anos atrás, com uma piada de muito mau gosto.',c:[
+    ['Pedir desculpas sinceras',()=>{P.social.reputacao=cl(P.social.reputacao+5);perderParte(.02);return ['O pedido de desculpas foi bem recebido.',G]}],
+    ['Dizer que "era outra época"',()=>{P.social.reputacao=cl(P.social.reputacao-10);perderParte(.05);checarCancelamento();return ['A justificativa piorou tudo.',B]}],
+    ['Apagar e ficar quieto',()=>{P.social.reputacao=cl(P.social.reputacao-3);return 'Os prints continuaram circulando.'}]]},
+  {id:'sotaque',min:2000,t:()=>`Nos comentários, zoam o seu sotaque de ${P.cid.startsWith('interior')?'interior':P.cid}.`,c:[
+    ['Fazer um vídeo ensinando as gírias da sua terra',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.04));S('fel',3);return [`O vídeo fez sucesso: +${fmtNum(g)} seguidores.`,G]}],
+    ['Tentar disfarçar o sotaque nos vídeos',()=>{S('fel',-4);return ['Ficou artificial, e o público percebeu.',B]}]]},
+  {id:'familia',min:10000,t:()=>'Sua família reclamou que você passa os almoços de domingo filmando tudo.',c:[
+    ['Guardar o celular nos almoços',()=>{S('fel',3);return ['O almoço voltou a ser almoço.',G]}],
+    ['Filmar a reclamação e postar',()=>{ganharSeguidores(Math.round(totalSeg()*.01));S('fel',-2);return ['O vídeo rendeu. O clima em casa, nem tanto.',B]}]]}
+];
+function eventoFama(){
+  const s=P.social;if(!s?.ativo||totalSeg()<2000||!chance(.6))return false;
+  const pool=EVENTOS_FAMA.filter(e=>totalSeg()>=e.min&&(!e.ok||e.ok())&&!(s.eventos[e.id]!=null&&year()-s.eventos[e.id]<3));
+  if(!pool.length)return false;
+  const e=pick(pool);s.eventos[e.id]=year();
+  ask('Fama · '+nivelFama(),e.t(),e.c);
+  return true;
+}
+// ---------- realities ----------
+function chanceReality(id){
+  const r=REALITIES[id];
+  return cl(.04+Math.log10(totalSeg()+10)*.03+r.teste()/400,0,.6);
+}
+function motivoReality(id){
+  const r=REALITIES[id],s=P.social;
+  if(P.age<r.idade)return 'A partir dos '+r.idade+' anos';
+  if(s.realities.some(x=>x.programa===r.n))return 'Você já participou deste programa';
+  if(s.realities.length>=3)return 'Limite de 3 realities por vida';
+  if(s.inscricoes[id]===year())return 'Inscrição feita este ano';
+  return '';
+}
+function inscreverReality(id){
+  const r=REALITIES[id],s=P.social;
+  if(!r||P.age<r.idade||s.inscricoes[id]===year()||P.reality||motivoReality(id))return false;
+  s.inscricoes[id]=year();
+  if(!chance(chanceReality(id))){log(`Você se inscreveu no ${r.n}, mas não foi chamad${o_a()} desta vez.`);render();save();return true}
+  ask('Você foi selecionad'+o_a()+'!',`A produção do ${r.n} escolheu você. ${r.d} O programa ocupa o resto do ano.`,[
+    ['Entrar no programa',()=>{iniciarReality(id);return ''}],
+    ['Desistir',()=>'Você preferiu não entrar.']
+  ]);
+  return true;
+}
+function iniciarReality(id){
+  const r=REALITIES[id],s=P.social;
+  if(!s.ativo){s.ativo=true;s.nicho=r.nicho;for(const k of Object.keys(s.redes))s.redes[k]=rnd(50,300)}
+  P.reality={id,etapa:1,pop:rnd(40,60),grupo:50,ultima:50,romance:false,lideres:0,usadas:[]};
+  P.tempo.gastoAno=TEMPO_ANO;P.tempo.gastoDia=TEMPO_DIA;
+  log(`Você entrou no ${r.n}!`,G);
+  etapaReality();
+}
+const pop=d=>{P.reality.pop=cl(P.reality.pop+d)};
+const grupoR=d=>{P.reality.grupo=cl(P.reality.grupo+d)};
+const nota=v=>{P.reality.ultima=cl(Math.round(v))};
+const CENAS_REALITY={
+  confinamento:[
+    {t:'Prova do líder',x:'A prova de resistência começou: ficar de pé numa plataforma que gira.',c:[
+      ['Aguentar até o fim',()=>{if(chance(P.s.sau/130)){P.reality.lideres++;pop(5);grupoR(4);return 'Você venceu e virou líder da semana!'}S('sau',-3);pop(-1);return 'Caiu depois de nove horas.'}],
+      ['Desistir cedo para poupar energia',()=>{pop(-3);return 'O público achou que você nem tentou.'}],
+      ['Combinar com outra pessoa quem desiste primeiro',()=>{grupoR(6);if(chance(.4)){pop(-6);return 'As câmeras pegaram o combinado e o público não gostou.'}return 'O acordo funcionou e rendeu uma aliança.'}]]},
+    {t:'Festa da casa',x:'Noite de festa temática na casa, com open bar e música alta.',c:[
+      ['Dançar e se divertir com todo mundo',()=>{pop(4);grupoR(3);return 'Você foi o destaque da festa.'}],
+      ['Exagerar na bebida e soltar o verbo',()=>{if(chance(.5)){pop(8);grupoR(-8);return 'Falou o que todo mundo pensava. O público adorou, a casa não.'}pop(-10);grupoR(-5);return 'Passou do ponto e virou meme do jeito ruim.'}],
+      ['Ficar no quarto',()=>{pop(-3);return '"Planta", disseram nas redes.'}]]},
+    {t:'Clima de romance',x:'Rolou uma troca de olhares com outra pessoa da casa.',c:[
+      ['Viver o romance',()=>{P.reality.romance=true;pop(7);return 'O casal ganhou um nome nas redes e uma torcida.'}],
+      ['Manter o foco no jogo',()=>{grupoR(2);return 'Você preferiu não se distrair.'}],
+      ['Fingir romance por estratégia',()=>{if(chance(.5)){pop(5);return 'Funcionou: o público comprou a história.'}pop(-9);return 'O público percebeu o teatro.'}]]},
+    {t:'Treta na cozinha',x:'Alguém comeu a comida que você tinha separado e não pediu desculpas.',c:[
+      ['Conversar com calma',()=>{grupoR(5);pop(3);return 'A conversa resolveu e mostrou maturidade.'}],
+      ['Gritar e virar o assunto do Brasil',()=>{if(chance(.5)){pop(10);return 'A briga viralizou e o público ficou do seu lado.'}pop(-10);grupoR(-6);return 'A briga viralizou e o público ficou contra você.'}],
+      ['Fofocar no quarto',()=>{grupoR(-6);pop(-3);return 'A fofoca chegou em quem não devia.'}]]},
+    {t:'Confessionário',x:'Você está diante da câmera do confessionário, sem ninguém por perto.',c:[
+      ['Abrir o coração sobre a sua história',()=>{pop(7);return 'Muita gente se identificou com a sua trajetória.'}],
+      ['Atacar um rival',()=>{pop(-4);grupoR(-4);return 'Pegou mal.'}],
+      ['Fazer piada',()=>{pop(3);return 'Rendeu um bom momento.'}]]}
+  ],
+  cozinha:[
+    {t:'Prato da sua terra',x:'Os chefs pediram um prato que represente a sua origem.',c:[
+      ['Fazer a comida típica da sua região',()=>{nota(P.s.int*.6+rnd(20,45));pop(4);return 'Os chefs provaram e lembraram da infância.'}],
+      ['Arriscar uma releitura sofisticada',()=>{nota(rnd(10,100));return 'Ou ia muito bem ou muito mal, e foi o que aconteceu.'}],
+      ['Fazer algo simples e bem feito',()=>{nota(rnd(45,70));return 'Nota segura.'}]]},
+    {t:'Caixa misteriosa',x:'Dentro da caixa: jiló, carne de sol e chocolate branco.',c:[
+      ['Criar uma receita com tudo',()=>{nota(P.s.int*.5+rnd(10,50));pop(3);return 'Criatividade elogiada.'}],
+      ['Usar só o que você domina',()=>{nota(rnd(40,65));return 'Os chefs queriam mais ousadia.'}],
+      ['Pedir ajuda escondido a outro participante',()=>{if(chance(.5)){nota(rnd(55,80));return 'Ninguém percebeu.'}nota(10);pop(-8);return 'O júri viu e desclassificou o prato.'}]]},
+    {t:'Prova em equipe',x:'Serviço de restaurante para 50 pessoas, em equipe.',c:[
+      ['Liderar a cozinha',()=>{if(chance(P.s.int/120)){nota(80);pop(5);return 'A equipe venceu sob o seu comando.'}nota(35);return 'Pratos atrasaram e a culpa caiu em você.'}],
+      ['Ficar na sua estação sem reclamar',()=>{nota(rnd(45,65));grupoR(3);return 'Fez a sua parte.'}],
+      ['Bater boca com a equipe',()=>{nota(rnd(20,50));pop(rnd(-6,6));return 'O caos rendeu cenas de TV.'}]]},
+    {t:'O chef gritou',x:'Um dos jurados jogou seu prato no lixo e disse que estava cru.',c:[
+      ['Ouvir e refazer com calma',()=>{nota(rnd(50,75));pop(4);return 'O público admirou sua calma.'}],
+      ['Responder à altura',()=>{pop(rnd(-8,8));nota(rnd(30,55));return 'A cena ficou famosa.'}],
+      ['Chorar no corredor',()=>{pop(3);nota(rnd(30,50));return 'O público abraçou você.'}]]}
+  ],
+  talentos:[
+    {t:'Audição às cegas',x:'Os jurados estão de costas. Você tem uma música para fazer alguém virar a cadeira.',c:[
+      ['Cantar um clássico da música brasileira',()=>{nota(P.s.fel*.5+rnd(20,45));pop(3);return 'Cadeiras viraram.'}],
+      ['Arriscar uma música autoral',()=>{nota(rnd(15,100));pop(4);return 'Ou ama ou odeia: foi o que aconteceu.'}],
+      ['Cantar o hit do momento',()=>{nota(rnd(40,70));return 'Seguro, mas sem surpresa.'}]]},
+    {t:'Batalha',x:'Você vai dividir o palco com outro participante na mesma música.',c:[
+      ['Dar espaço e fazer um dueto bonito',()=>{nota(rnd(45,80));pop(5);grupoR(4);return 'Momento emocionante.'}],
+      ['Tentar engolir o adversário',()=>{nota(rnd(30,90));pop(rnd(-5,5));return 'O resultado dividiu opiniões.'}],
+      ['Esquecer a letra no meio',()=>{nota(rnd(5,35));return 'Acontece com todo mundo.'}]]},
+    {t:'Programa ao vivo',x:'Primeiro programa ao vivo. O Brasil inteiro vota.',c:[
+      ['Pedir voto nas suas redes',()=>{pop(Math.round(Math.log10(totalSeg()+10)*2));nota(rnd(45,70));return 'Sua torcida apareceu em peso.'}],
+      ['Contar a sua história antes de cantar',()=>{pop(6);nota(rnd(40,70));return 'Teve gente chorando em casa.'}],
+      ['Só cantar',()=>{nota(P.s.fel*.4+rnd(25,50));return 'A música falou por você.'}]]}
+  ],
+  ilha:[
+    {t:'Prova do fogo',x:'A tribo precisa acender uma fogueira sem fósforo antes da noite.',c:[
+      ['Tentar com a técnica que viu num vídeo',()=>{if(chance(P.s.int/110)){pop(6);grupoR(6);return 'Fogo! A tribo comemorou.'}grupoR(-2);return 'Só saiu fumaça.'}],
+      ['Deixar quem sabe fazer',()=>{grupoR(2);return 'Você ajudou buscando lenha.'}],
+      ['Desistir e dormir no frio',()=>{S('sau',-3);pop(-3);return 'Noite longa.'}]]},
+    {t:'Fome',x:'A comida acabou. Você achou cocos escondidos.',c:[
+      ['Dividir com a tribo',()=>{grupoR(8);pop(5);return 'A tribo nunca vai esquecer.'}],
+      ['Comer escondido',()=>{S('sau',3);if(chance(.5)){grupoR(-12);pop(-8);return 'Descobriram e você virou alvo.'}return 'Ninguém viu. Só as câmeras.'}],
+      ['Guardar para a prova',()=>{grupoR(2);return 'Precaução.'}]]},
+    {t:'Prova física',x:'Nadar até uma boia, subir uma rede e montar um quebra-cabeça.',c:[
+      ['Ir com tudo',()=>{if(chance(((P.condicionamento||50)+P.s.sau)/220)){grupoR(6);pop(5);return 'Sua tribo venceu por sua causa.'}S('sau',-3);return 'Faltou fôlego.'}],
+      ['Ficar com o quebra-cabeça',()=>{if(chance(P.s.int/110)){grupoR(5);return 'Resolveu rápido.'}return 'Travou na última peça.'}],
+      ['Fazer corpo mole',()=>{grupoR(-6);return 'A tribo reparou.'}]]}
+  ]
+};
+function etapaReality(){
+  const r=P.reality;if(!r)return;
+  const prog=REALITIES[r.id];
+  if(r.etapa>prog.etapas)return finalReality(false);
+  const titulo=`${prog.n} · etapa ${r.etapa} de ${prog.etapas}`;
+  const seguir=(txt,c='')=>{r.etapa++;log(txt,c);save();etapaReality();return ''};
+  if(r.etapa%2===0){
+    const julgado=r.id==='cozinha'||r.id==='talentos';
+    const risco=julgado?r.ultima<45:chance(cl(.35+(50-r.grupo)/120,.1,.8));
+    if(!risco)return ask(titulo,julgado?`Sua nota na última prova foi ${r.ultima}. Você está a salvo nesta rodada.`:'A votação da casa não indicou você. Está a salvo nesta rodada.',[['Seguir no jogo',()=>seguir(`${prog.n}: a salvo na etapa ${r.etapa}.`)]]);
+    const sobrevive=()=>chance(cl(r.pop/100+(julgado?r.ultima/250:.05),.05,.95));
+    return ask(titulo,julgado?`Sua nota foi ${r.ultima}. Você está entre os piores e pode sair hoje.`:'Você foi para a berlinda. O público decide quem fica.',[
+      ['Fazer um discurso emocionado',()=>{pop(rnd(2,8));return sobrevive()?seguir('Você escapou da eliminação!',G):(finalReality(true),'')}],
+      ['Pedir voto nas suas redes',()=>{pop(Math.round(Math.log10(totalSeg()+10)*2));return sobrevive()?seguir('Sua torcida salvou você!',G):(finalReality(true),'')}],
+      ['Aceitar o que vier',()=>sobrevive()?seguir('Você ficou mais uma semana.',G):(finalReality(true),'')]
+    ]);
+  }
+  const pool=CENAS_REALITY[r.id].filter((_,i)=>!r.usadas.includes(i));
+  const cenas=pool.length?pool:CENAS_REALITY[r.id];
+  const cena=pick(cenas),idx=CENAS_REALITY[r.id].indexOf(cena);
+  r.usadas.push(idx);
+  ask(titulo+' — '+cena.t,cena.x,cena.c.map(([l,fn])=>[l,()=>seguir(prog.n+': '+fn())]));
+}
+function finalReality(eliminado){
+  const r=P.reality,prog=REALITIES[r.id],s=P.social;if(!r)return;
+  let colocacao,premio=0;
+  if(eliminado)colocacao='eliminado';
+  else{const v=chance(cl((r.pop-55)/70+(r.id==='cozinha'||r.id==='talentos'?r.ultima/400:0),.04,.6));colocacao=v?1:chance(.45)?2:3}
+  if(colocacao===1)premio=prog.premio;else if(colocacao===2)premio=Math.round(prog.premio*.1);else if(colocacao===3)premio=Math.round(prog.premio*.03);
+  const fama=Math.round((8000+r.pop*400)*r.etapa*(r.id==='confinamento'?3:1)*(colocacao===1?2.5:colocacao===2?1.5:1));
+  const g=ganharSeguidores(fama);
+  if(premio)M(premio,'Prêmio: '+prog.n);
+  s.reputacao=cl(s.reputacao+(r.pop>=60?10:r.pop<35?-10:0));
+  S('fel',colocacao===1?20:colocacao==='eliminado'?-6:8);
+  if(colocacao===1&&r.id==='talentos')s.contratos.push({marca:'Gravadora Som Brasil',valor:80000,anos:2,risco:0});
+  if(colocacao===1&&r.id==='cozinha')S('int',6);
+  s.realities.push({ano:year(),programa:prog.n,resultado:colocacao==='eliminado'?`Eliminad${o_a()} na etapa ${r.etapa}`:colocacao+'º lugar',pop:r.pop});
+  P.reality=null;
+  const txt=(colocacao===1?`VOCÊ VENCEU O ${prog.n.toUpperCase()}! Prêmio de ${R$(premio)}.`:colocacao==='eliminado'?`Você foi eliminad${o_a()} do ${prog.n} na etapa ${r.etapa}.`:`Você terminou o ${prog.n} em ${colocacao}º lugar e levou ${R$(premio)}.`)
+    +` Popularidade com o público: ${r.pop}%. Saiu do programa com +${fmtNum(g)} seguidores.`+(colocacao===1&&r.id==='talentos'?' Ganhou também um contrato de 2 anos com uma gravadora.':'');
+  log(txt,colocacao==='eliminado'?B:G);
+  marcosFama();gerarPropostas(2);
+  dialogoPrioritario('Fim do '+prog.n,txt,[['Voltar para casa',()=>'']]);
+}
+// ---------- tela de Fama ----------
+function bloqueioPost(fmt){
+  const s=P.social,f=FORMATOS[fmt];
+  if(P.age<13)return 'A partir dos 13 anos';
+  if(f.minimo&&s.redes[f.rede]<f.minimo)return `Exige ${fmtNum(f.minimo)} seguidores no ${REDES[f.rede].n}`;
+  return bloqueioTempo('post:?');
+}
+function renderRedes(){
+  const s=P.social,t=totalSeg(),btn=(k,tit,sub,motivo)=>`<button class="act" data-k="${esc(k)}" ${motivo||!P.vivo?'disabled':''}>${esc(tit)}<small>${esc(motivo||sub)}</small></button>`;
+  let h='';
+  if(!s.ativo){
+    h+=`<div class="fame-hero"><b>Você ainda não tem perfis nas redes</b><p>Crie contas no Fotogram, no Vibe e no Tela, escolha um nicho, poste, cresça, feche patrocínios e tente a sorte em realities.</p></div>`;
+    h+=btn('soc:criar','Criar perfis nas redes','Escolher um nicho de conteúdo',P.age<13?'A partir dos 13 anos':'');
+  }else{
+    const ni=NICHOS[s.nicho];
+    h+=`<div class="relsummary"><div><b>${fmtNum(t)}</b><small>Seguidores</small></div><div><b>${s.reputacao}%</b><small>Reputação</small></div><div><b>${R$(s.ganhoAno)}</b><small>Ganho no último ano</small></div></div>`;
+    h+=`<div class="facts">${[['Nível',nivelFama(t)+(t>=100000?' · verificado':'')],['Nicho',ni.n],['Equipamento',EQUIPAMENTOS[s.equipamento].n],['Posts que viralizaram',String(s.virais)],['Total ganho nas redes',R$(s.ganhoTotal)],...(s.cancelamentos?[['Cancelamentos',String(s.cancelamentos)]]:[])].map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
+    h+='<div class="net-grid">'+Object.entries(REDES).map(([k,r])=>{
+      const mon=k==='curto'?(s.redes[k]>=10000?'Monetizado':'Monetiza com 10 mil'):k==='longo'?(s.redes[k]>=1000?'Monetizado':'Monetiza com 1 mil'):'Ganha com publis';
+      return `<div class="net" style="--net:${r.cor}"><span>${esc(r.n)}</span><b>${fmtNum(s.redes[k])}</b><small>${esc(r.d)} · ${esc(mon)}</small></div>`}).join('')+'</div>';
+    h+='<h5>Postar · 1 ponto</h5>'+Object.entries(FORMATOS).map(([k,f])=>btn('soc:post:'+k,f.n,k==='treta'?'Alcance enorme, mas a reputação cai':k==='live'?'Recebe Pix do público':REDES[f.rede].d,bloqueioPost(k))).join('');
+    h+='<h5>Patrocínios</h5>';
+    if(!s.propostas.length&&!s.contratos.length)h+=`<p class="relmuted">${t<3000?'As marcas aparecem a partir de 3 mil seguidores.':'Nenhuma proposta agora. Elas chegam na virada do ano e quando um post viraliza.'}</p>`;
+    for(const p of s.propostas)h+=`<div class="deal"><div><b>${esc(p.marca)}</b><small>${esc(p.cat)} · ${p.tipo==='contrato'?`contrato de ${R$(p.valor)} por ano, por ${p.anos} ano(s)`:`publi única de ${R$(p.valor)}`}${p.risco?' · marca polêmica':''}</small></div><div class="deal-btns">${btn('soc:aceitar:'+p.id,'Aceitar',p.tipo==='contrato'?'Sem custo de pontos':'1 ponto',p.tipo==='publi'?bloqueioTempo('post:?'):'')}${btn('soc:recusar:'+p.id,'Recusar','Sem custo','')}</div></div>`;
+    for(const c of s.contratos)h+=`<div class="deal"><div><b>${esc(c.marca)} · contrato ativo</b><small>${R$(c.valor)} por ano · faltam ${c.anos} ano(s) · exige 3 posts no ano</small></div></div>`;
+    h+='<h5>Cuidar dos perfis</h5>';
+    const prox=EQUIPAMENTOS[s.equipamento+1];
+    h+=prox?btn('soc:equip','Comprar '+prox.n.toLowerCase(),R$(prox.preco)+' · melhora a qualidade dos posts',temSaldo(prox.preco)?'':'Saldo insuficiente: '+R$(prox.preco)):'';
+    h+=btn('soc:detox','Fazer um detox digital','Felicidade +8 · perde alguns seguidores · 1 ponto',bloqueioTempo('detox'));
+    h+=btn('soc:falsos','Comprar 10 mil seguidores falsos','R$ 200 · as plataformas podem descobrir',temSaldo(200)?'':'Saldo insuficiente: R$ 200');
+  }
+  h+='<h5>Realities</h5>';
+  for(const [k,r] of Object.entries(REALITIES)){
+    const motivo=motivoReality(k);
+    h+=btn('soc:inscrever:'+k,'Inscrever-se no '+r.n,r.d+' Prêmio: '+R$(r.premio)+'.',motivo);
+  }
+  if(s.realities.length)h+=`<div class="facts">${s.realities.slice(-6).reverse().map(x=>`<div><span>${x.ano} · ${esc(x.programa)}</span><b>${esc(x.resultado)}</b></div>`).join('')}</div>`;
+  if(s.ativo&&s.posts.length){
+    h+='<h5>Seus últimos posts</h5><div class="feed">'+s.posts.slice(-8).reverse().map(p=>`<article class="post${p.viral?' viral':''}"><header><span style="color:${REDES[p.rede].cor}">${esc(REDES[p.rede].n)}</span><small>${p.ano} · dia ${p.dia}</small></header><p>${esc(p.titulo)}</p><footer><span>▶ ${fmtNum(p.views)}</span><span>♥ ${fmtNum(p.likes)}</span><span>${p.novos>=0?'+':''}${fmtNum(p.novos)} seguidores</span>${p.viral?'<b>Viral</b>':''}</footer></article>`).join('')+'</div>';
+  }
+  return h;
+}
+function executarSocial(k){
+  const [,acao,arg]=k.split(':'),s=P.social;
+  if(acao==='criar'){if(s.ativo||P.age<13)return false;criarContas();return true}
+  if(acao==='inscrever')return inscreverReality(arg);
+  if(!s.ativo)return false;
+  if(acao==='post'){
+    if(!FORMATOS[arg]||bloqueioPost(arg))return false;
+    act('post:'+year()+':'+(++s.contador),()=>postar(arg));return true;
+  }
+  if(acao==='aceitar')return aceitarProposta(arg);
+  if(acao==='recusar'){
+    const p=s.propostas.find(x=>x.id===arg);if(!p)return false;
+    s.propostas=s.propostas.filter(x=>x!==p);
+    if(p.risco){s.reputacao=cl(s.reputacao+2);log(`Você recusou a ${p.marca}. Seus seguidores elogiaram.`,G)}
+    render();save();return true;
+  }
+  if(acao==='equip'){
+    const prox=EQUIPAMENTOS[s.equipamento+1];if(!prox||!temSaldo(prox.preco))return false;
+    M(-prox.preco,'Equipamento: '+prox.n);s.equipamento++;log(`Você comprou: ${prox.n.toLowerCase()}. Os posts vão ficar melhores.`,G);render();save();return true;
+  }
+  if(acao==='detox'){
+    if(bloqueioTempo('detox'))return false;
+    act('detox',()=>{S('fel',8);const g=perderParte(.02);return [`Uma semana sem redes. Cabeça leve${g?`, ${fmtNum(-g)} seguidores a menos`:''}.`,G]});return true;
+  }
+  if(acao==='falsos'){
+    if(!temSaldo(200))return false;
+    M(-200,'Seguidores comprados');ganharSeguidores(10000,'foto');s.falsos+=10000;
+    log('Você comprou 10 mil seguidores. Eles não curtem nem comentam nada.');marcosFama();render();save();return true;
+  }
+  return false;
+}
+
 // ---------- cotidiano ampliado ----------
 const CENAS_VIDA=[
   {"id":"primeira-palavra","a":[0,3],"tema":"familia","texto":"Você descobriu uma palavra nova e repete sem parar.","opcoes":[{"tipo":"positivo","acao":"Sua família ensina outra palavra brincando","resultado":"A conversa virou uma brincadeira.","efeitos":{"int":3,"fel":2}},{"tipo":"negativo","acao":"A palavra que você repete vira um pequeno escândalo no almoço","resultado":"Foi um dia de confusão.","efeitos":{"fel":-2}},{"tipo":"neutro","acao":"Continuar fazendo sons","resultado":"Cada palavra veio em seu tempo.","efeitos":{}}]},
@@ -1354,6 +1984,9 @@ function pickEvents(){
   if(eventoConfronto()){feitos++;interativos++;temas.add('confronto')}
   const local=escolherNordeste();
   if(local&&enfileirarNordeste(local)){feitos++;interativos++;temas.add(local.tema)}
+  const sud=escolherSudeste();
+  if(sud&&enfileirarSudeste(sud)){feitos++;interativos++;temas.add(sud.tema)}
+  if(eventoFama()){feitos++;interativos++;temas.add('fama')}
   if(relatoVida(temas))feitos++;
   while(feitos<total){
     const pool=CENAS_VIDA.filter(e=>disponivelVida(e,'c:',temas));
@@ -1412,7 +2045,7 @@ function abrirEpisodio(){
 
 // ---------- envelhecer ----------
 function confirmarAno(){
-  if(!P?.vivo||open||P.episodio)return;
+  if(!P?.vivo||open||P.episodio||P.reality)return;
   const p=previsao();
   const resumo=P.age<17?'':`\nReceitas previstas: ${R$(p.receita)} · Despesas: ${R$(p.despesa)}.\nCaixa previsto: ${R$(P.m+p.receita-p.despesa)}.`;
   ask('Avançar um ano',`Você vai completar ${P.age+1} ${P.age===0?'ano':'anos'} em ${year()+1}.`+resumo,[
@@ -1455,6 +2088,7 @@ function ageUp(){
     if(P.fac.y>=CURSOS[P.fac.c][2]&&P.fac.resultado>=60){P.ed=3;P.cur=P.fac.c;registrarEducacao(P.cur,'Conclusão');habilidade(P.cur==='Computação'?'software':['Engenharia','Medicina','Enfermagem','Agronomia'].includes(P.cur)?'tecnica':'atendimento',30);log(`Você se formou em ${P.fac.c}! Diploma na parede da sala.`,G);S('fel',10);P.fac=null}}
   finance(salarioCent,mensalidades);
   atualizarBens();
+  anoRedes();
   if(P.age>45)S('sau',-rnd(0,2));
   if(P.age>70)S('sau',-rnd(1,5));
   P.s.fel=cl(P.s.fel+(P.s.fel<55?1:-1));
@@ -1491,7 +2125,8 @@ function previsao(){
   const mesada=idade>=10&&idade<18?CLS[P.cls].mes*12:0;
   const custo=custoVida(inc,idade)+Object.values(P.encargosBens).reduce((t,b)=>t+reais(b.valorCent),0)
     +(P.fac?.pay==='pago'?CURSOS[P.fac.c][1]*12:0)+P.div.reduce((t,d)=>t+reais(parcela(d,inc)),0);
-  return {receita:inc+mesada,despesa:custo};
+  const contratos=(P.social?.contratos||[]).reduce((t,c)=>t+c.valor,0);
+  return {receita:inc+mesada+contratos,despesa:custo};
 }
 function finance(salarioCent,mensalidades){
   const inc=reais(salarioCent)+(P.apos?P.apos*13:0),cost=custoVida(inc,P.age);
@@ -1574,6 +2209,7 @@ const novoTempo=()=>({dia:1,gastoDia:0,gastoAno:0,hoje:[],contagem:{}});
 function grupoTempo(k){
   if(k==='est'||k.startsWith('est:'))return 'estudo';
   if(k.startsWith('rel:'))return k.split(':').slice(0,2).join(':');
+  if(k.startsWith('post:'))return 'post';
   return GRUPOS[k]||(/^p(?:par|f\d+|\d+)\d$/.test(k)?k.slice(0,-1):k);
 }
 function bloqueioTempo(k){
@@ -1619,7 +2255,7 @@ function visual(){
 }
 function ACTS(){
   if(estaPreso())return acoesPrisao();
-  const a=P.age,r=R(),L=[];
+  const a=P.age,r=culturaDe(P.reg,P.uf),L=[];
   const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok,fn});
   add('Corpo e mente','est','Estudar um tema','Inteligência e habilidade · 1 ponto',a>=5,()=>{estudar();return ''});
   add('Corpo e mente','acad','Academia',a>=18?'R$ 1.200 · saúde e aparência':'Saúde e aparência',a>=14&&(a<18||P.m>=1200),()=>{if(a>=18)M(-1200);S('sau',rnd(3,6));S('apa',rnd(1,3));P.condicionamento=ganho(P.condicionamento,3);return'Você saiu do treino com as pernas bambas.'});
@@ -1630,9 +2266,10 @@ function ACTS(){
   add('Saúde','sus','Consulta no SUS','Grátis · espera longa',true,()=>{const antes=P.s.sau;if(chance(.7))S('sau',rnd(2,7));return `Depois de ${rnd(2,6)} meses de espera, foi atendid${o_a()}. ${P.s.sau>antes?'O tratamento ajudou.':'Exames em análise; sem melhora imediata.'}`});
   const plano=P.cls>=2&&a<24||(P.job&&P.job.sal>=6000);
   add('Saúde','part','Médico particular',plano?'Coberto pelo plano de saúde':'R$ 450',plano||P.m>=450,()=>{if(!plano)M(-450);const antes=P.s.sau;if(chance(.85))S('sau',rnd(3,8));return `Consulta e exames em dia. ${P.s.sau>antes?'O tratamento ajudou.':'Ainda precisa de acompanhamento.'}`});
-  add(`Cultura do ${r.nome}`,'festa','Ir a uma festa da região',(a>=18?'R$ 150 · ':'')+r.festa.join(', '),a>=3&&(a<18||P.m>=150),()=>{const f=pick(r.festa);M(a>=18?-150:0);S('fel',rnd(5,9));return[`Você foi a ${f} e voltou com a alma lavada.`,G]});
-  add(`Cultura do ${r.nome}`,'com','Comer comida típica',r.comida.join(', '),a>=2,()=>{const f=pick(r.comida);S('fel',3);return`Comeu ${f}. ${r.g}, que delícia!`});
-  add(`Cultura do ${r.nome}`,'mus','Ouvir e dançar música da terra',r.mus.join(', '),a>=3,()=>{const f=pick(r.mus);S('fel',4);return`Ano embalado por ${f}.`});
+  add(r.rotulo,'festa','Ir a uma festa da região',(a>=18?'R$ 150 · ':'')+r.festa.join(', '),a>=3&&(a<18||P.m>=150),()=>{const f=pick(r.festa);M(a>=18?-150:0);S('fel',rnd(5,9));return[`Você foi a ${f} e voltou com a alma lavada.`,G]});
+  add(r.rotulo,'com','Comer comida típica',r.comida.join(', '),a>=2,()=>{const f=pick(r.comida);S('fel',3);return`Comeu ${f}. ${r.g}, que delícia!`});
+  if(r.tipico)add(r.rotulo,'tipico',r.tipico[0],r.tipico[1],a>=5,r.tipico[2]);
+  add(r.rotulo,'mus','Ouvir e dançar música da terra',r.mus.join(', '),a>=3,()=>{const f=pick(r.mus);S('fel',4);return`Ano embalado por ${f}.`});
   add('Lazer','passeio','Passeio no fim de semana','R$ 80 · 2 pontos',a>=12&&temSaldo(80),()=>{M(-80,'Passeio');S('fel',6);return'Foi passear e a previsão de chuva acertou bem no meio do passeio.'});
   add('Lazer','via','Viajar para outra região','R$ 3.000',a>=18&&P.m>=3000,()=>{ask('Para onde?','Escolha a região da viagem.',Object.entries(REG).filter(([k])=>k!==P.reg).map(([k,x])=>[x.nome,()=>{M(-3000);S('fel',rnd(7,11));return[`Você viajou para o ${x.nome}: comeu ${pick(x.comida)}, curtiu ${pick(x.festa)} e voltou falando "${x.g}".`,G]}]));return''});
   add('Lazer','bal','Sair para a balada','R$ 200',a>=18&&a<60&&P.m>=200,()=>{M(-200);S('fel',5);if(chance(.15)){S('sau',-3);return['Ressaca de dois dias.',B]}return'Noite boa, voltou de app às 5 da manhã.'});
@@ -1959,7 +2596,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(estaPreso())return'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.apos)return'Aposentad'+o_a();if(P.job)return P.job.n;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(estaPreso())return'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.job)return P.job.n;if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -1991,11 +2628,12 @@ function render(){
   $('dayButton').disabled=$('planButton').disabled=!P.vivo||P.tempo.dia>=DIAS_ANO||!!P.episodio;
   $('netLabel').textContent=R$(reais(patrimonio()));$('debtLabel').textContent=R$(reais(totalDividas()));
   $('bars').innerHTML=BARS.map(([k,n,c])=>`<div class="st"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg><span class="stat-name">${n}</span><span>${P.s[k]}%</span><div class="tr" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${P.s[k]}"><div style="width:${cl(P.s[k])}%;background:${c}"></div></div></div>`).join('');
+  const fama=P.social?.ativo;$('fameCard').hidden=!fama;if(fama){$('fameSeg').textContent=fmtNum(totalSeg());$('fameLvl').textContent=nivelFama()}
   renderDiary();
-  $('age').disabled=!P.vivo||!!P.episodio;$('agel').textContent=P.vivo?'Avançar um ano':'Fim da vida';$('ageTarget').textContent=P.vivo?'→ '+(year()+1):'';
+  $('age').disabled=!P.vivo||!!P.episodio||!!P.reality;$('agel').textContent=P.vivo?'Avançar um ano':'Fim da vida';$('ageTarget').textContent=P.vivo?'→ '+(year()+1):'';
   if(sheet)renderSheet();
 }
-const SH_T={c:['Carreira e estudos','var(--bl)'],p:['Bens e moradia','var(--or)'],r:['Relacionamentos','var(--pk)'],a:['Atividades','var(--pu)'],f:['Sua ficha','var(--g)']};
+const SH_T={s:['Fama e redes sociais','#d63f86'],c:['Carreira e estudos','var(--bl)'],p:['Bens e moradia','var(--or)'],r:['Relacionamentos','var(--pk)'],a:['Atividades','var(--pu)'],f:['Sua ficha','var(--g)']};
 function atualizarNavegacao(){
   const view=sheet||'d';$('game').dataset.view=view;
   $('timeline').hidden=!!sheet;$('sheet').hidden=!sheet;
@@ -2013,6 +2651,7 @@ $('jumpLatest').onclick=()=>{$('log').scrollTop=0};
 $('dayButton').onclick=()=>executarAcao('dia');
 $('planButton').onclick=()=>executarAcao('agenda');
 $('financeLink').onclick=()=>openSheet('p');
+$('fameLink').onclick=()=>openSheet('s');
 function aplicarTema(tema){
   if(!document.documentElement)return;
   document.documentElement.dataset.theme=tema;
@@ -2103,7 +2742,8 @@ function renderSheet(reset=false){
     list(PAT());
     if(P.livro.length){h+='<h5>Livro-caixa (últimos lançamentos)</h5>'+facts(P.livro.slice(-10).reverse().map(x=>[esc(x.motivo)+' · '+x.ano+'/'+x.dia,R$(reais(x.valorCent))]))}
   }
-  if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':P.par.noivo?'Noiv'+o_a()+' de ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],['Dinheiro',R$(P.m)],['Condicionamento',P.condicionamento+'%'],['Patrimônio líquido',R$(reais(patrimonio()))],...(P.migracao?[['Nota de migração',P.migracao]]:[]),...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
+  if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':P.par.noivo?'Noiv'+o_a()+' de ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],...(P.social?.ativo?[['Fama',nivelFama()+' · '+fmtNum(totalSeg())+' seguidores']]:[]),['Dinheiro',R$(P.m)],['Condicionamento',P.condicionamento+'%'],['Patrimônio líquido',R$(reais(patrimonio()))],...(P.migracao?[['Nota de migração',P.migracao]]:[]),...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
+  if(sheet==='s')h+=estaPreso()?'<p class="relmuted">Na prisão não há acesso às redes.</p>':renderRedes();
   if(sheet==='r')h+=estaPreso()?'<p class="relmuted">As visitas estão disponíveis nas atividades da prisão.</p>':renderRelacoes();
   if(sheet==='f'&&P.age>=18){
     h+='<h5>Histórico de confrontos</h5>'+facts([['Treino',P.combate.treino+'%'],['Confrontos',String(P.combate.total)],['Vitórias',String(P.combate.vitorias)],['Derrotas',String(P.combate.derrotas)],['Encerrados',String(P.combate.encerrados)],['Situação penal',estaPreso()?P.prisao.restantes+' ano(s) restantes':P.prisao.foragido?'Pena pendente (fuga)':'Em liberdade'],['Anos cumpridos',String(P.prisao.cumpridos)],['Fugas',String(P.prisao.fugas)]]);
@@ -2126,6 +2766,7 @@ function executarAcao(k){
     return true;
   }
   if(k==='dia'){proximoDia();return true}
+  if(k.startsWith('soc:'))return executarSocial(k);
   if(k==='rel-voltar'){relPerfil=null;renderSheet(true);return true}
   if(k==='escola'&&P.age>=5&&(P.sch||P.fac)){escolherContato(k);save();return true}
   if(k==='trabalho'&&P.job){escolherContato(k);save();return true}
@@ -2193,6 +2834,7 @@ function migrate(p){
   p.amigos??=[];
   p.par??=null;p.pais??=[];p.fil??=[];
   p.exRelacoes??=[];
+  p.social??=novoSocial();p.eventosSudeste??={};p.reality??=null;
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};
@@ -2284,7 +2926,7 @@ buildStart();
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({P}));
 function boot(d){let p=d&&d.P;if(!p)try{p=JSON.parse(localStorage.getItem('vida-br'))}catch(e){}
-  if(p&&p.s){P=migrate(p);show('game');render();if(P.vivo&&EPISODIOS[P.episodio])abrirEpisodio()}}
+  if(p&&p.s){P=migrate(p);show('game');render();if(P.vivo&&EPISODIOS[P.episodio])abrirEpisodio();else if(P.vivo&&P.reality)etapaReality()}}
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
 }
 </script>
