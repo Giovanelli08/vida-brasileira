@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.7.1</title>
+<title>Vida Brasileira — 0.8</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -215,12 +215,71 @@ button:disabled{opacity:.58}
 .result-pop button{display:block;margin-left:auto;background:var(--g);color:#fff;border:0;border-radius:10px;padding:8px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
 @keyframes popIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 .update-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--g);color:#fff;font:600 14px Inter,system-ui;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+/* ===== interface 0.8: HUD vivo ===== */
+:root{--hud1:#10b981;--hud2:#0ea5e9;--hud3:#6366f1;--quente1:#ff7a18;--quente2:#ff2e63}
+body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(16,185,129,.10),rgba(16,185,129,.12)),transparent 60%),radial-gradient(900px 500px at 100% 100%,light-dark(rgba(99,102,241,.10),rgba(99,102,241,.14)),transparent 60%) fixed}
+#game,.stage,#timeline,.sheet,.rail{background:transparent}
+.appbar{background:linear-gradient(100deg,#0b7a52,#0e9f6e 40%,#0b84c6 100%);border-bottom:0;box-shadow:0 4px 18px rgba(14,159,110,.25)}
+.appbar .brand,.appbar .appdate{color:#fff}.appbar .ver{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12)}
+.appbar .theme-btn,.appbar .menu{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}.appbar .theme-btn:hover,.appbar .menu:hover{background:rgba(255,255,255,.28)}
+.sidebar{background:light-dark(rgba(255,255,255,.75),rgba(20,30,26,.8));backdrop-filter:blur(6px)}
+.profile-card{background:linear-gradient(140deg,#12b981 0%,#0ea5e9 55%,#6366f1 100%);border:0;color:#fff;box-shadow:0 10px 30px rgba(14,165,233,.30);position:relative;overflow:hidden}
+.profile-card:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
+.profile-card .av{box-shadow:0 0 0 4px rgba(255,255,255,.85),0 6px 16px rgba(0,0,0,.25);background:#fff}
+.profile-card .who h2{color:#fff}.profile-card #sub{color:rgba(255,255,255,.88)}
+.profile-card .balance{border-top-color:rgba(255,255,255,.3)}.profile-card .balance>span{color:rgba(255,255,255,.85)}
+.profile-card .cash{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.18)}.profile-card .cash:before{content:"💰 "}.profile-card .cash.neg{color:#ffd1d1}
+#game .db i{background:var(--ic,#94a3b8)!important;color:#fff;border-radius:10px;box-shadow:0 3px 8px color-mix(in srgb,var(--ic,#94a3b8) 45%,transparent)}
+#game .db i.navtext{font-size:17px}
+.db{color:var(--ink)}.db:hover{background:light-dark(#f1f5f9,#1f2b27)}
+.db[aria-current=page]{background:light-dark(#ecfdf5,#16352b);color:var(--ink);border-color:transparent;box-shadow:inset 4px 0 0 var(--hud1)}
+.db[aria-current=page] i{color:#fff;transform:scale(1.08)}
+#game .db.age{background:linear-gradient(135deg,var(--quente1),var(--quente2));box-shadow:0 8px 22px rgba(255,46,99,.35);border-radius:16px;animation:pulsar 2.6s ease-in-out infinite}
+#game .db.age i{background:rgba(255,255,255,.22)!important;box-shadow:none}
+#game .db.age:hover:not(:disabled){background:linear-gradient(135deg,#ff8f3a,#ff4b78)}
+#game .db.age:disabled{animation:none;filter:grayscale(.6)}
+@keyframes pulsar{0%,100%{box-shadow:0 8px 22px rgba(255,46,99,.30)}50%{box-shadow:0 8px 30px rgba(255,122,24,.55)}}
+.rail-card{border:0;box-shadow:0 6px 20px light-dark(rgba(15,23,42,.07),rgba(0,0,0,.35));position:relative;overflow:hidden}
+.rail-card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--faixa,linear-gradient(90deg,var(--hud1),var(--hud2)))}
+.rail-card.schedule{--faixa:linear-gradient(90deg,#0ea5e9,#6366f1)}.rail-card.fame-card{--faixa:linear-gradient(90deg,#ec4899,#f97316)}.rail-card.finance-card{--faixa:linear-gradient(90deg,#f59e0b,#eab308)}
+.stats{gap:12px}
+.st{grid-template-columns:30px minmax(0,1fr) auto;column-gap:9px;font-size:13px;position:relative}
+.st .emo{grid-row:1/3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:light-dark(#f1f5f9,#22302b);box-shadow:inset 0 0 0 2px var(--nivel)}
+.st .stat-name{font-weight:700}
+.st .val{font:800 13px Rubik,system-ui;color:#fff;background:var(--nivel);padding:1px 8px;border-radius:99px;min-width:42px;text-align:center}
+.st .tr{grid-column:2/-1;height:11px;background:light-dark(#e8eef0,#22302b);box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.st .tr div{background:linear-gradient(90deg,var(--nivel2),var(--nivel))!important;box-shadow:0 0 10px color-mix(in srgb,var(--nivel) 50%,transparent)}
+.delta{position:absolute;right:0;top:-14px;font:800 12px Rubik,system-ui;padding:0 6px;border-radius:99px;animation:subir 1.8s ease-out forwards;pointer-events:none}
+.delta.up{color:#16a34a;background:light-dark(#dcfce7,#14532d)}.delta.down{color:#dc2626;background:light-dark(#fee2e2,#4c1d1d)}
+@keyframes subir{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:translateY(0)}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.pointtrack{height:9px}.pointtrack span{background:linear-gradient(90deg,#0ea5e9,#6366f1)}
+.schedule-actions button{background:light-dark(#eef2ff,#232a45);border:0;font-weight:700}
+.stage-head,.sh-h{background:light-dark(rgba(255,255,255,.85),rgba(20,30,26,.85));backdrop-filter:blur(6px)}
+.yr{border:0;box-shadow:0 4px 16px light-dark(rgba(15,23,42,.06),rgba(0,0,0,.3))}
+.yr h4 b{background:linear-gradient(135deg,var(--hud1),var(--hud2));color:#fff;padding:3px 12px;border-radius:99px;font-size:13px}
+.yr.current{border-left:0;padding-left:18px;box-shadow:0 0 0 2px var(--hud1),0 8px 24px rgba(16,185,129,.18)}
+.yr.current h4 b{background:linear-gradient(135deg,var(--quente1),var(--quente2))}
+.act{border:0;box-shadow:0 2px 10px light-dark(rgba(15,23,42,.06),rgba(0,0,0,.3))}
+.act:not(:disabled):hover{background:light-dark(#ecfdf5,#16352b);box-shadow:0 0 0 2px var(--hud1)}
+#acts h5{border-bottom:0;font-size:15px;padding-bottom:2px}
+.dlg header{background:linear-gradient(120deg,#12b981,#0ea5e9 60%,#6366f1);color:#fff}
+.dlg header .av{box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.ch button:hover:not(:disabled){background:light-dark(#ecfdf5,#16352b);border-color:var(--hud1)}
+.result-pop{border-top-width:6px}.result-pop button{background:linear-gradient(135deg,var(--hud1),var(--hud2))}
+@media(max-width:880px){
+  .profile-card{border-radius:0 0 18px 18px}
+  .profile-card .cash:before{content:""}
+  .st{grid-template-columns:24px minmax(0,1fr);column-gap:6px}.st .emo{width:24px;height:24px;font-size:13px}.st .stat-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.st .val{font-size:11px;min-width:38px;padding:0 6px;justify-self:end}.st .tr{height:7px}
+  #game .db.age{border-radius:12px}
+  .dock{background:light-dark(rgba(255,255,255,.95),rgba(20,30,26,.95))}
+}
+@media(prefers-reduced-motion:reduce){#game .db.age{animation:none}.delta{animation:none}}
 </style>
 </head>
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.7.1</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.8</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Região</h2><p>Cada região tem sua comida, sua música, suas festas e seus perrengues.</p><div class="cards" id="qreg"></div></div>
     <div class="q"><h2><b>2</b>Estado e cidade</h2><p>Capital ou interior.</p><select id="quf" aria-label="Estado e cidade"></select></div>
@@ -245,7 +304,7 @@ button:disabled{opacity:.58}
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.7.1</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.8</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -256,12 +315,12 @@ button:disabled{opacity:.58}
       <div class="balance"><span>Saldo</span><strong class="cash" id="mon"></strong></div>
     </section>
     <nav class="dock" aria-label="Seções do jogo">
-      <button class="db" data-s="d" aria-current="page"><i class="navtext" aria-hidden="true">▤</i>Diário</button>
-      <button class="db" data-s="c"><i style="background:var(--bl)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></i>Carreira</button>
-      <button class="db" data-s="r"><i style="background:var(--pk)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Relações</button>
-      <button class="db" data-s="p"><i style="background:var(--or)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg></i>Bens</button>
-      <button class="db" data-s="s"><i style="background:#d63f86"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2M9.5 9.5l1.8 1.8 3.2-3.6"/></svg></i>Fama</button>
-      <button class="db" data-s="a"><i style="background:var(--pu)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/></svg></i>Atividades</button>
+      <button class="db" data-s="d" aria-current="page"><i class="navtext" aria-hidden="true" style="--ic:#10b981">📖</i>Diário</button>
+      <button class="db" data-s="c"><i style="--ic:#3b82f6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></i>Carreira</button>
+      <button class="db" data-s="r"><i style="--ic:#ec4899"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Relações</button>
+      <button class="db" data-s="p"><i style="--ic:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg></i>Bens</button>
+      <button class="db" data-s="s"><i style="--ic:#d946ef"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2M9.5 9.5l1.8 1.8 3.2-3.6"/></svg></i>Fama</button>
+      <button class="db" data-s="a"><i style="--ic:#8b5cf6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/></svg></i>Atividades</button>
       <button class="db age" id="age"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span><strong id="agel">Avançar um ano</strong><small id="ageTarget"></small></span></button>
     </nav>
   </aside>
@@ -276,14 +335,14 @@ button:disabled{opacity:.58}
     </section>
   </main>
   <aside class="rail" aria-label="Estado do personagem">
-    <section class="rail-card attributes"><h2>Seus atributos</h2><div class="stats" id="bars"></div></section>
-    <section class="rail-card schedule"><div class="schedule-title"><h2>Agenda</h2><b id="todayLabel"></b></div>
+    <section class="rail-card attributes"><h2>⭐ Seus atributos</h2><div class="stats" id="bars"></div></section>
+    <section class="rail-card schedule"><div class="schedule-title"><h2>📅 Agenda</h2><b id="todayLabel"></b></div>
       <div class="pointrow"><span>Hoje</span><strong id="dailyLabel"></strong></div><div class="pointtrack"><span id="dailyTrack"></span></div>
       <div class="pointrow year-points"><span>No ano</span><strong id="annualLabel"></strong></div><div class="pointtrack year-points"><span id="annualTrack"></span></div>
       <div class="schedule-actions"><button id="dayButton">Próximo dia</button><button id="planButton">Planejar</button></div>
     </section>
-    <section class="rail-card fame-card" id="fameCard" hidden><h2>Fama</h2><div class="finance-row"><span>Seguidores</span><b id="fameSeg"></b></div><div class="finance-row"><span>Nível</span><b id="fameLvl"></b></div><button class="quiet-btn" id="fameLink">Ver redes</button></section>
-    <section class="rail-card finance-card"><h2>Seu patrimônio</h2><div class="finance-row"><span>Líquido</span><b id="netLabel"></b></div><div class="finance-row"><span>Dívidas</span><b id="debtLabel"></b></div><button class="quiet-btn" id="financeLink">Ver patrimônio</button></section>
+    <section class="rail-card fame-card" id="fameCard" hidden><h2>📣 Fama</h2><div class="finance-row"><span>Seguidores</span><b id="fameSeg"></b></div><div class="finance-row"><span>Nível</span><b id="fameLvl"></b></div><button class="quiet-btn" id="fameLink">Ver redes</button></section>
+    <section class="rail-card finance-card"><h2>💰 Seu patrimônio</h2><div class="finance-row"><span>Líquido</span><b id="netLabel"></b></div><div class="finance-row"><span>Dívidas</span><b id="debtLabel"></b></div><button class="quiet-btn" id="financeLink">Ver patrimônio</button></section>
   </aside>
 </section>
 
@@ -373,7 +432,7 @@ function M(valor,motivo='Movimentação do cotidiano'){
 }
 const temSaldo=valor=>P.caixaCent>=cent(valor);
 const totalDividas=()=>P.div.reduce((total,d)=>total+d.sCent,0);
-const patrimonio=()=>P.caixaCent+Object.values(P.ativos).reduce((total,b)=>total+b.valorCent,0)-totalDividas();
+const patrimonio=()=>P.caixaCent+Object.values(P.ativos).reduce((total,b)=>total+b.valorCent,0)+valorLuxoCent()-totalDividas();
 const novoId=prefixo=>prefixo+'-'+(++P.sequencia);
 const TRILHAS={atendimento:'Atendimento',tecnica:'Área técnica',software:'Software'};
 function trilhaCargo(j){
@@ -1984,7 +2043,15 @@ const NOITES_PAR=[
   'O relógio parou de existir. Só voltou a contar quando o sol bateu na janela.',
   'Teve sussurro no ouvido, arrepio na nuca e um "de novo?" que ninguém teve coragem de negar.',
   'O sofá não aguentou a espera. A cama ficou para o segundo tempo.',
-  'Vocês dançaram sem música, no escuro, até o corpo esquecer onde terminava um e começava o outro.'
+  'Vocês dançaram sem música, no escuro, até o corpo esquecer onde terminava um e começava o outro.',
+  "Começou com um beijo no pescoço enquanto você lavava a louça. A louça ficou para amanhã.",
+  "Os dedos desenharam o caminho da nuca até a curva da cintura, sem pressa nenhuma de chegar.",
+  "Vocês se encaixaram como samba e pandeiro: cada um sabendo exatamente o próximo compasso.",
+  "A respiração foi ficando curta, a pele foi ficando quente e o ventilador, inútil.",
+  "Um olhar por cima do ombro bastou. O resto da noite foi uma conversa sem palavras.",
+  "Teve mordida no lábio, unha nas costas e um riso abafado no travesseiro.",
+  "O quadril encontrou o ritmo antes da cabeça. Quando perceberam, já era madrugada.",
+  "Depois de tantos anos, ainda tem um jeito de tocar que faz o seu corpo inteiro acender como pisca-pisca de Natal."
 ];
 const NOITES_CASUAL=[
   'Mal fecharam a porta e o resto foi pura faísca. Fogo de palha? Talvez. Mas que fogo.',
@@ -1994,10 +2061,17 @@ const NOITES_CASUAL=[
   'A playlist acabou e ninguém percebeu. Já tinha outra trilha sonora tocando no quarto.',
   'Começou com um "só mais um drink" e terminou com o lençol pedindo trégua.',
   'Foi daquelas noites que viram segredo guardado a sete chaves e sorriso bobo no ônibus do dia seguinte.',
-  'As mãos tinham pressa, as bocas tinham sede, e a noite teve que se virar para acompanhar.'
+  'As mãos tinham pressa, as bocas tinham sede, e a noite teve que se virar para acompanhar.',
+  "Mal chegaram e a camisa já estava no chão. As coxas encostaram, os corpos entenderam e a noite pegou fogo.",
+  "Foi beijo na parede do corredor, risada nervosa e um zíper que resolveu emperrar na hora mais imprópria.",
+  "O perfume na nuca era um convite. Você aceitou com a boca e não se arrependeu.",
+  "Os corpos conversaram numa língua que ninguém precisa estudar. Fluência total.",
+  "Foi tão quente que o espelho do banheiro embaçou sem ninguém ter ligado o chuveiro.",
+  "Quando a respiração voltou ao normal, vocês se olharam e caíram na gargalhada: \"de onde saiu isso?\"",
+  "Teve pele com pele, quadril com quadril e um vizinho que, com certeza, vai comentar no elevador."
 ];
-const CENA_LUGAR={casa:' A cama, velha conhecida, rangeu em protesto a noite toda.',deles:' Lençol diferente, cheiro diferente, a mesma vontade.',motel:' O espelho no teto viu coisas que vai levar para o túmulo.',carro:' Os vidros embaçaram como em filme antigo.',praia:' As ondas fizeram a trilha sonora, e a lua, de testemunha, fingiu que não viu nada.',pousada:' O café da manhã esfriou na bandeja. Ninguém tinha pressa de levantar.'};
-const CONVITES=['{n} mordeu o lábio e respondeu só com o olhar.','{n} chegou mais perto e disse baixinho: "achei que você nunca ia pedir".','{n} sorriu de canto, daquele jeito que dispensa resposta.','O ar ficou mais quente de repente. {n} pegou a sua mão.'];
+const CENA_LUGAR={banho:' A água quente escorreu pelos dois corpos, e o vapor guardou o resto em segredo.',cozinha:' A bancada da cozinha nunca mais vai ser vista do mesmo jeito.',casa:' A cama, velha conhecida, rangeu em protesto a noite toda.',deles:' Lençol diferente, cheiro diferente, a mesma vontade.',motel:' O espelho no teto viu coisas que vai levar para o túmulo.',carro:' Os vidros embaçaram como em filme antigo.',praia:' As ondas fizeram a trilha sonora, e a lua, de testemunha, fingiu que não viu nada.',pousada:' O café da manhã esfriou na bandeja. Ninguém tinha pressa de levantar.'};
+const CONVITES=['{n} mordeu o lábio e respondeu só com o olhar.','{n} chegou mais perto e disse baixinho: "achei que você nunca ia pedir".','{n} sorriu de canto, daquele jeito que dispensa resposta.','O ar ficou mais quente de repente. {n} pegou a sua mão.',"{n} encostou a boca no seu ouvido e sussurrou: \"me leva daqui\".","{n} passou a mão devagar pela sua coxa e perguntou, sem pressa: \"e aí?\"","O beijo de {n} veio com gosto de caipirinha e vontade acumulada.","{n} tirou o seu cabelo do rosto e disse que não ia aguentar esperar muito."];
 const BIOS=['Sagitariana, amo um pagode e açaí sem granola','Procuro alguém para dividir a pizza de domingo','Não dou match em quem odeia pão de queijo','Corinthiano, mas sou gente boa','Viciada em praia e em podcast de crime','Faço um churrasco que vale o date','Se não gostar de forró, nem arrasta','Tenho um gato chamado Bolacha (ou Biscoito, depende)','Academia às 6h, boteco às 18h','Sou do interior, mas me viro na capital'];
 const LUGARES_PAQUERA=['um barzinho com samba ao vivo','um forró pé de serra','uma balada','um pagode','um show na praça','a festa de aniversário de um amigo'];
 function novoIntimo(seed=1){return {camisinhas:0,parceiros:0,noites:0,ists:[],diagnosticos:[],ultimaTestagem:null,prep:false,contracepcao:null,vacinaHPV:seed%10<8,vacinaHepB:seed%10<9,traicoes:[],gestacoes:[],pensoes:[],eventos:{},golpes:0}}
@@ -2039,14 +2113,16 @@ function aplicarRiscos(n,riscos){
     if(r.tipo==='grav')gravidez(n);
   }
 }
-function textoNoite(n,lugar){const fora=lugar&&!['casa','deles','pousada','motel'].includes(lugar.k);const pool=(n===P.par?NOITES_PAR:NOITES_CASUAL).filter(t=>!fora||!/sofá|quarto|cama|lençol|porta/i.test(t));return pick(pool)+(CENA_LUGAR[lugar?.k]||'')+(n===P.par?'':pick([' De manhã, cada um pegou o seu carro de aplicativo, ainda com o perfume do outro na roupa.',' Saíram combinando um "a gente se fala" que soou mais como promessa.',' Teve até café na padaria depois, com troca de olhares cúmplices.','']))}
+function textoNoite(n,lugar){const fora=lugar&&!['casa','deles','pousada','motel','banho','cozinha'].includes(lugar.k);const pool=(n===P.par?NOITES_PAR:NOITES_CASUAL).filter(t=>!fora||!/sofá|quarto|cama|lençol|porta/i.test(t));return pick(pool)+(CENA_LUGAR[lugar?.k]||'')+(n===P.par?'':pick([' De manhã, cada um pegou o seu carro de aplicativo, ainda com o perfume do outro na roupa.',' Saíram combinando um "a gente se fala" que soou mais como promessa.',' Teve até café na padaria depois, com troca de olhares cúmplices.','']))}
 // Encontro de fato: escolha de proteção, efeitos e consequências.
-const moraComPais=()=>P.age<=27&&!P.bens.casa&&P.pais.some(p=>p.vivo);
+const moraComPais=()=>P.age<=27&&!temCasaPropria()&&P.pais.some(p=>p.vivo);
 const LUGARES_INTIMOS=[
   {k:'casa',n:'Na sua casa',d:()=>moraComPais()?'Grátis · seus pais estão em casa':'Grátis · conforto e privacidade',preco:0,fel:1,
     imprevisto:()=>moraComPais()&&chance(.3)?['Sua mãe bateu na porta perguntando se você queria janta. O clima foi embora rapidinho.',-3]:null},
   {k:'deles',n:'Na casa da outra pessoa',d:()=>'Grátis · terreno desconhecido',preco:0,fel:2,
     imprevisto:()=>chance(.2)?['O colega de apartamento chegou mais cedo e ficou vendo TV na sala, bem do lado da porta.',-2]:null},
+  {k:'banho',n:'Banho a dois',d:()=>'Grátis · vapor, sabonete e pele molhada',preco:0,fel:3,imprevisto:()=>chance(.15)?['Escorregaram no box e quase foram parar no pronto-socorro. Mas valeu.',-1]:null},
+  {k:'cozinha',n:'Na bancada da cozinha',d:()=>'Grátis · ninguém vai jantar em paz depois disso',preco:0,fel:3,req:()=>!moraComPais(),imprevisto:()=>null},
   {k:'motel',n:'Motel',d:()=>'R$ 90 · discreto e sem vizinho reclamando',preco:90,fel:3,imprevisto:()=>null},
   {k:'carro',n:'No carro, numa rua escura',d:()=>'Grátis · precisa de carro · arriscado',preco:0,fel:4,req:()=>!!P.bens.carro,
     imprevisto:()=>chance(.2)?['Um vigia bateu no vidro com a lanterna. Vocês saíram cantando pneu, morrendo de rir.',-2]:null},
@@ -2109,7 +2185,8 @@ function consumar(n,protegido,depois,lugar){
     ]);
   }else aplicarRiscos(n,riscos);
   if(depois)depois();
-  return [(imprevisto?imprevisto[0]+' ':'')+textoNoite(n,lugar)+(protegido&&!estourou?' Com camisinha, como manda o figurino.':' Sem camisinha: foi intenso, mas agora é torcer para não ter consequências.'),G];
+  const nota=cl(Math.round(felicidade/3.2+(n.romance-40)/30),1,5);
+  return [(imprevisto?imprevisto[0]+' ':'')+textoNoite(n,lugar)+` Nota da noite: ${'★'.repeat(nota)}${'☆'.repeat(5-nota)}.`+(protegido&&!estourou?' Com camisinha, como manda o figurino.':' Sem camisinha: foi intenso, mas agora é torcer para não ter consequências.'),G];
 }
 function tentarCama(n){
   const titulo=n.colorida?'Chamar para uma noite juntos':'Tentar levar para a cama';
@@ -2118,7 +2195,7 @@ function tentarCama(n){
       const p=cl(20+n.romance*.5+(n.rel-50)*.3+(P.s.apa-50)*.25+(n.colorida?35:0),5,92)/100;
       if(!chance(p)){
         efeitoRel(n,'Investida recusada',-6,-4,-3,-6);
-        return [pick([`${n.n} disse que prefere manter a amizade. Você respeitou.`,`${n.n} riu e disse: "hoje não". Você entendeu o recado.`,`Não rolou. ${n.n} não sente o mesmo, e tudo bem.`]),B];
+        return [pick([`${n.n} disse que prefere manter a amizade. Você respeitou.`,`${n.n} desviou do beijo com um sorriso sem graça. Recado entendido.`,`${n.n} disse que está saindo com outra pessoa. Fica a amizade.`,`${n.n} riu e disse: "hoje não". Você entendeu o recado.`,`Não rolou. ${n.n} não sente o mesmo, e tudo bem.`]),B];
       }
       momentoIntimo(n,`Clima com ${n.n}`);
       return '';
@@ -2141,6 +2218,19 @@ function motelRel(n){
     ['Suíte com hidromassagem (R$ 220)',ir(220,'A hidromassagem fez tanta espuma que vocês choraram de rir.',12),()=>!temSaldo(220)],
     ['Suíte temática "Noite em Paris" (R$ 380)',ir(380,'A Torre Eiffel de gesso estava torta, mas o clima foi perfeito.',15),()=>!temSaldo(380)]
   ]);
+}
+const PICANTES=[
+  ['Você mandou: "tô pensando em você... e não é coisa de santo". Veio de volta um emoji de fogo e um "vem logo".',G],
+  ['Você descreveu, devagar, o que faria se {n} estivesse aí agora. A resposta chegou em três segundos: "para que eu tô no trabalho 🥵".',G],
+  ['Mandou uma foto do espelho, só de toalha. {n} respondeu: "isso é crime, sabia?"',G],
+  ['Mandou um áudio sussurrado. {n} ouviu no ônibus, sem fone, e quis morrer de vergonha. Mas gostou.',G],
+  ['{n} visualizou e não respondeu. Duas horas de agonia depois: "desculpa, tava em reunião... mas repete isso hoje à noite?"',G],
+  ['A mensagem foi parar no grupo da família por engano. Sua tia respondeu com um "Amém".',B]
+];
+function mensagemPicante(n){
+  const [t,c]=pick(PICANTES);
+  if(c===G)efeitoRel(n,'Mensagem picante',2,1,3,9);else{S('fel',-4);registrarRelacao(n,'Mensagem no grupo errado')}
+  return [t.replaceAll('{n}',n.n.split(' ')[0]),c];
 }
 function encerrarLance(n){
   return confirmarRel(n,'fimlance','Encerrar o lance',`Parar de ficar com ${n.n}?`,[
@@ -2302,7 +2392,7 @@ const EVENTOS_INTIMOS=[
     ['Responder e ver no que dá',()=>{const n=pick(P.exRelacoes.filter(n=>adultos(n)&&n.vivo));momentoIntimo(n,`Madrugada com ${n.n}`);return ''}],
     ['Deixar no vácuo',()=>'Ex é ex por algum motivo.'],
     ['Bloquear',()=>{S('fel',2);return ['Paz de espírito desbloqueada.',G]}]]},
-  {id:'gaveta',ok:()=>P.age<=27&&!P.bens.casa&&P.pais.some(p=>p.vivo),t:'A gaveta',x:'Sua mãe estava guardando roupa e achou camisinhas na sua gaveta.',c:[
+  {id:'gaveta',ok:()=>P.age<=27&&!temCasaPropria()&&P.pais.some(p=>p.vivo),t:'A gaveta',x:'Sua mãe estava guardando roupa e achou camisinhas na sua gaveta.',c:[
     ['Ter uma conversa adulta',()=>{S('fel',2);return ['Foi constrangedor, mas ela disse que tem orgulho de você se cuidar.',G]}],
     ['Dizer que é balão para festa infantil',()=>{S('fel',-1);return 'Ela fingiu que acreditou. Você fingiu que ela acreditou.'}],
     ['Sair de casa por uma semana',()=>'Quando voltou, ninguém tocou no assunto.']]},
@@ -2386,6 +2476,132 @@ function executarIntimo(k){
     return true;
   }
   return false;
+}
+
+
+// ---------- 0.8: loja de luxo (marcas e modelos fictícios) ----------
+const CATS_LUXO={
+  carro:{n:'Concessionária de luxo',ico:'🏎️',manut:.05,valor:.88,idade:18},
+  moto:{n:'Motos',ico:'🏍️',manut:.05,valor:.88,idade:18},
+  imovel:{n:'Imóveis de alto padrão',ico:'🏰',manut:.012,valor:1.03,idade:18},
+  nautico:{n:'Barcos e aeronaves',ico:'🛥️',manut:.08,valor:.92,idade:18},
+  colecao:{n:'Joias, arte e coleção',ico:'💎',manut:.005,valor:1.03,idade:16}
+};
+const LUXO=[
+  {id:'classico',cat:'carro',n:'Clássico nacional 1978 restaurado',preco:150000,fel:6,apa:1,valor:1.05,d:'Valoriza com o tempo · chama atenção em qualquer posto'},
+  {id:'picape',cat:'carro',n:'Picape Bruta 4x4 Diesel',preco:420000,fel:6,apa:1,d:'Rainha do agro e da festa de peão'},
+  {id:'suv',cat:'carro',n:'SUV importado Atlas Prime',preco:380000,fel:6,apa:2,d:'Banco de couro e sete lugares'},
+  {id:'eletrico',cat:'carro',n:'Elétrico Volt Raio',preco:520000,fel:7,apa:2,manut:.02,d:'Silencioso, rápido e sem gasolina'},
+  {id:'sedan',cat:'carro',n:'Sedã Kaiser Imperial',preco:650000,fel:8,apa:3,d:'Motorista particular opcional, pose obrigatória'},
+  {id:'gt',cat:'carro',n:'Esportivo Veloce GT',preco:1200000,fel:10,apa:4,d:'De 0 a 100 km/h em 3,2 segundos'},
+  {id:'toro',cat:'carro',n:'Superesportivo Toro Furioso V12',preco:3800000,fel:14,apa:6,d:'O ronco do motor dispara alarme de carro na rua inteira'},
+  {id:'limo',cat:'carro',n:'Limusine Royal Majestade',preco:4500000,fel:12,apa:5,d:'Champanhe no banco de trás e teto estrelado'},
+  {id:'scooter',cat:'moto',n:'Scooter elétrica',preco:14000,fel:3,d:'Para fugir do trânsito sem barulho'},
+  {id:'trail',cat:'moto',n:'Moto trail 300',preco:32000,fel:4,d:'Encara estrada de terra no interior'},
+  {id:'raio',cat:'moto',n:'Esportiva 1000cc Raio Negro',preco:110000,fel:7,apa:2,d:'Jaqueta de couro inclusa no estilo'},
+  {id:'aguia',cat:'moto',n:'Custom Águia da Estrada',preco:160000,fel:7,apa:2,d:'Feita para viagens longas e motoclubes'},
+  {id:'corsa',cat:'moto',n:'Superbike Corsa R',preco:280000,fel:9,apa:3,d:'Moto de pista com placa'},
+  {id:'sitio',cat:'imovel',n:'Sítio no interior',preco:900000,fel:7,renda:.03,d:'Pomar, piscina e churrasqueira para a família inteira'},
+  {id:'praia',cat:'imovel',n:'Casa de praia',preco:1800000,fel:9,renda:.05,d:'Pé na areia · pode alugar por temporada'},
+  {id:'apmar',cat:'imovel',n:'Apartamento de frente para o mar',preco:2200000,fel:9,renda:.05,moradia:true,d:'Vista que vale o condomínio'},
+  {id:'cobertura',cat:'imovel',n:'Cobertura duplex com piscina',preco:6500000,fel:12,apa:2,renda:.04,moradia:true,d:'Festa na laje, versão de luxo'},
+  {id:'mansao',cat:'imovel',n:'Mansão em condomínio fechado',preco:12000000,fel:15,apa:3,renda:.03,moradia:true,d:'Oito suítes, cinema em casa e quadra de tênis'},
+  {id:'fazenda',cat:'imovel',n:'Fazenda com gado',preco:18000000,fel:10,renda:.06,d:'Mil cabeças de gado e renda todo ano'},
+  {id:'ilha',cat:'imovel',n:'Ilha particular',preco:45000000,fel:20,apa:3,renda:.02,d:'Heliponto, píer e nenhum vizinho'},
+  {id:'jetski',cat:'nautico',n:'Jet ski',preco:90000,fel:5,d:'Adrenalina no fim de semana'},
+  {id:'lancha',cat:'nautico',n:'Lancha de 32 pés',preco:1300000,fel:10,apa:2,d:'Passeio em Angra com os amigos'},
+  {id:'helicoptero',cat:'nautico',n:'Helicóptero executivo',preco:9000000,fel:12,apa:3,d:'Esquece o trânsito: agora você vai pelo céu'},
+  {id:'iate',cat:'nautico',n:'Iate de 80 pés',preco:22000000,fel:16,apa:4,d:'Tripulação, jacuzzi e festa no mar'},
+  {id:'jatinho',cat:'nautico',n:'Jatinho particular',preco:60000000,fel:20,apa:4,d:'São Paulo–Nova York sem fila de embarque'},
+  {id:'corrente',cat:'colecao',n:'Corrente de ouro 18k',preco:40000,fel:4,apa:2,valor:1.02,d:'Brilha mais que o sol de Copacabana'},
+  {id:'bolsa',cat:'colecao',n:'Bolsa de grife',preco:60000,fel:5,apa:2,valor:.95,d:'Feita à mão, numerada e cobiçada'},
+  {id:'relogio',cat:'colecao',n:'Relógio suíço de luxo',preco:95000,fel:5,apa:2,valor:1.05,d:'Valoriza com o tempo'},
+  {id:'cavalo',cat:'colecao',n:'Cavalo mangalarga marchador',preco:300000,fel:7,valor:.97,d:'Campeão de exposição'},
+  {id:'arte',cat:'colecao',n:'Quadro de um pintor modernista brasileiro',preco:2500000,fel:8,valor:1.07,d:'Valoriza bem com o tempo'},
+  {id:'diamante',cat:'colecao',n:'Diamante rosa de 5 quilates',preco:8000000,fel:10,apa:3,valor:1.04,d:'Guardado num cofre e exibido nas festas'}
+];
+const EXPERIENCIAS=[
+  {id:'camarote',n:'Camarote no Carnaval',preco:6000,fel:9,d:'Open bar, famosos e vista para o desfile'},
+  {id:'final',n:'Final de campeonato no estádio',preco:8000,fel:8,d:'Cadeira de frente para o gramado'},
+  {id:'harmonizacao',n:'Harmonização facial',preco:12000,fel:3,apa:5,risco:.1,d:'Pode ficar ótimo ou viralizar como meme'},
+  {id:'cruzeiro',n:'Cruzeiro pelo Caribe',preco:25000,fel:12,d:'Sete dias de mar, buffet e show na piscina'},
+  {id:'plastica',n:'Cirurgia plástica',preco:35000,fel:5,apa:9,risco:.06,d:'Resultado bonito, mas toda cirurgia tem risco'},
+  {id:'paris',n:'Viagem de luxo para Paris',preco:40000,fel:14,d:'Hotel cinco estrelas e jantar com vista para a torre'},
+  {id:'show',n:'Show particular de pagode no seu aniversário',preco:80000,fel:15,d:'O grupo que toca no rádio, no seu quintal'},
+  {id:'festa',n:'Festa de arromba para 500 convidados',preco:150000,fel:16,d:'Fogos, DJ, buffet e assunto para o ano inteiro'},
+  {id:'doacao',n:'Doar para uma ONG do seu bairro',preco:50000,fel:10,d:'Muda vidas de verdade'},
+  {id:'espaco',n:'Viagem espacial suborbital',preco:2500000,fel:25,d:'Quatro minutos sem gravidade e uma foto da Terra'}
+];
+const itemLuxo=id=>LUXO.find(x=>x.id===id);
+const luxoDono=()=>P.luxo||[];
+const temCasaPropria=()=>!!(P.bens.casa||luxoDono().some(x=>itemLuxo(x.id)?.moradia));
+const valorLuxoCent=()=>luxoDono().reduce((t,x)=>t+x.valorCent,0);
+function comprarLuxo(id){
+  const it=itemLuxo(id),cat=CATS_LUXO[it?.cat];
+  if(!it||P.age<cat.idade||!temSaldo(it.preco))return '';
+  M(-it.preco,'Compra: '+it.n);
+  P.luxo.push({id,uid:novoId('lux'),valorCent:cent(it.preco),ano:year(),alugado:false});
+  S('fel',it.fel);if(it.apa)S('apa',it.apa);
+  if(it.moradia&&!P.bens.casa)P.casaP=0;
+  let extra='';
+  if(P.social?.ativo&&totalSeg()>=1000){const g=ganharSeguidores(Math.round(Math.min(200000,it.preco/40)));extra=` O post da compra rendeu +${fmtNum(g)} seguidores.`}
+  return [`${cat.ico} Você comprou: ${it.n}!`+extra,G];
+}
+function venderLuxo(uid){
+  const i=luxoDono().findIndex(x=>x.uid===uid);if(i<0)return '';
+  const x=P.luxo[i],it=itemLuxo(x.id);P.luxo.splice(i,1);
+  const v=Math.round(reais(x.valorCent)*.92);M(v,'Venda: '+it.n);S('fel',-2);
+  return [`Vendeu ${it.n} por ${R$(v)} (já descontada a comissão).`,G];
+}
+function experiencia(id){
+  const e=EXPERIENCIAS.find(x=>x.id===id);if(!e||!temSaldo(e.preco))return '';
+  M(-e.preco,e.n);
+  if(e.risco&&chance(e.risco)){S('apa',-4);S('fel',-6);if(id==='plastica')S('sau',-10);return [id==='plastica'?'A cirurgia teve complicações e a recuperação foi longa.':'Exageraram no procedimento. Você virou meme por uma semana.',B]}
+  S('fel',e.fel);if(e.apa)S('apa',e.apa);
+  const txt={camarote:'Você beijou, dançou e tirou foto com uma atriz da novela.',final:'Gritou tanto que ficou três dias sem voz.',cruzeiro:'Voltou bronzeado e com cinco quilos a mais de buffet.',paris:'Croissant de manhã, museu à tarde e vinho à noite.',show:'O bairro inteiro apareceu. O vizinho que reclama de barulho também.',festa:'A festa foi parar nos perfis de fofoca.',doacao:'A ONG mandou um vídeo das crianças agradecendo. Você chorou.',espaco:'Viu a curvatura da Terra e entendeu como os problemas são pequenos.',harmonizacao:'Ficou natural. Ninguém sabe dizer o que mudou, só que você está ótim'+o_a()+'.',plastica:'Recuperação tranquila e resultado do jeito que você queria.'}[id]||'Valeu cada centavo.';
+  return [`${e.n}: ${txt}`,G];
+}
+function anoLuxo(){
+  if(!luxoDono().length)return;
+  let manut=0,renda=0;
+  for(const x of P.luxo){
+    const it=itemLuxo(x.id),cat=CATS_LUXO[it.cat];
+    x.valorCent=Math.round(x.valorCent*(it.valor??cat.valor));
+    manut+=Math.round(reais(x.valorCent)*(it.manut??cat.manut));
+    if(it.renda&&(x.alugado||it.id==='fazenda'))renda+=Math.round(reais(x.valorCent)*it.renda);
+  }
+  if(manut)M(-manut,'Manutenção, impostos e seguros dos bens de luxo');
+  if(renda)M(renda,'Aluguel e renda dos imóveis de luxo');
+  log(`Bens de luxo: ${R$(manut)} de manutenção, seguro e impostos`+(renda?` e ${R$(renda)} de renda`:'')+'.',renda>manut?G:'');
+  const carros=P.luxo.filter(x=>['carro','moto'].includes(itemLuxo(x.id).cat));
+  if(carros.length&&chance(.12)){
+    const x=pick(carros),it=itemLuxo(x.id);
+    ask('Problema com o '+it.n,`Alguém riscou de ponta a ponta o seu ${it.n} no estacionamento do shopping.`,[
+      ['Pagar o funileiro premium ('+R$(Math.round(it.preco*.03))+')',()=>{M(-Math.round(it.preco*.03),'Funilaria');return 'Ficou novinho em folha.'}],
+      ['Andar riscado mesmo',()=>{x.valorCent=Math.round(x.valorCent*.9);S('fel',-3);return ['Perdeu valor de revenda e a sua paz.',B]}]
+    ]);
+  }else if(P.luxo.some(x=>['lancha','iate'].includes(x.id))&&chance(.3)){
+    ask('Fim de semana no mar','Os amigos querem um passeio de barco com música, churrasco e mergulho.',[
+      ['Fazer a festa no barco (R$ 5.000)',()=>{M(-5000,'Festa no barco');S('fel',8);return ['O dia terminou com pôr do sol e todo mundo cantando pagode.',G]},()=>!temSaldo(5000)],
+      ['Ficar em casa',()=>'O barco ficou parado na marina.']
+    ]);
+  }
+}
+function PATLUXO(){
+  if(estaPreso()||P.age<16)return [];
+  const L=[],add=(grp,k,t,sub,ok,fn,motivo='')=>L.push({grp,k,t,sub,ok,fn,motivo});
+  for(const x of luxoDono()){
+    const it=itemLuxo(x.id),cat=CATS_LUXO[it.cat];
+    add('✨ Sua coleção de luxo','lux:vender:'+x.uid,`${cat.ico} Vender ${it.n}`,`Vale ${R$(reais(x.valorCent))} · comissão de 8% na venda`,true,()=>venderLuxo(x.uid));
+    if(it.renda&&it.id!=='fazenda'&&!(it.moradia&&!P.bens.casa&&luxoDono().filter(y=>itemLuxo(y.id).moradia).length===1))add('✨ Sua coleção de luxo','lux:alugar:'+x.uid,`${x.alugado?'Parar de alugar':'Alugar por temporada'}: ${it.n}`,`Renda de ${R$(Math.round(reais(x.valorCent)*it.renda))} por ano`,true,()=>{x.alugado=!x.alugado;return x.alugado?[`${it.n} anunciado para aluguel por temporada.`,G]:`${it.n} voltou a ser só seu.`});
+  }
+  for(const it of LUXO){
+    const cat=CATS_LUXO[it.cat],tem=luxoDono().some(x=>x.id===it.id);
+    const motivo=P.age<cat.idade?'Idade mínima: '+cat.idade:tem?'Você já tem um':!temSaldo(it.preco)?'Saldo insuficiente: '+R$(it.preco):'';
+    add(cat.ico+' '+cat.n,'lux:comprar:'+it.id,it.n,`${R$(it.preco)} · ${it.d}`,!motivo,()=>comprarLuxo(it.id),motivo);
+  }
+  for(const e of EXPERIENCIAS)add('🎉 Experiências','exp:'+e.id,e.n,`${R$(e.preco)} · ${e.d} · 1 ponto`,P.age>=18&&temSaldo(e.preco),()=>experiencia(e.id),P.age<18?'Idade mínima: 18':!temSaldo(e.preco)?'Saldo insuficiente: '+R$(e.preco):'');
+  return L;
 }
 
 // ---------- cotidiano ampliado ----------
@@ -2600,6 +2816,7 @@ function ageUp(){
     if(P.fac.y>=CURSOS[P.fac.c][2]&&P.fac.resultado>=60){P.ed=3;P.cur=P.fac.c;registrarEducacao(P.cur,'Conclusão');habilidade(P.cur==='Computação'?'software':['Engenharia','Medicina','Enfermagem','Agronomia'].includes(P.cur)?'tecnica':'atendimento',30);log(`Você se formou em ${P.fac.c}! Diploma na parede da sala.`,G);S('fel',10);P.fac=null}}
   finance(salarioCent,mensalidades);
   atualizarBens();
+  anoLuxo();
   anoRedes();
   if(!estaPreso())anoIntimo();
   anoJustica();
@@ -2627,8 +2844,8 @@ function custoVida(inc,idade){
   if(estaPreso())return 0;
   if(idade<18)return 0;
   if(P.casaP)return Math.round(inc*.2);
-  if(!inc&&!P.biz)return 6000+(P.bens.casa?0:R().alug*6);
-  return 14000+(P.bens.casa?0:R().alug*12)+Math.round(inc*.25)+P.fil.filter(f=>f.vivo&&f.a<22).length*7000+(P.par?.cas?4000:0);
+  if(!inc&&!P.biz)return 6000+(temCasaPropria()?0:R().alug*6);
+  return 14000+(temCasaPropria()?0:R().alug*12)+Math.round(inc*.25)+P.fil.filter(f=>f.vivo&&f.a<22).length*7000+(P.par?.cas?4000:0);
 }
 function parcela(d,inc){
   if(d.fies&&P.fac)return 0;
@@ -2754,7 +2971,7 @@ function proximoDia(destino=P.tempo.dia+1){
 }
 function act(k,fn){
   if(!P?.vivo||open||P.episodio)return;
-  if(!['emp','curso','est','amigo','promocao','amor'].includes(k)&&!gastarTempo(k))return;
+  if(!['emp','curso','est','amigo','promocao','amor'].includes(k)&&!k.startsWith('lux:')&&!gastarTempo(k))return;
   const r=fn();
   if(r){const[t,c]=Array.isArray(r)?r:[r];log(t,c);mostrarResultado(t,c)}
   if(P.job&&['conc','fura'].includes(k))P.desempenho=cl(P.desempenho+2);
@@ -3037,11 +3254,12 @@ function acoesPessoa(n,grupo){
   if(grupo==='amigos'&&n.melhorAmigo)b.push(['Pedir conselho',()=>respostaSocial(n,'Conselho',[4,6,5,0,'O conselho ajudou você a enxergar a situação de outro jeito.'],[-2,-1,0,0,'O conselho não fez muito sentido para você.']),'conselho']);
   if(grupo==='fil'&&n.a<18&&P.age>=18)b.push(['Acompanhar os estudos',()=>{efeitoRel(n,'Atenção aos estudos',6,5,4);return `Você ajudou ${n.n} com a rotina escolar.`},'orientar']);
   if(['colegas','conhecidos','amigos','ex'].includes(grupo)&&idadeRomantica(n)&&!P.par){
-    b.push(['Flertar',()=>respostaSocial(n,'Flertou',[5,3,3,14,pick(['A conversa ganhou um clima que deixou o ar mais quente.','Teve troca de olhares demorada e um sorriso que dizia muito.','O elogio fez a outra pessoa morder o lábio. Clima no ar.'])],[-3,-2,-2,-5,'O clima não estava para romance.']),'flerte']);
+    b.push(['Flertar',()=>respostaSocial(n,'Flertou',[5,3,3,14,pick(['A conversa ganhou um clima que deixou o ar mais quente.','Teve troca de olhares demorada e um sorriso que dizia muito.','O elogio fez a outra pessoa morder o lábio. Clima no ar.','Vocês ficaram tão perto que dava para sentir o perfume e o calor um do outro.','Um toque "sem querer" na cintura disse mais que qualquer cantada.'])],[-3,-2,-2,-5,'O clima não estava para romance.']),'flerte']);
     b.push([grupo==='ex'?'Tentar reatar':'Pedir em namoro',()=>comecarNamoro(n),'namoro']);
   }
   if(['amigos','colegas','conhecidos','ex'].includes(grupo)&&adultos(n)){
     b.push([n.colorida?'Chamar para uma noite juntos':'Tentar levar para a cama',()=>tentarCama(n),'cama',true]);
+    if(n.colorida)b.push(['Mandar mensagem picante',()=>mensagemPicante(n),'picante']);
     if(n.colorida)b.push(['Encerrar o lance',()=>encerrarLance(n),'fimlance',true]);
   }
   if(grupo==='amigos'||grupo==='colegas'||grupo==='conhecidos')b.push(['Se afastar',()=>confirmarRel(n,'afastar','Dar um tempo',`Você quer se afastar de ${n.n}?`,[['Confirmar',()=>{
@@ -3049,7 +3267,7 @@ function acoesPessoa(n,grupo){
     n.vinculo='Afastado(a)';P.afastados.push(n);efeitoRel(n,'Afastamento',-12,-12,-2);return 'Vocês deixaram de manter contato regular.';
   }]]),'afastar',true]);
   if(grupo==='par'){
-    if(adultos(n)){b.push(['Fazer amor',()=>fazerAmor(n),'intimo',true]);b.push(['Ir ao motel',()=>motelRel(n),'motel',true])}
+    if(adultos(n)){b.push(['Mandar mensagem picante',()=>mensagemPicante(n),'picante']);b.push(['Fazer amor',()=>fazerAmor(n),'intimo',true]);b.push(['Ir ao motel',()=>motelRel(n),'motel',true])}
     b.push(['Encontro a dois',()=>confirmarRel(n,'encontro','Combinar um encontro','Escolha o programa.',[
       ['Passeio na praça (grátis)',()=>{efeitoRel(n,'Encontro',6,5,5,8);return 'Vocês caminharam juntos e esqueceram do tempo.'}],
       ['Lanche e cinema (R$ 100)',()=>{M(-100,'Encontro');efeitoRel(n,'Encontro',8,6,6,10);return 'O encontro terminou com boas risadas.'},()=>!temSaldo(100)],
@@ -3133,6 +3351,14 @@ function renderDiary(){
   el.scrollTop=mesmaVida&&mesmoAno?pos:0;
   ultimaVista=P;ultimoLog=assinatura;ultimoAnoVista=P.age;
 }
+const ANT_STATS={vida:null,v:{},d:{}};
+const corNivel=v=>v>=70?['#22c55e','#86efac']:v>=45?['#eab308','#fde047']:v>=25?['#f97316','#fdba74']:['#ef4444','#fca5a5'];
+function emojiStat(k,v){
+  if(k==='fel')return v>=75?'😄':v>=50?'🙂':v>=25?'😕':'😢';
+  if(k==='sau')return v>=60?'❤️':v>=30?'🩹':'💔';
+  if(k==='int')return v>=70?'🧠':v>=40?'📚':'🤔';
+  return v>=70?'😎':v>=40?'✨':'🙈';
+}
 function render(){
   if(!P)return;
   $('av').innerHTML=meAv('#ffe9a8');$('nm').textContent=P.nome;
@@ -3146,7 +3372,12 @@ function render(){
   $('dailyTrack').style.width=(dia/TEMPO_DIA*100)+'%';$('annualTrack').style.width=(ano/TEMPO_ANO*100)+'%';
   $('dayButton').disabled=$('planButton').disabled=!P.vivo||P.tempo.dia>=DIAS_ANO||!!P.episodio;
   $('netLabel').textContent=R$(reais(patrimonio()));$('debtLabel').textContent=R$(reais(totalDividas()));
-  $('bars').innerHTML=BARS.map(([k,n,c])=>`<div class="st"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg><span class="stat-name">${n}</span><span>${P.s[k]}%</span><div class="tr" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${P.s[k]}"><div style="width:${cl(P.s[k])}%;background:${c}"></div></div></div>`).join('');
+  const agora=Date.now(),mesmo=ANT_STATS.vida===P;
+  for(const [k] of BARS){const v=P.s[k];if(mesmo&&ANT_STATS.v[k]!==undefined&&ANT_STATS.v[k]!==v)ANT_STATS.d[k]={n:v-ANT_STATS.v[k],ate:agora+1800};}
+  if(!mesmo){ANT_STATS.vida=P;ANT_STATS.d={}}
+  ANT_STATS.v={...P.s};
+  $('bars').innerHTML=BARS.map(([k,n])=>{const v=P.s[k],[c1,c2]=corNivel(v),d=ANT_STATS.d[k]&&ANT_STATS.d[k].ate>agora?ANT_STATS.d[k].n:0;
+    return `<div class="st" style="--nivel:${c1};--nivel2:${c2}"><span class="emo" aria-hidden="true">${emojiStat(k,v)}</span><span class="stat-name">${n}</span><span class="val">${v}%</span><div class="tr" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><div style="width:${cl(v)}%"></div></div>${d?`<em class="delta ${d>0?'up':'down'}">${d>0?'+':''}${d}</em>`:''}</div>`}).join('');
   const fama=P.social?.ativo;$('fameCard').hidden=!fama;if(fama){$('fameSeg').textContent=fmtNum(totalSeg());$('fameLvl').textContent=nivelFama()}
   renderDiary();
   $('age').disabled=!P.vivo||!!P.episodio||!!P.reality;$('agel').textContent=P.vivo?'Avançar um ano':'Fim da vida';$('ageTarget').textContent=P.vivo?'→ '+(year()+1):'';
@@ -3247,7 +3478,7 @@ function renderSheet(reset=false){
   const[t,c]=SH_T[sheet];$('sht').textContent=t;$('shh').style.setProperty?.('--sectionAccent',c);
   const box=$('acts'),scroll=box.scrollTop||0;
   let h='';
-  const list=L=>{let g='';for(const x of L){if(x.grp!==g){g=x.grp;h+=`<h5>${esc(g)}</h5>`}const livre=['emp','curso','est','promocao'].includes(x.k),motivo=!x.ok?(x.motivo||motivoAcao(x)):livre?'':bloqueioTempo(x.k),custo=custoTempo(x.k);h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc(x.t)}<small>${esc(motivo||[x.sub,livre?'':custo+(custo===1?' ponto':' pontos')].filter(Boolean).join(' · '))}</small></button>`}};
+  const list=L=>{let g='';for(const x of L){if(x.grp!==g){g=x.grp;h+=`<h5>${esc(g)}</h5>`}const livre=['emp','curso','est','promocao'].includes(x.k)||x.k.startsWith('lux:'),motivo=!x.ok?(x.motivo||motivoAcao(x)):livre?'':bloqueioTempo(x.k),custo=custoTempo(x.k);h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc(x.t)}<small>${esc(motivo||[x.sub,livre?'':custo+(custo===1?' ponto':' pontos')].filter(Boolean).join(' · '))}</small></button>`}};
   const facts=rows=>`<div class="facts">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
   if(sheet==='a'){
     if(estaPreso())h+=facts([['Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
@@ -3260,8 +3491,8 @@ function renderSheet(reset=false){
     if(P.historicoCarreira.length){h+='<h5>Histórico profissional</h5>'+facts(P.historicoCarreira.slice(-8).map(e=>[e.ano+' · '+esc(e.tipo),e.cargo]))}
   }
   if(sheet==='p'){
-    h+=facts([['Moradia',P.bens.casa?'Casa própria':P.casaP?'Com a família':'Aluguel'],['Caixa',R$(P.m)],['Patrimônio líquido',R$(reais(patrimonio()))],['Dívida total',R$(reais(totalDividas()))],...Object.values(P.ativos).flatMap(b=>[[esc(b.tipo)+' · '+b.condicao+'% · '+esc(b.id),R$(reais(b.valorCent))],['Proprietário',b.proprietario],['Preço pago',b.pagoCent===null?'Não registrado':R$(reais(b.pagoCent))],['Manutenção anual',R$(reais(b.custoCent))]]),...P.div.map(d=>['Dívida: '+esc(d.n),R$(reais(d.sCent))])]);
-    list(PAT());
+    h+=facts([['Moradia',P.bens.casa?'Casa própria':luxoDono().find(x=>itemLuxo(x.id).moradia)?itemLuxo(luxoDono().find(x=>itemLuxo(x.id).moradia).id).n:P.casaP?'Com a família':'Aluguel'],...(luxoDono().length?[['Bens de luxo',luxoDono().length+' · '+R$(reais(valorLuxoCent()))]]:[]),['Caixa',R$(P.m)],['Patrimônio líquido',R$(reais(patrimonio()))],['Dívida total',R$(reais(totalDividas()))],...Object.values(P.ativos).flatMap(b=>[[esc(b.tipo)+' · '+b.condicao+'% · '+esc(b.id),R$(reais(b.valorCent))],['Proprietário',b.proprietario],['Preço pago',b.pagoCent===null?'Não registrado':R$(reais(b.pagoCent))],['Manutenção anual',R$(reais(b.custoCent))]]),...P.div.map(d=>['Dívida: '+esc(d.n),R$(reais(d.sCent))])]);
+    list([...PAT(),...PATLUXO()]);
     if(P.livro.length){h+='<h5>Livro-caixa (últimos lançamentos)</h5>'+facts(P.livro.slice(-10).reverse().map(x=>[esc(x.motivo)+' · '+x.ano+'/'+x.dia,R$(reais(x.valorCent))]))}
   }
   if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':P.par.noivo?'Noiv'+o_a()+' de ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],...(P.justica?.condenacoes||P.justica?.absolvicoes?[['Processos',`${P.justica.condenacoes} condenação(ões) · ${P.justica.absolvicoes} absolvição(ões)`]]:[]),...(P.social?.ativo?[['Fama',nivelFama()+' · '+fmtNum(totalSeg())+' seguidores']]:[]),['Dinheiro',R$(P.m)],['Condicionamento',P.condicionamento+'%'],['Patrimônio líquido',R$(reais(patrimonio()))],...(P.migracao?[['Nota de migração',P.migracao]]:[]),...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
@@ -3295,9 +3526,9 @@ function executarAcao(k){
   if(k==='trabalho'&&P.job){escolherContato(k);save();return true}
   if(k==='amor'&&RELS().can){act(k,encontroRomantico);return true}
   if(k==='amigo'&&P.age>=5){act(k,novaAmizade);return true}
-  const x=[...ACTS(),...CARR(),...PAT()].find(z=>z.k===k);
+  const x=[...ACTS(),...CARR(),...PAT(),...PATLUXO()].find(z=>z.k===k);
   if(!x?.ok)return false;
-  if(!['emp','curso','est','promocao'].includes(k)&&bloqueioTempo(k))return false;
+  if(!['emp','curso','est','promocao'].includes(k)&&!k.startsWith('lux:')&&bloqueioTempo(k))return false;
   act(x.k,x.fn);
   return true;
 }
@@ -3357,7 +3588,7 @@ function migrate(p){
   p.amigos??=[];
   p.par??=null;p.pais??=[];p.fil??=[];
   p.exRelacoes??=[];
-  p.social??=novoSocial();p.intimo??=novoIntimo(p.seed||1);p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;
+  p.social??=novoSocial();p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};

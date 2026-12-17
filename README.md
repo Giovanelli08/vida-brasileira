@@ -4,6 +4,13 @@ Simulador de vida focado no Brasil. Você escolhe região, estado, classe social
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.8 — Luxo, HUD novo e mais calor
+
+- **Loja de luxo (aba Bens):** 31 itens com marcas e modelos fictícios: carros (do clássico restaurado ao superesportivo V12 e à limusine), motos, imóveis (casa de praia, cobertura, mansão, fazenda com renda, ilha particular), barcos e aeronaves (jet ski, lancha, helicóptero, iate, jatinho) e joias, arte e coleção. Comprar não gasta pontos da agenda. Cada bem tem manutenção, seguro e impostos anuais e valoriza ou desvaloriza. Imóveis podem ser alugados por temporada, e a fazenda dá renda. Mansão, cobertura e apartamento contam como casa própria. Na venda há comissão de 8%. Quem tem perfis nas redes ganha seguidores ao ostentar.
+- **10 experiências:** camarote no Carnaval, final de campeonato, cruzeiro, Paris, show particular de pagode, festa para 500 pessoas, harmonização facial, cirurgia plástica, doação e viagem espacial.
+- **HUD repaginado:** barra superior e cartão do personagem com gradiente, ícones coloridos no menu, botão "Avançar um ano" pulsando, atributos com emoji que muda conforme o nível, barras verde, amarela, laranja ou vermelha e um aviso "+3" ou "−5" quando um atributo muda.
+- **Mais calor na vida íntima:** mais de 30 cenas novas, sempre por metáfora, novos lugares (banho a dois e bancada da cozinha), "Mandar mensagem picante" e uma nota de 1 a 5 estrelas para cada noite.
+
 ## Versão 0.7.1
 
 - O resultado de cada ação e de cada escolha agora aparece num pop-up na tela, além de ficar no diário. Clique nele ou aperte Esc para fechar.
