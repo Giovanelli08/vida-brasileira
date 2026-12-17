@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.10</title>
+<title>Vida Brasileira — 0.11</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -287,7 +287,7 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.10</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.11</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Região</h2><p>Cada região tem sua comida, sua música, suas festas e seus perrengues.</p><div class="cards" id="qreg"></div></div>
     <div class="q"><h2><b>2</b>Estado e cidade</h2><p>Capital ou interior.</p><select id="quf" aria-label="Estado e cidade"></select></div>
@@ -312,7 +312,7 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.10</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.11</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -400,7 +400,7 @@ const JOBS=[
  {n:'Motorista de aplicativo',ed:0,sal:2900,car:1},{n:'Pescador(a)',ed:0,sal:1500,r:['N','NE']},{n:'Peão de fazenda',ed:0,sal:2100,r:['CO','S']},{n:'Trabalhador(a) de vinícola',ed:0,sal:2300,r:['S']},
  {n:'Barbeiro(a)',ed:0,sal:2200},{n:'Caixa de supermercado',ed:2,sal:1650},{n:'Atendente de telemarketing',ed:2,sal:1550},{n:'Vendedor(a) de loja',ed:2,sal:2100},{n:'Auxiliar administrativo',ed:2,sal:2300},
  {n:'Guia de ecoturismo',ed:2,sal:2600,r:['N','CO']},{n:'Guia de turismo',ed:2,sal:2400,r:['NE','S']},{n:'Técnico(a) de enfermagem',ed:2,sal:3200,df:.35},
- {n:'Policial militar',ed:2,sal:5200,conc:1,df:.5},{n:'Professor(a) da rede pública',ed:3,cur:'Pedagogia',sal:4900,conc:1,df:.4},
+ {n:'Professor(a) da rede pública',ed:3,cur:'Pedagogia',sal:4900,conc:1,df:.4},
  {n:'Enfermeiro(a)',ed:3,cur:'Enfermagem',sal:5800,df:.3},{n:'Analista administrativo',ed:3,cur:'Administração',sal:6200,df:.35},{n:'Desenvolvedor(a) de software',ed:3,cur:'Computação',sal:8800,df:.45},
  {n:'Engenheiro(a)',ed:3,cur:'Engenharia',sal:10500,df:.45},{n:'Advogado(a)',ed:3,cur:'Direito',sal:8500,df:.4},{n:'Médico(a)',ed:3,cur:'Medicina',sal:19000,df:.3},
  {n:'Agrônomo(a)',ed:3,cur:'Agronomia',sal:9500,df:.35},{n:'Artista independente',ed:0,sal:2000,art:1},{n:'Analista de banco',ed:3,cur:'Administração',sal:14000,df:.75,r:['SE']},
@@ -1133,13 +1133,13 @@ const EV=[
  {a:[6,95],w:1,t:()=>'Você achou uma nota de R$ 50 no chão.',c:[['Ficar com ela',()=>{M(50);return'Dia de sorte.'}],['Procurar o dono',()=>{S('fel',3);return'Era de uma senhora, que te abraçou chorando.'}]]},
  {a:[0,95],w:2,fx:()=>{S('sau',-6);return['Você pegou uma gripe forte e passou uma semana de cama.',B]}},
  {a:[30,95],w:1,t:()=>'Exame de rotina: sua pressão está alta.',c:[['Mudar a alimentação e caminhar',()=>{S('sau',4);S('fel',-2);return'A pressão voltou ao normal.'}],['Deixar pra lá',()=>{S('sau',-7);return['A pressão continua alta.',B]}]]},
- {a:[18,64],w:2,ok:()=>P.job&&!P.job.pol&&!P.apos,fx:()=>{if(!ofertaPromocao()){oferecerPromocao();return'Abriu uma oportunidade de promoção.'}return'O chefe elogiou seu trabalho, mas a promoção ainda exige os critérios do cargo.'}},
+ {a:[18,64],w:2,ok:()=>P.job&&!P.job.pol&&!P.job.farda&&!P.apos,fx:()=>{if(!ofertaPromocao()){oferecerPromocao();return'Abriu uma oportunidade de promoção.'}return'O chefe elogiou seu trabalho, mas a promoção ainda exige os critérios do cargo.'}},
  {a:[18,64],w:1,ok:()=>P.job&&!P.job.conc&&!P.apos,fx:()=>{const r=P.job.sal*2;M(r,'Rescisão e FGTS');sairEmprego('Demissão');S('fel',-10);return['A empresa fez cortes e você foi demitid'+o_a()+'. Rescisão e FGTS: '+R$(r)+'.',B]}},
  {a:[55,110],w:2,ok:()=>P.fil.some(f=>f.a>=22),fx:()=>{S('fel',8);return['Seus netos passaram o fim de semana com você.',G]}},
  {a:[18,95],w:1,t:()=>'Black Friday: a TV de 65 polegadas está "pela metade do dobro".',c:[['Comprar por R$ 3.500',()=>{M(-3500,'TV');S('fel',4);return'Agora o futebol é em tela grande.'},()=>(!temSaldo(3500))],['Passar',()=>'Nem era desconto de verdade.']]},
  {a:[8,95],w:1,fx:()=>{S('fel',3);return'Você ganhou a rifa da quermesse: um kit churrasco.'}},
  {a:[16,95],w:1,ok:()=>year()%2===0,t:()=>'Ano de eleição. Dia de ir à urna.',c:[['Votar depois de pesquisar os candidatos',()=>{S('int',1);return'Você fez sua parte.'}],['Votar em quem o tio indicou no grupo da família',()=>{S('int',-1);return'Depois se arrependeu.'}]]},
- {a:[25,60],w:1,ok:()=>P.job&&!P.job.pol,t:()=>'Seu chefe pediu para você fazer hora extra no fim de semana. De novo.',c:[['Fazer',()=>{M(Math.round(P.job.sal*.3));S('fel',-3);return'Dinheiro a mais, paciência a menos.'}],['Recusar',()=>{S('fel',2);return'Ele não gostou, mas aceitou.'}]]},
+ {a:[25,60],w:1,ok:()=>P.job&&!P.job.pol&&!P.job.farda,t:()=>'Seu chefe pediu para você fazer hora extra no fim de semana. De novo.',c:[['Fazer',()=>{M(Math.round(P.job.sal*.3));S('fel',-3);return'Dinheiro a mais, paciência a menos.'}],['Recusar',()=>{S('fel',2);return'Ele não gostou, mas aceitou.'}]]},
  {a:[0,17],w:2,ok:()=>P.cls===0,fx:()=>{S('fel',-3);return['O dinheiro acabou antes do fim do mês. A janta foi arroz com ovo a semana toda.',B]}},
  {a:[0,14],w:2,once:'bf',ok:()=>P.cls===0,fx:()=>{S('fel',2);S('int',1);return['Sua família entrou no Bolsa Família. Agora a frequência na escola é sagrada.',G]}},
  {a:[14,17],w:2,once:'ja',ok:()=>P.cls<=1&&!P.job,t:()=>'Apareceu uma vaga de Jovem Aprendiz numa empresa perto de casa.',c:[['Aceitar',()=>{M(9000);S('int',1);S('fel',-1);P.wy++;return['Um ano de Jovem Aprendiz: experiência e R$ 9.000 juntos.',G]}],['Focar só na escola',()=>{S('int',2);return'Mais tempo para estudar.'}]]},
@@ -3098,6 +3098,7 @@ function bloqueioEntrarCrime(){
   if(estaPreso())return 'Na prisão: fale com a facção do pavilhão';
   if(naCrime())return 'Você já está no crime';
   if(P.pol?.cargo)return 'Você tem um mandato político';
+  if(naFarda())return 'Você está na '+corpAtual().s+': entregue a farda antes';
   if(P.crime.flags.convertido&&P.crime.flags.convertido>year()-3)return 'Você saiu pela igreja há pouco tempo';
   return '';
 }
@@ -3340,12 +3341,13 @@ function escolherEstado(fuga=false,fkFuga=null){
     ...(fuga?[]:[['Desistir',()=>'']])
   ]);
 }
-function mudarEstado(rk,i,capital,fuga=false,fkFuga=null){
+function mudarEstado(rk,i,capital,fuga=false,fkFuga=null,transferencia=false){
   const r=REG[rk],[uf,cap]=r.uf[i],antes=P.uf,cidAntes=P.cid;
   M(-Math.min(Math.max(0,P.m),fuga?2000:5000),'Mudança de estado');
   P.reg=rk;P.uf=uf;P.cid=capital?cap:'interior de '+uf;
   const L=[];
-  if(P.job&&!P.job.pol){const n=P.job.n;sairEmprego('Mudança de estado');L.push(`deixou o emprego de ${n}`)}
+  if(naFarda()&&uf!==antes){const c=corpAtual();if(c.esfera==='estadual'){sairFarda('Mudança de estado');L.push(`pediu exoneração da ${c.s}, que é estadual`)}else if(!transferencia)L.push(`foi remov${A('ido','ida')} para a ${c.quartel} de lá, na mesma ${c.s}`)}
+  if(P.job&&!P.job.pol&&!P.job.farda){const n=P.job.n;sairEmprego('Mudança de estado');L.push(`deixou o emprego de ${n}`)}
   if(P.fac)L.push('transferiu a faculdade');
   for(const a of P.amigos||[])if(a.vivo)a.rel=Math.max(0,(a.rel||50)-15);
   if(P.par&&(P.par.rel||50)<45&&chance(.5)){L.push(separarPar(P.par,'Não quis se mudar').replace(/\.$/,'').toLowerCase())}
@@ -3398,6 +3400,326 @@ function executarCrime(k){
   if(a.free){const r=a.fx();if(r){const[t,cor]=r;log(t,cor);mostrarResultado(t,cor)}render();save();return true}
   if(bloqueioTempo('crime:'+acao))return false;
   act('crime:'+acao,a.fx);return true;
+}
+
+// ---------- carreiras fardadas: segurança pública e Forças Armadas ----------
+const CORPORACOES={
+  pm:{n:'Polícia Militar',s:'PM',ico:'🚓',cor:'#1e3a8a',esfera:'estadual',quartel:'batalhão',
+    trilhas:{praca:{n:'Soldado (curso de formação de praças)',ed:2,idade:[18,30],df:.45,postos:['Soldado','Cabo','3º Sargento','2º Sargento','1º Sargento','Subtenente'],sal:[5200,5900,6800,7500,8300,9500]},
+             oficial:{n:'Oficial (academia de polícia militar)',ed:2,idade:[18,30],df:.75,postos:['Cadete','Aspirante a Oficial','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel'],sal:[2500,8500,10500,12500,15000,18500,22000,26000]}},
+    unidades:['Radiopatrulha','Força Tática','Batalhão de Choque','Policiamento Rodoviário','Policiamento Ambiental','Operações Especiais'],especial:'Operações Especiais',curso:'Curso de Operações Especiais'},
+  pc:{n:'Polícia Civil',s:'PC',ico:'🕵️',cor:'#0f766e',esfera:'estadual',quartel:'delegacia',
+    trilhas:{praca:{n:'Investigador(a) de polícia',ed:3,idade:[18,65],df:.6,postos:['Investigador de 3ª classe','Investigador de 2ª classe','Investigador de 1ª classe','Investigador de classe especial'],sal:[9000,11000,13500,16500]},
+             oficial:{n:'Delegado(a) de polícia',ed:3,cur:'Direito',idade:[18,65],df:.85,postos:['Delegado de 3ª classe','Delegado de 2ª classe','Delegado de 1ª classe','Delegado de classe especial','Delegado-Geral'],sal:[18000,21000,24500,28500,33000]}},
+    unidades:['Delegacia de bairro','Homicídios','Narcóticos','Delegacia da Mulher','Antissequestro'],especial:'Antissequestro',curso:'Curso de negociação em crises'},
+  pf:{n:'Polícia Federal',s:'PF',ico:'🦅',cor:'#111827',esfera:'federal',quartel:'superintendência',
+    trilhas:{praca:{n:'Agente de Polícia Federal',ed:3,idade:[18,65],df:.8,postos:['Agente federal de 3ª classe','Agente federal de 2ª classe','Agente federal de 1ª classe','Agente federal de classe especial'],sal:[14000,16500,19500,23500]},
+             oficial:{n:'Delegado(a) de Polícia Federal',ed:3,cur:'Direito',idade:[18,65],df:.93,postos:['Delegado federal de 3ª classe','Delegado federal de 2ª classe','Delegado federal de 1ª classe','Delegado federal de classe especial','Superintendente regional','Diretor-Geral da Polícia Federal'],sal:[26000,29500,33000,37000,40000,46000]}},
+    unidades:['Aeroporto internacional','Fronteira','Combate à corrupção','Crimes cibernéticos','Grupo tático'],especial:'Grupo tático',curso:'Curso de Operações Táticas'},
+  bm:{n:'Corpo de Bombeiros Militar',s:'CBM',ico:'🚒',cor:'#b91c1c',esfera:'estadual',quartel:'quartel',
+    trilhas:{praca:{n:'Soldado bombeiro',ed:2,idade:[18,30],df:.45,postos:['Soldado','Cabo','3º Sargento','2º Sargento','1º Sargento','Subtenente'],sal:[5000,5700,6600,7300,8100,9300]},
+             oficial:{n:'Oficial bombeiro (academia)',ed:2,idade:[18,30],df:.75,postos:['Cadete','Aspirante a Oficial','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel'],sal:[2500,8300,10200,12200,14700,18000,21500,25500]}},
+    unidades:['Quartel do bairro','Salvamento aquático','Busca e resgate em mata','Combate a incêndio industrial','Grupamento aéreo'],especial:'Grupamento aéreo',curso:'Curso de resgate aeromédico'},
+  mb:{n:'Marinha do Brasil',s:'MB',ico:'⚓',cor:'#1d4ed8',esfera:'federal',quartel:'navio',
+    trilhas:{praca:{n:'Aprendiz-marinheiro',ed:2,idade:[18,22],df:.45,postos:['Aprendiz-marinheiro','Marinheiro','Cabo','3º Sargento','2º Sargento','1º Sargento','Suboficial'],sal:[1600,3500,4300,5500,6400,7400,8800]},
+             oficial:{n:'Oficial (Escola Naval)',ed:2,idade:[18,22],df:.85,postos:['Aspirante','Guarda-marinha','Segundo-tenente','Primeiro-tenente','Capitão-tenente','Capitão de corveta','Capitão de fragata','Capitão de mar e guerra','Contra-almirante','Vice-almirante','Almirante de esquadra'],sal:[1800,8000,9400,10600,12000,14500,17000,20000,24000,28000,33000]}},
+    unidades:['Navio-patrulha','Fragata','Submarino','Fuzileiros Navais','Estação na Antártica'],especial:'Fuzileiros Navais',curso:'Curso de Comandos Anfíbios'},
+  fab:{n:'Força Aérea Brasileira',s:'FAB',ico:'✈️',cor:'#0369a1',esfera:'federal',quartel:'base aérea',
+    trilhas:{praca:{n:'Sargento especialista (escola de especialistas)',ed:2,idade:[18,24],df:.6,postos:['Aluno especialista','3º Sargento','2º Sargento','1º Sargento','Suboficial'],sal:[1600,5500,6400,7400,8800]},
+             oficial:{n:'Oficial aviador (academia da Força Aérea)',ed:2,idade:[18,22],df:.88,postos:['Cadete','Aspirante','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel','Brigadeiro','Major-Brigadeiro','Tenente-Brigadeiro'],sal:[1800,8000,9400,10600,12000,14500,17000,20000,24000,28000,33000]}},
+    unidades:['Base aérea','Esquadrão de transporte','Busca e salvamento','Controle de tráfego aéreo','Esquadrão de caça'],especial:'Esquadrão de caça',curso:'Curso de piloto de caça'},
+  eb:{n:'Exército Brasileiro',s:'EB',ico:'🪖',cor:'#3f6212',esfera:'federal',quartel:'quartel',
+    trilhas:{praca:{n:'Soldado (serviço militar)',ed:0,idade:[18,24],df:.15,postos:['Recruta','Soldado','Cabo','3º Sargento','2º Sargento','1º Sargento','Subtenente'],sal:[1100,2100,3100,5500,6400,7400,8800]},
+             oficial:{n:'Oficial (academia militar)',ed:2,idade:[18,22],df:.85,postos:['Cadete','Aspirante','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel','General de Brigada','General de Divisão','General de Exército'],sal:[1800,8000,9400,10600,12000,14500,17000,20000,24000,28000,33000]}},
+    unidades:['Infantaria','Brigada de Infantaria de Selva','Fronteira','Brigada Paraquedista','Forças Especiais'],especial:'Forças Especiais',curso:'Curso de Forças Especiais'}
+};
+const RISCO_UNIDADE={'Força Tática':1.6,'Batalhão de Choque':1.5,'Operações Especiais':2.2,'Narcóticos':1.5,'Antissequestro':1.7,'Fronteira':1.5,'Grupo tático':1.9,'Combate a incêndio industrial':1.5,'Grupamento aéreo':1.4,'Fuzileiros Navais':1.3,'Esquadrão de caça':1.3,'Brigada Paraquedista':1.3,'Forças Especiais':1.8};
+function novaFarda(){return {corp:null,trilha:null,posto:0,unidade:null,merito:50,disciplina:70,integridade:100,anos:0,anosPosto:0,medalhas:[],cursos:[],missoes:0,ferimentos:0,punicoes:0,miliciano:false,alistado:false,historico:[],eventos:{},flags:{}}}
+const naFarda=()=>!!P.farda?.corp;
+const corpAtual=()=>CORPORACOES[P.farda?.corp]||null;
+const trilhaAtual=()=>corpAtual()?.trilhas[P.farda.trilha]||null;
+const fS=(k,d)=>{P.farda[k]=Math.max(0,Math.min(100,Math.round(P.farda[k]+d)));return d};
+function generoPosto(t){
+  if(P.g!=='F')return t;
+  return t.replace(/^Investigador/,'Investigadora').replace(/^Delegado/,'Delegada').replace(/Diretor-Geral/,'Diretora-Geral').replace(/^Aprendiz-marinheiro/,'Aprendiz-marinheira').replace(/^Marinheiro$/,'Marinheira').replace(/^Aluno/,'Aluna');
+}
+function nomePosto(i=P.farda.posto){const t=trilhaAtual();return t?generoPosto(t.postos[Math.min(i,t.postos.length-1)]):''}
+function registrarFarda(tipo,detalhe=''){P.farda.historico.push({ano:year(),tipo,detalhe});if(P.farda.historico.length>40)P.farda.historico.shift()}
+function fichaSuja(){return !!(P.prisao?.historico?.some(h=>h.tipo==='Entrada na prisão')||P.crime?.prisoes||naCrime?.()||P.crime?.saiu)}
+function requisitoFarda(ck,tk){
+  const c=CORPORACOES[ck],t=c.trilhas[tk];
+  if(naFarda())return 'Você já está na '+corpAtual().s;
+  if(P.age<t.idade[0])return 'Idade mínima: '+t.idade[0]+' anos';
+  if(P.age>t.idade[1])return 'Idade máxima: '+t.idade[1]+' anos';
+  if(estaPreso())return 'Na prisão';
+  if(P.ed<t.ed)return t.ed>=3?'Exige ensino superior':'Exige ensino médio completo';
+  if(t.cur&&P.cur!==t.cur)return 'Exige formação em '+t.cur;
+  if(P.pol?.cargo)return 'Você tem mandato político';
+  if(P.flags['concFarda:'+ck+':'+tk]===year())return 'Você já prestou este concurso neste ano';
+  if(P.farda.flags.expulso)return 'Expuls'+o_a()+' de uma corporação: não pode voltar';
+  return '';
+}
+function prestarConcurso(ck,tk){
+  const motivo=requisitoFarda(ck,tk);if(motivo)return false;
+  const c=CORPORACOES[ck],t=c.trilhas[tk];
+  P.flags['concFarda:'+ck+':'+tk]=year();
+  act('farda:concurso',()=>{
+    const cond=P.condicionamento??50;
+    if(cond<30||P.s.sau<45)return ['Você foi reprovad'+o_a()+' no teste físico (TAF). Corrida, barra e abdominal ficaram devendo.',B];
+    const nota=.08+(P.conc||0)*.07+P.s.int/260+cond/500-t.df*.6+(ck==='eb'&&tk==='praca'?.5:0);
+    if(!chance(Math.max(.03,Math.min(.92,nota))))return [`Você não passou no concurso para ${c.n}. ${P.conc<3?'Estudar para concurso (aba Trabalho) ajuda muito.':'Faltaram poucos pontos.'}`,B];
+    if(fichaSuja())return ['Você passou na prova e no TAF, mas foi cortad'+o_a()+' na investigação social: o seu passado na Justiça pesou.',B];
+    entrarFarda(ck,tk);
+    return [`Aprovad${o_a()}! Você entrou para a ${c.n} como ${nomePosto(0).toLowerCase()} e começa agora o curso de formação: cabelo raspado (ou coque impecável), alvorada às cinco e muita ordem unida.`,G];
+  });
+  return true;
+}
+function salarioFarda(){const t=trilhaAtual();return t?t.sal[Math.min(P.farda.posto,t.sal.length-1)]:0}
+function atualizarEmpregoFarda(){
+  const c=corpAtual();if(!c)return;
+  assumirCargo({n:nomePosto()+' · '+c.s,sal:salarioFarda(),conc:1,farda:1,trilha:'seguranca',nivel:3});
+}
+function entrarFarda(ck,tk){
+  const f=P.farda;
+  if(P.job)sairEmprego('Aprovação em concurso');
+  Object.assign(f,{corp:ck,trilha:tk,posto:0,unidade:CORPORACOES[ck].unidades[0],merito:50,disciplina:70,anos:0,anosPosto:0});
+  registrarFarda('Ingresso',CORPORACOES[ck].n+' · '+CORPORACOES[ck].trilhas[tk].n);
+  atualizarEmpregoFarda();
+}
+function sairFarda(motivo){
+  const f=P.farda;if(!f.corp)return;
+  registrarFarda('Saída',motivo);
+  f.flags.ultima={corp:f.corp,posto:nomePosto(),anos:f.anos};
+  f.corp=null;f.trilha=null;f.posto=0;f.unidade=null;f.miliciano=false;
+  if(P.job?.farda)sairEmprego(motivo);
+}
+function promover(){
+  const f=P.farda,t=trilhaAtual();if(!t||f.posto>=t.postos.length-1)return false;
+  const antigo=nomePosto();f.posto++;f.anosPosto=0;
+  const novo=nomePosto();registrarFarda('Promoção',novo);atualizarEmpregoFarda();S('fel',8);
+  const topo=f.posto===t.postos.length-1&&f.trilha==='oficial';
+  ask('🎖️ Promoção!',`Formatura no pátio do ${corpAtual().quartel}, tropa em forma e a família na arquibancada. ${antigo} → ${novo}. Novo salário: ${R$(salarioFarda())}.${topo?' Você chegou ao topo da carreira.':''}`,[[topo?'Bater continência com orgulho':'Bater continência',()=>[`Promovid${o_a()} a ${novo}.`,G]]]);
+  return true;
+}
+function exigenciaPromocao(){
+  const f=P.farda,t=trilhaAtual();if(!t)return null;
+  if(f.posto>=t.postos.length-1)return 'Você está no topo da carreira';
+  const inter=f.posto===0?1:f.trilha==='oficial'&&f.posto>=7?4:3;
+  const merito=45+f.posto*5;
+  if(f.anosPosto<inter)return `Interstício: ${inter} ano(s) no posto (tem ${f.anosPosto})`;
+  if(f.merito<merito)return `Mérito mínimo de ${merito}%`;
+  if(f.disciplina<40)return 'Disciplina mínima de 40%';
+  return '';
+}
+function baleadoFarda(causa,imediato=true){
+  const d=rnd(10,30);S('sau',-d);S('fel',-5);P.farda.ferimentos++;registrarFarda('Ferimento',causa);
+  if(P.s.sau<=0){P.flags.causaMorte='ferimentos em serviço, '+causa;if(imediato){die(P.flags.causaMorte);return ''}return [`Você morreu em serviço, ${causa}. A corporação fez as honras fúnebres com salva de tiros.`,B]}
+  return [`Você se feriu ${causa}. Licença médica, visita do comandante no hospital e uma cicatriz que vai contar essa história para sempre.`,B];
+}
+function medalha(nome){const f=P.farda;if(f.medalhas.includes(nome))return '';f.medalhas.push(nome);fS('merito',6);registrarFarda('Condecoração',nome);return ` Você recebeu a ${nome}.`}
+
+// ---------- ações ----------
+const policia=()=>['pm','pc','pf'].includes(P.farda.corp),forcas=()=>['mb','fab','eb'].includes(P.farda.corp);
+const ACOES_FARDA=[
+  {k:'escala',grp:'Rotina',n:'Cumprir a escala com excelência',d:'Mérito +',ok:()=>true,fx:()=>{fS('merito',rnd(5,9));fS('disciplina',3);S('fel',-1);const c=corpAtual();return [pick([`Plantão de 24 horas no ${c.quartel} sem uma falha. O comandante anotou o seu nome.`,'Você chegou antes da alvorada, deixou a farda impecável e o coturno brilhando.','Escala dobrada no feriado. Ninguém agradece, mas a ficha registra.']),G]}},
+  {k:'treino',grp:'Rotina',n:'Treinar para o TAF',d:'Corrida, barra e natação · condicionamento +',ok:()=>true,fx:()=>{P.condicionamento=ganho(P.condicionamento??50,4);P.combate.treino=cl(P.combate.treino+3);S('sau',2);fS('merito',2);return ['Doze quilômetros de corrida, vinte barras e um sargento gritando no seu ouvido. Você está voando.',G]}},
+  {k:'estande',grp:'Rotina',n:'Treinar no estande de tiro',d:'Mérito + · prepara para operações',ok:()=>policia()||forcas(),fx:()=>{fS('merito',3);P.combate.treino=cl(P.combate.treino+4);return [chance(.5)?'Agrupamento perfeito no centro do alvo. O instrutor pediu para você ensinar a turma.':'Você treinou procedimento, segurança e tiro por horas. Mão firme.',G]}},
+  {k:'patrulha',grp:'Na rua',n:'Fazer o patrulhamento',d:'Ocorrências aleatórias na cidade',ok:()=>P.farda.corp==='pm',fx:()=>ocorrenciaPM()},
+  {k:'inquerito',grp:'Na rua',n:'Tocar um inquérito',d:'Investigar e fechar um caso',ok:()=>['pc','pf'].includes(P.farda.corp),fx:()=>inquerito()},
+  {k:'operacao',grp:'Na rua',n:'Participar de uma operação',d:'Alto risco, muito mérito',ok:()=>policia(),fx:()=>operacaoFarda()},
+  {k:'socorro',grp:'Na rua',n:'Atender uma ocorrência',d:'Incêndio, afogamento, resgate',ok:()=>P.farda.corp==='bm',fx:()=>ocorrenciaBM()},
+  {k:'missao',grp:'Missões',n:'Partir em missão',d:'Meses longe de casa, mérito e medalha',ok:()=>forcas()&&P.farda.posto>=1,fx:()=>missaoForcas()},
+  {k:'curso',grp:'Carreira',n:'Fazer o curso de elite',d:'Muito difícil · libera a unidade especial',ok:()=>!P.farda.cursos.includes(corpAtual().curso)&&P.farda.posto>=1,fx:()=>cursoElite()},
+  {k:'unidade',grp:'Carreira',n:'Pedir transferência de unidade',d:'Escolher onde servir',ok:()=>P.farda.posto>=1,free:1,fx:()=>{escolherUnidade();return ''}},
+  {k:'proerd',grp:'Comunidade',n:'Dar palestra numa escola',d:'Prevenção às drogas e à violência · felicidade +',ok:()=>['pm','bm'].includes(P.farda.corp),fx:()=>{S('fel',5);fS('merito',3);return [P.farda.corp==='bm'?'Você ensinou as crianças a ligar 193 e a sair de casa em caso de incêndio. Ganhou um desenho de caminhão vermelho.':'Você falou sobre drogas e bullying para o 5º ano. Na saída, um menino disse que quer ser policial.',G]}},
+  {k:'redes',grp:'Comunidade',n:'Postar a rotina fardada',d:'Muitos seguidores · risco de punição',ok:()=>!!P.social?.ativo,fx:()=>{const g=ganharSeguidores(rnd(3000,40000));if(chance(.25)){fS('disciplina',-15);P.farda.punicoes++;return [`O vídeo viralizou (+${fmtNum(g)} seguidores), mas o comando abriu sindicância por uso indevido da farda.`,B]}return [`O vídeo da sua rotina bombou: +${fmtNum(g)} seguidores. Até o comando compartilhou.`,G]}},
+  {k:'bico',grp:'Folga',n:'Fazer bico de segurança na folga',d:'Dinheiro extra · proibido pelo regulamento',ok:()=>['pm','pc','bm'].includes(P.farda.corp),fx:()=>{const v=rnd(2500,6000);M(v,'Bico de segurança');fS('disciplina',-6);S('sau',-2);if(chance(.12)){fS('disciplina',-15);P.farda.punicoes++;return [`Você ganhou ${R$(v)} fazendo segurança de um mercado, mas a corregedoria descobriu. Punição registrada.`,B]}return [`Folga trabalhando de segurança de casa de show. ${R$(v)} a mais e um cansaço que não passa.`,B]}},
+  {k:'reserva',grp:'Saída',n:'Ir para a reserva remunerada',d:'Aposentadoria com o salário integral',ok:()=>P.farda.anos>=30,free:1,fx:()=>irParaReserva()},
+  {k:'baixa',grp:'Saída',n:'Pedir exoneração ou baixa',d:'Deixar a corporação',ok:()=>true,free:1,fx:()=>{const c=corpAtual().n;sairFarda('Pedido de exoneração');return [`Você deixou a ${c}. Entregou a carteira funcional e saiu sem olhar para trás.`,G]}}
+];
+function irParaReserva(){
+  if(!naFarda())return '';
+  const sal=salarioFarda(),p=nomePosto(),anos=P.farda.anos;sairFarda('Reserva remunerada');P.apos=sal;S('fel',12);
+  return [`Depois de ${anos} anos de serviço, você foi para a reserva como ${p}, com ${R$(sal)} por mês. Última formatura, lágrimas e a farda guardada no armário.`,G];
+}
+function escolherUnidade(){
+  const c=corpAtual(),f=P.farda;
+  ask('Transferência de unidade',`Onde você quer servir na ${c.s}?`,[
+    ...c.unidades.filter(u=>u!==f.unidade&&!(u===c.especial&&!f.cursos.includes(c.curso))&&!(u==='Esquadrão de caça'&&f.trilha!=='oficial')).map(u=>[u+(RISCO_UNIDADE[u]?' · alto risco':''),()=>{if(!naFarda())return '';f.unidade=u;registrarFarda('Transferência',u);return [`Transferid${o_a()} para: ${u}.`,G]}]),
+    ['Ficar onde está',()=>'']
+  ]);
+}
+function cursoElite(){
+  const c=corpAtual(),f=P.farda,cond=P.condicionamento??50;
+  const p=.08+cond/300+P.s.sau/700+P.combate.treino/450;
+  if(chance(Math.min(.7,p))){f.cursos.push(c.curso);fS('merito',15);S('fel',10);return [`Você completou o ${c.curso}: semanas sem dormir, frio, fome e instrutores testando o seu limite. De uma turma de 80, só 11 se formaram, e você é um deles.${medalha('insígnia do '+c.curso)}`,G]}
+  S('sau',-6);S('fel',-6);return [`Você tocou o sino e pediu para sair do ${c.curso} na terceira semana. Não é vergonha: quase ninguém termina.`,B];
+}
+function riscoFarda(){return RISCO_UNIDADE[P.farda.unidade]||1}
+function ocorrenciaPM(){
+  const r=riscoFarda(),f=P.farda;f.missoes++;
+  return pick([
+    ()=>{fS('merito',5);return ['Você parou uma moto roubada numa blitz e recuperou o celular de uma senhora no baú. Ela te deu um abraço.',G]},
+    ()=>{fS('merito',8);S('fel',6);return ['Um parto dentro da viatura, no meio do trânsito. O bebê nasceu chorando forte e a mãe quer batizar com o seu nome.'+medalha('medalha de mérito comunitário'),G]},
+    ()=>{if(chance(.05*r))return baleadoFarda('numa perseguição a assaltantes');fS('merito',10);return ['Perseguição de dez quarteirões atrás de assaltantes de banco. Dois presos e o dinheiro recuperado.',G]},
+    ()=>{fS('merito',3);return ['Briga de bar por causa de futebol. Você separou, conduziu os dois para a delegacia e acabou a confusão.',G]},
+    ()=>{fS('merito',2);return ['Uma senhora ligou para o 190 porque o vizinho estava ouvindo pagode alto às três da manhã. Ocorrência resolvida.',G]},
+    ()=>{fS('merito',6);return ['Você achou uma criança perdida na praia e devolveu para a família em vinte minutos.',G]},
+    ()=>{fS('merito',4);return ['Blitz da Lei Seca na sexta à noite: onze motoristas no bafômetro, três carteiras recolhidas e um que jurou ter tomado só "um bombom de licor".',G]}
+  ])();
+}
+function inquerito(){
+  const f=P.farda,p=.35+P.s.int/220+f.merito/400;
+  const caso=pick(f.corp==='pf'?['um esquema de desvio de verba da merenda escolar','uma quadrilha de golpes pela internet','contrabando de cigarros na fronteira','fraude em benefícios do governo','um laboratório de drogas sintéticas','crimes ambientais no garimpo ilegal']:['um latrocínio na zona norte','uma série de assaltos a farmácias','um golpe do falso sequestro','o desaparecimento de um empresário','um caso de violência doméstica','uma quadrilha de roubo de cargas']);
+  f.missoes++;
+  if(chance(p)){fS('merito',rnd(8,12));return [`Você fechou o caso sobre ${caso}. Relatório entregue, suspeitos indiciados e uma coletiva de imprensa.${f.merito>=85&&chance(.3)?medalha('medalha de mérito policial'):''}`,G]}
+  fS('merito',1);return [`A investigação sobre ${caso} empacou: falta perícia, falta viatura e sobra papel.`,B];
+}
+function operacaoFarda(){
+  const f=P.farda,r=riscoFarda(),fac=Object.keys(FACCOES).filter(k=>faccaoPresente(k)).map(k=>FACCOES[k].s);
+  const nome=pick(['Operação Muralha','Operação Raio de Sol','Operação Tempestade','Operação Cerco Fechado','Operação Maré Alta','Operação Lince']);
+  f.missoes++;
+  if(chance(.04*r))return baleadoFarda('durante a '+nome);
+  if(chance(.55+P.combate.treino/300)){fS('merito',rnd(10,15));return [`${nome}: ${f.corp==='pf'?'mandados de busca em seis estados e dinheiro vivo escondido no forro de gesso':'a equipe prendeu um gerente'+(fac.length?' da '+pick(fac):'')+' e apreendeu armas e drogas'}.${chance(.3)?medalha('medalha de bravura'):''}`,G]}
+  fS('merito',2);return [`${nome}: o alvo tinha sido avisado e fugiu antes. Vazamento de informação, de novo.`,B];
+}
+function ocorrenciaBM(){
+  const f=P.farda,r=riscoFarda();f.missoes++;
+  return pick([
+    ()=>{if(chance(.04*r))return baleadoFarda('no desabamento de um telhado durante um incêndio');fS('merito',12);return ['Incêndio num prédio de oito andares. Você subiu pela escada mecânica e tirou uma família inteira pela janela.'+medalha('medalha de bravura bombeiro'),G]},
+    ()=>{fS('merito',8);return ['Afogamento na praia, bandeira vermelha. Você nadou até o banhista e o trouxe de volta respirando.',G]},
+    ()=>{fS('merito',2);S('fel',4);return ['Um gato preso no alto de uma mangueira havia dois dias. Resgate concluído sob aplausos da rua inteira.',G]},
+    ()=>{fS('merito',3);return ['Uma jiboia de dois metros apareceu dentro do vaso sanitário de uma casa. Captura feita, moradora em choque.',G]},
+    ()=>{fS('merito',10);S('sau',-3);return ['Deslizamento de terra depois do temporal. Doze horas cavando até achar o morador com vida.',G]},
+    ()=>{fS('merito',6);return ['Acidente na rodovia com vítima presa nas ferragens. Desencarceramento em quinze minutos e a vítima no helicóptero.',G]},
+    ()=>{fS('merito',1);return ['Trote: o "incêndio" era a churrasqueira do vizinho. Viatura mobilizada à toa, de novo.',B]}
+  ])();
+}
+function missaoForcas(){
+  const f=P.farda,r=riscoFarda();f.missoes++;S('fel',-2);
+  const MS={mb:[['Missão de paz da ONU, patrulhando a costa de outro continente por seis meses.','medalha das Nações Unidas'],['Verão na estação brasileira da Antártica: pinguins, frio de −30 °C e pesquisa científica.','medalha do Programa Antártico'],['Patrulha na Amazônia Azul: fiscalização de pesca ilegal no litoral.','medalha Amazônia Azul'],['Resgate de pescadores à deriva depois de uma tempestade em alto-mar.','medalha de mérito naval']],
+    fab:[['Transporte de um coração para transplante de madrugada. O paciente sobreviveu.','medalha de mérito aeronáutico'],['Busca por um avião desaparecido na floresta. Você achou os sobreviventes no terceiro dia.','medalha de busca e salvamento'],['Interceptação de um avião clandestino na fronteira. O piloto pousou onde você mandou.','medalha de defesa aérea'],['Ponte aérea levando mantimentos para uma cidade isolada pela enchente.','medalha de ação humanitária']],
+    eb:[['Duas semanas no estágio de sobrevivência na selva: você comeu larva, bebeu água de cipó e voltou mais magr'+o_a()+'.','medalha do Pacificador'],['Operação na fronteira contra garimpo ilegal e contrabando.','medalha da fronteira'],['Ajuda humanitária depois de uma enchente: barracas, cozinha de campanha e água potável para milhares de pessoas.','medalha de ação humanitária'],['Missão de paz da ONU no exterior, com capacete azul e muita saudade de casa.','medalha das Nações Unidas']]};
+  const [t,m]=pick(MS[f.corp]);
+  if(chance(.015*r))return baleadoFarda('durante a missão');
+  fS('merito',rnd(8,12));return [t+medalha(m),G];
+}
+// ---------- eventos aleatórios ----------
+const EVENTOS_FARDA=[
+  {id:'natal',ok:()=>true,t:'Escala no Natal',x:'Saiu a escala: você vai trabalhar na noite de Natal e no Ano-Novo. A família reclamou.',ch:[['Cumprir a escala',()=>{fS('merito',4);S('fel',-4);return ['Ceia de pão com mortadela no quartel. A tropa virou família.',G]}],['Trocar o plantão com um colega',()=>{fS('disciplina',-2);S('fel',4);return 'Você vai dever o Carnaval para ele.'}]]},
+  {id:'desfile',ok:()=>['pm','bm','mb','fab','eb'].includes(P.farda.corp),t:'Desfile de 7 de Setembro',x:'Você foi escalad@ para desfilar na avenida no 7 de Setembro.',ch:[['Desfilar com a farda de gala',()=>{S('fel',5);fS('merito',3);return ['Passo marcado, continência para a tribuna e a sua mãe chorando na arquibancada.',G]}],['Pedir dispensa',()=>{fS('merito',-3);return 'O sargento não gostou.'}]]},
+  {id:'psicologo',ok:()=>P.farda.ferimentos>0||P.farda.missoes>8,t:'O peso da farda',x:'As noites andam mal dormidas. Você pensa nas ocorrências difíceis mais do que gostaria.',ch:[['Procurar o psicólogo da corporação',()=>{S('fel',8);S('sau',3);return ['Conversar ajudou. Pedir ajuda também é coragem.',G]}],['Guardar para si',()=>{S('fel',-8);return ['Você seguiu em frente calad@. O peso continua lá.',B]}]]},
+  {id:'ordem',ok:()=>P.farda.posto<4,t:'Ordem absurda',x:'Um superior mandou você lavar o carro particular dele no horário de serviço.',ch:[['Cumprir calad@',()=>{fS('disciplina',3);S('fel',-3);return 'Hierarquia e disciplina. Ainda que doa.'}],['Recusar e registrar na corregedoria',()=>{fS('integridade',5);if(chance(.5)){fS('merito',-6);return ['A corregedoria arquivou, e o superior agora te persegue nas escalas.',B]}return ['A corregedoria puniu o superior. A tropa te olhou com outros olhos.',G]}],['Bater boca',()=>{fS('disciplina',-15);P.farda.punicoes++;return ['Três dias de detenção por insubordinação.',B]}]]},
+  {id:'envelope',ok:()=>['pm','pc'].includes(P.farda.corp),t:'Envelope na viatura',x:()=>`Um gerente do tráfico deixou um envelope com ${R$(salarioFarda()*2)} na viatura e um recado: "pra vocês não subirem o morro no fim de semana".`,ch:[['Recusar e apreender o dinheiro',()=>{fS('merito',8);fS('integridade',5);return ['Você registrou tudo e entregou o dinheiro como prova. Honestidade dá trabalho e dá orgulho.',G]}],['Aceitar e ficar calad@',()=>{M(salarioFarda()*2,'Propina');fS('integridade',-30);P.farda.flags.propina=year();return ['O dinheiro entrou fácil. Agora alguém tem uma coisa contra você.',B]}]]},
+  {id:'milicia',ok:()=>['pm','pc','bm'].includes(P.farda.corp)&&P.uf==='Rio de Janeiro'&&!P.farda.miliciano,t:'Convite da milícia',x:'Um ex-colega de batalhão, hoje na milícia, te chamou para um churrasco e ofereceu um "complemento de renda": cobrar taxa de segurança na folga.',ch:[['Recusar o convite',()=>{fS('integridade',5);return 'Você comeu a picanha e foi embora. Quem entra não sai.'}],['Aceitar e entrar na milícia',()=>{P.farda.miliciano=true;fS('integridade',-40);registrarFarda('Milícia','Vida dupla');return ['Agora você tem uma vida dupla: farda de dia, milícia na folga. Dinheiro fácil e uma bomba-relógio.',B]}]]},
+  {id:'corregedoria',ok:()=>P.farda.integridade<50,t:'🚨 Corregedoria',x:'A corregedoria abriu investigação sobre você. Tem extrato bancário, escuta telefônica e uma testemunha.',ch:[['Contratar advogado (R$ 60.000)',()=>{if(!temSaldo(60000))return expulsarFarda('Expulsão pela corregedoria',true);M(-60000,'Advogado');if(chance(.45)){fS('integridade',20);return ['O processo foi arquivado por falta de provas. Desta vez.',G]}return expulsarFarda('Expulsão pela corregedoria',true)}],['Colaborar com a investigação',()=>{P.farda.miliciano=false;fS('integridade',30);P.farda.posto=Math.max(0,P.farda.posto-1);atualizarEmpregoFarda();registrarFarda('Rebaixamento','Colaborou com a corregedoria');return ['Você colaborou, entregou o esquema e foi rebaixad'+o_a()+'. Mas continua na corporação.',B]}]]},
+  {id:'colega',ok:()=>policia(),t:'Colega violento',x:'Durante uma abordagem, um colega agrediu um rapaz já rendido. Você viu tudo, e a câmera corporal estava ligada.',ch:[['Relatar o abuso',()=>{fS('integridade',10);fS('merito',3);S('fel',-2);return ['Você relatou. Alguns colegas pararam de falar com você; o comando te elogiou.',G]}],['Fingir que não viu',()=>{fS('integridade',-15);return ['O vídeo vazou depois e você aparece nele, olhando para o lado.',B]}]]},
+  {id:'aeroporto',ok:()=>P.farda.corp==='pf',t:'Mala suspeita',x:'O raio-x do aeroporto mostrou algo estranho no fundo da mala de um passageiro que ia para a Europa.',ch:[['Revistar com o cão farejador',()=>{fS('merito',8);return ['Quatro quilos escondidos no forro da mala. Prisão em flagrante e foto no jornal.',G]}],['Liberar, porque o voo vai atrasar',()=>{fS('merito',-5);return ['Ele foi preso em Lisboa. A imprensa perguntou como passou pelo Brasil.',B]}]]},
+  {id:'deputado',ok:()=>P.farda.corp==='pf'&&P.farda.trilha==='oficial',t:'Operação contra um deputado',x:'Sua investigação chegou a um deputado poderoso. Um assessor dele ligou oferecendo "uma conversa".',ch:[['Seguir com a operação',()=>{fS('merito',15);if(P.social?.ativo)ganharSeguidores(rnd(10000,80000));return ['Você cumpriu o mandado de busca às seis da manhã. A foto do deputado de pijama correu o país.'+medalha('medalha de mérito da PF'),G]}],['Ouvir a proposta',()=>{M(salarioFarda()*10,'Propina');fS('integridade',-45);return ['A operação "vazou" e o deputado escapou. Você ficou mais ric@ e menos honest@.',B]}]]},
+  {id:'refem',ok:()=>P.farda.corp==='pc'||P.farda.unidade==='Operações Especiais',t:'Refém',x:'Um homem fez a ex-mulher refém dentro de casa. Você é o primeiro a chegar.',ch:[['Negociar com calma',()=>{if(chance(.6+P.s.int/300)){fS('merito',12);return ['Duas horas de conversa e ele se entregou. Ninguém se feriu.'+medalha('medalha de negociação'),G]}return baleadoFarda('na negociação com o sequestrador')}],['Isolar a área e esperar o grupo especial',()=>{fS('merito',3);return 'O grupo especial chegou e resolveu. Você isolou a área.'}]]},
+  {id:'enchente',ok:()=>['bm','eb'].includes(P.farda.corp),t:'Enchente histórica',x:'A chuva não para há cinco dias. Bairros inteiros estão debaixo d\'água.',ch:[['Ir para o bote de resgate',()=>{S('sau',-3);fS('merito',12);return ['Você tirou 43 pessoas, dois cachorros e um papagaio de cima dos telhados.'+medalha('medalha de ação humanitária'),G]}],['Organizar o abrigo',()=>{fS('merito',6);return 'Colchão, comida e água para mil pessoas no ginásio.'}]]},
+  {id:'queimada',ok:()=>P.farda.corp==='bm',t:'Queimada na serra',x:'Um incêndio florestal avança sobre uma área de preservação e algumas chácaras.',ch:[['Ir para a linha de fogo',()=>{if(chance(.06))return baleadoFarda('combatendo o incêndio florestal');S('sau',-4);fS('merito',10);return ['Quatro dias de abafador, aceiro e fumaça. O fogo parou a cem metros das casas.',G]}],['Coordenar a retirada dos moradores',()=>{fS('merito',6);return 'Ninguém ficou para trás.'}]]},
+  {id:'tempestade',ok:()=>P.farda.corp==='mb',t:'Tempestade em alto-mar',x:'Ondas de seis metros. O navio joga para um lado e para o outro, e metade da tripulação está enjoada.',ch:[['Manter o posto',()=>{fS('merito',8);return ['Você passou a noite firme no seu posto. O navio chegou inteiro.',G]}],['Ajudar na enfermaria',()=>{fS('merito',5);S('fel',2);return 'Você distribuiu remédio para enjoo e balde para todo mundo.'}]]},
+  {id:'embarque',ok:()=>P.farda.corp==='mb',t:'Seis meses embarcad@',x:'O navio vai passar seis meses fora. Sinal de celular só quando atracar.',ch:[['Embarcar',()=>{fS('merito',6);M(salarioFarda(),'Adicional de embarque');S('fel',-3);const par=P.rels?.find?.(r=>r.par);if(par&&chance(.25))return [separarPar(par,'distância')+' A distância foi demais para o relacionamento.',B];return ['Você voltou com saudade, histórias e um adicional no salário.',G]}],['Pedir para ficar em terra',()=>{fS('merito',-4);return 'Pedido aceito, mas a ficha registrou.'}]]},
+  {id:'pane',ok:()=>P.farda.corp==='fab'&&P.farda.trilha==='oficial'&&P.farda.posto>=2,t:'Pane em voo',x:'Luz vermelha no painel. Um dos motores perdeu potência a oito mil pés.',ch:[['Pousar em emergência',()=>{if(chance(.8)){fS('merito',12);return ['Pouso perfeito numa pista de terra no interior. A cidade toda veio ver o avião.'+medalha('medalha de mérito aeronáutico'),G]}return baleadoFarda('num pouso forçado')}],['Ejetar',()=>{S('sau',-12);fS('merito',2);return ['Você ejetou e caiu de paraquedas num pasto. A vaca não gostou.',B]}]]},
+  {id:'radar',ok:()=>P.farda.corp==='fab'&&P.farda.trilha==='praca',t:'Turno no radar',x:'Madrugada no controle de tráfego aéreo. Dois aviões comerciais estão perto demais na tela.',ch:[['Desviar um dos aviões na hora',()=>{fS('merito',10);return ['Você mandou subir mil pés e virar à direita. Os pilotos agradeceram no rádio.',G]}],['Esperar para ter certeza',()=>{fS('merito',-6);return ['O alerta automático disparou antes de você. Ninguém se feriu, mas houve relatório.',B]}]]},
+  {id:'guarda',ok:()=>P.farda.corp==='eb'&&P.farda.posto<=2,t:'Guarda da madrugada',x:'Três da manhã, guarda no portão do quartel. Um barulho vem do mato.',ch:[['Gritar "Alto! Quem vem lá?"',()=>{fS('merito',3);return ['Era um gato. O sargento riu de você por uma semana, mas anotou o procedimento correto.',G]}],['Cochilar encostad@ no muro',()=>{if(chance(.5)){fS('disciplina',-20);P.farda.punicoes++;return ['O oficial de dia te pegou dormindo. Fim de semana preso no quartel.',B]}return 'Ninguém viu. Dessa vez.'}]]},
+  {id:'acampamento',ok:()=>P.farda.corp==='eb',t:'Acampamento de campanha',x:'Uma semana no mato: barraca, ração operacional e marcha de 30 km com mochila de 25 quilos.',ch:[['Liderar o pelotão na marcha',()=>{P.condicionamento=ganho(P.condicionamento??50,3);fS('merito',7);return ['Você chegou na frente, carregando a mochila de um colega com bolha no pé.',G]}],['Fazer o mínimo',()=>{fS('merito',-2);return 'Você chegou. Só isso.'}]]},
+  {id:'transferencia',ok:()=>CORPORACOES[P.farda.corp].esfera==='federal'&&P.farda.anos>=2,t:'Transferência',x:'Saiu o boletim: você foi transferid@ para outra cidade, em outro estado.',ch:[['Aceitar e mudar',()=>{const rks=Object.keys(REG),rk=pick(rks),i=rnd(0,REG[rk].uf.length-1);const r=mudarEstado(rk,i,chance(.6),false,true);fS('merito',4);return r}],['Recorrer da transferência',()=>{if(chance(.4))return ['O recurso foi aceito. Você fica.',G];fS('disciplina',-5);return ['Recurso negado, mas por enquanto você conseguiu adiar.',B]}]]},
+  {id:'comando',ok:()=>P.farda.trilha==='oficial'&&P.farda.posto>=5,t:'Comando de unidade',x:()=>`O alto-comando quer você no comando de ${pick(['um batalhão','um quartel','uma base','um navio','uma delegacia regional'])}.`,ch:[['Assumir o comando',()=>{fS('merito',10);S('fel',6);return ['Passagem de comando com banda, tropa em forma e discurso. Agora a responsabilidade é sua.',G]}],['Preferir o estado-maior',()=>{fS('merito',4);return 'Você ficou no planejamento. Menos glória, menos dor de cabeça.'}]]}
+];
+function expulsarFarda(motivo,prender=false){
+  const f=P.farda;f.flags.expulso=true;sairFarda(motivo);
+  if(prender&&chance(.5)){recolherPrisao(rnd(2,6),'Corrupção passiva');return [`Você foi expuls${o_a()} da corporação e preso. A farda foi recolhida na frente de todos.`,B]}
+  return [`Você foi expuls${o_a()} da corporação.`,B];
+}
+const gen=t=>t.replace(/@/g,o_a());
+function eventoFarda(){
+  const f=P.farda,pool=EVENTOS_FARDA.filter(e=>(f.eventos[e.id]??-99)<year()-2&&e.ok());
+  if(!pool.length)return false;
+  const e=pick(pool);f.eventos[e.id]=year();
+  ask(corpAtual().ico+' '+gen(e.t),gen(typeof e.x==='function'?e.x():e.x),e.ch.map(([l,fn])=>[gen(l),()=>naFarda()?fn():'']));
+  return true;
+}
+function alistamento(){
+  P.farda.alistado=true;
+  if(P.g==='M')ask('🪖 Alistamento militar','Você fez 18 anos e se alistou no Exército, como manda a lei. Chegou a hora de saber se vai servir.',[
+    ['Querer servir',()=>{if(naFarda())return '';entrarFarda('eb','praca');return ['Você foi incorporado como recruta: cabelo máquina zero, farda verde-oliva e um sargento gritando o seu número.',G]}],
+    ['Torcer para ser dispensado',()=>{if(naFarda())return '';if(chance(.85))return ['Excesso de contingente: dispensado. Certificado de reservista na mão.',G];entrarFarda('eb','praca');return ['Não deu: você foi incorporado como recruta.',B]}]
+  ]);
+  else ask('🪖 Serviço militar voluntário','Você fez 18 anos e o serviço militar feminino voluntário está com inscrições abertas no Exército.',[
+    ['Me alistar como voluntária',()=>{if(naFarda())return '';entrarFarda('eb','praca');return ['Você foi incorporada como recruta. Uma das primeiras mulheres da turma do seu quartel.',G]}],
+    ['Não tenho interesse',()=>'Você seguiu outro caminho.']
+  ]);
+}
+// ---------- virada do ano ----------
+function anoFarda(){
+  const f=P.farda;if(!f)return;
+  if(P.age===18&&!f.alistado&&!naFarda()&&!estaPreso()){alistamento();return}
+  if(!naFarda())return;
+  if(estaPreso()){expulsarFarda('Exclusão por condenação');log('Você foi excluíd'+o_a()+' da corporação depois da condenação.',B);return}
+  f.anos++;f.anosPosto++;
+  if(f.corp==='eb'&&f.trilha==='praca'&&f.posto<=1&&!f.flags.engajou){
+    f.flags.engajou=year();
+    ask('Fim do serviço militar','Seu ano de serviço obrigatório acabou. O comandante quer saber: você engaja ou dá baixa?',[
+      ['Engajar e seguir carreira',()=>{if(!naFarda())return '';if(f.posto===0){f.posto=1;f.anosPosto=0;registrarFarda('Engajamento','Soldado de carreira');atualizarEmpregoFarda()}return ['Você engajou. Agora é soldado de carreira.',G]}],
+      ['Dar baixa',()=>{if(!naFarda())return '';sairFarda('Baixa do serviço militar');return ['Baixa assinada. Você saiu com o certificado de reservista e histórias para a vida inteira.',G]}]
+    ]);
+    return;
+  }
+  if(f.miliciano){M(rnd(30000,90000),'Milícia');fS('integridade',-8)}
+  else fS('integridade',2);
+  if(f.disciplina<70)fS('disciplina',3);
+  if(f.disciplina<15&&chance(.5)){expulsarFarda('Exclusão por indisciplina');log('Você foi excluíd'+o_a()+' da corporação por indisciplina.',B);return}
+  const r=riscoFarda()*(policia()?.008:f.corp==='bm'?.005:.003);
+  if(chance(r)){const res=baleadoFarda(pick(['numa ocorrência','num confronto','num acidente em serviço']),false);if(res)log(res[0],B);if(P.s.sau<=0)return}
+  if(f.anos===10){const m=medalha('medalha de tempo de serviço');if(m)log(m.trim(),G)}
+  if(P.age>=(f.trilha==='oficial'?66:62)){const r=irParaReserva();log('Reserva compulsória por idade. '+r[0],G);return}
+  if(f.anos===30){ask('Hora da reserva?',`Você completou 30 anos de serviço. Pode ir para a reserva remunerada com o salário integral de ${nomePosto()}, ou continuar.`,[['Ir para a reserva',()=>irParaReserva()],['Continuar na ativa',()=>'Ainda tem farda para vestir.']]);return}
+  const topo=f.trilha==='oficial'&&f.posto>=trilhaAtual().postos.length-4;
+  if(!exigenciaPromocao()&&chance(topo?(f.merito>=90?.22:.06):.85))promover();
+  else if(chance(.75))eventoFarda();
+}
+// ---------- tela ----------
+function renderFarda(){
+  const f=P.farda,btn=(k,tit,sub,motivo)=>`<button class="act" data-k="${esc(k)}" ${motivo||!P.vivo?'disabled':''}>${esc(tit)}<small>${esc(motivo||sub)}</small></button>`;
+  const barra=(n,v,cor,ico)=>`<div class="pol-meter"><span>${ico} ${n}</span><b>${v}%</b><i><em style="width:${v}%;background:${cor}"></em></i></div>`;
+  const fatos=l=>`<div class="facts">${l.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
+  let h='';
+  if(!naFarda()){
+    h+=`<div class="pol-hero" style="--pc:#3f6212"><div class="pol-ico">🎖️</div><div><b>Sem farda</b><small>${esc(f.flags.ultima?'Última: '+f.flags.ultima.posto+' · '+CORPORACOES[f.flags.ultima.corp].s:'Segurança pública e Forças Armadas')}</small></div></div>`;
+    h+=fatos([['Preparação para concurso',String(P.conc||0)],['Condicionamento físico',(P.condicionamento??50)+'%'],['Investigação social',fichaSuja()?'Reprova (passado na Justiça)':'Ficha limpa']]);
+    h+='<p class="relmuted">Cada concurso custa 1 ponto e só pode ser prestado uma vez por ano. Estudar para concurso (sub-aba Trabalho) e manter o condicionamento físico aumentam as chances.</p>';
+    for(const [ck,c] of Object.entries(CORPORACOES)){
+      h+=`<h5>${c.ico} ${c.n}</h5>`;
+      for(const [tk,t] of Object.entries(c.trilhas))h+=btn(`farda:entrar:${ck}:${tk}`,'Concurso: '+t.n,`${t.ed>=3?'Ensino superior':t.ed?'Ensino médio':'Sem exigência de estudo'}${t.cur?' em '+t.cur:''} · ${t.idade[0]} a ${t.idade[1]} anos · ${R$(t.sal[0])}/mês`,requisitoFarda(ck,tk)||bloqueioTempo('farda:concurso'));
+    }
+  }else{
+    const c=corpAtual(),t=trilhaAtual(),ex=exigenciaPromocao();
+    h+=`<div class="pol-hero" style="--pc:${c.cor}"><div class="pol-ico">${c.ico}</div><div><b>${esc(nomePosto())}</b><small>${esc(c.n+' · '+f.unidade+(f.miliciano?' · vida dupla':''))}</small></div></div>`;
+    h+=`<div class="pol-meters">${barra('Mérito',f.merito,'linear-gradient(90deg,#f59e0b,#ea580c)','🏅')}${barra('Disciplina',f.disciplina,'linear-gradient(90deg,#22c55e,#15803d)','🫡')}${barra('Condicionamento',P.condicionamento??50,'linear-gradient(90deg,#0ea5e9,#6366f1)','💪')}${barra('Integridade',f.integridade,'linear-gradient(90deg,#94a3b8,#334155)','⚖️')}</div>`;
+    h+=fatos([['Salário',R$(salarioFarda())+'/mês'],['Tempo de serviço',f.anos+' ano(s)'+(f.anos>=30?' · pode ir para a reserva':'')],['Próximo posto',t.postos[f.posto+1]?generoPosto(t.postos[f.posto+1])+' · '+(ex||'na próxima virada do ano'):'Topo da carreira'],['Unidade',f.unidade],['Cursos',f.cursos.join(', ')||'—'],['Medalhas',f.medalhas.length?f.medalhas.length+' · '+f.medalhas.slice(-2).join(', '):'—'],['Ocorrências e missões',String(f.missoes)],['Punições',String(f.punicoes)],['Ferimentos em serviço',String(f.ferimentos)]]);
+    const ICO={'Rotina':'🫡','Na rua':'🚨','Missões':'🌎','Carreira':'📈','Comunidade':'🤝','Folga':'💸','Saída':'🚪'};
+    let g='';
+    for(const a of ACOES_FARDA){
+      if(!a.ok())continue;
+      if(a.grp!==g){g=a.grp;h+=`<h5>${ICO[g]} ${g}</h5>`}
+      h+=btn('farda:'+a.k,a.k==='curso'?'Fazer o '+c.curso:a.n,a.d+(a.free?'':' · 1 ponto'),a.free?'':bloqueioTempo('farda:'+a.k));
+    }
+  }
+  if(f.historico.length)h+='<h5>📜 Ficha funcional</h5>'+fatos(f.historico.slice(-10).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
+  return h;
+}
+function executarFarda(k){
+  const [,acao,a1,a2]=k.split(':');
+  if(estaPreso()||!P.vivo)return false;
+  if(acao==='entrar')return prestarConcurso(a1,a2);
+  if(!naFarda())return false;
+  const a=ACOES_FARDA.find(x=>x.k===acao);
+  if(!a||!a.ok())return false;
+  if(a.free){const r=a.fx();if(r){const[t,c]=Array.isArray(r)?r:[r,G];log(t,c);mostrarResultado(t,c)}render();save();return true}
+  if(bloqueioTempo('farda:'+acao))return false;
+  act('farda:'+acao,a.fx);return true;
 }
 
 // ---------- cotidiano ampliado ----------
@@ -3618,12 +3940,13 @@ function ageUp(){
   anoJustica();
   anoPolitica(anterior);
   anoCrime();
+  anoFarda();
   if(P.age>45)S('sau',-rnd(0,2));
   if(P.age>70)S('sau',-rnd(1,5));
   P.s.fel=cl(P.s.fel+(P.s.fel<55?1:-1));
   if(P.s.apa>30&&P.age>40)S('apa',-rnd(0,1));
   if(year()%4===2&&P.age>=4){if(chance(.2)){const t=TITULOS[Math.min(P.copas,4)];P.copas++;S('fel',10);log(`Copa do Mundo de ${year()}: o Brasil é ${t}campeão! Feriado nacional na prática.`,G)}else{S('fel',-3);log(`Copa do Mundo de ${year()}: a seleção caiu nas ${pick(['oitavas','quartas','semifinais'])}. Luto nacional por uma semana.`)}}
-  if(P.age>=65&&P.job&&!P.job.pol&&!P.apos&&P.wy>=15)ask('Aposentadoria',`Você tem ${P.age} anos e ${P.wy} anos de contribuição. Pode se aposentar pelo INSS.`,[['Me aposentar',()=>{P.apos=Math.round(Math.min(Math.max(P.job.sal*.8,1518),8157));sairEmprego('Aposentadoria');S('fel',10);return[`Aposentadoria aprovada: ${R$(P.apos)} por mês.`,G]}],['Continuar trabalhando',()=>'Ainda tem lenha para queimar.']]);
+  if(P.age>=65&&P.job&&!P.job.pol&&!P.job.farda&&!P.apos&&P.wy>=15)ask('Aposentadoria',`Você tem ${P.age} anos e ${P.wy} anos de contribuição. Pode se aposentar pelo INSS.`,[['Me aposentar',()=>{P.apos=Math.round(Math.min(Math.max(P.job.sal*.8,1518),8157));sairEmprego('Aposentadoria');S('fel',10);return[`Aposentadoria aprovada: ${R$(P.apos)} por mês.`,G]}],['Continuar trabalhando',()=>'Ainda tem lenha para queimar.']]);
   if(presoNoAno)anoPrisao();
   else if(checarRecaptura())eventoPrisao();
   else{processarEleicao();pickEvents()}
@@ -3848,9 +4171,10 @@ function CARR(){
   if(P.sch)add('Escola','fura','Estudar para o ENEM','Mais pontos na prova',a>=14,()=>{P.study+=2;S('int',2);habilidade('atendimento',2);S('fel',-2);return'Simulado todo sábado.'});
   if(P.ed>=2&&!P.fac)add('Estudos','enem','Fazer o ENEM','Tentar uma faculdade',a>=18,()=>{enem();return''});
   if(P.fac)add('Estudos','tr','Trancar a faculdade','Você para de estudar',true,()=>{const c=P.fac.c;registrarEducacao(c,'Trancamento');P.fac=null;S('fel',-4);return[`Você trancou ${c}.`,B]});
-  add('Trabalho','emp','Procurar emprego','Ver vagas sem gastar pontos',a>=16&&!P.apos&&!P.job?.pol,()=>{vagas();return''});
+  add('Trabalho','emp','Procurar emprego','Ver vagas sem gastar pontos',a>=16&&!P.apos&&!P.job?.pol&&!P.job?.farda,()=>{vagas();return''});
   if(P.job?.pol)add('Trabalho','polinfo','Você tem um cargo político','Gerencie o mandato na sub-aba Política, aqui em Carreira',false,()=>'');
-  if(P.job&&!P.job.pol){
+  if(P.job?.farda)add('Trabalho','fardainfo','Você está na '+corpAtual().n,'Gerencie a carreira na sub-aba Militar, aqui em Carreira',false,()=>'');
+  if(P.job&&!P.job.pol&&!P.job.farda){
     add('Trabalho','desempenho','Dedicar-se ao trabalho','Desempenho +10 · habilidade +3',true,()=>{P.desempenho=cl(P.desempenho+10);habilidade(P.job.trilha,3);S('fel',-2);return'Entregou tudo no prazo. O chefe chamou de senso de dono.'});
     add('Trabalho','aum','Pedir aumento','Desempenho mínimo de 65%',P.desempenho>=65,()=>{
       if(chance(.3+P.desempenho/200)){
@@ -4285,7 +4609,8 @@ function renderSheet(reset=false){
     if(estaPreso())h+=facts([['Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
     list(ACTS());
   }
-  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button></div>`;
+  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button></div>`;
+  if(sheet==='c'&&carreiraAba==='mil')h+=estaPreso()?'<p class="relmuted">Na prisão não há carreira fardada. Quem foi condenado é reprovado na investigação social dos concursos.</p>':renderFarda();
   if(sheet==='c'&&carreiraAba==='crime')h+=estaPreso()?'<p class="relmuted">Na prisão, a vida no crime continua pelas ações da facção em Atividades.</p>':renderCrime();
   if(sheet==='c'&&carreiraAba==='pol')h+=estaPreso()?'<p class="relmuted">Na prisão não há vida política. Se houve condenação, a Ficha Limpa vai pesar depois.</p>':renderPolitica();
   if(sheet==='c'&&carreiraAba==='trab'){
@@ -4314,7 +4639,7 @@ function renderSheet(reset=false){
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
-  if(k.startsWith('carr:')){const a=k.slice(5);carreiraAba=['pol','crime'].includes(a)?a:'trab';renderSheet(true);return true}
+  if(k.startsWith('carr:')){const a=k.slice(5);carreiraAba=['pol','crime','mil'].includes(a)?a:'trab';renderSheet(true);return true}
   if(estaPreso()&&!k.startsWith('prisao:')&&!['agenda','dia','rel-voltar'].includes(k))return false;
   if(k==='agenda'){
     ask('Planejar uma data',`Dia atual: ${P.tempo.dia}. Avance dentro deste ano sem aumentar a idade nem recuperar pontos anuais.`,[
@@ -4327,6 +4652,7 @@ function executarAcao(k){
   if(k.startsWith('soc:'))return executarSocial(k);
   if(k.startsWith('pol:'))return executarPolitica(k);
   if(k.startsWith('crime:'))return executarCrime(k);
+  if(k.startsWith('farda:'))return executarFarda(k);
   if(k.startsWith('int:'))return executarIntimo(k);
   if(k==='rel-voltar'){relPerfil=null;renderSheet(true);return true}
   if(k==='escola'&&P.age>=5&&(P.sch||P.fac)){escolherContato(k);save();return true}
@@ -4395,7 +4721,7 @@ function migrate(p){
   p.amigos??=[];
   p.par??=null;p.pais??=[];p.fil??=[];
   p.exRelacoes??=[];
-  p.social??=novoSocial();p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.crime??=novoCrime();p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;
+  p.social??=novoSocial();p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.crime??=novoCrime();p.farda??=novaFarda();p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};
