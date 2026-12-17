@@ -712,6 +712,244 @@ function next(){
 
 // ---------- eventos ----------
 const G='good',B='bad';
+
+// ---------- 0.5: confrontos e vida na prisão (regras ficcionais) ----------
+const MOV_COMBATE=[
+  {nome:'Movimento rápido',acerto:80,min:8,max:14,crit:5},
+  {nome:'Investida',acerto:60,min:14,max:23,crit:8},
+  {nome:'Golpe forte',acerto:38,min:25,max:36,crit:13},
+  {nome:'Ação calculada',acerto:69,min:11,max:19,crit:7}
+];
+function estaPreso(){return !!(P?.prisao?.restantes>0&&!P.prisao.foragido)}
+function memoriaPenal(tipo,detalhe=''){
+  P.prisao.historico.push({ano:year(),tipo,detalhe});
+  if(P.prisao.historico.length>60)P.prisao.historico.shift();
+}
+function recolherPrisao(anos,motivo){
+  const pr=P.prisao;
+  if(estaPreso()){pr.restantes+=anos;memoriaPenal('Aumento da pena',motivo);return}
+  Q.length=0;P.episodio=null;
+  pr.restantes+=anos;pr.foragido=false;pr.entradas++;pr.disciplina=55;pr.convivencia=50;
+  if(P.job)sairEmprego('Prisão');
+  if(P.fac){registrarEducacao(P.fac.c,'Interrupção por prisão');P.fac=null}
+  memoriaPenal('Entrada na prisão',motivo);S('fel',-16);
+  log('Você foi preso(a). Pena fictícia: '+pr.restantes+' ano(s). Motivo: '+motivo+'.',B);
+}
+function libertarPrisao(motivo){
+  P.prisao.restantes=0;P.prisao.foragido=false;memoriaPenal('Liberdade',motivo);S('fel',15);
+  log('Você deixou a prisão. '+motivo+'. É hora de reconstruir a vida.',G);
+}
+function dialogoPrioritario(t,x,ch){
+  if(open)Q.unshift({t,x,ch});else ask(t,x,ch);
+}
+function adultoEmConflito(n){
+  return P.age>=18&&n?.a>=18&&n.vivo&&n.disponivel&&(n.conflito||n.rel<40);
+}
+function alvoCombate(n,grupo){return ['amigos','colegas','conhecidos','afastados'].includes(grupo)&&adultoEmConflito(n)}
+function statsMov(m){
+  const ajuste=Math.round((P.condicionamento-50)/5+P.combate.treino/5);
+  return {...m,acerto:cl(m.acerto+ajuste,12,95)};
+}
+function combateTreino(){
+  P.combate.treino=cl(P.combate.treino+4);P.condicionamento=ganho(P.condicionamento,3);
+  S('fel',3);return ['Você treinou em uma competição esportiva simulada. Treino: '+P.combate.treino+'%.',G];
+}
+function iniciarCombate(n=null,provocado=false,interno=false){
+  if(!P.vivo||P.age<18||(!interno&&estaPreso())||(interno&&!estaPreso()))return '';
+  if(n&&!adultoEmConflito(n))return '';
+  const f={n,nome:n?n.n:'Outro adulto na unidade',interno,provocado,
+    rodada:1,hp:cl(P.s.sau,1,100),inimigo:n?cl(n.saude,1,100):rnd(65,95),
+    dano:0,recebido:0,atacou:false,critico:false,ultimo:'O confronto começou.'};
+  rodadaCombate(f);return '';
+}
+function concluirCombate(f,tipo){
+  const n=f.n;
+  P.combate.total++;
+  if(tipo==='Vitória')P.combate.vitorias++;
+  else if(tipo==='Derrota')P.combate.derrotas++;
+  else P.combate.encerrados++;
+  if(f.recebido)S('sau',-Math.max(1,Math.ceil(f.recebido*.4)));
+  if(n&&f.atacou){
+    n.conflito=true;n.saude=cl(n.saude-Math.ceil(f.dano*.45));
+    efeitoRel(n,'Confronto',-24,-23,-5);
+  }
+  // Consequências graves são apenas resultados abstratos da simulação.
+  const fatal=f.atacou&&f.inimigo<=0&&f.critico&&chance(.25);
+  if(fatal){
+    P.combate.fatais++;if(n){n.vivo=false;n.disponivel=false;n.saude=0;n.falecimento=year();registrarRelacao(n,'Falecimento')}
+    log('O confronto teve um desfecho fatal.',B);
+  }
+  if(tipo==='Derrota')S('fel',-8);
+  else if(tipo==='Encerrado')S('fel',2);
+  if(fatal)recolherPrisao(rnd(6,12),'Desfecho fatal de um confronto');
+  else if(f.atacou&&f.interno){
+    P.prisao.disciplina=cl(P.prisao.disciplina-18);
+    if(chance(.45)){P.prisao.restantes++;memoriaPenal('Aumento da pena','Confronto interno');log('A pena fictícia aumentou em um ano.',B)}
+  }
+  else if(f.atacou&&!f.provocado&&chance(.6))recolherPrisao(rnd(1,3),'Agressão');
+  else if(f.atacou&&f.provocado)log('O ocorrido foi registrado; você precisou prestar esclarecimentos.');
+  log('Confronto com '+f.nome+': '+tipo.toLowerCase()+'. Dano simulado causado '+f.dano+'; recebido '+f.recebido+'.',tipo==='Vitória'?G:tipo==='Derrota'?B:'');
+  if(P.s.sau<=0){die('complicações após um confronto');return ''}
+  return '';
+}
+function respostaCombate(f,defesa=false){
+  if(chance(defesa ? .24 : .58)){
+    const crit=chance(.06),d=rnd(8,19)*(crit?2:1);
+    f.hp=Math.max(0,f.hp-d);f.recebido+=d;
+    f.ultimo+=' O adversário reagiu: −'+d+' de energia'+(crit?' (crítico).':'.');
+  }else f.ultimo+=' O adversário não acertou.';
+  if(f.hp<=0)return concluirCombate(f,'Derrota');
+  if(f.rodada>=4)return concluirCombate(f,'Encerrado');
+  f.rodada++;rodadaCombate(f);return '';
+}
+function moverCombate(f,m){
+  f.atacou=true;const acertou=chance(m.acerto/100);
+  f.critico=false;
+  if(acertou){
+    f.critico=chance(m.crit/100);
+    const d=Math.round(rnd(m.min,m.max)*(f.critico?2.4:1));
+    f.inimigo=Math.max(0,f.inimigo-d);f.dano+=d;f.ultimo=m.nome+': '+d+' de dano'+(f.critico?' · CRÍTICO!':'.');
+    if(f.inimigo<=0)return concluirCombate(f,'Vitória');
+  }else f.ultimo=m.nome+': errou.';
+  return respostaCombate(f);
+}
+function rodadaCombate(f){
+  if(!P.vivo)return;
+  dialogoPrioritario('Confronto · rodada '+f.rodada+'/4',
+    f.nome+'\nSua energia: '+f.hp+' / 100   ·   Adversário: '+f.inimigo+' / 100\n'+f.ultimo+
+    '\nAs porcentagens e os danos são valores fictícios do jogo. Críticos podem causar consequências graves.',
+    [...MOV_COMBATE.map(statsMov).map(m=>[m.nome+' · '+m.acerto+'% acerto · '+m.min+'–'+m.max+' dano · '+m.crit+'% crítico',()=>moverCombate(f,m)]),
+      ['Defender-se',()=>{f.ultimo='Você escolheu se proteger.';return respostaCombate(f,true)}],
+      ['Encerrar e se afastar',()=>concluirCombate(f,'Encerrado')]]);
+}
+function eventoConfronto(){
+  if(P.age<18||estaPreso())return false;
+  const rivais=listaRelacoes().filter(x=>alvoCombate(x.p,x.grupo));
+  if(!rivais.length||!chance(.22))return false;
+  const n=pick(rivais).p;
+  ask('Discussão com '+n.n,'Uma discussão antiga voltou à tona e '+n.n+' tentou provocar você. Como reage?',[
+    ['Afastar-se',()=>{S('fel',1);return 'Você evitou que a situação piorasse.'}],
+    ['Procurar ajuda',()=>{efeitoRel(n,'Buscou mediação',-2,-1,1);return 'Você pediu ajuda para encerrar a discussão.'}],
+    ['Tentar conversar',()=>{if(chance(.6)){n.conflito=false;efeitoRel(n,'Reconciliação',8,5,2);return ['Vocês se entenderam.',G]}return 'A discussão não foi resolvida.'}],
+    ['Reagir fisicamente',()=>iniciarCombate(n,true)]
+  ]);return true;
+}
+function tentarConfronto(n){
+  dialogoPrioritario('Confrontar '+n.n,'Começar uma agressão pode destruir vínculos, causar ferimentos ou prisão no jogo.',[
+    ['Voltar e evitar a briga',()=>'Você se afastou.'],
+    ['Iniciar confronto',()=>iniciarCombate(n,false)]
+  ]);return '';
+}
+const SIMBOLOS_PRISAO=['●','▲','■','◆'];
+function iniciarFuga(){
+  if(!estaPreso())return '';
+  const puzzle={tipo:pick(['sequencia','diferente']),etapa:1,pontos:0};
+  P.prisao.tentativas++;puzzleFuga(puzzle);return '';
+}
+function puzzleFuga(p){
+  if(!estaPreso())return '';
+  const a=pick(SIMBOLOS_PRISAO),b=pick(SIMBOLOS_PRISAO.filter(x=>x!==a));
+  let enunciado,correto;
+  if(p.tipo==='sequencia'){enunciado=a+'  '+b+'  '+a+'  '+b+'  ?';correto=a}
+  else{const lista=[a,a,a,a];lista[rnd(0,3)]=b;enunciado=lista.join('  ');correto=b}
+  dialogoPrioritario('Fuga fictícia · desafio '+p.etapa+'/3',
+    (p.tipo==='sequencia'?'Complete a sequência:':'Qual símbolo é diferente?')+'\n\n'+enunciado+'\n\n'+p.pontos+' acerto(s). Acerte os três desafios abstratos para concluir o minijogo.',
+    [...SIMBOLOS_PRISAO.map(x=>[x,()=>{
+      if(x===correto)p.pontos++;
+      if(p.etapa<3){p.etapa++;puzzleFuga(p);return ''}
+      if(p.pontos===3){
+        P.prisao.foragido=true;P.prisao.fugas++;memoriaPenal('Fuga','Desafio de símbolos concluído');S('fel',8);
+        return ['Você escapou na simulação. A pena permanece pendente e existe risco de recaptura.',G];
+      }
+      P.prisao.restantes++;P.prisao.disciplina=cl(P.prisao.disciplina-15);memoriaPenal('Tentativa frustrada','Desafio de símbolos');
+      return ['O minijogo falhou. A pena fictícia aumentou em um ano.',B];
+    }]),['Desistir',()=>{memoriaPenal('Desistência','Minijogo abandonado');return 'Você desistiu do desafio.'}]]);
+}
+function contatoPrisao(){
+  const alvos=[...P.pais,...P.familia,...P.fil,...(P.par?[P.par]:[]),...P.amigos].filter(n=>n.vivo&&n.disponivel);
+  if(!alvos.length)return 'Hoje não houve visitas.';
+  ask('Visita','Quem você quer receber?',alvos.slice(0,12).map(n=>[n.n,()=>{efeitoRel(n,'Visita à prisão',6,4,5);return ['Você colocou a conversa em dia com '+n.n+'.',G]}]));
+  return '';
+}
+function acoesPrisao(){
+  const pr=P.prisao;
+  const item=(grp,k,t,sub,fn,ok=true)=>({grp,k:'prisao:'+k,t,sub,fn,ok});
+  return [
+    item('Rotina interna','estudo','Estudar na biblioteca','Inteligência e disciplina',()=>{S('int',4);pr.disciplina=cl(pr.disciplina+7);return ['Você terminou mais um livro.',G]}),
+    item('Rotina interna','exercicio','Exercitar-se','Saúde e condicionamento',()=>{S('sau',4);P.condicionamento=ganho(P.condicionamento,3);return 'Você cuidou do condicionamento.'}),
+    item('Rotina interna','trabalho','Trabalho interno','Remuneração simulada e disciplina',()=>{M(120,'Trabalho interno');pr.disciplina=cl(pr.disciplina+8);S('fel',2);return ['Você completou uma tarefa interna.',G]}),
+    item('Rotina interna','saude','Visitar a enfermaria','Acompanhamento da saúde',()=>{S('sau',6);return 'Você recebeu atendimento.'}),
+    item('Convivência','visita','Receber visita','Manter vínculos familiares',contatoPrisao),
+    item('Convivência','conviver','Conversar no pátio','Convivência e felicidade',()=>{pr.convivencia=cl(pr.convivencia+7);S('fel',3);return 'Você conheceu outras histórias.'}),
+    item('Situação penal','revisao','Solicitar revisão da pena','Regra fictícia · exige disciplina 75%',()=>{
+      if(pr.disciplina<75)return '';
+      if(chance(.45)){pr.restantes--;memoriaPenal('Revisão','Redução simulada de um ano');if(!pr.restantes)libertarPrisao('Revisão da pena');return ['A revisão foi aprovada.',G]}
+      return 'O pedido não foi aceito nesta tentativa.';
+    },pr.disciplina>=75),
+    item('Situação penal','fuga','Minijogo de fuga','Desafios de símbolos · risco de pena adicional',iniciarFuga)
+  ];
+}
+function eventoPrisao(){
+  const pr=P.prisao;
+  const d=(v)=>{pr.disciplina=cl(pr.disciplina+v)};
+  const c=(v)=>{pr.convivencia=cl(pr.convivencia+v)};
+  const eventos=[
+    ['Noite de tensão','Houve um incidente violento durante a noite e algumas pessoas ficaram feridas. Como você reage?',[
+      ['Pedir atendimento',()=>{S('sau',3);return 'Você recebeu apoio da enfermaria.'}],
+      ['Pedir ajuda à equipe',()=>{d(5);S('fel',1);return 'Você relatou o ocorrido.'}],
+      ['Apoiar quem precisa',()=>{c(8);S('fel',2);return 'O grupo agradeceu sua preocupação.'}],
+      ['Afastar-se da confusão',()=>{S('fel',-2);return 'A noite foi difícil, mas você evitou conflito.'}]]],
+    ['O sumiço do sabonete','Seu sabonete desapareceu. A convivência está ficando tensa.',[
+      ['Conversar sobre isso',()=>{c(5);return 'O assunto foi resolvido na conversa.'}],
+      ['Pedir reposição',()=>{d(3);return 'Você solicitou outro item.'}],
+      ['Deixar passar',()=>{S('fel',-2);return 'Você resolveu não transformar isso em briga.'}]]],
+    ['Discussão no pátio','Outro adulto da unidade começou a provocar você.',[
+      ['Pedir apoio',()=>{d(5);return 'A situação foi mediada.'}],
+      ['Sair de perto',()=>{S('fel',1);return 'Você evitou a confusão.'}],
+      ['Responder à provocação',()=>{c(-4);return 'A convivência piorou.'}],
+      ['Reagir fisicamente',()=>iniciarCombate(null,true,true)]]],
+    ['Carta de casa','Chegou uma carta falando de saudade e dos acontecimentos da família.',[
+      ['Responder com carinho',()=>{const n=pick([...P.pais,...P.familia,...P.fil,...(P.par?[P.par]:[])].filter(x=>x.vivo));if(n)efeitoRel(n,'Carta da prisão',5,4,4);else S('fel',4);return ['A carta trouxe um pouco de conforto.',G]}],
+      ['Guardar a carta',()=>{S('fel',2);return 'Você guardou a carta como lembrança.'}],
+      ['Pedir uma visita',contatoPrisao]]],
+    ['Aula de alfabetização e formação','Foi oferecida uma atividade de leitura e formação na unidade.',[
+      ['Participar da aula',()=>{S('int',5);d(5);return ['Você aprendeu coisas novas.',G]}],
+      ['Ajudar alguém nas tarefas',()=>{c(7);d(3);return 'Você ajudou um colega a estudar.'}],
+      ['Preferir descansar',()=>{S('fel',1);return 'Você passou a tarde descansando.'}]]],
+    ['Dia de visita cancelado','A visita foi adiada e a frustração tomou conta da rotina.',[
+      ['Tentar escrever uma carta',()=>{S('fel',2);return 'Escrever ajudou a aliviar a saudade.'}],
+      ['Solicitar outra data',()=>{d(3);return 'Você solicitou um novo horário.'}],
+      ['Ficar quieto',()=>{S('fel',-4);return ['Você sentiu a falta de casa.',B]}]]],
+    ['Campeonato interno','A unidade organizou uma disputa de jogos de tabuleiro.',[
+      ['Participar',()=>{S('fel',5);c(5);return ['Você se divertiu durante o campeonato.',G]}],
+      ['Torcer pelos participantes',()=>{c(3);return 'Você acompanhou as partidas.'}],
+      ['Estudar em vez de jogar',()=>{S('int',3);return 'Você aproveitou o tempo para ler.'}]]],
+    ['Oportunidade de trabalho','Abriu uma vaga para uma atividade de manutenção interna.',[
+      ['Aceitar a vaga',()=>{M(160,'Trabalho interno');d(7);return ['Você recebeu uma remuneração simulada.',G]}],
+      ['Oferecer ajuda em outra tarefa',()=>{c(4);d(3);return 'Seu esforço foi reconhecido.'}],
+      ['Recusar',()=> 'Você preferiu manter a rotina atual.']]]
+  ];
+  const escolhas=eventos.filter(e=>e[0]!==pr.ultimoEvento);
+  const [titulo,descricao,opcoes]=pick(escolhas.length?escolhas:eventos);pr.ultimoEvento=titulo;
+  ask('Prisão · '+titulo,descricao,opcoes);return 1;
+}
+function anoPrisao(){
+  if(!estaPreso())return 0;
+  const pr=P.prisao;
+  pr.restantes--;pr.cumpridos++;S('fel',-3);
+  if(pr.restantes===0){libertarPrisao('Pena fictícia cumprida');return 1}
+  log('Mais um ano na prisão. Restam '+pr.restantes+' ano(s).');
+  log(pick(['O pátio amanheceu cheio de conversas.','A rotina da unidade passou entre filas, leituras e saudade.','Você lembrou de como era a vida do lado de fora.']));
+  return eventoPrisao();
+}
+function checarRecaptura(){
+  if(!P.prisao.foragido)return false;
+  if(chance(.65)){
+    recolherPrisao(1,'Recaptura na simulação');return true;
+  }
+  log('Sua pena ainda está pendente na simulação.',B);return false;
+}
+
 const EV=[
  {a:[1,7],w:2,once:'pet',t:()=>'Apareceu um vira-lata caramelo no portão e sua família adotou.',c:[['Chamar de Caramelo',()=>{P.flags.pet='Caramelo';S('fel',8);return['Caramelo virou o xodó da casa.',G]}],['Chamar de Paçoca',()=>{P.flags.pet='Paçoca';S('fel',8);return['Paçoca dorme no seu pé toda noite.',G]}]]},
  {a:[3,12],w:2,fx:()=>{S('sau',-4);return['Você caiu da bicicleta e ralou o joelho. Ardeu, mas passou.',B]}},
@@ -1108,8 +1346,10 @@ function eventoLegado(temas){
 }
 function pickEvents(){
   if(!P.vivo)return 0;
+  if(estaPreso())return eventoPrisao();
   const temas=new Set(),total=P.age<4?2+(chance(.4)?1:0):P.age<13?3+(chance(.45)?1:0):3+(chance(.7)?1:0)+(chance(.3)?1:0);
   let feitos=0,interativos=0;
+  if(eventoConfronto()){feitos++;interativos++;temas.add('confronto')}
   const local=escolherNordeste();
   if(local&&enfileirarNordeste(local)){feitos++;interativos++;temas.add(local.tema)}
   if(relatoVida(temas))feitos++;
@@ -1182,6 +1422,7 @@ function ageUp(){
   if(!P?.vivo||Q.length||P.episodio)return;
   open=false;
   closeSheet();
+  const presoNoAno=estaPreso();
   const anterior=year(),tempoAnterior=P.tempo,idadeAnterior=P.age,antes={...P.s,cond:P.condicionamento,desempenho:P.desempenho,...P.habilidades},caixaAntes=P.caixaCent;
   fecharEmprego(366);
   const salarioCent=remuneracaoCent();
@@ -1218,19 +1459,22 @@ function ageUp(){
   if(P.s.apa>30&&P.age>40)S('apa',-rnd(0,1));
   if(year()%4===2&&P.age>=4){if(chance(.2)){const t=TITULOS[Math.min(P.copas,4)];P.copas++;S('fel',10);log(`Copa do Mundo de ${year()}: o Brasil é ${t}campeão! Feriado nacional na prática.`,G)}else{S('fel',-3);log(`Copa do Mundo de ${year()}: a seleção caiu nas ${pick(['oitavas','quartas','semifinais'])}. Luto nacional por uma semana.`)}}
   if(P.age>=65&&P.job&&!P.apos&&P.wy>=15)ask('Aposentadoria',`Você tem ${P.age} anos e ${P.wy} anos de contribuição. Pode se aposentar pelo INSS.`,[['Me aposentar',()=>{P.apos=Math.round(Math.min(Math.max(P.job.sal*.8,1518),8157));sairEmprego('Aposentadoria');S('fel',10);return[`Aposentadoria aprovada: ${R$(P.apos)} por mês.`,G]}],['Continuar trabalhando',()=>'Ainda tem lenha para queimar.']]);
-  processarEleicao();
-  pickEvents();
+  if(presoNoAno)anoPrisao();
+  else if(checarRecaptura())eventoPrisao();
+  else{processarEleicao();pickEvents()}
+
   if(P.s.sau<=0)return die('problemas de saúde');
   if(P.age>=68&&chance((P.age-66)*.014))return die('causas naturais');
-  if(P.age>=16&&P.age<=70&&chance(.002))return die('um acidente de trânsito');
+  if(!presoNoAno&&!estaPreso()&&P.age>=16&&P.age<=70&&chance(.002))return die('um acidente de trânsito');
   if(P.job&&!ofertaPromocao())oferecerPromocao();
-  if(EPISODIOS[P.age]){
+  if(!presoNoAno&&!estaPreso()&&EPISODIOS[P.age]){
     P.episodio=P.age;
     log(EPISODIOS[P.age].texto);
   }
 }
 function income(){return reais(remuneracaoCent())+(P.apos?P.apos*13:0)}
 function custoVida(inc,idade){
+  if(estaPreso())return 0;
   if(idade<18)return 0;
   if(P.casaP)return Math.round(inc*.2);
   if(!inc&&!P.biz)return 6000+(P.bens.casa?0:R().alug*6);
@@ -1372,12 +1616,14 @@ function visual(){
   ask('Visual novo','Gostou?',[['Ficou ótimo',()=>{S('apa',rnd(2,5));S('fel',3);return[P.g==='M'?'Saiu da barbearia se achando. E com razão.':'Saiu do salão se achando. E com razão.',G]}]]);
 }
 function ACTS(){
+  if(estaPreso())return acoesPrisao();
   const a=P.age,r=R(),L=[];
   const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok,fn});
   add('Corpo e mente','est','Estudar um tema','Inteligência e habilidade · 1 ponto',a>=5,()=>{estudar();return ''});
   add('Corpo e mente','acad','Academia',a>=18?'R$ 1.200 · saúde e aparência':'Saúde e aparência',a>=14&&(a<18||P.m>=1200),()=>{if(a>=18)M(-1200);S('sau',rnd(3,6));S('apa',rnd(1,3));P.condicionamento=ganho(P.condicionamento,3);return'Você saiu do treino com as pernas bambas.'});
   add('Corpo e mente','vis',P.g==='M'?'Ir à barbearia':'Ir ao salão',(a>=18?'R$ 80 · ':'')+'Mudar cabelo, cor'+(P.g==='M'&&a>=16?' e barba':''),a>=10&&(a<18||P.m>=80),()=>{if(a>=18)M(-80);visual();return''});
   add('Corpo e mente','pel','Bater uma pelada','Saúde e felicidade',a>=5&&a<75,()=>{S('sau',2);S('fel',4);P.condicionamento=ganho(P.condicionamento,3);if(chance(.08)){S('sau',-6);return['Torceu o tornozelo na pelada.',B]}return'Pelada no campinho, gol de canela.'});
+  if(a>=18)add('Esporte','combate-treino','Treino de combate esportivo','Treino simulado: '+P.combate.treino+'%',true,combateTreino);
   add('Corpo e mente','des','Descansar e maratonar séries','Felicidade',a>=6,()=>{S('fel',5);return'Um dia de sofá merecido.'});
   add('Saúde','sus','Consulta no SUS','Grátis · espera longa',true,()=>{const antes=P.s.sau;if(chance(.7))S('sau',rnd(2,7));return `Depois de ${rnd(2,6)} meses de espera, foi atendid${o_a()}. ${P.s.sau>antes?'O tratamento ajudou.':'Exames em análise; sem melhora imediata.'}`});
   const plano=P.cls>=2&&a<24||(P.job&&P.job.sal>=6000);
@@ -1427,6 +1673,7 @@ function cursoIntensivo(){
   ]);
 }
 function CARR(){
+  if(estaPreso())return [];
   const a=P.age,L=[];const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok,fn});
   add('Estudos','curso','Catálogo de cursos intensivos','2 pontos por curso · um por ano',true,()=>{cursoIntensivo();return ''});
   if(P.sch)add('Escola','fura','Estudar para o ENEM','Mais pontos na prova',a>=14,()=>{P.study+=2;S('int',2);habilidade('atendimento',2);S('fel',-2);return'Simulado todo sábado.'});
@@ -1608,7 +1855,7 @@ function familiaPlanejada(n,tipo){
   ]);
 }
 function acoesPessoa(n,grupo){
-  if(!n.vivo)return [];
+  if(!n.vivo||estaPreso())return [];
   const b=[
     [grupo==='amigos'?'Encontrar o amigo':'Passar tempo junto',()=>convivio(n),'conviver'],
     ['Conversar e desabafar',()=>respostaSocial(n,'Conversa',[5,6,3,0,`${n.n} ouviu você com atenção.`],[-1,-2,-1,0,'A conversa ficou meio atravessada.']),'conversa'],
@@ -1619,6 +1866,7 @@ function acoesPessoa(n,grupo){
       ['Perder a paciência',()=>{n.conflito=true;efeitoRel(n,'Discussão',-15,-12,-5,-6);return ['A discussão saiu do controle.',B]}]
     ]),'discussao',true]
   ];
+  if(alvoCombate(n,grupo))b.push(['Confrontar',()=>tentarConfronto(n),'combate']);
   if(n.conflito||n.rel<50)b.push(['Pedir desculpas',()=>respostaSocial(n,'Pedido de desculpas',[8,7,3,0,'O pedido foi ouvido.'],[-2,-2,-2,0,'Ainda precisa de tempo.']),'desculpa']);
   if((grupo==='fam'&&n.a>=18&&P.age<30)||(grupo==='fil'&&n.a>=18))b.push(['Pedir dinheiro',()=>{
     const v=grupo==='fil'?200:CLS[P.cls].ped;
@@ -1670,6 +1918,7 @@ function RELS(){
 }
 function listaRelacoes(r=RELS()){return [...r.fam,...r.par,...r.fil,...r.amigos,...r.colegas,...r.conhecidos,...r.ex,...r.afastados]}
 function PAT(){
+  if(estaPreso())return [];
   const L=[],a=P.age,ren=P.job?P.job.sal:0;
   const add=(k,t,sub,ok,fn,motivo='',grp='Comprar e morar')=>L.push({grp,k,t,sub,ok,fn,motivo});
   if(P.casaP&&a>=18)add('sai','Sair da casa dos pais',`Aluguel de ${R$(R().alug)} por mês`,true,()=>{P.casaP=0;S('fel',6);return'Seu primeiro canto. Miojo na janta.'});
@@ -1708,7 +1957,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(P.apos)return'Aposentad'+o_a();if(P.job)return P.job.n;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(estaPreso())return'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.apos)return'Aposentad'+o_a();if(P.job)return P.job.n;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -1837,7 +2086,10 @@ function renderSheet(reset=false){
   let h='';
   const list=L=>{let g='';for(const x of L){if(x.grp!==g){g=x.grp;h+=`<h5>${esc(g)}</h5>`}const livre=['emp','curso','est','promocao'].includes(x.k),motivo=!x.ok?(x.motivo||motivoAcao(x)):livre?'':bloqueioTempo(x.k),custo=custoTempo(x.k);h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc(x.t)}<small>${esc(motivo||[x.sub,livre?'':custo+(custo===1?' ponto':' pontos')].filter(Boolean).join(' · '))}</small></button>`}};
   const facts=rows=>`<div class="facts">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
-  if(sheet==='a')list(ACTS());
+  if(sheet==='a'){
+    if(estaPreso())h+=facts([['Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
+    list(ACTS());
+  }
   if(sheet==='c'){
     h+=facts([['Ocupação',occ()],['Salário',P.job?R$(P.job.sal)+'/mês':P.apos?R$(P.apos)+'/mês (INSS)':'—'],['Salário previsto na virada',R$(reais(remuneracaoCent()))],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Anos de contribuição',P.wy],['Desempenho',P.desempenho+'%'],...Object.entries(TRILHAS).map(([k,n])=>[n,P.habilidades[k]+'% · '+(P.experiencia[k]/365).toFixed(1)+' anos de experiência']),...(P.fac?[['Progresso acadêmico',P.fac.y+'/'+CURSOS[P.fac.c][2]+' anos · resultado '+P.fac.resultado+'%']]:[])]);
     list(CARR());
@@ -1850,7 +2102,11 @@ function renderSheet(reset=false){
     if(P.livro.length){h+='<h5>Livro-caixa (últimos lançamentos)</h5>'+facts(P.livro.slice(-10).reverse().map(x=>[esc(x.motivo)+' · '+x.ano+'/'+x.dia,R$(reais(x.valorCent))]))}
   }
   if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':P.par.noivo?'Noiv'+o_a()+' de ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],['Dinheiro',R$(P.m)],['Condicionamento',P.condicionamento+'%'],['Patrimônio líquido',R$(reais(patrimonio()))],...(P.migracao?[['Nota de migração',P.migracao]]:[]),...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
-  if(sheet==='r')h+=renderRelacoes();
+  if(sheet==='r')h+=estaPreso()?'<p class="relmuted">As visitas estão disponíveis nas atividades da prisão.</p>':renderRelacoes();
+  if(sheet==='f'&&P.age>=18){
+    h+='<h5>Histórico de confrontos</h5>'+facts([['Treino',P.combate.treino+'%'],['Confrontos',String(P.combate.total)],['Vitórias',String(P.combate.vitorias)],['Derrotas',String(P.combate.derrotas)],['Encerrados',String(P.combate.encerrados)],['Situação penal',estaPreso()?P.prisao.restantes+' ano(s) restantes':P.prisao.foragido?'Pena pendente (fuga)':'Em liberdade'],['Anos cumpridos',String(P.prisao.cumpridos)],['Fugas',String(P.prisao.fugas)]]);
+    if(P.prisao.historico.length)h+='<h5>Histórico penal</h5>'+facts(P.prisao.historico.slice(-8).reverse().map(e=>[e.ano+' · '+esc(e.tipo),e.detalhe]));
+  }
   if(sheet==='f'&&P.ultimoRelatorio){
     const r=P.ultimoRelatorio;
     h+='<h5>Último fechamento anual</h5>'+facts([['Ano',r.ano],['Salário',R$(reais(r.salarioCent))],['Receitas',R$(reais(r.receitaCent))],['Despesas',R$(reais(r.despesasCent))],['Caixa ao encerrar',R$(reais(r.caixaDepoisCent??P.caixaCent))],['Patrimônio líquido',R$(reais(r.patrimonioCent??patrimonio()))]]);
@@ -1859,6 +2115,7 @@ function renderSheet(reset=false){
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
+  if(estaPreso()&&!k.startsWith('prisao:')&&!['agenda','dia','rel-voltar'].includes(k))return false;
   if(k==='agenda'){
     ask('Planejar uma data',`Dia atual: ${P.tempo.dia}. Avance dentro deste ano sem aumentar a idade nem recuperar pontos anuais.`,[
       ...[7,30,100].map(n=>[`Avançar ${n} dias`,()=>{open=false;proximoDia(P.tempo.dia+n);return ''},P.tempo.dia+n>DIAS_ANO]),
@@ -1879,7 +2136,7 @@ function executarAcao(k){
   return true;
 }
 function executarRelacao(id,j){
-  if(!P?.vivo||open||P.episodio)return false;
+  if(!P?.vivo||open||P.episodio||estaPreso())return false;
   const r=RELS();
   const x=listaRelacoes(r).find(x=>String(x.i)===String(id)||x.p.id===id);
   if(!x?.b[j]||bloqueioRelacao(x,j))return false;
@@ -1909,6 +2166,8 @@ $('newb').onclick=()=>{if(open||!P)return;ask('Começar uma nova vida','A vida a
 function migrate(p){
   const legado=p.versao!==2;
   p.used??=[];
+  p.combate??={treino:0,total:0,vitorias:0,derrotas:0,encerrados:0,fatais:0};
+  p.prisao??={restantes:0,foragido:false,entradas:0,cumpridos:0,tentativas:0,fugas:0,disciplina:55,convivencia:50,historico:[]};
   p.seed??=(Math.random()*4294967296)>>>0||1;
   p.sequencia??=0;
   p.versao=2;
