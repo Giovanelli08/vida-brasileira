@@ -4,6 +4,19 @@ Simulador de vida focado no Brasil. Você escolhe região, estado, classe social
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.11 — Carreiras militares e de segurança
+
+Fica em **Carreira → Militar**, ao lado de Política e Crime.
+
+- **7 corporações, cada uma com carreira de praça e de oficial:** Polícia Militar, Polícia Civil (investigador ou delegado), Polícia Federal (agente ou delegado), Corpo de Bombeiros Militar, Marinha, Aeronáutica e Exército. São 90 postos reais, do recruta ao general, almirante ou diretor-geral.
+- **Ingresso por concurso:** idade, escolaridade, Direito para delegado, teste físico (TAF) e investigação social (quem tem passado na Justiça é cortado).
+- **Alistamento aos 18 anos:** obrigatório para homens e voluntário para mulheres. No fim do ano de serviço, dá para engajar ou dar baixa.
+- **Promoção:** interstício, mérito e disciplina. Os postos de general são raros.
+- **Medidores:** mérito, disciplina, condicionamento e integridade, além de medalhas, cursos, ocorrências, punições e ferimentos.
+- **Ações por corporação:** patrulha (PM), inquéritos (Civil e PF), operações, ocorrências dos bombeiros, missões das Forças Armadas (ONU, Antártica, selva e fronteira), estande de tiro, TAF, curso de elite que libera a unidade especial, transferência de unidade, palestra em escola, vídeos fardados e bico na folga.
+- **Mais de 20 eventos aleatórios:** escala no Natal, desfile de 7 de Setembro, envelope do tráfico, convite da milícia, corregedoria, colega violento, mala suspeita no aeroporto, operação contra deputado, refém, enchente, queimada, tempestade em alto-mar, seis meses embarcado, pane em voo, radar, guarda da madrugada, acampamento, transferência e comando de unidade.
+- **Saída:** reserva remunerada aos 30 anos de serviço ou por idade, exoneração, ou expulsão por indisciplina, corrupção ou condenação. Na mudança de estado, as corporações estaduais ficam para trás e as federais vão junto.
+
 ## Versão 0.10 — Vida do crime e mudança de estado
 
 Fica em **Carreira → Crime**. Tudo é ficção inspirada em pesquisas e reportagens sobre o crime organizado brasileiro, com facções inventadas. Só adultos (18+) entram no crime.
