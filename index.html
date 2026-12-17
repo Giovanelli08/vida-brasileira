@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.7</title>
+<title>Vida Brasileira — 0.7.1</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -209,13 +209,18 @@ button:disabled{opacity:.58}
 .post header{display:flex;justify-content:space-between;font-size:12px;font-weight:700}.post header small{color:var(--mu);font-weight:500}.post p{margin:6px 0;font-weight:600}
 .post footer{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mu)}.post footer b{color:#d63f86}
 @media(max-width:620px){.net-grid{grid-template-columns:1fr}}
+.result-pop{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:40;width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--ln);border-top:5px solid var(--g);border-radius:16px;padding:16px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.28);animation:popIn .18s ease-out;cursor:pointer}
+.result-pop[hidden]{display:none}.result-pop.bom{border-top-color:#2e9e5b}.result-pop.ruim{border-top-color:#d9534f}
+.result-pop p{margin:0 0 12px;font:500 15px/1.45 Inter,system-ui,sans-serif}
+.result-pop button{display:block;margin-left:auto;background:var(--g);color:#fff;border:0;border-radius:10px;padding:8px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+@keyframes popIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 .update-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--g);color:#fff;font:600 14px Inter,system-ui;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.7</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.7.1</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Região</h2><p>Cada região tem sua comida, sua música, suas festas e seus perrengues.</p><div class="cards" id="qreg"></div></div>
     <div class="q"><h2><b>2</b>Estado e cidade</h2><p>Capital ou interior.</p><select id="quf" aria-label="Estado e cidade"></select></div>
@@ -240,7 +245,7 @@ button:disabled{opacity:.58}
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.7</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.7.1</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -599,6 +604,20 @@ const o_a=()=>A('o','a');
 const R=()=>REG[P.reg];
 const year=()=>ANO0+P.age;
 function log(t,c){P.log[P.log.length-1].l.push([t,c||''])}
+function mostrarResultado(t,c){
+  if(!t||typeof document==='undefined'||!document.body)return;
+  let pop=document.getElementById('resultPop');
+  if(!pop){
+    pop=document.createElement('div');pop.id='resultPop';pop.className='result-pop';pop.setAttribute('role','status');
+    pop.innerHTML='<p></p><button type="button">Continuar</button>';
+    pop.onclick=()=>{pop.hidden=true};
+    document.body.append(pop);
+  }
+  const tom=String(c||'').replace(/^r ?/,'');
+  pop.classList.toggle('bom',tom===G);pop.classList.toggle('ruim',tom===B);
+  pop.querySelector('p').textContent=t;pop.hidden=false;
+  pop.querySelector('button').focus?.();
+}
 function newYear(){P.log.push({a:P.age,l:[]});if(P.log.length>200)P.log.shift()}
 
 // ---------- retrato ----------
@@ -720,7 +739,7 @@ function next(){
   open=true;if(P)render();$('game').inert=true;$('start').inert=true;const q=Q[0];$('mt').textContent=q.t;$('mx').textContent=q.x;$('mav').innerHTML=P?meAv('#ffe9a8'):'';
   const mc=$('mc');mc.className='ch'+(q.grid?' grid':'');mc.innerHTML='';
   q.ch.forEach(([l,fn,dis,ico])=>{const b=document.createElement('button');if(ico){b.innerHTML=ico;b.append(l)}else b.textContent=l;b.disabled=typeof dis==='function'?!!dis():!!dis;
-    b.onclick=()=>{if(Q[0]!==q||b.disabled||(typeof dis==='function'&&dis()))return;b.disabled=true;Q.shift();const r=fn&&fn();if(r){if(q.t.startsWith('Aos '))log(q.x);const[t,c]=Array.isArray(r)?r:[r];log(t,'r '+(c||''))}next()};mc.append(b)});
+    b.onclick=()=>{if(Q[0]!==q||b.disabled||(typeof dis==='function'&&dis()))return;b.disabled=true;Q.shift();const r=fn&&fn();if(r){if(q.t.startsWith('Aos '))log(q.x);const[t,c]=Array.isArray(r)?r:[r];log(t,'r '+(c||''));mostrarResultado(t,c)}next()};mc.append(b)});
   $('modal').hidden=false;mc.querySelector('button:not(:disabled)')?.focus();
 }
 
@@ -1956,7 +1975,29 @@ const ISTS={
   hepatiteB:{n:'Hepatite B',cura:false,some:.85,trans:.2,cam:.1,sint:.3,dano:1,peso:3,vacina:'vacinaHepB',trat:'acompanhamento pelo SUS'}
 };
 const CONTRACEPCAO={pilula:'Pílula (grátis no posto)',diu:'DIU de cobre (SUS)',laqueadura:'Laqueadura',vasectomia:'Vasectomia'};
-const NOITES=['A luz apagou e o resto fica entre vocês.','Foi uma noite daquelas. O vizinho bateu na parede duas vezes.','Teve risada, teve carinho e teve café da manhã.','A cama rangeu tanto que vocês caíram na gargalhada.','Noite boa. Muito boa. O resto é segredo.','O ventilador no máximo e o mundo lá fora esquecido.','Começou com uma série na TV. Ninguém sabe como a série terminou.'];
+const NOITES_PAR=[
+  'O beijo começou devagar, como quem testa a água do mar, e terminou em maré alta.',
+  'Vocês se conhecem de cor, mas hoje pareceu a primeira vez: cada toque redesenhou o mapa inteiro.',
+  'A roupa foi ficando pelo caminho até o quarto, feito trilha de migalhas. Ninguém voltou para recolher.',
+  'Foi lento como domingo à tarde e quente como janeiro no Rio.',
+  'Entre um suspiro e outro, o lençol virou bandeira branca. Os dois se renderam.',
+  'O relógio parou de existir. Só voltou a contar quando o sol bateu na janela.',
+  'Teve sussurro no ouvido, arrepio na nuca e um "de novo?" que ninguém teve coragem de negar.',
+  'O sofá não aguentou a espera. A cama ficou para o segundo tempo.',
+  'Vocês dançaram sem música, no escuro, até o corpo esquecer onde terminava um e começava o outro.'
+];
+const NOITES_CASUAL=[
+  'Mal fecharam a porta e o resto foi pura faísca. Fogo de palha? Talvez. Mas que fogo.',
+  'Dois desconhecidos, uma madrugada e uma química que nenhum professor do ensino médio conseguiria explicar.',
+  'O olhar já tinha dito tudo no bar. O resto da noite foi só tradução.',
+  'Foi intenso como bloco de Carnaval: começou animado, ficou suado e terminou com todo mundo sem voz.',
+  'A playlist acabou e ninguém percebeu. Já tinha outra trilha sonora tocando no quarto.',
+  'Começou com um "só mais um drink" e terminou com o lençol pedindo trégua.',
+  'Foi daquelas noites que viram segredo guardado a sete chaves e sorriso bobo no ônibus do dia seguinte.',
+  'As mãos tinham pressa, as bocas tinham sede, e a noite teve que se virar para acompanhar.'
+];
+const CENA_LUGAR={casa:' A cama, velha conhecida, rangeu em protesto a noite toda.',deles:' Lençol diferente, cheiro diferente, a mesma vontade.',motel:' O espelho no teto viu coisas que vai levar para o túmulo.',carro:' Os vidros embaçaram como em filme antigo.',praia:' As ondas fizeram a trilha sonora, e a lua, de testemunha, fingiu que não viu nada.',pousada:' O café da manhã esfriou na bandeja. Ninguém tinha pressa de levantar.'};
+const CONVITES=['{n} mordeu o lábio e respondeu só com o olhar.','{n} chegou mais perto e disse baixinho: "achei que você nunca ia pedir".','{n} sorriu de canto, daquele jeito que dispensa resposta.','O ar ficou mais quente de repente. {n} pegou a sua mão.'];
 const BIOS=['Sagitariana, amo um pagode e açaí sem granola','Procuro alguém para dividir a pizza de domingo','Não dou match em quem odeia pão de queijo','Corinthiano, mas sou gente boa','Viciada em praia e em podcast de crime','Faço um churrasco que vale o date','Se não gostar de forró, nem arrasta','Tenho um gato chamado Bolacha (ou Biscoito, depende)','Academia às 6h, boteco às 18h','Sou do interior, mas me viro na capital'];
 const LUGARES_PAQUERA=['um barzinho com samba ao vivo','um forró pé de serra','uma balada','um pagode','um show na praça','a festa de aniversário de um amigo'];
 function novoIntimo(seed=1){return {camisinhas:0,parceiros:0,noites:0,ists:[],diagnosticos:[],ultimaTestagem:null,prep:false,contracepcao:null,vacinaHPV:seed%10<8,vacinaHepB:seed%10<9,traicoes:[],gestacoes:[],pensoes:[],eventos:{},golpes:0}}
@@ -1998,7 +2039,7 @@ function aplicarRiscos(n,riscos){
     if(r.tipo==='grav')gravidez(n);
   }
 }
-function textoNoite(n){return pick(NOITES)+(n===P.par?'':pick([' De manhã, cada um pegou o seu carro de aplicativo.',' Saíram combinando um "a gente se fala".',' Rolou até um café na padaria depois.','']))}
+function textoNoite(n,lugar){const fora=lugar&&!['casa','deles','pousada','motel'].includes(lugar.k);const pool=(n===P.par?NOITES_PAR:NOITES_CASUAL).filter(t=>!fora||!/sofá|quarto|cama|lençol|porta/i.test(t));return pick(pool)+(CENA_LUGAR[lugar?.k]||'')+(n===P.par?'':pick([' De manhã, cada um pegou o seu carro de aplicativo, ainda com o perfume do outro na roupa.',' Saíram combinando um "a gente se fala" que soou mais como promessa.',' Teve até café na padaria depois, com troca de olhares cúmplices.','']))}
 // Encontro de fato: escolha de proteção, efeitos e consequências.
 const moraComPais=()=>P.age<=27&&!P.bens.casa&&P.pais.some(p=>p.vivo);
 const LUGARES_INTIMOS=[
@@ -2026,7 +2067,7 @@ function infoContracepcao(n){
 function momentoIntimo(n,titulo,depois,lugarFixo){
   const escolherProtecao=lugar=>ask(titulo+' · '+lugar.n.toLowerCase(),'Camisinha ou não? '+infoContracepcao(n),opcoesProtecao(n,depois,lugar));
   if(lugarFixo)return escolherProtecao(lugarFixo);
-  ask(titulo,`Onde vai ser? ${n.n} está esperando a sua decisão.`,[
+  ask(titulo,pick(CONVITES).replace('{n}',n.n.split(' ')[0])+' Onde vai ser?',[
     ...LUGARES_INTIMOS.filter(l=>!(l.k==='pousada'&&n!==P.par)).map(l=>[l.n+' · '+l.d(),()=>{
       if(l.preco){if(!temSaldo(l.preco))return '';M(-l.preco,l.n)}
       escolherProtecao(l);return '';
@@ -2068,12 +2109,12 @@ function consumar(n,protegido,depois,lugar){
     ]);
   }else aplicarRiscos(n,riscos);
   if(depois)depois();
-  return [(imprevisto?imprevisto[0]+' ':'')+textoNoite(n)+(protegido&&!estourou?' Com camisinha, como manda o figurino.':' Sem camisinha: foi intenso, mas agora é torcer para não ter consequências.'),G];
+  return [(imprevisto?imprevisto[0]+' ':'')+textoNoite(n,lugar)+(protegido&&!estourou?' Com camisinha, como manda o figurino.':' Sem camisinha: foi intenso, mas agora é torcer para não ter consequências.'),G];
 }
 function tentarCama(n){
   const titulo=n.colorida?'Chamar para uma noite juntos':'Tentar levar para a cama';
   return confirmarRel(n,'cama',titulo,`Você quer chamar ${n.n} para algo a mais? A resposta pode ser não, e não é não.`,[
-    ['Chamar com jeitinho',()=>{
+    ['Chegar mais perto e fazer o convite no ouvido',()=>{
       const p=cl(20+n.romance*.5+(n.rel-50)*.3+(P.s.apa-50)*.25+(n.colorida?35:0),5,92)/100;
       if(!chance(p)){
         efeitoRel(n,'Investida recusada',-6,-4,-3,-6);
@@ -2090,7 +2131,7 @@ function fazerAmor(n){
       if(n.romance<30&&chance(.6)){efeitoRel(n,'Sem clima',-2,0,-2,-2);return [pick(['"Hoje não, tô morta de cansaço."','"Amanhã eu acordo às cinco..."','A conversa sobre as contas do mês esfriou o clima.']),B]}
       momentoIntimo(n,'Noite a dois');return '';
     }],
-    ['Só chamego e conversa no escuro',()=>{efeitoRel(n,'Chamego',3,3,3,5);return 'Ficaram de conchinha falando da vida até pegar no sono.'}]
+    ['Só chamego e conversa no escuro',()=>{efeitoRel(n,'Chamego',3,3,3,5);return 'Ficaram de conchinha, pele com pele, trocando segredos até o sono vencer. Falaram da vida até pegar no sono.'}]
   ]);
 }
 function motelRel(n){
@@ -2715,7 +2756,7 @@ function act(k,fn){
   if(!P?.vivo||open||P.episodio)return;
   if(!['emp','curso','est','amigo','promocao','amor'].includes(k)&&!gastarTempo(k))return;
   const r=fn();
-  if(r){const[t,c]=Array.isArray(r)?r:[r];log(t,c)}
+  if(r){const[t,c]=Array.isArray(r)?r:[r];log(t,c);mostrarResultado(t,c)}
   if(P.job&&['conc','fura'].includes(k))P.desempenho=cl(P.desempenho+2);
   render();save();
 }
@@ -2996,7 +3037,7 @@ function acoesPessoa(n,grupo){
   if(grupo==='amigos'&&n.melhorAmigo)b.push(['Pedir conselho',()=>respostaSocial(n,'Conselho',[4,6,5,0,'O conselho ajudou você a enxergar a situação de outro jeito.'],[-2,-1,0,0,'O conselho não fez muito sentido para você.']),'conselho']);
   if(grupo==='fil'&&n.a<18&&P.age>=18)b.push(['Acompanhar os estudos',()=>{efeitoRel(n,'Atenção aos estudos',6,5,4);return `Você ajudou ${n.n} com a rotina escolar.`},'orientar']);
   if(['colegas','conhecidos','amigos','ex'].includes(grupo)&&idadeRomantica(n)&&!P.par){
-    b.push(['Flertar',()=>respostaSocial(n,'Flertou',[5,3,3,14,'A conversa ganhou um clima especial.'],[-3,-2,-2,-5,'O clima não estava para romance.']),'flerte']);
+    b.push(['Flertar',()=>respostaSocial(n,'Flertou',[5,3,3,14,pick(['A conversa ganhou um clima que deixou o ar mais quente.','Teve troca de olhares demorada e um sorriso que dizia muito.','O elogio fez a outra pessoa morder o lábio. Clima no ar.'])],[-3,-2,-2,-5,'O clima não estava para romance.']),'flerte']);
     b.push([grupo==='ex'?'Tentar reatar':'Pedir em namoro',()=>comecarNamoro(n),'namoro']);
   }
   if(['amigos','colegas','conhecidos','ex'].includes(grupo)&&adultos(n)){
@@ -3280,7 +3321,7 @@ $('acts').addEventListener('click',e=>{
 document.querySelectorAll('.db[data-s]').forEach(b=>b.onclick=()=>{if(!P||open)return;b.dataset.s==='d'?closeSheet():openSheet(b.dataset.s)});
 $('av').onclick=()=>openSheet('f');
 $('age').onclick=confirmarAno;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!open)closeSheet();if(e.key===' '&&!open&&P&&!$('game').hidden&&e.target===document.body){e.preventDefault();if(!e.repeat)confirmarAno()}});
+addEventListener('keydown',e=>{const pop=$('resultPop');if(e.key==='Escape'&&pop&&!pop.hidden){pop.hidden=true;return}if(e.key==='Escape'&&sheet&&!open)closeSheet();if(e.key===' '&&!open&&P&&!$('game').hidden&&e.target===document.body){e.preventDefault();if(!e.repeat)confirmarAno()}});
 
 // ---------- salvar ----------
 function save(){try{if(P)localStorage.setItem('vida-br',JSON.stringify(P))}catch(e){}}

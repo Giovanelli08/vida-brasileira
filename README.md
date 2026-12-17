@@ -4,6 +4,11 @@ Simulador de vida focado no Brasil. Você escolhe região, estado, classe social
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.7.1
+
+- O resultado de cada ação e de cada escolha agora aparece num pop-up na tela, além de ficar no diário. Clique nele ou aperte Esc para fechar.
+- Cenas íntimas reescritas com mais calor, por metáfora e sem linguagem explícita, e com frases que combinam com o lugar escolhido.
+
 ## Versão 0.7 — Update do SEXO e Justiça
 
 Tudo aqui é só entre adultos (personagem e outra pessoa com 18 anos ou mais) e sem conteúdo explícito: as cenas cortam para o dia seguinte.
