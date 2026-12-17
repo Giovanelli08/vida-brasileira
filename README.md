@@ -4,6 +4,21 @@ Simulador de vida focado no Brasil. Você escolhe região, estado, classe social
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.7 — Update do SEXO e Justiça
+
+Tudo aqui é só entre adultos (personagem e outra pessoa com 18 anos ou mais) e sem conteúdo explícito: as cenas cortam para o dia seguinte.
+
+- **Vida íntima:** "Fazer amor" e "Ir ao motel" com quem você namora; "Tentar levar para a cama" com amizades, colegas, conhecidos e ex. A resposta pode ser não, e o jogo respeita. Quem topa vira **contatinho** (amizade colorida).
+- **Na hora H:** primeiro você escolhe o lugar (sua casa, casa da outra pessoa, motel, carro, praia ou pousada, cada um com seus imprevistos) e depois a proteção. O jogo informa se a outra pessoa toma anticoncepcional. Sem camisinha dá mais felicidade, mas com risco de IST e gravidez; com camisinha a felicidade é menor e o risco, bem menor. Às vezes a camisinha estoura: aí entram a PEP e a pílula do dia seguinte.
+- **Vida casual:** app de paquera fictício (Chamego), saída para paquerar em barzinho, forró ou balada, e o golpe do amor.
+- **Saúde sexual:** camisinhas grátis no posto ou compradas na farmácia, testagem rápida, PrEP, vacina de HPV, pílula, DIU, laqueadura e vasectomia. ISTs com transmissão, sintomas e tratamento pelo SUS: clamídia, gonorreia, sífilis (benzetacil), herpes, HPV, HIV (indetectável com tratamento) e hepatite B.
+- **Consequências:** gravidez com decisões (assumir, exame de DNA, entrega voluntária para adoção), pensão alimentícia paga ou recebida, traição descoberta por prints e desconfiança do par.
+- **Cultura brasileira:** 9 acontecimentos (bloquinho de Carnaval com camisinha da campanha, "oi sumido", a mãe que achou camisinha na gaveta, Dezembro Vermelho, sextorsão, amizade colorida, paredes finas, rotina do casal, festa da firma).
+- **Combate com qualquer adulto:** o botão "Confrontar" aparece para qualquer pessoa adulta, inclusive da família. Nunca para crianças.
+- **Processos:** quem apanha pode processar. Você escolhe entre advogado, advogado renomado, Defensoria Pública (só para quem ganha até 3 salários mínimos ou não pode pagar advogado), acordo com a vítima ou ignorar. A audiência acontece no ano seguinte. A indenização cresce com a gravidade (lesão leve, média ou grave) e com a reincidência; o que não puder ser pago vira dívida. Lesão grave pode levar à prisão. Agredir o par aciona a Lei Maria da Penha. Se alguém te bater, você também pode processar.
+
+Regras jurídicas e médicas são simplificadas para o jogo e não substituem orientação profissional.
+
 ## Versão 0.6 — Sudeste e fama
 
 - **Rework do Sudeste:** 45 acontecimentos novos, com conteúdo próprio de São Paulo, Rio de Janeiro, Minas Gerais e Espírito Santo, mais cenas comuns à região. Cada ficha tem três escolhas (positiva, negativa e neutra), com filtros de idade, capital ou interior, estudo e trabalho. Usa a mesma estrutura do catálogo do Nordeste (`EVENTOS_SUDESTE`).

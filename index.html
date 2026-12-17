@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.6</title>
+<title>Vida Brasileira — 0.7</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -215,7 +215,7 @@ button:disabled{opacity:.58}
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.6</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.7</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Região</h2><p>Cada região tem sua comida, sua música, suas festas e seus perrengues.</p><div class="cards" id="qreg"></div></div>
     <div class="q"><h2><b>2</b>Estado e cidade</h2><p>Capital ou interior.</p><select id="quf" aria-label="Estado e cidade"></select></div>
@@ -240,7 +240,7 @@ button:disabled{opacity:.58}
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.6</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.7</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -759,7 +759,8 @@ function dialogoPrioritario(t,x,ch){
 function adultoEmConflito(n){
   return P.age>=18&&n?.a>=18&&n.vivo&&n.disponivel&&(n.conflito||n.rel<40);
 }
-function alvoCombate(n,grupo){return ['amigos','colegas','conhecidos','afastados'].includes(grupo)&&adultoEmConflito(n)}
+function alvoAdulto(n){return P.age>=18&&n?.a>=18&&n.vivo&&n.disponivel}
+function alvoCombate(n,grupo){return alvoAdulto(n)}
 function statsMov(m){
   const ajuste=Math.round((P.condicionamento-50)/5+P.combate.treino/5);
   return {...m,acerto:cl(m.acerto+ajuste,12,95)};
@@ -770,7 +771,7 @@ function combateTreino(){
 }
 function iniciarCombate(n=null,provocado=false,interno=false){
   if(!P.vivo||P.age<18||(!interno&&estaPreso())||(interno&&!estaPreso()))return '';
-  if(n&&!adultoEmConflito(n))return '';
+  if(n&&!alvoAdulto(n))return '';
   const f={n,nome:n?n.n:'Outro adulto na unidade',interno,provocado,
     rodada:1,hp:cl(P.s.sau,1,100),inimigo:n?cl(n.saude,1,100):rnd(65,95),
     dano:0,recebido:0,atacou:false,critico:false,ultimo:'O confronto começou.'};
@@ -800,8 +801,8 @@ function concluirCombate(f,tipo){
     P.prisao.disciplina=cl(P.prisao.disciplina-18);
     if(chance(.45)){P.prisao.restantes++;memoriaPenal('Aumento da pena','Confronto interno');log('A pena fictícia aumentou em um ano.',B)}
   }
-  else if(f.atacou&&!f.provocado&&chance(.6))recolherPrisao(rnd(1,3),'Agressão');
-  else if(f.atacou&&f.provocado)log('O ocorrido foi registrado; você precisou prestar esclarecimentos.');
+  else if(f.atacou&&!f.interno&&n)processoAgressao(f);
+  else if(!f.atacou&&f.provocado&&!f.interno)processarAgressor(f);
   log('Confronto com '+f.nome+': '+tipo.toLowerCase()+'. Dano simulado causado '+f.dano+'; recebido '+f.recebido+'.',tipo==='Vitória'?G:tipo==='Derrota'?B:'');
   if(P.s.sau<=0){die('complicações após um confronto');return ''}
   return '';
@@ -849,10 +850,76 @@ function eventoConfronto(){
   ]);return true;
 }
 function tentarConfronto(n){
-  dialogoPrioritario('Confrontar '+n.n,'Começar uma agressão pode destruir vínculos, causar ferimentos ou prisão no jogo.',[
+  dialogoPrioritario('Confrontar '+n.n,'Bater em alguém pode destruir vínculos, causar ferimentos e virar processo na Justiça. Quanto mais grave a briga, mais cara a conta.',[
     ['Voltar e evitar a briga',()=>'Você se afastou.'],
     ['Iniciar confronto',()=>iniciarCombate(n,false)]
   ]);return '';
+}
+
+// ---------- 0.7: processos por agressão (regras ficcionais e simplificadas) ----------
+const GRAVIDADES=[
+  {n:'lesão leve',processa:.45,advogado:3000,acordo:2000,multa:3000,pena:'pagar cestas básicas e assinar um termo'},
+  {n:'lesão média',processa:.7,advogado:8000,acordo:6000,multa:12000,pena:'prestar serviços à comunidade por seis meses'},
+  {n:'lesão grave',processa:.9,advogado:20000,acordo:15000,multa:40000,pena:'cumprir pena de prisão'}
+];
+const LIMITE_DEFENSORIA=3*1518; // renda mensal de até 3 salários mínimos
+const novaJustica=()=>({processos:[],condenacoes:0,absolvicoes:0,acordos:0,pagoTotal:0});
+const rendaMensal=()=>Math.round(income()/13);
+function podeDefensoria(g){return rendaMensal()<=LIMITE_DEFENSORIA||!temSaldo(GRAVIDADES[g].advogado)}
+function precoMulta(g){return Math.round(GRAVIDADES[g].multa*(1+.6*P.justica.condenacoes))}
+function gravidadeConfronto(f,familia){
+  let g=f.dano>=45||f.critico?2:f.dano>=20?1:0;
+  if(familia)g=Math.min(2,g+1);
+  return g;
+}
+function processoAgressao(f){
+  const n=f.n;if(!n)return;
+  const familia=n===P.par||P.pais.includes(n)||P.familia.includes(n)||P.fil.includes(n);
+  const g=gravidadeConfronto(f,familia),gr=GRAVIDADES[g];
+  if(familia&&n===P.par){separarPar(n,'Agressão');log('A Justiça concedeu uma medida protetiva pela Lei Maria da Penha. Vocês estão separados.',B)}
+  else if(familia){n.conflito=true;log(`A família ficou do lado de ${n.n}. Ninguém fala com você nos próximos almoços.`,B)}
+  if(!chance(gr.processa*(f.provocado?.35:1)))return log(`${n.n} pensou em processar você, mas desistiu.`);
+  const proc={id:novoId('proc'),vitima:n.n,vitimaId:n.id,g,ano:year(),provocado:!!f.provocado,familia,defesa:null};
+  P.justica.processos.push(proc);
+  memoriaPenal('Processo aberto',`${n.n} · ${gr.n}`);
+  const motivoDef=podeDefensoria(g)?'':`Renda acima de ${R$(LIMITE_DEFENSORIA)} por mês: a Defensoria atende só quem não pode pagar`;
+  dialogoPrioritario('Oficial de Justiça na porta',`${n.n} processou você por agressão (${gr.n}). A audiência fica para o próximo ano. Como vai se defender?`,[
+    [`Contratar advogado (${R$(gr.advogado)})`,()=>{M(-gr.advogado,'Advogado');proc.defesa='advogado';return 'Advogado contratado. Agora é esperar a audiência.'},()=>!temSaldo(gr.advogado)],
+    [`Contratar advogado renomado (${R$(gr.advogado*3)})`,()=>{M(-gr.advogado*3,'Advogado renomado');proc.defesa='renomado';return ['Um dos advogados mais conhecidos da cidade pegou o seu caso.',G]},()=>!temSaldo(gr.advogado*3)],
+    ['Recorrer à Defensoria Pública (grátis)'+(motivoDef?' · indisponível':''),()=>{proc.defesa='defensoria';return 'A Defensoria Pública assumiu a sua defesa. A fila é grande, mas o trabalho é sério.'},()=>!!motivoDef],
+    [`Propor acordo e pagar ${R$(gr.acordo)} à vítima`,()=>{
+      if(chance(cl(.35+n.rel/200+(g===0?.25:0),.1,.85))){M(-gr.acordo,'Acordo judicial');P.justica.acordos++;P.justica.pagoTotal+=gr.acordo;proc.fim='acordo';memoriaPenal('Acordo',n.n);return ['A vítima aceitou o acordo. Processo encerrado.',G]}
+      proc.defesa='defensoria';return [`${n.n} recusou o acordo. Você vai precisar de defesa: a Defensoria foi nomeada.`,B];
+    },()=>!temSaldo(gr.acordo)],
+    ['Ignorar o processo',()=>{proc.defesa='nenhuma';return ['Ignorar a Justiça raramente dá certo.',B]}]
+  ]);
+}
+function anoJustica(){
+  const J=P.justica;if(!J)return;
+  for(const p of J.processos.filter(p=>!p.fim&&p.ano<year())){
+    const gr=GRAVIDADES[p.g];
+    const base={advogado:.45,renomado:.65,defensoria:.4,nenhuma:0}[p.defesa||'nenhuma'];
+    const ganha=chance(cl(base-p.g*.1+(p.provocado?.3:0)-Math.min(.3,J.condenacoes*.1),0,.9));
+    if(ganha){p.fim='absolvido';J.absolvicoes++;S('fel',6);memoriaPenal('Absolvição',p.vitima);log(`Audiência do processo de ${p.vitima}: você foi absolvid${o_a()}.`+(p.provocado?' A Justiça reconheceu a legítima defesa.':''),G);continue}
+    p.fim='condenado';J.condenacoes++;
+    const multa=precoMulta(p.g);J.pagoTotal+=multa;
+    const pago=Math.min(multa,Math.max(0,P.m));
+    if(pago>0)M(-pago,'Indenização judicial');
+    if(multa>pago)criarDivida('Indenização judicial',multa-pago,0,.01,{atrasada:true});
+    memoriaPenal('Condenação',`${p.vitima} · ${gr.n}`);S('fel',-8);
+    log(`Audiência do processo de ${p.vitima}: condenad${o_a()} por ${gr.n}. Indenização de ${R$(multa)}`+(multa>pago?` (${R$(multa-pago)} viraram dívida)`:'')+`. Além disso, vai ${gr.pena}.`+(J.condenacoes>1?' Por ser reincidente, a conta saiu mais cara.':''),B);
+    if(p.g===2)recolherPrisao(rnd(1,3)+(J.condenacoes>2?1:0),'Agressão com lesão grave');
+    else if(p.g===1)S('fel',-4);
+  }
+  J.processos=J.processos.filter(p=>!p.fim||year()-p.ano<=10);
+}
+function processarAgressor(f){
+  const n=f.n;if(!n||f.recebido<15)return;
+  dialogoPrioritario('Registrar ocorrência?',`${n.n} começou a briga e você saiu machucad${o_a()}. Quer processar?`,[
+    ['Processar com advogado (R$ 3.000)',()=>{M(-3000,'Advogado');if(chance(.65)){const v=rnd(4000,15000);M(v,'Indenização recebida');return [`Você ganhou o processo e recebeu ${R$(v)} de indenização.`,G]}return ['O juiz não viu provas suficientes.',B]},()=>!temSaldo(3000)],
+    ['Processar pela Defensoria Pública (grátis)',()=>{if(chance(.5)){const v=rnd(3000,10000);M(v,'Indenização recebida');return [`A Defensoria ganhou a causa: ${R$(v)} de indenização.`,G]}return ['O processo foi arquivado por falta de provas.',B]},()=>rendaMensal()>LIMITE_DEFENSORIA&&temSaldo(3000)],
+    ['Deixar pra lá',()=>'Você preferiu esquecer o assunto.']
+  ]);
 }
 const SIMBOLOS_PRISAO=['●','▲','■','◆'];
 function iniciarFuga(){
@@ -1877,6 +1944,409 @@ function executarSocial(k){
   return false;
 }
 
+
+// ---------- 0.7: Update do SEXO (vida íntima, só entre adultos, sem conteúdo explícito) ----------
+const ISTS={
+  clamidia:{n:'Clamídia',cura:true,trans:.35,cam:.08,sint:.3,dano:2,peso:30,trat:'antibiótico de graça no posto'},
+  gonorreia:{n:'Gonorreia',cura:true,trans:.35,cam:.08,sint:.6,dano:2,peso:18,trat:'antibiótico de graça no posto'},
+  sifilis:{n:'Sífilis',cura:true,trans:.3,cam:.15,sint:.45,dano:4,peso:15,trat:'penicilina benzatina, a famosa benzetacil, no posto'},
+  herpes:{n:'Herpes genital',cura:false,trans:.1,cam:.4,sint:.7,dano:0,peso:14,trat:'antiviral nas crises'},
+  hpv:{n:'HPV',cura:false,some:.5,trans:.3,cam:.4,sint:.2,dano:1,peso:24,vacina:'vacinaHPV',trat:'acompanhamento e preventivo em dia'},
+  hiv:{n:'HIV',cura:false,trans:.015,cam:.05,sint:.08,dano:0,peso:4,trat:'tratamento antirretroviral gratuito pelo SUS'},
+  hepatiteB:{n:'Hepatite B',cura:false,some:.85,trans:.2,cam:.1,sint:.3,dano:1,peso:3,vacina:'vacinaHepB',trat:'acompanhamento pelo SUS'}
+};
+const CONTRACEPCAO={pilula:'Pílula (grátis no posto)',diu:'DIU de cobre (SUS)',laqueadura:'Laqueadura',vasectomia:'Vasectomia'};
+const NOITES=['A luz apagou e o resto fica entre vocês.','Foi uma noite daquelas. O vizinho bateu na parede duas vezes.','Teve risada, teve carinho e teve café da manhã.','A cama rangeu tanto que vocês caíram na gargalhada.','Noite boa. Muito boa. O resto é segredo.','O ventilador no máximo e o mundo lá fora esquecido.','Começou com uma série na TV. Ninguém sabe como a série terminou.'];
+const BIOS=['Sagitariana, amo um pagode e açaí sem granola','Procuro alguém para dividir a pizza de domingo','Não dou match em quem odeia pão de queijo','Corinthiano, mas sou gente boa','Viciada em praia e em podcast de crime','Faço um churrasco que vale o date','Se não gostar de forró, nem arrasta','Tenho um gato chamado Bolacha (ou Biscoito, depende)','Academia às 6h, boteco às 18h','Sou do interior, mas me viro na capital'];
+const LUGARES_PAQUERA=['um barzinho com samba ao vivo','um forró pé de serra','uma balada','um pagode','um show na praça','a festa de aniversário de um amigo'];
+function novoIntimo(seed=1){return {camisinhas:0,parceiros:0,noites:0,ists:[],diagnosticos:[],ultimaTestagem:null,prep:false,contracepcao:null,vacinaHPV:seed%10<8,vacinaHepB:seed%10<9,traicoes:[],gestacoes:[],pensoes:[],eventos:{},golpes:0}}
+const adultos=n=>!!P&&P.age>=18&&!!n&&n.a>=18&&n.vivo!==false;
+const temIst=id=>P.intimo.ists.some(x=>x.id===id);
+function sortearIstNpc(n,risco){
+  if(n.istSorteada)return;n.istSorteada=true;
+  if(!chance(risco))return;
+  const tot=Object.values(ISTS).reduce((t,x)=>t+x.peso,0);let r=random()*tot;
+  for(const [k,x] of Object.entries(ISTS)){r-=x.peso;if(r<=0){n.ist=k;return}}
+}
+function mulherDoEncontro(n){return P.g==='F'?{eu:true,idade:P.age}:n.g==='F'?{eu:false,idade:n.a}:null}
+function fertil(n){
+  if(n.g===P.g)return 0;
+  const m=mulherDoEncontro(n);if(!m||m.idade>45)return 0;
+  if(P.intimo.contracepcao==='vasectomia'&&P.g==='M')return 0;
+  const metodo=m.eu?P.intimo.contracepcao:(n.contracepcao??=chance(.45)?'pilula':null);
+  return metodo==='pilula'?.08:metodo?.005:1;
+}
+// Riscos de um encontro. Devolve o que pode acontecer, para a PEP e a pílula do dia seguinte poderem cancelar.
+function riscosEncontro(n,protegido){
+  const I=P.intimo,out=[];
+  if(n.ist&&!temIst(n.ist)){
+    const x=ISTS[n.ist];let p=x.trans*(protegido?x.cam:1);
+    if(x.vacina&&I[x.vacina])p*=.05;
+    if(n.ist==='hiv'&&I.prep)p*=.01;
+    if(chance(p))out.push({tipo:'ist',id:n.ist});
+  }
+  for(const e of I.ists){
+    if(n.ist||(e.id==='hiv'&&e.tratada&&year()-e.tratada>=1))continue;
+    const x=ISTS[e.id];if(chance(x.trans*(protegido?x.cam:1)*(e.tratada?.4:1)))n.ist=e.id;
+  }
+  if(chance(.05*fertil(n)*(protegido?.06:1)))out.push({tipo:'grav'});
+  return out;
+}
+function aplicarRiscos(n,riscos){
+  for(const r of riscos){
+    if(r.tipo==='ist'&&!temIst(r.id))P.intimo.ists.push({id:r.id,ano:year(),diag:false,tratada:false,de:n.id});
+    if(r.tipo==='grav')gravidez(n);
+  }
+}
+function textoNoite(n){return pick(NOITES)+(n===P.par?'':pick([' De manhã, cada um pegou o seu carro de aplicativo.',' Saíram combinando um "a gente se fala".',' Rolou até um café na padaria depois.','']))}
+// Encontro de fato: escolha de proteção, efeitos e consequências.
+const moraComPais=()=>P.age<=27&&!P.bens.casa&&P.pais.some(p=>p.vivo);
+const LUGARES_INTIMOS=[
+  {k:'casa',n:'Na sua casa',d:()=>moraComPais()?'Grátis · seus pais estão em casa':'Grátis · conforto e privacidade',preco:0,fel:1,
+    imprevisto:()=>moraComPais()&&chance(.3)?['Sua mãe bateu na porta perguntando se você queria janta. O clima foi embora rapidinho.',-3]:null},
+  {k:'deles',n:'Na casa da outra pessoa',d:()=>'Grátis · terreno desconhecido',preco:0,fel:2,
+    imprevisto:()=>chance(.2)?['O colega de apartamento chegou mais cedo e ficou vendo TV na sala, bem do lado da porta.',-2]:null},
+  {k:'motel',n:'Motel',d:()=>'R$ 90 · discreto e sem vizinho reclamando',preco:90,fel:3,imprevisto:()=>null},
+  {k:'carro',n:'No carro, numa rua escura',d:()=>'Grátis · precisa de carro · arriscado',preco:0,fel:4,req:()=>!!P.bens.carro,
+    imprevisto:()=>chance(.2)?['Um vigia bateu no vidro com a lanterna. Vocês saíram cantando pneu, morrendo de rir.',-2]:null},
+  {k:'praia',n:'Na praia, de madrugada',d:()=>'Grátis · romântico, mas tem areia',preco:0,fel:5,
+    imprevisto:()=>chance(.25)?['A areia foi parar em lugares que vocês nem sabiam que existiam.',-1]:null},
+  {k:'pousada',n:'Pousada romântica',d:()=>'R$ 350 · café da manhã incluso',preco:350,fel:6,imprevisto:()=>null}
+];
+function infoContracepcao(n){
+  if(n.g===P.g)return 'Entre vocês não existe risco de gravidez, mas as ISTs continuam valendo.';
+  const m=mulherDoEncontro(n);
+  if(P.intimo.contracepcao==='vasectomia')return 'Você fez vasectomia: sem risco de gravidez. As ISTs continuam valendo.';
+  if(m.idade>45)return 'Sem risco relevante de gravidez pela idade. As ISTs continuam valendo.';
+  if(m.eu)return P.intimo.contracepcao?`Você usa ${CONTRACEPCAO[P.intimo.contracepcao].toLowerCase()}.`:'Você não usa nenhum método anticoncepcional. Sem camisinha, existe risco de gravidez.';
+  n.contracepcao??=chance(.45)?'pilula':null;
+  const nome=n.n.split(' ')[0];
+  return n.contracepcao?`${nome} toma ${CONTRACEPCAO[n.contracepcao].split(' (')[0].toLowerCase()}. Mesmo assim, a pílula não protege de ISTs.`:`${nome} disse que não toma anticoncepcional. Sem camisinha, existe risco de gravidez.`;
+}
+function momentoIntimo(n,titulo,depois,lugarFixo){
+  const escolherProtecao=lugar=>ask(titulo+' · '+lugar.n.toLowerCase(),'Camisinha ou não? '+infoContracepcao(n),opcoesProtecao(n,depois,lugar));
+  if(lugarFixo)return escolherProtecao(lugarFixo);
+  ask(titulo,`Onde vai ser? ${n.n} está esperando a sua decisão.`,[
+    ...LUGARES_INTIMOS.filter(l=>!(l.k==='pousada'&&n!==P.par)).map(l=>[l.n+' · '+l.d(),()=>{
+      if(l.preco){if(!temSaldo(l.preco))return '';M(-l.preco,l.n)}
+      escolherProtecao(l);return '';
+    },()=>(l.req&&!l.req())||(l.preco>0&&!temSaldo(l.preco))]),
+    ['Desistir',()=>{efeitoRel(n,'Desistiu na hora',-2,0,-1,-2);return 'Você desistiu na hora H.'}]
+  ]);
+}
+function opcoesProtecao(n,depois,lugar){
+  const I=P.intimo;
+  const ir=(protegido,compra)=>()=>{
+    if(compra){if(!temSaldo(12))return '';M(-12,'Camisinha na farmácia 24h')}
+    else if(protegido)I.camisinhas--;
+    return consumar(n,protegido,depois,lugar);
+  };
+  return [
+    I.camisinhas>0?[`Usar camisinha (${I.camisinhas} em casa) · felicidade menor, riscos bem menores`,ir(true,false)]:['Passar na farmácia 24h e comprar camisinha (R$ 12) · felicidade menor, riscos bem menores',ir(true,true),()=>!temSaldo(12)],
+    ['Sem camisinha · mais felicidade, mas com risco de IST e gravidez',ir(false,false)],
+    ['Melhor não. Ficar só nos beijos',()=>{efeitoRel(n,'Beijos e nada mais',2,1,2,3);return 'Ficou nos beijos, e tudo bem.'}]
+  ];
+}
+function consumar(n,protegido,depois,lugar){
+  const I=P.intimo;
+  I.noites++;
+  if(!n.ficou){n.ficou=true;I.parceiros++}
+  sortearIstNpc(n,n===P.par?.03:n.colorida?.08:.14);
+  const estourou=protegido&&chance(.02);
+  const riscos=riscosEncontro(n,protegido&&!estourou);
+  if(P.par&&P.par!==n)I.traicoes.push({id:n.id,nome:n.n,ano:year(),descoberta:false});
+  const imprevisto=lugar?.imprevisto?.();
+  const felicidade=(protegido?rnd(3,5):rnd(8,12))+(lugar?.fel||0)+(imprevisto?imprevisto[1]:0);
+  efeitoRel(n,(n===P.par?'Noite a dois':'Noite juntos')+(lugar?' · '+lugar.n.toLowerCase():''),4,3,felicidade,n===P.par?8:10);
+  if(n!==P.par)n.colorida=true;
+  if(P.social?.ativo&&totalSeg()>=100000&&n!==P.par&&chance(.15)){P.social.reputacao=cl(P.social.reputacao-3);ganharSeguidores(Math.round(totalSeg()*.01));log(`Um perfil de fofoca postou que você foi vist${o_a()} saindo de um motel com ${n.n}.`,B)}
+  if(estourou){
+    ask('A camisinha estourou!','Acontece. O que fazer agora? A PEP (profilaxia pós-exposição) e a pílula do dia seguinte funcionam se tomadas logo, de preferência em até 72 horas.',[
+      ['Ir ao posto pedir a PEP e a pílula do dia seguinte (grátis)',()=>{aplicarRiscos(n,riscos.filter(r=>r.tipo==='ist'&&r.id!=='hiv'));S('fel',-2);return ['Você foi ao posto no mesmo dia. Precaução tomada.',G]}],
+      ['Só tomar a pílula do dia seguinte (R$ 20)',()=>{M(-20,'Pílula do dia seguinte');aplicarRiscos(n,riscos.filter(r=>r.tipo==='ist'));return 'Pílula tomada. Bom fazer uma testagem daqui a algumas semanas.'}],
+      ['Deixar pra lá',()=>{aplicarRiscos(n,riscos);return ['Vida que segue, mas com uma pulga atrás da orelha.',B]}]
+    ]);
+  }else aplicarRiscos(n,riscos);
+  if(depois)depois();
+  return [(imprevisto?imprevisto[0]+' ':'')+textoNoite(n)+(protegido&&!estourou?' Com camisinha, como manda o figurino.':' Sem camisinha: foi intenso, mas agora é torcer para não ter consequências.'),G];
+}
+function tentarCama(n){
+  const titulo=n.colorida?'Chamar para uma noite juntos':'Tentar levar para a cama';
+  return confirmarRel(n,'cama',titulo,`Você quer chamar ${n.n} para algo a mais? A resposta pode ser não, e não é não.`,[
+    ['Chamar com jeitinho',()=>{
+      const p=cl(20+n.romance*.5+(n.rel-50)*.3+(P.s.apa-50)*.25+(n.colorida?35:0),5,92)/100;
+      if(!chance(p)){
+        efeitoRel(n,'Investida recusada',-6,-4,-3,-6);
+        return [pick([`${n.n} disse que prefere manter a amizade. Você respeitou.`,`${n.n} riu e disse: "hoje não". Você entendeu o recado.`,`Não rolou. ${n.n} não sente o mesmo, e tudo bem.`]),B];
+      }
+      momentoIntimo(n,`Clima com ${n.n}`);
+      return '';
+    }]
+  ]);
+}
+function fazerAmor(n){
+  return confirmarRel(n,'intimo','Noite a dois',`Uma noite só de vocês dois. ${n.n} está no clima?`,[
+    ['Chamar para a cama',()=>{
+      if(n.romance<30&&chance(.6)){efeitoRel(n,'Sem clima',-2,0,-2,-2);return [pick(['"Hoje não, tô morta de cansaço."','"Amanhã eu acordo às cinco..."','A conversa sobre as contas do mês esfriou o clima.']),B]}
+      momentoIntimo(n,'Noite a dois');return '';
+    }],
+    ['Só chamego e conversa no escuro',()=>{efeitoRel(n,'Chamego',3,3,3,5);return 'Ficaram de conchinha falando da vida até pegar no sono.'}]
+  ]);
+}
+function motelRel(n){
+  const ir=(v,t,rom)=>()=>{M(-v,'Motel');efeitoRel(n,'Motel',4,2,2,rom);log(t);momentoIntimo(n,'Motel',null,{k:'motel',n:'Motel',fel:3+Math.round(rom/5),imprevisto:()=>null});return ''};
+  return confirmarRel(n,'motel','Ir ao motel','Motel de beira de estrada com nome criativo. Qual suíte?',[
+    ['Suíte simples (R$ 90)',ir(90,'Ar-condicionado barulhento, mas valeu cada centavo.',8),()=>!temSaldo(90)],
+    ['Suíte com hidromassagem (R$ 220)',ir(220,'A hidromassagem fez tanta espuma que vocês choraram de rir.',12),()=>!temSaldo(220)],
+    ['Suíte temática "Noite em Paris" (R$ 380)',ir(380,'A Torre Eiffel de gesso estava torta, mas o clima foi perfeito.',15),()=>!temSaldo(380)]
+  ]);
+}
+function encerrarLance(n){
+  return confirmarRel(n,'fimlance','Encerrar o lance',`Parar de ficar com ${n.n}?`,[
+    ['Conversar e encerrar numa boa',()=>{n.colorida=false;efeitoRel(n,'Fim do lance',-3,2,0,-15);return 'Vocês combinaram de voltar a ser só amigos.'}]
+  ]);
+}
+// Pessoas novas para encontros casuais
+function pessoaCasual(origem){
+  const g=pick(['M','F']),n=prepararNPC({...person(g,rnd(Math.max(18,P.age-8),Math.max(18,Math.min(80,P.age+8))),rnd(0,3),pick(COR)),rel:rnd(40,60)},'Conhecido(a)');
+  n.origem=origem;n.confianca=25;n.romance=rnd(20,40);n.status='Solteiro(a)';n.bio=pick(BIOS);
+  return n;
+}
+function depoisCasual(n){
+  return ()=>ask('E agora?',`O que fazer com ${n.n}?`,[
+    ['Trocar contato e virar contatinho',()=>{P.conhecidos.push(n);n.colorida=true;registrarRelacao(n,'Contatinho');return `${n.n} agora está nos seus contatinhos.`}],
+    ['Cada um segue a sua vida',()=>'Foi bom enquanto durou.']
+  ]);
+}
+function abrirApp(){
+  const perfis=[pessoaCasual('App Chamego'),pessoaCasual('App Chamego'),pessoaCasual('App Chamego')];
+  const golpe=P.age>=25&&chance(.12)?rnd(0,2):-1;
+  ask('Chamego · seus matches','Três matches novos. Com quem você quer conversar?',[
+    ...perfis.map((n,i)=>[`${n.n.split(' ')[0]}, ${n.a} · "${n.bio}"`,()=>{
+      if(i===golpe){golpeDoAmor(n);return ''}
+      ask(`Conversa com ${n.n.split(' ')[0]}`,'O papo está fluindo. Qual o próximo passo?',[
+        ['Marcar um date num barzinho (R$ 80)',()=>{M(-80,'Date');P.conhecidos.push(n);efeitoRel(n,'Primeiro date',8,6,4,12);return [`O date com ${n.n} foi ótimo. Agora é ver no que dá.`,G]},()=>!temSaldo(80)],
+        ['Chamar direto para a sua casa',()=>{
+          if(!chance(cl(.35+(P.s.apa-50)/150,.15,.7)))return [`${n.n} achou rápido demais e parou de responder.`,B];
+          momentoIntimo(n,`${n.n.split(' ')[0]} topou`,depoisCasual(n));return '';
+        }],
+        ['Deixar no vácuo',()=>'Você fechou o aplicativo.']
+      ]);return '';
+    }]),
+    ['Fechar o app',()=>'Nenhum match valeu a pena hoje.']
+  ]);
+  return '';
+}
+function sairPaquera(){
+  M(-120,'Saída para paquerar');
+  const lugar=pick(LUGARES_PAQUERA);
+  if(!chance(cl((P.s.apa*.6+P.s.fel*.3)/100,.15,.8))){S('fel',2);return pick([`Foi a ${lugar}, levou um fora educado e voltou para casa comendo um pastel.`,`Foi a ${lugar} e ficou de vela a noite toda.`,`Foi a ${lugar}, dançou muito e não ficou com ninguém. Valeu pela dança.`])}
+  const n=pessoaCasual('Paquera');
+  ask(`Clima com ${n.n}`,`Em ${lugar}, você e ${n.n} (${n.a} anos) não desgrudaram. Esticar a noite?`,[
+    ['Ir para um lugar mais reservado',()=>{momentoIntimo(n,'Esticar a noite',depoisCasual(n));return ''}],
+    ['Trocar contato e ir embora',()=>{P.conhecidos.push(n);efeitoRel(n,'Beijo na balada',6,3,4,12);return [`Teve beijo e troca de número com ${n.n}.`,G]}],
+    ['Só curtir a noite',()=>{S('fel',3);return 'Curtiu a noite sem compromisso.'}]
+  ]);
+  return '';
+}
+function golpeDoAmor(n){
+  ask('Conversa animada',`${n.n} conversa com você há dias, mas nunca aceita chamada de vídeo. Hoje pediu um Pix de R$ 1.500 "para uma emergência".`,[
+    ['Mandar o Pix',()=>{M(-1500,'Golpe do amor');P.intimo.golpes++;S('fel',-8);return [`O perfil sumiu junto com o dinheiro. Era o golpe do amor.`,B]},()=>!temSaldo(1500)],
+    ['Pedir uma chamada de vídeo antes',()=>{S('fel',2);return ['O perfil sumiu na hora. Era golpe, e você escapou.',G]}],
+    ['Bloquear e denunciar o perfil',()=>{S('fel',3);return ['Perfil denunciado. A plataforma removeu a conta falsa.',G]}]
+  ]);
+}
+// Gravidez
+function gravidez(n){
+  const I=P.intimo,eu=P.g==='F',par=n===P.par,nome=n.n;
+  const registrar=(extra={})=>I.gestacoes.push({ano:year()+1,parId:n.id,parNome:nome,...extra});
+  if(par)return ask(eu?'Teste positivo!':`${nome} está grávida!`,'Vocês vão ter um bebê. A chegada está prevista para o próximo ano.',[
+    ['Comemorar e se preparar',()=>{registrar({mora:true});efeitoRel(n,'Gravidez',6,6,8,6);return ['Começou a contagem regressiva para o bebê.',G]}],
+    ['Levar um susto, mas encarar junto',()=>{registrar({mora:true});efeitoRel(n,'Gravidez inesperada',2,3,2);return 'Não estava nos planos, mas vocês vão encarar juntos.'}]
+  ]);
+  if(eu)return ask('Teste positivo!',`Você está grávida de ${nome}, com quem não tem um relacionamento sério.`,[
+    [`Ter o bebê e contar para ${nome.split(' ')[0]}`,()=>{
+      if(chance(cl(n.rel/100,.2,.85))){registrar({mora:true,copai:true});efeitoRel(n,'Gravidez',5,5,2);return [`${nome} vai assumir e participar da criação.`,G]}
+      registrar({mora:true,pensao:'recebe'});efeitoRel(n,'Gravidez',-10,-10,-4);return [`${nome} sumiu. A Justiça vai garantir a pensão alimentícia.`,B];
+    }],
+    ['Ter o bebê e criar sem envolver ninguém',()=>{registrar({mora:true});return 'Você decidiu criar a criança sozinha.'}],
+    ['Fazer a entrega voluntária para adoção, como prevê a lei',()=>{S('fel',-5);log('A entrega foi feita com acompanhamento da Vara da Infância, em sigilo.');return 'Uma decisão difícil, tomada com cuidado.'}]
+  ]);
+  return ask(`${nome} está grávida`,`${nome} mandou mensagem: o teste deu positivo, e você é o pai.`,[
+    ['Assumir a paternidade',()=>{registrar({mora:false,pensao:'paga'});efeitoRel(n,'Paternidade assumida',8,10,0);return ['Você assumiu a criança e vai ajudar com a pensão.',G]}],
+    ['Pedir exame de DNA antes (R$ 450)',()=>{M(-450,'Exame de DNA');if(chance(.85)){registrar({mora:false,pensao:'paga'});efeitoRel(n,'Exame de DNA',-4,-6,0);return 'O exame confirmou: a criança é sua. Pensão definida.'}return ['O exame deu negativo. A criança não é sua.',G]},()=>!temSaldo(450)],
+    ['Sumir',()=>{S('fel',-4);efeitoRel(n,'Abandono',-25,-30,0);if(chance(.75)){registrar({mora:false,pensao:'paga',dobro:true});return ['A Justiça reconheceu a paternidade e fixou a pensão. Ainda deu bronca.',B]}registrar({mora:false,ausente:true});return ['Você sumiu. A criança vai crescer sem você.',B]}]
+  ]);
+}
+// Saúde sexual
+function diagnosticar(){
+  const I=P.intimo,ativas=I.ists.filter(x=>!x.diag||!ISTS[x.id].cura);
+  I.ultimaTestagem=year();
+  if(!I.ists.length)return 'Testagem rápida: tudo negativo.';
+  const curadas=[],cronicas=[];
+  for(const x of I.ists){
+    const d=ISTS[x.id];x.diag=true;
+    if(!I.diagnosticos.some(y=>y.id===x.id&&y.ano===year()))I.diagnosticos.push({id:x.id,ano:year()});
+    if(d.cura)curadas.push(d.n);else{if(!x.tratada)x.tratada=year();cronicas.push(d.n)}
+  }
+  I.ists=I.ists.filter(x=>!ISTS[x.id].cura);
+  if(P.par&&adultos(P.par)&&ativas.length)ask('Contar para '+P.par.n.split(' ')[0]+'?','O médico recomendou que a parceria também faça o teste e o tratamento.',[
+    ['Contar e tratarem juntos',()=>{P.par.ist=null;const susp=I.traicoes.some(t=>!t.descoberta&&P.par.n!==t.nome);if(susp&&chance(.6)){descobrirTraicao();return ''}efeitoRel(P.par,'Tratamento juntos',2,4,0);return ['Vocês foram juntos ao posto.',G]}],
+    ['Esconder',()=>['Você não contou. O risco de pegar de novo continua.',B]]
+  ]);
+  return [`Resultado: ${[...curadas,...cronicas].join(', ')}. `+(curadas.length?`${curadas.join(', ')}: tratamento feito, curad${o_a()}. `:'')+(cronicas.length?`${cronicas.join(', ')}: em acompanhamento pelo SUS, com ${cronicas.includes('HIV')?'tratamento antirretroviral gratuito. Com o tratamento em dia, a carga viral fica indetectável e o HIV não é transmitido':'o tratamento adequado'}.`:''),curadas.length&&!cronicas.length?G:B];
+}
+function anoIntimo(){
+  const I=P.intimo;if(!I||P.age<18)return;
+  // ISTs ao longo do ano
+  for(const x of [...I.ists]){
+    const d=ISTS[x.id],anos=year()-x.ano;
+    if(d.some&&chance(d.some)){I.ists=I.ists.filter(y=>y!==x);continue}
+    if(!x.diag){
+      if(d.dano)S('sau',-(x.id==='sifilis'&&anos>=3?8:d.dano));
+      if(x.id==='hiv'&&anos>=5)S('sau',-rnd(6,12));
+    }
+    if(x.id==='herpes'&&chance(.35)){S('fel',-3);log('Teve uma crise de herpes. Incomoda, mas o antiviral ajuda.',B)}
+  }
+  const sintoma=I.ists.find(x=>!x.diag&&chance(ISTS[x.id].sint+(x.id==='hiv'&&year()-x.ano>=5?.4:0)));
+  if(sintoma)ask('Algo não está bem','Você notou sintomas estranhos há algumas semanas e eles não passaram.',[
+    ['Ir ao posto de saúde (grátis)',()=>diagnosticar()],
+    ['Procurar médico particular (R$ 300)',()=>{M(-300,'Consulta');return diagnosticar()},()=>!temSaldo(300)],
+    ['Pesquisar no Google e se automedicar (R$ 40)',()=>{M(-40,'Remédio por conta própria');S('fel',-2);return ['Os sintomas melhoraram um pouco e depois voltaram. Automedicação não resolve.',B]}],
+    ['Ignorar',()=>'Você preferiu não pensar nisso.']
+  ]);
+  // Gestações e pensões
+  for(const g of I.gestacoes.filter(g=>g.ano<=year())){
+    const sexo=pick(['M','F']),f=npcFamilia(sexo,0,sexo==='F'?'Filha':'Filho',pick(NM[sexo])+' '+P.nome.split(' ').pop());
+    f.parentId=g.parId;f.mora=g.mora;if(g.ausente){f.rel=5;f.confianca=5}
+    P.fil.push(f);S('fel',g.ausente?-2:10);
+    log(g.ausente?`Nasceu ${f.n}, filh${sexo==='F'?'a':'o'} seu com ${g.parNome}. Você não estava lá.`:`Nasceu ${f.n}, filh${sexo==='F'?'a':'o'} seu com ${g.parNome}!`,g.ausente?B:G);
+    if(g.pensao)I.pensoes.push({filhoId:f.id,nome:f.n,tipo:g.pensao,ate:year()+18,valor:g.pensao==='paga'?Math.max(4800,Math.round(reais(remuneracaoCent())*.2*(g.dobro?1.3:1))):rnd(3600,9600)});
+  }
+  I.gestacoes=I.gestacoes.filter(g=>g.ano>year());
+  let saldo=0;
+  for(const p of I.pensoes.filter(p=>p.ate>=year())){const v=p.tipo==='paga'?-p.valor:p.valor;M(v,'Pensão alimentícia');saldo+=v}
+  if(saldo)log(saldo<0?`Pagou ${R$(-saldo)} de pensão alimentícia no ano.`:`Recebeu ${R$(saldo)} de pensão alimentícia no ano.`,saldo<0?'':G);
+  I.pensoes=I.pensoes.filter(p=>p.ate>year());
+  if(I.prep&&!P.intimo.ists.some(x=>x.id==='hiv'))log('PrEP em dia: retirada a cada três meses no posto.');
+  // Traição descoberta
+  const pend=I.traicoes.filter(t=>!t.descoberta&&P.par&&P.par.n!==t.nome);
+  if(pend.length&&chance(.3)){descobrirTraicao();return}
+  if(P.par&&adultos(P.par)&&P.par.rel<55&&chance(.07))desconfiancaPar();
+  else eventoIntimo();
+}
+function descobrirTraicao(){
+  const n=P.par;if(!n)return;
+  for(const t of P.intimo.traicoes)t.descoberta=true;
+  ask('Print no WhatsApp',`${n.n} recebeu prints de conversas suas com outra pessoa. A casa caiu.`,[
+    ['Pedir perdão de verdade',()=>{if(chance(cl((n.rel+n.confianca)/220,.1,.7))){efeitoRel(n,'Traição perdoada',-15,-35,-8,-10);return ['Depois de muita conversa, veio um perdão. A confiança vai demorar a voltar.',B]}efeitoRel(n,'Traição',-30,-40,-10);return ['Não teve perdão. '+separarPar(n,'Término por traição'),B]}],
+    ['Negar tudo',()=>{if(chance(.3)){efeitoRel(n,'Desconfiança',-8,-15,-3);return 'Por enquanto colou. A desconfiança ficou.'}efeitoRel(n,'Traição e mentira',-35,-50,-12);return ['Os prints não mentem. '+separarPar(n,'Término por traição'),B]}],
+    ['Assumir e terminar',()=>[separarPar(n,'Término por traição'),B]]
+  ]);
+}
+function desconfiancaPar(){
+  const n=P.par;
+  ask('Mensagens suspeitas',`O celular de ${n.n} não para de vibrar de madrugada, e a tela fica virada para baixo.`,[
+    ['Conversar com calma',()=>{if(chance(.6)){efeitoRel(n,'Conversa franca',5,8,3);return ['Era o grupo da família em pé de guerra. Que alívio.',G]}n.ist=n.ist||(chance(.3)?'clamidia':null);efeitoRel(n,'Traição descoberta',-20,-40,-10);return [`${n.n} confessou que está com outra pessoa.`,B]}],
+    ['Olhar o celular escondido',()=>{efeitoRel(n,'Invasão de privacidade',-6,-10,-3);if(chance(.5)){n.ist=n.ist||(chance(.3)?'gonorreia':null);return [`Você encontrou conversas de ${n.n} com outra pessoa. E ainda brigaram porque você mexeu no celular.`,B]}return ['Não achou nada e ainda se sentiu mal por ter olhado.',B]}],
+    ['Deixar pra lá',()=>'Melhor não procurar sarna para se coçar.']
+  ]);
+}
+const EVENTOS_INTIMOS=[
+  {id:'carnaval',ok:()=>P.age<=60,t:'Bloquinho de Carnaval',x:'Glitter, marchinha e uma campanha do Ministério da Saúde distribuindo camisinhas no meio do bloco.',c:[
+    ['Pegar o kit de camisinhas da campanha',()=>{P.intimo.camisinhas+=12;S('fel',4);return ['Doze camisinhas na pochete e alegria no coração.',G]}],
+    ['Beijar muito no bloco',()=>{S('fel',7);if(chance(.1)){S('sau',-2);return ['Beijou tanta gente que pegou uma gripe de Carnaval.',B]}return ['Perdeu as contas de quantos beijos. Carnaval é isso.',G]}],
+    ['Só curtir com os amigos',()=>{S('fel',4);return 'Pulou o Carnaval inteiro sem perder a voz. Quase.'}]]},
+  {id:'sumido',ok:()=>P.exRelacoes.some(n=>adultos(n)&&n.vivo),t:'"Oi, sumid@"',x:'Duas da manhã. Mensagem de ex: "oi sumid@ kkk tá acordad@?"',c:[
+    ['Responder e ver no que dá',()=>{const n=pick(P.exRelacoes.filter(n=>adultos(n)&&n.vivo));momentoIntimo(n,`Madrugada com ${n.n}`);return ''}],
+    ['Deixar no vácuo',()=>'Ex é ex por algum motivo.'],
+    ['Bloquear',()=>{S('fel',2);return ['Paz de espírito desbloqueada.',G]}]]},
+  {id:'gaveta',ok:()=>P.age<=27&&!P.bens.casa&&P.pais.some(p=>p.vivo),t:'A gaveta',x:'Sua mãe estava guardando roupa e achou camisinhas na sua gaveta.',c:[
+    ['Ter uma conversa adulta',()=>{S('fel',2);return ['Foi constrangedor, mas ela disse que tem orgulho de você se cuidar.',G]}],
+    ['Dizer que é balão para festa infantil',()=>{S('fel',-1);return 'Ela fingiu que acreditou. Você fingiu que ela acreditou.'}],
+    ['Sair de casa por uma semana',()=>'Quando voltou, ninguém tocou no assunto.']]},
+  {id:'dezembro',ok:()=>true,t:'Dezembro Vermelho',x:'O posto está fazendo mutirão de testagem rápida de HIV, sífilis e hepatites. Resultado em 30 minutos.',c:[
+    ['Fazer o teste',()=>diagnosticar()],
+    ['Deixar para depois',()=>'Fica para a próxima campanha.']]},
+  {id:'sextorsao',ok:()=>P.age<=55,t:'Pedido no direct',x:'Um perfil novo e muito simpático está pedindo fotos íntimas suas.',c:[
+    ['Recusar',()=>{S('fel',1);return ['Você recusou. Dias depois, o perfil foi denunciado por golpe.',G]}],
+    ['Mandar',()=>{ask('Chantagem','O perfil ameaça espalhar as fotos se você não pagar R$ 2.000.',[
+      ['Não pagar e denunciar na delegacia de crimes cibernéticos',()=>{S('fel',-6);return ['O perfil foi derrubado. Foi um susto, mas denunciar foi o certo: isso é crime.',G]}],
+      ['Pagar',()=>{M(-2000,'Extorsão');S('fel',-10);return ['Pagou e o golpista pediu mais. Chantagista nunca para.',B]},()=>!temSaldo(2000)]
+    ]);return ''}]]},
+  {id:'colorida',ok:()=>!P.par&&[...P.amigos,...P.conhecidos,...P.colegas].some(n=>n.colorida&&adultos(n)),t:'Amizade colorida',x:'Seu contatinho quer saber: "a gente é o quê, afinal?"',c:[
+    ['Assumir um namoro',()=>{const n=pick([...P.amigos,...P.conhecidos,...P.colegas].filter(n=>n.colorida&&adultos(n)));n.romance=Math.max(n.romance,40);n.rel=Math.max(n.rel,60);n.confianca=Math.max(n.confianca,50);n.status='Solteiro(a)';return comecarNamoro(n)||'Ainda não deu.'}],
+    ['Continuar sem rótulo',()=>{const n=pick([...P.amigos,...P.conhecidos,...P.colegas].filter(n=>n.colorida));if(chance(.4)){n.colorida=false;efeitoRel(n,'Fim do lance',-10,-5,-3,-15);return [`${n.n} queria mais e preferiu encerrar.`,B]}return 'Seguem sem rótulo, do jeito que está.'}]]},
+  {id:'parede',ok:()=>!!P.par&&adultos(P.par),t:'Paredes finas',x:'O vizinho deixou um bilhete na porta: "Menos barulho de madrugada, por favor. Att, 302."',c:[
+    ['Deixar um chocolate de desculpas',()=>{S('fel',3);return ['O vizinho respondeu com um "rsrs". Paz no condomínio.',G]}],
+    ['Morrer de vergonha',()=>{S('fel',-1);return 'Você passou um mês evitando o elevador.'}]]},
+  {id:'rotina',ok:()=>!!P.par&&adultos(P.par)&&P.par.romance<45,t:'A rotina esfriou',x:()=>`Faz tempo que você e ${P.par?.n||''} só dividem a cama para dormir.`,c:[
+    ['Terapia de casal (R$ 600)',()=>{M(-600,'Terapia de casal');efeitoRel(P.par,'Terapia de casal',8,10,4,15);return ['Falar com uma profissional reacendeu muita coisa.',G]},()=>!temSaldo(600)],
+    ['Viagem romântica para o litoral (R$ 1.800)',()=>{M(-1800,'Viagem romântica');efeitoRel(P.par,'Viagem romântica',10,6,8,20);return ['Pousada pé na areia e celular desligado. Funcionou.',G]},()=>!temSaldo(1800)],
+    ['Deixar quieto',()=>{efeitoRel(P.par,'Rotina',-3,0,-2,-5);return 'O silêncio também é uma resposta.'}]]},
+  {id:'firma',ok:()=>!!P.job&&P.age<=60,t:'Festa da firma',x:'Depois da terceira caipirinha na confraternização, um colega começou a dar em cima de você.',c:[
+    ['Cortar com educação',()=>{S('fel',1);return 'Você cortou o clima e foi buscar um pastel.'}],
+    ['Corresponder',()=>{const n=pessoaCasual('Trabalho');n.vinculo='Colega de trabalho';P.colegas.push(n);momentoIntimo(n,`Depois da festa com ${n.n}`);return ''}],
+    ['Ir embora mais cedo',()=>'Na segunda, todo mundo comentava a festa. Menos sobre você.']]}
+];
+function eventoIntimo(){
+  const I=P.intimo;if(P.age<18||P.age>75||!chance(.4))return false;
+  const pool=EVENTOS_INTIMOS.filter(e=>e.ok()&&!(I.eventos[e.id]!=null&&year()-I.eventos[e.id]<4));
+  if(!pool.length)return false;
+  const e=pick(pool);I.eventos[e.id]=year();
+  const x=(typeof e.x==='function'?e.x():e.x).replaceAll('sumid@',A('sumido','sumida')).replaceAll('acordad@',A('acordado','acordada'));
+  ask(e.t.replaceAll('sumid@',A('sumido','sumida')),x,e.c);
+  return true;
+}
+function causaSaude(){return P.intimo?.ists.some(x=>x.id==='hiv'&&!x.diag)?'complicações da aids sem tratamento':'problemas de saúde'}
+// Tela "Vida íntima"
+function bloqueioIntimo(k){
+  const I=P.intimo;
+  if(P.age<18)return 'A partir dos 18 anos';
+  if(k==='int:paquera'&&!temSaldo(120))return 'Saldo insuficiente: R$ 120';
+  if(k==='int:farmacia')return temSaldo(25)?'':'Saldo insuficiente: R$ 25';
+  if(k==='int:vacina'&&I.vacinaHPV)return 'Você já é vacinad'+o_a();
+  if(k==='int:vacina'&&P.age>19&&!temSaldo(900))return 'Saldo insuficiente: R$ 900';
+  if(['int:contracepcao','int:prep','int:farmacia'].includes(k))return '';
+  return bloqueioTempo(k);
+}
+function renderIntimo(){
+  const I=P.intimo;if(!I||P.age<18)return '';
+  const btn=(k,t,sub)=>{const m=bloqueioIntimo(k);return `<button class="act" data-k="${k}" ${m||!P.vivo?'disabled':''}>${esc(t)}<small>${esc(m||sub)}</small></button>`};
+  const contatinhos=[...P.amigos,...P.colegas,...P.conhecidos,...P.exRelacoes].filter(n=>n.colorida&&n.vivo).length;
+  const diag=I.ists.filter(x=>x.diag).map(x=>ISTS[x.id].n+(x.id==='hiv'&&year()-x.tratada>=1?' (indetectável)':' (em tratamento)'));
+  const fatos=[['Camisinhas em casa',String(I.camisinhas)],['Parceiros na vida',String(I.parceiros)],['Contatinhos',String(contatinhos)],['Contracepção',CONTRACEPCAO[I.contracepcao]||'Nenhuma'],['PrEP',I.prep?'Em uso':'Não usa'],['Vacina de HPV',I.vacinaHPV?'Tomada':'Não tomada'],['Última testagem',I.ultimaTestagem?String(I.ultimaTestagem):'Nunca fez'],...(diag.length?[['Acompanhamento',diag.join(', ')]]:[]),...I.pensoes.map(p=>['Pensão de '+p.nome.split(' ')[0],(p.tipo==='paga'?'Paga ':'Recebe ')+R$(p.valor)+' por ano'])];
+  return '<h5>Vida íntima</h5>'+`<div class="facts">${fatos.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`+
+    btn('int:app','Abrir o Chamego','App de paquera · 1 ponto')+
+    btn('int:paquera','Sair para paquerar','R$ 120 · barzinho, forró ou balada · 1 ponto')+
+    btn('int:posto','Pegar camisinhas no posto','Grátis · 24 unidades · 1 ponto')+
+    btn('int:farmacia','Comprar camisinhas na farmácia','R$ 25 · caixa com 12')+
+    btn('int:teste','Fazer testagem rápida de ISTs','Grátis no posto · resultado em 30 minutos · 1 ponto')+
+    btn('int:prep',I.prep?'Parar a PrEP':'Começar a PrEP pelo SUS',I.prep?'Remédio que previne o HIV':'Grátis · remédio diário que previne o HIV')+
+    btn('int:contracepcao','Escolher método contraceptivo','Pílula, DIU, laqueadura ou vasectomia')+
+    (I.vacinaHPV?'':btn('int:vacina','Tomar a vacina de HPV',P.age<=19?'Grátis no posto · 1 ponto':'R$ 900 na clínica particular · 1 ponto'));
+}
+function executarIntimo(k){
+  const I=P.intimo;if(!I||P.age<18||bloqueioIntimo(k))return false;
+  if(k==='int:app'){act(k,abrirApp);return true}
+  if(k==='int:paquera'){act(k,sairPaquera);return true}
+  if(k==='int:posto'){act(k,()=>{I.camisinhas+=24;return ['Pegou 24 camisinhas no posto, sem pagar nada e sem precisar mostrar documento.',G]});return true}
+  if(k==='int:farmacia'){M(-25,'Camisinhas');I.camisinhas+=12;log('Comprou uma caixa com 12 camisinhas.');render();save();return true}
+  if(k==='int:teste'){act(k,diagnosticar);return true}
+  if(k==='int:vacina'){act(k,()=>{if(P.age>19)M(-900,'Vacina de HPV');I.vacinaHPV=true;return ['Vacina de HPV tomada. Protege contra os tipos que mais causam câncer.',G]});return true}
+  if(k==='int:prep'){I.prep=!I.prep;log(I.prep?'Você começou a PrEP pelo SUS: um comprimido por dia e consulta a cada três meses.':'Você parou a PrEP.',I.prep?G:'');render();save();return true}
+  if(k==='int:contracepcao'){
+    const ops=P.g==='F'?['pilula','diu','laqueadura']:['vasectomia'];
+    ask('Método contraceptivo','A camisinha é o único método que também protege contra ISTs. Os outros evitam só a gravidez.',[
+      ...ops.map(m=>[CONTRACEPCAO[m]+((m==='laqueadura'||m==='vasectomia')?' · definitivo, a partir de 21 anos':''),()=>{I.contracepcao=m;return `Método escolhido: ${CONTRACEPCAO[m].toLowerCase()}.`},()=>I.contracepcao===m||((m==='laqueadura'||m==='vasectomia')&&P.age<21)||((I.contracepcao==='laqueadura'||I.contracepcao==='vasectomia'))]),
+      ['Nenhum',()=>{I.contracepcao=null;return 'Sem método contraceptivo.'},()=>!I.contracepcao||I.contracepcao==='laqueadura'||I.contracepcao==='vasectomia'],
+      ['Voltar',()=>'']
+    ]);
+    return true;
+  }
+  return false;
+}
+
 // ---------- cotidiano ampliado ----------
 const CENAS_VIDA=[
   {"id":"primeira-palavra","a":[0,3],"tema":"familia","texto":"Você descobriu uma palavra nova e repete sem parar.","opcoes":[{"tipo":"positivo","acao":"Sua família ensina outra palavra brincando","resultado":"A conversa virou uma brincadeira.","efeitos":{"int":3,"fel":2}},{"tipo":"negativo","acao":"A palavra que você repete vira um pequeno escândalo no almoço","resultado":"Foi um dia de confusão.","efeitos":{"fel":-2}},{"tipo":"neutro","acao":"Continuar fazendo sons","resultado":"Cada palavra veio em seu tempo.","efeitos":{}}]},
@@ -2090,6 +2560,8 @@ function ageUp(){
   finance(salarioCent,mensalidades);
   atualizarBens();
   anoRedes();
+  if(!estaPreso())anoIntimo();
+  anoJustica();
   if(P.age>45)S('sau',-rnd(0,2));
   if(P.age>70)S('sau',-rnd(1,5));
   P.s.fel=cl(P.s.fel+(P.s.fel<55?1:-1));
@@ -2100,7 +2572,7 @@ function ageUp(){
   else if(checarRecaptura())eventoPrisao();
   else{processarEleicao();pickEvents()}
 
-  if(P.s.sau<=0)return die('problemas de saúde');
+  if(P.s.sau<=0)return die(causaSaude());
   if(P.age>=68&&chance((P.age-66)*.014))return die('causas naturais');
   if(!presoNoAno&&!estaPreso()&&P.age>=16&&P.age<=70&&chance(.002))return die('um acidente de trânsito');
   if(P.job&&!ofertaPromocao())oferecerPromocao();
@@ -2214,7 +2686,7 @@ function grupoTempo(k){
   return GRUPOS[k]||(/^p(?:par|f\d+|\d+)\d$/.test(k)?k.slice(0,-1):k);
 }
 function bloqueioTempo(k){
-  const t=P.tempo,grupo=grupoTempo(k),repetivel=grupo==='estudo'||grupo==='treino'||(k.startsWith('rel:')&&['conviver','conversa','elogio','desculpa','presente','encontro','discussao'].includes(k.split(':').pop()));
+  const t=P.tempo,grupo=grupoTempo(k),repetivel=grupo==='estudo'||grupo==='treino'||(k.startsWith('rel:')&&['conviver','conversa','elogio','desculpa','presente','encontro','discussao','intimo','cama','motel'].includes(k.split(':').pop()))||k.startsWith('int:');
   if(t.hoje.includes(grupo))return 'Atividade já feita hoje';
   if((grupo==='estudo'||grupo==='treino')&&t.contagem[grupo]>=3)return 'Limite de 3 sessões neste ano';
   if(!repetivel&&P.used.includes(k))return 'Feito este ano';
@@ -2527,11 +2999,16 @@ function acoesPessoa(n,grupo){
     b.push(['Flertar',()=>respostaSocial(n,'Flertou',[5,3,3,14,'A conversa ganhou um clima especial.'],[-3,-2,-2,-5,'O clima não estava para romance.']),'flerte']);
     b.push([grupo==='ex'?'Tentar reatar':'Pedir em namoro',()=>comecarNamoro(n),'namoro']);
   }
+  if(['amigos','colegas','conhecidos','ex'].includes(grupo)&&adultos(n)){
+    b.push([n.colorida?'Chamar para uma noite juntos':'Tentar levar para a cama',()=>tentarCama(n),'cama',true]);
+    if(n.colorida)b.push(['Encerrar o lance',()=>encerrarLance(n),'fimlance',true]);
+  }
   if(grupo==='amigos'||grupo==='colegas'||grupo==='conhecidos')b.push(['Se afastar',()=>confirmarRel(n,'afastar','Dar um tempo',`Você quer se afastar de ${n.n}?`,[['Confirmar',()=>{
     for(const l of [P.amigos,P.colegas,P.conhecidos])removerNPC(l,n);
     n.vinculo='Afastado(a)';P.afastados.push(n);efeitoRel(n,'Afastamento',-12,-12,-2);return 'Vocês deixaram de manter contato regular.';
   }]]),'afastar',true]);
   if(grupo==='par'){
+    if(adultos(n)){b.push(['Fazer amor',()=>fazerAmor(n),'intimo',true]);b.push(['Ir ao motel',()=>motelRel(n),'motel',true])}
     b.push(['Encontro a dois',()=>confirmarRel(n,'encontro','Combinar um encontro','Escolha o programa.',[
       ['Passeio na praça (grátis)',()=>{efeitoRel(n,'Encontro',6,5,5,8);return 'Vocês caminharam juntos e esqueceram do tempo.'}],
       ['Lanche e cinema (R$ 100)',()=>{M(-100,'Encontro');efeitoRel(n,'Encontro',8,6,6,10);return 'O encontro terminou com boas risadas.'},()=>!temSaldo(100)],
@@ -2677,6 +3154,9 @@ function bloqueioRelacao(x,j){
   if(tipo==='namoro'&&!podeNamorar(n))return 'Exige solteiros, afinidade 55%, confiança 45%, romance 35% e boa convivência';
   if(tipo==='noivado'&&(n.rel<70||n.confianca<60))return 'Exige afinidade 70% e confiança 60%';
   if(tipo==='casamento'&&!temSaldo(500))return 'Precisa de R$ 500';
+  if(tipo==='cama'&&n.conflito)return 'Vocês estão em conflito';
+  if(tipo==='cama'&&n.status!=='Solteiro(a)'&&!n.colorida)return 'Pessoa comprometida';
+  if(tipo==='motel'&&!temSaldo(90))return 'Precisa de R$ 90';
   if(tipo==='filho'&&(P.planoFamilia||n.rel<55||n.confianca<50))return P.planoFamilia?'Já existe um plano familiar':'Exige afinidade 55% e confiança 50%';
   return bloqueioTempo(chaveRelacao(x,j));
 }
@@ -2685,7 +3165,7 @@ function renderRelacoes(){
   const avatarNPC=n=>n.look?avatar(n.look,n.g,n.a,n.cor||P.cor,80,'#fde2ea'):'';
   const barra=(nome,v,cor)=>`<div class="relstat"><span>${esc(nome)}</span><b>${v}%</b><div class="minitrack"><div style="width:${cl(v)}%;background:${cor}"></div></div></div>`;
   const estado=n=>n.ausente?'Ausente':n.vivo===false?'Falecido(a)':n.disponivel?'Disponível':'Ocupado(a)';
-  const titulo=x=>x.grupo==='amigos'&&x.p.melhorAmigo?'Melhor amizade':x.p.papel||x.p.vinculo;
+  const titulo=x=>(x.grupo==='amigos'&&x.p.melhorAmigo?'Melhor amizade':x.p.papel||x.p.vinculo)+(x.p.colorida&&x.grupo!=='par'?' · contatinho':'');
   const mini=x=>`<button class="relcard" data-rel-id="${esc(x.p.id)}"><span class="av">${avatarNPC(x.p)}</span><span class="relname"><strong>${esc(x.p.n)}</strong><small>${esc(titulo(x))} · ${esc(x.p.a+' anos')} · ${esc(estado(x.p))}</small>${x.p.vivo?barra('Afinidade',x.p.rel,'var(--pk)'):''}</span><span class="relchev" aria-hidden="true">›</span></button>`;
   if(perfil){
     const x=perfil,n=x.p;
@@ -2702,7 +3182,7 @@ function renderRelacoes(){
   const fila=P.planoFamilia?`<div class="facts"><div><span>Plano familiar</span><b>${esc(P.planoFamilia.tipo)} · ${P.planoFamilia.ano}</b></div></div>`:'';
   return `<div class="relsummary"><div><b>${todos.filter(x=>x.p.vivo).length}</b><small>Pessoas</small></div><div><b>${P.amigos.filter(n=>n.vivo).length}</b><small>Amizades</small></div><div><b>${P.fil.length}</b><small>Filhos</small></div></div>`+
     grupo('Família',r.fam.filter(x=>x.p.vivo||x.p.ausente))+
-    '<h5>Vida amorosa</h5>'+(r.par.length?mini(r.par[0]):r.can?procurar('amor','Conhecer alguém','Escolher entre pessoas novas'):'<p class="relmuted">O romance começa aos 15 anos.</p>')+fila+
+    '<h5>Vida amorosa</h5>'+(r.par.length?mini(r.par[0]):r.can?procurar('amor','Conhecer alguém','Escolher entre pessoas novas'):'<p class="relmuted">O romance começa aos 15 anos.</p>')+fila+(estaPreso()?'':renderIntimo())+
     grupo('Filhos e netos',vivos(r.fil))+
     grupo('Pessoas que você conheceu',vivos(r.conhecidos))+
     '<h5>Amizades</h5>'+vivos(r.amigos).map(mini).join('')+(P.age>=5?procurar('amigo','Conhecer novas pessoas','Vizinhança e vida social'):'')+
@@ -2743,7 +3223,7 @@ function renderSheet(reset=false){
     list(PAT());
     if(P.livro.length){h+='<h5>Livro-caixa (últimos lançamentos)</h5>'+facts(P.livro.slice(-10).reverse().map(x=>[esc(x.motivo)+' · '+x.ano+'/'+x.dia,R$(reais(x.valorCent))]))}
   }
-  if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':P.par.noivo?'Noiv'+o_a()+' de ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],...(P.social?.ativo?[['Fama',nivelFama()+' · '+fmtNum(totalSeg())+' seguidores']]:[]),['Dinheiro',R$(P.m)],['Condicionamento',P.condicionamento+'%'],['Patrimônio líquido',R$(reais(patrimonio()))],...(P.migracao?[['Nota de migração',P.migracao]]:[]),...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
+  if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':P.par.noivo?'Noiv'+o_a()+' de ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],...(P.justica?.condenacoes||P.justica?.absolvicoes?[['Processos',`${P.justica.condenacoes} condenação(ões) · ${P.justica.absolvicoes} absolvição(ões)`]]:[]),...(P.social?.ativo?[['Fama',nivelFama()+' · '+fmtNum(totalSeg())+' seguidores']]:[]),['Dinheiro',R$(P.m)],['Condicionamento',P.condicionamento+'%'],['Patrimônio líquido',R$(reais(patrimonio()))],...(P.migracao?[['Nota de migração',P.migracao]]:[]),...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
   if(sheet==='s')h+=estaPreso()?'<p class="relmuted">Na prisão não há acesso às redes.</p>':renderRedes();
   if(sheet==='r')h+=estaPreso()?'<p class="relmuted">As visitas estão disponíveis nas atividades da prisão.</p>':renderRelacoes();
   if(sheet==='f'&&P.age>=18){
@@ -2768,6 +3248,7 @@ function executarAcao(k){
   }
   if(k==='dia'){proximoDia();return true}
   if(k.startsWith('soc:'))return executarSocial(k);
+  if(k.startsWith('int:'))return executarIntimo(k);
   if(k==='rel-voltar'){relPerfil=null;renderSheet(true);return true}
   if(k==='escola'&&P.age>=5&&(P.sch||P.fac)){escolherContato(k);save();return true}
   if(k==='trabalho'&&P.job){escolherContato(k);save();return true}
@@ -2835,7 +3316,7 @@ function migrate(p){
   p.amigos??=[];
   p.par??=null;p.pais??=[];p.fil??=[];
   p.exRelacoes??=[];
-  p.social??=novoSocial();p.eventosSudeste??={};p.reality??=null;
+  p.social??=novoSocial();p.intimo??=novoIntimo(p.seed||1);p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};
