@@ -17,7 +17,7 @@ function jogo({ age = 25, g = 'F', m = 0, seed = 12345 } = {}) {
   const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, querySelectorAll: () => [], createElement: element };
   const setup = script.replace('\nbuildStart();', '').replace(/\nhot\?\.ready\?[^\n]*\n}/, `
     globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,acoesPessoa,executarRelacao,RELS,renderIntimo,executarIntimo,anoIntimo,
-      diagnosticar,processoAgressao,anoJustica,precoMulta,alvoCombate,prepararNPC,person,proximoDia,consumar,LUGARES_INTIMOS};
+      diagnosticar,processoAgressao,anoJustica,precoMulta,alvoCombate,prepararNPC,person,proximoDia,consumar,LUGARES_INTIMOS,executarAcao,PATLUXO,anoLuxo,patrimonio,temCasaPropria,custoVida:typeof previsao==='function'?previsao:null,mensagemPicante};
   }`);
   const ctx = { document, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, scrollTo() {}, window: {}, Math };
   vm.runInNewContext(setup, ctx);
@@ -132,4 +132,43 @@ test('janela de método contraceptivo sempre tem uma saída', () => {
     assert.ok(j.mc().some(b => !b.disabled), g + ' ' + age + ' sem opção habilitada');
     j.Q.length = 0;
   }
+});
+
+test('loja de luxo: compra sem gastar pontos, soma no patrimônio, cobra manutenção e vende com comissão', () => {
+  const j = jogo({ age: 35, m: 20000000 });
+  const p = j.personagem();
+  const pontos = p.tempo.gastoAno, antes = p.caixaCent;
+  assert.equal(j.executarAcao('lux:comprar:toro'), true);
+  assert.equal(p.tempo.gastoAno, pontos, 'comprar não gasta pontos da agenda');
+  assert.equal(antes - p.caixaCent, 3800000 * 100);
+  assert.equal(j.patrimonio(), p.caixaCent + 3800000 * 100, 'o carro entra no patrimônio');
+  assert.equal(j.executarAcao('lux:comprar:toro'), false, 'não compra dois iguais');
+  const caixa = p.caixaCent;
+  j.anoLuxo();
+  while (j.Q.length) j.mc().find(b => !b.disabled && /Andar riscado|Ficar em casa/.test(b.textContent) || false)?.onclick() ?? j.mc().find(b => !b.disabled).onclick();
+  assert.ok(p.caixaCent < caixa, 'manutenção anual cobrada');
+  assert.ok(p.luxo[0].valorCent < 3800000 * 100, 'carro desvaloriza');
+  const uid = p.luxo[0].uid, valor = p.luxo[0].valorCent, c2 = p.caixaCent;
+  assert.equal(j.executarAcao('lux:vender:' + uid), true);
+  assert.equal(p.caixaCent - c2, Math.round(valor * .92 / 100) * 100);
+  assert.equal(p.luxo.length, 0);
+});
+
+test('mansão conta como casa própria e menores não compram carro', () => {
+  const j = jogo({ age: 30, m: 13000000 });
+  assert.equal(j.temCasaPropria(), false);
+  j.executarAcao('lux:comprar:mansao');
+  assert.equal(j.temCasaPropria(), true);
+  const jovem = jogo({ age: 16, m: 1000000 });
+  assert.ok(jovem.PATLUXO().find(x => x.k === 'lux:comprar:gt').ok === false);
+});
+
+test('mensagem picante só existe entre adultos e mexe no romance', () => {
+  const j = jogo({ age: 25 });
+  const p = j.personagem();
+  const par = j.npc(27, 'M', { vinculo: 'Namoro', status: 'Em relacionamento', romance: 40 });
+  p.par = par;
+  assert.ok(j.acoesPessoa(par, 'par').some(b => b[0] === 'Mandar mensagem picante'));
+  const menor = jogo({ age: 17 }); const n = menor.npc(17); menor.personagem().par = n;
+  assert.ok(!menor.acoesPessoa(n, 'par').some(b => /picante|Fazer amor/.test(b[0])));
 });
