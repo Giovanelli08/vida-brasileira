@@ -1139,6 +1139,15 @@ function matricular(c,pay){
 }
 // ---------- vida social ----------
 const PERFIS_SOCIAIS=['Carinhoso(a)','Tranquilo(a)','Reservado(a)','Brincalhão(ona)','Ambicioso(a)','Cabeça-dura','Extrovertido(a)'];
+// 0.13: a personalidade concorda com o gênero da pessoa ("Brincalhão(ona)" vira "Brincalhona" para ela).
+function perfilDe(n){
+  const p=n?.personalidade||'';
+  const m=p.match(/^(.*?)\((a|ona)\)$/);
+  if(!m)return p;
+  const base=m[1];
+  if(n.g!=='F')return base;
+  return m[2]==='ona'?base.replace(/ão$/,'ona'):base.replace(/o$/,'a');
+}
 const INTERESSES_SOCIAIS=['Futebol','Música','Cinema','Tecnologia','Livros','Culinária','Viagens','Jogos','Arte','Dança','Natureza','Esportes'];
 function prepararDadosNPC(npc,vinculo,id){
   npc.id??=id();
@@ -1191,13 +1200,16 @@ function iniciarFamilia(){
   }
 }
 function pessoasSociais(){return [...P.pais,...P.familia,...P.fil,...P.netos,...P.amigos,...P.colegas,...P.conhecidos,...P.exRelacoes,...P.afastados,...(P.par?[P.par]:[])]}
-function virarRelacao(npc,anoAnterior){
+function virarRelacao(npc,anoAnterior,semConvivencia){
   if(npc.vivo===false)return;
   npc.a++;
   if(npc.contato?.ano!==anoAnterior){
     const perda=npc.vinculo==='Amizade'?4:npc.vinculo==='Conhecido(a)'?5:2;
     npc.rel=cl(npc.rel-perda);
-    if(npc.vinculo!=='Ex'&&npc.vinculo!=='Afastado(a)'&&npc.rel>=5)log(`Sem convivência no ano anterior: afinidade com ${npc.n} −${perda}.`);
+    if(npc.vinculo!=='Ex'&&npc.vinculo!=='Afastado(a)'&&npc.rel>=5){
+      if(semConvivencia)semConvivencia.push(`${npc.n.split(' ')[0]} −${perda}`);
+      else log(`Sem convivência no ano anterior: afinidade com ${npc.n} −${perda}.`);
+    }
   }
   npc.disponivel=chance(.94);
   if(npc.a>=4&&npc.a<18&&npc.prof==='Primeira infância')npc.prof='Estudante';
@@ -1223,10 +1235,17 @@ function nomesBebe(sexo,atual){
 }
 const PAPEIS_PERTO=['Mãe','Pai','Irmão','Irmã','Avó','Avô','Filho','Filha'];
 function pessoaProxima(n){return P.par===n||P.fil.includes(n)||P.pais.includes(n)||PAPEIS_PERTO.includes(n.papel)&&n.rel>=40||n.melhorAmigo||n.rel>=70}
+// 0.13: uma linha só por ano para quem ficou sem convivência, em vez de uma por pessoa.
+function resumoSemConvivencia(lista){
+  if(!lista.length)return '';
+  const max=4,mostra=lista.slice(0,max).join(', '),resto=lista.length-max;
+  return `Sem convivência no ano anterior: a afinidade caiu com ${mostra}${resto>0?` e mais ${resto} ${resto===1?'pessoa':'pessoas'}`:''}.`;
+}
 function anoSocial(anterior){
+  const semConvivencia=[];
   for(const npc of [...new Map(pessoasSociais().map(n=>[n.id,n])).values()]){
     if(!npc.vivo)continue;
-    virarRelacao(npc,anterior);
+    virarRelacao(npc,anterior,semConvivencia);
     if(npc.a>=62&&chance(cl((npc.a-60)*1.1+(60-npc.saude)*.2,1,75)/100)){
       npc.vivo=false;npc.disponivel=false;npc.falecimento=year();
       registrarRelacao(npc,'Falecimento');
@@ -1242,6 +1261,7 @@ function anoSocial(anterior){
       }
     }
   }
+  if(semConvivencia.length)log(resumoSemConvivencia(semConvivencia));
   if(P.par&&P.par.rel<15&&chance(.5))log(separarPar(P.par,'Término por desgaste'),B);
   if(P.age<=10&&P.familia.filter(n=>n.papel==='Irmão'||n.papel==='Irmã').length<3&&P.pais[0]?.vivo&&P.pais[0].a<42&&chance(.12)){
     const g=pick(['F','M']),n=npcFamilia(g,0,g==='F'?'Irmã':'Irmão',pick(NM[g])+' '+P.nome.split(' ').pop());
@@ -1892,7 +1912,23 @@ const EV=[
  {a:[8,30],w:1,once:'cabelo',ok:()=>(P.cor==='Preta'||P.cor==='Parda')&&!['afro','cacheado','trancas','careca','raspado'].includes(P.look.h),t:()=>'Você está pensando em parar de alisar e assumir o cabelo natural.',c:[['Assumir o black power',()=>{S('fel',7);S('apa',3);P.look.h='afro';return['Transição capilar feita. Você se reconheceu no espelho.',G]}],['Assumir os cachos',()=>{S('fel',7);S('apa',3);P.look.h='cacheado';return['Cachos definidos e autoestima lá em cima.',G]}],['Ainda não',()=>'Cada um no seu tempo.']]},
  {a:[17,30],w:2,once:'col',ok:()=>PPI(P.cor)&&P.fac,fx:()=>{S('fel',6);S('int',2);return['Você entrou num coletivo de estudantes '+(P.cor==='Indígena'?'indígenas':'negros')+' na faculdade. Fez amigos para a vida.',G]}},
  {a:[4,95],w:2,ok:()=>P.cor==='Indígena',fx:()=>{S('fel',6);return['Você participou de um encontro do seu povo, com cantos, pinturas e comida tradicional.',G]}},
- {a:[8,95],w:1,ok:()=>P.cor==='Amarela',t:()=>'Alguém te chamou de "japa" de novo, sem nem saber de onde sua família veio.',c:[['Explicar com bom humor',()=>{S('fel',1);return'A pessoa ficou sem graça e aprendeu.'}],['Deixar pra lá',()=>{S('fel',-2);return'Já cansou de explicar.'}]]}
+ {a:[8,95],w:1,ok:()=>P.cor==='Amarela',t:()=>'Alguém te chamou de "japa" de novo, sem nem saber de onde sua família veio.',c:[['Explicar com bom humor',()=>{S('fel',1);return'A pessoa ficou sem graça e aprendeu.'}],['Deixar pra lá',()=>{S('fel',-2);return'Já cansou de explicar.'}]]},
+ // 0.13: velhice com mais acontecimentos (70 anos em diante)
+ {a:[70,110],w:2,ok:()=>P.netos.some(n=>n.vivo),t:()=>{const n=pick(P.netos.filter(x=>x.vivo));return `${n.n.split(' ')[0]}, seu neto ou neta, veio passar as férias com você.`},c:[['Ensinar a receita de família',()=>{S('fel',7);return['A receita agora tem herdeiro. A cozinha ficou uma bagunça feliz.',G]}],['Contar as histórias de quando você era jovem',()=>{S('fel',6);S('int',1);return['Ninguém acreditou na metade, mas todo mundo riu.',G]}],['Deixar no celular e cochilar no sofá',()=>{S('fel',2);return'Foi um descanso para os dois.'}]]},
+ {a:[70,110],w:1,once:'viuvez',ok:()=>P.afastados.some(n=>n.vinculo==='Companheiro(a) falecido(a)'),t:()=>'A casa ficou silenciosa demais desde que você ficou viúv'+o_a()+'.',c:[['Entrar num grupo de convivência da terceira idade',()=>{S('fel',8);return['Bingo às terças, baile às sextas e amizades novas.',G]}],['Ir morar perto dos filhos',()=>{S('fel',4);return'Os netos agora aparecem todo dia.'},()=>!P.fil.some(f=>f.vivo)],['Ficar em casa com as lembranças',()=>{S('fel',-6);S('sau',-2);return['A saudade pesou neste ano.',B]}]]},
+ {a:[70,110],w:1,once:'bodas',ok:()=>P.par?.cas,t:()=>`Bodas! Você e ${P.par.n.split(' ')[0]} estão juntos há muitos anos e a família quer comemorar.`,c:[['Festa com a família toda (R$ 3.000)',()=>{M(-3000,'Festa de bodas');S('fel',10);if(P.par)P.par.rel=cl(P.par.rel+8);return['Renovaram os votos com os netos levando as alianças.',G]},()=>!temSaldo(3000)],['Almoço simples em casa',()=>{S('fel',6);if(P.par)P.par.rel=cl(P.par.rel+4);return['Bolo, fotos antigas e muita risada.',G]}]]},
+ {a:[78,110],w:1,once:'asilo',ok:()=>P.fil.some(f=>f.vivo&&f.a>=30),t:()=>'Seus filhos estão discutindo se é hora de você ir para uma casa de repouso.',c:[['Aceitar ir para uma casa de repouso',()=>{S('fel',-3);S('sau',4);return'Tem enfermeira, horário para tudo e um vizinho de quarto que ronca.'}],['Ir morar com um dos filhos',()=>{S('fel',3);return'Casa cheia de novo. Às vezes, cheia até demais.'}],['Bater o pé e ficar na sua casa',()=>{S('fel',4);S('sau',-2);return'Sua casa, suas regras.'}]]},
+ {a:[72,110],w:1,once:'bengala',t:()=>'O médico recomendou começar a usar bengala.',c:[['Usar sem vergonha nenhuma',()=>{S('sau',3);return['Menos tombos e mais segurança na rua.',G]}],['Recusar: "bengala é coisa de velho"',()=>{if(chance(.35)){S('sau',-8);return['Você tropeçou no meio-fio e se machucou feio.',B]}S('fel',1);return'Por enquanto, deu certo.'}]]},
+ {a:[70,110],w:2,t:()=>'A caixinha de remédios da semana já tem mais divisórias do que a de costura.',c:[['Organizar tudo com alarme no celular',()=>{S('sau',3);S('int',1);return['Nenhuma dose esquecida.',G]}],['Ir tomando de cabeça',()=>{if(chance(.4)){S('sau',-4);return['Tomou o da pressão duas vezes. Susto e tontura.',B]}return'Até agora, a memória deu conta.'}]]},
+ {a:[70,95],w:1,once:'smart',t:()=>'Ganhou dos netos o seu primeiro celular moderno.',c:[['Aprender a mandar áudio e figurinha',()=>{S('fel',6);S('int',2);return['Agora você manda "bom dia" com flores para o grupo da família todo dia.',G]}],['Pedir o antigo de volta',()=>{S('fel',-1);return'O de flip ainda liga e é o que importa.'}]]},
+ {a:[65,110],w:2,t:()=>'Chegou uma mensagem: "Oi, '+(P.g==='F'?'vó':'vô')+', troquei de número. Preciso de um pix urgente de R$ 2.000."',c:[['Ligar para o número antigo do neto',()=>{S('int',1);return['Era golpe. O neto estava na aula, tranquilo.',G]}],['Fazer o pix na hora',()=>{M(-2000,'Golpe do falso parente');S('fel',-8);return['Era golpe. O dinheiro sumiu e a vergonha ficou.',B]},()=>!temSaldo(2000)]]},
+ {a:[70,110],w:1,ok:()=>!!P.apos,t:()=>'O INSS chamou para a prova de vida.',c:[['Ir à agência cedo',()=>{S('fel',-2);return'Três horas de fila para provar que está viv'+o_a()+'.'}],['Fazer pelo aplicativo com a ajuda do neto',()=>{S('int',1);return['Uma selfie e pronto. A tecnologia às vezes ajuda.',G]}]]},
+ {a:[70,95],w:2,t:()=>'Abriu turma de hidroginástica no clube do bairro.',c:[['Entrar na turma',()=>{S('sau',4);S('fel',4);return['Água morna, música dos anos 80 e fofoca em dia.',G]}],['Ficar em casa',()=>'O sofá também é um clube.']]},
+ {a:[70,100],w:1,t:()=>'Baile da saudade no salão da igreja no sábado.',c:[['Dançar a noite toda',()=>{S('fel',7);S('sau',-1);return['Você ainda manda bem no bolero.',G]}],['Só ver os outros dançando',()=>{S('fel',3);return'A música trouxe boas lembranças.'}]]},
+ {a:[75,110],w:1,once:'memorias',t:()=>'Você pensou em escrever as suas memórias.',c:[['Escrever num caderno à mão',()=>{S('fel',6);S('int',2);return['Um caderno inteiro com a sua vida. Os netos vão ler um dia.',G]}],['Gravar áudios contando as histórias',()=>{S('fel',5);return['Horas de áudio que a família vai guardar para sempre.',G]}],['Deixar para lá',()=>'Algumas histórias ficam melhor só na memória.']]},
+ {a:[65,110],w:2,fx:()=>{S('sau',2);return'Tomou a vacina da gripe no posto. Ganhou um adesivo e um pirulito da enfermeira.'}},
+ {a:[75,110],w:1,t:()=>'Você escorregou no banheiro de casa.',c:[['Instalar barras de apoio (R$ 400)',()=>{M(-400,'Barras de apoio');S('sau',-2);return'Doeu, mas agora o banheiro está mais seguro.'},()=>!temSaldo(400)],['Seguir como antes',()=>{S('sau',-6);return['Um hematoma enorme e medo de tomar banho sozinh'+o_a()+'.',B]}]]},
+ {a:[70,100],w:1,t:()=>'A excursão da terceira idade vai para Aparecida e depois para a praia.',c:[['Ir na excursão (R$ 900)',()=>{M(-900,'Excursão');S('fel',8);return['Ônibus cantando o caminho todo. Melhor viagem em anos.',G]},()=>!temSaldo(900)],['Ficar desta vez',()=>'Fica para a próxima.']]}
 ];
 const RE={
  N:[
@@ -3455,7 +3491,7 @@ function diagnosticarDoenca(id,chanceDiag,custo){
   const plano=temPlano(),custoAno=plano?Math.round(d.custoAno*.3):d.custoAno,sus=Math.round(d.custoAno*.2);
   ask(`Diagnóstico: ${d.n}`,`O resultado saiu: ${d.n.toLowerCase()}. ${d.grave?'É grave, e o tratamento precisa começar já.':'Dá para controlar com tratamento contínuo.'} Tratamento: ${d.med}.`,[
     [`Tratar pelo ${plano?'plano de saúde':'particular'} (${R$(custoAno)} por ano)`,()=>{reg.tratada=true;reg.custo=custoAno;S('fel',2);return ['Você começou o tratamento. Constância é o segredo.',G]},()=>!temSaldo(custoAno)],
-    [`Tratar pelo SUS (remédios na farmácia popular, ${R$(sus)} por ano)`,()=>{reg.tratada=true;reg.custo=sus;S('fel',1);return ['Você entrou no tratamento pelo SUS. A fila é longa, mas o acompanhamento vem.',G]}],
+    [`Tratar pelo SUS (remédios na farmácia popular, ${R$(sus)} por ano)`,()=>{reg.tratada=true;reg.custo=sus;reg.sus=true;S('fel',1);return ['Você entrou no tratamento pelo SUS. A fila é longa, mas o acompanhamento vem.',G]}],
     ['Não tratar agora',()=>{S('fel',-3);return ['Você preferiu não tratar. A doença segue sem freio.',B]}]
   ]);
   return ['Diagnóstico confirmado.',B];
@@ -3466,7 +3502,12 @@ function anoDoencas(){
     const d=DOENCAS[reg.id];if(!d||!d.cron)continue;
     reg.anos++;
     const paga=reg.tratada&&reg.custo&&temSaldo(reg.custo);
-    if(reg.tratada&&reg.custo){if(paga)M(-reg.custo,'Tratamento: '+d.n);else{reg.tratada=false;log(`Sem dinheiro para o tratamento de ${d.n.toLowerCase()}: você parou de se tratar.`,B)}}
+    if(reg.tratada&&reg.custo){
+      if(paga)M(-reg.custo,'Tratamento: '+d.n);
+      // 0.13: no SUS, quem não pode pagar recebe os remédios de graça pela Farmácia Popular.
+      else if(reg.sus)log(`Sem dinheiro para os remédios de ${d.n.toLowerCase()}: você passou a pegar de graça na Farmácia Popular.`);
+      else{reg.tratada=false;log(`Sem dinheiro para o tratamento de ${d.n.toLowerCase()}: você parou de se tratar.`,B)}
+    }
     const mult=reg.tratada?.25:1,dano=Math.round(rnd(d.anual[0],d.anual[1])*mult);
     if(dano)S('sau',-dano);
     if(d.fel)S('fel',Math.round(rnd(d.fel[0],d.fel[1])*(reg.tratada?.5:1)));
@@ -3475,11 +3516,27 @@ function anoDoencas(){
       log(`Boa notícia: ${d.n.toLowerCase()} entrou em remissão depois do tratamento.`,G);continue;
     }
     if(!reg.tratada&&d.letalSem&&chance(d.letalSem*(1+reg.anos/5))){
-      P.flags.causaMorte='complicações '+(/^[aeiou]/i.test(d.n)?'do ':'do ')+d.n.toLowerCase()+' sem tratamento';die(P.flags.causaMorte);return;
+      P.flags.causaMorte='complicações '+(/(ão|a)$/i.test(d.n.split(' ')[0])?'da ':'do ')+d.n.toLowerCase()+' sem tratamento';die(P.flags.causaMorte);return;
     }
-    if(!reg.diag&&chance(.3))investigarDoenca(reg.id);
+    // 0.13: com a saúde baixa, os sintomas ficam difíceis de ignorar e a investigação vem mais cedo.
+    if(!reg.diag&&chance(P.s.sau<40?.6:.3))investigarDoenca(reg.id);
     else if(reg.diag)log(`${d.n}: ${reg.tratada?'controle em dia':'sem tratamento, piorando'}${dano?` (−${dano} de saúde)`:''}.`,reg.tratada?'':B);
   }
+  avisarSemTratamento();
+}
+// 0.13: aviso anual para doença crônica diagnosticada e sem tratamento, com um botão direto para o SUS.
+function avisarSemTratamento(){
+  if(!P.vivo||estaPreso())return false;
+  const sem=(P.doencas||[]).filter(r=>r.diag&&!r.tratada&&DOENCAS[r.id]?.cron);
+  if(!sem.length)return false;
+  const nomes=sem.map(r=>DOENCAS[r.id].n.toLowerCase());
+  const lista=nomes.length>1?nomes.slice(0,-1).join(', ')+' e '+nomes.at(-1):nomes[0];
+  const custoSus=sem.reduce((t,r)=>t+Math.round(DOENCAS[r.id].custoAno*.2),0);
+  ask(`Aos ${P.age} anos — ⚠️ Doença sem tratamento`,`Você está com ${lista} e não está se tratando. Sem tratamento, a saúde cai todo ano e o risco de morrer aumenta. No SUS, os remédios saem por ${R$(custoSus)} por ano, ou de graça na Farmácia Popular para quem não pode pagar.`,[
+    ['Começar o tratamento pelo SUS',()=>{for(const r of sem){r.tratada=true;r.sus=true;r.custo=Math.round(DOENCAS[r.id].custoAno*.2)}S('fel',1);return [`Você começou a tratar ${lista} pelo SUS. Constância é o segredo.`,G]}],
+    ['Continuar sem tratar',()=>{S('fel',-1);return ['Você deixou o tratamento para depois. A doença não espera.',B]}]
+  ]);
+  return true;
 }
 function eventoDoenca(){
   if(!P.vivo||estaPreso()||P.episodio)return false;
@@ -5106,17 +5163,36 @@ function confirmarAno(){
 }
 
 // De vez em quando alguém se aproxima de você, como na vida real: escola, vizinhança, trabalho, academia.
+// 0.13: no máximo uma vez a cada 3 anos, com lugares e conversas de acordo com a idade.
+const APROXIMACAO_INTERVALO=3;
+const LUGARES_APROXIMACAO=[
+  {ate:12,l:['na escola','na rua de casa','no campinho','na saída da aula','no parquinho','no aniversário de um colega']},
+  {ate:17,l:['na escola','no curso de inglês','na quadra do bairro','numa festa de 15 anos','no grupo da sala','no ônibus da escola']},
+  {ate:29,l:['na faculdade','no trabalho','na academia','num show','numa festa de aniversário','na fila do mercado','no ponto de ônibus','num churrasco de amigos']},
+  {ate:59,l:['no trabalho','na vizinhança','na academia','na igreja','na reunião da escola dos filhos','na fila do mercado','no grupo de corrida','no churrasco do condomínio']},
+  {ate:200,l:['na praça','na igreja','no grupo da terceira idade','na fila do banco','no posto de saúde','no baile da saudade','na hidroginástica','na feira']}
+];
+const CONVERSAS_APROXIMACAO=[
+  {ate:12,l:['chamou você para brincar','perguntou se podia sentar do seu lado','ofereceu metade do lanche']},
+  {ate:17,l:['puxou assunto sobre uma série','pediu ajuda com a lição','perguntou qual música você estava ouvindo']},
+  {ate:59,l:['puxou assunto','comentou alguma coisa sobre o tempo e a conversa rendeu','pediu uma informação e acabou ficando para conversar']},
+  {ate:200,l:['puxou assunto sobre os netos','reclamou do preço do remédio e a conversa rendeu','contou uma história antiga e riu da própria piada']}
+];
+const pickFaixa=(faixas,idade)=>pick(faixas.find(f=>idade<=f.ate).l);
 function aproximacaoSocial(){
-  if(P.age<5||estaPreso()||P.episodio||!chance(P.age<18?.6:.45))return false;
+  if(P.age<5||estaPreso()||P.episodio)return false;
+  if(P.flags.aproximacao!=null&&year()-P.flags.aproximacao<APROXIMACAO_INTERVALO)return false;
+  if(!chance(P.age<18?.6:.45))return false;
+  P.flags.aproximacao=year();
   const g=pick(['M','F']),menor=P.age<18;
   const min=menor?Math.max(5,P.age-2):Math.max(18,P.age-8),max=menor?Math.min(17,P.age+3):Math.min(90,P.age+10);
-  const origem=menor?pick(['na escola','na rua de casa','no campinho','na saída da aula']):pick(['no trabalho','na vizinhança','na academia','na faculdade','na fila do mercado','na igreja','no ponto de ônibus']);
+  const origem=pickFaixa(LUGARES_APROXIMACAO,P.age),conversa=pickFaixa(CONVERSAS_APROXIMACAO,P.age);
   const n=prepararNPC({...person(g,rnd(min,Math.max(min,max)),rnd(0,3),pick(COR)),rel:rnd(45,65)},'Conhecido(a)');
-  n.origem=origem.replace(/^n[ao]s? /,'');n.confianca=rnd(35,50);if(n.a<18)n.prof='Estudante';
+  n.origem=origem.replace(/^(n[ao]s?|num[a]?) /,'');n.confianca=rnd(35,50);if(n.a<18)n.prof='Estudante';
   const rom=idadeRomantica(n)&&!P.par&&n.status==='Solteiro(a)'&&chance(.3);
   if(rom){n.romance=rnd(20,38);n.potencialRomance=true}
   const lado=g==='F'?'Ela':'Ele';
-  ask(`Aos ${P.age} ${P.age===1?'ano':'anos'} — Alguém se aproxima`,`${n.n}, ${n.a} anos, chegou perto de você ${origem} e puxou assunto. ${lado} parece ${n.personalidade.replace(/\(.*\)/,'').trim().toLowerCase()}${rom?' e deu uns sorrisos a mais':''}. O que você faz?`,[
+  ask(`Aos ${P.age} ${P.age===1?'ano':'anos'} — Alguém se aproxima`,`${n.n}, ${n.a} anos, ${conversa} ${origem}. ${lado} parece ${perfilDe(n).toLowerCase()}${rom?' e deu uns sorrisos a mais':''}. O que você faz?`,[
     ['Puxar papo e trocar contato',()=>{
       const amigo=chance(cl(55+(n.rel-50)*.5+(P.s.fel-50)*.2,35,90)/100);
       if(amigo){n.vinculo='Amizade';P.amigos.push(n);efeitoRel(n,'Primeiro contato',8,6,4);return [`Você e ${n.n} conversaram bastante e já viraram amigos.`,G]}
@@ -5185,6 +5261,7 @@ function ageUp(){
   anoDoencas();if(!P.vivo)return;
   if(P.age>45)S('sau',-rnd(0,2));
   if(P.age>70)S('sau',-rnd(1,5));
+  recuperacaoNatural();
   P.s.fel=cl(P.s.fel+(P.s.fel<55?1:-1));
   if(P.s.apa>30&&P.age>40)S('apa',-rnd(0,1));
   if(year()%4===2&&P.age>=4){if(chance(.2)){const t=TITULOS[Math.min(P.copas,4)];P.copas++;S('fel',10);log(`Copa do Mundo de ${year()}: o Brasil é ${t}campeão! Feriado nacional na prática.`,G)}else{S('fel',-3);log(`Copa do Mundo de ${year()}: a seleção caiu nas ${pick(['oitavas','quartas','semifinais'])}. Luto nacional por uma semana.`)}}
@@ -5201,6 +5278,21 @@ function ageUp(){
     P.episodio=P.age;
     log(EPISODIOS[P.age].texto);
   }
+}
+// 0.13: o corpo se recupera sozinho com o tempo, até um teto que cai com a idade.
+// Doença crônica sem tratamento corta a recuperação pela metade, e na cadeia ela é menor.
+function tetoSaudeNatural(idade){return idade<30?85:Math.max(45,Math.round(85-(idade-30)*.8))}
+function recuperacaoNatural(){
+  if(!P.vivo)return 0;
+  const teto=tetoSaudeNatural(P.age),falta=teto-P.s.sau;
+  if(falta<=0)return 0;
+  const semTratar=(P.doencas||[]).some(r=>DOENCAS[r.id]?.cron&&!r.tratada);
+  let ganho=rnd(2,5);
+  if(semTratar)ganho=Math.ceil(ganho/2);
+  if(estaPreso())ganho=Math.ceil(ganho/2);
+  ganho=Math.min(falta,ganho);
+  S('sau',ganho);
+  return ganho;
 }
 function income(){return reais(remuneracaoCent())+(P.apos?P.apos*13:0)}
 function custoVida(inc,idade){
@@ -5222,6 +5314,41 @@ function previsao(){
   const contratos=(P.social?.contratos||[]).reduce((t,c)=>t+c.valor,0);
   return {receita:inc+mesada+contratos,despesa:custo};
 }
+// 0.13: quem fica sem renda não afunda sozinho numa dívida eterna. Primeiro vem o governo
+// (BPC para quem tem 65 anos ou mais, Bolsa Família para os demais) e depois a família, se ela puder ajudar.
+const BOLSA_FAMILIA_ANO=7200,BPC_ANO=1518*12;
+function redeDeApoio(custo){
+  if(P.age<18||estaPreso()||P.crime?.faccao)return 0;
+  const falta=custo-reais(P.caixaCent);
+  if(falta<=0)return 0;
+  let recebido=0;
+  // Só conta a história no primeiro ano do benefício; nos seguintes, o valor aparece no extrato.
+  const novo=P.flags.beneficio==null||year()-P.flags.beneficio>1;P.flags.beneficio=year();
+  if(P.age>=65){
+    recebido=BPC_ANO;M(BPC_ANO,'BPC (benefício do INSS)');
+    if(novo)log(`Sem aposentadoria e sem renda, você passou a receber o BPC do INSS: ${R$(1518)} por mês.`,G);
+  }else{
+    recebido=BOLSA_FAMILIA_ANO;M(BOLSA_FAMILIA_ANO,'Bolsa Família');
+    if(novo)log(`Sem renda, você se inscreveu no CadÚnico e passou a receber o Bolsa Família: ${R$(600)} por mês.`,G);
+  }
+  const resto=falta-recebido;
+  const ajuda=[...P.pais,...P.fil.filter(f=>f.a>=25)].filter(n=>n.vivo&&n.rel>=40);
+  if(resto>0&&ajuda.length){
+    const quem=pick(ajuda),valor=Math.round(Math.min(resto,6000+P.cls*4000));
+    M(valor,'Ajuda da família');S('fel',-1);quem.rel=cl(quem.rel-2);
+    const papel=quem.papel?quem.papel.toLowerCase():quem.g==='F'?'filha':'filho';
+    log(`${quem.n.split(' ')[0]} (${papel}) ajudou com ${R$(valor)} nas contas do ano.`);
+    recebido+=valor;
+  }
+  // Ainda faltando, quem tem até 70 anos se vira com bicos: diária, faxina, entrega, venda na rua.
+  const aindaFalta=falta-recebido;
+  if(aindaFalta>0&&P.age<=70){
+    const valor=Math.min(aindaFalta,rnd(5000,11000));
+    M(valor,'Bicos');recebido+=valor;
+    if(novo)log(`Sem emprego fixo, você passou a se virar com bicos: ${pick(['diárias de obra','faxinas','entregas de bicicleta','venda de doces na rua','serviços de pintura','cuidar de carro na rua'])}. Rendeu ${R$(valor)} no ano.`);
+  }
+  return recebido;
+}
 function finance(salarioCent,mensalidades){
   const inc=reais(salarioCent)+(P.apos?P.apos*13:0),cost=custoVida(inc,P.age);
   let bz=0;
@@ -5233,6 +5360,7 @@ function finance(salarioCent,mensalidades){
     else {M(bz,'Resultado do negócio');log(`Seu negócio ${bz>=0?'lucrou':'deu prejuízo de'} ${R$(Math.abs(bz))} este ano.`,bz>=0?G:B)}
   }
   if(P.age>=10&&P.age<18)M(CLS[P.cls].mes*12,'Mesada anual');
+  if(cost&&!salarioCent&&!P.apos&&!P.biz)redeDeApoio(cost);
   // Contas novas não são cobradas duas vezes no mesmo fechamento.
   const dividasExistentes=[...P.div];
   if(cost)M(-cost,'Custo de vida e moradia');
@@ -5549,7 +5677,7 @@ function escolherContato(tipo){
   const candidatos=P.oportunidades[chave];
   ask(tipo==='amor'?'Quem você quer conhecer?':'Pessoas por perto',
     tipo==='amor'?'Cada pessoa tem uma história e suas próprias preferências. Escolha com quem quer conversar.':'Escolha alguém para puxar assunto.',[
-    ...candidatos.map(n=>[`${n.n} · ${n.a} anos · ${n.personalidade}${tipo==='amor'?' · '+n.status:''}`,()=>{
+    ...candidatos.map(n=>[`${n.n} · ${n.a} anos · ${perfilDe(n)}${tipo==='amor'?' · '+n.status:''}`,()=>{
       if(!gastarTempo(chave))return '';
       removerNPC(candidatos,n);
       if(tipo==='escola'||tipo==='trabalho'){n.vinculo='Colega de '+origem.toLowerCase();P.colegas.push(n)}
@@ -5911,7 +6039,7 @@ function renderRelacoes(){
       <div class="relhero"><span class="av">${avatarNPC(n)}</span><div><h3>${esc(n.n)} <span class="idade">(${n.a} anos)</span></h3><p>${esc(titulo(x))} · ${esc(estado(n))}</p>${n.vivo?barra('Relacionamento',n.rel,'var(--ok)'):''}</div></div>
       <div class="relmetrics">${barra('Confiança',n.confianca,'var(--bl)')}${barra('Saúde',n.saude,'var(--g)')}${(x.grupo==='par'||n.romance>0)?barra('Romance',n.romance,'var(--or)'):''}</div>
       ${x.b.length?'<h5>Atividades</h5><div class="relactions">'+x.b.map(([l],j)=>{const m=bloqueioRelacao(x,j);return `<button class="act" data-p="${esc(n.id)}" data-j="${j}" ${!m&&P.vivo?'':'disabled'}>${esc(l)}<small>${esc(m||'1 ponto ao confirmar')}</small></button>`}).join('')+'</div>':''}
-      <h5>Sobre a pessoa</h5><div class="facts">${[['Ocupação',n.prof||'Não informada'],['Origem',n.origem],['Personalidade',n.personalidade],['Interesses',n.interesses.join(' · ')],['Aparência',n.aparencia+'%'],...(n.a>=15?[['Situação amorosa',n.status]]:[]),['Convivência',n.conflito?'Em conflito':'Sem conflito registrado'],['Último contato',n.contato?n.contato.ano+' · dia '+n.contato.dia:'Sem registro']].map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+      <h5>Sobre a pessoa</h5><div class="facts">${[['Ocupação',n.prof||'Não informada'],['Origem',n.origem],['Personalidade',perfilDe(n)],['Interesses',n.interesses.join(' · ')],['Aparência',n.aparencia+'%'],...(n.a>=15?[['Situação amorosa',n.status]]:[]),['Convivência',n.conflito?'Em conflito':'Sem conflito registrado'],['Último contato',n.contato?n.contato.ano+' · dia '+n.contato.dia:'Sem registro']].map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
       <h5>Memórias</h5>${n.historico.length?`<div class="facts">${n.historico.slice(-12).reverse().map(e=>`<div><span>${e.ano} · dia ${e.dia}</span><b>${esc(e.tipo)}</b></div>`).join('')}</div>`:'<p class="relmuted">Ainda não há memórias registradas.</p>'}`;
   }
   const grupo=(nome,a)=>a.length?'<h5>'+esc(nome)+'</h5>'+a.map(mini).join(''):'';
