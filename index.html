@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.8</title>
+<title>Vida Brasileira — 0.9</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -274,12 +274,20 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
   .dock{background:light-dark(rgba(255,255,255,.95),rgba(20,30,26,.95))}
 }
 @media(prefers-reduced-motion:reduce){#game .db.age{animation:none}.delta{animation:none}}
+.pol-hero{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;color:#fff;background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 55%,#0f172a));box-shadow:0 10px 26px color-mix(in srgb,var(--pc) 35%,transparent);margin-bottom:12px}
+.pol-hero b{display:block;font:800 19px Rubik,system-ui}.pol-hero small{opacity:.9}
+.pol-ico{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:rgba(255,255,255,.2);box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.pol-meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:4px 0 12px}
+.pol-meter{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:13px}.pol-meter b{font:800 13px Rubik,system-ui}
+.pol-meter i{grid-column:1/-1;height:9px;border-radius:99px;background:light-dark(#e8eef0,#22302b);overflow:hidden}.pol-meter em{display:block;height:100%;border-radius:99px}
+@media(max-width:880px){.pol-meters{grid-template-columns:1fr}}
+.subtabs{display:flex;gap:8px;margin:0 0 14px}.subtabs button{flex:1;padding:11px 8px;border-radius:14px;border:0;font:800 14px Rubik,system-ui;background:light-dark(#eef2f7,#1f2b27);color:var(--ink);cursor:pointer}.subtabs button[aria-pressed=true]{background:linear-gradient(135deg,#3b82f6,#0ea5e9);color:#fff;box-shadow:0 6px 16px rgba(14,165,233,.3)}
 </style>
 </head>
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.8</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.9</span></div><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Onde você vai nascer, quem vai ser e que rumo sua vida vai tomar?</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Região</h2><p>Cada região tem sua comida, sua música, suas festas e seus perrengues.</p><div class="cards" id="qreg"></div></div>
     <div class="q"><h2><b>2</b>Estado e cidade</h2><p>Capital ou interior.</p><select id="quf" aria-label="Estado e cidade"></select></div>
@@ -304,7 +312,7 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.8</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.9</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -823,6 +831,7 @@ function recolherPrisao(anos,motivo){
   Q.length=0;P.episodio=null;
   pr.restantes+=anos;pr.foragido=false;pr.entradas++;pr.disciplina=55;pr.convivencia=50;
   if(P.job)sairEmprego('Prisão');
+  perderMandatoPrisao();
   if(P.fac){registrarEducacao(P.fac.c,'Interrupção por prisão');P.fac=null}
   memoriaPenal('Entrada na prisão',motivo);S('fel',-16);
   log('Você foi preso(a). Pena fictícia: '+pr.restantes+' ano(s). Motivo: '+motivo+'.',B);
@@ -1123,13 +1132,13 @@ const EV=[
  {a:[6,95],w:1,t:()=>'Você achou uma nota de R$ 50 no chão.',c:[['Ficar com ela',()=>{M(50);return'Dia de sorte.'}],['Procurar o dono',()=>{S('fel',3);return'Era de uma senhora, que te abraçou chorando.'}]]},
  {a:[0,95],w:2,fx:()=>{S('sau',-6);return['Você pegou uma gripe forte e passou uma semana de cama.',B]}},
  {a:[30,95],w:1,t:()=>'Exame de rotina: sua pressão está alta.',c:[['Mudar a alimentação e caminhar',()=>{S('sau',4);S('fel',-2);return'A pressão voltou ao normal.'}],['Deixar pra lá',()=>{S('sau',-7);return['A pressão continua alta.',B]}]]},
- {a:[18,64],w:2,ok:()=>P.job&&!P.apos,fx:()=>{if(!ofertaPromocao()){oferecerPromocao();return'Abriu uma oportunidade de promoção.'}return'O chefe elogiou seu trabalho, mas a promoção ainda exige os critérios do cargo.'}},
+ {a:[18,64],w:2,ok:()=>P.job&&!P.job.pol&&!P.apos,fx:()=>{if(!ofertaPromocao()){oferecerPromocao();return'Abriu uma oportunidade de promoção.'}return'O chefe elogiou seu trabalho, mas a promoção ainda exige os critérios do cargo.'}},
  {a:[18,64],w:1,ok:()=>P.job&&!P.job.conc&&!P.apos,fx:()=>{const r=P.job.sal*2;M(r,'Rescisão e FGTS');sairEmprego('Demissão');S('fel',-10);return['A empresa fez cortes e você foi demitid'+o_a()+'. Rescisão e FGTS: '+R$(r)+'.',B]}},
  {a:[55,110],w:2,ok:()=>P.fil.some(f=>f.a>=22),fx:()=>{S('fel',8);return['Seus netos passaram o fim de semana com você.',G]}},
  {a:[18,95],w:1,t:()=>'Black Friday: a TV de 65 polegadas está "pela metade do dobro".',c:[['Comprar por R$ 3.500',()=>{M(-3500,'TV');S('fel',4);return'Agora o futebol é em tela grande.'},()=>(!temSaldo(3500))],['Passar',()=>'Nem era desconto de verdade.']]},
  {a:[8,95],w:1,fx:()=>{S('fel',3);return'Você ganhou a rifa da quermesse: um kit churrasco.'}},
  {a:[16,95],w:1,ok:()=>year()%2===0,t:()=>'Ano de eleição. Dia de ir à urna.',c:[['Votar depois de pesquisar os candidatos',()=>{S('int',1);return'Você fez sua parte.'}],['Votar em quem o tio indicou no grupo da família',()=>{S('int',-1);return'Depois se arrependeu.'}]]},
- {a:[25,60],w:1,ok:()=>P.job,t:()=>'Seu chefe pediu para você fazer hora extra no fim de semana. De novo.',c:[['Fazer',()=>{M(Math.round(P.job.sal*.3));S('fel',-3);return'Dinheiro a mais, paciência a menos.'}],['Recusar',()=>{S('fel',2);return'Ele não gostou, mas aceitou.'}]]},
+ {a:[25,60],w:1,ok:()=>P.job&&!P.job.pol,t:()=>'Seu chefe pediu para você fazer hora extra no fim de semana. De novo.',c:[['Fazer',()=>{M(Math.round(P.job.sal*.3));S('fel',-3);return'Dinheiro a mais, paciência a menos.'}],['Recusar',()=>{S('fel',2);return'Ele não gostou, mas aceitou.'}]]},
  {a:[0,17],w:2,ok:()=>P.cls===0,fx:()=>{S('fel',-3);return['O dinheiro acabou antes do fim do mês. A janta foi arroz com ovo a semana toda.',B]}},
  {a:[0,14],w:2,once:'bf',ok:()=>P.cls===0,fx:()=>{S('fel',2);S('int',1);return['Sua família entrou no Bolsa Família. Agora a frequência na escola é sagrada.',G]}},
  {a:[14,17],w:2,once:'ja',ok:()=>P.cls<=1&&!P.job,t:()=>'Apareceu uma vaga de Jovem Aprendiz numa empresa perto de casa.',c:[['Aceitar',()=>{M(9000);S('int',1);S('fel',-1);P.wy++;return['Um ano de Jovem Aprendiz: experiência e R$ 9.000 juntos.',G]}],['Focar só na escola',()=>{S('int',2);return'Mais tempo para estudar.'}]]},
@@ -2604,6 +2613,452 @@ function PATLUXO(){
   return L;
 }
 
+// ---------- política ----------
+const PARTIDOS={
+  ppp:{n:'Partido Popular do Povo',s:'PPP',ideo:'esquerda',cor:'#dc2626',fundo:1.1,corrupcao:.5,forca:{N:1.1,NE:1.35,CO:.85,SE:1,S:.85},d:'Esquerda. Forte no Nordeste, com base sindical e nos movimentos sociais.'},
+  fvb:{n:'Frente Verde Brasileira',s:'FVB',ideo:'esquerda',cor:'#16a34a',fundo:.7,corrupcao:.25,forca:{N:1.25,NE:.9,CO:.8,SE:1.05,S:1},d:'Centro-esquerda ambientalista. Pouco dinheiro e muita militância jovem.'},
+  mcd:{n:'Movimento do Centro Democrático',s:'MCD',ideo:'centro',cor:'#f59e0b',fundo:1.6,corrupcao:1,forca:{N:1.1,NE:1.1,CO:1.1,SE:1,S:1},d:'O famoso centrão. Muito dinheiro e muitos cargos, e as propostas indecentes aparecem toda hora.'},
+  al:{n:'Aliança Liberal',s:'AL',ideo:'direita',cor:'#2563eb',fundo:1,corrupcao:.5,forca:{N:.9,NE:.8,CO:1.1,SE:1.15,S:1.15},d:'Direita liberal na economia. Forte entre empresários do Sul e do Sudeste.'},
+  pop:{n:'Partido Ordem e Progresso',s:'POP',ideo:'direita',cor:'#1e3a8a',fundo:1.2,corrupcao:.6,forca:{N:1.05,NE:.8,CO:1.35,SE:1.05,S:1.25},d:'Direita conservadora. Forte no agro, nas igrejas e no Centro-Oeste.'},
+  pna:{n:'Partido Novo Amanhã',s:'PNA',ideo:'centro',cor:'#ea580c',fundo:.45,corrupcao:.1,forca:{N:.7,NE:.75,CO:.9,SE:1.2,S:1.1},d:'Renovação e ficha limpa. Quase não tem fundo eleitoral: a campanha sai do seu bolso.'}
+};
+const CARGOS_POL={
+  vereador:{n:['Vereador','Vereadora'],nivel:1,idade:18,tipo:'municipal',sal:15000,anos:4,exec:false,dif:41,custo:[6000,35000,150000],ico:'🏘️'},
+  depest:{n:['Deputado estadual','Deputada estadual'],nivel:2,idade:21,tipo:'geral',sal:33000,anos:4,exec:false,dif:56,custo:[40000,300000,1800000],ico:'🏛️'},
+  prefeito:{n:['Prefeito','Prefeita'],nivel:3,idade:21,tipo:'municipal',sal:25000,anos:4,exec:true,dif:63,reeleicao:1,custo:[60000,500000,3000000],ico:'🏙️'},
+  depfed:{n:['Deputado federal','Deputada federal'],nivel:3,idade:21,tipo:'geral',sal:46000,anos:4,exec:false,dif:65,custo:[90000,800000,4500000],ico:'🏛️'},
+  governador:{n:['Governador','Governadora'],nivel:4,idade:30,tipo:'geral',sal:35000,anos:4,exec:true,dif:77,reeleicao:1,custo:[600000,6000000,30000000],ico:'🗺️'},
+  senador:{n:['Senador','Senadora'],nivel:4,idade:35,tipo:'geral',sal:46000,anos:8,exec:false,dif:75,custo:[500000,5000000,22000000],ico:'⚖️'},
+  presidente:{n:['Presidente da República','Presidenta da República'],nivel:5,idade:35,tipo:'geral',sal:46000,anos:4,exec:true,dif:90,reeleicao:1,custo:[5000000,60000000,250000000],ico:'🇧🇷'}
+};
+const NOMEADOS={
+  assessor:{n:['Assessor parlamentar','Assessora parlamentar'],nivel:0,sal:6500},
+  secretario:{n:['Secretário municipal','Secretária municipal'],nivel:2,sal:18000},
+  ministro:{n:['Ministro de Estado','Ministra de Estado'],nivel:4,sal:46000}
+};
+const NIVEL_VERBA=['Campanha econômica','Campanha média','Campanha milionária'];
+const OPERACOES=['Pão de Queijo','Caixa Preta','Mão Leve','Bolso Fundo','Tapioca Dourada','Chave Mestra','Cofre Cheio','Mala Voadora','Cueca Recheada','Lava-Jato de Bairro','Rapadura','Panetone'];
+const TEMAS_PL={
+  1:['a faixa de pedestre na porta das escolas','o Dia Municipal do Pastel de Feira','a castração gratuita de cães e gatos','a iluminação das praças do bairro','a feira livre aos domingos','o nome de rua para uma benzedeira famosa'],
+  2:['a merenda escolar com produto da agricultura familiar','o passe livre para estudantes','a reforma dos hospitais regionais','o fim das filas no Detran','a proteção das nascentes'],
+  3:['a reforma do ensino médio','o combate às fake news','a renegociação de dívidas de pequenos negócios','a internet gratuita nas escolas','a criação do SUS digital'],
+  4:['o novo marco do saneamento','a reforma tributária','o piso nacional da enfermagem','a regulação das apostas on-line'],
+  5:['a reforma tributária','a nova Previdência','o programa de renda básica','o plano nacional de ferrovias']
+};
+function novaPolitica(){return {partido:null,filiadoAno:null,cargo:null,nomeado:null,pop:5,ace:50,inf:5,sus:0,exp:0,sujo:0,historico:[],candidatura:null,inelegivelAte:0,flags:{},expostos:[],eventos:{},projetos:0,aprovados:0,escandalos:0,reeleicoes:{},associacao:false,orcamento:null}}
+const polCl=v=>Math.max(0,Math.min(100,Math.round(v)));
+function polS(k,d){const p=P.pol;p[k]=polCl(p[k]+d);return d}
+function cargoAtual(){return P.pol?.cargo?CARGOS_POL[P.pol.cargo.k]:null}
+function nomeCargo(k){const c=CARGOS_POL[k]||NOMEADOS[k];return c?A(c.n[0],c.n[1]):''}
+function nivelPol(){const c=cargoAtual(),n=P.pol?.nomeado?NOMEADOS[P.pol.nomeado].nivel:0;return Math.max(c?c.nivel:0,n)}
+const tipoEleicao=(ano=year())=>ano%4===0?'municipal':ano%4===2?'geral':null;
+function proximaEleicao(tipo){let a=year();while(tipoEleicao(a)!==tipo)a++;return a}
+const jaFoi=(...ks)=>P.pol.historico.some(h=>h.tipo==='Mandato'&&ks.includes(h.k))||(P.pol.cargo&&ks.includes(P.pol.cargo.k));
+const partidoAtual=()=>PARTIDOS[P.pol?.partido]||null;
+function requisitoCargo(k){
+  const c=CARGOS_POL[k],p=P.pol;
+  if(!p.partido)return 'Precisa estar filiad'+o_a()+' a um partido';
+  if(P.age<c.idade)return 'Idade mínima: '+c.idade+' anos';
+  if(p.inelegivelAte>=year())return 'Inelegível pela Ficha Limpa até '+p.inelegivelAte;
+  if(estaPreso())return 'Na prisão';
+  if(tipoEleicao()!==c.tipo)return 'Eleição '+(c.tipo==='municipal'?'municipal':'geral')+' só em '+proximaEleicao(c.tipo);
+  if(p.candidatura)return 'Já é candidat'+o_a()+' a '+nomeCargo(p.candidatura.k);
+  if(p.filiadoAno>year()-1)return 'Precisa de 1 ano de filiação';
+  if(p.cargo?.k===k&&c.reeleicao!=null&&(p.reeleicoes[k]||0)>=c.reeleicao)return 'Limite de uma reeleição seguida';
+  if(p.cargo?.k===k&&p.cargo.fim>year())return 'Seu mandato ainda não terminou';
+  const exp=p.exp;
+  if(k==='prefeito'&&!jaFoi('vereador','depest','depfed')&&p.pop<55&&!p.nomeado)return 'Exige um mandato anterior ou popularidade de 55%';
+  if(k==='depest'&&!jaFoi('vereador')&&p.pop<40)return 'Exige ter sido vereador(a) ou popularidade de 40%';
+  if(k==='depfed'&&!jaFoi('vereador','depest','prefeito')&&p.pop<60)return 'Exige um mandato anterior ou popularidade de 60%';
+  if(k==='governador'&&!(jaFoi('prefeito','depfed','senador')&&exp>=6))return 'Exige 6 anos de mandato, tendo sido prefeito(a), deputado(a) federal ou senador(a)';
+  if(k==='senador'&&!(jaFoi('depest','depfed','prefeito','governador')&&exp>=6))return 'Exige 6 anos de mandato e um cargo estadual ou federal';
+  if(k==='presidente'&&!((jaFoi('governador','senador')||p.historico.some(h=>h.k==='ministro'))&&p.pop>=55))return 'Exige ter sido governador(a), senador(a) ou ministro(a) e 55% de popularidade';
+  return '';
+}
+function custoCampanha(k,nivelVerba){
+  const c=CARGOS_POL[k],pa=partidoAtual(),total=c.custo[nivelVerba];
+  const fundo=Math.min(.9,.35*pa.fundo+P.pol.inf/250);
+  return {total,partido:Math.round(total*fundo),voce:Math.round(total*(1-fundo))};
+}
+function filiar(k){
+  const p=P.pol,pa=PARTIDOS[k];
+  if(!pa||P.age<16||estaPreso())return false;
+  const antigo=partidoAtual();
+  if(antigo){
+    if(p.partido===k)return false;
+    polS('pop',-4);polS('inf',-12);
+    log(`Você trocou o ${antigo.s} pelo ${pa.s}. Os antigos colegas chamaram de traição, e os novos, de reforço.`,B);
+  }else log(`Você se filiou ao ${pa.n} (${pa.s}). Primeira reunião do núcleo: café ralo, bolacha de água e sal e muita discussão.`,G);
+  p.partido=k;p.filiadoAno=year();
+  if(p.candidatura)p.candidatura=null;
+  render();save();return true;
+}
+function desfiliar(){
+  const p=P.pol;if(!p.partido||p.cargo)return false;
+  log(`Você se desfiliou do ${partidoAtual().s}. Política nunca mais. Por enquanto.`);
+  p.partido=null;p.candidatura=null;if(p.nomeado==='assessor')sairNomeacao('Desfiliação');
+  render();save();return true;
+}
+function escolherPartido(){
+  const p=P.pol;
+  ask(p.partido?'Trocar de partido':'Filiar-se a um partido',p.partido?'Trocar de partido custa popularidade e influência, e cancela uma candidatura em andamento.':'O partido define o dinheiro da campanha, a força em cada região e o tipo de proposta que vai aparecer.',[
+    ...Object.entries(PARTIDOS).map(([k,pa])=>[`${pa.s} · ${pa.n} — ${pa.d}`,()=>{filiar(k);return ''},p.partido===k]),
+    ['Voltar',()=>'']
+  ]);
+}
+function assumirPolitico(k,nomeado=false){
+  const c=CARGOS_POL[k]||NOMEADOS[k];
+  assumirCargo({n:nomeCargo(k),sal:c.sal,conc:1,pol:1,trilha:'politica',nivel:3,polk:k});
+}
+function sairNomeacao(motivo){
+  const p=P.pol;if(!p.nomeado)return;
+  p.historico.push({ano:year(),k:p.nomeado,cargo:nomeCargo(p.nomeado),tipo:'Nomeação',fim:motivo});
+  p.nomeado=null;
+  if(P.job?.pol&&!p.cargo)sairEmprego(motivo);
+}
+function encerrarMandato(motivo){
+  const p=P.pol;if(!p.cargo)return;
+  p.historico.push({ano:year(),k:p.cargo.k,cargo:nomeCargo(p.cargo.k),tipo:'Mandato',inicio:p.cargo.inicio,fim:motivo});
+  p.cargo=null;
+  if(P.job?.pol)sairEmprego(motivo);
+}
+function perderMandatoPrisao(){
+  const p=P.pol;if(!p)return;
+  if(p.cargo){encerrarMandato('Cassado por prisão');p.inelegivelAte=Math.max(p.inelegivelAte,year()+8)}
+  if(p.nomeado)sairNomeacao('Exoneração por prisão');
+  p.candidatura=null;
+}
+function candidaturaPolitica(k){
+  const motivo=requisitoCargo(k);if(motivo)return false;
+  const c=CARGOS_POL[k];
+  ask('Candidatura a '+nomeCargo(k),`Defina o tamanho da campanha. O ${partidoAtual().s} paga uma parte com o fundo eleitoral e você paga o resto. Quanto mais verba, mais santinho, mais TV e mais voto.`,[
+    ...[0,1,2].map(i=>{const cc=custoCampanha(k,i);return [`${NIVEL_VERBA[i]} · total ${R$(cc.total)} · partido paga ${R$(cc.partido)} · você paga ${R$(cc.voce)}`,()=>{
+      if(!temSaldo(cc.voce))return ['Saldo insuficiente para essa campanha.',B];
+      M(-cc.voce,'Campanha eleitoral');P.pol.candidatura={k,verba:i,forca:0,ano:year(),caixa2:false};
+      return [`Candidatura registrada: ${nomeCargo(k)}, número ${rnd(10,99)}${c.exec?'':rnd(100,999)}. A campanha começou!`,G];
+    },!temSaldo(cc.voce)]}),
+    [`Campanha milionária com caixa 2 · um empresário "amigo" paga tudo por fora`,()=>{
+      P.pol.candidatura={k,verba:2,forca:4,ano:year(),caixa2:true};polS('sus',22);P.pol.flags.caixa2=year();
+      return ['Dinheiro vivo numa mochila, entregue num estacionamento. A campanha começou com tudo, e você agora deve um favor.',B];
+    }],
+    ['Desistir',()=>'']
+  ]);
+  return true;
+}
+const ACOES_CAMPANHA={
+  comicio:{n:'Fazer comício na praça',d:'Carro de som, discurso e bandeirinha',fx:c=>{const g=rnd(4,8);c.forca+=g;polS('pop',3);S('fel',2);return [`Praça cheia, gente cantando o seu jingle e um tio que subiu no palanque sem ser chamado. Campanha +${g}.`,G]}},
+  debate:{n:'Ir ao debate na TV',d:'Arriscado: depende da sua inteligência',fx:c=>{if(chance(.25+P.s.int/140)){const g=rnd(7,12);c.forca+=g;polS('pop',5);return [`Você lacrou no debate. A frase de efeito virou meme a seu favor. Campanha +${g}.`,G]}c.forca-=3;polS('pop',-3);return ['Você travou na pergunta sobre o orçamento e virou figurinha de "quando o professor pergunta e você não estudou".',B]}},
+  santinho:{n:'Panfletar e distribuir santinhos',d:'Barato e garantido',fx:c=>{const g=rnd(3,5);c.forca+=g;S('sau',-1);return [`Você entregou dez mil santinhos. Metade foi parar no chão, a outra metade virou voto. Campanha +${g}.`,G]}},
+  feira:{n:'Comer pastel na feira com o povo',d:'Foto clássica de candidato',fx:c=>{const g=rnd(3,6);c.forca+=g;polS('pop',2);return [`Pastel de carne, caldo de cana e foto com a dona da barraca. Clássico que funciona. Campanha +${g}.`,G]}},
+  jingle:{n:'Gravar um jingle chiclete',d:'R$ 8.000 · pode viralizar',fx:c=>{M(-8000,'Jingle de campanha');if(chance(.35)){const g=rnd(8,14);c.forca+=g;if(P.social?.ativo)ganharSeguidores(rnd(2000,30000));return [`O jingle grudou! Tem criança cantando no recreio e gente dançando no TikTok. Campanha +${g}.`,G]}const g=rnd(2,4);c.forca+=g;return [`O jingle é ruim, mas é tão ruim que todo mundo lembra. Campanha +${g}.`,G]},dis:()=>temSaldo(8000)?'':'Saldo insuficiente: R$ 8.000'},
+  apoio:{n:'Buscar apoio de lideranças',d:'Pastor, cantor de forró, técnico do time',fx:c=>{const quem=pick(['um pastor muito influente','um cantor de forró famoso','o técnico do time da cidade','uma ex-BBB da região','o dono da maior rádio']);if(chance(.6+P.pol.inf/300)){const g=rnd(6,10);c.forca+=g;polS('inf',3);return [`Você conseguiu o apoio de ${quem}. Campanha +${g}.`,G]}return [`${quem[0].toUpperCase()+quem.slice(1)} preferiu apoiar o adversário. Doeu.`,B]}},
+  fake:{n:'Espalhar fake news sobre o adversário',d:'Funciona, mas é crime eleitoral',fx:c=>{const g=rnd(8,13);c.forca+=g;polS('sus',12);P.pol.flags.fake=year();if(chance(.3)){c.forca-=10;polS('pop',-8);return ['A agência de checagem desmentiu a mentira e rastreou a origem até a sua equipe. O tiro saiu pela culatra.',B]}return [`O áudio falso viralizou nos grupos de família. O adversário passou a semana se explicando. Campanha +${g}.`,B]}},
+  cesta:{n:'Distribuir cestas básicas em troca de voto',d:'Compra de votos · risco de cassação',fx:c=>{const v=Math.round(CARGOS_POL[c.k].custo[0]*.5);if(!temSaldo(v))return ['Sem dinheiro para as cestas.',B];M(-v,'Cestas básicas');const g=rnd(9,15);c.forca+=g;polS('sus',18);P.pol.flags.compraVoto=year();return [`Caminhão de cesta básica no bairro e um "lembra de mim no domingo". Campanha +${g}, e o Ministério Público anotou a placa.`,B]}}
+};
+function campanha(acao){
+  const c=P.pol.candidatura,a=ACOES_CAMPANHA[acao];
+  if(!c||!a||(a.dis&&a.dis()))return false;
+  act('pol:camp:'+acao,()=>a.fx(c));return true;
+}
+function apurar(c,anoEleicao){
+  const p=P.pol,cg=CARGOS_POL[c.k],pa=partidoAtual()||PARTIDOS.mcd;
+  const fama=P.social?.ativo?Math.min(12,Math.log10(Math.max(1,totalSeg()))*1.8):0;
+  const incumbente=p.cargo?.k===c.k?(p.ace-50)/3+4:0;
+  const escandalo=p.flags.ultimoEscandalo>=anoEleicao-1?9:0;
+  const score=p.pop*.5+Math.min(c.forca,35)+c.verba*8+(pa.forca[P.reg]-1)*22+fama+(P.s.apa+P.s.int-100)/10+incumbente-escandalo+p.inf/12+rnd(-12,12);
+  return {score,dif:cg.dif};
+}
+function nomeAdversario(){const g=pick(['M','F']);return (g==='M'?'Dr. ':'Dra. ')+randName(g,P.reg)}
+function resolverEleicao(anoEleicao){
+  const p=P.pol,c=p.candidatura;if(!c||c.ano!==anoEleicao)return;
+  p.candidatura=null;
+  if(estaPreso()||!p.partido)return;
+  const cg=CARGOS_POL[c.k],{score,dif}=apurar(c,anoEleicao),majoritaria=cg.exec||c.k==='senador',adv=nomeAdversario();
+  if(majoritaria&&c.k!=='senador'&&Math.abs(score-dif)<7){
+    const pct1=rnd(34,46),pct2=rnd(30,pct1-1);
+    ask('Segundo turno! · '+nomeCargo(c.k),`Primeiro turno: você teve ${pct1}% e ${adv} ficou com ${pct2}%. Mais três semanas de campanha. Qual é a estratégia?`,[
+      ['Fechar aliança com o centrão (promete cargos)',()=>{polS('inf',-8);polS('sus',6);return fimEleicao(c,score+8,dif,adv,true)}],
+      ['Arrasar no último debate',()=>fimEleicao(c,score+(chance(.3+P.s.int/150)?10:-6),dif,adv,true)],
+      ['Gastar sola de sapato nas periferias',()=>{S('sau',-3);return fimEleicao(c,score+rnd(2,9),dif,adv,true)}],
+      ['Apelar com um vídeo emocionante da sua família',()=>fimEleicao(c,score+(P.par||P.fil.length?rnd(4,10):rnd(-4,4)),dif,adv,true)]
+    ]);
+    return;
+  }
+  const [t,cor]=fimEleicao(c,score,dif,adv,false);
+  ask('Apuração · '+nomeCargo(c.k),t,[[cor===G?'Comemorar 🎉':'Engolir a derrota',()=>'']]);
+  log(t,cor);
+}
+function fimEleicao(c,score,dif,adv,segundo){
+  const p=P.pol,cg=CARGOS_POL[c.k],venceu=score>=dif,nome=nomeCargo(c.k);
+  let t;
+  if(cg.exec||c.k==='senador'){
+    const pct=venceu?rnd(51,Math.min(78,51+Math.round((score-dif)*1.2)+3)):rnd(Math.max(8,49-Math.round((dif-score)*1.3)),49);
+    t=venceu?`${segundo?'Virada no segundo turno! ':''}Você foi eleit${o_a()} ${nome} com ${pct}% dos votos válidos, contra ${adv}.`:`Você perdeu para ${adv}. Ficou com ${pct}% dos votos válidos.`;
+  }else{
+    const base={vereador:[800,9000],depest:[25000,120000],depfed:[60000,400000]}[c.k],votos=Math.round(rnd(base[0],base[1])*Math.max(.25,Math.min(2.5,score/dif)));
+    t=venceu?`Você foi eleit${o_a()} ${nome} com ${votos.toLocaleString('pt-BR')} votos!`:`Faltaram votos: você teve ${votos.toLocaleString('pt-BR')} e não se elegeu ${nome.toLowerCase()}.`;
+  }
+  if(!venceu){polS('pop',-3);S('fel',-10);p.historico.push({ano:c.ano,k:c.k,cargo:nome,tipo:'Derrota'});return [t,B]}
+  if(p.cargo?.k===c.k)p.reeleicoes[c.k]=(p.reeleicoes[c.k]||0)+1;
+  else{if(p.cargo)encerrarMandato('Assumiu outro cargo');p.reeleicoes[c.k]=0}
+  if(p.nomeado)sairNomeacao('Assumiu mandato eletivo');
+  const inicio=c.ano+1;
+  p.cargo={k:c.k,inicio,fim:c.ano+cg.anos};
+  p.historico.push({ano:c.ano,k:c.k,cargo:nome,tipo:'Eleição'});
+  if(P.job?.polk!==c.k)assumirPolitico(c.k);
+  polS('pop',3);polS('ace',60-p.ace);S('fel',18);
+  if(P.social?.ativo)ganharSeguidores(Math.round(800*cg.nivel**3*rnd(5,15)));
+  if(c.k==='presidente')P.eleicoes[c.ano]=partidoAtual()?.ideo==='esquerda'?'esquerda':'outra';
+  if(c.caixa2)p.sujo+=Math.round(CARGOS_POL[c.k].custo[2]*.15);
+  return [t+(c.k==='presidente'?' Você subiu a rampa do Palácio do Planalto com a faixa presidencial no peito.':' Posse em 1º de janeiro.'),G];
+}
+// ---------- ações no mandato ----------
+function ganhoCorrupcao(base){return Math.round(base*[.4,1,2.2,5,12,40][nivelPol()]*rnd(80,130)/100)}
+function sujar(valor,motivo,sus){M(valor,motivo);P.pol.sujo+=valor;polS('sus',sus);P.pol.flags.corrupto=year()}
+const ACOES_POL=[
+  // antes do mandato
+  {k:'militar',grp:'Começar de baixo',n:'Militar no partido',d:'Reunião de núcleo, panfletagem e churrasco de arrecadação · influência +',ok:p=>p.partido&&!p.cargo,fx:()=>{polS('inf',rnd(4,7));polS('pop',rnd(1,3));return ['Você passou o sábado dobrando bandeira e o domingo no churrasco do diretório. Os caciques começaram a lembrar do seu nome.',G]}},
+  {k:'associacao',grp:'Começar de baixo',n:'Liderar a associação de moradores',d:'Popularidade no bairro +',ok:p=>!p.cargo&&P.age>=16,fx:()=>{const p=P.pol;p.associacao=true;polS('pop',rnd(3,5));polS('inf',2);return [pick(['Você conseguiu que a prefeitura tapasse o buraco da rua principal. Virou herói do bairro.','Você organizou um mutirão de limpeza e um bingo beneficente. O bairro inteiro sabe o seu nome.','Você brigou com a companhia de luz e a iluminação da praça voltou. Aplausos na reunião.']),G]}},
+  {k:'assessor',grp:'Começar de baixo',n:'Trabalhar como assessor(a) parlamentar',d:'R$ 6.500/mês · aprende como funciona por dentro',ok:p=>p.partido&&!p.cargo&&!p.nomeado&&P.age>=18&&!P.job,fx:()=>{P.pol.nomeado='assessor';assumirPolitico('assessor',true);polS('inf',6);return ['Você virou assessor'+(P.g==='F'?'a':'')+' de um vereador do partido. Agora entende como as coisas funcionam por dentro (e por baixo).',G]}},
+  {k:'pre',grp:'Começar de baixo',n:'Fazer pré-campanha nas redes',d:'Vídeos sobre os problemas da cidade · exige perfis nas redes',ok:p=>p.partido&&P.social?.ativo,fx:()=>{const g=ganharSeguidores(rnd(500,6000)*(1+nivelPol()));polS('pop',rnd(2,5));return [`O vídeo reclamando do ônibus lotado rodou nos grupos. +${fmtNum(g)} seguidores e mais gente sabendo quem você é.`,G]}},
+  {k:'marqueteiro',grp:'Fama e imagem',n:'Contratar um marqueteiro',d:'Repaginar a sua imagem · popularidade ++',ok:p=>p.partido,dis:p=>temSaldo(precoMarqueteiro())?'':'Saldo insuficiente: '+R$(precoMarqueteiro()),fx:()=>{const v=precoMarqueteiro();M(-v,'Marqueteiro');polS('pop',rnd(3,6));if(P.pol.candidatura)P.pol.candidatura.forca+=rnd(3,6);return [pick(['O marqueteiro trocou o seu óculos, o seu corte de cabelo e o seu slogan. Você ficou irreconhecível, no bom sentido.','Novo slogan, nova paleta de cores e um vídeo seu andando em câmera lenta. A cidade comentou.','O marqueteiro mandou você parar de usar gravata e começar a comer cuscuz em público. Funcionou.']),G]}},
+  {k:'podcast',grp:'Fama e imagem',n:'Ir a um podcast famoso',d:'Três horas de conversa ao vivo · pode bombar ou virar polêmica',ok:p=>p.partido&&P.age>=18,fx:()=>{if(chance(.5+P.s.int/300)){polS('pop',rnd(3,6));const g=P.social?.ativo?ganharSeguidores(rnd(5000,60000)*(1+nivelPol())):0;return [`Você contou histórias da infância, riu, chorou e falou de política sem parecer chato. Os cortes bombaram${g?`: +${fmtNum(g)} seguidores`:''}.`,G]}polS('pop',-rnd(3,6));polS('ace',-3);return ['Na terceira hora de podcast você deu uma opinião sobre um assunto que não entende. A internet não perdoou.',B]}},
+  {k:'exonerar',grp:'Fama e imagem',n:'Deixar o cargo de nomeação',d:'Pedir exoneração',ok:p=>!!p.nomeado,free:1,fx:()=>{const n=nomeCargo(P.pol.nomeado);sairNomeacao('Exoneração a pedido');return [`Você pediu exoneração do cargo de ${n}.`,G]}},
+  // mandato: todos
+  {k:'base',grp:'Mandato',n:'Visitar a base eleitoral',d:'Abraço, foto e promessa · popularidade +',ok:p=>p.cargo,fx:()=>{polS('pop',rnd(2,4));S('fel',-1);return [pick(['Você visitou a comunidade, comeu bolo na casa de uma eleitora e ouviu reclamação por três horas. O povo gostou.','Você foi ao culto, à missa e ao terreiro no mesmo domingo. Ninguém pode dizer que não tem fé.','Você subiu o morro, tomou cafezinho em sete casas e prometeu uma creche.']),G]}},
+  {k:'projeto',grp:'Mandato',n:'Apresentar um projeto de lei',d:'Aprovação depende da sua influência · aceitação +',ok:p=>p.cargo&&!CARGOS_POL[p.cargo.k].exec,fx:()=>{const p=P.pol,tema=pick(TEMAS_PL[Math.min(5,nivelPol())]);p.projetos++;if(chance(.3+p.inf/160)){p.aprovados++;polS('ace',rnd(4,8));polS('pop',2);return [`Seu projeto sobre ${tema} foi aprovado! Teve até foto oficial com a caneta.`,G]}polS('inf',1);return [`Seu projeto sobre ${tema} foi para a gaveta da comissão. Lá tem projeto de 1998 esperando.`,B]}},
+  {k:'imprensa',grp:'Mandato',n:'Dar entrevista coletiva',d:'Pode render manchete boa ou gafe',ok:p=>p.cargo||p.nomeado==='ministro'||p.nomeado==='secretario',fx:()=>{if(chance(.35+P.s.int/150)){polS('pop',rnd(4,7));polS('ace',2);return ['Respostas firmes, dados na ponta da língua. A manchete do dia foi sua.',G]}polS('pop',-rnd(3,6));if(P.social?.ativo)ganharSeguidores(rnd(1000,20000));return [pick(['Você confundiu o nome do estado ao vivo. Virou meme e ganhou seguidores pelo motivo errado.','Você disse que "o problema da saúde é que o povo fica doente". A frase rodou o Brasil.','O microfone ficou ligado depois da entrevista e pegou você reclamando do cafezinho do gabinete.']),B]}},
+  {k:'articular',grp:'Mandato',n:'Articular nos bastidores',d:'Almoço com caciques · influência +, aceitação −',ok:p=>p.cargo||p.nomeado,fx:()=>{polS('inf',rnd(6,10));polS('ace',-1);return [pick(['Almoço de três horas num restaurante caro de Brasília. Ninguém falou de política no cardápio, só nas entrelinhas.','Você fechou um acordo num corredor, com um aperto de mão e um "depois a gente vê isso".','Jantar na casa de um líder partidário. Você saiu com três apoios e uma indigestão.']),G]}},
+  {k:'tribuna',grp:'Mandato',n:'Fazer um discurso inflamado na tribuna',d:'Empolga sua base e irrita o resto · pode viralizar',ok:p=>p.cargo&&!CARGOS_POL[p.cargo.k].exec,fx:()=>{polS('pop',rnd(4,8));polS('ace',-rnd(2,5));let g=0;if(P.social?.ativo&&chance(.4))g=ganharSeguidores(rnd(5000,80000));return [`Dedo em riste, voz embargada e um "Vossa Excelência" cheio de veneno. Sua base amou.${g?` O corte viralizou: +${fmtNum(g)} seguidores.`:''}`,G]}},
+  {k:'emenda',grp:'Mandato',n:'Mandar emenda para o seu reduto',d:'Verba para obras na sua região · popularidade +',ok:p=>p.cargo&&['depest','depfed','senador'].includes(p.cargo.k),fx:()=>{polS('pop',rnd(5,8));polS('inf',-2);return [pick(['Sua emenda virou uma quadra poliesportiva com o seu nome na placa. Bem grande.','A ambulância nova chegou à cidade com um adesivo de agradecimento a você.','A estrada de terra do interior virou asfalto. O prefeito local agora te chama de padrinho.']),G]}},
+  {k:'obra',grp:'Governar',n:'Inaugurar uma obra',d:'Fita, tesoura e discurso · aceitação +',ok:p=>p.cargo&&CARGOS_POL[p.cargo.k].exec,fx:()=>{if(chance(.8)){polS('ace',rnd(5,9));polS('pop',3);const o=pick({prefeito:['uma creche','uma UPA','um viaduto','uma praça com academia ao ar livre'],governador:['um hospital regional','uma linha de metrô','uma rodovia duplicada','uma escola de tempo integral'],presidente:['uma usina solar gigante','uma ferrovia','uma universidade federal','uma transposição de rio']}[P.pol.cargo.k]);return [`Você inaugurou ${o}. Fita cortada, banda tocando e sua cara no jornal.`,G]}polS('ace',-6);return ['Você inaugurou a obra, e uma semana depois caiu um pedaço do teto. A oposição fez a festa.',B]}},
+  {k:'orcamento',grp:'Governar',n:'Definir a prioridade do orçamento',d:'Escolha onde gastar este ano',ok:p=>p.cargo&&CARGOS_POL[p.cargo.k].exec,fx:()=>{definirOrcamento();return ''}},
+  {k:'programa',grp:'Governar',n:'Lançar um programa social',d:'Aceitação ++, influência −',ok:p=>p.cargo&&CARGOS_POL[p.cargo.k].exec,fx:()=>{polS('ace',rnd(7,12));polS('pop',rnd(3,6));polS('inf',-5);const nome=pick(['Mais Comida no Prato','Gás para Todos','Mãe Brasileira','Primeiro Emprego Já','Bolsa Futuro','Farmácia do Povo']);return [`Você lançou o programa "${nome}". As filas de cadastro dobraram o quarteirão.`,G]}},
+  {k:'pronunciamento',grp:'Presidência',n:'Fazer pronunciamento em rede nacional',d:'Panelaço ou aplauso',ok:p=>p.cargo?.k==='presidente',fx:()=>{if(chance(.4+P.pol.ace/200)){polS('ace',rnd(4,8));return ['Discurso firme e emocionante. Até quem não votou em você ficou com o olho marejado.',G]}polS('ace',-rnd(4,8));return ['Começou o pronunciamento e começou junto o panelaço. Dava para ouvir de Brasília.',B]}},
+  {k:'reforma',grp:'Presidência',n:'Mandar uma reforma ao Congresso',d:'Impopular agora, influência +',ok:p=>p.cargo?.k==='presidente'||p.cargo?.k==='governador',fx:()=>{if(chance(.3+P.pol.inf/150)){polS('inf',8);polS('ace',-5);return ['A reforma foi aprovada depois de muita negociação. Os economistas aplaudiram, e o povo torceu o nariz.',G]}polS('inf',-6);polS('ace',-3);return ['O Congresso desidratou a sua reforma até sobrar só o título.',B]}},
+  {k:'viagem',grp:'Presidência',n:'Viajar para uma cúpula internacional',d:'Foto com líderes mundiais',ok:p=>p.cargo?.k==='presidente'||p.nomeado==='ministro',fx:()=>{S('fel',5);polS('pop',3);if(chance(.2)){polS('ace',-4);return ['Você tropeçou no tapete vermelho na frente de vinte chefes de Estado. Saiu em todos os jornais do mundo.',B]}polS('ace',3);return ['Você fechou um acordo comercial e ainda tirou selfie com três presidentes. O Itamaraty respirou aliviado.',G]}},
+  // pessoais e polêmicos
+  {k:'salario',grp:'Polêmicas',n:'Votar o aumento do próprio salário',d:'Salário +20%, popularidade e aceitação despencam',ok:p=>p.cargo&&!CARGOS_POL[p.cargo.k].exec,fx:()=>{P.job.sal=Math.round(P.job.sal*1.2);P.intervalos.forEach(i=>{if(i.diaFim===null)i.anualCent=cent(P.job.sal*13)});polS('pop',-8);polS('ace',-10);return [`Votação relâmpago numa quinta à noite. Salário novo: ${R$(P.job.sal)}. A população descobriu na sexta de manhã.`,B]}},
+  {k:'nepotismo',grp:'Polêmicas',n:'Empregar um parente no gabinete',d:'Dinheiro para a família · suspeita +',ok:p=>p.cargo||p.nomeado==='secretario'||p.nomeado==='ministro',fx:()=>{P.pol.flags.nepotismo=year();polS('sus',10);const quem=pick(['seu primo','sua cunhada','o namorado da sua sobrinha','seu tio aposentado']);M(ganhoCorrupcao(15000),'Salário de parente no gabinete');return [`Você nomeou ${quem} como "assessor especial". Ninguém sabe o que ele faz, mas o salário cai todo mês.`,B]}},
+  // corrupção
+  {k:'rachadinha',grp:'Corrupção',n:'Ficar com parte do salário dos assessores',d:'A famosa rachadinha · dinheiro +, suspeita ++',ok:p=>p.cargo&&!CARGOS_POL[p.cargo.k].exec,fx:()=>{const v=ganhoCorrupcao(40000);sujar(v,'Rachadinha',15);P.pol.flags.rachadinha=year();return [`Os assessores devolveram parte do salário em dinheiro vivo, todo mês. No fim do ano: ${R$(v)} na gaveta.`,B]}},
+  {k:'desvio',grp:'Corrupção',n:'Superfaturar uma obra',d:'Muito dinheiro · suspeita +++',ok:p=>p.cargo&&CARGOS_POL[p.cargo.k].exec,fx:()=>{const v=ganhoCorrupcao(150000);sujar(v,'Obra superfaturada',25);P.pol.flags.desvio=year();polS('ace',-2);return [`A obra custou o triplo e ficou pela metade. A diferença, ${R$(v)}, foi parar numa empresa de fachada no nome do seu motorista.`,B]}},
+  {k:'laranja',grp:'Corrupção',n:'Esconder o dinheiro com laranjas e offshore',d:'Custa 10% do dinheiro sujo · suspeita −',ok:p=>p.sujo>0&&p.sus>0,dis:p=>temSaldo(Math.round(p.sujo*.1))?'':'Saldo insuficiente: '+R$(Math.round(p.sujo*.1)),fx:()=>{const p=P.pol,c=Math.round(p.sujo*.1);M(-c,'Lavagem de dinheiro');polS('sus',-rnd(12,20));return [`Um doleiro discreto espalhou o dinheiro em contas no exterior e no nome de um laranja que nem sabe que é rico. Custo: ${R$(c)}.`,B]}},
+  {k:'transparencia',grp:'Integridade',n:'Abrir todas as contas do mandato',d:'Transparência total · suspeita − e aceitação +',ok:p=>p.cargo||p.nomeado,fx:()=>{const p=P.pol;if(p.sujo>0&&chance(.4)){polS('sus',20);return ['Você abriu as contas, e um jornalista achou uma transferência estranha no meio delas. Ops.',B]}polS('sus',-15);polS('ace',rnd(3,6));return ['Portal da transparência atualizado, notas fiscais publicadas. A imprensa não achou nada.',G]}},
+  {k:'renunciar',grp:'Integridade',n:'Renunciar ao mandato',d:'Sair da vida pública',ok:p=>p.cargo,free:1,fx:()=>{const n=nomeCargo(P.pol.cargo.k);encerrarMandato('Renúncia');polS('pop',-10);S('fel',-5);return [`Você renunciou ao cargo de ${n}. Carta lida na tribuna, voz embargada e flashes.`,B]}}
+];
+function precoMarqueteiro(){return 20000*(1+nivelPol())**2}
+function acaoPol(k){return ACOES_POL.find(a=>a.k===k)}
+function definirOrcamento(){
+  ask('Orçamento do ano','Para onde vai o dinheiro público este ano?',[
+    ['🏥 Saúde',()=>{P.pol.orcamento='saude';polS('ace',rnd(4,7));return ['Mais médicos, mais remédio na farmácia do posto. As filas diminuíram.',G]}],
+    ['📚 Educação',()=>{P.pol.orcamento='educacao';polS('ace',rnd(2,5));polS('inf',2);return ['Escolas reformadas e professores com aumento. O resultado vem a longo prazo.',G]}],
+    ['🚓 Segurança',()=>{P.pol.orcamento='seguranca';polS('pop',rnd(3,6));polS('ace',rnd(0,4));return ['Viaturas novas e mais policiamento. Metade aplaudiu, metade reclamou.',G]}],
+    ['🎉 Festas populares (Carnaval e São João)',()=>{P.pol.orcamento='festas';polS('pop',rnd(5,8));polS('ace',-2);S('fel',4);return ['A festa foi histórica. A conta também.',G]}],
+    ['🏗️ Obras e asfalto',()=>{P.pol.orcamento='obras';polS('ace',rnd(3,6));if(P.pol.flags.corrupto)polS('sus',5);return ['Asfalto novo até na rua do seu adversário.',G]}]
+  ]);
+}
+// ---------- imprensa e escândalos ----------
+function sujeiras(){
+  const p=P.pol,I=P.intimo,L=[],ja=k=>p.expostos.includes(k);
+  if(p.sujo>0&&!ja('corrupcao:'+Math.floor(p.sujo/1e5)))L.push('corrupcao');
+  if(P.par&&I?.traicoes?.some(t=>!t.descoberta))L.push('caso');
+  if(I?.pensoes?.length>p.expostos.filter(x=>x==='filho').length)L.push('filho');
+  if(p.flags.nepotismo&&!ja('nepotismo'))L.push('nepotismo');
+  if(p.flags.rachadinha&&!ja('rachadinha'))L.push('rachadinha');
+  if(p.flags.fake&&!ja('fake'))L.push('fake');
+  if((P.prisao?.historico?.length||P.justica?.condenacoes)&&!ja('ficha'))L.push('ficha');
+  if(typeof valorLuxoCent==='function'&&valorLuxoCent()>cent((P.job?.sal||15000)*13*6)&&!ja('ostentacao'))L.push('ostentacao');
+  return L;
+}
+function investigacaoJornal(){
+  const p=P.pol,L=sujeiras(),jornal=pick(['A Gazeta Nacional','o Diário da Manhã','a revista Olhar','o portal Fuxico Político','o Jornal da Praça','a TV Planalto']);
+  if(!L.length){
+    if(chance(.5)){polS('pop',3);log(`${jornal[0].toUpperCase()+jornal.slice(1)} vasculhou a sua vida e não achou nada. A matéria virou um perfil elogioso.`,G);return}
+    ask('Boato na imprensa',`${jornal[0].toUpperCase()+jornal.slice(1)} publicou que você teria um apartamento em Miami. É mentira, mas está em todo grupo de WhatsApp.`,[
+      ['Processar o jornal',()=>{polS('pop',2);M(-Math.min(20000,Math.max(0,P.m)),'Advogados');return chance(.6)?['A Justiça mandou o jornal se retratar na capa. Vitória.',G]:['O processo vai levar anos. O boato continua rodando.',B]}],
+      ['Mostrar a escritura do seu apartamento de verdade',()=>{polS('ace',3);return ['Você mostrou o seu apê real, com a infiltração no teto e tudo. Ganhou a simpatia do povo.',G]}],
+      ['Ignorar',()=>{polS('pop',-3);return ['Quem cala consente, disseram nos comentários.',B]}]
+    ]);
+    return;
+  }
+  const tema=L.includes('caso')&&chance(.5)?'caso':pick(L);p.escandalos++;p.flags.ultimoEscandalo=year();
+  const marcar=k=>p.expostos.push(k);
+  const respostas=(perda,extra=[])=>[
+    ['Negar tudo e chamar de fake news',()=>{if(chance(.35)){polS('pop',-Math.round(perda/3));return ['Sua base comprou a versão de perseguição. O resto do país, nem tanto.',B]}polS('pop',-perda);polS('ace',-perda);polS('sus',8);return ['As provas eram boas demais. Negar só piorou.',B]}],
+    ['Pedir desculpas publicamente',()=>{polS('pop',-Math.round(perda/2));polS('ace',-Math.round(perda/3));return ['Vídeo de desculpas, olhar baixo, trilha de piano. Parte do público perdoou.',B]}],
+    ['Culpar a oposição por vazar',()=>{polS('pop',-Math.round(perda*.6));polS('inf',-3);return ['Você disse que é um complô da oposição. Virou briga de torcida.',B]}],
+    ...(nivelPol()>=2?[['Pagar para a matéria sumir',()=>{const v=50000*nivelPol()**2;if(!temSaldo(v))return ['Não tinha dinheiro para abafar. A matéria saiu na capa.',B];M(-v,'Abafar matéria');polS('sus',12);if(chance(.6))return [`${R$(v)} depois, a matéria sumiu do site. Mas alguém tirou print.`,B];polS('pop',-perda);return ['Você tentou comprar o jornalista, e ele publicou a tentativa também. Escândalo em dobro.',B]}]]:[]),
+    ...extra
+  ];
+  const J=jornal[0].toUpperCase()+jornal.slice(1);
+  if(tema==='caso'){
+    const t=P.intimo.traicoes.filter(x=>!x.descoberta).at(-1);
+    ask('🔥 Escândalo: caso extraconjugal',`${J} publicou fotos suas saindo de um motel com ${t.nome}. Seu par, ${P.par.n}, ficou sabendo pela televisão.`,respostas(10,[
+      ['Aparecer de mãos dadas com seu par na TV',()=>{polS('pop',-4);polS('ace',-3);P.intimo.traicoes.forEach(x=>x.descoberta=true);descobrirTraicao();return ['Coletiva com o casal de mãos dadas. Em casa, a conversa vai ser outra.',B]}]
+    ]).map(([l,f])=>[l,()=>{const r=f();if(P.par&&P.intimo.traicoes.some(x=>!x.descoberta)){P.intimo.traicoes.forEach(x=>x.descoberta=true);descobrirTraicao()}return r}]));
+    return;
+  }
+  if(tema==='filho'){
+    marcar('filho');
+    ask('📰 Escândalo: filho fora do casamento',`${J} revelou que você paga pensão para um filho que ninguém conhecia. O exame de DNA virou manchete.`,respostas(7,[['Assumir com orgulho e apresentar a criança',()=>{polS('pop',2);polS('ace',-2);return ['Você apresentou a criança ao Brasil e disse que filho não é escândalo. Muita gente aplaudiu.',G]}]]));
+    return;
+  }
+  const textos={
+    corrupcao:['💰 Escândalo: dinheiro sem explicação',`${J} rastreou ${R$(p.sujo)} em contas ligadas a você e a laranjas. Tem planilha, tem áudio e tem um motorista que virou milionário.`,14],
+    nepotismo:['👪 Escândalo: nepotismo',`${J} descobriu que metade do seu gabinete é da sua família. Tem até um primo de terceiro grau "assessor de assuntos estratégicos".`,6],
+    rachadinha:['💸 Escândalo: rachadinha',`${J} ouviu ex-assessores contando que devolviam parte do salário para você em dinheiro vivo, num envelope pardo.`,12],
+    fake:['📱 Escândalo: fábrica de fake news',`${J} mostrou que a sua equipe montou uma central de mentiras nas redes durante a campanha. O TSE abriu investigação.`,9],
+    ficha:['⚖️ Escândalo: passado na Justiça',`${J} desenterrou a sua ficha: processos, condenações e até passagem pela cadeia.`,6],
+    ostentacao:['🛥️ Escândalo: ostentação',`${J} publicou fotos dos seus carros, barcos e mansões e perguntou: como alguém com salário de político tem tudo isso?`,8]
+  };
+  const [tit,x,perda]=textos[tema];
+  marcar(tema==='corrupcao'?'corrupcao:'+Math.floor(p.sujo/1e5):tema);
+  if(tema==='corrupcao'||tema==='rachadinha')polS('sus',15);
+  if(tema==='ostentacao'&&p.sujo>0)polS('sus',10);
+  ask(tit,x,respostas(perda));
+}
+function operacaoPF(){
+  const p=P.pol,nome=pick(OPERACOES),multa=Math.round(p.sujo*1.5);
+  p.flags.operacao=year();
+  ask('🚨 Operação '+nome,`Seis da manhã. A Polícia Federal bateu na sua porta com mandado de busca e apreensão. Os vizinhos filmaram tudo. Acharam ${R$(Math.round(p.sujo*.2))} em dinheiro vivo dentro de caixas de sapato.`,[
+    ['Fazer delação premiada',()=>{M(-Math.min(Math.max(0,P.m),multa),'Devolução e multa da delação');p.sujo=0;p.sus=20;if(p.cargo)encerrarMandato('Cassado após delação');if(p.nomeado)sairNomeacao('Exonerado após delação');p.inelegivelAte=year()+8;polS('pop',-25);polS('inf',-40);recolherPrisao(1,'Corrupção (pena reduzida pela delação)');return ['Você entregou o esquema inteiro em troca de pena menor. Seus antigos aliados nunca mais vão atender as suas ligações.',B]}],
+    ['Contratar o advogado mais caro do país (R$ 2 milhões)',()=>{if(!temSaldo(2000000))return condenar(multa,'Sem dinheiro para o advogado estrelado, o defensor dativo fez o que pôde.');M(-2000000,'Advogado criminalista');if(chance(.55)){p.sus=35;polS('pop',-8);return ['Seu advogado achou um erro no processo e anulou as provas. Você saiu pela porta da frente, mas a fama ficou.',G]}return condenar(multa,'Nem o advogado mais caro do país deu conta das provas.')}],
+    ['Dizer que é perseguição política',()=>{polS('pop',-6);if(chance(.25)){p.sus=50;return ['Sua base fez vigília na porta da sua casa. O processo empacou em Brasília.',G]}return condenar(multa,'O discurso de perseguição não convenceu o juiz.')}],
+    ['Fugir para o exterior',()=>{if(chance(.3)){if(p.cargo)encerrarMandato('Fuga');p.inelegivelAte=year()+16;M(-Math.min(Math.max(0,P.m),Math.round(P.m*.5)),'Fuga');polS('pop',-30);P.pol.partido=null;return ['Você pegou um jatinho para um país sem extradição. Vive com conforto e sem poder voltar tão cedo.',B]}return condenar(multa*1.3,'Você foi preso no aeroporto com passaporte falso. Agravante.',2)}]
+  ]);
+}
+function condenar(multa,texto,extra=0){
+  const p=P.pol,anos=Math.min(12,rnd(3,6)+extra+Math.floor(p.sujo/5e6));
+  M(-Math.min(Math.max(0,P.m),Math.round(multa)),'Multa e confisco');p.sujo=0;p.sus=10;
+  p.inelegivelAte=year()+8+anos;polS('pop',-30);polS('inf',-50);
+  perderMandatoPrisao();recolherPrisao(anos,'Corrupção passiva e lavagem de dinheiro');
+  return [texto+` Condenação: ${anos} anos de prisão, bens confiscados e inelegível pela Ficha Limpa.`,B];
+}
+function processoImpeachment(){
+  const p=P.pol,titulo=p.cargo.k==='presidente'?'Impeachment!':'Pedido de cassação!';
+  ask('⚠️ '+titulo,`Com aceitação de ${p.ace}%, a oposição juntou votos para ${p.cargo.k==='presidente'?'abrir o impeachment':'cassar o seu mandato'}. A votação é semana que vem.`,[
+    ['Distribuir cargos e emendas ao centrão',()=>{if(chance(.4+p.inf/150)){polS('inf',-15);polS('sus',8);return ['O centrão salvou você. Agora ele manda em metade do governo.',G]}encerrarMandato(p.cargo.k==='presidente'?'Impeachment':'Cassação');p.inelegivelAte=year()+8;polS('pop',-15);return ['Nem os cargos salvaram. Você foi afastad'+o_a()+' e ficou inelegível por 8 anos.',B]}],
+    ['Convocar o povo para as ruas',()=>{if(chance(p.pop/130)){polS('ace',6);return ['As ruas lotaram de gente com a sua cor. Os parlamentares recuaram.',G]}encerrarMandato(p.cargo.k==='presidente'?'Impeachment':'Cassação');p.inelegivelAte=year()+8;return ['As ruas ficaram vazias e o plenário, cheio. Você caiu.',B]}],
+    ['Renunciar antes da votação',()=>{encerrarMandato('Renúncia');polS('pop',-8);return ['Você renunciou e evitou a inelegibilidade. Saiu pela porta dos fundos.',B]}]
+  ]);
+}
+// ---------- eventos do mandato ----------
+const EVENTOS_POL=[
+  {id:'buraco',c:['vereador'],t:'Cratera na avenida',x:'Um buraco engoliu um carro popular na avenida principal. A TV local quer saber: o que o vereador vai fazer?',ch:[['Ir até o buraco com a imprensa',()=>{polS('pop',4);return ['Você mediu o buraco com uma trena, ao vivo. Virou o vereador do buraco, e isso é bom.',G]}],['Cobrar o prefeito na tribuna',()=>{polS('ace',3);polS('inf',-2);return ['Discurso duro contra a prefeitura. Três dias depois, asfalto.',G]}],['Ignorar',()=>{polS('pop',-4);return ['O buraco ganhou até perfil nas redes. O seu nome aparece nos posts.',B]}]]},
+  {id:'titulo',c:['vereador','depest'],t:'Título de cidadão honorário',x:'A Casa vai votar um título de cidadão honorário para um cantor sertanejo famoso. Ele vem receber pessoalmente se aprovar.',ch:[['Votar a favor e tirar selfie',()=>{polS('pop',3);if(P.social?.ativo)ganharSeguidores(rnd(2000,15000));return ['Selfie com o cantor e um "tamo junto, Excelência". Ótimo para as redes.',G]}],['Votar contra: "temos prioridades"',()=>{polS('ace',3);polS('pop',-2);return ['Discurso sério. Os fãs do cantor xingaram você por uma semana.',B]}]]},
+  {id:'ruas',c:['vereador'],t:'Nome de rua',x:'Três famílias querem que a rua nova leve o nome dos seus parentes falecidos. Cada uma promete 200 votos.',ch:[['Escolher a família mais numerosa',()=>{polS('pop',3);return ['Rua Dona Cotinha, a mãe de doze filhos. Os votos estão garantidos.',G]}],['Fazer um sorteio público',()=>{polS('ace',3);return ['Sorteio transparente, com globinho e tudo. Ninguém pode reclamar.',G]}],['Dar o nome do seu próprio avô',()=>{polS('pop',-3);polS('ace',-2);return ['Todo mundo percebeu. Rua Vovô de Vossa Excelência.',B]}]]},
+  {id:'enchente',c:['prefeito','governador'],t:'Enchente!',x:'Choveu em um dia o que era previsto para o mês. Bairros inteiros debaixo d\'água.',ch:[['Ir de galocha para a área alagada',()=>{polS('ace',6);S('sau',-2);return ['Você ajudou a carregar colchão e dormiu no abrigo. A foto rodou o país.',G]}],['Decretar emergência e pedir verba federal',()=>{polS('ace',3);polS('inf',3);return ['A verba veio rápido. A reconstrução começou.',G]}],['Sobrevoar de helicóptero',()=>{polS('ace',-5);return ['A foto de cima, sequinh'+o_a()+', pegou muito mal.',B]}]]},
+  {id:'greveprof',c:['prefeito','governador'],t:'Greve dos professores',x:'Os professores cruzaram os braços pedindo o piso salarial. As escolas estão fechadas.',ch:[['Conceder o reajuste',()=>{polS('ace',5);polS('inf',-3);return ['Acordo fechado, aulas de volta e o caixa apertado.',G]}],['Negociar meio a meio',()=>{polS('ace',1);return ['Ninguém saiu totalmente feliz, que é a definição de acordo.',G]}],['Cortar o ponto dos grevistas',()=>{polS('ace',-7);polS('pop',2);return ['A greve endureceu e virou caso nacional.',B]}]]},
+  {id:'empreiteira',c:['prefeito','governador','presidente','secretario','ministro'],corr:1,t:'Proposta indecente',x:'O dono de uma grande empreiteira marcou uma reunião "sem assessores". Ele quer vencer a próxima licitação e oferece uma "ajuda" generosa.',ch:[['Aceitar a mala de dinheiro',()=>{const v=ganhoCorrupcao(200000);sujar(v,'Propina de empreiteira',20);return [`A mala tinha ${R$(v)}. A empreiteira venceu a licitação, que coincidência.`,B]}],['Recusar e denunciar à polícia',()=>{polS('ace',6);polS('pop',4);polS('inf',-5);return ['Você gravou a conversa e entregou à polícia. Virou símbolo de honestidade e ganhou inimigos poderosos.',G]}],['Recusar educadamente',()=>{return 'Você disse "não, obrigado" e fingiu que a reunião nunca aconteceu.'}]]},
+  {id:'votacao',c:['depest','depfed','senador'],corr:1,t:'Seu voto vale ouro',x:'Votação apertada de um projeto polêmico. O líder do governo oferece uma emenda gorda para a sua base, e um lobista oferece outra coisa.',ch:[['Votar com o governo pela emenda',()=>{polS('pop',4);polS('inf',5);polS('ace',-2);return ['Emenda garantida para a sua cidade. Seu voto custou caro, mas custou legalmente.',G]}],['Aceitar o "agrado" do lobista',()=>{const v=ganhoCorrupcao(120000);sujar(v,'Propina de lobista',18);return [`Um envelope com ${R$(v)} apareceu no seu gabinete. Você votou "sim" com a consciência pesada.`,B]}],['Votar pela sua convicção',()=>{polS('ace',4);polS('inf',-3);return ['Você votou contra a orientação do partido. O líder ficou de cara feia.',G]}]]},
+  {id:'cpi',c:['depfed','senador'],t:'CPI no ar',x:'Você foi indicad'+'o(a) para a CPI mais assistida do ano. As sessões passam ao vivo.',ch:[['Fazer perguntas duras e lacrar',()=>{polS('pop',rnd(5,9));if(P.social?.ativo)ganharSeguidores(rnd(10000,120000));return ['Seu "a senhora está mentindo!" virou bordão. As redes explodiram.',G]}],['Trabalhar sério no relatório',()=>{polS('ace',5);polS('inf',3);return ['Seu relatório foi elogiado até pela oposição.',G]}],['Usar a CPI para atacar inimigos',()=>{polS('inf',4);polS('ace',-4);return ['Você transformou a CPI em palanque. Funcionou com a sua base.',B]}]]},
+  {id:'presidio',c:['governador'],t:'Rebelião no presídio',x:'Rebelião no maior presídio do estado, com reféns.',ch:[['Negociar com calma',()=>{if(chance(.7)){polS('ace',5);return ['Rebelião encerrada sem mortes. Você saiu como gestor sereno.',G]}polS('ace',-6);return ['A negociação demorou demais e terminou em tragédia.',B]}],['Mandar a tropa de choque',()=>{polS('pop',4);polS('ace',-3);return ['Ordem restabelecida à força. Os direitos humanos protestaram.',B]}]]},
+  {id:'dolar',c:['presidente'],t:'Crise: o dólar disparou',x:'O dólar subiu 20% em um mês. O mercado quer saber o que você vai fazer.',ch:[['Cortar gastos',()=>{polS('inf',5);polS('ace',-6);return ['O mercado acalmou. O povo, não.',B]}],['Aumentar gastos sociais',()=>{polS('ace',4);polS('inf',-6);return ['O povo gostou. O mercado chamou de irresponsável.',B]}],['Trocar o ministro da Economia',()=>{polS('inf',-3);polS('ace',1);return ['Ministro novo, promessas novas. O dólar deu uma trégua.',G]}]]},
+  {id:'caminhoneiros',c:['presidente'],t:'Greve dos caminhoneiros',x:'Estradas bloqueadas, postos sem gasolina e supermercado sem tomate.',ch:[['Baixar o diesel na marra',()=>{polS('ace',4);polS('inf',-5);return ['A greve acabou em três dias. A Petrobras fictícia do jogo chorou.',G]}],['Chamar o Exército para desbloquear',()=>{polS('pop',3);polS('ace',-5);return ['As estradas abriram, a polêmica também.',B]}]]},
+  {id:'copa',c:['presidente','governador','prefeito'],t:'A seleção chegou!',x:'O Brasil foi campeão e a seleção vai desfilar em carro aberto. Querem você no trio elétrico.',ch:[['Subir no trio com a camisa da seleção',()=>{polS('pop',6);S('fel',8);return ['Você levantou a taça (de mentira) e a multidão gritou o seu nome. Ou o do goleiro, não deu para ouvir.',G]}],['Deixar a festa para os jogadores',()=>{polS('ace',2);return ['Elegância. A imprensa elogiou a discrição.',G]}]]},
+  {id:'ministerio',c:['depfed','senador','governador'],ok:p=>!p.nomeado&&p.inf>=55,t:'Convite para ministério',x:'O Presidente da República liga pessoalmente: quer você como ministr'+'o(a). Você teria que deixar o seu mandato atual.',ch:[['Aceitar o ministério',()=>{const p=P.pol;encerrarMandato('Assumiu ministério');p.nomeado='ministro';assumirPolitico('ministro',true);polS('inf',10);return ['Você tomou posse no Palácio do Planalto como ministr'+o_a()+'. Brasília agora é a sua casa.',G]}],['Recusar e ficar no mandato',()=>{polS('pop',2);return 'Você agradeceu e disse que o seu compromisso é com os seus eleitores.'}]]},
+  {id:'secretaria',c:[],sem:1,ok:p=>p.partido&&!p.cargo&&!p.nomeado&&P.age>=21&&p.inf>=30,t:'Convite para secretaria',x:'O prefeito, aliado do seu partido, quer você como secretári'+'o(a) municipal.',ch:[['Aceitar a secretaria',()=>{if(P.job&&!P.job.pol)sairEmprego('Nomeação para secretaria');P.pol.nomeado='secretario';assumirPolitico('secretario',true);polS('inf',8);polS('pop',4);return ['Você tomou posse como secretári'+o_a()+'. Primeira tarefa: descobrir onde fica o banheiro da prefeitura.',G]}],['Recusar',()=>'Você preferiu esperar uma oportunidade melhor.']]},
+  {id:'troca',c:null,ok:p=>p.inf>=25,t:'Janela partidária',x:'Um partido maior quer você e promete legenda garantida e mais fundo eleitoral.',ch:[['Trocar de partido',()=>{escolherPartido();return ''}],['Ficar onde está',()=>{polS('inf',3);return 'Fidelidade partidária. Seu partido gostou.'}]]},
+  {id:'meme',c:null,t:'Você virou meme',x:'Um vídeo seu dançando no aniversário de um eleitor viralizou.',ch:[['Abraçar o meme e dançar de novo',()=>{polS('pop',5);if(P.social?.ativo)ganharSeguidores(rnd(10000,90000));return ['Você fez um vídeo dançando de novo, de terno. O Brasil inteiro riu com você.',G]}],['Pedir para apagar',()=>{polS('pop',-3);return ['Efeito Streisand: agora todo mundo viu.',B]}]]},
+  {id:'briga',c:null,t:'Briga no plenário',x:'Um colega da oposição te chamou de ladrão no microfone e veio pra cima.',ch:[['Revidar no braço',()=>{polS('pop',2);polS('ace',-6);S('sau',-3);return ['Empurra-empurra, microfone voando e sessão suspensa. A cena rodou o mundo.',B]}],['Responder com ironia',()=>{if(chance(.4+P.s.int/200)){polS('pop',5);return ['Sua resposta foi tão afiada que o plenário riu. O colega ficou sem graça.',G]}polS('pop',-2);return ['A ironia não colou. O colega ganhou a discussão.',B]}],['Pedir a palavra e citar o regimento',()=>{polS('ace',3);return ['Classe e calma. Até a imprensa elogiou.',G]}]]},
+  {id:'celebridade',c:null,t:'Apoio de celebridade',x:'Uma cantora famosa quer posar com você, mas é polêmica e tem processo nas costas.',ch:[['Posar com ela',()=>{polS('pop',4);if(P.social?.ativo)ganharSeguidores(rnd(5000,50000));if(chance(.3)){polS('ace',-5);return ['Uma semana depois, ela foi presa. A foto voltou para te assombrar.',B]}return ['A foto rendeu muito engajamento.',G]}],['Recusar com educação',()=>'Melhor não arriscar.']]},
+  {id:'pesquisa',c:null,t:'Pesquisa de opinião',x:'Uma pesquisa vai sair amanhã. Seu marqueteiro sugere "ajustar" a metodologia com o instituto.',ch:[['Pagar para "ajustar"',()=>{if(!temSaldo(30000))return ['Sem dinheiro para o ajuste.',B];M(-30000,'Pesquisa encomendada');polS('pop',4);polS('sus',6);return ['A pesquisa saiu ótima para você. Que coincidência.',B]}],['Deixar sair como estiver',()=>{const d=rnd(-4,4);polS('pop',d);return [d>=0?'A pesquisa veio boa. Mérito seu.':'A pesquisa veio ruim, mas honesta.',d>=0?G:B]}]]}
+];
+function eventoPolitico(){
+  const p=P.pol,k=p.cargo?.k||p.nomeado,pa=partidoAtual();
+  const pool=EVENTOS_POL.filter(e=>{
+    if(p.eventos[e.id]>=year()-3)return false;
+    if(e.sem)return e.ok(p);
+    if(!k)return false;
+    if(e.c&&!e.c.includes(k))return false;
+    if(e.ok&&!e.ok(p))return false;
+    if(e.corr&&!chance(.4+.6*(pa?.corrupcao??.5)))return false;
+    return true;
+  });
+  if(!pool.length)return false;
+  const e=pick(pool);p.eventos[e.id]=year();
+  ask('🏛️ '+e.t,e.x,e.ch);
+  return true;
+}
+// ---------- virada do ano ----------
+function anoPolitica(anterior){
+  const p=P.pol;if(!p)return;
+  if(estaPreso()){if(p.cargo||p.nomeado)perderMandatoPrisao();return}
+  const tinha=!!(p.cargo||p.nomeado);
+  if(p.candidatura)resolverEleicao(anterior);
+  if(p.cargo&&anterior>=p.cargo.fim){
+    const n=nomeCargo(p.cargo.k);encerrarMandato('Fim do mandato');
+    log(`Seu mandato de ${n} terminou. Hora de arrumar as gavetas do gabinete.`);
+  }
+  if(p.cargo&&!P.job?.pol)assumirPolitico(p.cargo.k);
+  const nv=nivelPol();
+  if(tinha)p.exp+=1;
+  if(p.cargo){
+    polS('pop',(p.ace-50)/12-2-nivelPol()*.6);
+    polS('ace',(50-p.ace)*.12+rnd(-3,3));
+    if(p.orcamento){p.orcamento=null}
+    if(P.social?.ativo)ganharSeguidores(Math.round(p.pop*nv**3*rnd(40,120)));
+  }else if(p.partido)polS('pop',-2);
+  else polS('pop',-3);
+  if(!p.flags.corrupto||p.flags.corrupto<anterior)polS('sus',-4);
+  if(p.flags.compraVoto===anterior&&chance(.35)&&p.cargo){encerrarMandato('Cassado pelo TSE');p.inelegivelAte=year()+8;log('O TSE cassou o seu mandato por compra de votos. Inelegível por 8 anos.',B);return}
+  if(!p.partido)return;
+  if(p.cargo&&p.ace<15&&p.inf<40&&chance(.6)){processoImpeachment();return}
+  if(p.sujo>0&&p.sus>=55&&chance(p.sus/220)&&p.flags.operacao!==anterior){operacaoPF();return}
+  if((p.cargo||p.nomeado||p.candidatura)&&chance(.12+nv*.07+p.sus/300))investigacaoJornal();
+  if(chance(p.cargo||p.nomeado?.85:.3))eventoPolitico();
+  if(p.cargo?.k==='presidente'&&!p.flags.marcoPres){p.flags.marcoPres=1;S('fel',20);log('Você chegou ao topo: Presidente da República. Da associação de moradores até o Palácio do Planalto.',G)}
+}
+// ---------- tela ----------
+function renderPolitica(){
+  const p=P.pol,pa=partidoAtual(),btn=(k,tit,sub,motivo)=>`<button class="act" data-k="${esc(k)}" ${motivo||!P.vivo?'disabled':''}>${esc(tit)}<small>${esc(motivo||sub)}</small></button>`;
+  const barra=(n,v,cor,ico)=>`<div class="pol-meter"><span>${ico} ${n}</span><b>${v}%</b><i><em style="width:${v}%;background:${cor}"></em></i></div>`;
+  let h='';
+  const cg=cargoAtual(),cargoNome=p.cargo?nomeCargo(p.cargo.k):p.nomeado?nomeCargo(p.nomeado):p.partido?'Militante':'Cidadã'+(P.g==='F'?'':'o')+' comum';
+  h+=`<div class="pol-hero" style="--pc:${pa?.cor||'#64748b'}"><div class="pol-ico">${cg?.ico||(p.nomeado?'💼':pa?'🚩':'🗳️')}</div><div><b>${esc(cargoNome)}</b><small>${pa?esc(pa.s+' · '+pa.n):'Sem partido'}${p.cargo?` · mandato ${p.cargo.inicio}–${p.cargo.fim}`:''}</small></div></div>`;
+  if(P.age<16){h+='<p class="relmuted">A vida política começa aos 16 anos, com a filiação a um partido. Vereador(a) a partir dos 18. Presidente, só depois dos 35.</p>';return h}
+  h+=`<div class="pol-meters">${barra('Popularidade',p.pop,'linear-gradient(90deg,#0ea5e9,#6366f1)','📣')}${barra('Aceitação',p.ace,'linear-gradient(90deg,#22c55e,#16a34a)','👍')}${barra('Influência',p.inf,'linear-gradient(90deg,#f59e0b,#f97316)','🤝')}${barra('Suspeita',p.sus,'linear-gradient(90deg,#f87171,#dc2626)','🔎')}</div>`;
+  h+=`<div class="facts">${[['Experiência',p.exp+' ano(s) em cargos públicos'],['Próxima eleição municipal',String(proximaEleicao('municipal'))],['Próxima eleição geral',String(proximaEleicao('geral'))],...(p.candidatura?[['Campanha atual',nomeCargo(p.candidatura.k)+' · força '+p.candidatura.forca]]:[]),...(p.sujo>0?[['Dinheiro por fora',R$(p.sujo)]]:[]),...(p.inelegivelAte>=year()?[['Ficha Limpa','Inelegível até '+p.inelegivelAte]]:[]),['Projetos aprovados',p.aprovados+' de '+p.projetos],['Escândalos',String(p.escandalos)]].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
+  h+='<h5>🚩 Partido</h5>';
+  h+=btn('pol:partido',p.partido?'Trocar de partido':'Filiar-se a um partido',p.partido?'Popularidade −4 · influência −12':'Escolher entre 6 partidos fictícios',estaPreso()?'Na prisão':'');
+  if(p.partido&&!p.cargo)h+=btn('pol:desfiliar','Desfiliar-se','Sair da vida partidária','');
+  if(p.partido){
+    h+='<h5>🗳️ Eleições</h5>';
+    for(const [k,c] of Object.entries(CARGOS_POL)){
+      if(p.candidatura&&p.candidatura.k!==k)continue;
+      if(p.candidatura?.k===k){h+=`<div class="deal"><div><b>${c.ico} Candidat${o_a()} a ${esc(nomeCargo(k))}</b><small>${NIVEL_VERBA[p.candidatura.verba]} · força da campanha ${p.candidatura.forca} · a apuração sai na virada do ano</small></div></div>`;continue}
+      h+=btn('pol:candidatar:'+k,c.ico+' Candidatar-se a '+nomeCargo(k),`Mandato de ${c.anos} anos · ${R$(c.sal)}/mês · eleição ${c.tipo}`,requisitoCargo(k));
+    }
+    if(p.candidatura){
+      h+='<h5>📢 Campanha · 1 ponto cada</h5>';
+      for(const [k,a] of Object.entries(ACOES_CAMPANHA))h+=btn('pol:camp:'+k,a.n,a.d,(a.dis&&a.dis())||bloqueioTempo('pol:camp:'+k));
+    }
+  }
+  let g='';
+  for(const a of ACOES_POL){
+    if(!a.ok(p))continue;
+    if(a.grp!==g){g=a.grp;h+=`<h5>${{'Começar de baixo':'🌱','Fama e imagem':'⭐','Mandato':'🏛️','Governar':'🏗️','Presidência':'🇧🇷','Polêmicas':'🌶️','Corrupção':'💰','Integridade':'🧼'}[g]||''} ${g}</h5>`}
+    const motivo=(a.dis&&a.dis(p))||(a.free?'':bloqueioTempo('pol:'+a.k));
+    h+=btn('pol:'+a.k,a.n,a.d+(a.free?'':' · 1 ponto'),motivo);
+  }
+  if(p.historico.length)h+='<h5>📜 Carreira política</h5>'+`<div class="facts">${p.historico.slice(-10).reverse().map(x=>`<div><span>${x.ano} · ${esc(x.tipo)}</span><b>${esc(x.cargo+(x.fim?' · '+x.fim:''))}</b></div>`).join('')}</div>`;
+  return h;
+}
+function executarPolitica(k){
+  const [,acao,arg]=k.split(':'),p=P.pol;
+  if(estaPreso()||P.age<16)return false;
+  if(acao==='partido'){escolherPartido();return true}
+  if(acao==='desfiliar')return desfiliar();
+  if(acao==='candidatar')return candidaturaPolitica(arg);
+  if(acao==='camp')return campanha(arg);
+  const a=acaoPol(acao);
+  if(!a||!a.ok(p)||(a.dis&&a.dis(p)))return false;
+  if(a.free){const r=a.fx();if(r){const[t,c]=r;log(t,c);mostrarResultado(t,c)}render();save();return true}
+  if(bloqueioTempo('pol:'+acao))return false;
+  act('pol:'+acao,a.fx);return true;
+}
+
 // ---------- cotidiano ampliado ----------
 const CENAS_VIDA=[
   {"id":"primeira-palavra","a":[0,3],"tema":"familia","texto":"Você descobriu uma palavra nova e repete sem parar.","opcoes":[{"tipo":"positivo","acao":"Sua família ensina outra palavra brincando","resultado":"A conversa virou uma brincadeira.","efeitos":{"int":3,"fel":2}},{"tipo":"negativo","acao":"A palavra que você repete vira um pequeno escândalo no almoço","resultado":"Foi um dia de confusão.","efeitos":{"fel":-2}},{"tipo":"neutro","acao":"Continuar fazendo sons","resultado":"Cada palavra veio em seu tempo.","efeitos":{}}]},
@@ -2820,12 +3275,13 @@ function ageUp(){
   anoRedes();
   if(!estaPreso())anoIntimo();
   anoJustica();
+  anoPolitica(anterior);
   if(P.age>45)S('sau',-rnd(0,2));
   if(P.age>70)S('sau',-rnd(1,5));
   P.s.fel=cl(P.s.fel+(P.s.fel<55?1:-1));
   if(P.s.apa>30&&P.age>40)S('apa',-rnd(0,1));
   if(year()%4===2&&P.age>=4){if(chance(.2)){const t=TITULOS[Math.min(P.copas,4)];P.copas++;S('fel',10);log(`Copa do Mundo de ${year()}: o Brasil é ${t}campeão! Feriado nacional na prática.`,G)}else{S('fel',-3);log(`Copa do Mundo de ${year()}: a seleção caiu nas ${pick(['oitavas','quartas','semifinais'])}. Luto nacional por uma semana.`)}}
-  if(P.age>=65&&P.job&&!P.apos&&P.wy>=15)ask('Aposentadoria',`Você tem ${P.age} anos e ${P.wy} anos de contribuição. Pode se aposentar pelo INSS.`,[['Me aposentar',()=>{P.apos=Math.round(Math.min(Math.max(P.job.sal*.8,1518),8157));sairEmprego('Aposentadoria');S('fel',10);return[`Aposentadoria aprovada: ${R$(P.apos)} por mês.`,G]}],['Continuar trabalhando',()=>'Ainda tem lenha para queimar.']]);
+  if(P.age>=65&&P.job&&!P.job.pol&&!P.apos&&P.wy>=15)ask('Aposentadoria',`Você tem ${P.age} anos e ${P.wy} anos de contribuição. Pode se aposentar pelo INSS.`,[['Me aposentar',()=>{P.apos=Math.round(Math.min(Math.max(P.job.sal*.8,1518),8157));sairEmprego('Aposentadoria');S('fel',10);return[`Aposentadoria aprovada: ${R$(P.apos)} por mês.`,G]}],['Continuar trabalhando',()=>'Ainda tem lenha para queimar.']]);
   if(presoNoAno)anoPrisao();
   else if(checarRecaptura())eventoPrisao();
   else{processarEleicao();pickEvents()}
@@ -3049,8 +3505,9 @@ function CARR(){
   if(P.sch)add('Escola','fura','Estudar para o ENEM','Mais pontos na prova',a>=14,()=>{P.study+=2;S('int',2);habilidade('atendimento',2);S('fel',-2);return'Simulado todo sábado.'});
   if(P.ed>=2&&!P.fac)add('Estudos','enem','Fazer o ENEM','Tentar uma faculdade',a>=18,()=>{enem();return''});
   if(P.fac)add('Estudos','tr','Trancar a faculdade','Você para de estudar',true,()=>{const c=P.fac.c;registrarEducacao(c,'Trancamento');P.fac=null;S('fel',-4);return[`Você trancou ${c}.`,B]});
-  add('Trabalho','emp','Procurar emprego','Ver vagas sem gastar pontos',a>=16&&!P.apos,()=>{vagas();return''});
-  if(P.job){
+  add('Trabalho','emp','Procurar emprego','Ver vagas sem gastar pontos',a>=16&&!P.apos&&!P.job?.pol,()=>{vagas();return''});
+  if(P.job?.pol)add('Trabalho','polinfo','Você tem um cargo político','Gerencie o mandato na sub-aba Política, aqui em Carreira',false,()=>'');
+  if(P.job&&!P.job.pol){
     add('Trabalho','desempenho','Dedicar-se ao trabalho','Desempenho +10 · habilidade +3',true,()=>{P.desempenho=cl(P.desempenho+10);habilidade(P.job.trilha,3);S('fel',-2);return'Entregou tudo no prazo. O chefe chamou de senso de dono.'});
     add('Trabalho','aum','Pedir aumento','Desempenho mínimo de 65%',P.desempenho>=65,()=>{
       if(chance(.3+P.desempenho/200)){
@@ -3383,6 +3840,7 @@ function render(){
   $('age').disabled=!P.vivo||!!P.episodio||!!P.reality;$('agel').textContent=P.vivo?'Avançar um ano':'Fim da vida';$('ageTarget').textContent=P.vivo?'→ '+(year()+1):'';
   if(sheet)renderSheet();
 }
+let carreiraAba='trab';
 const SH_T={s:['Fama e redes sociais','#d63f86'],c:['Carreira e estudos','var(--bl)'],p:['Bens e moradia','var(--or)'],r:['Relacionamentos','var(--pk)'],a:['Atividades','var(--pu)'],f:['Sua ficha','var(--g)']};
 function atualizarNavegacao(){
   const view=sheet||'d';$('game').dataset.view=view;
@@ -3484,7 +3942,9 @@ function renderSheet(reset=false){
     if(estaPreso())h+=facts([['Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
     list(ACTS());
   }
-  if(sheet==='c'){
+  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba!=='pol'}">💼 Trabalho e estudos</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button></div>`;
+  if(sheet==='c'&&carreiraAba==='pol')h+=estaPreso()?'<p class="relmuted">Na prisão não há vida política. Se houve condenação, a Ficha Limpa vai pesar depois.</p>':renderPolitica();
+  if(sheet==='c'&&carreiraAba!=='pol'){
     h+=facts([['Ocupação',occ()],['Salário',P.job?R$(P.job.sal)+'/mês':P.apos?R$(P.apos)+'/mês (INSS)':'—'],['Salário previsto na virada',R$(reais(remuneracaoCent()))],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Anos de contribuição',P.wy],['Desempenho',P.desempenho+'%'],...Object.entries(TRILHAS).map(([k,n])=>[n,P.habilidades[k]+'% · '+(P.experiencia[k]/365).toFixed(1)+' anos de experiência']),...(P.fac?[['Progresso acadêmico',P.fac.y+'/'+CURSOS[P.fac.c][2]+' anos · resultado '+P.fac.resultado+'%']]:[])]);
     list(CARR());
     if(P.educacao.length){h+='<h5>Histórico escolar</h5>'+facts(P.educacao.slice(-8).map(e=>[e.ano+' · '+esc(e.tipo),e.curso]))}
@@ -3510,6 +3970,7 @@ function renderSheet(reset=false){
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
+  if(k.startsWith('carr:')){carreiraAba=k.slice(5)==='pol'?'pol':'trab';renderSheet(true);return true}
   if(estaPreso()&&!k.startsWith('prisao:')&&!['agenda','dia','rel-voltar'].includes(k))return false;
   if(k==='agenda'){
     ask('Planejar uma data',`Dia atual: ${P.tempo.dia}. Avance dentro deste ano sem aumentar a idade nem recuperar pontos anuais.`,[
@@ -3520,6 +3981,7 @@ function executarAcao(k){
   }
   if(k==='dia'){proximoDia();return true}
   if(k.startsWith('soc:'))return executarSocial(k);
+  if(k.startsWith('pol:'))return executarPolitica(k);
   if(k.startsWith('int:'))return executarIntimo(k);
   if(k==='rel-voltar'){relPerfil=null;renderSheet(true);return true}
   if(k==='escola'&&P.age>=5&&(P.sch||P.fac)){escolherContato(k);save();return true}
@@ -3588,7 +4050,7 @@ function migrate(p){
   p.amigos??=[];
   p.par??=null;p.pais??=[];p.fil??=[];
   p.exRelacoes??=[];
-  p.social??=novoSocial();p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;
+  p.social??=novoSocial();p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};
