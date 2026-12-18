@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.31.1 — Correção da ordem dos eventos na partida
+
+- Durante o minijogo de falta e pênalti, outros eventos da vida não aparecem mais no meio do jogo: a fila espera e o próximo lance da partida vem logo depois do minijogo, em ordem.
+
 ## Versão 0.31 — Futebol com mais lances, eventos e minijogo novo
 
 - **41 lances novos de jogo** nas partidas decisivas: cara a cara, bicicleta, escanteio, VAR, mão na bola, cera, confusão, câimbra, sinalizador, laser no goleiro, pancada no tornozelo, comemoração com risco de cartão e muito mais. Cada posição vive os lances que fazem sentido para ela, e a lesão pode acontecer dentro do jogo.
