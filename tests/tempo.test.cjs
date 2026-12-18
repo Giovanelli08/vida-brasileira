@@ -731,3 +731,19 @@ test('passar um tempo com todo mundo: uma vez por ano, quem tem pouca afinidade 
   j.confirmarAno(); j.Q.shift().ch[0][1]();
   assert.equal(j.bloqueioTempo('rel-todos'), '');
 });
+
+test('Relações: Vida íntima e Identidade ficam numa sub-aba própria, longe da lista de pessoas', () => {
+  const j = jogo(), p = j.personagem();
+  p.age = 25; p.amigos.push(pessoa(j, { n: 'Amigo Visível' }));
+  const pessoas = j.renderRelacoes();
+  assert.match(pessoas, /data-k="rel-aba:int"/, 'a sub-aba existe');
+  assert.match(pessoas, /Amigo Visível/);
+  assert.ok(!/Vida íntima<\/h5>|Identidade<\/h5>/.test(pessoas), 'a lista de pessoas não mostra mais a vida íntima');
+  assert.equal(j.executarAcao('rel-aba:int'), true);
+  const intima = j.renderRelacoes();
+  assert.match(intima, /Vida íntima/);
+  assert.ok(!/Amigo Visível/.test(intima), 'a sub-aba íntima não lista pessoas');
+  assert.match(intima, /data-k="rel-aba:pes"/);
+  assert.equal(j.executarAcao('rel-aba:pes'), true);
+  assert.match(j.renderRelacoes(), /Amigo Visível/);
+});
