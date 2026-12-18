@@ -720,6 +720,8 @@ test('passar um tempo com todo mundo: uma vez por ano, quem tem pouca afinidade 
   assert.equal(j.executarAcao('rel-todos'), true);
   assert.equal(j.Q[0].t, 'Quem recusou o convite');
   assert.match(j.Q[0].x, /Distante/);
+  assert.match(j.Q[0].x, /pessoas aceitaram o convite e passaram um tempo com você/, 'plural correto');
+  assert.ok(!/aceitouram|passouram/.test(j.Q[0].x));
   assert.ok(!/Querido/.test(j.Q[0].x.split('Não quiseram ir')[1]), 'quem tem muita afinidade não recusa');
   j.responder(0);
   assert.ok(distantes.some(n => n.rel < 4), 'quem recusou perdeu afinidade');
