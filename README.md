@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.27 — Versão visível no celular
+
+- O número da versão voltou a aparecer ao lado do nome do jogo na barra do topo em telas estreitas (até 400 px), onde antes ficava escondido.
+
 ## Versão 0.26 — Tocar de novo fecha a aba
 
 - No celular (até 999 px), tocar na aba que já está aberta fecha a aba e volta ao diário de vida, em vez de reabrir do início. O computador não mudou.
