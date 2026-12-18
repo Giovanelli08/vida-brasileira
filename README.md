@@ -236,3 +236,15 @@ Dentro de `RE`, na região desejada, adicione um item como este:
 - `w`: peso (quanto maior, mais frequente).
 - `S('fel'|'sau'|'int'|'apa', valor)`: muda felicidade, saúde, inteligência ou aparência.
 - `M(valor)`: muda o dinheiro.
+
+## Lote 0.21: fés, vícios, negócios, filhos atípicos e gravidez na adolescência
+
+| Parte | O que procurar no código |
+|---|---|
+| Fés do Brasil, conversão e intolerância | `const FES=`, `converterFe`, `eventoIntolerancia`, `EVENTOS_FE` |
+| Álcool, tabaco e outras drogas, abstinência, recaída, reabilitação | `const DROGAS=`, `anoVicios`, `pararDeUsar`, `buscarAjuda`, `overdose` |
+| Empreendedor (13 ramos, caixa, crises, falência) | `const RAMOS=`, `anoNegocio`, `CRISES_NEG`, `negocioAcoes` |
+| Filhos com autismo ou síndrome de Down, cansaço de quem cuida | `ATIP`, `TERAPIAS`, `EVENTOS_ATIP`, `anoAtipicos`, `tetoAno`, `tetoDia` |
+| Gravidez na adolescência (14 a 17 anos) | `anoGravidezAdolescente`, `gravidezAdolescenteEu`, `gravidezAdolescenteEle`, `nascerGestacoes` |
+
+Esse bloco tem sorteio próprio (`P.rng21`) e testes em `tests/lote021.test.cjs`. Ações de menu com chave `m21:` não gastam ponto.
