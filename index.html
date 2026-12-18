@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.37</title>
+<title>Vida Brasileira — 0.37.1</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.37</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.37.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -668,7 +668,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.37</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.37.1</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -10518,8 +10518,8 @@ function renderFut(){
   }
   if(!f.ativo&&f.nivel==='nenhum')h+='<p class="relmuted">Você ainda não entrou para um clube. Peneiras de base vão dos 10 aos 19 anos, e a partir dos 16 dá para fazer testes profissionais. A maioria dos meninos que tentam não chega a profissional: depende do talento, do corpo e da sorte.</p>';
   h+='<h5>🏃 Carreira</h5>';
-  h+=btn('fut:peneira','Fazer peneira em um clube','Escolha o tamanho do clube',bloqueioFut('peneira')||bloqueioTempo('fut:peneira'));
-  h+=btn('fut:teste','Fazer teste em um clube profissional','Contrato profissional se passar',bloqueioFut('teste')||bloqueioTempo('fut:teste'));
+  h+=btn('fut:peneira','Fazer peneira em um clube','Escolha o tamanho do clube · '+rotuloLimite('fut:peneira'),bloqueioFut('peneira')||bloqueioTempo('fut:peneira'));
+  h+=btn('fut:teste','Fazer teste em um clube profissional','Contrato profissional se passar · '+rotuloLimite('fut:teste'),bloqueioFut('teste')||bloqueioTempo('fut:teste'));
   h+=btn('fut:treino','Treino extra','Chance de subir o nível de jogo + físico',bloqueioFut('treino')||bloqueioTempo('fut:treino'));
   h+=btn('fut:faltas','Treinar cobrança de falta','Minijogo de mira e força · sobe a habilidade',bloqueioFut('faltas')||bloqueioTempo('fut:faltas'));
   h+=btn('fut:penaltis','Treinar pênaltis','Minijogo de mira e força · sobe a habilidade',bloqueioFut('penaltis')||bloqueioTempo('fut:penaltis'));
@@ -12348,7 +12348,7 @@ const GRUPOS={est:'estudo',fura:'estudo',acad:'treino',pel:'treino','fut:treino'
 const custoTempo=k=>k==='via'||k==='curso'||k==='passeio'?2:1;
 const novoTempo=()=>({dia:1,gastoDia:0,gastoAno:0,hoje:[],contagem:{},usos:{}});
 // Sem pontos de ação, o que dá ganho e pode ser repetido tem um limite por ano (zera na virada), para não dar para maximizar atributo clicando.
-const MAX_TREINO_ANO=6,MAX_ESTUDO_ANO=6;
+const MAX_TREINO_ANO=6,MAX_ESTUDO_ANO=6,MAX_TRIAGEM_ANO=3; // peneiras e testes em clubes: 3 de cada por ano
 const MAX_REL_ANO={conviver:3,conversa:3,elogio:2,desculpa:1,presente:2,encontro:3,discussao:1,intimo:4,cama:4,motel:3};
 // além do teto de cada tipo, cada pessoa só aguenta um tanto de interações por ano (não dá para maximizar a relação em 12 meses)
 const MAX_REL_TOTAL=6,MAX_REL_FAMILIA=3;
@@ -12364,6 +12364,7 @@ function limiteAno(k){
   if(g==='estudo')return {chave:g,max:MAX_ESTUDO_ANO,porGrupo:1,txt:'A cabeça precisa descansar'};
   if(k.startsWith('rel:')){const m=MAX_REL_ANO[k.split(':').pop()];if(m)return {chave:k,max:m,txt:'Já foi demais por este ano'}}
   if(k.startsWith('int:'))return {chave:k,max:6,txt:'Já foi demais por este ano'};
+  if(k==='fut:peneira'||k==='fut:teste')return {chave:k,max:MAX_TRIAGEM_ANO,txt:'Você já tentou bastante este ano'};
   return null;
 }
 function usosAno(k){
@@ -12382,7 +12383,7 @@ function grupoTempo(k){
 // O único limite que resta é o "feito este ano" das ações pontuais (prestar um concurso, fazer um curso intensivo...);
 // estudar, treinar e as ações de relacionamento podem ser repetidas à vontade.
 function bloqueioTempo(k){
-  const grupo=grupoTempo(k),repetivel=grupo==='estudo'||grupo==='treino'||(k.startsWith('rel:')&&['conviver','conversa','elogio','desculpa','presente','encontro','discussao','intimo','cama','motel'].includes(k.split(':').pop()))||k.startsWith('int:');
+  const grupo=grupoTempo(k),repetivel=grupo==='estudo'||grupo==='treino'||(k.startsWith('rel:')&&['conviver','conversa','elogio','desculpa','presente','encontro','discussao','intimo','cama','motel'].includes(k.split(':').pop()))||k.startsWith('int:')||k==='fut:peneira'||k==='fut:teste';
   if(!repetivel&&P.used.includes(k))return 'Feito este ano';
   const lim=limiteAno(k);
   if(lim&&usosAno(k)>=lim.max)return `${lim.txt} (limite de ${lim.max} por ano)`;

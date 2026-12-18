@@ -747,3 +747,15 @@ test('Relações: Vida íntima e Identidade ficam numa sub-aba própria, longe d
   assert.equal(j.executarAcao('rel-aba:pes'), true);
   assert.match(j.renderRelacoes(), /Amigo Visível/);
 });
+
+test('futebol: 3 peneiras e 3 testes em clubes por ano, cada um com a sua conta', () => {
+  const j = jogo();
+  for (let i = 0; i < 3; i++) assert.equal(j.gastarTempo('fut:peneira'), true);
+  assert.equal(j.gastarTempo('fut:peneira'), false);
+  assert.match(j.bloqueioTempo('fut:peneira'), /limite de 3 por ano/);
+  for (let i = 0; i < 3; i++) assert.equal(j.gastarTempo('fut:teste'), true);
+  assert.equal(j.gastarTempo('fut:teste'), false);
+  j.confirmarAno(); j.Q.shift().ch[0][1]();
+  assert.equal(j.bloqueioTempo('fut:peneira'), '');
+  assert.equal(j.bloqueioTempo('fut:teste'), '');
+});
