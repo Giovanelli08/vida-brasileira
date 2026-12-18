@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.36.2</title>
+<title>Vida Brasileira — 0.37</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.36.2</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.37</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -668,7 +668,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.36.2</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.37</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -13035,6 +13035,7 @@ function bloqueioRelacao(x,j){
   if(tipo==='filho'&&(P.planoFamilia||n.rel<55||n.confianca<50))return P.planoFamilia?'Já existe um plano familiar':'Exige afinidade 55% e confiança 50%';
   return bloqueioTempo(chaveRelacao(x,j));
 }
+let relAba='pes';
 function renderRelacoes(){
   const r=RELS(),todos=listaRelacoes(r),perfil=todos.find(x=>x.p.id===relPerfil);
   const avatarNPC=n=>n.look?avatar(n.look,n.g,n.a,n.cor||P.cor,80,'#fde2ea'):'';
@@ -13055,9 +13056,12 @@ function renderRelacoes(){
   const procurar=(k,t,sub)=>`<button class="act" data-k="${k}" ${bloqueioTempo(k)||!P.vivo?'disabled':''}>${esc(t)}<small>${esc(bloqueioTempo(k)||sub)}</small></button>`;
   const vivos=a=>a.filter(x=>x.p.vivo),mortos=todos.filter(x=>!x.p.vivo&&!x.p.ausente);
   const fila=P.planoFamilia?`<div class="facts"><div><span>Plano familiar</span><b>${esc(P.planoFamilia.tipo)} · ${P.planoFamilia.ano}</b></div></div>`:'';
-  return `<div class="relsummary"><div><b>${todos.filter(x=>x.p.vivo).length}</b><small>Pessoas</small></div><div><b>${P.amigos.filter(n=>n.vivo).length}</b><small>Amizades</small></div><div><b>${P.fil.length}</b><small>Filhos</small></div></div>`+(P.age>=5&&!estaPreso()?procurar('rel-todos','Passar um tempo com todo mundo',bloqueioTempo('rel-todos')||'Uma vez por ano · quem tem pouca afinidade pode recusar'):'')+
+  const intimo=(estaPreso()?'':renderIntimo())+(estaPreso()?'':renderIdentidade());
+  const subabas=intimo?`<div class="subtabs" role="tablist"><button data-k="rel-aba:pes" aria-pressed="${relAba!=='int'}">👥 Pessoas</button><button data-k="rel-aba:int" aria-pressed="${relAba==='int'}">💞 Vida íntima</button></div>`:'';
+  if(relAba==='int'&&intimo)return subabas+intimo;
+  return subabas+`<div class="relsummary"><div><b>${todos.filter(x=>x.p.vivo).length}</b><small>Pessoas</small></div><div><b>${P.amigos.filter(n=>n.vivo).length}</b><small>Amizades</small></div><div><b>${P.fil.length}</b><small>Filhos</small></div></div>`+(P.age>=5&&!estaPreso()?procurar('rel-todos','Passar um tempo com todo mundo',bloqueioTempo('rel-todos')||'Uma vez por ano · quem tem pouca afinidade pode recusar'):'')+
     grupo('Família',r.fam.filter(x=>x.p.vivo||x.p.ausente))+
-    '<h5>Vida amorosa</h5>'+(r.par.length?mini(r.par[0]):r.can?procurar('amor','Conhecer alguém','Escolher entre pessoas novas'):'<p class="relmuted">O romance começa aos 15 anos.</p>')+fila+(estaPreso()?'':renderIntimo())+(estaPreso()?'':renderIdentidade())+
+    '<h5>Vida amorosa</h5>'+(r.par.length?mini(r.par[0]):r.can?procurar('amor','Conhecer alguém','Escolher entre pessoas novas'):'<p class="relmuted">O romance começa aos 15 anos.</p>')+fila+
     grupo('Filhos e netos',vivos(r.fil))+
     grupo('Pessoas que você conheceu',vivos(r.conhecidos))+
     '<h5>Amizades</h5>'+vivos(r.amigos).map(mini).join('')+(P.age>=5?procurar('amigo','Conhecer novas pessoas','Vizinhança e vida social'):'')+
@@ -13140,6 +13144,7 @@ function executarAcao(k){
   if(k.startsWith('com:'))return executarCom(k);
   if(k.startsWith('int:'))return executarIntimo(k);
   if(k.startsWith('idn:'))return executarIdentidade(k);
+  if(k.startsWith('rel-aba:')){relAba=k.endsWith(':int')?'int':'pes';renderSheet(true);return true}
   if(k==='rel-voltar'){relPerfil=null;renderSheet(true);return true}
   if(k==='rel-todos')return passarTempoComTodos();
   if(k==='escola'&&P.age>=5&&(P.sch||P.fac)){escolherContato(k);save();return true}

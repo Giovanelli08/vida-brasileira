@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.37 — Sub-aba Vida íntima
+
+- Em **Relações** há duas sub-abas: **👥 Pessoas** (família, amigos, colegas, parceiro) e **💞 Vida íntima**, que reúne a Vida íntima e a Identidade. A lista de pessoas deixou de ficar misturada com esses blocos.
+
 ## Versão 0.36.2 — Correção de texto
 
 - O aviso de "passar um tempo com todo mundo" usava o plural errado ("aceitouram", "passouram"). Agora diz "aceitaram" e "passaram".
