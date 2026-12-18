@@ -4,6 +4,17 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.17 — Futebol de base ao profissional
+
+Fica em **Carreira → Futebol**.
+
+- **Base desde os 10 anos:** peneira em clube grande, médio ou pequeno (a chance depende do talento escondido e do nível exigido), categorias sub-11, sub-13, sub-15, sub-17 e sub-20, ajuda de custo, alojamento longe de casa, dispensa, Copinha, lesões e primeiro contrato profissional. A maioria dos meninos não chega lá.
+- **Clubes reais de 2027:** Série A, B e C com as listas definidas pela CBF no fim da temporada 2026 (Série A: Flamengo, Palmeiras, Cruzeiro, Atlético-MG, Corinthians, São Paulo, Fluminense, Grêmio, Bahia, Vasco, Santos, Athletico-PR, Red Bull Bragantino, Fortaleza, Vitória, Mirassol, Coritiba, Juventude, Novorizontino e Vila Nova; as Séries B e C estão em `CLUBES_2027` no `index.html`). Fontes: notícias de 2 e 3 de dezembro de 2026 (Tribuna de Jundiaí, OneFootball, Estadão Alagoas). A Série D é representada por 8 clubes fictícios. **A força de cada clube e os salários são estimativas do jogo, não dados oficiais.** Depois de 2027 a liga evolui sozinha, com acessos e rebaixamentos (4 sobem e 4 caem; na B, 2 sobem direto e 2 pelos playoffs).
+- **Liga de pontos corridos automática** (38 rodadas), com rodada final decisiva jogada por você quando há título, vaga, acesso ou queda em jogo. **Mata-mata** da Copa do Brasil, Libertadores, Liga dos Campeões e Copa do Mundo em jogo único: as três últimas fases são partidas decisivas com lances.
+- **Minijogos:** cobrança de falta, pênalti (goleiro defende) e conversa com o árbitro (tom calmo, firme, irônico ou gritando muda o cartão). Dá para treinar faltas e pênaltis.
+- **Carreira:** posição, lesões (leve, média e grave, com tratamento), transferências com luvas, empresário (8% das luvas), renovação, salário pelo sistema de emprego, valor de mercado, prêmios, direitos de imagem, perfis de rede abertos pelo clube, marcas esportivas, convocação (base e principal), Copa do Mundo, aposentadoria e pós-carreira (treinador, comentarista). Futebol feminino usa os mesmos clubes, com salários menores.
+- Simplificações: jogo único no mata-mata, estaduais não são simulados e o jogador mantém a residência de origem.
+
 ## Versão 0.15 — Nascimento sorteado, filtro de vagas e identidade
 
 - **Criação de personagem:** não dá mais para escolher região, estado nem classe social. O lugar e a família são sorteados com peso pela população real (Sudeste, Nordeste e classe baixa e média saem mais). Em troca, há botão de sortear aparência e detalhes (óculos, sardas, brinco, piercing e tatuagem).
