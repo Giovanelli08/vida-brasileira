@@ -4,6 +4,16 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.31 — Futebol com mais lances, eventos e minijogo novo
+
+- **41 lances novos de jogo** nas partidas decisivas: cara a cara, bicicleta, escanteio, VAR, mão na bola, cera, confusão, câimbra, sinalizador, laser no goleiro, pancada no tornozelo, comemoração com risco de cartão e muito mais. Cada posição vive os lances que fazem sentido para ela, e a lesão pode acontecer dentro do jogo.
+- **Jogos em destaque**: durante a temporada de profissional, 1 ou 2 jogos da liga viram partidas de 3 lances, e na base há o jogo da categoria. Dá para simular, se preferir.
+- **27 eventos novos fora de campo**: janela de transferências, post antigo, salário atrasado, perder a vaga, resenha de pagode, semana de clássico, Leão, carrão, ofensa racista na arquibancada (com protocolo antirracismo), ansiedade pré-jogo, jogo na altitude e outros. Profissionais podem ter até 2 por ano.
+- **Aviso de fim de temporada**: uma tela mostra a campanha do clube e destaca **acesso** (🎉) e **rebaixamento** (📉), com efeito no ânimo.
+- **Minijogo de falta e pênalti novo**: escolha o jeito de bater, fixe a mira em movimento, acerte a faixa verde da força e veja a bola e o goleiro. Falta tem barreira.
+- **Progressão de habilidade mais clara**: bloco "Habilidades" na aba Futebol. Falta e pênalti sobem rápido no começo e cada ponto custa mais conforme a habilidade cresce; o treino extra tem chance de subir o nível de jogo até o teto do talento.
+- Correção: gols e assistências das partidas decisivas não somem mais no fim da temporada, e a transferência de quem está sem clube não quebra mais.
+
 ## Versão 0.30 — COESP sem limite de tentativas
 
 - O curso do BOPE não tem mais limite de tentativas: continua uma inscrição por ano.
