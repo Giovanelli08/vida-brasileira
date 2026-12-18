@@ -31,8 +31,8 @@ function jogo({ age = 30, seed = 11, g = 'F', extra = {} } = {}) {
   return api;
 }
 
-test('o lugar e a classe de nascimento são sorteados e a tela inicial não deixa escolher', () => {
-  assert.doesNotMatch(html, /id="qreg"|id="quf"|id="qcls"/);
+test('estado e classe de nascimento são sorteados e a tela inicial não deixa escolher', () => {
+  assert.doesNotMatch(html, /id="quf"|id="qcls"/);
   const j = jogo();
   const regs = new Set(), cls = new Set();
   for (let i = 0; i < 300; i++) { j.sortearNascimento(); regs.add(j.C.reg); cls.add(j.C.cls); assert.ok(j.REG[j.C.reg].uf[j.C.uf]); }
@@ -169,4 +169,15 @@ test('profissionais do sexo: só adultos, com faixas de preço e risco', () => {
   const antes = p.m;
   faixa.ch[1][1]();
   assert.ok(p.m < antes, 'pagou pelo serviço');
+});
+
+test('a região de nascimento pode ser escolhida, mas estado e classe continuam sorteados', () => {
+  assert.match(html, /id="qreg"/);
+  const j = jogo();
+  const ufs = new Set(), cls = new Set();
+  for (let i = 0; i < 200; i++) { j.C.regEsc = 'S'; j.sortearNascimento(); assert.equal(j.C.reg, 'S'); ufs.add(j.C.uf); cls.add(j.C.cls); }
+  assert.ok(ufs.size === 3 && cls.size >= 3, 'estado e classe variam: ' + [...ufs] + ' / ' + [...cls]);
+  j.C.regEsc = null;
+  const regs = new Set(); for (let i = 0; i < 300; i++) { j.sortearNascimento(); regs.add(j.C.reg); }
+  assert.equal(regs.size, 5);
 });

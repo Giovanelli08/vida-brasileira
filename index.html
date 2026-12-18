@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.22</title>
+<title>Vida Brasileira — 0.23</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -587,11 +587,12 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.22</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser. O Brasil escolhe onde e em que família você nasce.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.23</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser. Você escolhe a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
-    <div class="q"><h2><b>2</b>Gênero e nome</h2><div class="row"><div class="chips" id="qgen" style="flex:0 1 auto"></div><div class="row" style="flex:2 1 280px"><input id="qname" aria-label="Nome" placeholder="Nome e sobrenome"><button id="qrand" style="flex:0 0 auto">Sortear nome</button></div></div></div>
-    <div class="q"><h2><b>3</b>Aparência</h2><p>Dá para mudar depois, no salão ou na barbearia.</p><div class="row" style="margin-bottom:6px"><button id="qsortear" style="flex:0 0 auto">🎲 Sortear aparência</button></div>
+    <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
+    <div class="q"><h2><b>3</b>Gênero e nome</h2><div class="row"><div class="chips" id="qgen" style="flex:0 1 auto"></div><div class="row" style="flex:2 1 280px"><input id="qname" aria-label="Nome" placeholder="Nome e sobrenome"><button id="qrand" style="flex:0 0 auto">Sortear nome</button></div></div></div>
+    <div class="q"><h2><b>4</b>Aparência</h2><p>Dá para mudar depois, no salão ou na barbearia.</p><div class="row" style="margin-bottom:6px"><button id="qsortear" style="flex:0 0 auto">🎲 Sortear aparência</button></div>
       <div class="sub2" style="margin-top:0">Cabelo</div><div class="optgrid" id="qhair"></div>
       <div class="sub2">Cor do cabelo</div><div class="chips" id="qhc"></div>
       <div id="qbw"><div class="sub2">Barba</div><div class="optgrid" id="qbeard"></div></div>
@@ -609,7 +610,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.22</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.23</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -1507,12 +1508,12 @@ const meAv=(bg)=>avatar(P.look,P.g,P.age,P.cor,P.s.fel,bg);
 function npcLook(g){return{h:g==='F'?pick(['longo','cacheado','coque','rabo','franja','afro','trancas']):pick(['curto','raspado','careca','cacheado','afro']),hc:pick(HC.slice(0,5))[0],b:g==='M'&&chance(.4)?pick(['bigode','curta','cheia','cavanhaque']):'nenhuma',t:rnd(0,2),sh:pick(SH)}}
 
 // ---------- criação ----------
-const C={reg:'NE',uf:0,cap:1,cls:1,cor:'Parda',g:'F',nome:'',look:{h:'cacheado',hc:'#1d1410',b:'nenhuma',t:1,sh:'#0f8a4f',acc:[]}};
+const C={regEsc:null,reg:'NE',uf:0,cap:1,cls:1,cor:'Parda',g:'F',nome:'',look:{h:'cacheado',hc:'#1d1410',b:'nenhuma',t:1,sh:'#0f8a4f',acc:[]}};
 // Lugar e família de nascimento são sorteados (pesos aproximados da população e da renda no país). Quem muda de estado depois é a própria vida.
 const PESO_REG={SE:42,NE:27,S:14,N:8,CO:9},PESO_CLS=[30,44,21,5];
 function sorteio(pesos){const t=pesos.reduce((s,[,p])=>s+p,0);let x=Math.random()*t;for(const [k,p] of pesos){if((x-=p)<0)return k}return pesos[0][0]}
 function sortearNascimento(){
-  C.reg=sorteio(Object.entries(PESO_REG));
+  C.reg=C.regEsc&&REG[C.regEsc]?C.regEsc:sorteio(Object.entries(PESO_REG));
   C.uf=Math.floor(Math.random()*REG[C.reg].uf.length);C.cap=Math.random()<.45?1:0;
   C.cls=+sorteio(PESO_CLS.map((p,i)=>[i,p]));C.nome='';
 }
@@ -1520,11 +1521,13 @@ const ACESSORIOS=[['oculos','Óculos'],['sardas','Sardas'],['brinco','Brinco'],[
 function randName(g,reg){return pick(NM[g])+' '+pick(chance(.4)?REG[reg].sob:SOB)}
 function buildStart(){
   sortearNascimento();
+  $('qreg').innerHTML=[['','🎲 Sortear'],...Object.entries(REG).map(([k,v])=>[k,v.nome])].map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
   $('qacc').innerHTML=ACESSORIOS.map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
   $('qgen').innerHTML=`<button class="chip" data-k="F" style="padding:0 18px">Mulher</button><button class="chip" data-k="M" style="padding:0 18px">Homem</button>`;
   $('qhc').innerHTML=HC.map(([c,n])=>`<button class="dot" data-k="${c}" title="${n}" aria-label="${n}" style="background:${c}"></button>`).join('');
   $('qsh').innerHTML=SH.map(c=>`<button class="dot" data-k="${c}" aria-label="Cor da roupa" style="background:${c}"></button>`).join('');
   const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!=null){fn(b.dataset.k);preview()}});
+  on('qreg',k=>{C.regEsc=k||null;sortearNascimento();C.nome=''});
   on('qacc',k=>{const a=C.look.acc||(C.look.acc=[]);const i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k)});
   $('qsortear').onclick=()=>{C.look.h=pick(C.g==='F'?HAIR.filter(([k])=>k!=='moicano'):HAIR)[0];C.look.hc=pick(HC)[0];C.look.sh=pick(SH);C.look.t=rnd(0,2);C.look.b=C.g==='M'&&chance(.4)?pick(BEARD)[0]:'nenhuma';C.look.acc=ACESSORIOS.filter(()=>chance(.18)).map(([k])=>k);preview()};
   on('qcor',k=>C.cor=k);
@@ -1546,10 +1549,11 @@ function preview(typing){
   $('qbw').hidden=C.g!=='M';
   $('qbeard').innerHTML=BEARD.map(([k,n])=>`<button class="opt" data-k="${k}" aria-pressed="${L.b===k}"><span class="av">${av({...L,b:k})}</span>${n}</button>`).join('');
   for(const[id,v]of[['qgen',C.g],['qhc',L.hc],['qsh',L.sh]])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==String(v)));
+  $('qreg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(C.regEsc||'')));
   $('qacc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(L.acc||[]).includes(b.dataset.k)));
   $('pav').innerHTML=avatar(L,C.g,28,C.cor,80,'#ffe9a8');$('pname').textContent=C.nome||'Sem nome';
-  $('pdesc').textContent='Local de nascimento e família: surpresa. O Brasil decide quando você nascer.';
-  $('plist').innerHTML=[['Cor ou raça',C.cor],['Gênero',C.g==='F'?'Mulher':'Homem'],['Nascimento','Sorteado'],['Família','Sorteada']].map(([a,b])=>`<li><span>${a}</span><b>${esc(b)}</b></li>`).join('');
+  $('pdesc').textContent=C.regEsc?`Você nasce no ${REG[C.regEsc].nome}. O estado e a família são surpresa.`:'Região, estado e família: surpresa. O Brasil decide quando você nascer.';
+  $('plist').innerHTML=[['Cor ou raça',C.cor],['Gênero',C.g==='F'?'Mulher':'Homem'],['Região',C.regEsc?REG[C.regEsc].nome:'Sorteada'],['Estado','Sorteado'],['Família','Sorteada']].map(([a,b])=>`<li><span>${a}</span><b>${esc(b)}</b></li>`).join('');
 }
 function person(g,age,cls,cor){return{n:randName(g,P.reg),g,a:age,rel:rnd(60,90),vivo:true,prof:pick(CLS[cls].par),cor:cor||P.cor,look:npcLook(g)}}
 function born(){

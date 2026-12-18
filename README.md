@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.23 — Escolha da região
+
+- Na criação do personagem dá para escolher a região de nascimento (Norte, Nordeste, Centro-Oeste, Sudeste ou Sul) ou deixar o Brasil sortear. O estado, a cidade e a classe social da família continuam sorteados.
+
 ## Versão 0.17 — Futebol de base ao profissional
 
 Fica em **Carreira → Futebol**.
