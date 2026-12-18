@@ -4,6 +4,14 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.29 — BOPE
+
+- **Entrar para o BOPE (policial militar):** a ação "Inscrever-se no COESP" exige 2 anos de serviço, no máximo 40 anos, disciplina de 60%, integridade de 70% (sem vida dupla), condicionamento de 65%, saúde de 70% e poucas punições. É uma inscrição por ano, com no máximo 3 tentativas.
+- **O curso (COESP):** seis fases eliminatórias (triagem física, resistência e natação, tiro, pressão psicológica, sobrevivência na mata e estágio final), cada uma com três jeitos de encarar (dar tudo, manter o ritmo ou poupar energia). A turma começa com 100 e quase todo mundo cai pelo caminho. Há um preparatório (até 10 pontos) que aumenta as chances.
+- **Como caveira:** unidade BOPE com 25% de gratificação no salário, incursões em comunidades, resgate de reféns e 8 eventos próprios (dilemas, perdas, trauma, mídia, tiroteio). O risco de morrer em serviço é o maior da PM.
+- **O BOPE contra o traficante:** quem está no crime pode ver o BOPE subir o morro, com mais chance quanto mais bocas, calor e cargo, e muito mais no Rio de Janeiro. As saídas são fugir, esconder o paiol, resistir, se render ou tentar negociar. Cada uma pode acabar em fuga, prisão, ferimento ou morte, e a dificuldade cresce a cada incursão.
+- Tudo é ficção simplificada, sem relação com operações reais.
+
 ## Versão 0.28 — Prisões por nível, plástica e transição por escolha
 
 - **Transição de gênero por escolha:** a partir dos 16 anos, em Vida amorosa > Identidade, há o botão "Quero fazer a transição de gênero". Não depende de sorteio. Nome social, acompanhamento, hormônios, retificação e cirurgias seguem como antes.
