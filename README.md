@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.37.1 — Mais chances nas peneiras
+
+- Dá para fazer **3 peneiras e 3 testes em clubes de futebol por ano** (antes era 1 de cada). O botão mostra o contador (por exemplo, 1/3 no ano) e o limite zera na virada do ano.
+
 ## Versão 0.37 — Sub-aba Vida íntima
 
 - Em **Relações** há duas sub-abas: **👥 Pessoas** (família, amigos, colegas, parceiro) e **💞 Vida íntima**, que reúne a Vida íntima e a Identidade. A lista de pessoas deixou de ficar misturada com esses blocos.
