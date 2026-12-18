@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.38.4</title>
+<title>Vida Brasileira — 0.39</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.38.4</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.39</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -668,7 +668,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.38.4</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.39</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -5524,6 +5524,1333 @@ function executarPolitica(k){
   if(a.free){const r=a.fx();if(r){const[t,c]=r;log(t,c);mostrarResultado(t,c)}render();save();return true}
   if(bloqueioTempo('pol:'+acao))return false;
   act('pol:'+acao,a.fx);return true;
+}
+
+// ====================== CARREIRA DE ATOR ======================
+// Começa nas aulas de teatro na infância, passa pelo registro profissional (DRT), pela agência e pelos testes de elenco,
+// e vai de novela, série, filme, comercial e dublagem até o teatro. Emissoras, streamings, escolas e prêmios são reais.
+const AT_MAX_TESTE=6,AT_MAX_ESTUDO=6,AT_MAX_REDE=3,AT_MAX_APRES=2,AT_MAX_PROJ=2,AT_MAX_OFICINA=2;
+const AT_NIVEIS=[['Aluno de teatro','Aluna de teatro'],['Ator iniciante','Atriz iniciante'],['Ator em ascensão','Atriz em ascensão'],['Ator reconhecido','Atriz reconhecida'],['Ator consagrado','Atriz consagrada'],['Astro nacional','Estrela nacional'],['Lenda da dramaturgia','Lenda da dramaturgia']];
+const AT_CAP_FAM=[0,4800,15000,60000];
+const AT_FOCOS={misto:['Sem foco definido','Aceita de tudo um pouco'],tv:['Televisão e publicidade','Novelas, comerciais e programas'],audiovisual:['Cinema e séries','Filmes e produções de streaming'],teatro:['Teatro','Prestígio com a crítica, cachê menor']};
+const AT_FOCO_TIPOS={tv:['novela','comercial','web'],audiovisual:['filme','serie','dublagem'],teatro:['teatro'],misto:[]};
+const AT_TIPOS={
+  novela:{n:'novela',tit:'Teste para novela',sub:'Globo, Record e SBT',meses:8,fator:1,min:16,ico:'📺'},
+  serie:{n:'série',tit:'Teste para série',sub:'Netflix, Prime Video, Globoplay, Disney+ e outros',meses:4,fator:1.15,min:12,ico:'📡'},
+  filme:{n:'filme',tit:'Teste para filme',sub:'Cinema nacional e produções internacionais',meses:2,fator:1.3,min:12,ico:'🎬'},
+  comercial:{n:'comercial',tit:'Teste para comercial',sub:'Campanhas de marcas conhecidas',meses:0,fator:1,min:5,ico:'🛍️'},
+  teatro:{n:'peça de teatro',tit:'Teste para peça de teatro',sub:'Temporadas em teatros e grupos',meses:5,fator:.35,min:6,ico:'🎭'},
+  dublagem:{n:'dublagem',tit:'Teste de dublagem',sub:'Estúdios de dublagem de filmes e séries',meses:0,fator:1,min:10,ico:'🎙️'},
+  web:{n:'websérie',tit:'Teste para websérie',sub:'Produções para YouTube e redes sociais',meses:2,fator:.5,min:10,ico:'📱'}
+};
+const AT_BASE=[0,1800,7000,18000,40000,85000];   // cachê mensal de um coadjuvante, por faixa do projeto
+const AT_REQ=[0,18,32,48,64,80];                 // força mínima de cada faixa
+const AT_PAPEIS={
+  fig:{n:'figuração',pay:.12,req:-18,fama:.25,prest:.1,w:.25},
+  ponta:{n:'participação especial',pay:.38,req:-8,fama:.6,prest:.3,w:.25},
+  coad:{n:'papel de coadjuvante',pay:1,req:0,fama:1,prest:.8,w:.35},
+  prot:{n:'papel de protagonista',pay:3.2,req:12,fama:2.6,prest:1.6,w:.15}
+};
+// [tipo, nome do canal, faixa 1 a 5, idade mínima, idade máxima, rótulo da audiência]
+const AT_CANAIS=[
+  ['novela','Rede Globo · novela das seis',3,16],['novela','Rede Globo · novela das sete',4,16],['novela','Rede Globo · novela das nove',5,18],
+  ['novela','RecordTV · novela',3,16],['novela','RecordTV · novela bíblica',3,16],['novela','SBT · novela',2,16],
+  ['novela','SBT · novela infantil',2,6,15],['novela','Rede Globo · novela juvenil',3,12,17],
+  ['serie','Netflix · série nacional',5,16],['serie','Amazon Prime Video · série nacional',4,16],['serie','Globoplay · série original',4,16],['serie','Disney+ · série original',4,16],
+  ['serie','Max · série original',4,18],['serie','Paramount+ · série original',3,16],['serie','Apple TV+ · série original',5,18],['serie','Telecine · série',3,16],
+  ['serie','Rede Globo · série de fim de ano',4,16],['serie','GNT · série',2,16],['serie','Multishow · série de humor',2,14],['serie','Canal Brasil · série',2,16],['serie','TV Cultura · série',2,12],
+  ['serie','Globoplay · série juvenil',3,12,17],['serie','Netflix · série juvenil',4,12,17],['serie','TV Cultura · série infantil',2,6,15],
+  ['filme','Longa independente (distribuição Vitrine Filmes)',2,12],['filme','Comédia nacional (Globo Filmes e Paris Filmes)',3,12],['filme','Drama autoral (O2 Filmes)',4,16],
+  ['filme','Blockbuster nacional (Globo Filmes e Downtown Filmes)',4,12],['filme','Filme original da Netflix',4,16],['filme','Coprodução internacional (Conspiração Filmes)',4,16],
+  ['filme','Filme de Hollywood (Warner Bros.)',5,16],['filme','Filme de Hollywood (Universal Pictures)',5,16],['filme','Filme de animação em live action (Disney)',5,8],['filme','Filme infantil (Imagem Filmes)',2,6,15],
+  ['comercial','Comercial para a TV local',1,5],['comercial','Anúncio da loja do bairro',1,5],['comercial','Havaianas',2,5],['comercial','Natura',3,16],['comercial','O Boticário',3,16],['comercial','Magazine Luiza',3,5],['comercial','Casas Bahia',3,5],['comercial','Itaú',4,16],['comercial','Vivo',3,16],
+  ['comercial','Coca-Cola',4,5],['comercial','Guaraná Antarctica',3,5],['comercial','Nestlé',3,5],['comercial','Bauducco',2,5,15],['comercial','Mercado Livre',3,16],['comercial','Nubank',4,16],['comercial','iFood',3,16],['comercial','Fiat',3,18],
+  ['teatro','Teatro de bairro (grupo amador)',1,6],['teatro','Casa de cultura (grupo da cidade)',1,6],['teatro','Teatro infantil de shopping',1,6,15],['teatro','Sesc · temporada de teatro',2,12],['teatro','Teatro Oficina (São Paulo)',3,16],['teatro','Teatro Casa Grande (Rio de Janeiro)',3,16],
+  ['teatro','Teatro Sérgio Cardoso (São Paulo)',3,16],['teatro','Teatro Riachuelo',3,16],['teatro','Teatro Municipal (Rio de Janeiro)',4,16],['teatro','Teatro Castro Alves (Salvador)',3,16],['teatro','Theatro José de Alencar (Fortaleza)',3,16],
+  ['teatro','Teatro Amazonas (Manaus)',3,16],['teatro','Musical da T4F (Time For Fun)',4,16],['teatro','Musical da Aventura Entretenimento',4,16],['teatro','Festival de Curitiba (mostra principal)',3,16],['teatro','Porto Alegre em Cena',3,16],
+  ['dublagem','Estúdio Álamo',3,10],['dublagem','Estúdio Delart',3,10],['dublagem','Estúdio Mastersound',3,10],['dublagem','Dublagem infantil (Disney)',3,8,15],
+  ['web','Websérie no YouTube',1,10],['web','Série curta no TikTok e Instagram',1,10],['web','Podcast de ficção',1,14]
+].map(([tipo,n,t,min,max])=>({tipo,n,t,min,max:max||99}));
+const AT_TITULOS={
+  novela:['Caminhos do Sol','Maré Alta','Flor de Mandacaru','A Herdeira do Cais','Vento do Norte','Segredos de Família','Terra Dourada','Casa das Palmeiras','O Preço da Glória','Amor de Verão','Rua dos Ipês','Fogo no Sertão','Lua Cheia','Sol da Meia-Noite','Coração Selvagem do Sul'],
+  serie:['Código Vermelho','Fronteira Seca','Os Últimos Dias','Operação Aurora','Dinastia do Café','O Detetive de Copacabana','Cidade Cinza','Noite Branca','Rota 116','Sertão Negro','Plantão 24 Horas','Colegas de Quarto','Ilha Grande','A Vida dos Vizinhos'],
+  filme:['O Último Verão','A Casa do Mangue','Linha do Horizonte','Entre Dois Rios','O Silêncio do Sertão','Madrugada em Copacabana','Sem Volta','Flores de Janeiro','O Concerto','Cidade Pequena','A Herança','Fim de Linha'],
+  teatro:['Hamlet','Romeu e Julieta','A Megera Domada','Vestido de Noiva','O Auto da Compadecida','Macbeth','A Gaivota','Sonho de uma Noite de Verão','Macunaíma','Édipo Rei','Musical original: Brasil em Cena'],
+  web:['Vida de Estagiário','Apê 42','Os Amigos do Bairro','Dilema','Plot Twist'],
+  dublagem:['personagem de uma animação','vilão de um desenho','protagonista de uma série estrangeira','coadjuvante de um filme de ação'],
+  comercial:['campanha nacional','comercial de fim de ano','campanha de volta às aulas','filme de 30 segundos']
+};
+const AT_PERSONAGENS={
+  fig:['um passageiro do ônibus','um frequentador do bar','um convidado do casamento','uma pessoa na multidão'],
+  ponta:['uma médium que muda o rumo da trama','um delegado linha-dura','uma cantora famosa','o amor do passado do protagonista'],
+  coad:['o melhor amigo do protagonista','a vilã do segundo núcleo','o irmão rebelde','a empregada que sabe de tudo','o chefe implacável','a vizinha fofoqueira'],
+  prot:['o herói da trama','a mocinha da história','o vilão principal','a protagonista em busca de vingança','o galã conquistador']
+};
+const AT_METODOS={
+  stanislavski:{n:'Método Stanislavski',d:'Memória emotiva e ações físicas: a base do teatro realista.',tec:5,car:1},
+  meisner:{n:'Técnica Meisner',d:'Reagir de verdade ao parceiro de cena, sem decorar emoção.',tec:3,car:4},
+  boal:{n:'Teatro do Oprimido (Augusto Boal)',d:'Método brasileiro que transforma plateia em participante. Pesa no teatro.',tec:2,car:3,prest:4},
+  strasberg:{n:'Método de Lee Strasberg (Actors Studio)',d:'Memória sensorial profunda. Rende cenas fortes e cansa a cabeça.',tec:4,car:2,fel:-3},
+  viewpoints:{n:'Viewpoints',d:'Tempo, espaço e movimento no palco, bom para teatro físico e musical.',tec:3,car:2,prest:2}
+};
+const AT_ESCOLAS=[
+  {id:'escola',n:'Oficina de teatro da escola pública',tipo:'infantil',preco:0,q:1,min:6,max:17,d:'Teatro no contraturno, apresentação de fim de ano e muito improviso.'},
+  {id:'cultura',n:'Ponto de Cultura do bairro (projeto social)',tipo:'infantil',preco:0,q:1.1,min:6,max:99,d:'Oficina gratuita com um grupo de teatro comunitário.'},
+  {id:'sesc',n:'Oficina de teatro do Sesc',tipo:'livre',preco:1800,q:1.3,min:8,max:99,d:'Oficinas acessíveis e abertas ao público.'},
+  {id:'tablado',n:'O Tablado (Rio de Janeiro)',tipo:'livre',preco:7200,q:2,min:6,max:99,bolsa:1,d:'Escola tradicional de teatro infantil e juvenil, de onde saíram muitos nomes da TV.'},
+  {id:'macunaima',n:'Teatro-Escola Macunaíma (São Paulo)',tipo:'livre',preco:9600,q:2.1,min:12,max:99,bolsa:1,d:'Curso livre de formação de atores, com apresentações abertas ao público.'},
+  {id:'celia',n:'Escola Célia Helena (São Paulo)',tipo:'livre',preco:12000,q:2.3,min:14,max:99,bolsa:1,d:'Escola de artes cênicas conhecida pelos cursos de formação de ator.'},
+  {id:'cal',n:'Casa das Artes de Laranjeiras, a CAL (Rio de Janeiro)',tipo:'livre',preco:10800,q:2.2,min:14,max:99,bolsa:1,d:'Escola de artes cênicas com forte ligação com a TV carioca.'},
+  {id:'martins',n:'Escola de Teatro Martins Pena (Rio de Janeiro)',tipo:'tecnico',preco:0,q:2,anos:3,min:15,max:99,sel:45,d:'Curso técnico público. Dá o diploma que abre o registro profissional (DRT).'},
+  {id:'elt',n:'Escola Livre de Teatro de Santo André',tipo:'tecnico',preco:0,q:2.2,anos:3,min:15,max:99,sel:50,d:'Curso técnico gratuito e muito disputado na Grande São Paulo.'},
+  {id:'ead',n:'Escola de Arte Dramática da USP (EAD)',tipo:'grad',preco:0,q:3,anos:4,min:18,max:99,sel:65,d:'Graduação pública e muito concorrida. É uma das mais respeitadas do país.'},
+  {id:'unirio',n:'Artes Cênicas na UNIRIO',tipo:'grad',preco:0,q:2.8,anos:4,min:17,max:99,sel:58,d:'Graduação pública em Artes Cênicas no Rio de Janeiro.'},
+  {id:'ufba',n:'Artes Cênicas na UFBA',tipo:'grad',preco:0,q:2.6,anos:4,min:17,max:99,sel:52,d:'Graduação pública, com forte tradição de teatro na Bahia.'},
+  {id:'ufrgs',n:'Artes Cênicas na UFRGS',tipo:'grad',preco:0,q:2.5,anos:4,min:17,max:99,sel:50,d:'Graduação pública, no Departamento de Arte Dramática.'},
+  {id:'particular',n:'Artes Cênicas em faculdade particular',tipo:'grad',preco:21600,q:2,anos:4,min:17,max:99,d:'Graduação paga, sem processo seletivo concorrido.'}
+];
+const AT_PREMIOS={
+  novela:[['Prêmio Contigo! de TV',2],['Troféu Imprensa',2],['Prêmio APCA de Televisão',3],['Prêmio Emmy Internacional',5]],
+  serie:[['Prêmio APCA de Televisão',3],['Prêmio Quem de Televisão',3],['Prêmio Emmy Internacional',5]],
+  filme:[['Festival de Gramado (Kikito)',2],['Festival de Brasília do Cinema Brasileiro',2],['Grande Prêmio do Cinema Brasileiro',3],['Mostra Internacional de Cinema de São Paulo',3],['Festival de Cannes',5],['Festival de Berlim (Urso de Prata)',5],['Oscar (Academy Awards)',5]],
+  teatro:[['Prêmio APTR de Teatro',2],['Prêmio Shell de Teatro',3],['Prêmio APCA de Teatro',3],['Prêmio Bibi Ferreira (teatro musical)',4]],
+  comercial:[['Cannes Lions',4]],web:[['Prêmio Influency.me',1]],dublagem:[['Prêmio Yamato de dublagem',2]]
+};
+const atN=(i)=>AT_NIVEIS[i][P.g==='F'?1:0];
+const atAtivo=()=>!!P.ator&&!P.ator.aposentado;
+function atNovo(){
+  return {ini:year(),anos:0,talento:rnd(22,92),tec:0,car:rnd(25,60),fama:0,prest:0,rep:50,rede:0,agente:0,drt:false,book:false,foco:'misto',curso:null,formados:[],metodos:[],cartaz:[],hist:[],premios:[],usos:{},sinais:0,contrato:null,trabalhos:0,aposentado:false,cia:null,reprises:0,anosEstudo:0};
+}
+const atProjecao=()=>P.ator?Math.round(P.ator.fama*.6+P.ator.prest*.4):0;
+const atNivel=()=>{const p=atProjecao();return p>=85?6:p>=65?5:p>=45?4:p>=28?3:p>=12?2:P.ator&&(P.ator.trabalhos>0||P.ator.tec>=10)?1:0};
+const atDom=()=>{const a=P.ator;if(a.sinais<2)return 'Ainda a descobrir (apresente-se e faça testes)';const t=a.talento;return t>=80?'Talento raro':t>=62?'Muito promissor':t>=45?'Promissor':'Esforçado'};
+function atForca(extra=0,tipo){
+  const a=P.ator;let f=a.talento*.28+a.tec*.27+a.car*.15+P.s.apa*.1+a.fama*.08+a.rede*.07+a.agente*3+(a.book?4:0)+extra;
+  const ft=AT_FOCO_TIPOS[a.foco];
+  if(tipo&&ft.length)f+=ft.includes(tipo)?5:-3;
+  if(P.s.sau<40)f-=4;if(P.s.fel<30)f-=3;
+  return f;
+}
+function atTierMax(){
+  const a=P.ator;let t=1+Math.floor(atProjecao()/20)+(a.agente>=2?1:0)+(a.contrato?1:0)+(a.tec>=45?1:0);
+  if(P.age<12)t=Math.min(t,2);else if(P.age<16)t=Math.min(t,3);else if(P.age<18)t=Math.min(t,4);
+  if(P.age>=18&&!a.drt)t=Math.min(t,2);
+  return cl(t,1,5);
+}
+const atComissao=()=>[0,.2,.15,.12][P.ator.agente]||0;
+const atUsos=k=>P.ator.usos[k]||0;
+const atGastar=k=>{P.ator.usos[k]=atUsos(k)+1};
+function atFamiliaPaga(preco){return P.age<18&&preco<=AT_CAP_FAM[P.cls]}
+function atRegistrar(tipo,detalhe){const a=P.ator;a.hist.push({ano:year(),tipo,detalhe});if(a.hist.length>80)a.hist.shift()}
+
+// ---------- escolas ----------
+function atBloqueioEscola(e){
+  const a=P.ator;
+  if(P.age<e.min)return 'A partir dos '+e.min+' anos';
+  if(P.age>e.max)return 'Até os '+e.max+' anos';
+  if(a?.curso?.id===e.id)return 'Você já estuda aqui';
+  if(a?.formados.includes(e.id))return 'Curso concluído';
+  if(e.preco>0&&P.age>=18&&!temSaldo(e.preco))return 'Saldo insuficiente: '+R$(e.preco)+' por ano';
+  if(e.preco>0&&P.age<18&&!atFamiliaPaga(e.preco)&&!e.bolsa)return 'A família não consegue pagar';
+  return '';
+}
+function atMatricular(id){
+  const e=AT_ESCOLAS.find(x=>x.id===id);if(!e||atBloqueioEscola(e))return false;
+  const exec=bolsa=>{
+    if(!P.ator)P.ator=atNovo();
+    const a=P.ator;
+    if(e.sel){
+      const nota=a.talento*.4+a.tec*.4+P.s.int*.3+rnd(-12,12);
+      if(nota<e.sel*.72){a.sinais++;log('Você prestou o processo seletivo de '+e.n+' e não passou desta vez.','');return ['Reprovad'+o_a()+' no processo seletivo de '+e.n+'. Dá para tentar de novo outro ano.',B]}
+    }
+    a.curso={id:e.id,ini:year(),anos:0,bolsa:!!bolsa};
+    if(e.preco>0&&!bolsa&&P.age>=18)M(-e.preco,'Matrícula: '+e.n);
+    atRegistrar('Matrícula',e.n);
+    log('Você começou a estudar teatro em '+e.n+'.',G);
+    S('fel',4);
+    return ['Matrícula feita em '+e.n+'. As aulas começam já.',G];
+  };
+  if(e.preco>0&&P.age<18&&!atFamiliaPaga(e.preco)&&e.bolsa){
+    ask('Bolsa de estudos',e.n+' custa '+R$(e.preco)+' por ano e a sua família não consegue pagar. A escola faz um teste de bolsa para quem tem talento.',[
+      ['Fazer o teste de bolsa',()=>{if(!P.ator)P.ator=atNovo();const a=P.ator;a.sinais++;const nota=a.talento*.55+P.s.int*.2+a.car*.2+rnd(-12,12);if(nota>=40)return exec(true);return ['Você não passou no teste de bolsa. A professora disse que tem potencial e para voltar no ano que vem.','']}],
+      ['Agora não',()=>'']
+    ]);
+    return true;
+  }
+  actTec(()=>exec(false));
+  return true;
+}
+
+// ---------- testes de elenco ----------
+function atVagas(tipo){
+  const a=P.ator,tm=atTierMax(),lista=AT_CANAIS.filter(c=>c.tipo===tipo&&c.t<=tm&&P.age>=c.min&&P.age<=c.max);
+  if(!lista.length)return [];
+  const vagas=[],usados=new Set();
+  for(let i=0;i<3&&usados.size<lista.length;i++){
+    let c;do{c=pick(lista)}while(usados.has(c.n));usados.add(c.n);
+    // papel: quanto mais alto o projeto, mais difícil conseguir um papel grande
+    const r=random();let papel=r<.25?'fig':r<.5?'ponta':r<.85?'coad':'prot';
+    if(tipo==='comercial')papel=r<.5?'coad':'prot';
+    if(tipo==='dublagem'||tipo==='web')papel=r<.6?'coad':'prot';
+    if(tipo==='teatro'&&papel==='fig')papel='coad';
+    if(a.fama<10&&c.t>=4&&papel==='prot')papel='coad';
+    const req=AT_REQ[c.t]+AT_PAPEIS[papel].req;
+    vagas.push({canal:c.n,t:c.t,tipo,papel,req,titulo:pick(AT_TITULOS[tipo]),personagem:pick(AT_PERSONAGENS[papel]),meses:AT_TIPOS[tipo].meses});
+  }
+  return vagas;
+}
+function atChance(v,extra=0){return cl(.5+(atForca(extra,v.tipo)-v.req)/60,.04,.93)}
+const atRotChance=p=>p>=.7?'chance alta':p>=.45?'chance média':p>=.2?'chance baixa':'chance mínima';
+function atPagamento(v,fator=1){
+  const T=AT_TIPOS[v.tipo];
+  const base=AT_BASE[v.t]*AT_PAPEIS[v.papel].pay;
+  const bruto=T.meses?base*T.meses*T.fator:base*(v.tipo==='comercial'?.9:.25);
+  return Math.max(150,Math.round(bruto*fator*(P.age<16?.6:1)/50)*50);
+}
+function atBloqueioTeste(tipo){
+  const a=P.ator,T=AT_TIPOS[tipo];
+  if(a.aposentado)return 'Carreira encerrada';
+  if(P.age<T.min)return 'A partir dos '+T.min+' anos';
+  if(a.tec<8&&!a.curso&&a.anosEstudo<1)return 'Faça aulas de teatro primeiro';
+  if(a.tec<5&&tipo!=='teatro'&&tipo!=='web'&&tipo!=='comercial')return 'Precisa de mais preparo';
+  const max=AT_MAX_TESTE+(a.agente?2:0);
+  if(atUsos('teste')>=max)return 'Limite de '+max+' testes por ano';
+  if(['novela','serie','filme'].includes(tipo)&&a.cartaz.length>=AT_MAX_PROJ)return 'Agenda cheia: '+AT_MAX_PROJ+' projetos em andamento';
+  if(tipo==='teatro'&&a.cartaz.filter(p=>p.tipo==='teatro').length>=1)return 'Você já está em cartaz';
+  if(!atVagas.pode(tipo))return 'Sem vagas para o seu momento';
+  return '';
+}
+atVagas.pode=tipo=>AT_CANAIS.some(c=>c.tipo===tipo&&c.t<=atTierMax()&&P.age>=c.min&&P.age<=c.max);
+function atTeste(tipo){
+  if(atBloqueioTeste(tipo))return false;
+  const T=AT_TIPOS[tipo],vagas=atVagas(tipo);
+  if(!vagas.length)return false;
+  const txt=vagas.map(v=>`• ${v.canal} · ${AT_PAPEIS[v.papel].n} (${v.personagem}) em "${v.titulo}"`).join('\n');
+  ask(T.ico+' '+T.tit,'Chegaram três chamadas do elenco. Em qual você faz o teste?\n'+txt,[
+    ...vagas.map(v=>[`${v.canal.split(' · ')[0].split(' (')[0]} · ${AT_PAPEIS[v.papel].n} · ${atRotChance(atChance(v))}`,()=>{atAudicao(v);return ''}]),
+    ['Deixar para depois',()=>'']
+  ]);
+  return true;
+}
+function atAudicao(v){
+  const a=P.ator;
+  const preparador=800;
+  const abordagens=[
+    ['Decorar o texto e seguir a marcação',()=>({b:a.tec*.1,v:3,t:'Você chegou com o texto na ponta da língua e seguiu a direção sem errar.'})],
+    ['Improvisar e arriscar',()=>({b:a.car*.1,v:12,t:'Você largou o texto no meio e improvisou. Ou deu muito certo, ou nem tanto.'})],
+    ['Usar a memória afetiva',()=>{S('fel',-2);return {b:a.talento*.1,v:7,t:'Você buscou uma lembrança real para a cena. Saiu emocionad'+o_a()+'.'}}],
+    ['Contratar um preparador de elenco ('+R$(preparador)+')',()=>{M(-preparador,'Preparador de elenco');return {b:8,v:2,t:'O preparador de elenco ensaiou cada fala com você. Dá para notar a diferença.'}},()=>!temSaldo(preparador)]
+  ];
+  ask('🎬 O teste de elenco',`${v.canal}: ${AT_PAPEIS[v.papel].n}, ${v.personagem}. A diretora de elenco já está na sala. Como você entra?`,abordagens.map(([n,fn,dis])=>[n,()=>{
+    atGastar('teste');a.sinais++;
+    const r=fn();
+    const sorte=rnd(-r.v,r.v)/100;
+    const p=cl(atChance(v,r.b)+sorte,.03,.95);
+    if(random()<p){
+      const m=atContratar(v);
+      return [r.t+' '+m,G];
+    }
+    a.tec=cl(a.tec+.5);a.rede=cl(a.rede+(v.t>=3?1:0));
+    return [r.t+' Você não ficou com o papel, mas deixou o seu nome com a produção.',''];
+  },dis]));
+}
+function atContratar(v){
+  const a=P.ator;
+  a.trabalhos++;
+  if(v.tipo==='comercial'||v.tipo==='dublagem'){
+    const pay=Math.round(atPagamento(v)*(1-atComissao()));
+    M(pay,'Cachê: '+v.canal);
+    const fama=AT_PAPEIS[v.papel].fama*v.t*(v.tipo==='comercial'?1.1:.5);
+    a.fama=cl(a.fama+fama);a.rede=cl(a.rede+1);
+    ganharSeguidores(Math.round(fama*900));
+    atRegistrar(v.tipo==='comercial'?'Comercial':'Dublagem',v.canal+' · '+R$(pay));
+    return `Aprovad${o_a()}! ${v.tipo==='comercial'?'Você gravou o comercial da '+v.canal:'Você dublou um '+v.titulo+' no '+v.canal}. Cachê de ${R$(pay)} depois da comissão.`;
+  }
+  const pr={id:novoId('proj'),tipo:v.tipo,canal:v.canal,t:v.t,papel:v.papel,titulo:v.titulo,personagem:v.personagem,ini:year(),meses:v.meses,pay:atPagamento(v),d:Math.round(atForca(0,v.tipo)),cena:0};
+  a.cartaz.push(pr);
+  atRegistrar('Contratado',`${v.canal} · "${v.titulo}" · ${AT_PAPEIS[v.papel].n}`);
+  if(v.t>=2||v.papel==='prot')atGravar(pr);
+  return `Aprovad${o_a()}! Você foi escalad${o_a()} em "${v.titulo}" (${v.canal}) como ${v.personagem}, ${AT_PAPEIS[v.papel].n}. O cachê sai no fim da temporada.`;
+}
+// cenas difíceis durante a gravação, que mexem no desempenho final
+function atGravar(pr){
+  const a=P.ator,tem=k=>a.metodos.includes(k);
+  const ops=[
+    ['Memória emotiva (Stanislavski)',()=>{S('fel',-2);return a.talento*.3+(tem('stanislavski')?10:0)+rnd(-8,10)}],
+    ['Seguir a marcação e o texto à risca',()=>a.tec*.35+6+rnd(-3,4)],
+    ['Reagir ao parceiro de cena (Meisner)',()=>a.car*.25+a.tec*.15+(tem('meisner')?10:0)+rnd(-7,9)],
+    ['Improvisar com a direção',()=>a.car*.2+rnd(-14,16)]
+  ];
+  ask('🎥 Cena decisiva',`Você precisa fazer a cena mais difícil de "${pr.titulo}", e o diretor quer em poucas tomadas. Como encara?`,ops.map(([n,fn])=>[n,()=>{
+    const x=fn();pr.d=Math.round(cl(pr.d+(x-25)*.5));pr.cena++;
+    ask('🎥 Imprevisto no set','No meio da gravação, o horário apertou e a equipe está cansada.',[
+      ['Segurar a barra e entregar a cena',()=>{pr.d=cl(pr.d+2);S('sau',-2);a.rep=cl(a.rep+1);return 'Você entregou a cena com a equipe exausta. A produção notou o profissionalismo.'}],
+      ['Pedir uma pausa para ensaiar',()=>{pr.d=cl(pr.d+4);a.rep=cl(a.rep-1);return 'Você pediu mais tempo. A cena ficou melhor, e o diretor não gostou muito do atraso.'}],
+      ['Conversar com o diretor sobre a personagem',()=>{pr.d=cl(pr.d+3);a.rede=cl(a.rede+2);return 'A conversa rendeu um ajuste na personagem e uma boa relação com o diretor.'}]
+    ]);
+    return x>=38?'A cena saiu muito bem. A equipe aplaudiu depois do corta.':x>=22?'A cena saiu boa, sem grandes problemas.':'A cena não funcionou como você queria, e o diretor pediu outra tomada.';
+  }]));
+}
+function atConcluir(pr){
+  const a=P.ator,foco=a.foco,T=AT_TIPOS[pr.tipo];
+  const sorte=rnd(25,85),q=cl(Math.round(sorte*.45+pr.d*.55+(pr.papel==='prot'?3:0)));
+  const ft=AT_FOCO_TIPOS[foco];
+  const kf=foco==='misto'?1:ft.includes(pr.tipo)?1.15:.7;
+  const pay=Math.round(pr.pay*(1-atComissao()));
+  M(pay,'Cachê: '+pr.canal);
+  let fama=AT_PAPEIS[pr.papel].fama*pr.t*(q/55)*(pr.tipo==='teatro'?.35:1)*kf;
+  let prest=AT_PAPEIS[pr.papel].prest*pr.t*(q/55)*(pr.tipo==='teatro'||pr.tipo==='filme'?1.5:.8)*(foco==='teatro'&&pr.tipo==='teatro'?1.5:1);
+  fama=Math.max(.2,fama*(1-a.fama/160));prest=Math.max(.1,prest*(1-a.prest/160));
+  a.fama=cl(a.fama+fama);a.prest=cl(a.prest+prest);a.rep=cl(a.rep+(q>=55?2:q<35?-3:0));a.rede=cl(a.rede+pr.t);
+  a.tec=cl(a.tec+pr.t*.8);
+  ganharSeguidores(Math.round(fama*3500));
+  // resultado com a métrica de cada meio
+  let res;
+  if(pr.tipo==='novela'){
+    const pts=Math.round(({'Rede Globo · novela das seis':[17,25],'Rede Globo · novela das sete':[21,30],'Rede Globo · novela das nove':[28,40],'RecordTV · novela':[8,14],'RecordTV · novela bíblica':[9,16],'SBT · novela':[4,9]}[pr.canal]||[6,14]).reduce((x,y)=>x+(y-x)*q/100));
+    res=`a novela fechou com ${pts} pontos de audiência (Kantar Ibope Media)`;
+  }else if(pr.tipo==='serie'){
+    const top=q>=80?1:q>=65?rnd(2,3):q>=50?rnd(4,6):q>=35?rnd(7,10):0;
+    res=/Netflix|Prime|Disney|Max|Paramount|Apple|Globoplay/.test(pr.canal)?(top?`a série entrou no Top 10 do Brasil (posição ${top})`:'a série passou batida no catálogo'):(top?'a série foi bem comentada e rendeu boa audiência':'a série teve audiência modesta');
+  }else if(pr.tipo==='filme'){
+    const pub=Math.round((.05+q/100*(pr.t>=4?3.2:1.2))*100)/100;
+    res=/Netflix/.test(pr.canal)?`o filme ficou entre os mais vistos da plataforma por ${Math.max(1,Math.round(q/12))} semana(s)`:`o filme levou ${pub.toLocaleString('pt-BR')} milhão(ões) de espectadores aos cinemas`;
+  }else if(pr.tipo==='teatro'){
+    res=`a temporada teve ${Math.round(40+q*.6)}% de ocupação da plateia`;
+  }else res='o público acompanhou a produção';
+  const crit=q>=75?'elogiada pela crítica':q>=50?'recebida de forma positiva':q>=30?'com críticas mistas':'criticada';
+  atRegistrar('Concluído',`"${pr.titulo}" (${pr.canal}) · ${res} · ${crit} · ${R$(pay)}`);
+  log(`Fim das gravações de "${pr.titulo}" (${pr.canal}): ${res}. ${crit.charAt(0).toUpperCase()+crit.slice(1)}. ${pay?'Cachê de '+R$(pay)+' após a comissão da agência.':'O salário do contrato já cobre o trabalho.'}`,q>=50?G:'');
+  // prêmios
+  for(const [nome,tmin] of AT_PREMIOS[pr.tipo]||[]){
+    if(pr.t<tmin||P.age<(nome.startsWith('Oscar')?18:0))continue;
+    const pn=cl((q-62)/200+(pr.t-tmin)*.03+(pr.papel==='prot'?.06:pr.papel==='coad'?.02:-.04),0,.45);
+    if(random()<pn){
+      const ganha=random()<.34+(q-70)/200;
+      if(ganha){
+        a.premios.push({ano:year(),nome,obra:pr.titulo,ganhou:true});a.prest=cl(a.prest+tmin*2.2);a.fama=cl(a.fama+tmin*.8);a.rep=cl(a.rep+2);S('fel',6);
+        atRegistrar('Prêmio',`Venceu: ${nome} por "${pr.titulo}"`);
+        dlg('🏆 '+nome,`${P.nome} venceu o prêmio por "${pr.titulo}". Foi a noite mais emocionante da carreira.`,[['Agradecer a todos',()=>['Você subiu ao palco e agradeceu à equipe, aos professores e à família.',G]]]);
+      }else{
+        a.premios.push({ano:year(),nome,obra:pr.titulo,ganhou:false});a.prest=cl(a.prest+tmin*.7);
+        atRegistrar('Indicação',`Indicad${o_a()} a ${nome} por "${pr.titulo}"`);
+        log(`Você foi indicad${o_a()} a ${nome} por "${pr.titulo}", mas não levou.`,'');
+      }
+      break;
+    }
+  }
+}
+
+// ---------- ações de desenvolvimento ----------
+function atEstudar(){
+  const a=P.ator;
+  if(atUsos('estudo')>=AT_MAX_ESTUDO)return false;
+  atGastar('estudo');
+  const e=a.curso?AT_ESCOLAS.find(x=>x.id===a.curso.id):null;
+  const g=(1.2+(e?e.q*.6:.3))*(1-a.tec/130)*(P.age<14?1.15:1);
+  a.tec=cl(a.tec+g);a.talento=cl(a.talento+.15);a.rep=cl(a.rep+.2);S('fel',2);
+  return [pick(['Você ensaiou monólogos até decorar cada pausa.','Passou a tarde lendo um clássico do teatro e marcando as falas.','Fez exercícios de voz e dicção diante do espelho.','Treinou improviso com os colegas da turma.']),G];
+}
+function atApresentar(){
+  const a=P.ator;
+  if(atUsos('apres')>=AT_MAX_APRES)return false;
+  atGastar('apres');a.sinais++;
+  const x=a.talento*.4+a.tec*.4+a.car*.2+rnd(-14,14);
+  a.car=cl(a.car+1.2);a.rede=cl(a.rede+.5);S('fel',x>=45?5:1);
+  if(x>=62){a.fama=cl(a.fama+.3);return [pick(['Você roubou a cena na apresentação de fim de ano e a plateia aplaudiu de pé.','A professora te elogiou na frente da turma: disse que você nasceu para o palco.']),G]}
+  if(x>=38)return ['A apresentação foi boa. Você esqueceu uma fala, mas improvisou e ninguém percebeu.',''];
+  a.car=cl(a.car+1);return ['Deu branco no meio da apresentação. Foi vergonhoso, mas a professora disse que todo ator passa por isso.',''];
+}
+function atRede(){
+  const a=P.ator;
+  if(atUsos('rede')>=AT_MAX_REDE||!temSaldo(300))return false;
+  atGastar('rede');M(-300,'Eventos do meio artístico');
+  a.rede=cl(a.rede+rnd(3,6));a.car=cl(a.car+.5);a.fama=cl(a.fama+.3);
+  ganharSeguidores(rnd(200,1500));
+  return [pick(['Você foi a uma pré-estreia e conheceu um diretor de elenco.','Foi a um coquetel de lançamento e saiu com três contatos novos.','Marcou um café com um colega de elenco que indicou o seu nome para um teste.']),G];
+}
+function atOficina(){
+  const a=P.ator,preco=2500;
+  if(atUsos('oficina')>=AT_MAX_OFICINA||!temSaldo(preco))return false;
+  ask('🎓 Oficina intensiva','Qual método você quer estudar? '+R$(preco)+' pela oficina.',[
+    ...Object.entries(AT_METODOS).map(([k,m])=>[m.n+(a.metodos.includes(k)?' (já estudou)':''),()=>{
+      atGastar('oficina');M(-preco,'Oficina: '+m.n);
+      a.tec=cl(a.tec+m.tec);a.car=cl(a.car+m.car);a.prest=cl(a.prest+(m.prest||0));if(m.fel)S('fel',m.fel);
+      if(!a.metodos.includes(k))a.metodos.push(k);
+      atRegistrar('Oficina',m.n);
+      return [m.d+' A oficina deixou marcas na sua forma de atuar.',G];
+    }]),
+    ['Deixar para depois',()=>'']
+  ]);
+  return true;
+}
+function atBook(){
+  const a=P.ator;if(a.book||!temSaldo(1500)||P.age<10)return false;
+  M(-1500,'Book fotográfico e vídeo de apresentação');a.book=true;a.fama=cl(a.fama+.2);
+  atRegistrar('Book','Fotos profissionais e vídeo de apresentação (showreel)');
+  return ['Você fez um book com fotos profissionais e gravou um vídeo de apresentação. Agora tem material para mostrar.',G];
+}
+function atRegistroDRT(){
+  const a=P.ator;
+  if(P.age<18||a.drt||!temSaldo(450))return false;
+  const formado=a.formados.some(id=>['tecnico','grad'].includes(AT_ESCOLAS.find(e=>e.id===id)?.tipo));
+  if(!formado&&a.tec<25)return false;
+  M(-450,'Registro profissional (DRT) no sindicato dos artistas');a.drt=true;
+  atRegistrar('Registro','DRT emitido pelo sindicato (SATED)');
+  return [formado?'Com o diploma em mãos, você tirou o registro profissional (DRT) no sindicato dos artistas.':'Você passou no exame de suficiência do sindicato e tirou o registro profissional (DRT).',G];
+}
+function atBloqueioDRT(){
+  const a=P.ator;
+  if(a.drt)return 'Você já tem o registro';
+  if(P.age<18)return 'A partir dos 18 anos (antes disso, o trabalho depende de alvará do Juizado da Infância)';
+  const formado=a.formados.some(id=>['tecnico','grad'].includes(AT_ESCOLAS.find(e=>e.id===id)?.tipo));
+  if(!formado&&a.tec<25)return 'Precisa de um curso técnico ou graduação, ou de mais preparo para o exame';
+  if(!temSaldo(450))return 'Saldo insuficiente: '+R$(450);
+  return '';
+}
+function atAgente(){
+  const a=P.ator;
+  if(a.agente>=3||atUsos('agente')>=1)return false;
+  if(P.age>=18&&!a.drt&&a.agente>=1)return false;
+  atGastar('agente');
+  const f=atForca(0)+(a.book?5:0);
+  const alvo=a.agente+1,min=[0,20,38,55][alvo];
+  const nome=['','Agência de talentos pequena','Agência de atores de médio porte','Grande agência de atores'][alvo];
+  if(f+rnd(-8,8)>=min){
+    a.agente=alvo;atRegistrar('Agência','Assinou com '+nome);
+    return [`A ${nome.toLowerCase()} quis representar você. A comissão é de ${Math.round(atComissao()*100)}% de cada cachê, mas as portas começam a abrir.`,G];
+  }
+  return ['As agências gostaram do material, mas ainda acham que falta experiência. Volte no ano que vem com mais trabalhos.',''];
+}
+function atFoco(){
+  ask('🧭 Direção da carreira','Para onde você quer levar a carreira? O foco dá vantagem nos testes da área e desvantagem nas outras.',[
+    ...Object.entries(AT_FOCOS).map(([k,[n,d]])=>[n+' · '+d,()=>{P.ator.foco=k;atRegistrar('Foco',n);return 'Você passou a focar em: '+n+'.'}]),
+    ['Manter como está',()=>'']
+  ]);
+  return true;
+}
+function atCia(){
+  const a=P.ator;
+  if(a.cia||a.prest<22||!temSaldo(30000)||P.age<21)return false;
+  ask('🎭 Fundar uma companhia','Você pode montar o seu próprio grupo de teatro, com sede alugada e repertório próprio. Custa '+R$(30000)+' para começar e rende prestígio a cada temporada, mas dá trabalho e prejuízo nos primeiros anos.',[
+    ['Fundar a companhia',()=>{M(-30000,'Fundação da companhia de teatro');a.cia={nome:'Cia. '+pick(['Ventania','Pé na Estrada','Meia-Noite','Mandacaru','Cais do Porto','Lona Azul','Ponto Cego'])+' de Teatro',ini:year(),pecas:0};atRegistrar('Companhia','Fundou a '+a.cia.nome);S('fel',8);return 'Você fundou a '+a.cia.nome+'. O primeiro ensaio foi na sala de casa mesmo.'}],
+    ['Agora não',()=>'']
+  ]);
+  return true;
+}
+function atEncerrar(){
+  ask('Encerrar a carreira de '+A('ator','atriz'),'Você tem '+P.ator.trabalhos+' trabalho(s) e '+P.ator.premios.filter(p=>p.ganhou).length+' prêmio(s). Quer mesmo se aposentar dos palcos e das câmeras?',[
+    ['Encerrar a carreira',()=>{const a=P.ator;a.aposentado=true;a.cartaz=[];if(P.job?.ator)sairEmprego('Fim da carreira de ator');a.contrato=null;atRegistrar('Aposentadoria','Deixou a carreira de '+A('ator','atriz'));S('fel',3);return ['Você se despediu dos palcos e das câmeras. Os direitos de reprise continuam rendendo um pouco todo ano.',G]}],
+    ['Continuar atuando',()=>'']
+  ]);
+  return true;
+}
+
+// ---------- virada de ano ----------
+function anoAtor(){
+  const a=P.ator;if(!a)return;
+  if(a.aposentado){
+    if(a.fama>=15&&a.trabalhos>0){const v=Math.round(a.fama*a.trabalhos*12/50)*50;if(v>0)M(v,'Direitos de reprise');}
+    return;
+  }
+  a.anos++;a.usos={};
+  // aulas
+  if(a.curso){
+    const e=AT_ESCOLAS.find(x=>x.id===a.curso.id);
+    a.curso.anos++;a.anosEstudo++;
+    a.tec=cl(a.tec+(2.6+e.q*1.6)*(1-a.tec/140));a.talento=cl(a.talento+.3);
+    if(e.anos&&a.curso.anos>=e.anos){
+      a.formados.push(e.id);a.curso=null;a.prest=cl(a.prest+4);
+      atRegistrar('Formatura',e.n);
+      dlg('🎓 Formatura',`${P.nome} concluiu o curso em ${e.n}. O diploma abre o registro profissional (DRT) para atuar profissionalmente.`,[['Comemorar',()=>{S('fel',8);return ['Foi a formatura mais emocionante da sua vida, com a família na plateia.',G]}]]);
+    }else if(e.preco>0&&P.age>=18&&!a.curso.bolsa){
+      if(temSaldo(e.preco))M(-e.preco,'Mensalidades: '+e.n);else{a.curso=null;log('Sem dinheiro para renovar a matrícula, você trancou o curso.',B)}
+    }else if(e.tipo==='infantil'&&P.age>=18&&e.max<99)a.curso=null;
+  }
+  // projetos
+  for(const pr of a.cartaz.splice(0))atConcluir(pr);
+  // contrato de exclusividade
+  if(a.contrato){
+    if(year()>=a.contrato.fim){sairEmprego('Fim do contrato');atRegistrar('Contrato','Fim do contrato com a '+a.contrato.emp);log('O contrato com a '+a.contrato.emp+' chegou ao fim.','');a.contrato=null}
+    else atContratoProjeto();
+  }
+  // desgaste e esquecimento
+  const parado=a.trabalhos===0||!a.hist.some(h=>h.ano>=year()-1&&h.tipo==='Concluído');
+  a.fama=cl(a.fama-(parado?(a.fama>30?4:2):1));a.prest=cl(a.prest-.4);a.rede=cl(a.rede-2);
+  if(!a.agente&&P.age>=18&&a.fama<8)a.rep=cl(a.rep-.5);
+  if(a.fama>=40&&chance(.1)){a.rep=cl(a.rep-6);a.fama=cl(a.fama-2);log('Uma polêmica nas redes colocou o seu nome nos assuntos mais comentados e abalou a sua imagem.',B)}
+  if(a.fama>=20&&chance(.12)){const rev=pick(['Caras','Quem','Contigo!','Vogue Brasil','Marie Claire']);a.fama=cl(a.fama+1.2);ganharSeguidores(rnd(8000,60000));log('Você foi capa da revista '+rev+'. O ano teve mais convites e mais seguidores.',G)}
+  // propostas de contrato longo
+  if(!a.contrato&&!P.job&&a.fama>=38&&atNivel()>=3&&chance(.35))atOfertaContrato();
+  // aposentadoria sugerida
+  if(P.age>=72&&!a.aposentado)log('Você segue nos palcos, mas o corpo já pede mais calma.','');
+  a.talento=cl(a.talento);
+  if(P.age>=15&&a.anos===1&&a.fama<1)log('Você começou a carreira de '+A('ator','atriz')+'. Cada teste é um aprendizado.','');
+}
+function atOfertaContrato(){
+  const a=P.ator,emp=a.fama>=65?'Rede Globo':pick(['Rede Globo','RecordTV','SBT']);
+  const sal=Math.round(AT_BASE[Math.min(5,Math.max(3,atNivel()))]*1.1/100)*100;
+  dlg('📃 Contrato de exclusividade',`A ${emp} quer fechar um contrato de 3 anos com você, com salário fixo de ${R$(sal)} por mês e papéis garantidos a cada temporada. Em troca, você só trabalha para a emissora e não faz testes em outros lugares.`,[
+    ['Assinar o contrato',()=>{a.contrato={emp,fim:year()+3,sal};assumirCargo({n:A('Ator','Atriz')+' contratad'+o_a()+' · '+emp,sal,fut:1,conc:1,ator:1,trilha:'esporte',nivel:4});atRegistrar('Contrato','Contrato de 3 anos com a '+emp+' · '+R$(sal)+'/mês');S('fel',6);return ['Você assinou com a '+emp+'. Agora o salário cai todo mês e a emissora escolhe o seu próximo papel.',G]}],
+    ['Recusar e seguir livre',()=>{a.rep=cl(a.rep+1);return 'Você preferiu manter a liberdade de escolher os projetos.'}]
+  ]);
+}
+function atContratoProjeto(){
+  const a=P.ator,c=a.contrato,tipo=c.emp==='Rede Globo'||c.emp==='RecordTV'||c.emp==='SBT'?'novela':'serie';
+  const papel=atProjecao()>=55?'prot':atProjecao()>=35?'coad':'ponta';
+  const canal=c.emp==='Rede Globo'?pick(['Rede Globo · novela das seis','Rede Globo · novela das sete','Rede Globo · novela das nove']):c.emp==='RecordTV'?'RecordTV · novela':'SBT · novela';
+  const pr={id:novoId('proj'),tipo,canal,t:AT_CANAIS.find(x=>x.n===canal)?.t||3,papel,titulo:pick(AT_TITULOS.novela),personagem:pick(AT_PERSONAGENS[papel]),ini:year(),meses:8,pay:0,d:Math.round(atForca(0,tipo)),cena:0};
+  atRegistrar('Escalação',`${canal} · "${pr.titulo}" · ${AT_PAPEIS[papel].n}`);
+  atGravar(pr);a.cartaz.push(pr);a.trabalhos++;
+}
+
+// ---------- tela ----------
+function atEntrada(){
+  let h=`<p class="relmuted">Quem quer ser ${A('ator','atriz')} costuma começar cedo, nas aulas de teatro. Com o tempo vêm o registro profissional (DRT), a agência, os testes de elenco para novela, série, filme e comercial, ou a carreira nos palcos.</p>`;
+  if(P.age<6)return h+'<p class="relmuted">As aulas de teatro começam aos 6 anos.</p>';
+  h+='<h5>🎓 Onde estudar</h5>';
+  for(const e of AT_ESCOLAS){
+    const bl=atBloqueioEscola(e);
+    h+=uiBtn('ator:matricula:'+e.id,e.n,e.d+(e.preco?' · '+R$(e.preco)+'/ano':' · gratuito')+(e.anos?` · ${e.anos} anos`:'')+(e.sel?' · com seleção':''),bl);
+  }
+  return h;
+}
+function renderAtor(){
+  const a=P.ator;
+  if(!a)return atEntrada();
+  let h='';
+  const nv=atNivel(),nomeNv=a.aposentado?A('Ator aposentado','Atriz aposentada'):atN(nv),foco=AT_FOCOS[a.foco][0];
+  h+=`<div class="pol-hero" style="--pc:#9d174d"><div class="pol-ico">🎭</div><div><b>${esc(nomeNv)}</b><small>${esc(foco)} · ${a.agente?['','agência pequena','agência de médio porte','grande agência'][a.agente]:'sem agência'}${a.contrato?' · contrato com a '+esc(a.contrato.emp):''}</small></div></div>`;
+  h+=`<div class="pol-meters">${uiBarra('Técnica',Math.round(a.tec),'linear-gradient(90deg,#818cf8,#4f46e5)','🎓')}${uiBarra('Presença',Math.round(a.car),'linear-gradient(90deg,#f472b6,#be185d)','✨')}${uiBarra('Fama',Math.round(a.fama),'linear-gradient(90deg,#f59e0b,#ea580c)','⭐')}${uiBarra('Prestígio',Math.round(a.prest),'linear-gradient(90deg,#22c55e,#15803d)','🏅')}${uiBarra('Reputação',Math.round(a.rep),'linear-gradient(90deg,#38bdf8,#0369a1)','🤝')}${uiBarra('Contatos',Math.round(a.rede),'linear-gradient(90deg,#a78bfa,#6d28d9)','📇')}</div>`;
+  const e=a.curso?AT_ESCOLAS.find(x=>x.id===a.curso.id):null;
+  h+=uiFatos([['Dom',atDom()],['Formação',e?`${e.n} (${a.curso.anos}º ano)`:a.formados.length?a.formados.map(id=>AT_ESCOLAS.find(x=>x.id===id).n).join(', '):'Sem curso no momento'],['Registro profissional (DRT)',a.drt?'Sim':P.age<18?'Menor de idade (alvará do Juizado da Infância)':'Ainda não'],['Métodos estudados',a.metodos.length?a.metodos.map(k=>AT_METODOS[k].n).join(', '):'Nenhum'],['Trabalhos',String(a.trabalhos)],['Anos de carreira',String(a.anos)],...(a.cia?[['Companhia',a.cia.nome+' · '+a.cia.pecas+' montagem(ns)']]:[])]);
+  if(a.cartaz.length)h+='<h5>🎬 Em andamento</h5>'+uiFatos(a.cartaz.map(p=>[`${p.canal}`,`"${p.titulo}" · ${AT_PAPEIS[p.papel].n} · cachê ${R$(Math.round(p.pay*(1-atComissao())))} no fim do ano`]));
+  if(a.aposentado)return h+(a.hist.length?'<h5>📜 Histórico</h5>'+uiFatos(a.hist.slice(-12).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe])):'');
+  h+='<h5>🎓 Formação</h5>';
+  h+=uiBtn('ator:estudar','Ensaiar e estudar texto','Sobe a técnica · '+atUsos('estudo')+'/'+AT_MAX_ESTUDO+' no ano',atUsos('estudo')>=AT_MAX_ESTUDO?'Limite do ano':'');
+  h+=uiBtn('ator:apresentar','Apresentar-se (peça da escola, recital)','Revela o seu talento · '+atUsos('apres')+'/'+AT_MAX_APRES+' no ano',atUsos('apres')>=AT_MAX_APRES?'Limite do ano':'');
+  h+=uiBtn('ator:oficina','Oficina intensiva de um método','Stanislavski, Meisner, Boal, Strasberg ou Viewpoints · '+R$(2500),atUsos('oficina')>=AT_MAX_OFICINA?'Limite do ano':!temSaldo(2500)?'Saldo insuficiente':'');
+  h+=uiBtn('ator:drt','Tirar o registro profissional (DRT)','Exigido para as grandes produções · '+R$(450),atBloqueioDRT());
+  if(a.curso)h+=uiBtn('ator:trancar','Trancar o curso atual',e.n,'');
+  else{
+    h+='<h5>🏫 Escolas e cursos</h5>';
+    for(const x of AT_ESCOLAS){const bl=atBloqueioEscola(x);if(bl==='Curso concluído'||(bl.startsWith('Até os'))||(bl.startsWith('A partir dos')&&x.min-P.age>6))continue;h+=uiBtn('ator:matricula:'+x.id,x.n,x.d+(x.preco?' · '+R$(x.preco)+'/ano':' · gratuito')+(x.anos?` · ${x.anos} anos`:'')+(x.sel?' · com seleção':''),bl)}
+  }
+  h+='<h5>📇 Imagem e agência</h5>';
+  h+=uiBtn('ator:book','Fazer book e vídeo de apresentação','Fotos profissionais e showreel · '+R$(1500),a.book?'Você já tem o material':P.age<10?'A partir dos 10 anos':!temSaldo(1500)?'Saldo insuficiente':'');
+  h+=uiBtn('ator:agente',a.agente?'Procurar uma agência maior':'Procurar uma agência de atores','A agência fica com uma comissão, mas indica para mais testes',a.agente>=3?'Você já está na maior agência':atUsos('agente')>=1?'Uma tentativa por ano':(P.age>=18&&!a.drt&&a.agente>=1)?'Tire o DRT primeiro':'');
+  h+=uiBtn('ator:rede','Networking: pré-estreias e coquetéis','Contatos e visibilidade · '+R$(300)+' · '+atUsos('rede')+'/'+AT_MAX_REDE+' no ano',atUsos('rede')>=AT_MAX_REDE?'Limite do ano':!temSaldo(300)?'Saldo insuficiente':'');
+  h+=uiBtn('ator:foco','Direcionar a carreira','Foco atual: '+AT_FOCOS[a.foco][0],'');
+  h+='<h5>🎬 Testes e trabalhos</h5>';
+  const max=AT_MAX_TESTE+(a.agente?2:0);
+  for(const [k,T] of Object.entries(AT_TIPOS))h+=uiBtn('ator:teste:'+k,T.tit,T.sub+' · '+atUsos('teste')+'/'+max+' testes no ano',atBloqueioTeste(k));
+  h+='<h5>🎭 Palco</h5>';
+  h+=uiBtn('ator:cia',a.cia?'A sua companhia: '+a.cia.nome:'Fundar a própria companhia de teatro','Prestígio com a crítica · '+R$(30000),a.cia?'Já fundada':P.age<21?'A partir dos 21 anos':a.prest<22?'Precisa de 22 de prestígio':!temSaldo(30000)?'Saldo insuficiente':'');
+  if(a.cia)h+=uiBtn('ator:montar','Montar uma nova peça da companhia','Escolha o texto e o teatro',a.cia.ano===year()?'Uma montagem por ano':'');
+  if(a.premios.length)h+='<h5>🏆 Prêmios e indicações</h5>'+uiFatos(a.premios.slice(-8).reverse().map(p=>[p.ano+' · '+p.nome,(p.ganhou?'Venceu: ':'Indicad'+o_a()+': ')+p.obra]));
+  if(a.hist.length)h+='<h5>📜 Histórico</h5>'+uiFatos(a.hist.slice(-12).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
+  h+='<h5>🧭 Carreira</h5>'+uiBtn('ator:encerrar','Encerrar a carreira de '+A('ator','atriz'),'Você se aposenta dos palcos e das câmeras','');
+  return h;
+}
+function atMontar(){
+  const a=P.ator;
+  if(!a.cia||a.cia.ano===year()||!temSaldo(8000))return false;
+  const pecas=[['Hamlet','Shakespeare, com elenco enxuto',1.3],['A Gaivota','Tchekhov, um clássico intimista',1.1],['O Auto da Compadecida','Comédia brasileira muito querida do público',1.4],['Vestido de Noiva','Nelson Rodrigues e a cena moderna',1.2]];
+  ask('🎭 Nova montagem','Qual texto a '+a.cia.nome+' vai montar? Os custos de produção são de '+R$(8000)+'.',[
+    ...pecas.map(([n,d,k])=>[n+' · '+d,()=>{
+      M(-8000,'Montagem: '+n);a.cia.ano=year();a.cia.pecas++;
+      const q=cl(Math.round(a.tec*.4+a.car*.2+a.prest*.2+rnd(10,50)));
+      const bil=Math.round((q*k*320+rnd(0,3000))/50)*50;
+      M(bil,'Bilheteria: '+n);a.prest=cl(a.prest+q/22);a.fama=cl(a.fama+.4);a.rede=cl(a.rede+2);
+      atRegistrar('Montagem',`"${n}" · plateia ${Math.round(40+q*.55)}% · bilheteria ${R$(bil)}`);
+      if(q>=65&&chance(.4)){a.premios.push({ano:year(),nome:'Prêmio APTR de Teatro',obra:n,ganhou:false});}
+      return [q>=60?`A montagem de "${n}" lotou a plateia e a crítica elogiou.`:q>=40?`"${n}" teve uma temporada digna, com plateia razoável.`:`"${n}" ficou pouco tempo em cartaz e não cobriu os custos.`,q>=50?G:''];
+    }]),
+    ['Deixar para depois',()=>'']
+  ]);
+  return true;
+}
+function executarAtor(k){
+  const [,a,arg]=k.split(':'),A0=P.ator;
+  if(!P.vivo||estaPreso()||emCativeiro())return false;
+  if(a==='matricula')return atMatricular(arg);
+  if(!A0)return false;
+  switch(a){
+    case'estudar':{const r=atEstudar();if(!r)return false;actTec(()=>r);return true}
+    case'apresentar':{const r=atApresentar();if(!r)return false;actTec(()=>r);return true}
+    case'rede':{const r=atRede();if(!r)return false;actTec(()=>r);return true}
+    case'book':{const r=atBook();if(!r)return false;actTec(()=>r);return true}
+    case'drt':{const r=atRegistroDRT();if(!r)return false;actTec(()=>r);return true}
+    case'agente':{const r=atAgente();if(!r)return false;actTec(()=>r);return true}
+    case'oficina':return atOficina();
+    case'foco':return atFoco();
+    case'cia':return atCia();
+    case'montar':return atMontar();
+    case'encerrar':return atEncerrar();
+    case'trancar':if(!A0.curso)return false;A0.curso=null;actTec(()=>['Você trancou o curso de teatro.','']);return true;
+    case'teste':return AT_TIPOS[arg]?atTeste(arg):false;
+  }
+  return false;
+}
+
+// ====================== JIU-JITSU BRASILEIRO ======================
+// Treino desde criança, faixas e graus no modelo da IBJJF, academias e equipes reais, campeonatos, golpes com nome, lesões, patrocínio e ensino.
+const JJ_MAX_TREINO=6,JJ_MAX_APRENDER=5,JJ_MAX_NOGI=3,JJ_MAX_COMP=4,JJ_MAX_SEMINARIO=1;
+const JJ_FAIXAS=[
+  // faixas infantis (de 4 a 15 anos) e adultas; "tec" é a técnica mínima, "anos" o tempo mínimo na faixa, "centro" a técnica típica de quem compete nela
+  {k:'branca',n:'Branca',c:['#f8fafc'],age:0,anos:1,tec:0,centro:8},
+  {k:'cinza-branca',n:'Cinza e branca',c:['#9ca3af','#f8fafc'],age:4,anos:1,tec:3,kids:1},{k:'cinza',n:'Cinza',c:['#9ca3af'],age:4,anos:1,tec:5,kids:1},{k:'cinza-preta',n:'Cinza e preta',c:['#9ca3af','#111827'],age:4,anos:1,tec:7,kids:1},
+  {k:'amarela-branca',n:'Amarela e branca',c:['#facc15','#f8fafc'],age:7,anos:1,tec:9,kids:1},{k:'amarela',n:'Amarela',c:['#facc15'],age:7,anos:1,tec:11,kids:1},{k:'amarela-preta',n:'Amarela e preta',c:['#facc15','#111827'],age:7,anos:1,tec:13,kids:1},
+  {k:'laranja-branca',n:'Laranja e branca',c:['#fb923c','#f8fafc'],age:10,anos:1,tec:14,kids:1},{k:'laranja',n:'Laranja',c:['#fb923c'],age:10,anos:1,tec:15,kids:1},{k:'laranja-preta',n:'Laranja e preta',c:['#fb923c','#111827'],age:10,anos:1,tec:16,kids:1},
+  {k:'verde-branca',n:'Verde e branca',c:['#22c55e','#f8fafc'],age:13,anos:1,tec:17,kids:1},{k:'verde',n:'Verde',c:['#22c55e'],age:13,anos:1,tec:18,kids:1},{k:'verde-preta',n:'Verde e preta',c:['#22c55e','#111827'],age:13,anos:1,tec:19,kids:1},
+  {k:'azul',n:'Azul',c:['#1d4ed8'],age:16,anos:2,tec:20,centro:28},
+  {k:'roxa',n:'Roxa',c:['#7e22ce'],age:16,anos:2,tec:38,centro:46},
+  {k:'marrom',n:'Marrom',c:['#7c4a21'],age:18,anos:1,tec:56,centro:64},
+  {k:'preta',n:'Preta',c:['#111827'],age:19,anos:1,tec:74,centro:80}
+];
+const JJ_I=Object.fromEntries(JJ_FAIXAS.map((f,i)=>[f.k,i]));
+const JJ_KIDS=JJ_FAIXAS.filter(f=>f.kids||f.k==='branca').map(f=>f.k);
+const JJ_CICLO_PRETA=[3,3,3,5,5,5,7,7,10];          // anos entre os graus da faixa preta
+const JJ_GRAU_PRETA=['Faixa preta','Faixa preta, 1º grau','Faixa preta, 2º grau','Faixa preta, 3º grau','Faixa preta, 4º grau','Faixa preta, 5º grau','Faixa preta, 6º grau','Faixa coral (vermelha e preta), 7º grau','Faixa coral (vermelha e branca), 8º grau','Faixa vermelha, 9º grau'];
+const JJ_RITMOS={
+  esporadico:{n:'Esporádico',d:'1 a 2 vezes por semana',tec:4,sau:0,risco:.04,custo:.6},
+  regular:{n:'Regular',d:'3 vezes por semana',tec:7,sau:1,risco:.07,custo:1},
+  intenso:{n:'Intenso',d:'5 vezes por semana',tec:10,sau:0,risco:.11,custo:1.1},
+  atleta:{n:'Atleta',d:'treina duas vezes por dia',tec:13,sau:-2,risco:.17,custo:1.2,age:14}
+};
+const JJ_CAP_FAM=[0,3600,12000,60000];  // quanto a família paga por ano com o jiu-jitsu do filho, por classe
+const JJ_ACADEMIAS=[
+  {id:'projeto',n:'Projeto Social Tatame Cidadão',sede:'centro comunitário do seu bairro',tipo:'projeto',mens:0,q:.85,rig:.2,prest:0,min:4,d:'Aulas gratuitas num centro comunitário, com kimono doado e tatame de EVA.',cls:1},
+  {id:'bairro',n:'Academia Leão do Bairro',sede:'sua cidade',tipo:'bairro',mens:90,q:.9,rig:.3,prest:1,min:4,d:'Academia pequena do bairro, com um professor faixa-preta que conhece todo mundo.'},
+  {id:'gb',n:'Gracie Barra',sede:'unidade na sua cidade',tipo:'rede',mens:290,q:1.05,rig:.55,prest:4,min:4,real:1,d:'A maior rede de jiu-jitsu do mundo, fundada por Carlos Gracie Jr., com método de ensino padronizado.',linha:'Mitsuyo Maeda → Carlos Gracie → Carlos Gracie Jr.'},
+  {id:'alliance',n:'Alliance',sede:'unidade na sua cidade',tipo:'rede',mens:330,q:1.1,rig:.65,prest:5,min:4,real:1,d:'Uma das equipes mais vitoriosas da história dos campeonatos, criada por Jacaré, Fábio Gurgel e outros mestres.',linha:'Mitsuyo Maeda → Carlos Gracie → Alliance'},
+  {id:'checkmat',n:'Checkmat',sede:'unidade na sua cidade',tipo:'rede',mens:330,q:1.1,rig:.65,prest:5,min:4,real:1,d:'Equipe campeã mundial criada por Leo Vieira e Marcio Feitosa, forte nos campeonatos.',linha:'Mitsuyo Maeda → Carlos Gracie → Checkmat'},
+  {id:'atos',n:'Atos Jiu-Jitsu',sede:'unidade na sua cidade',tipo:'rede',mens:350,q:1.12,rig:.65,prest:5,min:4,real:1,d:'Equipe fundada por André Galvão, conhecida pelo treino de alto rendimento.',linha:'Mitsuyo Maeda → Carlos Gracie → Atos'},
+  {id:'novauniao',n:'Nova União',sede:'unidade na sua cidade',tipo:'rede',mens:300,q:1.08,rig:.55,prest:4,min:4,real:1,d:'Equipe carioca fundada por André Pederneiras, forte no jiu-jitsu e no MMA.',linha:'Mitsuyo Maeda → Carlos Gracie → Nova União'},
+  {id:'carlson',n:'Carlson Gracie Team',sede:'unidade na sua cidade',tipo:'rede',mens:280,q:1.05,rig:.7,prest:5,min:6,real:1,d:'Equipe de Carlson Gracie, conhecida pelo jiu-jitsu duro e pela luta de pé.',linha:'Mitsuyo Maeda → Carlos Gracie → Carlson Gracie'},
+  {id:'royler',n:'Royler Gracie Academy',sede:'Rio de Janeiro',tipo:'elite',mens:600,q:1.25,rig:.8,prest:7,min:12,real:1,d:'Academia de Royler Gracie, campeão mundial. Só aceita quem chega com bom nível.',linha:'Mitsuyo Maeda → Carlos Gracie → Hélio Gracie → Royler Gracie',exige:{faixa:'azul',tec:32}},
+  {id:'rickson',n:'Rickson Gracie Academy',sede:'Rio de Janeiro',tipo:'elite',mens:700,q:1.3,rig:.9,prest:9,min:14,real:1,d:'Academia de Rickson Gracie, uma das maiores lendas da história do jiu-jitsu.',linha:'Mitsuyo Maeda → Carlos Gracie → Hélio Gracie → Rickson Gracie',exige:{faixa:'roxa',tec:42}}
+];
+const JJ_FAIXA_SIGLA='abcdefghijklmnop';
+const JJ_GOLPES=[
+  // quedas
+  {k:'baiana',n:'Baiana (double leg)',c:'queda',d:1},{k:'single',n:'Pegada de perna (single leg)',c:'queda',d:1},{k:'osoto',n:'Osoto gari',c:'queda',d:2},{k:'seoi',n:'Seoi nage',c:'queda',d:2},
+  {k:'ouchi',n:'Ouchi gari',c:'queda',d:2},{k:'uchimata',n:'Uchi mata',c:'queda',d:3},{k:'tomoe',n:'Tomoe nage',c:'queda',d:2},{k:'harai',n:'Harai goshi',c:'queda',d:3},
+  // guardas
+  {k:'fechada',n:'Guarda fechada',c:'guarda',d:1},{k:'aberta',n:'Guarda aberta',c:'guarda',d:1},{k:'meia',n:'Meia-guarda',c:'guarda',d:1},{k:'borboleta',n:'Guarda borboleta',c:'guarda',d:2},
+  {k:'delariva',n:'Guarda De La Riva',c:'guarda',d:2},{k:'aranha',n:'Guarda aranha (spider guard)',c:'guarda',d:2,gi:1},{k:'lasso',n:'Guarda laço (lasso)',c:'guarda',d:3,gi:1},{k:'xguard',n:'X-guard',c:'guarda',d:3},
+  {k:'cinquenta',n:'50/50',c:'guarda',d:3},{k:'lapela',n:'Guarda de lapela (lapel guard)',c:'guarda',d:3,gi:1},{k:'worm',n:'Worm guard',c:'guarda',d:3,gi:1},{k:'zguard',n:'Z-guard',c:'guarda',d:2},
+  // raspagens
+  {k:'tesoura',n:'Raspagem de tesoura',c:'raspagem',d:1},{k:'gancho',n:'Raspagem de gancho (hook sweep)',c:'raspagem',d:1},{k:'pendulo',n:'Raspagem pêndulo',c:'raspagem',d:2},
+  {k:'flor',n:'Raspagem de flor (flower sweep)',c:'raspagem',d:2},{k:'elevador',n:'Raspagem de borboleta (elevador)',c:'raspagem',d:2},{k:'berimbolo',n:'Berimbolo',c:'raspagem',d:3},
+  // passagens
+  {k:'toreada',n:'Passagem toreada (toreando)',c:'passagem',d:1},{k:'joelho',n:'Passagem de joelho (knee cut)',c:'passagem',d:1},{k:'xpass',n:'Passagem em X',c:'passagem',d:2},
+  {k:'overunder',n:'Passagem over-under',c:'passagem',d:2},{k:'pressao',n:'Passagem de pressão (smash pass)',c:'passagem',d:2},{k:'stack',n:'Passagem stack',c:'passagem',d:2},
+  {k:'longstep',n:'Long step',c:'passagem',d:3},{k:'legdrag',n:'Leg drag',c:'passagem',d:3},
+  // finalizações
+  {k:'armlock',n:'Chave de braço (armlock)',c:'finalizacao',d:1},{k:'triangulo',n:'Triângulo',c:'finalizacao',d:2},{k:'matleao',n:'Mata-leão',c:'finalizacao',d:1},
+  {k:'kimura',n:'Kimura',c:'finalizacao',d:2},{k:'americana',n:'Americana',c:'finalizacao',d:1},{k:'omoplata',n:'Omoplata',c:'finalizacao',d:2},{k:'guilhotina',n:'Guilhotina',c:'finalizacao',d:1},
+  {k:'golachave',n:'Estrangulamento de gola (cross collar)',c:'finalizacao',d:2,gi:1},{k:'ezequiel',n:'Ezequiel',c:'finalizacao',d:2,gi:1},{k:'arcoflecha',n:'Arco e flecha (bow and arrow)',c:'finalizacao',d:3,gi:1},
+  {k:'baratoplata',n:'Baratoplata',c:'finalizacao',d:3},{k:'brabo',n:"Estrangulamento D'Arce (brabo)",c:'finalizacao',d:2},{k:'anaconda',n:'Anaconda',c:'finalizacao',d:3},
+  {k:'chavepe',n:'Chave de pé (straight ankle lock)',c:'finalizacao',d:2},{k:'chavecalcanhar',n:'Chave de calcanhar (heel hook)',c:'finalizacao',d:3,nogi:1,faixa:'marrom'}
+];
+const JJ_G=Object.fromEntries(JJ_GOLPES.map(g=>[g.k,g]));
+const JJ_CATS={queda:'Quedas',guarda:'Guardas',raspagem:'Raspagens',passagem:'Passagens de guarda',finalizacao:'Finalizações'};
+const JJ_SUBS={fundo:['triangulo','armlock','omoplata','guilhotina','kimura','chavepe','chavecalcanhar'],topo:['americana','kimura','armlock','golachave','brabo','anaconda'],lateral:['armlock','americana','kimura','golachave','baratoplata'],montada:['armlock','golachave','americana','ezequiel'],costas:['matleao','arcoflecha','golachave']};
+const JJ_MARCAS_PATRO=[['Koral','Kimonos e rashguards'],['Atama','Kimonos'],['Venum','Equipamentos de luta'],['Hayabusa','Equipamentos de luta'],['Tatami Fightwear','Kimonos e roupas de luta'],['Scramble','Roupas de jiu-jitsu'],['Keiko','Kimonos e rashguards'],['Kingz','Kimonos'],['Fuji Sports','Kimonos e tatames'],['Smart Fit','Academia'],['Growth Supplements','Suplementos'],['Max Titanium','Suplementos']];
+// tier: 1 local, 2 nacional, 3 grande, 4 mundial, 5 elite profissional
+const JJ_EVENTOS=[
+  {id:'interno',n:'Campeonato interno da academia',t:1,mes:'março',taxa:0,viagem:0,lutas:2,idade:[4,99],premio:[0,0,0],pts:.5,d:'Os alunos da casa se enfrentam. Todo mundo ganha medalha de participação.'},
+  {id:'estadual',n:'Campeonato Estadual de Jiu-Jitsu (federação do seu estado)',t:1,mes:'abril',taxa:120,viagem:0,lutas:3,idade:[4,99],premio:[0,0,0],pts:1,d:'Etapa estadual da federação, com todas as faixas e idades.'},
+  {id:'regional',n:'Copa Regional de Jiu-Jitsu',t:1,mes:'agosto',taxa:100,viagem:0,lutas:3,idade:[4,99],premio:[0,0,0],pts:1,d:'Torneio regional que costuma lotar o ginásio da cidade.'},
+  {id:'copapodio',n:'Copa Pódio',t:2,mes:'maio',taxa:220,viagem:400,lutas:3,idade:[4,99],premio:[0,0,0],pts:2,d:'Circuito nacional de jiu-jitsu, muito concorrido.'},
+  {id:'kidsbr',n:'Campeonato Brasileiro de Jiu-Jitsu Kids (CBJJ)',t:2,mes:'junho',taxa:250,viagem:900,lutas:3,idade:[4,15],premio:[0,0,0],pts:3,d:'O principal campeonato nacional para crianças e adolescentes.'},
+  {id:'spopen',n:'São Paulo International Open IBJJF',t:2,mes:'fevereiro',taxa:380,viagem:700,lutas:3,idade:[16,99],premio:[0,0,0],pts:3,d:'Etapa paulista do calendário da IBJJF, aberta a atletas de todo o país.'},
+  {id:'rioopen',n:'Rio Winter International Open IBJJF',t:2,mes:'julho',taxa:380,viagem:700,lutas:3,idade:[16,99],premio:[0,0,0],pts:3,d:'Etapa do Rio de Janeiro do calendário da IBJJF.'},
+  {id:'brasileiro',n:'Campeonato Brasileiro de Jiu-Jitsu (CBJJ e IBJJF)',t:3,mes:'maio',taxa:420,viagem:900,lutas:4,idade:[16,99],premio:[0,0,0],pts:5,d:'O campeonato nacional mais tradicional, com os melhores de cada faixa.'},
+  {id:'sulamericano',n:'Campeonato Sul-Americano IBJJF',t:3,mes:'setembro',taxa:420,viagem:1500,lutas:4,idade:[16,99],premio:[0,0,0],pts:5,d:'Reúne atletas de toda a América do Sul.'},
+  {id:'pan',n:'Pan-Americano IBJJF',t:3,mes:'março',taxa:700,viagem:9000,lutas:4,idade:[16,99],premio:[0,0,0],pts:6,d:'Disputado nos Estados Unidos, é um dos maiores campeonatos do calendário.'},
+  {id:'europeu',n:'Campeonato Europeu IBJJF (Lisboa)',t:3,mes:'janeiro',taxa:700,viagem:9000,lutas:4,idade:[16,99],premio:[0,0,0],pts:6,d:'A grande disputa europeia, em Portugal.'},
+  {id:'grandslam',n:'Grand Slam Rio (UAEJJF)',t:3,mes:'outubro',taxa:500,viagem:700,lutas:4,idade:[16,99],faixaMin:'marrom',premio:[8000,3000,1000],pts:5,d:'Etapa carioca do circuito profissional dos Emirados Árabes. Para faixas marrom e preta.'},
+  {id:'mundialkids',n:'Mundial Kids IBJJF',t:4,mes:'dezembro',taxa:600,viagem:12000,lutas:4,idade:[4,15],premio:[0,0,0],pts:8,d:'O Mundial das crianças e dos adolescentes, nos Estados Unidos.'},
+  {id:'mundial',n:'Mundial de Jiu-Jitsu IBJJF',t:4,mes:'junho',taxa:1200,viagem:15000,lutas:5,idade:[16,99],premio:[0,0,0],pts:12,d:'O Mundial, nos Estados Unidos. Ser campeão mundial é o maior título da faixa.'},
+  {id:'mundialmaster',n:'Mundial Master IBJJF',t:4,mes:'setembro',taxa:1200,viagem:15000,lutas:4,idade:[30,99],premio:[0,0,0],pts:8,d:'O Mundial para atletas a partir dos 30 anos, dividido por idade.'},
+  {id:'mundialnogi',n:'Mundial Sem Kimono IBJJF (No-Gi)',t:4,mes:'novembro',taxa:1000,viagem:15000,lutas:5,idade:[16,99],nogi:1,premio:[0,0,0],pts:10,d:'O Mundial do jiu-jitsu sem kimono.'},
+  {id:'ajp',n:'Abu Dhabi World Professional Jiu-Jitsu Championship (AJP)',t:4,mes:'abril',taxa:0,viagem:15000,lutas:5,idade:[18,99],faixaMin:'preta',premio:[40000,15000,5000],pts:10,pro:1,d:'O mundial profissional dos Emirados, com premiação em dinheiro para faixas pretas. Valores do jogo.'},
+  {id:'adcc',n:'ADCC World Championship',t:5,mes:'agosto',taxa:0,viagem:20000,lutas:4,idade:[18,99],faixaMin:'preta',nogi:1,premio:[120000,50000,20000],pts:15,pro:1,fama:35,d:'O maior campeonato de submission wrestling, sem kimono e por convite. Valores do jogo.'},
+  {id:'polaris',n:'Polaris Invitational',t:5,mes:'junho',taxa:0,viagem:12000,lutas:3,idade:[18,99],faixaMin:'preta',nogi:1,premio:[60000,25000,10000],pts:10,pro:1,fama:30,d:'Superlutas profissionais sem kimono, no Reino Unido. Valores do jogo.'},
+  {id:'wno',n:"Who's Number One (WNO)",t:5,mes:'dezembro',taxa:0,viagem:12000,lutas:3,idade:[18,99],faixaMin:'preta',nogi:1,premio:[50000,20000,8000],pts:10,pro:1,fama:30,d:'Eventos de superlutas sem kimono, nos Estados Unidos. Valores do jogo.'},
+  {id:'ftw',n:'Fight to Win (FTW)',t:5,mes:'novembro',taxa:0,viagem:12000,lutas:3,idade:[18,99],faixaMin:'preta',nogi:1,premio:[45000,18000,7000],pts:10,pro:1,fama:25,d:'Circuito de eventos profissionais sem kimono. Valores do jogo.'}
+];
+const JJ_LESOES=[['Lesão no joelho (menisco)',2],['Cotovelo estourado em uma chave de braço',1],['Costelas fraturadas',1],['Lesão no ombro',2],['Dedos machucados pela pegada de kimono',1],['Hérnia cervical',2],['Torção no tornozelo',1]];
+const jjA=()=>P.jj;
+const jjF=()=>JJ_FAIXAS[P.jj.fi];
+const jjAtivo=()=>!!P.jj&&!P.jj.parou;
+function jjAcad(){return JJ_ACADEMIAS.find(a=>a.id===P.jj.acad)||JJ_ACADEMIAS[1]}
+function jjFaixaNome(j=P.jj){
+  const f=JJ_FAIXAS[j.fi];
+  if(f.k==='preta')return JJ_GRAU_PRETA[j.grau];
+  if(f.kids||f.k==='branca'&&P.age<16)return 'Faixa '+f.n.toLowerCase();
+  return 'Faixa '+f.n.toLowerCase()+(j.grau?`, ${j.grau} grau${j.grau>1?'s':''}`:'');
+}
+const jjReg=(tipo,detalhe)=>{const j=P.jj;j.hist.push({ano:year(),tipo,detalhe});if(j.hist.length>90)j.hist.shift()};
+const jjUsos=k=>P.jj.usos[k]||0;
+const jjGastar=k=>{P.jj.usos[k]=jjUsos(k)+1};
+const jjMestre=()=>P.jj.mestre;
+function jjNovo(acad){
+  const f=P.g==='F';
+  return {ini:year(),fi:0,grau:0,anosFaixa:0,anos:0,anosGrau:0,tec:0,cond:Math.round(P.condicionamento??50),nogi:0,resp:55,fama:0,acad:acad.id,mestre:(P.g==='F'?'Professor ':'Professor ')+randName('M',P.reg),ritmo:P.age<10?'regular':'regular',
+    kg:P.age<16?Math.round(14+P.age*3.2):f?rnd(50,72):rnd(62,95),estilo:null,golpes:{},usos:{},hist:[],medalhas:{ouro:0,prata:0,bronze:0},titulos:[],lutas:{v:0,d:0,f:0,tot:0},rank:0,rankAno:0,lesao:null,orelha:false,patro:[],parou:false,aulas:false,minha:null,alunos:0,camp:0,compAno:{},ultComp:null,conv:false,pausas:0};
+}
+// ---------- categorias ----------
+function jjDivisao(){
+  const a=P.age;
+  if(a<=6)return 'Pré-Mirim';if(a<=9)return 'Mirim';if(a<=12)return 'Infantil';if(a<=15)return 'Infanto-juvenil';if(a===16||a===17)return 'Juvenil';
+  if(a<30)return 'Adulto';if(a<35)return 'Master 1';if(a<40)return 'Master 2';if(a<45)return 'Master 3';if(a<50)return 'Master 4';if(a<55)return 'Master 5';if(a<60)return 'Master 6';return 'Master 7';
+}
+function jjCatPeso(){
+  const kg=P.jj.kg;
+  if(P.age<16)return 'Até '+(Math.ceil(kg/4)*4)+' kg';
+  const M=[['Galo',57.5],['Pluma',64],['Pena',70],['Leve',76],['Médio',82.3],['Meio-pesado',88.3],['Pesado',94.3],['Super-pesado',100.5]];
+  const F=[['Galo',48.5],['Pluma',53.5],['Pena',58.5],['Leve',64],['Médio',69],['Meio-pesado',74],['Pesado',79.3]];
+  for(const [n,lim] of (P.g==='F'?F:M))if(kg<=lim)return n+' (até '+lim.toString().replace('.',',')+' kg)';
+  return 'Pesadíssimo';
+}
+function jjTempoLuta(){
+  if(P.age<16)return P.age<10?2:P.age<13?3:4;
+  return ({branca:5,azul:6,roxa:7,marrom:8,preta:10}[jjF().k])||5;
+}
+// ---------- graduação ----------
+function jjProxima(){
+  const j=P.jj,f=jjF();
+  if(f.k==='preta'){
+    if(j.grau>=9)return null;
+    return {preta:1,n:JJ_GRAU_PRETA[j.grau+1],anos:JJ_CICLO_PRETA[j.grau],tec:Math.min(99,74+j.grau*2.5),age:19};
+  }
+  const kidsPath=P.age<16||(JJ_KIDS.includes(f.k)&&f.k!=='branca');
+  let i=j.fi+1;
+  if(f.k==='branca'&&P.age>=16)return {...JJ_FAIXAS[JJ_I.azul],anos:Math.max(1,1)};
+  if(kidsPath){
+    const n=JJ_FAIXAS[i];
+    if(n&&n.kids)return n;
+    return {...JJ_FAIXAS[JJ_I.azul]};
+  }
+  return JJ_FAIXAS[i];
+}
+function jjPode(){
+  const j=P.jj,f=jjF(),n=jjProxima();
+  if(!n)return {ok:false,motivo:'Você já está no topo da graduação'};
+  const anosMin=f.k==='preta'?n.anos:f.anos;
+  if(P.age<(n.age||0))return {ok:false,motivo:'Idade mínima para '+(n.n.toLowerCase())+': '+n.age+' anos'};
+  if((f.k==='preta'?j.anosGrau:j.anosFaixa)<anosMin)return {ok:false,motivo:'Tempo mínimo na faixa: '+anosMin+' ano(s)'};
+  if(j.tec<n.tec)return {ok:false,motivo:'Falta técnica: precisa de '+Math.round(n.tec)+' (você tem '+Math.round(j.tec)+')'};
+  if(j.lesao&&j.lesao.anos>0)return {ok:false,motivo:'O mestre espera você se recuperar da lesão'};
+  return {ok:true,n};
+}
+function jjPromover(cerimonia=true){
+  const j=P.jj,f=jjF(),r=jjPode();if(!r.ok)return false;
+  const n=r.n;
+  if(f.k==='preta'){
+    j.grau++;j.anosGrau=0;j.fama=cl(j.fama+j.grau);
+    jjReg('Grau',JJ_GRAU_PRETA[j.grau]);
+    log('Você recebeu o '+(j.grau)+'º grau da faixa preta: '+JJ_GRAU_PRETA[j.grau]+'.',G);
+    if(cerimonia)dlg('🥋 Novo grau na faixa preta',`${jjMestre()} chamou você ao centro do tatame e colocou a barra no fim da sua faixa. Agora você é ${JJ_GRAU_PRETA[j.grau].toLowerCase()}.`,[['Agradecer ao mestre',()=>['Você abraçou o mestre. São décadas de tatame reconhecidas.',G]]]);
+    return true;
+  }
+  const idx=JJ_FAIXAS.findIndex(x=>x.k===n.k);
+  j.fi=idx;j.anosFaixa=0;j.grau=0;j.resp=cl(j.resp+4);j.fama=cl(j.fama+(n.k==='preta'?10:n.k==='marrom'?5:n.k==='roxa'?3:1));
+  jjReg('Graduação','Recebeu a '+jjFaixaNome());
+  log('Você foi graduad'+o_a()+': '+jjFaixaNome()+'.',G);
+  S('fel',n.k==='preta'?15:6);
+  const txt=n.k==='preta'?`Depois de anos de tatame, ${jjMestre()} amarrou na sua cintura a faixa preta. A academia inteira aplaudiu, e você mal conseguiu falar.`:`${jjMestre()} chamou você na frente da turma, falou do seu progresso e amarrou a ${jjFaixaNome().toLowerCase()} na sua cintura. Depois veio a tradicional "corredor" de cintos dos colegas.`;
+  if(cerimonia)dlg('🥋 Cerimônia de graduação',txt,[['Receber a faixa',()=>['Você foi graduad'+o_a()+' em '+jjFaixaNome()+'.',G]]]);
+  return true;
+}
+// ---------- treino ----------
+function jjGanhoAnual(){
+  const j=P.jj,R=JJ_RITMOS[j.ritmo],a=jjAcad();
+  let g=R.tec*a.q*(1-j.tec/135);
+  if(P.age<10)g*=.85;else if(P.age>=45)g*=.85;else if(P.age>=35)g*=.93;
+  if(j.lesao?.anos>0)g*=.3;
+  g*=.8+Math.min(.4,(P.s.sau-50)/200+.2);
+  return Math.max(.4,g);
+}
+function jjTecEf(nogi){const j=P.jj;let t=nogi?j.tec*.75+j.nogi*.25:j.tec;t+=(j.cond-50)*.15;if(j.lesao?.anos>0)t-=8;if(P.s.sau<45)t-=4;return t}
+function jjMastery(k){return P.jj.golpes[k]??10}
+function jjMelhor(lista,nogi){
+  const j=P.jj,f=jjF();
+  let c=lista.filter(k=>{const g=JJ_G[k];if(!g)return false;if(nogi&&g.gi)return false;if(!nogi&&g.nogi)return false;if(g.faixa&&JJ_I[f.k]<JJ_I[g.faixa])return false;return true});
+  if(!c.length)c=lista.filter(k=>!JJ_G[k].gi&&!JJ_G[k].nogi);
+  c.sort((a,b)=>jjMastery(b)-jjMastery(a));
+  return c[0];
+}
+function jjTreinar(){
+  const j=P.jj;
+  if(jjUsos('treino')>=JJ_MAX_TREINO||j.parou)return false;
+  jjGastar('treino');
+  const g=(1.1+jjAcad().q*.5)*(1-j.tec/140);
+  j.tec=cl(j.tec+g);j.cond=cl(j.cond+.8);j.resp=cl(j.resp+.5);
+  if(P.combate)P.combate.treino=cl((P.combate.treino||0)+1);
+  S('sau',1);
+  if(chance(.04)&&!j.lesao)return jjLesionar('no treino')||['Treino puxado.',''];
+  return [pick(['Você rolou com a turma toda e saiu com o kimono encharcado.','Dia de treino específico de guarda: três horas de tatame.','O professor passou uma sequência nova e você ficou repetindo até acertar.','Treino de competição, valendo posição na roda.']),G];
+}
+function jjNogi(){
+  const j=P.jj;
+  if(jjUsos('nogi')>=JJ_MAX_NOGI||j.parou)return false;
+  jjGastar('nogi');j.nogi=cl(j.nogi+4+jjAcad().q);j.tec=cl(j.tec+.4);j.cond=cl(j.cond+.5);
+  return ['Treino sem kimono: pegadas diferentes, ritmo mais rápido e muito suor. Seu jogo de no-gi evoluiu.',G];
+}
+function jjLesionar(onde){
+  const j=P.jj;if(j.lesao)return null;
+  if(chance(.12)&&!j.orelha){j.orelha=true;jjReg('Lesão','Orelha de couve-flor');log('De tanto atrito no tatame, a sua orelha virou uma orelha de couve-flor. É quase uma medalha.','');return ['A orelha inchou e ficou com o formato clássico de quem treina jiu-jitsu há tempos.',''];}
+  const [nome,anos]=pick(JJ_LESOES);
+  j.lesao={nome,anos};S('sau',-8);jjReg('Lesão',nome);
+  const sus=P.cls<=1;
+  log(`Lesão ${onde}: ${nome.toLowerCase()}. Recuperação de cerca de ${anos} ano(s) ${sus?'com fisioterapia pelo SUS':'com fisioterapia'}.`,B);
+  return ['Você se machucou: '+nome.toLowerCase()+'. Vai precisar de tempo e fisioterapia.',B];
+}
+function jjAprender(){
+  const j=P.jj;
+  if(jjUsos('aprender')>=JJ_MAX_APRENDER||j.parou)return false;
+  ask('📚 Aprender um golpe','Qual categoria o professor vai ensinar hoje?',[
+    ...Object.entries(JJ_CATS).map(([c,n])=>[n,()=>{jjEscolherGolpe(c);return ''}]),['Voltar',()=>'']
+  ]);
+  return true;
+}
+function jjEscolherGolpe(cat){
+  const j=P.jj,lista=JJ_GOLPES.filter(g=>g.c===cat);
+  ask('📚 '+JJ_CATS[cat],'Escolha o golpe. Os mais difíceis rendem mais, mas pedem repetição.',lista.map(g=>[g.n+' · domínio '+Math.round(jjMastery(g.k))+'%'+(g.nogi?' (sem kimono)':g.gi?' (com kimono)':''),()=>{
+    if(jjUsos('aprender')>=JJ_MAX_APRENDER)return 'Chega por hoje.';
+    jjGastar('aprender');
+    const ganho=Math.round(([0,34,26,18][g.d])*(1+(j.tec-20)/200)*(.8+jjAcad().q*.2));
+    const antes=j.golpes[g.k]??0;
+    j.golpes[g.k]=cl((antes||10)+ganho);
+    j.tec=cl(j.tec+.4);
+    return [(antes?'Você aperfeiçoou ':'Você aprendeu ')+g.n+'. Domínio: '+Math.round(j.golpes[g.k])+'%.',G];
+  }]).concat([['Voltar',()=>'']]),1);
+}
+function jjSeminario(){
+  const j=P.jj,preco=400;
+  if(jjUsos('seminario')>=JJ_MAX_SEMINARIO||!temSaldo(preco)||P.age<14)return false;
+  jjGastar('seminario');M(-preco,'Seminário de jiu-jitsu');
+  j.tec=cl(j.tec+2.2);j.resp=cl(j.resp+1);j.fama=cl(j.fama+.3);
+  return ['Você foi a um seminário com um faixa-preta campeão e aprendeu detalhes que não estavam em nenhum vídeo.',G];
+}
+function jjRitmo(){
+  const j=P.jj;
+  ask('⏱️ Ritmo de treino','Quanto você vai treinar durante o ano?',[
+    ...Object.entries(JJ_RITMOS).map(([k,r])=>[r.n+' · '+r.d+(r.age&&P.age<r.age?' (a partir dos '+r.age+' anos)':''),()=>{if(r.age&&P.age<r.age)return 'Ainda não.';j.ritmo=k;return 'Você passou a treinar no ritmo '+r.n.toLowerCase()+': '+r.d+'.'},()=>!!(r.age&&P.age<r.age)]),
+    ['Manter',()=>'']
+  ]);
+  return true;
+}
+// ---------- matrícula e equipe ----------
+function jjCusto(a){return P.age>=18?a.mens*12:0}
+function jjBloqueioAcad(a,troca){
+  const j=P.jj;
+  if(P.age<a.min)return 'A partir dos '+a.min+' anos';
+  if(a.cls!=null&&P.cls>a.cls&&P.age<18)return 'Para famílias de menor renda';
+  if(j&&j.acad===a.id)return 'Você treina aqui';
+  if(a.exige){
+    const fi=j?j.fi:0;
+    if(!j||fi<JJ_I[a.exige.faixa]||j.tec<a.exige.tec)return 'Exige faixa '+a.exige.faixa+' e técnica '+a.exige.tec;
+  }
+  if(P.age<18&&a.mens*12>JJ_CAP_FAM[P.cls]&&!(j&&j.bolsa&&j.bolsa===a.id)){
+    if(a.tipo==='elite'||a.tipo==='rede')return 'A família não consegue pagar. Só com bolsa de atleta';
+    return 'A família não consegue pagar';
+  }
+  if(P.age>=18&&a.mens>0&&!temSaldo(a.mens))return 'Saldo insuficiente: '+R$(a.mens)+' por mês';
+  if(troca&&P.jj&&P.jj.resp<25&&!P.jj.liberado)return 'O seu mestre não libera você agora';
+  return '';
+}
+function jjComecar(id){
+  const a=JJ_ACADEMIAS.find(x=>x.id===id);if(!a||P.age<4)return false;
+  if(P.jj&&!P.jj.parou)return false;
+  if(jjBloqueioAcad(a,false)&&!(P.jj?.parou))return false;
+  actTec(()=>{
+    if(P.jj){P.jj.parou=false;P.jj.acad=a.id;jjReg('Retorno','Voltou a treinar na '+a.n);return ['Você voltou ao tatame, na '+a.n+'.',G]}
+    P.jj=jjNovo(a);
+    jjReg('Início','Primeira aula na '+a.n+', com '+P.jj.mestre);
+    S('fel',4);
+    return ['Você vestiu o kimono pela primeira vez na '+a.n+'. O '+P.jj.mestre+' ensinou a saudação, a queda e a respeitar o tatame. Aluno novo começa na faixa branca.',G];
+  });
+  return true;
+}
+function jjTrocar(id){
+  const a=JJ_ACADEMIAS.find(x=>x.id===id),j=P.jj;
+  if(!a||!j||jjBloqueioAcad(a,true))return false;
+  const lib=j.resp>=45;
+  ask('🔄 Trocar de equipe',`Você quer sair da ${jjAcad().n} e treinar na ${a.n}? ${lib?'O seu mestre entende e dá a carta de liberação, e a sua faixa é reconhecida.':'O mestre ficou chateado com o pedido. A faixa continua sua, mas a saída deixou um clima ruim.'}`,[
+    ['Trocar de equipe',()=>{j.acad=a.id;j.mestre='Professor '+randName('M',P.reg);j.resp=lib?55:30;j.liberado=false;jjReg('Equipe','Passou a treinar na '+a.n);j.fama=cl(j.fama+(a.prest>=5?1:0));return ['Você agora treina na '+a.n+', com o '+j.mestre+'.',G]}],
+    ['Ficar onde está',()=>'']
+  ]);
+  return true;
+}
+function jjCamp(){
+  const j=P.jj;
+  if(j.camp===year()||P.age<14)return false;
+  const alvos=JJ_ACADEMIAS.filter(a=>a.real);
+  const custo=P.age>=18?9000:0;
+  if(P.age>=18&&!temSaldo(custo))return false;
+  ask('🧳 Camp de treinos','Você pode passar semanas treinando numa das grandes equipes. '+(custo?'Custa '+R$(custo)+' com viagem e hospedagem.':'A viagem é paga pela família ou pela equipe.'),[
+    ...alvos.map(a=>[a.n+' ('+a.sede+')',()=>{
+      j.camp=year();if(custo)M(-custo,'Camp de treinos: '+a.n);
+      const g=3+a.q*3;j.tec=cl(j.tec+g);j.fama=cl(j.fama+.5);j.resp=cl(j.resp);
+      jjReg('Camp','Camp de treinos na '+a.n);
+      let t='Você treinou com atletas de altíssimo nível na '+a.n+'. A técnica subiu bastante.';
+      if(j.tec>=40&&(j.medalhas.ouro+j.medalhas.prata)>=1&&chance(.25)){j.convite=a.id;t+=' O professor da casa notou o seu jogo e disse que a porta está aberta se você quiser integrar a equipe.'}
+      return [t,G];
+    }]),['Agora não',()=>'']
+  ]);
+  return true;
+}
+// ---------- competição ----------
+function jjAdversario(ev,i){
+  const j=P.jj,f=jjF();
+  const centro=f.centro??(f.tec+2);
+  const tec=cl(Math.round(centro+(ev.t-2)*4+i*3+(ev.pro?8:0)+rnd(-7,7)));
+  const sexo=P.g;
+  const equipes=['Gracie Barra','Alliance','Checkmat','Atos','Nova União','Carlson Gracie Team','Equipe do bairro','Projeto social','Academia independente'];
+  const estilos=['guardeiro','passador','lutador de pé','finalizador'];
+  const eqs=pick(equipes);
+  return {nome:randName(sexo,P.reg),equipe:eqs,tec,cond:cl(Math.round(centro*.95+rnd(-9,9))),estilo:pick(estilos)};
+}
+function jjBloqueioComp(ev){
+  const j=P.jj,f=jjF();
+  if(j.parou)return 'Treinos pausados';
+  if(P.age<ev.idade[0]||P.age>ev.idade[1])return ev.idade[0]>=30?'A partir dos 30 anos':ev.idade[1]<20?'Só até os '+ev.idade[1]+' anos':'A partir dos '+ev.idade[0]+' anos';
+  if(ev.faixaMin&&JJ_I[f.k]<JJ_I[ev.faixaMin])return 'Só para faixa '+ev.faixaMin;
+  if(ev.fama&&j.fama<ev.fama)return 'Só por convite: precisa de '+ev.fama+' de fama';
+  if(j.lesao&&j.lesao.anos>0)return 'Lesionad'+o_a();
+  if(j.compAno[ev.id]===year())return 'Você já disputou neste ano';
+  const n=Object.values(j.compAno).filter(v=>v===year()).length;
+  if(n>=JJ_MAX_COMP)return 'Limite de '+JJ_MAX_COMP+' campeonatos por ano';
+  const custo=ev.taxa+ev.viagem;
+  if(P.age>=18){if(!temSaldo(custo)&&custo>0)return 'Saldo insuficiente: '+R$(custo)}
+  else if(custo>(JJ_CAP_FAM[P.cls]/4)&&!jjApoio())return 'A família não consegue pagar a viagem';
+  return '';
+}
+const jjApoio=()=>{const j=P.jj;return j.medalhas.ouro+j.medalhas.prata>=2||j.patro.length>0||jjAcad().tipo==='elite'};
+function jjCompetir(id){
+  const ev=JJ_EVENTOS.find(e=>e.id===id),j=P.jj;
+  if(!ev||jjBloqueioComp(ev))return false;
+  const nogi=!!ev.nogi,custo=ev.taxa+ev.viagem;
+  ask('🏆 '+ev.n,`${ev.d}\nDivisão: ${jjDivisao()} · ${jjCatPeso()} · faixa ${jjF().n.toLowerCase()} · ${nogi?'sem kimono':'com kimono'} · lutas de ${jjTempoLuta()} minutos.\nCusto: ${custo?(P.age>=18?R$(custo):R$(custo)+' (paga pela família ou pela equipe)'):'grátis'}. Chaveamento de até ${ev.lutas} lutas.`,[
+    ['Inscrever-se e comandar cada luta',()=>{jjIniciarTorneio(ev,'manual');return ''}],
+    ['Inscrever-se e deixar o mestre guiar',()=>{jjIniciarTorneio(ev,'auto');return ''}],
+    ['Desistir',()=>'']
+  ]);
+  return true;
+}
+function jjIniciarTorneio(ev,modo){
+  const j=P.jj,custo=ev.taxa+ev.viagem;
+  if(P.age>=18&&custo)M(-custo,'Inscrição e viagem: '+ev.n);
+  j.compAno[ev.id]=year();
+  const T={ev,modo,i:0,n:Math.max(2,ev.lutas+(chance(.25)?-1:0)),nogi:!!ev.nogi,res:[]};
+  jjRodada(T);
+}
+const JJ_FASES=['Final','Semifinal','Quartas de final','Oitavas de final','Primeira fase'];
+function jjRodada(T){
+  const nome=JJ_FASES[T.n-1-T.i]||'Luta '+(T.i+1);
+  const op=jjAdversario(T.ev,T.i);
+  const lt={ev:T.ev,op,nogi:T.nogi,rodada:nome,fase:0,pos:'pe',pts:[0,0],vant:[0,0],pen:[0,0],relato:[],fim:null,tempo:jjTempoLuta()};
+  jjLutar(lt,T.modo,r=>{
+    T.res.push({nome,op,r});
+    if(r.venceu&&T.i<T.n-1){T.i++;jjRodada(T)}
+    else jjFimTorneio(T,r.venceu);
+  });
+}
+function jjFimTorneio(T,campeao){
+  const j=P.jj,ev=T.ev;
+  const ult=T.res.length,n=T.n;
+  let lugar=campeao?1:ult===n?2:ult===n-1?3:0;
+  j.rankAno+=0;
+  const ganhou=T.res.filter(x=>x.r.venceu).length;
+  j.lutas.tot+=ult;j.lutas.v+=ganhou;j.lutas.d+=ult-ganhou;j.lutas.f+=T.res.filter(x=>x.r.venceu&&x.r.tipo==='finalização').length;
+  let t='';
+  if(lugar){
+    const k=['','ouro','prata','bronze'][lugar];j.medalhas[k]++;
+    const pts=[0,9,3,1][lugar]*ev.pts/2;j.rank+=pts;
+    const prem=ev.premio[lugar-1]||0;
+    if(prem&&P.age>=16)M(prem,'Premiação: '+ev.n);
+    const cat=`${jjDivisao()}, ${jjCatPeso()}, faixa ${jjF().n.toLowerCase()}`;
+    if(lugar===1){j.titulos.push({ano:year(),ev:ev.n,cat});}
+    j.fama=cl(j.fama+(lugar===1?ev.t*2.2:lugar===2?ev.t*1.2:ev.t*.6));
+    S('fel',lugar===1?8:lugar===2?4:2);
+    ganharSeguidores(Math.round(ev.t*ev.t*(lugar===1?900:300)));
+    jjReg(lugar===1?'Campeão':lugar===2?'Vice-campeão':'Bronze',`${ev.n} · ${cat}${prem?' · '+R$(prem):''}`);
+    t=lugar===1?`Campeã${A('o','')} do ${ev.n}! `:lugar===2?`Medalha de prata no ${ev.n}. `:`Medalha de bronze no ${ev.n}. `;
+    if(prem)t+='Premiação: '+R$(prem)+'. ';
+    if(lugar===1&&ev.t>=4)t=`🥇 ${P.nome} é campe${A('ão','ã')} no ${ev.n}! `+(prem?'Premiação: '+R$(prem)+'. ':'');
+  }else{
+    j.fama=cl(j.fama+.2);jjReg('Campeonato',`${ev.n} · eliminad${o_a()} na ${T.res[T.res.length-1].nome.toLowerCase()}`);
+    t=`Você foi eliminad${o_a()} na ${T.res[T.res.length-1].nome.toLowerCase()} do ${ev.n}. `;
+  }
+  j.tec=cl(j.tec+ult*.5+ev.t*.2);j.cond=cl(j.cond+.5);j.resp=cl(j.resp+(lugar?1:.3));
+  if(P.combate)P.combate.treino=cl((P.combate.treino||0)+ult);
+  j.ultComp={ano:year(),ev:ev.n,lugar,lutas:T.res.map(x=>`${x.nome}: ${x.r.venceu?'venceu':'perdeu'} de ${x.op.nome} (${x.r.tipo}${x.r.golpe?', '+x.r.golpe:''}, ${x.r.placar})`)};
+  let les=null;if(chance(.04+ult*.015)&&!j.lesao)les=jjLesionar('na competição');
+  const linhas=j.ultComp.lutas.map(l=>'• '+l).join('\n');
+  ask(lugar===1?'🥇 Resultado':lugar?'🏅 Resultado':'🥋 Resultado',t+'\n'+linhas,[['Continuar',()=>{log(t.trim(),lugar?G:'');return les||''}]]);
+}
+// ---------- a luta ----------
+const jjMin=(lt)=>Math.max(1,Math.round(lt.tempo*(lt.fase+1)/4));
+function jjDiff(lt){const me=jjTecEf(lt.nogi),op=lt.op.tec+(lt.op.cond-50)*.15;return me-op}
+const jjP=(base,diff,b=0)=>cl(base+diff/100+b,.06,.93);
+function jjStyleBonus(lt,cat){
+  const e=P.jj.estilo,o=lt.op.estilo;let b=0;
+  if(e==='guardeiro'&&['guarda','raspagem'].includes(cat))b+=.05;
+  if(e==='passador'&&cat==='passagem')b+=.05;
+  if(e==='lutador de pé'&&cat==='queda')b+=.06;
+  if(e==='finalizador'&&cat==='finalizacao')b+=.05;
+  if(o==='guardeiro'&&cat==='passagem')b-=.04;
+  if(o==='lutador de pé'&&cat==='queda')b-=.05;
+  if(o==='finalizador'&&cat==='finalizacao')b-=.04;
+  return b;
+}
+function jjOpcoes(lt){
+  const nogi=lt.nogi,o=[];
+  const q=jjMelhor(['baiana','single','osoto','seoi','ouchi','uchimata','tomoe','harai'],nogi),g=jjMelhor(['fechada','aberta','meia','borboleta','delariva','aranha','lasso','xguard','cinquenta','zguard'],nogi);
+  const ps=jjMelhor(['toreada','joelho','xpass','overunder','pressao','stack','longstep','legdrag'],nogi),rs=jjMelhor(['tesoura','gancho','pendulo','flor','elevador','berimbolo'],nogi);
+  if(lt.pos==='pe'){
+    o.push({id:'queda',n:'Tentar a queda: '+JJ_G[q].n,c:'queda',g:q});
+    o.push({id:'puxar',n:'Puxar para a guarda: '+JJ_G[g].n,c:'guarda',g});
+    o.push({id:'pegada',n:'Disputar a pegada e esperar o erro',c:'queda'});
+  }else if(lt.pos==='topo'){
+    o.push({id:'passar',n:'Passar a guarda: '+JJ_G[ps].n,c:'passagem',g:ps});
+    const s=jjMelhor(JJ_SUBS.topo,nogi);o.push({id:'finalizar',sub:'topo',g:s,n:'Atacar a finalização por cima: '+JJ_G[s].n,c:'finalizacao'});
+    o.push({id:'controlar',n:'Controlar e administrar a luta',c:'passagem'});
+  }else if(lt.pos==='fundo'){
+    o.push({id:'raspar',n:'Raspar: '+JJ_G[rs].n,c:'raspagem',g:rs});
+    const s=jjMelhor(JJ_SUBS.fundo,nogi);o.push({id:'finalizar',sub:'fundo',g:s,n:'Atacar da guarda: '+JJ_G[s].n,c:'finalizacao'});
+    o.push({id:'defender',n:'Fechar o jogo e defender',c:'guarda'});
+  }else if(lt.pos==='lateral'){
+    o.push({id:'montada',n:'Passar para a montada (4 pontos)',c:'passagem'});
+    o.push({id:'costas',n:'Pegar as costas (4 pontos)',c:'passagem'});
+    o.push({id:'joelho',n:'Joelho na barriga (2 pontos)',c:'passagem'});
+    const s=jjMelhor(JJ_SUBS.lateral,nogi);o.push({id:'finalizar',sub:'lateral',g:s,n:'Finalizar: '+JJ_G[s].n,c:'finalizacao'});
+  }else{
+    const s=jjMelhor(JJ_SUBS[lt.pos],nogi);
+    o.push({id:'finalizar',sub:lt.pos,g:s,n:'Finalizar: '+JJ_G[s].n,c:'finalizacao'});
+    o.push({id:'manter',n:'Manter a posição e somar pontos',c:'passagem'});
+  }
+  if(lt.fase===3&&lt.pts[0]>lt.pts[1])o.push({id:'segurar',n:'Segurar o placar até o fim',c:'guarda'});
+  if(lt.fase===3&&lt.pts[0]<lt.pts[1])o.push({id:'arriscar',n:'Arriscar tudo numa finalização',c:'finalizacao'});
+  return o;
+}
+function jjSomar(lt,quem,p,txt){lt.pts[quem]+=p;lt.relato.push(`${jjMin(lt)}' ${txt}${p?` (${lt.pts[0]} x ${lt.pts[1]})`:''}`)}
+function jjContra(lt,sucesso){
+  // reação do adversário depois da sua jogada
+  const d=-jjDiff(lt),op=lt.op,base=sucesso?.1:.28;
+  if(!chance(Math.max(.04,base+d/180)))return;
+  if(lt.pos==='topo'){jjSomar(lt,1,2,`${op.nome} escapou e raspou você (+2 para ele)`);lt.pos='fundo_op'}
+  else if(lt.pos==='fundo'||lt.pos==='pe'){
+    if(lt.pos==='pe'){jjSomar(lt,1,2,`${op.nome} derrubou você com uma queda (+2 para ele)`);lt.pos='fundo'}
+    else{jjSomar(lt,1,3,`${op.nome} passou a sua guarda (+3 para ele)`);lt.pos='fundo'}
+  }
+}
+function jjFase(lt,id){
+  const op=lt.op,d=jjDiff(lt),o=jjOpcoes(lt).find(x=>x.id===id);
+  if(!o)return;
+  const nome=o.g?JJ_G[o.g].n:'',mst=o.g?(jjMastery(o.g)-30)/150:0,sb=jjStyleBonus(lt,o.c);
+  const min=jjMin(lt);
+  if(id==='queda'){
+    if(chance(jjP(.45,d,mst+sb))){jjSomar(lt,0,2,`Você derrubou ${op.nome} com ${nome} (+2)`);lt.pos='topo'}
+    else{lt.relato.push(`${min}' A sua tentativa de ${nome} foi bloqueada.`);lt.pos='pe';jjContra(lt,false)}
+  }else if(id==='puxar'){
+    if(chance(jjP(.8,d,mst))){lt.relato.push(`${min}' Você puxou para a ${nome.toLowerCase()} sem ser atacado.`);lt.pos='fundo'}
+    else{jjSomar(lt,1,2,`${op.nome} evitou a puxada e derrubou você (+2 para ele)`);lt.pos='fundo'}
+  }else if(id==='pegada'){
+    if(chance(jjP(.5,d,sb))){lt.vant[0]++;lt.relato.push(`${min}' Você venceu a disputa de pegada e fechou uma vantagem.`)}else lt.relato.push(`${min}' A disputa de pegada ficou equilibrada.`);
+    jjContra(lt,true);
+  }else if(id==='passar'){
+    if(chance(jjP(.42,d,mst+sb))){jjSomar(lt,0,3,`Você passou a guarda com ${nome} (+3)`);lt.pos='lateral'}
+    else{lt.relato.push(`${min}' ${op.nome} segurou a guarda e você não conseguiu passar.`);jjContra(lt,false)}
+  }else if(id==='raspar'){
+    if(chance(jjP(.4,d,mst+sb))){jjSomar(lt,0,2,`Você raspou com ${nome} (+2)`);lt.pos='topo'}
+    else{lt.relato.push(`${min}' A raspagem não saiu: ${op.nome} manteve a base.`);jjContra(lt,false)}
+  }else if(id==='defender'||id==='controlar'||id==='manter'||id==='segurar'){
+    if(id==='segurar'&&chance(.22)){lt.pen[0]++;lt.relato.push(`${min}' O árbitro advertiu você por fugir da luta.`)}
+    else lt.relato.push(`${min}' Você controlou o ritmo e administrou a luta.`);
+    if(id==='manter'){if(lt.pos==='montada')jjSomar(lt,0,0,'Você manteve a montada e o controle.');}
+    if(id==='controlar'&&chance(.3)){lt.vant[0]++}
+    jjContra(lt,true);
+  }else if(id==='montada'){
+    if(chance(jjP(.55,d,sb))){jjSomar(lt,0,4,`Você pegou a montada (+4)`);lt.pos='montada'}else{lt.relato.push(`${min}' ${op.nome} escapou antes de você prender a montada.`);jjContra(lt,true)}
+  }else if(id==='costas'){
+    if(chance(jjP(.5,d,sb))){jjSomar(lt,0,4,`Você pegou as costas e encaixou os ganchos (+4)`);lt.pos='costas'}else{lt.relato.push(`${min}' ${op.nome} se virou e escapou das costas.`);jjContra(lt,true)}
+  }else if(id==='joelho'){
+    if(chance(jjP(.6,d,sb))){jjSomar(lt,0,2,`Você colocou o joelho na barriga (+2)`)}else lt.relato.push(`${min}' O joelho na barriga não encaixou.`);
+    jjContra(lt,true);
+  }else if(id==='finalizar'||id==='arriscar'){
+    const pos=o.sub||'fundo',bonus=({montada:.14,costas:.2,lateral:.06,topo:0,fundo:-.04})[pos]||0;
+    const p=jjP(.22+bonus+(id==='arriscar'?.04:0),d,mst+sb);
+    if(chance(p)){lt.fim={venceu:true,tipo:'finalização',golpe:nome};lt.relato.push(`${min}' ${nome}! ${op.nome} bateu: finalização!`);return}
+    lt.vant[0]++;lt.relato.push(`${min}' Você quase finalizou com ${nome}. ${op.nome} saiu no limite e você ganhou uma vantagem.`);
+    if(id==='arriscar'&&chance(.25)){lt.fim={venceu:false,tipo:'finalização',golpe:'Chave de braço (armlock)'};lt.relato.push(`${min}' ${op.nome} aproveitou o risco e finalizou você.`);return}
+    jjContra(lt,true);
+  }
+  // quando o adversário assume a posição de cima, o jogo recomeça de baixo
+  if(lt.pos==='fundo_op')lt.pos='fundo';
+  lt.fase++;
+  if(lt.fase>=4&&!lt.fim)jjFechar(lt);
+}
+function jjFechar(lt){
+  const op=lt.op,d=jjDiff(lt);
+  const [a,b]=lt.pts;let tipo,v;
+  if(a!==b){v=a>b;tipo='pontos'}
+  else if(lt.vant[0]!==lt.vant[1]){v=lt.vant[0]>lt.vant[1];tipo='vantagens'}
+  else if(lt.pen[0]!==lt.pen[1]){v=lt.pen[0]<lt.pen[1];tipo='punições'}
+  else{v=chance(.5+d/150);tipo='decisão da arbitragem'}
+  lt.fim={venceu:v,tipo,golpe:null};
+}
+function jjAuto(lt){
+  const o=jjOpcoes(lt);
+  // o mestre indica a jogada com maior chance e coerente com o placar
+  let melhor=o[0],bp=-1;
+  for(const x of o){
+    let s=({queda:.45,puxar:.7,pegada:.3,passar:.45,raspar:.4,finalizar:.3,defender:.2,controlar:.25,montada:.55,costas:.5,joelho:.45,manter:.3,segurar:.4,arriscar:.35})[x.id]||.3;
+    if(x.g)s+=(jjMastery(x.g)-30)/150;
+    s+=jjStyleBonus(lt,x.c);
+    if(x.id==='finalizar'||x.id==='arriscar')s+=lt.pts[0]<lt.pts[1]?.15:0;
+    if(x.id==='segurar'&&lt.pts[0]<=lt.pts[1])s=-1;
+    if(s>bp){bp=s;melhor=x}
+  }
+  return melhor.id;
+}
+function jjLutar(lt,modo,cb){
+  const fim=()=>{
+    const f=lt.fim,v=f.venceu,t=f.golpe||'';
+    const placar=f.tipo==='finalização'?'finalização':lt.pts[0]+' x '+lt.pts[1]+(lt.vant[0]||lt.vant[1]?` (vantagens ${lt.vant[0]} x ${lt.vant[1]})`:'');
+    const res={venceu:v,tipo:f.tipo,golpe:t,placar};
+    const resumo=(v?`Vitória sobre ${lt.op.nome} (${lt.op.equipe}) por ${f.tipo}${t?' com '+t:''}.`:`Derrota para ${lt.op.nome} (${lt.op.equipe}) por ${f.tipo}${t?' com '+t:''}.`);
+    ask('🥋 '+lt.rodada+': '+(v?'vitória':'derrota'),resumo+'\n\n'+lt.relato.join('\n'),[['Continuar',()=>{cb(res);return ''}]]);
+  };
+  const passo=()=>{
+    if(lt.fim)return fim();
+    if(modo==='auto'){
+      while(!lt.fim&&lt.fase<4)jjFase(lt,jjAuto(lt));
+      return fim();
+    }
+    const o=jjOpcoes(lt);
+    const pos={pe:'Em pé',topo:'Você por cima, dentro da guarda dele',fundo:'Você por baixo, na guarda',lateral:'Você na posição lateral (cem quilos)',montada:'Você montado',costas:'Você nas costas dele'}[lt.pos]||'';
+    ask('🥋 '+lt.rodada+' contra '+lt.op.nome,`${lt.op.equipe} · ${lt.op.estilo}. Placar ${lt.pts[0]} x ${lt.pts[1]}. ${pos}. Minuto ${jjMin(lt)} de ${lt.tempo}.${lt.relato.length?'\nÚltima jogada: '+lt.relato[lt.relato.length-1]:''}`,[
+      ...o.map(x=>[x.n,()=>{jjFase(lt,x.id);passo();return ''}])
+    ]);
+  };
+  if(modo!=='auto'&&!lt.relato.length)lt.relato.push(`0' ${lt.op.nome} cumprimenta você e a luta começa.`);
+  passo();
+}
+// ---------- patrocínio, ensino e academia própria ----------
+function jjOfertaPatro(){
+  const j=P.jj;
+  if(j.patro.length>=2||j.fama<12||P.age<14)return;
+  const livres=JJ_MARCAS_PATRO.filter(x=>!j.patro.some(p=>p.marca===x[0]));if(!livres.length)return;
+  const [m,cat]=pick(livres);
+  const valor=Math.round((j.fama*180+j.medalhas.ouro*900)/100)*100+1200;
+  dlg('🤝 Proposta de patrocínio',`A ${m} (${cat.toLowerCase()}) quer patrocinar você por 2 anos. Eles pagam ${R$(valor)} por ano e mandam o material. Em troca, você usa a marca nos campeonatos e nas redes sociais.`,[
+    ['Fechar o patrocínio',()=>{j.patro.push({marca:m,valor,fim:year()+2});jjReg('Patrocínio',m+' · '+R$(valor)+'/ano');j.fama=cl(j.fama+1);return ['Contrato assinado com a '+m+'. Agora você luta com a marca no peito.',G]}],
+    ['Recusar',()=>'']
+  ]);
+}
+function jjAulas(){
+  const j=P.jj,f=jjF();
+  if(j.aulas||JJ_I[f.k]<JJ_I.roxa||P.age<16)return false;
+  const sal=({roxa:1800,marrom:3200,preta:5200})[f.k]+(f.k==='preta'?j.grau*450:0);
+  const titulo=f.k==='preta'?'Professor'+(P.g==='F'?'a':''):'Monitor'+(P.g==='F'?'a':'');
+  ask('👨‍🏫 Dar aulas','Você pode dar aulas na '+jjAcad().n+' como '+titulo.toLowerCase()+'. O salário é de '+R$(sal)+' por mês.',[
+    ['Começar a dar aulas',()=>{if(P.job&&!P.job.jj)return 'Você já tem outro emprego.';assumirCargo({n:titulo+' de jiu-jitsu · '+jjAcad().n,sal,fut:1,conc:1,jj:1,trilha:'esporte',nivel:3});j.aulas=true;jjReg('Aulas','Começou a dar aulas na '+jjAcad().n);j.resp=cl(j.resp+3);return ['Você assumiu as aulas na '+jjAcad().n+'. Ensinar também é aprender.',G]}],
+    ['Agora não',()=>'']
+  ]);
+  return true;
+}
+function jjParaAulas(){const j=P.jj;if(!j.aulas)return false;if(P.job?.jj)sairEmprego('Fim das aulas');j.aulas=false;jjReg('Aulas','Parou de dar aulas');actTec(()=>['Você deixou as aulas.','']);return true}
+function jjAbrir(){
+  const j=P.jj;
+  if(j.minha||jjF().k!=='preta'||!temSaldo(90000))return false;
+  ask('🏫 Abrir a própria academia','Abrir uma academia custa '+R$(90000)+' (aluguel, tatame, reforma e primeiro ano). Você escolhe se abre independente ou afiliada a uma equipe, e a afiliação traz alunos e prestígio, mas cobra uma parte da receita.',[
+    ...[['Independente',0,0],['Gracie Barra (franquia)',.08,6],['Alliance (afiliada)',.05,5],['Checkmat (afiliada)',.05,5],['Atos (afiliada)',.05,5],['Nova União (afiliada)',.04,4]].map(([n,tx,pr])=>[n+(tx?' · '+Math.round(tx*100)+'% da receita':''),()=>{
+      M(-90000,'Abertura da academia');
+      j.minha={nome:'Academia '+pick(['Raiz','Tatame de Ouro','Pé de Guarda','Oss','Arte Suave','Kimono Azul'])+' de Jiu-Jitsu',afil:n,taxa:tx,prest:pr,alunos:rnd(25,45),mens:Math.round(rnd(160,260)/10)*10,ini:year()};
+      jjReg('Academia','Abriu a '+j.minha.nome+(tx?' ('+n+')':''));
+      P.jj.fama=cl(P.jj.fama+3);S('fel',8);
+      return ['Você inaugurou a '+j.minha.nome+'. No primeiro dia, '+j.minha.alunos+' alunos já estavam matriculados.',G];
+    }]),
+    ['Deixar para depois',()=>'']
+  ]);
+  return true;
+}
+function jjPedirFaixa(){
+  const j=P.jj,r=jjPode();
+  if(r.ok){
+    if(chance(.75+((j.resp-50)/300))){return jjPromover(true)}
+    j.resp=cl(j.resp-2);actTec(()=>['O mestre disse que está de olho e que vai decidir na hora certa. Esperar também faz parte.','']);return true;
+  }
+  j.resp=cl(j.resp-12);
+  actTec(()=>[`${jjMestre()} fechou a cara. No jiu-jitsu, pedir faixa é falta de respeito: quem merece, recebe. ${r.motivo}.`,B]);
+  return true;
+}
+function jjPausar(){
+  const j=P.jj;
+  if(j.aulas&&P.job?.jj)sairEmprego('Pausa no jiu-jitsu');j.aulas=false;
+  j.parou=!j.parou;
+  actTec(()=>[j.parou?'Você pausou os treinos. O tatame vai ficar com saudade.':'Você voltou a treinar.','']);
+  return true;
+}
+// ---------- virada de ano ----------
+function anoJJ(){
+  const j=P.jj;if(!j)return;
+  j.anos++;j.usos={};
+  if(j.parou){j.tec=cl(j.tec-1.5);j.cond=cl(j.cond-2);j.pausas++;if(j.pausas>=4){jjReg('Abandono','Parou de treinar');}return}
+  j.anosFaixa++;j.anosGrau++;
+  const a=jjAcad(),R=JJ_RITMOS[j.ritmo];
+  // mensalidade
+  const mens=jjCusto(a)*R.custo;
+  if(mens>0){if(temSaldo(mens))M(-Math.round(mens),'Mensalidade: '+a.n);else{j.parou=true;log('Sem dinheiro para a mensalidade, você pausou os treinos.',B);return}}
+  // evolução
+  j.tec=cl(j.tec+jjGanhoAnual());
+  j.cond=cl(j.cond+(P.age<35?R.tec/6:-1.2)+(P.age>=45?-1:0));
+  j.nogi=cl(j.nogi-.5);
+  if(P.combate)P.combate.treino=cl((P.combate.treino||0)+R.tec/3);
+  S('sau',R.sau);P.condicionamento=cl(Math.round((P.condicionamento??50)*.8+j.cond*.2));
+  j.resp=cl(j.resp+(R.tec>=7?1:-1));
+  // retenção de golpes: o que ficou parado enferruja
+  for(const k of Object.keys(j.golpes))j.golpes[k]=cl(j.golpes[k]+(j.golpes[k]<60?2:-1));
+  // estilo: vem dos golpes que você mais domina
+  const soma={queda:0,guarda:0,passagem:0,finalizacao:0};
+  for(const [k,v] of Object.entries(j.golpes)){const g=JJ_G[k];if(!g)continue;const c=g.c==='raspagem'?'guarda':g.c;soma[c]+=v}
+  const topo=Object.entries(soma).sort((x,y)=>y[1]-x[1])[0];
+  if(topo&&topo[1]>=40)j.estilo={queda:'lutador de pé',guarda:'guardeiro',passagem:'passador',finalizacao:'finalizador'}[topo[0]];
+  // lesão
+  if(j.lesao){j.lesao.anos--;if(j.lesao.anos<=0)j.lesao=null;else if(P.cls>=2&&temSaldo(3000)){M(-3000,'Fisioterapia');j.lesao.anos--;if(j.lesao.anos<=0)j.lesao=null}}
+  else if(chance(R.risco*(P.age>=35?1.3:1)))jjLesionar('no treino');
+  // conversão de faixas infantis aos 16 anos
+  if(P.age>=16&&JJ_KIDS.includes(jjF().k)&&jjF().k!=='branca'){
+    const verde=jjF().k.startsWith('verde');
+    if(verde){j.fi=JJ_I.azul;j.anosFaixa=0;jjReg('Graduação','Passou da faixa verde para a faixa azul, aos 16 anos');log('Aos 16 anos, você passou das faixas infantis para a faixa azul.',G)}
+    else{j.fi=0;j.anosFaixa=1;j.grau=2;jjReg('Transição','Passou para as categorias adultas na faixa branca, com dois graus');log('Aos 16 anos, as faixas infantis acabam. Você recomeça na faixa branca, com dois graus de experiência.','')}
+  }
+  // graus da faixa colorida (até 4)
+  if(!JJ_KIDS.includes(jjF().k)||jjF().k==='branca'){
+    if(jjF().k!=='preta'&&P.age>=16&&j.grau<4&&R.tec>=4&&chance(.7)){j.grau++;log('Você ganhou um grau na sua faixa: '+jjFaixaNome()+'.','')}
+  }
+  // graduação no fim do ano
+  const r=jjPode();
+  if(r.ok){
+    const p=cl(.5+(j.tec-r.n.tec)/60+(j.resp-50)/200+(j.medalhas.ouro+j.medalhas.prata)*.02-a.rig*.25+(a.tipo==='projeto'?.1:0),.25,.92);
+    if(chance(p))jjPromover(true);
+    else log(`${jjMestre()} achou que ainda não era a hora da próxima faixa.`,'');
+  }
+  // patrocínio e ensino
+  for(const p of j.patro.splice(0)){if(year()<p.fim){j.patro.push(p);M(p.valor,'Patrocínio: '+p.marca)}else log('O patrocínio da '+p.marca+' terminou.','')}
+  if(j.minha){
+    const m=j.minha,fat=m.alunos*m.mens*12*(1-m.taxa)*.55;
+    m.alunos=cl(Math.round(m.alunos+rnd(-4,8)+(j.fama-30)/10+m.prest),12,300);
+    M(Math.round(fat),'Resultado da academia '+m.nome);
+    j.alunos=Math.max(j.alunos,m.alunos);
+    if(chance(.08)){const p=rnd(5000,25000);M(-p,'Reforma e manutenção da academia');log('A academia precisou de uma reforma inesperada: '+R$(p)+'.',B)}
+  }
+  if(P.age>=38&&j.cond>40)j.cond=cl(j.cond-1);
+  if(!j.patro.length||chance(.35))jjOfertaPatro();
+  // convite para a equipe de competição
+  if(!j.conv&&j.convite){j.conv=true}
+  if(P.age>=14&&jjF().k==='branca'&&j.anosFaixa===0&&j.anos>=1&&P.age<16)log('Você segue treinando: o kimono já virou parte do seu armário.','');
+  // bolsa de atleta
+  if(!j.bolsa&&P.age<18&&(j.medalhas.ouro>=2||j.tec>=45)&&chance(.4)){
+    const alvo=pick(JJ_ACADEMIAS.filter(x=>x.tipo==='rede'&&x.id!==j.acad));
+    j.bolsa=alvo.id;
+    log('A '+alvo.n+' ofereceu uma bolsa de atleta para você treinar lá. Dá para trocar de equipe pela aba de Jiu-Jitsu.','');
+  }
+  j.fama=cl(j.fama-.8);
+}
+// ---------- tela ----------
+function jjFaixaHtml(){
+  const j=P.jj,f=jjF();
+  let fundo;
+  if(f.k==='preta'&&j.grau>=7)fundo=j.grau===9?'#b91c1c':'linear-gradient(90deg,'+(j.grau===7?'#b91c1c 0 12%,#111827 12% 24%,#b91c1c 24% 36%,#111827 36% 48%,#b91c1c 48% 60%,#111827 60% 100%':'#b91c1c 0 12%,#f8fafc 12% 24%,#b91c1c 24% 36%,#f8fafc 36% 48%,#b91c1c 48% 60%,#111827 60% 100%')+')';
+  else if(f.c.length===2)fundo=`linear-gradient(180deg,${f.c[0]} 0 30%,${f.c[1]} 30% 70%,${f.c[0]} 70% 100%)`;
+  else fundo=f.c[0];
+  const tarja=f.k==='preta'?'#b91c1c':'#111827',gr=f.k==='preta'?j.grau:(!f.kids&&f.k!=='branca'||P.age>=16?j.grau:0);
+  const riscas=Array.from({length:Math.min(gr,f.k==='preta'?6:4)},()=>'<i style="display:block;width:5px;height:100%;background:#f8fafc;margin-right:3px"></i>').join('');
+  return `<div style="display:flex;height:32px;border-radius:6px;overflow:hidden;border:1px solid #0004;margin:10px 0"><div style="flex:1;background:${fundo}"></div><div style="width:84px;background:${tarja};display:flex;align-items:stretch;justify-content:center;padding:4px 0">${riscas}</div><div style="width:60px;background:${fundo}"></div></div>`;
+}
+function jjEntrada(){
+  let h='<p class="relmuted">O jiu-jitsu brasileiro se aprende no tatame, desde cedo: aulas, graduação de faixas, campeonatos e muita disciplina. A história começou com Mitsuyo Maeda, que ensinou Carlos Gracie em Belém em 1917.</p>';
+  if(P.age<4)return h+'<p class="relmuted">As aulas começam a partir dos 4 anos.</p>';
+  h+='<h5>🏫 Onde treinar</h5>';
+  for(const a of JJ_ACADEMIAS){
+    const bl=jjBloqueioAcad(a,false);
+    h+=uiBtn('jj:comecar:'+a.id,a.n,a.d+' · '+(a.mens?R$(a.mens)+'/mês':'gratuito')+' · '+a.sede,bl);
+  }
+  return h;
+}
+function renderJJ(){
+  const j=P.jj;
+  if(!j)return jjEntrada();
+  const f=jjF(),a=jjAcad(),nx=jjProxima(),pode=jjPode();
+  let h=`<div class="pol-hero" style="--pc:#1e3a8a"><div class="pol-ico">🥋</div><div><b>${esc(jjFaixaNome())}</b><small>${esc(a.n)} · ${esc(j.mestre)}${j.parou?' · treinos pausados':''}</small></div></div>`;
+  h+=jjFaixaHtml();
+  h+=`<div class="pol-meters">${uiBarra('Técnica',Math.round(j.tec),'linear-gradient(90deg,#818cf8,#4f46e5)','🧠')}${uiBarra('Condicionamento',Math.round(j.cond),'linear-gradient(90deg,#34d399,#059669)','💪')}${uiBarra('Sem kimono',Math.round(j.nogi),'linear-gradient(90deg,#f59e0b,#ea580c)','🤼')}${uiBarra('Respeito do mestre',Math.round(j.resp),'linear-gradient(90deg,#38bdf8,#0369a1)','🙇')}${uiBarra('Fama',Math.round(j.fama),'linear-gradient(90deg,#f472b6,#be185d)','⭐')}</div>`;
+  const top=Object.entries(j.golpes).sort((x,y)=>y[1]-x[1]).slice(0,6).map(([k,v])=>JJ_G[k].n+' ('+Math.round(v)+'%)').join(', ');
+  h+=uiFatos([
+    ['Faixa e grau',jjFaixaNome()],['Tempo na faixa',(f.k==='preta'?j.anosGrau:j.anosFaixa)+' ano(s)'],
+    ['Próxima graduação',nx?nx.n.replace(/^Faixa /,'faixa ').replace(/^faixa preta/,'faixa preta')+(pode.ok?' · pronto para receber':' · '+pode.motivo):'Topo da graduação'],
+    ['Divisão e peso',jjDivisao()+' · '+jjCatPeso()],['Equipe',a.n+' ('+a.sede+')'],['Linhagem',(a.linha||'Mitsuyo Maeda → Carlos Gracie → '+j.mestre)+' → '+P.nome.split(' ')[0]],
+    ['Ritmo de treino',JJ_RITMOS[j.ritmo].n+' · '+JJ_RITMOS[j.ritmo].d],['Estilo',j.estilo?j.estilo.charAt(0).toUpperCase()+j.estilo.slice(1):'Ainda indefinido (domine mais golpes)'],
+    ['Medalhas',`${j.medalhas.ouro} ouro · ${j.medalhas.prata} prata · ${j.medalhas.bronze} bronze`],['Lutas',`${j.lutas.v} vitórias · ${j.lutas.d} derrotas · ${j.lutas.f} finalizações`],['Pontos de ranking',String(Math.round(j.rank))],
+    ['Golpes que você domina',top||'Nenhum ainda'],['Patrocínios',j.patro.length?j.patro.map(p=>p.marca+' ('+R$(p.valor)+'/ano)').join(', '):'Nenhum'],...(j.lesao?[['Lesão',j.lesao.nome+' · '+j.lesao.anos+' ano(s)']]:[]),...(j.orelha?[['Marca de guerra','Orelha de couve-flor']]:[]),
+    ...(j.minha?[['Academia própria',`${j.minha.nome} · ${j.minha.alunos} alunos · ${R$(j.minha.mens)}/mês`]]:[]),...(j.titulos.length?[['Títulos',String(j.titulos.length)]]:[])
+  ]);
+  h+='<h5>🥋 Treino</h5>';
+  h+=uiBtn('jj:treinar','Treino extra no tatame','Técnica e condicionamento · '+jjUsos('treino')+'/'+JJ_MAX_TREINO+' no ano',j.parou?'Treinos pausados':jjUsos('treino')>=JJ_MAX_TREINO?'Limite do ano':'');
+  h+=uiBtn('jj:aprender','Aprender ou aperfeiçoar um golpe','Quedas, guardas, raspagens, passagens e finalizações · '+jjUsos('aprender')+'/'+JJ_MAX_APRENDER,j.parou?'Treinos pausados':jjUsos('aprender')>=JJ_MAX_APRENDER?'Limite do ano':'');
+  h+=uiBtn('jj:nogi','Treino sem kimono (no-gi)','Prepara para os campeonatos sem kimono · '+jjUsos('nogi')+'/'+JJ_MAX_NOGI,j.parou?'Treinos pausados':jjUsos('nogi')>=JJ_MAX_NOGI?'Limite do ano':'');
+  h+=uiBtn('jj:seminario','Seminário com faixa-preta convidado','Detalhes que não estão nos vídeos · '+R$(400),P.age<14?'A partir dos 14 anos':jjUsos('seminario')>=JJ_MAX_SEMINARIO?'Um por ano':!temSaldo(400)?'Saldo insuficiente':'');
+  h+=uiBtn('jj:ritmo','Mudar o ritmo de treino','Atual: '+JJ_RITMOS[j.ritmo].n,'');
+  h+=uiBtn('jj:pausar',j.parou?'Voltar a treinar':'Pausar os treinos','',(P.age<4)?'':'');
+  h+='<h5>🎓 Graduação</h5>';
+  h+=uiBtn('jj:pedir','Pedir a graduação ao mestre','No jiu-jitsu, quem pede sem estar pronto perde o respeito do mestre',nx?'':'Você já está no topo');
+  h+='<h5>🏫 Equipe</h5>';
+  h+=uiBtn('jj:camp','Camp de treinos numa grande equipe','Gracie Barra, Alliance, Checkmat, Atos, Nova União e outras · '+(P.age>=18?R$(9000):'pago pela família ou pela equipe'),j.camp===year()?'Um por ano':P.age<14?'A partir dos 14 anos':P.age>=18&&!temSaldo(9000)?'Saldo insuficiente':'');
+  for(const x of JJ_ACADEMIAS){if(x.id===j.acad)continue;const bl=jjBloqueioAcad(x,true);if(bl&&(bl.startsWith('A partir')||bl.startsWith('Para famílias')))continue;h+=uiBtn('jj:trocar:'+x.id,'Treinar na '+x.n,x.d+' · '+(x.mens?R$(x.mens)+'/mês':'gratuito'),bl)}
+  h+='<h5>🏆 Campeonatos</h5>';
+  const ncomp=Object.values(j.compAno).filter(v=>v===year()).length;
+  h+=`<p class="relmuted">${JJ_MAX_COMP-ncomp} inscrição(ões) restante(s) neste ano. A categoria é definida por idade, peso e faixa, como na IBJJF.</p>`;
+  for(const ev of JJ_EVENTOS){
+    if(P.age<ev.idade[0]-2&&ev.t<=2)continue;
+    const bl=jjBloqueioComp(ev);
+    if(bl.startsWith('Só até')||(bl.startsWith('A partir dos')&&ev.idade[0]>P.age+6))continue;
+    h+=uiBtn('jj:comp:'+ev.id,ev.n,`${ev.mes} · ${ev.nogi?'sem kimono':'com kimono'} · ${ev.taxa+ev.viagem?R$(ev.taxa+ev.viagem):'grátis'}${ev.premio[0]?' · premiação '+R$(ev.premio[0]):''}`,bl);
+  }
+  h+='<h5>👨‍🏫 Ensino e negócios</h5>';
+  h+=j.aulas?uiBtn('jj:parar','Parar de dar aulas','Você deixa o cargo na academia',''):uiBtn('jj:aulas','Dar aulas na academia','Faixa roxa: monitor · marrom ou preta: professor',JJ_I[f.k]<JJ_I.roxa?'A partir da faixa roxa':P.job&&!P.job.jj?'Você já tem outro emprego':'');
+  h+=uiBtn('jj:abrir',j.minha?'A sua academia: '+j.minha.nome:'Abrir a própria academia','Só para faixa preta · '+R$(90000),j.minha?'Já aberta':f.k!=='preta'?'Só para faixa preta':!temSaldo(90000)?'Saldo insuficiente':'');
+  if(j.titulos.length)h+='<h5>🏆 Títulos</h5>'+uiFatos(j.titulos.slice(-8).reverse().map(t=>[t.ano+' · '+t.ev,t.cat]));
+  if(j.hist.length)h+='<h5>📜 Histórico</h5>'+uiFatos(j.hist.slice(-12).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
+  return h;
+}
+function executarJJ(k){
+  const [,a,arg]=k.split(':'),j=P.jj;
+  if(!P.vivo||estaPreso()||emCativeiro())return false;
+  if(a==='comecar')return jjComecar(arg);
+  if(!j)return false;
+  switch(a){
+    case'treinar':{const r=jjTreinar();if(!r)return false;actTec(()=>r);return true}
+    case'nogi':{const r=jjNogi();if(!r)return false;actTec(()=>r);return true}
+    case'seminario':{const r=jjSeminario();if(!r)return false;actTec(()=>r);return true}
+    case'aprender':return jjAprender();
+    case'ritmo':return jjRitmo();
+    case'pausar':return jjPausar();
+    case'pedir':return jjPedirFaixa();
+    case'trocar':return jjTrocar(arg);
+    case'camp':return jjCamp();
+    case'comp':return jjCompetir(arg);
+    case'aulas':return jjAulas();
+    case'parar':return jjParaAulas();
+    case'abrir':return jjAbrir();
+  }
+  return false;
 }
 
 // ---------- vida do crime (ficção com facções reais do Brasil; as regras são simplificadas e não descrevem a rotina de nenhuma organização) ----------
@@ -12256,7 +13583,7 @@ function ageUp(){
   anoJustica();
   anoPolitica(anterior);
   anoCrime();
-  anoFarda();
+  anoFarda();anoAtor();anoJJ();
   anoFutebol();anoGuerra();anoDitadura();anoTerror();if(!P.vivo)return;
   anoArmas();
   anoDoencas();if(!P.vivo)return;
@@ -12664,7 +13991,7 @@ function CARR(){
   if(P.fac)add('Estudos','tr','Trancar a faculdade','Você para de estudar',true,()=>{const c=P.fac.c;registrarEducacao(c,'Trancamento');P.fac=null;S('fel',-4);return[`Você trancou ${c}.`,B]});
   add('Trabalho','emp','Procurar emprego','Ver vagas sem gastar pontos',a>=16&&!P.apos&&!P.job?.pol&&!P.job?.farda&&!P.job?.fut,()=>{vagas();return''});
   if(P.job?.pol)add('Trabalho','polinfo','Você tem um cargo político','Gerencie o mandato na sub-aba Política, aqui em Carreira',false,()=>'');
-  if(P.job?.fut)add('Trabalho','futinfo','Você é jogador'+(P.g==='F'?'a':'')+' de futebol','Gerencie a carreira na sub-aba Futebol, aqui em Carreira',false,()=>'');
+  if(P.job?.fut){const jb=P.job;add('Trabalho','futinfo',jb.ator?'Você é '+(P.g==='F'?'atriz':'ator')+' contratad'+o_a():jb.jj?'Você dá aulas de jiu-jitsu':jb.tec?'Você é treinador'+(P.g==='F'?'a':'')+' de futebol':jb.com?'Você é comentarista esportivo':'Você é jogador'+(P.g==='F'?'a':'')+' de futebol',jb.ator?'Gerencie a carreira na sub-aba Ator, aqui em Carreira':jb.jj?'Gerencie na sub-aba Jiu-Jitsu, aqui em Carreira':'Gerencie a carreira na sub-aba correspondente, aqui em Carreira',false,()=>'')}
   if(P.job?.farda)add('Trabalho','fardainfo','Você está na '+corpAtual().n,'Gerencie a carreira na sub-aba Militar, aqui em Carreira',false,()=>'');
   if(P.job&&!P.job.pol&&!P.job.farda&&!P.job.fut){
     add('Trabalho','desempenho','Dedicar-se ao trabalho','Desempenho +10 · habilidade +3',true,()=>{P.desempenho=cl(P.desempenho+10);habilidade(P.job.trilha,3);S('fel',-2);return'Entregou tudo no prazo. O chefe chamou de senso de dono.'});
@@ -13234,9 +14561,11 @@ function renderSheet(reset=false){
     if(estaPreso())h+=facts([[P.prisao.internado?'Medida restante':'Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
     list(ACTS());
   }
-  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}</div>`;
+  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}${P.age>=6||P.ator?`<button data-k="carr:ator" aria-pressed="${carreiraAba==='ator'}">🎭 Ator</button>`:''}${P.age>=4||P.jj?`<button data-k="carr:jj" aria-pressed="${carreiraAba==='jj'}">🥋 Jiu-Jitsu</button>`:''}</div>`;
   if(sheet==='c'&&carreiraAba==='tec')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para dirigir um clube.</p>':renderTec();
   if(sheet==='c'&&carreiraAba==='com')h+=estaPreso()?'<p class="relmuted">Na prisão não há microfone.</p>':renderCom();
+  if(sheet==='c'&&carreiraAba==='ator')h+=estaPreso()?'<p class="relmuted">Na prisão não há palco nem câmeras.</p>':renderAtor();
+  if(sheet==='c'&&carreiraAba==='jj')h+=estaPreso()?'<p class="relmuted">Na prisão não há tatame para o seu treino.</p>':renderJJ();
   if(sheet==='c'&&carreiraAba==='fut')h+=estaPreso()?'<p class="relmuted">Na prisão não há futebol profissional.</p>':renderFut();
   if(sheet==='c'&&carreiraAba==='mil')h+=estaPreso()?'<p class="relmuted">Na prisão não há carreira fardada. Quem foi condenado é reprovado na investigação social dos concursos.</p>':renderFarda();
   if(sheet==='c'&&carreiraAba==='crime')h+=estaPreso()?'<p class="relmuted">Na prisão, a vida no crime continua pelas ações da facção em Atividades.</p>':renderCrime();
@@ -13270,7 +14599,7 @@ function renderSheet(reset=false){
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
-  if(k.startsWith('carr:')){const a=k.slice(5);carreiraAba=['pol','crime','mil','fut','tec','com'].includes(a)?a:'trab';renderSheet(true);return true}
+  if(k.startsWith('carr:')){const a=k.slice(5);carreiraAba=['pol','crime','mil','fut','tec','com','ator','jj'].includes(a)?a:'trab';renderSheet(true);return true}
   if(emCativeiro()&&k.startsWith('cat:'))return executarCativeiro(k);
   if(emCativeiro()&&!['agenda','dia','rel-voltar'].includes(k))return false;
   if(estaPreso()&&!k.startsWith('prisao:')&&!['agenda','dia','rel-voltar'].includes(k))return false;
@@ -13284,6 +14613,8 @@ function executarAcao(k){
   if(k.startsWith('fut:'))return executarFut(k);
   if(k.startsWith('tec:'))return executarTec(k);
   if(k.startsWith('com:'))return executarCom(k);
+  if(k.startsWith('ator:'))return executarAtor(k);
+  if(k.startsWith('jj:'))return executarJJ(k);
   if(k.startsWith('int:'))return executarIntimo(k);
   if(k.startsWith('idn:'))return executarIdentidade(k);
   if(k.startsWith('rel-aba:')){relAba=k.endsWith(':int')?'int':'pes';renderSheet(true);return true}
