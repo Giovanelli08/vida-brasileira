@@ -4,6 +4,11 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.38.4 — Nota e evolução no futebol
+
+- **Nota média da temporada:** agora conta gols e assistências de todos os jogos (inclusive os que você joga lance a lance) e mistura com a nota real dessas partidas. Antes, 10 gols em 7 jogos podiam render nota 5,7 só porque o nível do jogador era menor que o do time, e a diferença pesava demais (agora o peso é menor).
+- **Nível de jogo não trava mais no teto:** o treino extra pode superar a projeção de talento (mais fácil para quem é jovem), e uma boa temporada (nota 6,8 ou mais em 8 jogos ou mais) eleva o potencial até os 29 anos. Antes, quem chegava ao potencial ficava parado para sempre.
+
 ## Versão 0.38.3 — Mais tempo com o(a) parceiro(a)
 
 - O limite de interações por ano com o(a) namorado(a)/cônjuge subiu para **10** no total (os limites por tipo de interação também valem até 10). Para as demais pessoas continua 6, e 3 para a família.
