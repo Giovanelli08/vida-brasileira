@@ -4,6 +4,15 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.36 — Personagens redesenhados
+
+- **Retrato novo e mais detalhado**: formato do rosto (oval, redondo, quadrado, alongado), nariz (fino, médio, largo), cor dos olhos, pescoço e ombros com sombra, e roupas desenhadas de verdade.
+- **28 cabelos** separados por gênero na criação (masculinos: degradê, topete, undercut, social com risca, crespo curto, entradas, surfista...; femininos: ondulado, chanel, pixie, rabo alto, coque baixo, maria-chiquinha, cachos longos, longo de lado...; unissex: black power, cacheado, tranças, dreads, nós bantu). Mais 12 cores de cabelo.
+- **10 barbas e bigodes**: barba por fazer, bigode de guidão, âncora, costeletas, barba longa e as antigas.
+- **12 roupas** (camiseta, gola V, regata, moletom, polo, social, xadrez, jaqueta jeans, vestido, camisa da Seleção, terno, jaleco), 12 cores, **8 chapéus** (boné, gorro, bandana, turbante, laço, palha, sertanejo) e **16 acessórios** (três tipos de óculos, argola, pérola, piercings, batom, maquiagem, cicatriz, pintinha, colar, corrente, fone...).
+- **Loja de roupas** no menu Atividades (R$ 150) para trocar roupa, cor, chapéu e acessórios ao longo da vida. O salão e a barbearia passaram a oferecer só os cortes do seu gênero.
+- As pessoas ao redor também ganham rosto, roupa e acessórios variados. Saves antigos continuam funcionando.
+
 ## Versão 0.35.3 — Menos interações por pessoa
 
 - **Tetos mais apertados por tipo** (conviver, conversar e encontro 3 por ano; elogio e presente 2; desculpas e discussão 1; intimidade 3 a 4) e um **total por pessoa**: no máximo 6 interações por ano com cada amigo, colega ou parceiro e **3 com cada familiar**. Dá para evoluir uma relação, mas não maximizar em um ano.

@@ -27,7 +27,7 @@ function jogo(saved) {
     setItem: (_, value) => { saved = value; }
   };
   const setup = script.replace('\nbuildStart();', '').replace(/\nhot\?\.ready\?[^\n]*\n}/, `
-    globalThis.api={decidirPedido,chancePedido,capacidadeFamiliar,pedirDinheiro,act,gastarTempo,confirmarAno,boot,migrate,novoTempo,bloqueioTempo,Q,
+    globalThis.api={avatar,npcLook,HAIR,hairPara,ROUPAS,CHAPEUS,ACESSORIOS,BEARD,decidirPedido,chancePedido,capacidadeFamiliar,pedirDinheiro,act,gastarTempo,confirmarAno,boot,migrate,novoTempo,bloqueioTempo,Q,
       personagem:()=>P, carregar:p=>{P=migrate(p)}, salvar:()=>save(), abrirEpisodio,
       executarAcao,executarRelacao,atualizarCaixa,assumirCargo,sairEmprego,remuneracaoCent,
       adquirirBem,venderBem,patrimonio,atualizarBens,criarDivida,M,ganho,ofertaPromocao,
@@ -691,4 +691,22 @@ test('familiares: no máximo 3 interações por ano com cada um', () => {
   assert.equal(ok, 6);
   j.confirmarAno(); j.Q.shift().ch[0][1]();
   assert.equal(j.bloqueioTempo(k('conviver')), '');
+});
+
+test('novo visual: avatar desenha todas as opções e a loja de roupas muda o personagem', () => {
+  const j = jogo(), p = j.personagem();
+  for (const [h] of j.HAIR) for (const g of ['F', 'M']) assert.match(j.avatar({ h, hc: '#222222', sh: '#336699', t: 1, acc: [] }, g, 30, 'Parda', 70), /^<svg/);
+  for (const [b] of j.BEARD) assert.match(j.avatar({ h: 'curto', hc: '#222222', sh: '#336699', b }, 'M', 30, 'Branca', 70), /<\/svg>$/);
+  for (const [c] of j.ROUPAS) for (const [hat] of j.CHAPEUS) assert.ok(j.avatar({ h: 'afro', hc: '#222222', sh: '#336699', c, hat, acc: j.ACESSORIOS.map(a => a[0]) }, 'F', 40, 'Preta', 20).length > 500);
+  assert.ok(j.hairPara('M').every(([, , t]) => t !== 'F') && j.hairPara('F').every(([, , t]) => t !== 'M'));
+  for (let i = 0; i < 30; i++) assert.ok(j.avatar(j.npcLook(i % 2 ? 'F' : 'M'), i % 2 ? 'F' : 'M', 5 + i * 3, 'Parda', 60));
+  p.age = 25; j.atualizarCaixa(500000); p.look = { h: 'curto', hc: '#222222', sh: '#0f8a4f', b: 'nenhuma', t: 1, acc: [] };
+  assert.equal(j.executarAcao('rou'), true);
+  j.responder(1);                       // gola V
+  j.responder(2);                       // cor da roupa
+  j.responder(3);                       // chapéu: bandana
+  for (let g = 0; g < 4; g++) j.responder(1); // primeira opção de cada grupo de acessórios
+  assert.equal(p.look.c, 'gola_v');
+  assert.equal(p.look.hat, 'bandana');
+  assert.ok(p.look.acc.includes('oculos') && p.look.acc.includes('brinco') && p.look.acc.includes('piercing') && p.look.acc.includes('colar'));
 });
