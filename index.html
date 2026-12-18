@@ -176,6 +176,22 @@ button:disabled{opacity:.58}
 .dlg .bd>p{margin:0 0 16px;white-space:pre-line;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
 .ch{display:flex;flex-direction:column;gap:9px}.ch button{text-align:left;min-height:49px;border-radius:11px;background:var(--card);border:1px solid var(--ln);font-size:14px;padding:13px;overflow-wrap:anywhere}
 .ch button:hover:not(:disabled){background:var(--accentBg);border-color:var(--accent)}.ch.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(93px,1fr))}
+.vis{margin:0 0 14px}
+.duelo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;background:var(--soft);border:1px solid var(--ln);border-radius:14px;padding:14px 12px}
+.lutador{position:relative;text-align:center}.lutador .face{display:block;font-size:40px;line-height:1.1}.lutador b{display:block;font-size:12px;margin:4px 0 6px;overflow-wrap:anywhere}
+.hpbar{height:12px;border-radius:99px;background:light-dark(#dbe3ea,#22302b);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
+.hpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .7s ease,background .3s}
+.hpbar i.media{background:linear-gradient(90deg,#facc15,#f59e0b)}.hpbar i.baixa{background:linear-gradient(90deg,#f87171,#dc2626)}
+.lutador small{display:block;margin-top:3px;font-size:11px;color:var(--mu)}.vs{font:800 13px Rubik,system-ui;color:var(--mu)}
+.lutador.golpeado .face{animation:tremer .5s}.dano{position:absolute;top:-6px;right:4px;font:800 17px Rubik,system-ui;color:#dc2626;animation:subir 1.2s forwards}.dano.crit{font-size:23px;color:#b91c1c}
+@keyframes tremer{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-6deg)}40%{transform:translateX(7px) rotate(6deg)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@keyframes subir{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+.narra{list-style:none;margin:10px 0 0;padding:0;font-size:13px;line-height:1.5}.narra li{padding:3px 0;border-bottom:1px dashed var(--ln)}.narra li.voce{color:var(--accent)}.narra li.ele{color:#b91c1c}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.chips span{background:var(--soft);border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:650}
+.ch.mapa{display:grid;gap:4px}.ch.mapa button{position:relative;min-height:0;aspect-ratio:1;padding:0;display:grid;place-items:center;font-size:clamp(16px,5vw,24px);text-align:center;border-radius:8px;border:1px solid var(--ln);background:transparent;overflow:hidden}
+.ch.mapa button:disabled{opacity:1;cursor:default}.ch.mapa button:not(:disabled){outline:2px solid var(--accent);outline-offset:-2px;cursor:pointer}
+.ch.mapa button .cel{position:absolute;inset:0;display:grid;place-items:center}.cel.parede{background:#64748b;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 2px,transparent 2px 9px)}.cel.piso{background:light-dark(#f1f5f9,#1e293b)}.cel.saida{background:#bbf7d0}.cel.esconde{background:#fde68a}.cel.item{background:#dbeafe}
+.ch.mapa button.largo{grid-column:1/-1;aspect-ratio:auto;min-height:42px;font-size:14px;text-align:left;display:flex;gap:8px;padding:10px 12px}
 .ch.grid button{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px;font-size:12px;gap:4px}.ch.grid .av{width:63px;height:63px}.ch.grid .sw{width:42px;height:42px;margin:7px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 .rail-card.fame-card[hidden]{display:none}
@@ -635,7 +651,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
   </aside>
 </section>
 
-<div id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt"><header><div class="av" id="mav"></div><span class="who" id="mwho"></span><b class="tag" id="mtag"></b></header><div class="bd"><div class="ttl"><i id="mico" aria-hidden="true"></i><h3 id="mt"></h3></div><p id="mx"></p><div class="ch" id="mc"></div><button type="button" class="surp" id="msurp" hidden><span aria-hidden="true">🎲</span><u>Me surpreenda!</u></button></div></div></div></div>
+<div id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt"><header><div class="av" id="mav"></div><span class="who" id="mwho"></span><b class="tag" id="mtag"></b></header><div class="bd"><div class="ttl"><i id="mico" aria-hidden="true"></i><h3 id="mt"></h3></div><p id="mx"></p><div class="vis" id="mv" hidden></div><div class="ch" id="mc"></div><button type="button" class="surp" id="msurp" hidden><span aria-hidden="true">🎲</span><u>Me surpreenda!</u></button></div></div></div></div>
 
 <script>
 {
@@ -1557,7 +1573,15 @@ function show(w){$('start').hidden=w!=='start';$('game').hidden=w!=='game';scrol
 
 // ---------- modal / fila ----------
 const Q=[];let open=false,emClique=false;
-function ask(t,x,ch,grid){Q.push({t,x,ch,grid});if(!open)next()}
+function ask(t,x,ch,grid,opts){
+  if(!grid&&!opts&&typeof comOpcaoBriga==='function')ch=comOpcaoBriga(t,x,ch);
+  Q.push({t,x,ch,grid,...opts});if(!open)next()
+}
+function animarBarras(box){
+  const barras=box?.querySelectorAll?.('[data-to]')||[];if(!barras.length)return;
+  const ir=()=>barras.forEach(i=>{i.style.width=i.dataset.to+'%'});
+  typeof requestAnimationFrame==='function'?requestAnimationFrame(()=>requestAnimationFrame(ir)):ir();
+}
 function next(){
   if(!Q.length){
     open=false;
@@ -1570,8 +1594,9 @@ function next(){
     return;
   }
   open=true;if(P)render();$('game').inert=true;$('start').inert=true;const q=Q[0];q.x=generoTexto(q.x);const inf=infoEvento(q.t,q.x);$('mt').textContent=inf.titulo;$('mx').textContent=q.x;$('mtag').textContent=inf.tag;$('mico').textContent=inf.ico;$('mwho').textContent=P?.nome?.split(' ')[0]||'';$('modal').dataset.cat=inf.cat;$('mav').innerHTML=P?meAv('#ffe9a8'):'';
-  const mc=$('mc');mc.className='ch'+(q.grid?' grid':'');mc.innerHTML='';
-  q.ch.forEach(([l,fn,dis,ico])=>{l=generoTexto(l);const b=document.createElement('button');if(ico){b.innerHTML=ico;b.append(l)}else b.textContent=l;b.disabled=typeof dis==='function'?!!dis():!!dis;if(!q.grid&&!ico)b.dataset.emo=iconeOpcao(l,inf.cat);
+  const mv=$('mv');mv.innerHTML=q.vis||'';mv.hidden=!q.vis;animarBarras(mv);
+  const mc=$('mc');mc.className='ch'+(q.grid?' grid':'')+(q.mapa?' mapa':'');mc.style.gridTemplateColumns=q.mapa?`repeat(${q.mapa},minmax(0,1fr))`:'';mc.innerHTML='';
+  q.ch.forEach(([l,fn,dis,ico,cls])=>{l=generoTexto(l);const b=document.createElement('button');if(q.mapa&&cls!=='largo'){b.innerHTML=ico||'';b.title=l;b.setAttribute?.('aria-label',l);}else if(ico){b.innerHTML=ico;b.append(l)}else b.textContent=l;if(cls)b.className=cls;b.disabled=typeof dis==='function'?!!dis():!!dis;if(!q.grid&&!q.mapa&&!ico)b.dataset.emo=iconeOpcao(l,inf.cat);
     b.onclick=()=>{if(Q[0]!==q||b.disabled||(typeof dis==='function'&&dis()))return;b.disabled=true;Q.shift();emClique=true;let r;try{r=fn&&fn()}finally{emClique=false}if(r){if(q.t.startsWith('Aos '))log(q.x);const[t,c]=Array.isArray(r)?r:[r];log(t,'r '+(c||''));mostrarResultado(t,c)}next()};mc.append(b)});
   const sp=$('msurp'),livres=q.ch.filter(c=>!(typeof c[2]==='function'?c[2]():c[2])).length;
   sp.hidden=!(!q.grid&&/^Aos \d+/.test(q.t)&&livres>1);
@@ -1626,7 +1651,7 @@ const CAT_EV=[
 function infoEvento(t,x){
   let tag='',titulo=String(t),m;
   if((m=titulo.match(/^Aos (\d+) anos?\s+[—-]\s+(.*)$/))){tag='Aos '+m[1]+(m[1]==='1'?' ano':' anos');titulo=m[2]}
-  else if((m=titulo.match(/^(Prisão|Eleição|Campanha|Guerra|Regime|Atentado)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
+  else if((m=titulo.match(/^(Prisão|Internação|Eleição|Campanha|Guerra|Regime|Atentado)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
   let emoji='';const em=titulo.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200d\p{Extended_Pictographic})*)\s*/u);
   if(em){emoji=em[1];titulo=titulo.slice(em[0].length)}
   const esp={Guerra:['guerra','🪖'],Regime:['politica','👑'],Atentado:['atentado','🕯️']}[tag];
@@ -1640,10 +1665,10 @@ const G='good',B='bad';
 
 // ---------- 0.5: confrontos e vida na prisão (regras ficcionais) ----------
 const MOV_COMBATE=[
-  {nome:'Movimento rápido',acerto:80,min:8,max:14,crit:9},
-  {nome:'Investida',acerto:60,min:14,max:23,crit:14},
-  {nome:'Golpe forte',acerto:38,min:25,max:36,crit:22},
-  {nome:'Ação calculada',acerto:69,min:11,max:19,crit:12}
+  {nome:'Soco rápido',ico:'👊',acerto:80,min:8,max:14,crit:9,efeito:'rapido'},
+  {nome:'Investida',ico:'🏃',acerto:60,min:14,max:23,crit:14,efeito:'quebra'},
+  {nome:'Golpe forte',ico:'💥',acerto:38,min:25,max:36,crit:22,efeito:'forte'},
+  {nome:'Contragolpe',ico:'🎯',acerto:69,min:11,max:19,crit:12,efeito:'contra'}
 ];
 function estaPreso(){return !!(P?.prisao?.restantes>0&&!P.prisao.foragido)}
 function memoriaPenal(tipo,detalhe=''){
@@ -1653,15 +1678,19 @@ function memoriaPenal(tipo,detalhe=''){
 function recolherPrisao(anos,motivo){
   const pr=P.prisao;
   if(P.age<18&&!estaPreso()){
-    // Menor de idade não vai para a prisão: cumpre medida socioeducativa (regra ficcional simplificada).
+    // Menor de idade não vai para a prisão: vai para uma unidade de internação (como a Fundação Casa, a antiga FEBEM), por até 3 anos. Regra ficcional simplificada.
+    anos=cl(Math.round(anos),1,3);
+    Q.length=0;P.episodio=null;
+    pr.restantes=anos;pr.foragido=false;pr.internado=true;pr.internacoes=(pr.internacoes||0)+1;pr.disciplina=55;pr.convivencia=50;
+    if(P.job)sairEmprego('Internação');
     if(P.crime)P.crime.calor=Math.round(P.crime.calor*.4);
-    memoriaPenal('Medida socioeducativa',motivo);S('fel',-10);
-    log('Por ser menor de idade, você não foi para a prisão: cumpriu medida socioeducativa. Motivo: '+motivo+'.',B);
+    memoriaPenal('Internação',motivo);S('fel',-12);
+    log(`Por ser menor de idade, você foi para uma unidade de internação socioeducativa, do tipo da Fundação Casa (a antiga FEBEM). Medida: ${anos} ano(s). Motivo: ${motivo}.`,B);
     return;
   }
-  if(estaPreso()){pr.restantes+=anos;memoriaPenal('Aumento da pena',motivo);return}
+  if(estaPreso()){pr.restantes=pr.internado?Math.min(3,pr.restantes+anos):pr.restantes+anos;memoriaPenal('Aumento da pena',motivo);return}
   Q.length=0;P.episodio=null;
-  pr.restantes+=anos;pr.foragido=false;pr.entradas++;pr.disciplina=55;pr.convivencia=50;
+  pr.restantes+=anos;pr.foragido=false;pr.internado=false;pr.entradas++;pr.disciplina=55;pr.convivencia=50;
   if(P.job)sairEmprego('Prisão');
   perderMandatoPrisao();
   if(P.fac){registrarEducacao(P.fac.c,'Interrupção por prisão');P.fac=null}
@@ -1669,93 +1698,252 @@ function recolherPrisao(anos,motivo){
   log('Você foi preso(a). Pena fictícia: '+pr.restantes+' ano(s). Motivo: '+motivo+'.',B);
 }
 function libertarPrisao(motivo){
-  P.prisao.restantes=0;P.prisao.foragido=false;memoriaPenal('Liberdade',motivo);S('fel',15);
-  log('Você deixou a prisão. '+motivo+'. É hora de reconstruir a vida.',G);
+  const int=P.prisao.internado;
+  P.prisao.restantes=0;P.prisao.foragido=false;P.prisao.internado=false;memoriaPenal('Liberdade',motivo);S('fel',15);
+  log(`Você deixou ${int?'a unidade de internação':'a prisão'}. ${motivo}. É hora de reconstruir a vida.`,G);
 }
-function dialogoPrioritario(t,x,ch){
-  if(open)Q.unshift({t,x,ch});else ask(t,x,ch);
+// Ato infracional de menor de idade: primeira vez, medida em meio aberto; reincidente ou grave, internação.
+function atoInfracional(motivo){
+  const pr=P.prisao,c=P.crime;
+  if(estaPreso())return;
+  const grave=(pr.internacoes||0)>0||(c?.calor||0)>55||(c?.apreensoes||0)>1;
+  if(grave||chance(.35)){recolherPrisao(rnd(1,3),motivo);return}
+  memoriaPenal('Medida socioeducativa',motivo);S('fel',-8);
+  log('Por ser menor de idade, você cumpriu liberdade assistida e prestação de serviços, sem ir para a internação. Motivo: '+motivo+'.',B);
+}
+function eventoInternacao(){
+  const pr=P.prisao,d=v=>{pr.disciplina=cl(pr.disciplina+v)},c=v=>{pr.convivencia=cl(pr.convivencia+v)};
+  const eventos=[
+    ['Aula na unidade','A escola da unidade abriu uma turma de reforço. A professora olha para você e diz que dá para recomeçar.',[
+      ['Participar de verdade',()=>{S('int',5);d(6);return ['Você fez a lição e a professora elogiou na frente de todos.',G]}],
+      ['Ir só para passar o tempo',()=>{S('int',1);return 'O tempo passou, mas nada ficou.'}],
+      ['Matar a aula',()=>{d(-5);return ['Você ganhou uma advertência.',B]}]]],
+    ['Briga no pátio','Um colega da unidade esbarrou em você de propósito e a roda já se formou.',[
+      ['Chamar um agente',()=>{d(5);return 'O agente separou a confusão antes de começar.'}],
+      ['Ignorar e sair andando',()=>{S('fel',1);return 'Você preferiu não dar o gostinho.'}],
+      ['Partir para a briga',()=>iniciarCombate(null,true,true)]]],
+    ['Oficina profissionalizante','A unidade abriu vagas em oficinas de padaria, marcenaria e informática.',[
+      ['Escolher a padaria',()=>{S('int',3);d(6);return ['Você aprendeu a fazer pão e a ter horário.',G]}],
+      ['Escolher informática',()=>{S('int',5);d(4);return ['Você montou seu primeiro computador do zero.',G]}],
+      ['Ficar de fora',()=>'Você preferiu não se inscrever.']]],
+    ['Conversa com a psicóloga','A equipe técnica marcou uma conversa sobre o que você quer para a vida quando sair.',[
+      ['Falar com sinceridade',()=>{S('fel',4);d(5);return ['Ela anotou os seus planos e prometeu defender uma revisão da medida.',G]}],
+      ['Responder só o necessário',()=>'A conversa foi curta.'],
+      ['Não ir',()=>{d(-4);return ['Faltar pesou no relatório.',B]}]]],
+    ['Dia de visita','Chegou o dia de visita e a fila de familiares já está no portão.',[
+      ['Esperar a minha família',()=>{const n=pick([...P.pais,...P.familia].filter(x=>x.vivo)||[]);if(n){efeitoRel(n,'Visita à unidade',8,5,6);return ['Você ouviu notícias de casa e abraçou '+n.n+'.',G]}S('fel',-3);return ['Ninguém veio, mas a equipe conversou com você.',B]}],
+      ['Dizer que não quer visita',()=>{S('fel',-3);return 'Você ficou no dormitório.'}]]]
+  ];
+  const lista=eventos.filter(e=>e[0]!==pr.ultimoEvento);
+  const [titulo,desc,op]=pick(lista.length?lista:eventos);pr.ultimoEvento=titulo;
+  ask('Internação · '+titulo,desc,op);return 1;
+}
+function acoesInternacao(){
+  const pr=P.prisao;
+  const item=(grp,k,t,sub,fn,ok=true)=>({grp,k:'prisao:'+k,t,sub,fn,ok});
+  return [
+    item('Rotina da unidade','estudo','Estudar na sala de aula','Inteligência e disciplina',()=>{S('int',4);pr.disciplina=cl(pr.disciplina+7);return ['Você terminou a lição do dia.',G]}),
+    item('Rotina da unidade','esporte','Jogar bola no pátio','Saúde e convivência',()=>{S('sau',4);pr.convivencia=cl(pr.convivencia+6);P.condicionamento=ganho(P.condicionamento,3);return 'Pelada de pátio: suor, gol e risada.'}),
+    item('Rotina da unidade','oficina','Oficina profissionalizante (minijogo)','Recolha as peças sem o agente pegar você',iniciarTarefa),
+    item('Rotina da unidade','psicologa','Conversar com a psicóloga','Felicidade e disciplina',()=>{S('fel',4);pr.disciplina=cl(pr.disciplina+5);return ['A conversa ajudou a pôr as ideias no lugar.',G]}),
+    item('Convivência','visita','Receber visita','Manter vínculos familiares',contatoPrisao),
+    item('Situação da medida','revisao','Pedir a reavaliação da medida','Exige disciplina 75% · o juiz decide',()=>{
+      if(pr.disciplina<75)return '';
+      if(chance(.5)){pr.restantes--;memoriaPenal('Reavaliação','Medida reduzida em um ano');if(pr.restantes<=0)libertarPrisao('Reavaliação da medida');return ['O juiz reduziu a medida em um ano.',G]}
+      return 'O pedido não foi aceito desta vez.';
+    },pr.disciplina>=75),
+    item('Situação da medida','fuga','Tentar fugir (minijogo)','Mapa do pátio · risco de mais tempo e de se machucar',iniciarFuga)
+  ];
+}
+function dialogoPrioritario(t,x,ch,opts){
+  if(open)Q.unshift({t,x,ch,...opts});else ask(t,x,ch,0,opts);
 }
 function adultoEmConflito(n){
   return P.age>=18&&n?.a>=18&&n.vivo&&n.disponivel&&(n.conflito||n.rel<40);
 }
 function alvoAdulto(n){return P.age>=18&&n?.a>=18&&n.vivo&&n.disponivel}
-function alvoInfantil(n){return P.age>=2&&P.age<18&&n?.a<18&&n.vivo&&n.disponivel}
+// ---------- 0.16: combate por turnos (barras de vida, intenção do adversário, ataque, defesa e fuga) ----------
+function alvoInfantil(n){return P.age>=4&&P.age<18&&n?.a>=4&&n.a<18&&n.vivo&&n.disponivel}
 function alvoCombate(n,grupo){return alvoAdulto(n)||alvoInfantil(n)}
-function statsMov(m){
-  const ajuste=Math.round((P.condicionamento-50)/5+P.combate.treino/5)+(armado()?5:0);
+const irmaoDe=n=>/^Irm/.test(n?.papel||'');
+const MOV_ARMA={nome:'Usar a arma',ico:'🔫',acerto:78,min:30,max:48,crit:26,efeito:'arma'};
+const NOME_LEVE={'Soco rápido':'Empurrão','Investida':'Puxão de cabelo','Golpe forte':'Cabeçada','Contragolpe':'Rasteira'};
+const NOME_TIRO={'Soco rápido':'Disparo rápido','Investida':'Avançar sob cobertura','Golpe forte':'Tiro mirado','Contragolpe':'Revidar'};
+const rotuloMov=(m,f)=>f.leve?(NOME_LEVE[m.nome]||m.nome):f.tiro?(NOME_TIRO[m.nome]||m.nome):m.nome;
+const DICA_INT={ataca:'vem com o punho fechado',forte:'recua o corpo para soltar um golpe pesado',defende:'fecha a guarda e espera você se mexer'};
+const DICA_TIRO={ataca:'aparece de trás do muro e atira',forte:'se prepara para uma rajada longa',defende:'se abriga e espera'};
+const DICA_LEVE={ataca:'vem pra cima de punho fechado',forte:'toma distância para uma cabeçada',defende:'cruza os braços e se encolhe'};
+function statsMov(m,f=null){
+  const ajuste=Math.round((P.condicionamento-50)/5+P.combate.treino/5)+(armado()?5:0)+(f?.tiro?Math.round(morro().hab.tiro/6+poderMorro()/3):0);
   return {...m,acerto:cl(m.acerto+ajuste,12,95)};
+}
+function movimentosCombate(f){
+  const L=MOV_COMBATE.map(m=>statsMov(m,f));
+  if(armado()&&!f.leve&&!f.interno&&!f.tiro)L.push(statsMov(MOV_ARMA,f));
+  return L;
 }
 function combateTreino(){
   P.combate.treino=cl(P.combate.treino+4);P.condicionamento=ganho(P.condicionamento,3);
   S('fel',3);return ['Você treinou em uma competição esportiva simulada. Treino: '+P.combate.treino+'%.',G];
 }
-function iniciarCombate(n=null,provocado=false,interno=false){
-  if(!P.vivo||P.age<18||(!interno&&estaPreso())||(interno&&!estaPreso()))return '';
-  if(n&&!alvoAdulto(n))return '';
-  const f={n,nome:n?n.n:'Outro adulto na unidade',interno,provocado,
-    rodada:1,hp:cl(P.s.sau,1,100),inimigo:n?cl(n.saude,1,100):rnd(65,95),
-    dano:0,recebido:0,atacou:false,critico:false,ultimo:'O confronto começou.'};
-  rodadaCombate(f);return '';
+function sortearIntencao(f){
+  const r=random()*100;f.intent=r<45?'ataca':r<70?'forte':'defende';
+  f.dica=chance(.75)?f.intent:pick(['ataca','forte','defende'].filter(x=>x!==f.intent));
+}
+// Adversário genérico, para provocações sem nome (o colega que zoou, o folgado do ônibus).
+function adversarioAnonimo(){
+  const menor=P.age<18;
+  return {n:menor?'O colega que provocou':'O provocador',anon:true,a:menor?Math.max(4,P.age+rnd(-2,2)):rnd(20,45),g:'M',saude:rnd(55,90),vivo:true,disponivel:true,rel:30};
+}
+function iniciarCombate(n=null,provocado=false,interno=false,opts={}){
+  if(!P.vivo||(!interno&&estaPreso())||(interno&&!estaPreso()))return '';
+  if(n&&!n.anon&&!(P.age>=18?alvoAdulto(n):alvoInfantil(n)))return '';
+  if(!n&&P.age<18&&!interno&&!opts.tiro)return '';
+  const leve=P.age<18&&!opts.tiro;
+  const nome=n?n.n:(P.age<18?'Outro adolescente da unidade':'Outro adulto na unidade');
+  const f={n,nome,interno,provocado,leve,naoLetal:leve||irmaoDe(n),tiro:!!opts.tiro,aoFim:opts.aoFim||null,semFinal:!!opts.semFinal,
+    turno:1,max:opts.max||(leve?6:8),hp:cl(P.s.sau,1,100),
+    inimigo:opts.hpInimigo??(n&&!n.anon?cl(n.saude,1,100):rnd(65,95)),
+    forca:opts.forca??(n&&!n.anon?cl(.75+(n.saude||70)/250,.8,1.2):rnd(85,115)/100),armadoEle:!!opts.armadoEle,
+    dano:0,recebido:0,atacou:false,critico:false,usouArma:false,fatal:false,ultimoMov:null,
+    log:[['',opts.abertura||(leve?'A confusão começou. Nada de arma, só empurra-empurra.':'O confronto começou.')]],ult:{eu:0,ele:0,critEu:false,critEle:false}};
+  f.hpAntes={eu:f.hp,ele:f.inimigo};
+  sortearIntencao(f);rodadaCombate(f);return '';
+}
+function visCombate(f){
+  const lado=(nome,face,hp,de,golpe,crit)=>`<div class="lutador${golpe?' golpeado':''}"><span class="face">${face}</span><b>${esc(nome)}</b><div class="hpbar"><i data-to="${hp}" style="width:${de}%" class="${hp<30?'baixa':hp<60?'media':''}"></i></div><small>${hp} / 100</small>${golpe?`<span class="dano${crit?' crit':''}">−${golpe}</span>`:''}</div>`;
+  const rosto=f.tiro?'🥷':f.leve?'🧒':'🧑';
+  return `<div class="duelo">${lado('Você',P.age<18?'🧒':'🧍',f.hp,f.hpAntes.eu,f.ult.eu,f.ult.critEle)}<span class="vs">VS</span>${lado(f.nome,rosto,f.inimigo,f.hpAntes.ele,f.ult.ele,f.ult.critEu)}</div>`+
+    `<ul class="narra">${f.log.slice(-4).map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')}</ul>`;
+}
+function rodadaCombate(f){
+  if(!P.vivo)return;
+  const movs=movimentosCombate(f);
+  const titulo=f.tiro?`Tiroteio · turno ${f.turno}/${f.max}`:f.leve?`Brigar com ${f.nome} · turno ${f.turno}/${f.max}`:`Confronto · turno ${f.turno}/${f.max}`;
+  const dica=(f.tiro?DICA_TIRO:f.leve?DICA_LEVE:DICA_INT)[f.dica];
+  const ajuda=f.turno===1?(f.tiro?'\nDica: proteger-se aguenta a rajada; o disparo rápido corta quem se prepara; avançar fura quem se abriga.':'\nDica: defender-se amortece o golpe pesado; o golpe rápido interrompe quem se prepara; a investida fura a guarda; o contragolpe pune quem ataca.'):'';
+  const ch=[...movs.map(m=>[`${rotuloMov(m,f)} · ${m.acerto}% acerto · ${m.min}–${m.max} dano · ${m.crit}% crítico`,()=>turnoCombate(f,{t:'atq',m}),0,m.ico||'👊']),
+    [f.tiro?'Proteger-se atrás da cobertura':'Defender-se',()=>turnoCombate(f,{t:'def'}),0,'🛡️'],
+    [f.tiro?'Recuar':'Fugir',()=>turnoCombate(f,{t:'fugir'}),0,'🏃']];
+  dialogoPrioritario(titulo,`${f.nome} ${dica}.${ajuda}\nValores e danos são fictícios do jogo.`,ch,{vis:visCombate(f)});
+}
+function danoInimigo(f,mult){
+  const colete=f.tiro&&P.crime?.morro?.armas?.colete>0?.78:1;
+  return Math.max(1,Math.round(rnd(7,14)*f.forca*mult*(f.leve?.55:1)*(f.armadoEle?1.5:1)*colete));
+}
+function turnoCombate(f,a){
+  f.hpAntes={eu:f.hp,ele:f.inimigo};f.ult={eu:0,ele:0,critEu:false,critEle:false};f.log=[];
+  const I=f.intent,E=f.nome;
+  if(a.t==='atq'){
+    const m=a.m;f.atacou=true;f.ultimoMov=m;
+    let mult=1;
+    if(I==='defende')mult=m.efeito==='quebra'?.8:.35;
+    if(m.efeito==='contra')mult*=I==='ataca'?1.6:.7;
+    if(chance(m.acerto/100)){
+      const crit=I!=='defende'&&chance(m.crit/100);
+      const d=Math.max(1,Math.round(rnd(m.min,m.max)*mult*(crit?2.2:1)*(f.leve?.55:1)*(f.tiro?1.3:1)));
+      f.inimigo=Math.max(0,f.inimigo-d);f.dano+=d;f.ult.ele=d;f.ult.critEu=crit;if(crit)f.critico=true;
+      if(m.efeito==='arma')f.usouArma=true;
+      f.log.push(['voce',`${rotuloMov(m,f)}: ${I==='defende'?E+' bloqueou parte do golpe':crit?'acertou em cheio, crítico':'acertou'} (−${d}).`]);
+      if(f.inimigo<=0)return nocauteCombate(f);
+    }else f.log.push(['voce',`${rotuloMov(m,f)}: errou.`]);
+  }else if(a.t==='def'){
+    f.hp=cl(f.hp+3,1,100);f.log.push(['voce',f.tiro?'Você se abrigou atrás da cobertura.':'Você fechou a guarda e recuperou o fôlego.']);
+  }else{
+    const p=cl(.42+((P.condicionamento||50)-50)/150+(I==='defende'?.25:0)-(f.interno?.25:0)-(f.tiro?.1:0),.12,.9);
+    if(chance(p)){f.log.push(['voce',f.tiro?'Você recuou a tempo.':'Você conseguiu se afastar.']);return concluirCombate(f,'Encerrado')}
+    f.log.push(['voce','Não deu para escapar: ele te alcançou.']);
+  }
+  // resposta do adversário
+  let corta=false;
+  if(a.t==='atq'&&a.m.efeito==='rapido'&&I==='forte'&&chance(.6)){f.log.push(['voce','Seu golpe rápido interrompeu o ataque pesado.']);corta=true}
+  if(a.t==='atq'&&a.m.efeito==='contra'&&I==='ataca'&&chance(.7)){f.log.push(['voce','Você se esquivou e o ataque passou direto.']);corta=true}
+  if(!corta){
+    if(I==='defende'){
+      if(a.t==='def'){f.hp=cl(f.hp+3,1,100);f.inimigo=cl(f.inimigo+3);f.log.push(['','Os dois se estudaram e respiraram.'])}
+      else f.log.push(['ele',`${E} ficou na guarda e não atacou.`]);
+    }else{
+      let mult=I==='forte'?1.55:1,p=I==='forte'?.5:.62;
+      if(a.t==='def')mult*=I==='forte'?.5:.3;
+      if(a.t==='fugir')mult*=1.25;
+      if(chance(p)){
+        const crit=chance(.07),d=danoInimigo(f,mult*(crit?2:1));
+        f.hp=Math.max(0,f.hp-d);f.recebido+=d;f.ult.eu=d;f.ult.critEle=crit;
+        f.log.push(['ele',`${E} ${I==='forte'?'acertou o golpe pesado':'acertou você'}${crit?' (crítico)':''}: −${d}.`]);
+      }else f.log.push(['ele',`${E} errou o ataque.`]);
+      if(a.t==='def'&&chance(.3)){const d=Math.round(rnd(5,10)*(f.leve?.55:1));f.inimigo=Math.max(1,f.inimigo-d);f.dano+=d;f.ult.ele+=d;f.atacou=true;f.log.push(['voce',`Você aproveitou a brecha e contra-atacou: −${d}.`])}
+    }
+  }
+  if(f.hp<=0)return concluirCombate(f,'Derrota');
+  if(f.turno>=f.max){f.log.push(['','Vizinhos e colegas separaram a confusão.']);return concluirCombate(f,'Encerrado')}
+  f.turno++;sortearIntencao(f);rodadaCombate(f);return '';
+}
+// O adversário caiu. Quem luta com arma ou acerta um golpe infeliz pode matar sem querer; senão, a decisão é sua.
+function nocauteCombate(f){
+  if(f.naoLetal||f.semFinal||f.aoFim)return concluirCombate(f,'Vitória');
+  if(f.ultimoMov?.efeito==='arma'){f.fatal=chance(.9);return concluirCombate(f,'Vitória')}
+  if(f.ult.critEu&&chance(.3)){f.fatal=true;return concluirCombate(f,'Vitória')}
+  dialogoPrioritario('Ele caiu',`${f.nome} está no chão e já não reage. O que você faz?`,[
+    ['Poupar e se afastar',()=>concluirCombate(f,'Vitória'),0,'🤝'],
+    ['Acabar com ele (decisão gravíssima)',()=>{f.fatal=chance(.9);return concluirCombate(f,'Vitória')},0,'⚠️']
+  ],{vis:visCombate(f)});
+  return '';
+}
+function consequenciasBrigaMenor(f,tipo){
+  if(f.interno)return;
+  if(chance(.3)){S('fel',-4);log('Seus pais ficaram sabendo da confusão e você ficou de castigo.',B)}
+  if(f.atacou&&f.dano>=40&&P.age>=12&&!irmaoDe(f.n)&&chance(.22))atoInfracional('Briga com lesão corporal');
 }
 function concluirCombate(f,tipo){
-  const n=f.n;
+  const n=f.n,real=!!n&&!n.anon;
   P.combate.total++;
   if(tipo==='Vitória')P.combate.vitorias++;
   else if(tipo==='Derrota')P.combate.derrotas++;
   else P.combate.encerrados++;
-  if(f.recebido)S('sau',-Math.max(1,Math.ceil(f.recebido*.4)));
-  if(n&&f.atacou){
-    n.conflito=true;n.saude=cl(n.saude-Math.ceil(f.dano*.45));
-    efeitoRel(n,'Confronto',-24,-23,-5);
+  if(f.recebido)S('sau',-Math.max(1,Math.ceil(f.recebido*(f.leve?.25:.4))));
+  if(real&&f.atacou){
+    n.conflito=true;n.saude=Math.max(5,cl(n.saude-Math.ceil(f.dano*(f.leve?.2:.45))));
+    if(f.leve)efeitoRel(n,'Briga',-10,-8,-2);else efeitoRel(n,'Confronto',-24,-23,-5);
+  }
+  if(f.aoFim){
+    log((f.tiro?'Tiroteio':'Confronto')+': '+tipo.toLowerCase()+'. Dano causado '+f.dano+'; recebido '+f.recebido+'.',tipo==='Vitória'?G:tipo==='Derrota'?B:'');
+    if(P.s.sau<=0){die('ferimentos em um tiroteio');return ''}
+    return f.aoFim(f,tipo);
   }
   // Consequências graves são apenas resultados abstratos da simulação.
-  const fatal=f.atacou&&f.inimigo<=0&&chance((f.critico?.7:.4)+(armado()?.15:0));
+  const fatal=f.fatal&&!f.naoLetal;
   if(fatal){
-    P.combate.fatais++;if(n){n.vivo=false;n.disponivel=false;n.saude=0;n.falecimento=year();registrarRelacao(n,'Falecimento')}
+    P.combate.fatais++;if(real){n.vivo=false;n.disponivel=false;n.saude=0;n.falecimento=year();registrarRelacao(n,'Falecimento')}
     log('O confronto teve um desfecho fatal.',B);
   }
   if(tipo==='Derrota')S('fel',-8);
   else if(tipo==='Encerrado')S('fel',2);
-  if(fatal)recolherPrisao(rnd(6,12),'Desfecho fatal de um confronto');
+  if(fatal){
+    if(f.provocado&&!f.usouArma&&chance(.35)){S('fel',-14);log('A Justiça reconheceu legítima defesa e você respondeu em liberdade. Mesmo assim, o peso fica.',B)}
+    else recolherPrisao(rnd(6,12),'Desfecho fatal de um confronto');
+  }
   else if(f.atacou&&f.interno){
     P.prisao.disciplina=cl(P.prisao.disciplina-18);
     if(chance(.45)){P.prisao.restantes++;memoriaPenal('Aumento da pena','Confronto interno');log('A pena fictícia aumentou em um ano.',B)}
   }
-  else if(f.atacou&&!f.interno&&n)processoAgressao(f);
-  else if(!f.atacou&&f.provocado&&!f.interno)processarAgressor(f);
+  else if(f.atacou&&!f.interno&&real&&!f.leve)processoAgressao(f);
+  else if(!f.atacou&&f.provocado&&!f.interno&&real&&!f.leve)processarAgressor(f);
+  if(f.leve)consequenciasBrigaMenor(f,tipo);
   log('Confronto com '+f.nome+': '+tipo.toLowerCase()+'. Dano simulado causado '+f.dano+'; recebido '+f.recebido+'.',tipo==='Vitória'?G:tipo==='Derrota'?B:'');
+  if(tipo==='Derrota'&&!f.naoLetal&&P.vivo&&chance(.1+(f.armadoEle?.2:0)+(f.recebido>=90?.1:0))){P.flags.causaMorte='ferimentos em um confronto';die(P.flags.causaMorte);return ''}
   if(P.s.sau<=0){die('complicações após um confronto');return ''}
   return '';
 }
-function respostaCombate(f,defesa=false){
-  if(chance(defesa ? .24 : .58)){
-    const crit=chance(.06),d=rnd(8,19)*(crit?2:1);
-    f.hp=Math.max(0,f.hp-d);f.recebido+=d;
-    f.ultimo+=' O adversário reagiu: −'+d+' de energia'+(crit?' (crítico).':'.');
-  }else f.ultimo+=' O adversário não acertou.';
-  if(f.hp<=0)return concluirCombate(f,'Derrota');
-  if(f.rodada>=4)return concluirCombate(f,'Encerrado');
-  f.rodada++;rodadaCombate(f);return '';
-}
-function moverCombate(f,m){
-  f.atacou=true;const acertou=chance(m.acerto/100);
-  f.critico=false;
-  if(acertou){
-    f.critico=chance(m.crit/100);
-    const d=Math.round(rnd(m.min,m.max)*(f.critico?2.4:1));
-    f.inimigo=Math.max(0,f.inimigo-d);f.dano+=d;f.ultimo=m.nome+': '+d+' de dano'+(f.critico?' · CRÍTICO!':'.');
-    if(f.inimigo<=0)return concluirCombate(f,'Vitória');
-  }else f.ultimo=m.nome+': errou.';
-  return respostaCombate(f);
-}
-function rodadaCombate(f){
-  if(!P.vivo)return;
-  dialogoPrioritario('Confronto · rodada '+f.rodada+'/4',
-    f.nome+'\nSua energia: '+f.hp+' / 100   ·   Adversário: '+f.inimigo+' / 100\n'+f.ultimo+
-    '\nAs porcentagens e os danos são valores fictícios do jogo. Críticos podem causar consequências graves.',
-    [...MOV_COMBATE.map(statsMov).map(m=>[m.nome+' · '+m.acerto+'% acerto · '+m.min+'–'+m.max+' dano · '+m.crit+'% crítico',()=>moverCombate(f,m)]),
-      ['Defender-se',()=>{f.ultimo='Você escolheu se proteger.';return respostaCombate(f,true)}],
-      ['Encerrar e se afastar',()=>concluirCombate(f,'Encerrado')]]);
+// Qualquer coisa que irrite libera a briga, como opção a mais na janela.
+const RE_IRRITA=/\bzo(a|o|ar|ando|ou|aram|eira)\b|zoeira|provoc|xing|humilh|ofend|insult|desrespeit|bullying|tir(ou|ar) sarro|deboch|cantada|assedi|furou a fila|ameaç|empurr[oaeu]|encar(ou|ando)|irrit|mexeu com|falou mal|caluni|te chamou de|chamou voc[eê] de/i;
+const RE_JA_BRIGA=/revidar|brigar|briga\b|reagir|bater|enfrentar|confrontar|partir para|agredir|socar|encarar de volta/i;
+function comOpcaoBriga(t,x,ch){
+  if(!P?.vivo||P.age<6||estaPreso()||!Array.isArray(ch)||ch.length>=7)return ch;
+  const txt=String(t)+' '+String(typeof x==='function'?'':x);
+  if(!RE_IRRITA.test(txt)||/morreu|faleceu|enterro|velório|Fim da vida|Confronto|Tiroteio|Brigar/i.test(txt))return ch;
+  if(ch.some(c=>RE_JA_BRIGA.test(String(c[0]))))return ch;
+  const nome=listaRelacoes().map(r=>r.p).find(p=>p?.n&&p.vivo&&p.disponivel&&txt.includes(p.n)&&(P.age>=18?alvoAdulto(p):alvoInfantil(p)));
+  return [...ch,['Partir para a briga',()=>iniciarCombate(nome||adversarioAnonimo(),true),0]];
 }
 function eventoConfronto(){
   if(P.age<18||estaPreso())return false;
@@ -1769,35 +1957,8 @@ function eventoConfronto(){
     ['Reagir fisicamente',()=>iniciarCombate(n,true)]
   ]);return true;
 }
-// Briga de criança e adolescente: leve, sem processo nem prisão (regras ficcionais).
-const MOV_INFANTIL=[
-  {nome:'Empurrão',acerto:70,dano:[2,5]},
-  {nome:'Beliscão',acerto:80,dano:[1,3]},
-  {nome:'Puxão de cabelo',acerto:65,dano:[2,5]},
-  {nome:'Tapa',acerto:70,dano:[2,5]},
-  {nome:'Cabeçada',acerto:50,dano:[4,8]}
-];
-function brigaInfantil(n){
-  dialogoPrioritario('Brigar com '+n.n,`Como você vai atacar ${n.n}?`,[
-    ...MOV_INFANTIL.map(m=>[m.nome,()=>golpeInfantil(n,m)]),
-    ['Desistir da briga',()=>'Você respirou fundo e deixou para lá.']
-  ]);return '';
-}
-function golpeInfantil(n,m){
-  const vant=(P.age-n.a)*2+(P.s.sau-50)/5,acertou=chance(cl(m.acerto+vant,15,95)/100),ele=n.g==='F'?'ela':'ele';
-  let t,tom=B;
-  if(acertou){
-    n.saude=ganho(n.saude,-rnd(m.dano[0],m.dano[1]));n.conflito=true;
-    efeitoRel(n,'Briga',-10,-8,-2);
-    t=`${m.nome} em cheio! ${n.n} chorou e saiu correndo.`;tom=G;
-  }else{
-    efeitoRel(n,'Briga',-4,-3,-1);
-    t=`Você tentou um ${m.nome.toLowerCase()} em ${n.n}, mas errou!`;
-  }
-  if(chance(.5)){S('sau',-rnd(1,3));t+=` ${n.n} revidou: ${pick(['uma pancada nas costas','um cutucão no calcanhar','um empurrão'])}.`}
-  if(chance(.3)){S('fel',-4);t+=' Seus pais viram a confusão e você ficou de castigo.'}
-  return [t,tom];
-}
+// Briga de criança e adolescente: sempre não letal (nada de morte por briga infantil), sem processo e sem prisão.
+function brigaInfantil(n){return iniciarCombate(n,false)}
 function tentarConfronto(n){
   if(P.age<18)return brigaInfantil(n);
   dialogoPrioritario('Confrontar '+n.n,'Bater em alguém pode destruir vínculos, causar ferimentos e virar processo na Justiça. Quanto mais grave a briga, mais cara a conta.',[
@@ -1871,31 +2032,178 @@ function processarAgressor(f){
     ['Deixar pra lá',()=>'Você preferiu esquecer o assunto.']
   ]);
 }
-const SIMBOLOS_PRISAO=['●','▲','■','◆'];
-function iniciarFuga(){
-  if(!estaPreso())return '';
-  const puzzle={tipo:pick(['sequencia','diferente']),etapa:1,pontos:0};
-  P.prisao.tentativas++;puzzleFuga(puzzle);return '';
+// ---------- 0.16: minijogos da prisão em grade (você, o policial e o mapa) ----------
+// Legenda: # parede · . piso · S portão · K chave · C item · E esconderijo. Você anda uma casa por turno e o policial vem atrás.
+const LARG_MAPA=7,ALT_MAPA=7;
+const vizMapa=(i)=>{const r=Math.floor(i/LARG_MAPA),c=i%LARG_MAPA,L=[];if(r>0)L.push(i-LARG_MAPA);if(r<ALT_MAPA-1)L.push(i+LARG_MAPA);if(c>0)L.push(i-1);if(c<LARG_MAPA-1)L.push(i+1);return L};
+function passoGuarda(m,g,p){
+  if(g===p)return g;
+  const ant=new Map([[g,null]]),fila=[g];
+  while(fila.length){
+    const x=fila.shift();
+    if(x===p)break;
+    for(const y of vizMapa(x))if(m.t[y]!=='#'&&!ant.has(y)){ant.set(y,x);fila.push(y)}
+  }
+  if(!ant.has(p))return g;
+  let y=p;while(ant.get(y)!==g&&ant.get(y)!==null)y=ant.get(y);
+  return ant.get(y)===null?g:y;
 }
-function puzzleFuga(p){
-  if(!estaPreso())return '';
-  const a=pick(SIMBOLOS_PRISAO),b=pick(SIMBOLOS_PRISAO.filter(x=>x!==a));
-  let enunciado,correto;
-  if(p.tipo==='sequencia'){enunciado=a+'  '+b+'  '+a+'  '+b+'  ?';correto=a}
-  else{const lista=[a,a,a,a];lista[rnd(0,3)]=b;enunciado=lista.join('  ');correto=b}
-  dialogoPrioritario('Fuga fictícia · desafio '+p.etapa+'/3',
-    (p.tipo==='sequencia'?'Complete a sequência:':'Qual símbolo é diferente?')+'\n\n'+enunciado+'\n\n'+p.pontos+' acerto(s). Acerte os três desafios abstratos para concluir o minijogo.',
-    [...SIMBOLOS_PRISAO.map(x=>[x,()=>{
-      if(x===correto)p.pontos++;
-      if(p.etapa<3){p.etapa++;puzzleFuga(p);return ''}
-      if(p.pontos===3){
-        P.prisao.foragido=true;P.prisao.fugas++;memoriaPenal('Fuga','Desafio de símbolos concluído');S('fel',8);
-        return ['Você escapou na simulação. A pena permanece pendente e existe risco de recaptura.',G];
-      }
-      P.prisao.restantes++;P.prisao.disciplina=cl(P.prisao.disciplina-15);memoriaPenal('Tentativa frustrada','Desafio de símbolos');
-      return ['O minijogo falhou. A pena fictícia aumentou em um ano.',B];
-    }]),['Desistir',()=>{memoriaPenal('Desistência','Minijogo abandonado');return 'Você desistiu do desafio.'}]]);
+function coletarMapa(m,n,cel){
+  const ti=m.itens.indexOf(cel);
+  if(ti>=0&&!((n.col>>ti)&1)){n.col|=1<<ti;n.nota=m.t[cel]==='K'?'Você pegou a chave.':'Você pegou uma peça do trabalho.'}
+  const ei=m.esc.indexOf(cel);
+  if(ei>=0&&!((n.us>>ei)&1)){n.us|=1<<ei;n.escondido=true;n.nota='Você se escondeu atrás das roupas: o policial perdeu o rastro.'}
 }
+// Um turno: você se move (com 'via' se for corrida), depois o policial. Devolve {s,res} e não mexe no estado original.
+function passoMapa(m,s,dest,via=null){
+  const n={...s,p:dest,turno:s.turno+1,nota:''};
+  if(via!==null)coletarMapa(m,n,via);
+  coletarMapa(m,n,dest);
+  if(m.modo==='fuga'&&m.t[dest]==='S'){if(n.col&1)return {s:n,res:'ok'};n.nota='O portão está trancado: falta a chave.'}
+  if(m.modo==='tarefa'&&n.col===(1<<m.itens.length)-1)return {s:n,res:'ok'};
+  if(n.escondido)n.escondido=false;
+  else if(!(m.modo==='tarefa'&&n.turno%2===0))n.g=passoGuarda(m,n.g,n.p);
+  if(n.g===n.p)return {s:n,res:'capturado'};
+  if(n.turno>=m.max)return {s:n,res:'tempo'};
+  return {s:n,res:null};
+}
+function destinosMapa(m,s,corrida=false){
+  const R=[];
+  for(const a of vizMapa(s.p)){
+    if(m.t[a]==='#'||a===s.g)continue;
+    R.push({dest:a,via:null});
+    if(corrida)for(const b of vizMapa(a))if(b!==s.p&&b!==s.g&&m.t[b]!=='#'&&!R.some(r=>r.dest===b))R.push({dest:b,via:a});
+  }
+  return R;
+}
+// Procura, com o mesmo conjunto de regras, se existe pelo menos um jeito de ganhar (sem contar a corrida).
+function mapaGanhavel(m){
+  const ini={p:m.ini.p,g:m.ini.g,col:0,us:0,turno:0,escondido:false,nota:''};
+  const chave=s=>[s.p,s.g,s.col,s.us,s.turno%2,s.escondido?1:0,s.turno].join(',');
+  const vistos=new Set([chave(ini)]);let fila=[ini];
+  while(fila.length){
+    const prox=[];
+    for(const s of fila)for(const d of destinosMapa(m,s)){
+      const r=passoMapa(m,s,d.dest);
+      if(r.res==='ok')return true;
+      if(r.res)continue;
+      const k=chave(r.s);if(!vistos.has(k)){vistos.add(k);prox.push(r.s)}
+    }
+    fila=prox;
+  }
+  return false;
+}
+function gerarMapa(modo){
+  const N=LARG_MAPA*ALT_MAPA,fuga=modo==='fuga',max=fuga?16:24;
+  for(let tent=0;tent<60;tent++){
+    const t=Array(N).fill('.'),livres=()=>{const L=[];t.forEach((c,i)=>{if(c==='.')L.push(i)});return L};
+    const sorteia=(L)=>L.splice(rnd(0,L.length-1),1)[0];
+    let L=livres();
+    const col=i=>i%LARG_MAPA,lin=i=>Math.floor(i/LARG_MAPA),dist=(a,b)=>Math.abs(col(a)-col(b))+Math.abs(lin(a)-lin(b));
+    const pIni=sorteia(L.filter(i=>lin(i)>=ALT_MAPA-2));
+    for(let k=0;k<rnd(11,16);k++){const i=sorteia(livres().filter(x=>x!==pIni));t[i]='#'}
+    L=livres().filter(i=>i!==pIni);
+    const gIni=sorteia(L.filter(i=>dist(i,pIni)>=4&&dist(i,pIni)<=7));if(gIni===undefined)continue;
+    const itens=[];
+    if(fuga){
+      const S=sorteia(livres().filter(i=>lin(i)===0&&i!==gIni));if(S===undefined)continue;t[S]='S';
+      const K=sorteia(livres().filter(i=>i!==pIni&&i!==gIni&&lin(i)<=3));if(K===undefined)continue;t[K]='K';itens.push(K);
+    }else{
+      for(let k=0;k<3;k++){const C=sorteia(livres().filter(i=>i!==pIni&&i!==gIni&&dist(i,pIni)>=3));if(C===undefined)break;t[C]='C';itens.push(C)}
+      if(itens.length<3)continue;
+    }
+    const esc=[];
+    for(let k=0;k<2;k++){const E=sorteia(livres().filter(i=>i!==pIni&&i!==gIni));if(E!==undefined){t[E]='E';esc.push(E)}}
+    const m={modo,t,itens,esc,ini:{p:pIni,g:gIni},max};
+    if(mapaGanhavel(m))return m;
+  }
+  // mapa de reserva (aberto, sem paredes): sempre dá para ganhar
+  const t=Array(N).fill('.');
+  const itens=fuga?[3]:[10,24,38];
+  if(fuga){t[0]='S';t[3]='K'}else itens.forEach(i=>{t[i]='C'});
+  t[8]='E';
+  return {modo,t,itens,esc:[8],ini:{p:42,g:fuga?48:46},max};
+}
+const guardaDe=()=>P.prisao?.internado?'o agente da unidade':'o policial penal';
+function iniciarMapa(modo){
+  if(!estaPreso())return '';
+  const m=gerarMapa(modo);
+  const cond=P.condicionamento??50;
+  m.folego=cond>=75?2:cond>=50?1:0;
+  m.s={p:m.ini.p,g:m.ini.g,col:0,us:0,turno:0,escondido:false,nota:''};
+  // saúde baixa: você sai pesado e o policial ganha um passo de vantagem
+  if(P.s.sau<35){m.s.g=passoGuarda(m,m.s.g,m.s.p);m.cansado=true}
+  m.corrida=false;
+  P.prisao.tentativas++;
+  telaMapa(m,modo==='fuga'?'Você observa o pátio, o portão e o policial. Vá até a chave e depois ao portão.':'Recolha as 3 peças do trabalho sem ser pego pelo policial, que faz a ronda.');
+  return '';
+}
+function iniciarFuga(){return iniciarMapa('fuga')}
+function iniciarTarefa(){return iniciarMapa('tarefa')}
+function celMapa(m,i){
+  const s=m.s,t=m.t[i];
+  if(i===s.p)return `<span class="cel piso">${P.g==='F'?'🏃‍♀️':'🏃'}</span>`;
+  if(i===s.g)return '<span class="cel piso">👮</span>';
+  if(t==='#')return '<span class="cel parede"></span>';
+  const ti=m.itens.indexOf(i);
+  if(ti>=0&&!((s.col>>ti)&1))return `<span class="cel item">${t==='K'?'🔑':'📦'}</span>`;
+  if(t==='S')return '<span class="cel saida">🚪</span>';
+  const ei=m.esc.indexOf(i);
+  if(t==='E')return `<span class="cel esconde">${((s.us>>ei)&1)?'🧺':'🧺'}</span>`;
+  return '<span class="cel piso"></span>';
+}
+function telaMapa(m,msg){
+  if(!estaPreso()||!P.vivo)return;
+  const s=m.s,fuga=m.modo==='fuga',alvos=destinosMapa(m,s,m.corrida);
+  const ok=new Set(alvos.map(a=>a.dest));
+  const ch=[];
+  for(let i=0;i<LARG_MAPA*ALT_MAPA;i++){
+    const al=alvos.find(a=>a.dest===i);
+    ch.push([al?'Ir para esta casa':'Casa do mapa',()=>moverMapa(m,al),!ok.has(i),celMapa(m,i)]);
+  }
+  const pecas=m.itens.length-[...Array(m.itens.length).keys()].filter(i=>(s.col>>i)&1).length;
+  const chips=`<div class="chips"><span>⏱️ Turno ${s.turno+1}/${m.max}</span>${fuga?`<span>🔑 Chave: ${(s.col&1)?'sim':'não'}</span>`:`<span>📦 Faltam ${pecas} peça(s)</span>`}<span>💨 Corridas: ${m.folego}</span>${m.cansado?'<span>😮‍💨 Cansado: o policial saiu na frente</span>':''}</div>`;
+  ch.push([m.corrida?'Andar de uma casa por vez':`Correr: duas casas (${m.folego} restante${m.folego===1?'':'s'})`,()=>{m.corrida=!m.corrida;telaMapa(m,m.corrida?'Escolha uma casa a até duas de distância.':'Você voltou a andar.');return ''},!m.folego&&!m.corrida,'💨','largo']);
+  ch.push([fuga?'Desistir da fuga':'Desistir do trabalho',()=>desistirMapa(m),0,'🏳️','largo']);
+  const guarda=guardaDe();
+  dialogoPrioritario(fuga?`Fuga · turno ${s.turno+1}/${m.max}`:`Oficina · turno ${s.turno+1}/${m.max}`,
+    (msg||'')+(s.nota?`\n${s.nota}`:'')+`\nToque numa casa destacada para andar. ${guarda[0].toUpperCase()+guarda.slice(1)} anda uma casa por turno em direção a você.${m.t.includes('E')?' Os cestos 🧺 fazem ele perder o rastro uma vez.':''}\nÉ um jogo: tudo aqui é fictício.`,
+    ch,{mapa:LARG_MAPA,vis:chips});
+}
+function moverMapa(m,al){
+  const r=passoMapa(m,m.s,al.dest,al.via);
+  m.s=r.s;m.corrida=false;
+  if(al.via!==null)m.folego--;
+  if(r.res)return fimMapa(m,r.res);
+  telaMapa(m,al.via!==null?'Você disparou pelo pátio.':'');
+  return '';
+}
+function desistirMapa(m){
+  memoriaPenal('Desistência',m.modo==='fuga'?'Fuga abandonada':'Trabalho abandonado');
+  return m.modo==='fuga'?'Você desistiu de tentar e voltou para a rotina.':'Você largou a tarefa no meio.';
+}
+function fimMapa(m,res){
+  const pr=P.prisao,s=m.s,int=!!pr.internado;
+  if(m.modo==='fuga'){
+    if(res==='ok'){
+      pr.foragido=true;pr.fugas++;pr.fugaEstado=0;memoriaPenal('Fuga',`Fuga em ${s.turno} turnos`);S('fel',8);
+      const ralado=Math.max(0,rnd(0,6)-Math.floor((P.condicionamento||50)/30));if(ralado)S('sau',-ralado);
+      return ['Você passou pelo portão e sumiu na rua. A pena continua pendente, e a polícia vai procurar você.'+(ralado?' Voltou com uns arranhões.':''),G];
+    }
+    const mais=int?1:(res==='tempo'?1:rnd(1,2));
+    pr.restantes+=mais;pr.disciplina=cl(pr.disciplina-15);memoriaPenal('Tentativa frustrada',res==='tempo'?'Tempo esgotado':'Pego pelo policial');
+    const dor=rnd(4,12);S('sau',-dor);S('fel',-5);
+    return [`${res==='tempo'?'A ronda fechou o pátio e você ficou sem saída.':'O policial alcançou você no pátio.'} Resultado: ${mais} ano(s) a mais, alguns dias na tranca e saúde −${dor}.`,B];
+  }
+  if(res==='ok'){
+    pr.disciplina=cl(pr.disciplina+10);S('fel',3);memoriaPenal('Trabalho concluído',int?'Oficina profissionalizante':'Remição de pena');
+    if(chance(.6)){pr.restantes--;if(pr.restantes<=0)libertarPrisao('Remição pelo trabalho');return ['Trabalho concluído sem confusão. O juiz concedeu a remição: um ano a menos.',G]}
+    return ['Você terminou o trabalho e ganhou pontos de disciplina. A remição fica para a próxima.',G];
+  }
+  pr.disciplina=cl(pr.disciplina-8);const dor=rnd(2,7);S('sau',-dor);
+  return [`O policial pegou você fora do posto. Advertência e um dia sem pátio: disciplina −8, saúde −${dor}.`,B];
+}
+
 function contatoPrisao(){
   const alvos=[...P.pais,...P.familia,...P.fil,...(P.par?[P.par]:[]),...P.amigos].filter(n=>n.vivo&&n.disponivel);
   if(!alvos.length)return 'Hoje não houve visitas.';
@@ -1904,6 +2212,7 @@ function contatoPrisao(){
 }
 function acoesPrisao(){
   const pr=P.prisao;
+  if(pr.internado)return acoesInternacao();
   const item=(grp,k,t,sub,fn,ok=true)=>({grp,k:'prisao:'+k,t,sub,fn,ok});
   return [
     item('Rotina interna','estudo','Estudar na biblioteca','Inteligência e disciplina',()=>{S('int',4);pr.disciplina=cl(pr.disciplina+7);return ['Você terminou mais um livro.',G]}),
@@ -1917,7 +2226,8 @@ function acoesPrisao(){
       if(chance(.45)){pr.restantes--;memoriaPenal('Revisão','Redução simulada de um ano');if(!pr.restantes)libertarPrisao('Revisão da pena');return ['A revisão foi aprovada.',G]}
       return 'O pedido não foi aceito nesta tentativa.';
     },pr.disciplina>=75),
-    item('Situação penal','fuga','Minijogo de fuga','Desafios de símbolos · risco de pena adicional',iniciarFuga),
+    item('Situação penal','fuga','Tentar fugir (minijogo)','Mapa do pátio, você contra o policial · risco de pena e de se machucar',iniciarFuga),
+    item('Rotina interna','oficina','Trabalho na oficina (minijogo)','Recolha as peças sem o policial pegar você · remição de pena',iniciarTarefa),
     ...acoesPrisaoCrime()
   ];
 }
@@ -1969,14 +2279,16 @@ function anoPrisao(){
   if(!estaPreso())return 0;
   const pr=P.prisao;
   pr.restantes--;pr.cumpridos++;S('fel',-3);
-  if(pr.restantes===0){libertarPrisao('Pena fictícia cumprida');return 1}
+  if(pr.restantes===0){libertarPrisao(pr.internado?'Medida socioeducativa cumprida':'Pena fictícia cumprida');return 1}
+  if(pr.internado&&P.age>=18){libertarPrisao('Maioridade: a medida socioeducativa termina aos 18 anos');return 1}
+  if(pr.internado){log('Mais um ano na internação. Restam '+pr.restantes+' ano(s) de medida.');return eventoInternacao()}
   log('Mais um ano na prisão. Restam '+pr.restantes+' ano(s).');
   log(pick(['O pátio amanheceu cheio de conversas.','A rotina da unidade passou entre filas, leituras e saudade.','Você lembrou de como era a vida do lado de fora.']));
   return eventoPrisao();
 }
 function checarRecaptura(){
   if(!P.prisao.foragido)return false;
-  if(chance(.65)){
+  if(chance(P.prisao.fugaEstado?.3:.65)){
     recolherPrisao(1,'Recaptura na simulação');return true;
   }
   log('Sua pena ainda está pendente na simulação.',B);return false;
@@ -4942,7 +5254,7 @@ function escolherFaccao(){
 function apreensaoMenor(){
   const c=P.crime;
   ask('🚔 Apreensão','A polícia apreendeu você com o que não devia e levou para a delegacia. Como você é menor de idade, a história vai para o juizado da infância e juventude.',[
-    ['Aceitar o acompanhamento e a medida socioeducativa',()=>{c.calor=Math.round(c.calor*.4);registrarCrime('Apreensão','Medida socioeducativa');memoriaPenal('Medida socioeducativa','Apreensão');S('fel',-8);if(chance(.35)){sairCrime('Saída depois da medida socioeducativa');return ['Entre as aulas, o acompanhamento e a conversa, você decidiu largar essa vida.',G]}return ['Você cumpriu a medida, mas voltou para a rua com a ficha marcada.',B]}],
+    ['Aceitar o acompanhamento e a medida socioeducativa',()=>{const grave=(P.prisao.internacoes||0)>0||c.calor>55||(c.apreensoes||0)>1||chance(.3);c.apreensoes=(c.apreensoes||0)+1;if(grave){registrarCrime('Internação','Ato infracional');recolherPrisao(rnd(1,3),'Ato infracional ligado ao crime');return ['O juiz da infância determinou a internação em uma unidade socioeducativa, do tipo da Fundação Casa.',B]}c.calor=Math.round(c.calor*.4);registrarCrime('Apreensão','Medida socioeducativa');memoriaPenal('Medida socioeducativa','Apreensão');S('fel',-8);if(chance(.35)){sairCrime('Saída depois da medida socioeducativa');return ['Entre as aulas, o acompanhamento e a conversa, você decidiu largar essa vida.',G]}return ['Você cumpriu a medida, mas voltou para a rua com a ficha marcada.',B]}],
     ['Deixar a família resolver',()=>{c.calor=Math.round(c.calor*.6);S('fel',-5);for(const x of P.pais.filter(y=>y.vivo))efeitoRel(x,'Apreensão do filho',-12,-15,0);return ['Seus pais foram buscar você na delegacia. Ninguém falou no caminho de volta.',B]}]
   ]);
 }
@@ -5029,6 +5341,7 @@ function flagrante(){
     ['Aceitar e não falar nada',()=>{const a=prenderCrime('Tráfico de drogas e associação ao tráfico');crS('lealdade',10);crS('respeito',5);return [`Você não abriu a boca. Condenação: ${a} anos. A facção vai lembrar da sua lealdade.`,B]}],
     [`Pagar advogado da facção (${R$(adv)})`,()=>{if(!temSaldo(adv)){const a=prenderCrime('Tráfico de drogas e associação ao tráfico');return [`Sem dinheiro para o advogado, ficou com o defensor público. Pena: ${a} anos.`,B]}M(-adv,'Advogado criminal');if(chance(.45)){c.calor=Math.round(c.calor*.5);return ['O advogado achou uma falha no flagrante e você respondeu em liberdade. Por enquanto.',G]}const a=prenderCrime('Tráfico de drogas e associação ao tráfico',-2);return [`Nem o advogado deu jeito, mas a pena caiu: ${a} anos.`,B]}],
     ['Oferecer dinheiro para os policiais',()=>{const v=Math.max(5000,rendaCrime());if(temSaldo(v)&&chance(.5)){M(-v,'Arrego no flagrante');crS('calor',-10);return [`Os policiais aceitaram ${R$(v)} e "não viram nada". Hoje deu certo.`,B]}const a=prenderCrime('Tráfico, associação e corrupção ativa',2);return [`Os policiais gravaram a oferta. Corrupção ativa entrou na conta: ${a} anos.`,B]}],
+    ['Largar tudo e fugir para outro estado',()=>{if(chance(cl(.5+P.combate.treino/300-c.calor/400,.25,.8))){escolherEstado(true,c.faccao,'policia');return ['Você correu antes que a viatura fechasse a rua. Agora é escolher um destino.',B]}const a=prenderCrime('Tráfico de drogas e resistência',2);return [`A fuga deu errado: a polícia alcançou você. Pena: ${a} anos.`,B]}],
     ['Fazer delação premiada',()=>{const f=faccaoAtual();const a=prenderCrime('Tráfico de drogas (pena reduzida por delação)',-4);c.jurado=c.faccao;sairCrime('Delação');return [`Você entregou o esquema. Pena reduzida para ${a} anos, mas a ${f.n} jurou você de morte.`,B]}]
   ]);
 }
@@ -5386,6 +5699,7 @@ function suspeitaNoTrabalho(){
 }
 function anoCrime(){
   const c=P.crime;if(!c)return;
+  capturaFugitivo();
   if(c.jurado&&!naCrime()&&faccaoPresente(c.jurado)&&!estaPreso()&&chance(.12)){
     ask('☠️ Jurad'+o_a()+' de morte',`Homens da ${FACCOES[c.jurado].s} perguntaram por você no bairro. Eles não esqueceram.`,[
       ['Mudar de estado de novo',()=>{escolherEstado(true,c.jurado);return ''}],
@@ -5399,6 +5713,7 @@ function anoCrime(){
   if(!estaPreso()){
     const v=c.flags.semRenda===year()-1?0:Math.round(rendaCrime()*12*rnd(70,120)/100);if(v){M(v,'Renda do crime');c.faturado+=v}
     if(f.estilo==='empresa'&&c.batizado){const m=Math.round(v*.1);M(-m,'Mensalidade da facção');}
+    const vb=rendaBocas();if(vb){M(vb,'Bocas de fumo');c.faturado+=vb;crS('calor',morro().bocas*2)}
     crS('calor',CARGOS_CRIME[c.cargo].calor-8-c.fachadas*3+(c.guerra?6:0)-c.apoio/20-(vidaDupla()?2:0));
     if(vidaDupla()&&chance(cl(c.calor/500+(c.cargo>=4?.03:0),0,.25)))suspeitaNoTrabalho();
   }
@@ -5440,18 +5755,19 @@ function bloqueioMudanca(){
   if(!temSaldo(5000))return 'Mudança custa R$ 5.000';
   return '';
 }
-function escolherEstado(fuga=false,fkFuga=null){
+function escolherEstado(fuga=false,fkFuga=null,motivo=null,voluntaria=false){
   const regs=Object.entries(REG);
-  (fuga?dialogoPrioritario:ask)(fuga?'Para onde fugir?':'Mudar de estado','Escolha a região.',[
+  const aviso=(rk,uf)=>{if(!fuga)return '';const r=riscoFuga(rk,uf,fkFuga);return r.domina.length?` · ⚠️ ${r.domina.map(k=>FACCOES[k].s).join(' e ')} manda aí: ${Math.round(r.risco*100)}% de risco de ser morto`:''};
+  (fuga?dialogoPrioritario:ask)(fuga?'Para onde fugir?':'Mudar de estado','Escolha a região.'+(fuga?'\nCuidado: onde manda uma facção rival da sua (ou a que jurou você de morte), o risco de ser morto é bem maior.':''),[
     ...regs.map(([rk,r])=>[`${r.nome} — ${r.d}`,()=>{
       dialogoPrioritario('Qual estado?',`Estados do ${r.nome}.`,[
-        ...r.uf.map((u,i)=>[`${u[0]} · ${u[1]}`,()=>{
+        ...r.uf.map((u,i)=>[`${u[0]} · ${u[1]}${aviso(rk,u[0])}`,()=>{
           dialogoPrioritario('Capital ou interior?',`Em ${u[0]}, você quer morar onde?`,[
-            [`Na capital, ${u[1]}`,()=>mudarEstado(rk,i,true,fuga,fkFuga),rk===P.reg&&u[0]===P.uf&&!P.cid.startsWith('interior')],
-            [`No interior de ${u[0]}`,()=>mudarEstado(rk,i,false,fuga,fkFuga),rk===P.reg&&u[0]===P.uf&&P.cid.startsWith('interior')]
+            [`Na capital, ${u[1]}`,()=>{const res=mudarEstado(rk,i,true,fuga,fkFuga);return fuga?posFuga(res,rk,u[0],fkFuga,motivo):res},rk===P.reg&&u[0]===P.uf&&!P.cid.startsWith('interior')],
+            [`No interior de ${u[0]}`,()=>{const res=mudarEstado(rk,i,false,fuga,fkFuga);return fuga?posFuga(res,rk,u[0],fkFuga,motivo):res},rk===P.reg&&u[0]===P.uf&&P.cid.startsWith('interior')]
           ]);return ''}]),
       ]);return ''}]),
-    ...(fuga?[]:[['Desistir',()=>'']])
+    ...(!fuga||voluntaria?[['Desistir',()=>'']]:[])
   ]);
 }
 function mudarEstado(rk,i,capital,fuga=false,fkFuga=null,transferencia=false){
@@ -5485,6 +5801,7 @@ function renderCrime(){
     h+=`<div class="pol-hero" style="--pc:#334155"><div class="pol-ico">🌃</div><div><b>Fora do crime</b><small>${c.saiu?'Saiu em '+c.saiu.ano+' · '+esc(c.saiu.motivo):'Vida longe do corre'}${c.jurado?' · jurad'+o_a()+' pela '+FACCOES[c.jurado].s:''}</small></div></div>`;
     h+='<p class="relmuted">O crime paga rápido e cobra caro: cadeia, guerra, dívida com a facção e a família com medo. Tudo aqui é ficção: as facções têm nomes reais, mas as regras são simplificadas e não descrevem a rotina de nenhuma organização.</p>';
     h+=btn('crime:entrar','Entrar para o crime','Escolher uma das facções que dominam a sua região',bloqueioEntrarCrime());
+    if(procuradoPolicia())h+=btn('crime:fugir','Fugir da polícia para outro estado','Você está sendo procurad'+o_a()+' · risco maior onde manda facção rival',bloqueioFuga());
     h+=btn('crime:assassinato','Cometer um assassinato','Gravíssimo: escolher um alvo adulto · pode render décadas de prisão',bloqueioAssassinato());
     const pres=Object.entries(FACCOES).filter(([k])=>faccaoPresente(k)).map(([,x])=>x);
     h+='<h5>🗺️ Quem manda na sua região</h5>'+`<div class="facts">${pres.map(x=>`<div><span>${esc(x.s)}</span><b>${esc(x.n)}</b></div>`).join('')||'<div><span>—</span><b>Nenhuma facção forte</b></div>'}</div>`;
@@ -5494,11 +5811,11 @@ function renderCrime(){
     h+=`<div class="pol-meters">${barra('Respeito',c.respeito,'linear-gradient(90deg,#f59e0b,#ea580c)','🫡')}${barra('Lealdade da facção',c.lealdade,'linear-gradient(90deg,#22c55e,#15803d)','🤝')}${barra('Calor da polícia',c.calor,'linear-gradient(90deg,#f87171,#b91c1c)','🚨')}${barra('Apoio da comunidade',c.apoio,'linear-gradient(90deg,#0ea5e9,#6366f1)','🏘️')}</div>`;
     h+=btn('crime:assassinato','Cometer um assassinato','Gravíssimo: escolher um alvo adulto · pode render décadas de prisão',bloqueioAssassinato());
     const prox=CARGOS_CRIME[c.cargo+1];
-    h+=`<div class="facts">${[['Função',CARGOS_CRIME[c.cargo].d],['Renda',R$(rendaCrime())+'/mês'],['Próximo cargo',prox?nomeCargoCrime(c.cargo+1)+' · respeito '+prox.resp+'%':'Você está no topo'],['Territórios tomados',String(c.territorios)],['Negócios de fachada',String(c.fachadas)],...(c.divida?[['Dívida com a facção',R$(c.divida)]]:[]),['Anos no crime',String(c.anos)],['Total faturado',R$(c.faturado)],['Prisões',String(c.prisoes)]].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
+    h+=`<div class="facts">${[['Função',CARGOS_CRIME[c.cargo].d],['Renda',R$(rendaCrime())+'/mês'],['Próximo cargo',prox?nomeCargoCrime(c.cargo+1)+' · respeito '+prox.resp+'%':'Você está no topo'],['Territórios tomados',String(c.territorios)],...(c.morro&&(c.morro.bocas||poderMorro())?[['Bocas de fumo',c.morro.bocas+' · '+R$(rendaBocas())+'/ano'],['Poder de fogo',String(poderMorro())],['Gestão · negociação · tiro',c.morro.hab.gestao+'% · '+c.morro.hab.negociacao+'% · '+c.morro.hab.tiro+'%']]:[]),['Negócios de fachada',String(c.fachadas)],...(c.divida?[['Dívida com a facção',R$(c.divida)]]:[]),['Anos no crime',String(c.anos)],['Total faturado',R$(c.faturado)],['Prisões',String(c.prisoes)]].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
     let g='';
     for(const a of ACOES_CRIME){
       if(!a.ok(c))continue;
-      if(a.grp!==g){g=a.grp;h+=`<h5>${{'O corre':'💸','Território':'🏚️','Guerra':'🔥','Acertos':'🤝'}[g]} ${g}</h5>`}
+      if(a.grp!==g){g=a.grp;h+=`<h5>${{'O corre':'💸','Território':'🏚️','Guerra':'🔥','Acertos':'🤝','Subir o morro':'⛰️'}[g]} ${g}</h5>`}
       h+=btn('crime:'+a.k,a.n,a.d+(a.free?'':' · 1 ponto'),(a.dis&&a.dis())||(a.free?'':bloqueioTempo('crime:'+a.k)));
     }
   }
@@ -5512,6 +5829,7 @@ function executarCrime(k){
   if(acao.startsWith('seq-'))return executarSequestrador(acao);
   if(acao==='entrar'){if(bloqueioEntrarCrime())return false;escolherFaccao();return true}
   if(acao==='assassinato')return escolherAlvoAssassinato();
+  if(acao==='fugir')return fugirDaPolicia();
   if(!naCrime())return false;
   const a=ACOES_CRIME.find(x=>x.k===acao);
   if(!a||!a.ok(c)||(a.dis&&a.dis()))return false;
@@ -5519,6 +5837,254 @@ function executarCrime(k){
   if(bloqueioTempo('crime:'+acao))return false;
   act('crime:'+acao,a.fx);return true;
 }
+
+// ---------- 0.16: fugir para outro estado, subir o morro e os minijogos do crime (ficção; as regras são simplificadas) ----------
+const procuradoPolicia=()=>!!(P.age>=18&&!estaPreso()&&(P.crime?.calor>=30||P.crime?.flags?.pendente||P.prisao?.foragido));
+const faccoesNoEstado=(rk,uf)=>Object.keys(FACCOES).filter(k=>faccaoPresente(k,rk,uf));
+// Quanto risco de ser morto existe num estado, para quem foge. Só pesa onde manda uma facção rival da sua (ou a que jurou você).
+// Força de uma facção num estado: as que só existem num estado dominam ali; as demais valem a força regional.
+const forcaLocal=(k,rk,uf)=>{const f=FACCOES[k];if(k==='mil')return uf==='Rio de Janeiro'?1.5:0;if(f.ufs)return f.ufs.includes(uf)?1.5:0;return f.forca[rk]||0};
+function riscoFuga(rk,uf,fk=P.crime?.faccao||P.crime?.saiu?.faccao||null){
+  const pres=faccoesNoEstado(rk,uf),c=P.crime||{};
+  const rivais=fk?(RIVAIS_CRIME[fk]||[]).filter(k=>pres.includes(k)):[];
+  const jurado=c.jurado&&pres.includes(c.jurado)?[c.jurado]:[];
+  const hostis=[...new Set([...rivais,...jurado])];
+  // domina = a facção hostil manda mais do que a sua no estado (ou é a que jurou você de morte)
+  const propria=fk?forcaLocal(fk,rk,uf):0;
+  const domina=hostis.filter(k=>jurado.includes(k)||forcaLocal(k,rk,uf)>propria);
+  let r=.02;
+  if(hostis.length){
+    const forte=hostis.reduce((mx,k)=>Math.max(mx,forcaLocal(k,rk,uf)),0);
+    r=.14+Math.min(.14,forte*.09)+(c.cargo>=4?.06:0)+(jurado.length?.1:0);
+    if(!domina.length)r*=.35;
+  }
+  return {risco:cl(r,.02,.6),hostis,domina,jurado};
+}
+function bloqueioFuga(){
+  if(P.age<18)return 'A partir dos 18 anos';
+  if(estaPreso())return 'Na prisão';
+  if(P.pol?.cargo)return 'Você tem mandato: renuncie antes de fugir';
+  if(!procuradoPolicia())return 'Ninguém está atrás de você agora';
+  return '';
+}
+// Depois de fugir: sorteio de risco no estado novo, recomeço garantido e a polícia que pode alcançar você nos anos seguintes.
+function posFuga(res,rk,uf,fk,motivo){
+  const {risco,hostis}=riscoFuga(rk,uf,fk),c=P.crime;
+  if(hostis.length&&chance(risco)){
+    P.flags.causaMorte='violência de uma facção rival, depois de uma fuga';
+    log(`Você chegou em ${uf}, mas a ${FACCOES[hostis[0]].s}, que manda por lá, descobriu quem você era.`,B);
+    die(P.flags.causaMorte);return '';
+  }
+  if(hostis.length&&chance(.45)){S('sau',-rnd(12,28));log(`A ${FACCOES[hostis[0]].s} chegou perto: você escapou ferid${o_a()} e mudou de bairro.`,B)}
+  if(motivo==='policia'){
+    if(c){c.calor=Math.round(c.calor*.25);c.flags.pendente=0;c.flags.fugitivo=year()}
+    if(P.prisao.foragido)P.prisao.fugaEstado=year();
+    P.sujo=1;
+  }
+  P.flags.recomeco=year();
+  const [t,cor]=res;
+  // Recomeço: a vida continua no estado novo, sempre com um caminho aberto.
+  dialogoPrioritario('Recomeço',`${t}\nSeu nome ficou para trás, mas a vida segue. Como você se vira em ${uf}?`,[
+    ['Fazer bicos para pagar o aluguel',()=>{M(2500,'Bicos no estado novo');S('fel',1);return ['Você pegou uns bicos de ajudante e já tem onde dormir.',G]}],
+    ['Pedir abrigo numa igreja ou ONG',()=>{S('fel',3);return ['Uma igreja deu abrigo e comida enquanto você se ajeita.',G]}],
+    ['Procurar alguém da família ou amigo que mora aí',()=>{const n=pick([...P.familia,...P.amigos].filter(x=>x.vivo)||[]);if(n){efeitoRel(n,'Ajudou na fuga',6,4,2);return [`${n.n} deu um canto para você ficar. Ninguém comenta o assunto.`,G]}return 'Você não conhecia ninguém, mas achou um quarto barato.'}],
+    ...(naCrime()&&faccaoPresente(c.faccao,rk,uf)?[[`Procurar a ${faccaoAtual().s} na região`,()=>{crS('lealdade',4);return [`A ${faccaoAtual().s} também manda aí e recebeu você.`,B]}]]:[])
+  ]);
+  return '';
+}
+function fugirDaPolicia(){
+  if(bloqueioFuga())return false;
+  escolherEstado(true,P.crime?.faccao||P.crime?.saiu?.faccao||null,'policia',true);return true;
+}
+function capturaFugitivo(){
+  const c=P.crime;
+  if(!c?.flags?.fugitivo||estaPreso())return;
+  if(year()-c.flags.fugitivo>=5){c.flags.fugitivo=0;return}
+  if(chance(.06)){
+    c.flags.fugitivo=0;
+    ask('🚔 A polícia achou você','O seu nome apareceu num cruzamento de dados e uma viatura parou na porta. Você era procurad'+o_a()+' desde a fuga.',[
+      ['Se entregar',()=>{recolherPrisao(rnd(2,5),'Captura de foragido');return ['Você se entregou sem resistir. A pena saiu menor.',B]}],
+      ['Pagar advogado (R$ 20.000)',()=>{M(-20000,'Advogado');if(chance(.5)){S('fel',3);return ['O advogado conseguiu uma liberdade provisória.',G]}recolherPrisao(rnd(3,6),'Captura de foragido');return ['Nem o advogado segurou: você foi preso.',B]},()=>!temSaldo(20000)]
+    ]);
+  }
+}
+
+// ----- O morro: armas, bocas, território e gestão -----
+const ARSENAL=[
+  {k:'pistola',n:'Pistola',ico:'🔫',p:4000,poder:2,max:6,d:'Segurança pessoal e da boca'},
+  {k:'fuzil',n:'Fuzil',ico:'🔫',p:18000,poder:6,max:4,d:'Poder de fogo para guerra de território'},
+  {k:'colete',n:'Colete',ico:'🦺',p:3000,poder:1,max:6,d:'Reduz o dano nos tiroteios'},
+  {k:'radio',n:'Rádio comunicador',ico:'📻',p:1200,poder:1,max:4,d:'Avisa da polícia e do rival a tempo'}
+];
+const novoMorro=()=>({armas:{pistola:0,fuzil:0,colete:0,radio:0},bocas:0,margem:0,hab:{gestao:10,negociacao:10,tiro:10},historico:[]});
+function morro(){const c=P.crime;return c.morro??=novoMorro()}
+const poderMorro=()=>{const a=P.crime?.morro?.armas;return a?ARSENAL.reduce((s,x)=>s+(a[x.k]||0)*x.poder,0):0};
+const temArmaMorro=()=>{const a=P.crime?.morro?.armas;return !!(a&&(a.pistola||a.fuzil))};
+const maxBocas=()=>Math.max(0,Math.min(6,(P.crime?.cargo||0)-2));
+const precoBoca=()=>Math.round(45000*(1+morro().bocas*.6));
+const rendaBocas=()=>{const m=P.crime?.morro;if(!m||!m.bocas)return 0;return Math.round(m.bocas*26000*(1+m.hab.gestao/150)*(1+m.margem/100)*(P.crime.guerra?.6:1))};
+const treinoMorro=(k,d)=>{const h=morro().hab;h[k]=cl(h[k]+d)};
+function lojaArmas(){
+  const m=morro(),c=P.crime;
+  const monta=(fator,neg)=>{
+    ask('Comprar armamento',`Um fornecedor da facção traz a mercadoria. Quanto mais poder de fogo, mais respeito e mais calor.${neg?`\nNegociação: você pagou ${Math.round(fator*100)}% do preço de tabela.`:''}\nPoder de fogo atual: ${poderMorro()}.`,[
+      ...ARSENAL.map(a=>{const p=Math.round(a.p*fator);return [`${a.n} · ${R$(p)} · você tem ${m.armas[a.k]}/${a.max}`,()=>{
+        M(-p,'Armamento do morro');m.armas[a.k]++;crS('calor',a.poder>=4?4:2);crS('respeito',2);registrarCrime('Armamento',a.n);
+        return [`Você comprou ${a.n.toLowerCase()}. Poder de fogo: ${poderMorro()}.`,B];
+      },()=>m.armas[a.k]>=a.max||!temSaldo(p),a.ico]}),
+      ...(neg?[]:[['Negociar o preço com o fornecedor (minijogo)',()=>{negociacao({tipo:'armas'},fator=>{monta(fator,true)});return ''},0,'🤝']]),
+      ['Sair sem comprar',()=>'',0,'🚪']
+    ]);
+  };
+  monta(1,false);return '';
+}
+function comprarBoca(){
+  const m=morro(),preco=precoBoca();
+  ask('Comprar uma boca de fumo',`Um ponto de venda da quebrada está à venda. Você é responsável por ele: caixa, estoque, equipe e a polícia.\nPreço: ${R$(preco)} · Bocas: ${m.bocas}/${maxBocas()} · renda anual atual: ${R$(rendaBocas())}`,[
+    [`Fechar negócio (${R$(preco)})`,()=>{M(-preco,'Compra de boca de fumo');m.bocas++;crS('calor',6);crS('apoio',-2);registrarCrime('Boca nova','Bocas: '+m.bocas);return [`A boca é sua. Agora ela dá renda todo ano, mas atrai a atenção da polícia e dos rivais.`,B]},()=>!temSaldo(preco)||m.bocas>=maxBocas()],
+    ['Desistir',()=>'',0,'🚪']
+  ]);return '';
+}
+// Minijogo: gestão de estoque e caixa. Quatro rodadas; a previsão fica mais confiável conforme sua habilidade de gestão.
+const CENARIOS_BOCA=[
+  {t:'Sexta de pagamento',dem:30,dica:'Sexta de pagamento: o movimento deve ser forte.'},
+  {t:'Dia normal',dem:20,dica:'Dia comum de semana: movimento médio.'},
+  {t:'Chuva forte',dem:11,dica:'Chuva forte: pouca gente na rua.'},
+  {t:'Baile na comunidade',dem:34,dica:'Tem baile hoje: a procura deve disparar.'},
+  {t:'Operação policial na área',dem:8,dica:'Rumor de operação: melhor não deixar mercadoria parada.',op:true}
+];
+function gestaoBoca(){
+  const m=morro();
+  const g={rodada:1,total:4,estoque:12,caixa:6000,lucro:0,custo:300,preco:520,hist:[]};
+  const sorteio=()=>{const c=pick(CENARIOS_BOCA);const real=Math.round(c.dem*rnd(85,115)/100);const certo=chance(.55+m.hab.gestao/250);return {...c,real,dicaVista:certo?c.dica:pick(CENARIOS_BOCA.filter(x=>x!==c)).dica}};
+  const rodada=()=>{
+    const cen=g.cen=sorteio();
+    const vis=`<div class="chips"><span>📅 Rodada ${g.rodada}/${g.total}</span><span>📦 Estoque ${g.estoque} un.</span><span>💵 Caixa ${R$(g.caixa)}</span><span>📈 Lucro ${R$(g.lucro)}</span></div>`;
+    const op=(rotulo,qtd)=>{const custo=qtd*g.custo;return [`${rotulo}: repor ${qtd} un. · custo ${R$(custo)}`,()=>{g.caixa-=custo;g.estoque+=qtd;return vender(qtd,custo)},()=>g.caixa<custo,qtd?'📦':'🧊']};
+    dialogoPrioritario(`Gestão da boca · rodada ${g.rodada}/${g.total}`,
+      `${cen.dicaVista}\nCada unidade custa ${R$(g.custo)} e vende por ${R$(g.preco)}. Sobra de estoque vira prejuízo; falta de mercadoria é venda perdida.\nÉ um minijogo: os números são fictícios.`,
+      [op('Não repor',0),op('Repor pouco',8),op('Repor o normal',18),op('Repor bastante',30)],{vis});
+  };
+  const vender=(qtd,custo)=>{
+    const cen=g.cen,vendidas=Math.min(g.estoque,cen.real);
+    let perda=0;
+    if(cen.op&&g.estoque>12){perda=Math.floor((g.estoque-12)/2);g.estoque-=perda}
+    g.estoque-=vendidas;g.caixa+=vendidas*g.preco;
+    const sobra=g.estoque,falta=Math.max(0,cen.real-vendidas);
+    const luc=vendidas*(g.preco-g.custo)-qtd*0-sobra*60-perda*g.custo;
+    g.lucro+=luc;g.hist.push(`${cen.t}: vendeu ${vendidas}/${cen.real}${perda?`, perdeu ${perda} na operação`:''}${sobra?`, sobrou ${sobra}`:''}${falta?`, faltou para ${falta}`:''}.`);
+    if(g.rodada>=g.total)return fim();
+    g.rodada++;rodada();return '';
+  };
+  const fim=()=>{
+    const bom=g.lucro>=g.total*4200,medio=g.lucro>=g.total*2000;
+    treinoMorro('gestao',bom?6:medio?4:2);
+    const pago=Math.max(0,Math.round(g.lucro*.6));
+    if(pago){M(pago,'Caixa da boca');P.crime.faturado+=pago}
+    crS('respeito',bom?4:medio?2:0);crS('lealdade',bom?3:medio?1:-3);
+    return [`${g.hist.join(' ')}\nLucro do ciclo: ${R$(g.lucro)}. Sua parte: ${R$(pago)}. Gestão: ${m.hab.gestao}%.`,bom?G:medio?'':B];
+  };
+  rodada();return '';
+}
+// Minijogo: negociação. Você pede descontos; o outro lado tem um preço mínimo escondido e uma paciência.
+function negociacao(ctx,aoFim){
+  const m=morro();
+  const n={preco:100,piso:cl(rnd(62,82)-Math.round(m.hab.negociacao/10),45,88),paciencia:4,rodada:1,total:5,ctx};
+  const humor=()=>'😊'.repeat(Math.max(0,n.paciencia))+'😠'.repeat(Math.max(0,4-n.paciencia));
+  const rodada=()=>{
+    const vis=`<div class="chips"><span>🤝 Rodada ${n.rodada}/${n.total}</span><span>💲 Preço pedido: ${n.preco}% da tabela</span><span>Paciência: ${humor()}</span></div>`;
+    dialogoPrioritario(`Negociação · rodada ${n.rodada}/${n.total}`,
+      `${ctx.tipo==='armas'?'O fornecedor':ctx.tipo==='margem'?'O atacadista':'O outro lado'} pede ${n.preco}% do preço de tabela. Quanto mais você aperta, menos paciência ele tem. Dica: o preço mínimo dele fica entre 45% e 88%.\nÉ um minijogo: valores fictícios.`,[
+        ['Pedir um desconto grande (−15)',()=>passo(15,'grande'),0,'🔥'],
+        ['Pedir um desconto médio (−8)',()=>passo(8,'medio'),0,'🙂'],
+        ['Pedir um desconto pequeno (−3)',()=>passo(3,'pequeno'),0,'🤏'],
+        ['Blefar: dizer que tem outro fornecedor',()=>passo(12,'blefe'),0,'🎭'],
+        [`Fechar agora por ${n.preco}%`,()=>fecha(),0,'✅']
+      ],{vis});
+  };
+  const passo=(d,tipo)=>{
+    const alvo=n.preco-d;
+    if(tipo==='blefe'){
+      if(chance(.35+m.hab.negociacao/200)){n.preco=Math.max(n.piso,alvo);}
+      else{n.paciencia-=2;n.preco=Math.min(100,n.preco+4)}
+    }else if(alvo>=n.piso){n.preco=alvo;if(tipo==='grande'&&chance(.3))n.paciencia--}
+    else{n.paciencia-=tipo==='grande'?2:1;n.preco=Math.max(n.piso,n.preco-(tipo==='pequeno'?0:2))}
+    if(n.paciencia<=0){n.preco=Math.min(100,n.preco+10);return fecha(true)}
+    if(n.rodada>=n.total)return fecha();
+    n.rodada++;rodada();return '';
+  };
+  const fecha=(azedou=false)=>{
+    const fator=n.preco/100;
+    treinoMorro('negociacao',azedou?1:fator<=.8?5:fator<=.9?3:2);
+    const txt=azedou?`A conversa azedou e o preço voltou a ${n.preco}%.`:`Fechado por ${n.preco}% do preço de tabela.`;
+    if(aoFim){aoFim(fator);log(txt,azedou?B:G);return ''}
+    return [txt,azedou?B:G];
+  };
+  rodada();return '';
+}
+function negociarMargem(){
+  const m=morro();
+  negociacao({tipo:'margem'},fator=>{
+    const ganho_=Math.round((1-fator)*60);
+    m.margem=cl(m.margem+ganho_,0,40);
+    log(`A margem das bocas subiu para +${m.margem}% por causa do acordo.`,G);
+  });return '';
+}
+// Minijogo: tiroteio, no mesmo sistema de turnos do combate, com cobertura, recuo e a sua habilidade de tiro.
+function tiroteio(rival,cfg={}){
+  const m=morro(),pw=poderMorro();
+  const forca=cl(.8+(cfg.nivel||0)*.08,.8,1.6);
+  iniciarCombate(adversarioBonde(rival),true,false,{tiro:true,semFinal:true,max:8,forca,armadoEle:true,hpInimigo:cfg.hp||Math.round(rnd(80,110)*(1+(cfg.nivel||0)*.06)),
+    abertura:`O bonde da ${FACCOES[rival]?.s||'facção rival'} apareceu na viela. Tiroteio abstrato, sem detalhes.`,
+    aoFim:(f,tipo)=>{
+      treinoMorro('tiro',tipo==='Vitória'?4:2);
+      P.crime.calor=cl(P.crime.calor+10);
+      const r=cfg.fim?cfg.fim(tipo,f):'';
+      if(tipo==='Derrota'&&chance(.15)){const rb=baleado('num tiroteio');if(!P.vivo)return '';return [(r?r[0]+' ':'')+rb[0],B]}
+      return r;
+    }});
+  return '';
+}
+const adversarioBonde=rival=>({n:'Bonde da '+(FACCOES[rival]?.s||'facção rival'),anon:true,a:25,g:'M',saude:rnd(70,100),vivo:true,disponivel:true,rel:0});
+
+// ----- ações do morro -----
+function acoesMorro(){
+  const ok=c=>c.cargo>=3&&!menorNoCrime();
+  return [
+    {k:'armas',grp:'Subir o morro',n:'Comprar armamento',d:'Pistola, fuzil, colete e rádio · poder de fogo',ok,free:1,fx:lojaArmas},
+    {k:'boca',grp:'Subir o morro',n:'Comprar uma boca de fumo',d:'Renda todo ano · exige cargo de gerente da boca',ok:c=>c.cargo>=4&&!menorNoCrime(),free:1,dis:()=>morro().bocas>=maxBocas()?'Limite de bocas para o seu cargo':temSaldo(precoBoca())?'':'Saldo insuficiente: '+R$(precoBoca()),fx:comprarBoca},
+    {k:'gestao',grp:'Subir o morro',n:'Gerir a boca: estoque e caixa',d:'Minijogo · treina gestão · lucro na hora',ok:c=>c.cargo>=3&&!menorNoCrime()&&morro().bocas>=1,fx:gestaoBoca},
+    {k:'negociar',grp:'Subir o morro',n:'Negociar a margem com o atacadista',d:'Minijogo · treina negociação · renda das bocas +',ok:c=>c.cargo>=3&&!menorNoCrime()&&morro().bocas>=1,fx:negociarMargem},
+    {k:'treino-tiro',grp:'Subir o morro',n:'Treinar tiro no sítio',d:'R$ 800 · treina tiro · treino de combate +',ok:c=>c.cargo>=3&&!menorNoCrime()&&temArmaMorro(),dis:()=>temSaldo(800)?'':'Saldo insuficiente: R$ 800',fx:()=>{M(-800,'Treino de tiro');treinoMorro('tiro',5);P.combate.treino=cl(P.combate.treino+3);return [`Tarde de treino de tiro no sítio. Tiro: ${morro().hab.tiro}%.`,G]}},
+    {k:'expandir',grp:'Subir o morro',n:'Expandir o território (tiroteio)',d:'Tomar a quebrada vizinha · exige bocas e poder de fogo',ok:c=>c.cargo>=4&&!menorNoCrime()&&morro().bocas>=1,dis:()=>{const c=P.crime;const need=4+c.territorios*3;if(c.territorios>=8)return 'Território máximo';if(poderMorro()<need)return `Poder de fogo ${poderMorro()}/${need}`;if(!temSaldo(15000))return 'Saldo insuficiente: R$ 15.000';return ''},fx:expandirTerritorio}
+  ];
+}
+function expandirTerritorio(){
+  const c=P.crime,rival=rivalDe(c.faccao);
+  M(-15000,'Munição e aliciamento para expandir');
+  c.guerra=c.guerra||{rival,ano:year()};
+  tiroteio(rival,{nivel:c.territorios,fim:(tipo)=>{
+    if(tipo==='Vitória'){c.territorios++;crS('respeito',10);crS('apoio',3);registrarCrime('Território','Quebrada tomada da '+FACCOES[rival].s);return [`Seu bonde tomou a quebrada vizinha da ${FACCOES[rival].s}. Território: ${c.territorios}.`,G]}
+    if(tipo==='Derrota'){crS('respeito',-8);const a=morro().armas;if(a.fuzil)a.fuzil--;S('sau',-rnd(8,20));return ['O tiroteio foi perdido. Você recuou ferid'+o_a()+' e perdeu um fuzil para a quebrada rival.',B]}
+    crS('respeito',-2);return ['Os dois lados recuaram sem decidir nada. A guerra continua.',B];
+  }});
+  return '';
+}
+EVENTOS_CRIME.push(
+  {id:'invasao-boca',ok:c=>c.cargo>=3&&(c.morro?.bocas||0)>=1&&!menorNoCrime(),t:'🚨 Rival na boca',x:'Um bonde rival apareceu para tomar uma das suas bocas de fumo. A comunidade ficou trancada em casa e os seus olheiros esperam a sua ordem.',ch:[
+    ['Defender a boca no tiroteio',()=>{const rival=rivalDe(P.crime.faccao);tiroteio(rival,{nivel:P.crime.territorios,fim:tipo=>{if(tipo==='Vitória'){crS('respeito',8);return ['A boca ficou com você e os rivais recuaram.',G]}if(tipo==='Derrota'){const m=morro();m.bocas=Math.max(0,m.bocas-1);crS('respeito',-6);return ['A boca foi tomada pelos rivais.',B]}return ['A troca de tiros terminou em empate tenso.','']}});return ''}],
+    ['Negociar uma trégua',()=>{negociacao({tipo:'tregua'},fator=>{if(fator<=.85){crS('respeito',2);log('A trégua saiu: ninguém perdeu a boca.',G)}else{const m=morro();m.bocas=Math.max(0,m.bocas-1);log('A trégua custou uma boca.',B)}});return ''}],
+    ['Abrir mão da boca',()=>{const m=morro();m.bocas=Math.max(0,m.bocas-1);crS('respeito',-4);return ['Você entregou a boca sem luta. A liderança anotou.',B]}]]},
+  {id:'estoque-sumiu',ok:c=>c.cargo>=3&&(c.morro?.bocas||0)>=1&&!menorNoCrime(),t:'📦 Estoque no vermelho',x:'O caixa da boca não bate com o estoque e a liderança quer uma explicação.',ch:[
+    ['Refazer as contas com calma (minijogo)',()=>{gestaoBoca();return ''}],
+    ['Cobrir o buraco do próprio bolso (R$ 12.000)',()=>{if(!temSaldo(12000))return ['Você não tinha o dinheiro e a lealdade caiu.',B];M(-12000,'Buraco no caixa');return ['O caixa fechou e ninguém falou mais no assunto.',G]}],
+    ['Culpar um vapor novato',()=>{crS('lealdade',-8);return ['A história colou, mas você sabe o que fez.',B]}]]}
+);
+function inserirAcoesMorro(){
+  const i=ACOES_CRIME.findIndex(a=>a.k==='pagar');
+  ACOES_CRIME.splice(i<0?ACOES_CRIME.length:i,0,...acoesMorro(),{k:'fugir',grp:'Acertos',n:'Fugir da polícia para outro estado',d:'Calor alto, caso aberto ou fuga da prisão · risco maior onde manda facção rival',ok:c=>P.age>=18&&procuradoPolicia(),dis:bloqueioFuga,free:1,fx:()=>{fugirDaPolicia();return ''}});
+}
+inserirAcoesMorro();
 
 // ---------- carreiras fardadas: segurança pública e Forças Armadas ----------
 const CORPORACOES={
@@ -9244,7 +9810,7 @@ function RELS(){
 }
 function listaRelacoes(r=RELS()){return [...r.fam,...r.par,...r.fil,...r.amigos,...r.colegas,...r.conhecidos,...r.ex,...r.afastados]}
 // Armas: regra abstrata, só para adultos, sem detalhes técnicos. Posse legal exige 25 anos e ficha limpa; o mercado negro vem com risco de polícia.
-const armado=()=>!!(P.armas&&(P.armas.legal||P.armas.ilegal));
+const armado=()=>!!((P.armas&&(P.armas.legal||P.armas.ilegal))||temArmaMorro());
 function armasItens(add,a){
   const A=P.armas||(P.armas={legal:0,ilegal:0,treino:0});
   const antecedentes=(P.justica?.condenacoes||0)>0||(P.prisao?.entradas||0)>0;
@@ -9316,7 +9882,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -9504,7 +10070,7 @@ function renderSheet(reset=false){
   const list=L=>{let g='';for(const x of L){if(x.grp!==g){g=x.grp;h+=`<h5>${esc(g)}</h5>`}const livre=['emp','curso','est','promocao'].includes(x.k)||x.k.startsWith('lux:')||x.k.startsWith('vf:')||livre021(x.k),motivo=!x.ok?(x.motivo||motivoAcao(x)):livre?'':bloqueioTempo(x.k),custo=custoTempo(x.k);h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc(x.t)}<small>${esc(motivo||[x.sub,livre?'':custo+(custo===1?' ponto':' pontos')].filter(Boolean).join(' · '))}</small></button>`}};
   const facts=rows=>`<div class="facts">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
   if(sheet==='a'){
-    if(estaPreso())h+=facts([['Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
+    if(estaPreso())h+=facts([[P.prisao.internado?'Medida restante':'Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
     list(ACTS());
   }
   if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button></div>`;
