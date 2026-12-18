@@ -663,12 +663,32 @@ test('pedir dinheiro: o valor muda com a renda da família e a pessoa pode recus
 test('limites por ano: interações com uma pessoa e a virada do ano zera tudo', () => {
   const j = jogo(), p = j.personagem(), n = pessoa(j);
   const k = 'rel:' + n.id + ':conviver';
-  for (let i = 0; i < 4; i++) assert.equal(j.gastarTempo(k), true);
+  for (let i = 0; i < 3; i++) assert.equal(j.gastarTempo(k), true);
   assert.equal(j.gastarTempo(k), false, 'conviver com a mesma pessoa tem teto');
   assert.equal(j.gastarTempo('rel:' + n.id + ':elogio'), true, 'outro tipo de interação tem a sua conta');
+  assert.equal(j.gastarTempo('rel:' + n.id + ':conversa'), true);
+  assert.equal(j.gastarTempo('rel:' + n.id + ':presente'), true);
+  assert.match(j.bloqueioTempo('rel:' + n.id + ':intimo'), /limite de 6 por pessoa/, 'o total por pessoa fecha a conta');
+  assert.equal(j.gastarTempo('rel:' + n.id + ':intimo'), false);
   assert.equal(j.gastarTempo('rel:outra:conviver'), true, 'e outra pessoa também');
   for (let i = 0; i < 6; i++) j.gastarTempo('acad');
   j.confirmarAno(); j.Q.shift().ch[0][1]();
   assert.equal(j.bloqueioTempo(k), '');
   assert.equal(j.bloqueioTempo('acad'), '');
+});
+
+test('familiares: no máximo 3 interações por ano com cada um', () => {
+  const j = jogo(), p = j.personagem(), tia = pessoa(j, { papel: 'Tia' }), amigo = pessoa(j);
+  p.familia = [tia];
+  const k = t => 'rel:' + tia.id + ':' + t;
+  assert.equal(j.gastarTempo(k('conviver')), true);
+  assert.equal(j.gastarTempo(k('conversa')), true);
+  assert.equal(j.gastarTempo(k('elogio')), true);
+  assert.equal(j.gastarTempo(k('conviver')), false);
+  assert.match(j.bloqueioTempo(k('presente')), /limite de 3 por pessoa/);
+  // um amigo (não familiar) aguenta até 6
+  let ok = 0; for (const t of ['conviver', 'conversa', 'elogio', 'presente', 'encontro', 'intimo', 'cama']) if (j.gastarTempo('rel:' + amigo.id + ':' + t)) ok++;
+  assert.equal(ok, 6);
+  j.confirmarAno(); j.Q.shift().ch[0][1]();
+  assert.equal(j.bloqueioTempo(k('conviver')), '');
 });
