@@ -4,6 +4,12 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.34 — Temas de carreira
+
+- A tela muda de cor conforme o seu trabalho: ⚽ futebol (gramado), 🧢 treinador (prancheta), 🎙️ comentarista (estúdio), 🏛️ política (azul e dourado) e 🎖️ farda (verde-oliva).
+- No computador, as laterais ganham uma arte de cada tema (bola e bandeirinha, táticas, microfones, colunas e estrelas, camuflagem).
+- Situações de crise (preso, guerra, internado...) continuam com prioridade sobre os temas de emprego.
+
 ## Versão 0.33.2 — Emissoras reais
 
 - A carreira de comentarista usa emissoras de verdade: Cazé TV, Desimpedidos, Jovem Pan, CBN, ge tv, Band, Record, SBT, ESPN Brasil, TNT Sports, Premiere, Amazon Prime Video, SporTV e TV Globo.
