@@ -14,7 +14,7 @@ function jogo({ age = 40, g = 'M', seed = 777 } = {}) {
   const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, querySelectorAll: () => [], createElement: element };
   const setup = script.replace('\nbuildStart();', '').replace(/\nhot\?\.ready\?[^\n]*\n}/, `
     globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,novoCampoMinado,abrirCelula,bandeiraCelula,semearMinas,novaGuerra,novaDitadura,novoTerror,
-      entrarFarda,naFarda,elegivelGuerra,convocar,iniciarGuerra,encerrarGuerra,emGuerra,requisitoDitadura,estabelecerRegime,fimRegime,anoDitadura,atentado,aposPerda,anoLuto,explicarMorte,infoEvento,renderRegime,renderPolitica,MOLDES_DIT,EVENTOS_DIT,EVENTOS_GUERRA,EVENTOS_LUTO,TEATROS,anoTerror,desertar,bifurcacao,CASOS_SOCORRO,anoTrauma,sorteioLateral,permitidoNaGuerra,desenvolverTept,temDoenca,traumaS,die};
+      entrarFarda,naFarda,elegivelGuerra,convocar,iniciarGuerra,encerrarGuerra,emGuerra,requisitoDitadura,estabelecerRegime,executarAcao,fimRegime,anoDitadura,atentado,aposPerda,anoLuto,explicarMorte,infoEvento,renderRegime,renderPolitica,MOLDES_DIT,EVENTOS_DIT,EVENTOS_GUERRA,EVENTOS_LUTO,TEATROS,anoTerror,desertar,bifurcacao,CASOS_SOCORRO,anoTrauma,sorteioLateral,permitidoNaGuerra,desenvolverTept,temDoenca,traumaS,die};
   }`);
   const ctx = { document, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, scrollTo() {}, window: {}, Math };
   vm.runInNewContext(setup, ctx);
@@ -106,4 +106,19 @@ test('eventos do regime, da guerra e do luto são bem formados', () => {
   }
   const ids = [...j.EVENTOS_DIT, ...j.EVENTOS_GUERRA, ...j.EVENTOS_LUTO].map(e => e.id);
   assert.equal(new Set(ids).size, ids.length);
+});
+
+test('ditadura: a aba de política mostra só o regime, sem candidaturas nem cargos eleitos', () => {
+  const j = jogo({ age: 50 }); const p = j.personagem();
+  p.pol.cargo = { k: 'presidente', inicio: 2026, fim: 2030 }; p.pol.pop = 80; p.pol.partido = 'pt'; p.pol.inf = 70;
+  const antes = j.renderPolitica();
+  assert.match(antes, /pol:candidatar:/, 'como presidente eleito a tela mostra candidaturas');
+  j.estabelecerRegime('partido');
+  j.Q.length = 0;
+  const depois = j.renderPolitica();
+  assert.match(depois, /Secretário-Geral|Secretária-Geral/);
+  assert.match(depois, /data-k="reg:/);
+  assert.ok(!/pol:candidatar:|pol:partido|pol:desfiliar|Candidatar-se|Carreira política/.test(depois), 'nada de vida eleitoral numa ditadura');
+  assert.equal(j.executarAcao('pol:partido'), false);
+  assert.equal(j.executarAcao('pol:candidatar:prefeito'), false);
 });

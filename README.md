@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.38.2 — Política numa ditadura
+
+- Quem instaura uma ditadura passa a ver na aba Política **só a tela do regime** (Secretário-Geral, Caudilho etc.). Sumiram as candidaturas, a filiação a partidos e o histórico de cargos eleitos, que continuavam aparecendo como se o personagem ainda fosse presidente eleito.
+
 ## Versão 0.38.1 — Treinador e comentarista exigem formação
 
 - **Como entrar:** só vira treinador ou comentarista quem **se aposentou como jogador** ou **concluiu o curso de formação** (treinador: Licença C da CBF, R$ 3.500; comentarista: jornalismo esportivo e locução, R$ 2.500; cada um leva um ano e exige 18 anos). As sub-abas Treinador e Comentarista aparecem para qualquer adulto, com o botão do curso.
