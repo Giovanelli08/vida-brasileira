@@ -400,7 +400,7 @@ test('fama: contrato abre redes, fama no futebol vira seguidores e propostas de 
   f.fama = 80;
   for (let i = 0; i < 40; i++) { p.social.propostas = []; j.gerarPropostas(3); }
   const marcas = new Set(); for (let i = 0; i < 60; i++) { p.social.propostas = []; p.social.redes.foto = 400000; j.gerarPropostas(3); p.social.propostas.forEach(x => marcas.add(x.marca)); }
-  assert.ok([...marcas].some(m => /Chuteiras Raiz|Isotônico Gol de Placa|Camisa Oficial Tropical|Seguros Bola de Ouro|Torcida Bet|Energético Pé de Chumbo/.test(m)), [...marcas].join(','));
+  assert.ok([...marcas].some(m => /Nike|Adidas|Puma|Umbro|Topper|Penalty|Olympikus|Gatorade|Powerade|Red Bull|Monster Energy|Porto Seguro|Centauro/.test(m)), [...marcas].join(','));
   assert.match(html, /futebol:\{n:'Futebol e esporte'/);
 });
 

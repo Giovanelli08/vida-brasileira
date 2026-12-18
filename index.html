@@ -3072,7 +3072,7 @@ function enfileirarSudeste(e){
   return true;
 }
 
-/* 0.6 — Fama e redes sociais. Plataformas, marcas e programas são fictícios. */
+/* 0.6 — Fama e redes sociais. As plataformas e os programas de TV são fictícios ou usam o nome real; os patrocinadores são marcas reais (0.39). */
 const REDES={
   foto:{n:'Fotogram',d:'Fotos e stories',cor:'#e8467c'},
   curto:{n:'Vibe',d:'Vídeos curtos',cor:'#17a3a3'},
@@ -3140,11 +3140,70 @@ function verificarMetas(){
   }
 }
 const EQUIPAMENTOS=[{n:'Celular antigo',preco:0},{n:'Celular com câmera boa',preco:1800},{n:'Ring light e microfone',preco:900},{n:'Computador para edição',preco:6000},{n:'Estúdio em casa',preco:25000}];
+// marcas reais; só as três últimas são fictícias, porque representam golpes
 const MARCAS=[
-  {n:'Guaraná Cachoeira',cat:'Refrigerante',risco:0},{n:'Chinelo Pé na Areia',cat:'Moda',risco:0},{n:'Banco Roxão',cat:'Banco digital',risco:0},
-  {n:'Pão de Queijo da Vó Zica',cat:'Comida',risco:0},{n:'Academia Monstrão',cat:'Academia',risco:0},{n:'Celular Barato Já',cat:'Tecnologia',risco:0},
-  {n:'Brilho Tropical',cat:'Cosméticos',risco:0},{n:'Zap Entregas',cat:'Aplicativo de entrega',risco:0},{n:'Café Serra Alta',cat:'Café',risco:0},
-  {n:'Bet do Tigrinho Dourado',cat:'Apostas on-line',risco:3},{n:'Chá Seca-Tudo',cat:'Suplemento milagroso',risco:2},{n:'Curso Rico em 7 Dias',cat:'Curso de enriquecimento',risco:2}
+  {n:'Coca-Cola',cat:'Refrigerante',risco:0},
+  {n:'Guaraná Antarctica',cat:'Refrigerante',risco:0},
+  {n:'Pepsi',cat:'Refrigerante',risco:0},
+  {n:'Havaianas',cat:'Moda',risco:0},
+  {n:'Renner',cat:'Moda',risco:0},
+  {n:'C&A',cat:'Moda',risco:0},
+  {n:'Riachuelo',cat:'Moda',risco:0},
+  {n:'Hering',cat:'Moda',risco:0},
+  {n:'Farm',cat:'Moda',risco:0},
+  {n:'Arezzo',cat:'Moda',risco:0},
+  {n:'Nubank',cat:'Banco digital',risco:0},
+  {n:'Banco Inter',cat:'Banco digital',risco:0},
+  {n:'C6 Bank',cat:'Banco digital',risco:0},
+  {n:'PicPay',cat:'Banco digital',risco:0},
+  {n:'Mercado Pago',cat:'Banco digital',risco:0},
+  {n:'Bauducco',cat:'Comida',risco:0},
+  {n:'Sadia',cat:'Comida',risco:0},
+  {n:'Nestlé',cat:'Comida',risco:0},
+  {n:'McDonald\'s',cat:'Fast food',risco:0},
+  {n:'Burger King',cat:'Fast food',risco:0},
+  {n:'Habib\'s',cat:'Fast food',risco:0},
+  {n:'Smart Fit',cat:'Academia',risco:0},
+  {n:'Bluefit',cat:'Academia',risco:0},
+  {n:'Samsung',cat:'Tecnologia',risco:0},
+  {n:'Motorola',cat:'Tecnologia',risco:0},
+  {n:'Xiaomi',cat:'Tecnologia',risco:0},
+  {n:'JBL',cat:'Tecnologia',risco:0},
+  {n:'Natura',cat:'Cosméticos',risco:0},
+  {n:'O Boticário',cat:'Cosméticos',risco:0},
+  {n:'Eudora',cat:'Cosméticos',risco:0},
+  {n:'Vult',cat:'Cosméticos',risco:0},
+  {n:'Quem Disse, Berenice?',cat:'Cosméticos',risco:0},
+  {n:'iFood',cat:'Aplicativo de entrega',risco:0},
+  {n:'Rappi',cat:'Aplicativo de entrega',risco:0},
+  {n:'Mercado Livre',cat:'Comércio eletrônico',risco:0},
+  {n:'Shopee',cat:'Comércio eletrônico',risco:0},
+  {n:'Magazine Luiza',cat:'Varejo',risco:0},
+  {n:'Casas Bahia',cat:'Varejo',risco:0},
+  {n:'Amazon',cat:'Comércio eletrônico',risco:0},
+  {n:'3 Corações',cat:'Café',risco:0},
+  {n:'Pilão',cat:'Café',risco:0},
+  {n:'Starbucks',cat:'Café',risco:0},
+  {n:'Uber',cat:'Aplicativo de transporte',risco:0},
+  {n:'99',cat:'Aplicativo de transporte',risco:0},
+  {n:'Vivo',cat:'Operadora de celular',risco:0},
+  {n:'Claro',cat:'Operadora de celular',risco:0},
+  {n:'TIM',cat:'Operadora de celular',risco:0},
+  {n:'Spotify',cat:'Streaming de música',risco:0},
+  {n:'Globoplay',cat:'Streaming',risco:0},
+  {n:'Disney+',cat:'Streaming',risco:0},
+  {n:'Netflix',cat:'Streaming',risco:0},
+  {n:'Growth Supplements',cat:'Suplementos',risco:0},
+  {n:'Max Titanium',cat:'Suplementos',risco:0},
+  {n:'Integralmédica',cat:'Suplementos',risco:0},
+  {n:'Fiat',cat:'Automóveis',risco:0},
+  {n:'Volkswagen',cat:'Automóveis',risco:0},
+  {n:'Chevrolet',cat:'Automóveis',risco:0},
+  {n:'Betano',cat:'Apostas on-line',risco:1},
+  {n:'Superbet',cat:'Apostas on-line',risco:1},
+  {n:'Bet do Tigrinho Dourado',cat:'Apostas on-line',risco:3},
+  {n:'Chá Seca-Tudo',cat:'Suplemento milagroso',risco:2},
+  {n:'Curso Rico em 7 Dias',cat:'Curso de enriquecimento',risco:2}
 ];
 const REALITIES={
   // 0.14: nomes reais. Os ids internos não mudam, para não quebrar saves antigos; "antigos" guarda os nomes das versões anteriores.
@@ -3271,7 +3330,7 @@ function gerarPropostas(n){
   const s=P.social,t=totalSeg();if(t<3000)return;
   if(s.equipe.empresario)n++;
   for(let i=0;i<n;i++){
-    const m=pick(P.fut?.nivel==='pro'||P.fut?.nivel==='aposentado'?[...MARCAS,...MARCAS_FUT,...MARCAS_FUT]:MARCAS);if(s.propostas.some(p=>p.marca===m.n)||s.contratos.some(c=>c.marca===m.n))continue;
+    const m=pick((P.fut?.nivel==='pro'||P.fut?.nivel==='aposentado'?[...MARCAS,...MARCAS_FUT,...MARCAS_FUT]:MARCAS).filter(x=>P.age>=18||!/^Apostas/.test(x.cat)));if(s.propostas.some(p=>p.marca===m.n)||s.contratos.some(c=>c.marca===m.n))continue;
     const tipo=t>=50000&&chance(.4)?'contrato':'publi';
     let valor=Math.round(Math.max(150,t/1000*rnd(12,35))*(1+m.risco*.8)/10)*10;
     if(tipo==='contrato')valor*=5;
@@ -7128,8 +7187,20 @@ const LESOES=[
   {n:'ruptura do ligamento cruzado do joelho',g:3,p:5,cir:1,perda:3},{n:'fratura na perna',g:3,p:2,cir:1,perda:2}
 ];
 const MARCAS_FUT=[
-  {n:'Chuteiras Raiz',cat:'Material esportivo',risco:0},{n:'Isotônico Gol de Placa',cat:'Bebida esportiva',risco:0},{n:'Camisa Oficial Tropical',cat:'Material esportivo',risco:0},
-  {n:'Seguros Bola de Ouro',cat:'Seguradora',risco:0},{n:'Torcida Bet',cat:'Apostas on-line',risco:3},{n:'Energético Pé de Chumbo',cat:'Energético',risco:1}
+  {n:'Nike',cat:'Material esportivo',risco:0},
+  {n:'Adidas',cat:'Material esportivo',risco:0},
+  {n:'Puma',cat:'Material esportivo',risco:0},
+  {n:'Umbro',cat:'Material esportivo',risco:0},
+  {n:'Topper',cat:'Material esportivo',risco:0},
+  {n:'Penalty',cat:'Material esportivo',risco:0},
+  {n:'Olympikus',cat:'Material esportivo',risco:0},
+  {n:'Gatorade',cat:'Bebida esportiva',risco:0},
+  {n:'Powerade',cat:'Bebida esportiva',risco:0},
+  {n:'Red Bull',cat:'Energético',risco:1},
+  {n:'Monster Energy',cat:'Energético',risco:1},
+  {n:'Porto Seguro',cat:'Seguradora',risco:0},
+  {n:'Centauro',cat:'Varejo esportivo',risco:0},
+  {n:'Betano',cat:'Apostas on-line',risco:1}
 ];
 const EF_FUT={...EF_GERAL,fama:v=>futFama(v),moral:v=>{P.fut.moral=cl(P.fut.moral+v)},disc:v=>{P.fut.disc=cl(P.fut.disc+v)},ovr:v=>{P.fut.ovr=cl(P.fut.ovr+v,10,99)},cond:v=>{P.condicionamento=ganho(P.condicionamento??50,v)},arb:v=>{P.fut.arb=cl(P.fut.arb+v)},seg:v=>{if(P.social?.ativo)ganharSeguidores(v)},rep:v=>{if(P.social?.ativo)P.social.reputacao=cl(P.social.reputacao+v)}};
 
