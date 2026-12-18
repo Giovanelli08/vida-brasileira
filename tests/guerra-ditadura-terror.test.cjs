@@ -14,7 +14,7 @@ function jogo({ age = 40, g = 'M', seed = 777 } = {}) {
   const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, querySelectorAll: () => [], createElement: element };
   const setup = script.replace('\nbuildStart();', '').replace(/\nhot\?\.ready\?[^\n]*\n}/, `
     globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,novoCampoMinado,abrirCelula,bandeiraCelula,semearMinas,novaGuerra,novaDitadura,novoTerror,
-      entrarFarda,naFarda,elegivelGuerra,convocar,iniciarGuerra,encerrarGuerra,emGuerra,requisitoDitadura,estabelecerRegime,fimRegime,anoDitadura,atentado,aposPerda,anoLuto,explicarMorte,infoEvento,renderRegime,renderPolitica,MOLDES_DIT,EVENTOS_DIT,EVENTOS_GUERRA,EVENTOS_LUTO,TEATROS,anoTerror,permitidoNaGuerra,desenvolverTept,temDoenca,traumaS,die};
+      entrarFarda,naFarda,elegivelGuerra,convocar,iniciarGuerra,encerrarGuerra,emGuerra,requisitoDitadura,estabelecerRegime,fimRegime,anoDitadura,atentado,aposPerda,anoLuto,explicarMorte,infoEvento,renderRegime,renderPolitica,MOLDES_DIT,EVENTOS_DIT,EVENTOS_GUERRA,EVENTOS_LUTO,TEATROS,anoTerror,desertar,bifurcacao,CASOS_SOCORRO,anoTrauma,sorteioLateral,permitidoNaGuerra,desenvolverTept,temDoenca,traumaS,die};
   }`);
   const ctx = { document, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, scrollTo() {}, window: {}, Math };
   vm.runInNewContext(setup, ctx);
@@ -77,4 +77,33 @@ test('atentado: família perdida gera luto, trauma e explicação da morte', () 
   assert.match(j.explicarMorte('um atentado terrorista').porque, /atentado/);
   assert.equal(j.infoEvento('Atentado · 🚇 Teste', '').cat, 'atentado');
   assert.equal(j.infoEvento('Guerra · Teste', '').cat, 'guerra');
+});
+
+test('deserção: foragido ou preso, nunca impune; farda perdida', () => {
+  const j = jogo({ age: 30 }); const p = j.personagem();
+  j.entrarFarda('eb', 'praca'); p.farda.posto = 2; p.farda.merito = 80;
+  j.iniciarGuerra('leste', 'linha'); j.Q.length = 0;
+  j.desertar();
+  const b = j.Q[0].ch.find(c => /Fugir/.test(c[0])); b[1]();
+  assert.ok(!j.emGuerra() && p.guerra.deserto && !j.naFarda());
+  assert.ok(p.prisao.restantes > 0);
+});
+
+test('trauma alto vira TEPT e rota/socorro têm gabarito consistente', () => {
+  const j = jogo({ age: 30 }); const p = j.personagem();
+  j.traumaS(90); j.Q.length = 0;
+  for (let i = 0; i < 10 && !j.temDoenca('tept'); i++) { j.anoTrauma(); j.Q.length = 0; }
+  assert.ok(j.temDoenca('tept'));
+  for (let i = 0; i < 20; i++) { const b = j.bifurcacao(); assert.ok(b.rotas.length >= 2 && b.certa >= 0 && b.certa < b.rotas.length); }
+  assert.ok(j.CASOS_SOCORRO.length >= 8);
+});
+
+test('eventos do regime, da guerra e do luto são bem formados', () => {
+  const j = jogo();
+  for (const e of [...j.EVENTOS_DIT, ...j.EVENTOS_GUERRA, ...j.EVENTOS_LUTO]) {
+    assert.ok(e.id && e.t && e.x && e.ch.length >= 1, e.id);
+    for (const c of e.ch) assert.equal(typeof c[1], 'function');
+  }
+  const ids = [...j.EVENTOS_DIT, ...j.EVENTOS_GUERRA, ...j.EVENTOS_LUTO].map(e => e.id);
+  assert.equal(new Set(ids).size, ids.length);
 });
