@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.36.2 — Correção de texto
+
+- O aviso de "passar um tempo com todo mundo" usava o plural errado ("aceitouram", "passouram"). Agora diz "aceitaram" e "passaram".
+
 ## Versão 0.36.1 — Tempo com todo mundo
 
 - **Novo botão na aba Relações: "Passar um tempo com todo mundo"**, uma vez por ano. Chama todas as pessoas vivas e disponíveis que você conhece (família, amigos, colegas, conhecidos, parceiro, ex). Quem tem pouca afinidade, briga recente ou é ex/afastado tem mais risco de recusar. Quem aceita ganha um pouco de afinidade e confiança e você ganha felicidade; quem recusa perde um pouco de afinidade e aparece um **pop-up com o nome de cada pessoa que recusou**.
