@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.33</title>
+<title>Vida Brasileira — 0.33.1</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -287,7 +287,7 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 .mini-forca b{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#111;border:1px solid #fff;border-radius:3px}
 .mini-msg{margin:0;min-height:38px;font-size:14px}.mini-msg.ok{color:#15803d;font-weight:800}.mini-msg.no{color:#c2410c;font-weight:700}
 .mini-bt{border:0;border-radius:12px;background:#15803d;color:#fff;padding:13px;font:800 16px Rubik,system-ui;cursor:pointer}.mini-bt:disabled{opacity:.6}
-.subtabs{display:flex;gap:8px;margin:0 0 14px}.subtabs button{flex:1;padding:11px 8px;border-radius:14px;border:0;font:800 14px Rubik,system-ui;background:light-dark(#eef2f7,#1f2b27);color:var(--ink);cursor:pointer}.subtabs button[aria-pressed=true]{background:linear-gradient(135deg,#3b82f6,#0ea5e9);color:#fff;box-shadow:0 6px 16px rgba(14,165,233,.3)}
+.subtabs{display:flex;gap:8px;margin:0 0 14px}.subtabs:has(button:nth-child(5)){display:grid;grid-template-columns:repeat(12,1fr)}.subtabs:has(button:nth-child(5)) button{grid-column:span 3;min-width:0;white-space:nowrap;font-size:13px;padding:11px 2px}.subtabs:has(button:nth-child(5)) button:nth-child(n+5){grid-column:span 4}.subtabs button{flex:1;padding:11px 8px;border-radius:14px;border:0;font:800 14px Rubik,system-ui;background:light-dark(#eef2f7,#1f2b27);color:var(--ink);cursor:pointer}.subtabs button[aria-pressed=true]{background:linear-gradient(135deg,#3b82f6,#0ea5e9);color:#fff;box-shadow:0 6px 16px rgba(14,165,233,.3)}
 /* ===== interface 0.12: coluna única, abas embaixo e listas em linhas ===== */
 :root{--azul:#1f63c2;--azul2:#2a73e0;--azulEsc:#17498f;--verde2:#1d9a63;--faixa:light-dark(#707680,#2f3b36);--linha:light-dark(#d8dfe5,#2c3b33);--tela:light-dark(#d9e0dc,#070d0a);--topo:light-dark(#e8eef6,#16221d);--azulTxt:light-dark(#1f63c2,#7fb2ff)}
 body{background:var(--tela)}
@@ -626,7 +626,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.33</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.33.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -649,7 +649,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.33</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.33.1</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
