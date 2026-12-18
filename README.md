@@ -15,6 +15,15 @@ No ar em: https://vida-brasileira-alpha.vercel.app
 - **Mais fácil matar:** quando o adversário cai, você decide entre poupar e acabar com ele; golpe com arma ou um crítico infeliz também podem ser fatais. Em contrapartida, perder uma briga de adultos tem risco de morte, e a legítima defesa pode livrar da prisão.
 - **Qualquer coisa que irrite libera a briga:** zoeira, provocação, fila furada, ofensa e afins ganham a opção **Partir para a briga** (com o provocador pelo nome ou anônimo).
 - **Briga sem morte entre irmãos e entre crianças:** irmãos nunca morrem em briga, em qualquer idade; crianças de até 17 anos lutam num modo leve (empurrão, cabeçada, puxão de cabelo), sem arma, sem prisão e sem bebê como alvo (só a partir dos 4 anos). Briga feia de adolescente pode virar ato infracional.
+## Versão 0.22 — Guerra, ditaduras e atentados terroristas
+
+- **Guerras atuais** (Leste Europeu, Oriente Médio, Sudão, Haiti): oficiais e praças do Exército, Marinha e Aeronáutica com bom mérito podem ser convocados (ou se voluntariar). Há quatro funções (linha de frente, engenharia, saúde, logística) e a vida passa a girar em torno da campanha até o jogador pedir para voltar ou desertar. Tom sério, sem cenas gráficas.
+- **Minijogos de sobrevivência**: Campo Minado (primeiro passo seguro, bandeiras e detector), primeiros socorros e rota de comboio.
+- **Ramos morais**: abrigos e crianças, prisioneiros, saque, jornalistas, mercenários, refugiados, ordens duvidosas, adoção de uma criança da guerra, trauma, TEPT (doença crônica no sistema de saúde) e eventos de volta para casa.
+- **Ditaduras**: a partir da Presidência ou do generalato, cinco moldes (golpe militar, autoritarismo eleito, partido único, teocracia e ditadura pessoal), cada um com requisitos e duas etapas de decisão. O regime tem controle, repressão, resistência, economia e apoio, aliados, ações anuais, cerca de 25 eventos, quedas (transição, anistia, exílio, prisão ou morte) e legado.
+- **Atentados terroristas**: raros e não gráficos, como testemunha, sobrevivente ou vítima. Um evento raríssimo tira a família do jogador, com luto de até 10 anos, indenização, apoio psicológico e eventos de luto.
+- **Integração**: `explicarMorte` explica mortes em guerra, regime e atentado; HUD de guerra; sorteio dos atentados com sequência própria (não altera o acaso dos outros sistemas); saves antigos migram sozinhos.
+- Testes novos em `tests/guerra-ditadura-terror.test.cjs`.
 
 ## Versão 0.20 — A seita de Baphomet e a Sociedade Aurora
 
