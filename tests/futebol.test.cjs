@@ -690,3 +690,10 @@ test('0.39.1 as estatísticas da temporada incluem os jogos simulados, não só 
   assert.ok(e.jogos >= 10 && e.jogos >= 7);
   assert.equal(j.estatisticasTemp({ forca: [60], eu: 0, cal: Array.from({ length: 4 }, () => []) }, 'A', 1, 9).jogos, 9, 'nunca menos que os jogados na mão');
 });
+
+test('0.39.2 a fase dos jogos que você comanda puxa os gols e assistências dos jogos simulados', () => {
+  const soma = (man, mg, ma) => { let G = 0, A = 0; for (let s = 1; s <= 30; s++) { const j = profissional({ ovr: 55, seed: s, pos: 'ata' }); const L = { forca: [80], eu: 0, cal: Array.from({ length: 38 }, () => []) }; const e = j.estatisticasTemp(L, 'A', 1, man, mg, ma); G += e.gols; A += e.ass } return [G / 30, A / 30] };
+  const [g0] = soma(0, 0, 0), [g1] = soma(6, 7, 4);
+  assert.ok(g1 > g0 + .5, 'quem vai bem na mão também vai bem nos simulados: ' + g0 + ' → ' + g1);
+  assert.ok(g1 < 12, 'sem exagero: ' + g1);
+});

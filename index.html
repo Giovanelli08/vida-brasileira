@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.39.1</title>
+<title>Vida Brasileira — 0.39.2</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.39.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.39.2</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -668,7 +668,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.39.1</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.39.2</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -9679,11 +9679,14 @@ function notaTemporada(est,t,F){
   const n=ni?(base*Math.max(0,J-ni)+(t.notaSoma||0))/J:base;
   return Math.round(cl(n,3,10)*10)/10;
 }
-function estatisticasTemp(L,serie,disp,man=0){
+function estatisticasTemp(L,serie,disp,man=0,mg=0,ma=0){
   const f=P.fut,F=L.forca[L.eu],pos=FUT_POS[f.pos],N=L.cal.length;
   const tit=cl(.5+(f.ovr-(F-4))/22,.3,.98)*(pos.tit||1);
-  const jogos=Math.max(Math.round(N*disp*tit),man),k=Math.exp((f.ovr-F)/18);
-  let g=0,a=0;for(let i=0;i<jogos-man;i++){if(chance(Math.min(.9,pos.gols*.8*k)))g++;if(chance(Math.min(.9,pos.ass*.8*k)))a++}
+  const jogos=Math.max(Math.round(N*disp*tit),man),k=Math.max(.55,Math.exp((f.ovr-F)/18));
+  // a fase que você mostra nas partidas que joga na mão puxa o desempenho dos jogos simulados
+  const w=man/(man+8),taxa=(base,feito)=>{const p=Math.min(.9,base);return Math.min(.9,Math.max(0,Math.min(p+(Math.min(1.2,feito/Math.max(1,man))-p)*w,p*3+.06)))};
+  const pg=taxa(pos.gols*.8*k,mg),pa=taxa(pos.ass*.8*k,ma);
+  let g=0,a=0;for(let i=0;i<jogos-man;i++){if(chance(pg))g++;if(chance(pa))a++}
   const nota=cl(6+(f.ovr-F)/20+(jogos?g/jogos*1.4+a/jogos*.9:0)+rnd(-3,3)/10,4.5,9.2);
   return {jogos,gols:g,ass:a,nota:Math.round(nota*10)/10,titular:tit};
 }
@@ -9737,11 +9740,11 @@ function temporadaPro(fim){
   const L=novaLiga(ids,eu,(f.ovr-forcaClube(c.id))*.15*disp);
   const jogarTudo=()=>{while(rodadasRestantes(L)>0)jogarRodada(L)};
   const depoisLiga=()=>{
-    const est=estatisticasTemp(L,serie,disp,t.notaN||0),pos=posicaoNaLiga(L);est.gols+=t.gols;est.ass+=t.ass;est.nota=notaTemporada(est,t,L.forca[L.eu]);
+    const est=estatisticasTemp(L,serie,disp,t.notaN||0,t.gols,t.ass),pos=posicaoNaLiga(L);est.gols+=t.gols;est.ass+=t.ass;est.nota=notaTemporada(est,t,L.forca[L.eu]);
     Object.assign(t,est,{pos,liga:{pts:L.pts[eu],v:L.v[eu],gp:L.gp[eu],gc:L.gc[eu],n:L.n}});
     f.jogos+=est.jogos;f.gols+=est.gols;f.ass+=est.ass;
     const nomeSerie=serie==='X'?'a liga nacional':'a Série '+serie;
-    log(`${c.n} terminou ${nomeSerie} em ${pos}º lugar com ${L.pts[eu]} pontos. Você jogou ${est.jogos} partidas, marcou ${est.gols} gol(s) e deu ${est.ass} assistência(s), com nota média ${String(est.nota).replace('.',',')}.`,pos<=(REGRAS_LIGA[serie]?.limites[0]||1)?G:'');
+    log(`${c.n} terminou ${nomeSerie} em ${pos}º lugar com ${L.pts[eu]} pontos. Você jogou ${est.jogos} partidas, marcou ${est.gols} gol(s) e deu ${est.ass} assistência(s), com nota média ${est.nota.toFixed(1).replace('.',',')}.`,pos<=(REGRAS_LIGA[serie]?.limites[0]||1)?G:'');
     fim(L,serie);
   };
   const N=L.cal.length,destaques=(f.contrato&&falta<.6&&N>10)?[...new Set([rnd(3,Math.floor(N/2)-1),rnd(Math.floor(N/2),N-4)].slice(0,chance(.7)?2:1))]:[];
@@ -9784,7 +9787,7 @@ function fimDeTemporada(c,serie,t,fd,prox){
   if(serie==='D'&&ordD.slice(0,4).includes(c.id))sobe='C';
   const lg=t.liga||{pts:0,v:0,gp:0,gc:0},sg=lg.gp-lg.gc;
   const L=['O '+c.n+' terminou em '+t.pos+'º lugar na '+nomeS(serie)+', com '+lg.pts+' pontos ('+lg.v+' vitórias e saldo de '+(sg>0?'+':'')+sg+' gols).'];
-  if(t.jogos)L.push('Você jogou '+t.jogos+' partida(s), marcou '+t.gols+' gol(s), deu '+t.ass+' assistência(s) e teve nota média '+String(t.nota).replace('.',',')+'.');
+  if(t.jogos)L.push('Você jogou '+t.jogos+' partida(s), marcou '+t.gols+' gol(s), deu '+t.ass+' assistência(s) e teve nota média '+Number(t.nota).toFixed(1).replace('.',',')+'.');
   if(t.copa)L.push('Outras competições: '+t.copa+'.');
   if(f.lesao&&f.lesao.rest>.05)L.push('Você termina o ano lesionad'+o_a()+': '+f.lesao.n+'.');
   let titulo='📅 Fim da temporada '+t.ano;
@@ -11981,7 +11984,7 @@ function renderFut(){
       ...(f.posCarreira?[['Depois da carreira',f.posCarreira==='treinador'?'Treinador':f.posCarreira==='comentarista'?'Comentarista':'Aproveitando a vida']]:[])
     ]);
     const t=f.ult;
-    if(t)h+='<h5>🏟️ Última temporada</h5>'+fatos([['Ano',String(t.ano)],['Divisão',t.serie==='X'?'Liga estrangeira':'Série '+t.serie],['Posição',t.pos+'º ('+t.liga?.pts+' pontos)'],['Jogos · gols · assistências',`${t.jogos} · ${t.gols} · ${t.ass}`],['Nota média',String(t.nota).replace('.',',')],...(t.copa?[['Copas',t.copa]]:[]),...(t.decisiva?[['Rodada decisiva',t.decisiva+' ('+(t.decisivaRes||'')+')']]:[])]);
+    if(t)h+='<h5>🏟️ Última temporada</h5>'+fatos([['Ano',String(t.ano)],['Divisão',t.serie==='X'?'Liga estrangeira':'Série '+t.serie],['Posição',t.pos+'º ('+t.liga?.pts+' pontos)'],['Jogos · gols · assistências',`${t.jogos} · ${t.gols} · ${t.ass}`],['Nota média',Number(t.nota).toFixed(1).replace('.',',')],...(t.copa?[['Copas',t.copa]]:[]),...(t.decisiva?[['Rodada decisiva',t.decisiva+' ('+(t.decisivaRes||'')+')']]:[])]);
   }
   if(!f.ativo&&f.nivel==='nenhum')h+='<p class="relmuted">Você ainda não entrou para um clube. Peneiras de base vão dos 10 aos 19 anos, e a partir dos 16 dá para fazer testes profissionais. A maioria dos meninos que tentam não chega a profissional: depende do talento, do corpo e da sorte.</p>';
   h+='<h5>🏃 Carreira</h5>';
