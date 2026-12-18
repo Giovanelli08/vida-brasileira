@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.38.3 — Mais tempo com o(a) parceiro(a)
+
+- O limite de interações por ano com o(a) namorado(a)/cônjuge subiu para **10** no total (os limites por tipo de interação também valem até 10). Para as demais pessoas continua 6, e 3 para a família.
+
 ## Versão 0.38.2 — Política numa ditadura
 
 - Quem instaura uma ditadura passa a ver na aba Política **só a tela do regime** (Secretário-Geral, Caudilho etc.). Sumiram as candidaturas, a filiação a partidos e o histórico de cargos eleitos, que continuavam aparecendo como se o personagem ainda fosse presidente eleito.
