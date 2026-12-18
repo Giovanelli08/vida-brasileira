@@ -4,6 +4,11 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.39.2 — Desempenho dos jogos simulados
+
+- Os gols e assistências dos jogos simulados passam a acompanhar a fase que você mostra nas partidas que joga na mão (antes dependiam só do seu nível em relação ao time, e um reserva quase nunca marcava). O nível do jogador pesa menos nessa conta.
+- A nota média sempre aparece com uma casa decimal (6,0 em vez de 6).
+
 ## Versão 0.39.1 — Estatísticas do futebol
 
 - Os jogos simulados da temporada voltam a aparecer nas estatísticas: jogador reserva ainda entra em rodízio (no mínimo cerca de 30% dos jogos, antes quase zero quando o nível era bem abaixo do time), e as partidas que você joga na mão passam a contar nos jogos totais, sem contar gols duas vezes.
