@@ -4,6 +4,17 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.19 — Sequestro, trabalho escravo, sequestrador e HUD por estado
+
+Tudo é ficção. Só adultos são vítimas ou alvos, e não há violência gráfica nem conteúdo sexual.
+
+- **Vítima de sequestro:** evento raro (mais provável com patrimônio alto, mandato político, fama ou negócio). O personagem adulto é levado para outra região, longe de todos, e **perde tudo**: dinheiro, bens, emprego e contatos ficam para trás. Em cativeiro, Atividades mostra as ações do cativeiro (observar a rotina, ganhar a confiança dos captores, deixar uma pista, pedir para falar com a família, racionar comida, tentar fugir) e quatro medidores: preparo da fuga, esforço de busca, confiança dos captores e vigilância.
+- **Quatro caminhos de saída:** resgate pela polícia, pagamento de resgate pela família, fuga ou ser vendido para o trabalho forçado. Depois da liberdade o personagem escolhe voltar para casa ou **recomeçar em outro estado** (a realocação continua permitindo escolher região, estado e capital ou interior). Fica um trauma por alguns anos, com opção de terapia (SUS ou particular).
+- **Trabalho escravo:** o sequestrado pode ser vendido para uma fábrica de montadora na China. As empresas são **fictícias** (por exemplo "Montadora Rio Amarelo Veículos Elétricos", "Grupo Pérola do Leste Automotiva"), sem marcas reais, e o tema é inspirado em casos reais de trabalho análogo à escravidão. Há dívida inventada, passaporte recolhido, turnos de 14 horas, saúde em queda e eventos como turno dobrado, acidente na linha, auditoria de fachada, celular escondido e proposta do supervisor. As saídas são a fuga ou a **denúncia aos fiscais do trabalho e ao consulado** (exige provas ou rede de apoio dos colegas), que termina em resgate com seguro-desemprego do trabalhador resgatado e verbas rescisórias.
+- **Golpes ligados ao tema:** a ligação do falso sequestro (dá para desligar e ligar para o parente, pagar o Pix ou avisar a polícia) e a proposta de emprego no exterior, que pode ser a armadilha do trabalho escravo.
+- **Sequestrador como carreira do crime (Carreira → Crime):** planejar, escolher um alvo **adulto** (profissional liberal ou herdeiro, empresário, político ou autoridade, ou o golpe do falso sequestro), estudar a rotina, montar a equipe, executar e negociar o resgate. Há calor da polícia, níveis (aprendiz a mente da organização), inquérito da Delegacia Antissequestro, cerco policial, prisão (reclusão de 8 a 15 anos, como na lei) ou morte. O jogo nunca permite crianças como alvo.
+- **HUD por estado:** o fundo e as cores da tela mudam conforme o estado do personagem: preso, foragido, sequestrado, escravizado, internado (saúde crítica), em guerra (guerra de facção) e fim da vida. A função é genérica: `registrarEstadoHud({id,pri,nome,ico,ok,cores})` cria um estado novo (o de maior prioridade que estiver valendo vence), `estadoHudAtual()` diz qual vale e `aplicarEstadoHud()` põe `data-estado` e as variáveis de cor no `body`. O estado também aparece no subtítulo do perfil. Para marcar guerra, basta pôr `P.emGuerra` ou `P.internado` como verdadeiro.
+
 ## Versão 0.15 — Nascimento sorteado, filtro de vagas e identidade
 
 - **Criação de personagem:** não dá mais para escolher região, estado nem classe social. O lugar e a família são sorteados com peso pela população real (Sudeste, Nordeste e classe baixa e média saem mais). Em troca, há botão de sortear aparência e detalhes (óculos, sardas, brinco, piercing e tatuagem).
@@ -178,6 +189,9 @@ Combine com quem mais estiver mexendo quem cuida de qual parte, para evitar conf
 | Dinheiro e despesas | `function finance` |
 | Desenho do personagem | `function avatar` |
 | Atividades, carreira, relações e bens | `function ACTS`, `CARR`, `RELS`, `PAT` |
+| Sequestro, cativeiro e trabalho escravo | `function sequestrar`, `acoesCativeiro`, `anoCativeiro`, `fimCativeiro`, `const FABRICAS=` |
+| Carreira de sequestrador | `const ALVOS_SEQ=`, `renderSequestrador`, `realizarSequestro` |
+| HUD por estado (cores do fundo) | `registrarEstadoHud`, `estadoHudAtual`, `aplicarEstadoHud`, bloco `0.19` no fim do `<style>` |
 | Janela de evento (etiqueta, emoji, cor) | `function infoEvento`, `const CAT_EV=`, `function next` |
 | Ícones das listas | `const ICO_ACAO=`, `function decorarAcoes` |
 | CSS da HUD em coluna | bloco `interface 0.12` no fim do `<style>` |

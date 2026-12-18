@@ -547,6 +547,16 @@ body{background-color:var(--tela);background-image:repeating-linear-gradient(45d
 #game .db.age{margin-top:-24px}
 .attributes{padding-bottom:26px}
 @media(max-height:620px){#game .db.age{margin-top:-14px}.attributes{padding-bottom:16px}}
+/* ===== 0.19: HUD por estado (preso, sequestrado, escravizado, internado, em guerra...) =====
+   O JS (aplicarEstadoHud) põe data-estado no body e troca as variáveis de cor. Quem criar um estado novo só registra a paleta. */
+body[data-estado]{background-image:repeating-linear-gradient(45deg,var(--hudPadrao,transparent) 0 2px,transparent 2px 26px),repeating-linear-gradient(-45deg,var(--hudPadrao,transparent) 0 2px,transparent 2px 26px);transition:background-color .6s}
+body[data-estado] .appbar,body[data-estado] .sh-h{background:linear-gradient(180deg,var(--verde),var(--verdeEsc));border-bottom-color:var(--ouro)}
+body[data-estado] .dock{background:linear-gradient(180deg,var(--verde),var(--verdeEsc))}
+body[data-estado] .profile-card{border-left:6px solid var(--ouro)}
+body[data-estado] .profile-card .balance{background:linear-gradient(180deg,var(--ouro),var(--ouroEsc))}
+body[data-estado] .profile-card .who h2{color:var(--azulTxt)}
+body[data-estado] .yr.current h4 b{background:var(--ouro)}
+body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(135deg,var(--verde),var(--verdeEsc))}
 </style>
 </head>
 <body>
@@ -1291,6 +1301,7 @@ function separarPar(npc,motivo){
 }
 // Marcos da vida (nascimento, perda) aparecem como janela, como nos simuladores de vida, e também ficam no diário.
 function marcoVida(titulo,texto,opcoes){
+  if(emCativeiro()){log(titulo+': '+texto,B);return}
   ask(`Aos ${P.age} ${P.age===1?'ano':'anos'} — ${titulo}`,texto,opcoes);
 }
 function nomesBebe(sexo,atual){
@@ -1350,7 +1361,7 @@ function anoSocial(anterior){
     marcoVida(f.adotado?`A família acolheu ${g==='F'?'uma filha':'um filho'}!`:`Nasceu ${g==='F'?'sua filha':'seu filho'}!`,f.adotado?`${f.n} chegou para ficar. Uma nova fase começou para todos.`:`É ${g==='F'?'uma menina':'um menino'}! Chegou ${f.n}, e a família inteira está emocionada.`,nomesBebe(g,f.n).map(nm=>[`Chamar de ${nm.split(' ')[0]}`,()=>{f.n=nm;confete(22);tocar('conquista');return [`${nm} é o nome do seu ${g==='F'?'novo amor':'novo amor'}.`,G]}]));
   }
   P.oportunidades={};
-  if(P.age>=5&&chance(.45))eventoSocialAnual();
+  if(P.age>=5&&!emCativeiro()&&chance(.45))eventoSocialAnual();
 }
 // Pequenos acontecimentos da vida: cada tema pode terminar bem, mal ou sem mudanças.
 const HISTORIAS_SOCIAIS=[
@@ -1586,6 +1597,7 @@ function iconeOpcao(l,cat){
 }
 // Etiqueta, emoji e cor da janela de evento, deduzidos do título e do texto.
 const CAT_EV=[
+  [/cativeiro|sequestr|escravo|escraviz|trabalho for[cç]ado|resgate|ref[eé]m|fiscais do trabalho/i,'Cativeiro','⛓️','crime'],
   [/crime|furto|assalto|pris[aã]o|pol[ií]cia|tr[aá]fic|fac[cç][aã]o|ladr/i,'Crime','😈','crime'],
   [/briga|discuss|confront|conflito|ofens|bullying|agress|luta\b|provoc/i,'Conflito','👊','conflito'],
   [/m[eé]dic|sa[uú]de|doen[cç]|hospital|\bsus\b|febre|gripe|acidente|remédio|dor\b/i,'Saúde','🩺','saude'],
@@ -4894,6 +4906,7 @@ const crS=(k,d)=>{P.crime[k]=Math.max(0,Math.min(100,Math.round(P.crime[k]+d)));
 function registrarCrime(tipo,detalhe=''){P.crime.historico.push({ano:year(),tipo,detalhe});if(P.crime.historico.length>40)P.crime.historico.shift()}
 function rendaCrime(){const c=CARGOS_CRIME[P.crime.cargo];if(!c)return 0;return Math.round(c.renda*(1+P.crime.territorios*.25)*(P.crime.guerra?.6:1)*(menorNoCrime()?.4:1))}
 function bloqueioEntrarCrime(){
+  if(emCativeiro())return 'Você está em cativeiro';
   if(P.age<IDADE_MIN_CRIME)return 'A partir dos '+IDADE_MIN_CRIME+' anos';
   if(estaPreso())return 'Na prisão: fale com a facção do pavilhão';
   if(naCrime())return 'Você já está no crime';
@@ -5411,6 +5424,7 @@ function anoCrime(){
 }
 // ---------- mudança de estado ----------
 function bloqueioMudanca(){
+  if(emCativeiro())return 'Você está em cativeiro';
   if(P.age<18)return 'A partir dos 18 anos';
   if(estaPreso())return 'Na prisão';
   if(P.pol?.cargo)return 'Você tem mandato: renuncie antes de se mudar';
@@ -5479,12 +5493,14 @@ function renderCrime(){
       h+=btn('crime:'+a.k,a.n,a.d+(a.free?'':' · 1 ponto'),(a.dis&&a.dis())||(a.free?'':bloqueioTempo('crime:'+a.k)));
     }
   }
+  h+=renderSequestrador();
   if(c.historico.length)h+='<h5>📜 Ficha no crime</h5>'+`<div class="facts">${c.historico.slice(-10).reverse().map(x=>`<div><span>${x.ano} · ${esc(x.tipo)}</span><b>${esc(x.detalhe)}</b></div>`).join('')}</div>`;
   return h;
 }
 function executarCrime(k){
   const [,acao]=k.split(':'),c=P.crime;
   if(estaPreso())return false;
+  if(acao.startsWith('seq-'))return executarSequestrador(acao);
   if(acao==='entrar'){if(bloqueioEntrarCrime())return false;escolherFaccao();return true}
   if(acao==='assassinato')return escolherAlvoAssassinato();
   if(!naCrime())return false;
@@ -6131,6 +6147,7 @@ function eventoLegado(temas){
 function pickEvents(){
   if(!P.vivo)return 0;
   if(estaPreso())return eventoPrisao();
+  if(sequestroAleatorio())return 1;
   const temas=new Set(),total=P.age<4?2+(chance(.4)?1:0):P.age<13?3+(chance(.45)?1:0):3+(chance(.7)?1:0)+(chance(.3)?1:0);
   let feitos=0,interativos=0;
   if(eventoConfronto()){feitos++;interativos++;temas.add('confronto')}
@@ -6297,6 +6314,7 @@ function ageUp(){
   if(P.fac)anoFaculdade(tempoAnterior);
   finance(salarioCent,mensalidades);
   atualizarBens();
+  if(emCativeiro())return anoCativeiro(anterior);
   anoLuxo();
   anoRedes();
   if(!estaPreso())anoIntimo();
@@ -6344,7 +6362,7 @@ function recuperacaoNatural(){
 }
 function income(){return reais(remuneracaoCent())+(P.apos?P.apos*13:0)}
 function custoVida(inc,idade){
-  if(estaPreso())return 0;
+  if(estaPreso()||emCativeiro())return 0;
   if(idade<18)return 0;
   if(P.casaP)return Math.round(inc*.2);
   if(!inc&&!P.biz)return 6000+(temCasaPropria()?0:R().alug*6);
@@ -6355,6 +6373,7 @@ function parcela(d,inc){
   return Math.min(Math.round(d.sCent*(1+d.j)),d.atrasada?d.sCent:d.fies?cent(Math.max(2400,Math.round(inc*.1))):d.pCent);
 }
 function previsao(){
+  if(emCativeiro())return {receita:0,despesa:0};
   const inc=income(),idade=P.age+1;
   const mesada=idade>=10&&idade<18?CLS[P.cls].mes*12:0;
   const custo=custoVida(inc,idade)+Object.values(P.encargosBens).reduce((t,b)=>t+reais(b.valorCent),0)
@@ -6398,6 +6417,7 @@ function redeDeApoio(custo){
   return recebido;
 }
 function finance(salarioCent,mensalidades){
+  if(emCativeiro())return;
   const inc=reais(salarioCent)+(P.apos?P.apos*13:0),cost=custoVida(inc,P.age);
   let bz=0;
   if(salarioCent)M(reais(salarioCent),'Salário proporcional');
@@ -6456,6 +6476,8 @@ function explicarMorte(c){
   if(P.m<2000&&P.age>=18)fatores.push('a falta de dinheiro para cuidar da saúde');
   if(!temPlano()&&idade>=40)fatores.push('a ausência de plano de saúde e as longas filas do SUS');
   const lista=fatores.length?` Pesaram também ${fatores.slice(0,3).join(', ')}.`:'';
+  if(/cativeiro|trabalho for[cç]ado/i.test(c))return {causa:c,porque:'O corpo não aguentou a privação, os maus-tratos e a exaustão. Quem passa por sequestro ou trabalho escravo carrega o risco da saúde, e dessa vez a liberdade não chegou a tempo.'};
+  if(/sequestro/i.test(c))return {causa:c,porque:'Você apostou a vida num crime hediondo. Na hora do cerco, a decisão errada custou tudo.'};
   let porque;
   if(/confronto|ferimento|tiro|baleado|atingid|disparo|facada|esfaque|opera[cç][aã]o|ocorr[eê]ncia|combat|luta/i.test(c)){
     if(P.crime?.faccao&&!P.crime.saiu)porque=`A vida no crime cobrou o preço: ${P.crime.calor>=60?'o calor da polícia e dos rivais estava no limite':'a rotina de risco e as dívidas de guerra'} e, num momento de descuido, a violência chegou até você.`;
@@ -7018,7 +7040,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(estaPreso())return'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.job)return cargoExibido(P.job);if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.job)return cargoExibido(P.job);if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -7047,7 +7069,8 @@ function emojiStat(k,v){
 function render(){
   if(!P)return;
   $('av').innerHTML=meAv('#ffe9a8');$('nm').textContent=P.nome;
-  $('sub').textContent=`${P.vivo?P.age+(P.age===1?' ano':' anos'):'Viveu '+P.age+' anos'} · ${P.cid.startsWith('interior')?'Interior de '+P.uf:P.cid} · ${occ()}`;
+  $('sub').textContent=`${P.vivo?P.age+(P.age===1?' ano':' anos'):'Viveu '+P.age+' anos'} · ${localExibido()} · ${occ()}`;
+  aplicarEstadoHud();$('sub').textContent=rotuloEstadoHud()+$('sub').textContent;
   $('mon').textContent=R$(P.m);$('mon').classList.toggle('neg',P.m<0);
   $('headerYear').textContent=year()+' · dia '+P.tempo.dia;
   $('diarySubtitle').textContent=P.vivo?'Sua história em '+year():'Memórias de uma vida';
@@ -7199,6 +7222,7 @@ function renderSheet(reset=false){
   if(!sheet||!P)return;
   const[t,c]=SH_T[sheet];$('sht').textContent=t;$('shh').style.setProperty?.('--sectionAccent',c);
   const box=$('acts'),scroll=box.scrollTop||0;
+  if(emCativeiro()&&['a','c','r','s','p'].includes(sheet)){box.innerHTML=decorarAcoes(renderCativeiro(sheet),sheet);box.scrollTop=reset?0:scroll;return}
   let h='';
   const list=L=>{let g='';for(const x of L){if(x.grp!==g){g=x.grp;h+=`<h5>${esc(g)}</h5>`}const livre=['emp','curso','est','promocao'].includes(x.k)||x.k.startsWith('lux:')||x.k.startsWith('vf:'),motivo=!x.ok?(x.motivo||motivoAcao(x)):livre?'':bloqueioTempo(x.k),custo=custoTempo(x.k);h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc(x.t)}<small>${esc(motivo||[x.sub,livre?'':custo+(custo===1?' ponto':' pontos')].filter(Boolean).join(' · '))}</small></button>`}};
   const facts=rows=>`<div class="facts">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
@@ -7239,6 +7263,8 @@ function renderSheet(reset=false){
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
   if(k.startsWith('carr:')){const a=k.slice(5);carreiraAba=['pol','crime','mil'].includes(a)?a:'trab';renderSheet(true);return true}
+  if(emCativeiro()&&k.startsWith('cat:'))return executarCativeiro(k);
+  if(emCativeiro()&&!['agenda','dia','rel-voltar'].includes(k))return false;
   if(estaPreso()&&!k.startsWith('prisao:')&&!['agenda','dia','rel-voltar'].includes(k))return false;
   if(k==='agenda'){
     ask('Planejar uma data',`Dia atual: ${P.tempo.dia}. Avance dentro deste ano sem aumentar a idade nem recuperar pontos anuais.`,[
@@ -7266,7 +7292,7 @@ function executarAcao(k){
   return true;
 }
 function executarRelacao(id,j){
-  if(!P?.vivo||open||P.episodio||estaPreso())return false;
+  if(!P?.vivo||open||P.episodio||estaPreso()||emCativeiro())return false;
   const r=RELS();
   const x=listaRelacoes(r).find(x=>String(x.i)===String(id)||x.p.id===id);
   if(!x?.b[j]||bloqueioRelacao(x,j))return false;
@@ -7289,7 +7315,7 @@ addEventListener('keydown',e=>{const pop=$('resultPop');if(e.key==='Escape'&&pop
 
 // ---------- salvar ----------
 function save(){try{if(P)localStorage.setItem('vida-br',JSON.stringify(P))}catch(e){}}
-function toStart(){P=null;ultimaVista=null;ultimoLog='';closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');sortearNascimento();preview()}
+function toStart(){P=null;aplicarEstadoHud();ultimaVista=null;ultimoLog='';closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');sortearNascimento();preview()}
 $('newb').onclick=()=>{if(open||!P)return;ask('Começar uma nova vida','A vida atual será substituída. Quer continuar?',[
   ['Continuar jogando',()=>''],['Começar nova vida',()=>{Q.length=0;toStart();return''}]
 ])};
@@ -7325,7 +7351,7 @@ function migrate(p){
   if(p.fac&&p.fac.sem===undefined)Object.assign(p.fac,{sem:p.fac.y*2,periodo:p.fac.y*2,cr:Math.max(5,Math.min(9,(p.fac.resultado||60)/10)),notas:[],atrasos:0,estagio:false,ic:false});
   p.doencas??=[];p.historicoDoencas??=[];p.armas??={legal:0,ilegal:0,treino:0};p.carreiras??={};if(p.job&&!p.job.pol&&!p.job.farda)lembrarCarreira(p.job,p);
   p.social??=novoSocial();for(const [k,v] of Object.entries({equipe:{},produtos:[],metas:[],hist:[],colabs:0,freq:{ano:0,n:0}}))p.social[k]??=v;p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.crime??=novoCrime();p.farda??=novaFarda();p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;p.sexual??=novaSexualidade();p.trans??=novaIdentidade();
-  p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};
+  p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};p.cativeiro??=null;p.sequestros??=[];p.sequestrador??=novoSequestrador();p.traumaCativeiro??=0;
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};
   p.bens??={};
@@ -7378,6 +7404,519 @@ function migrate(p){
   if(!p.look)p.look={h:p.g==='F'?'longo':(p.hs?'afro':'curto'),hc:p.hair||'#1d1410',b:'nenhuma',t:1,sh:p.shirt||'#0f8a4f'};
   for(const x of [...(p.pais||[]),...(p.fil||[]),...(p.par?[p.par]:[])])if(!x.look)x.look=npcLook(x.g);
   return p;
+}
+
+// ---------- 0.19: HUD por estado, sequestro, trabalho escravo e sequestrador ----------
+// HUD: o fundo e as cores da tela mudam conforme o estado do personagem (preso, sequestrado, escravizado, internado, em guerra...).
+// Cada estado é { id, pri, nome, ico, ok:()=>bool, cores:{...} } e vence o de maior prioridade que estiver valendo.
+// Quem criar um estado novo (guerra, seita, futebol...) só precisa chamar registrarEstadoHud({...}) com a própria paleta.
+// Cada cor é um texto ('#112233') ou um par [claro, escuro]. Chaves: tela, topo, card, linha, verde, verdeEsc, ouro, ouroEsc, texto, padrao.
+const ESTADOS_HUD=[];
+const VARS_HUD={tela:['--tela'],topo:['--topo'],card:['--card'],linha:['--linha'],verde:['--verde','--g','--azul'],verdeEsc:['--verdeEsc','--gd','--azulEsc'],ouro:['--ouro'],ouroEsc:['--ouroEsc'],texto:['--azulTxt'],padrao:['--hudPadrao']};
+function registrarEstadoHud(def){
+  const i=ESTADOS_HUD.findIndex(e=>e.id===def.id);
+  if(i>=0)ESTADOS_HUD[i]=def;else ESTADOS_HUD.push(def);
+  ESTADOS_HUD.sort((a,b)=>b.pri-a.pri);
+}
+function estadoHudAtual(){
+  if(!P)return null;
+  return ESTADOS_HUD.find(e=>{try{return !!e.ok()}catch(x){return false}})||null;
+}
+const valorHud=v=>Array.isArray(v)?`light-dark(${v[0]},${v[1]})`:String(v);
+let hudAplicado=null;
+function aplicarEstadoHud(){
+  const e=estadoHudAtual(),id=e?e.id:'';
+  const corpo=typeof document!=='undefined'?document.body:null;
+  if(!corpo||hudAplicado===id)return id;
+  hudAplicado=id;
+  if(corpo.dataset){if(id)corpo.dataset.estado=id;else delete corpo.dataset.estado}
+  const st=corpo.style;
+  if(st&&st.setProperty){
+    for(const vars of Object.values(VARS_HUD))for(const v of vars)st.removeProperty(v);
+    if(e)for(const [k,v] of Object.entries(e.cores))for(const nome of VARS_HUD[k]||[])st.setProperty(nome,valorHud(v));
+  }
+  return id;
+}
+const rotuloEstadoHud=()=>{const e=estadoHudAtual();return e?e.ico+' '+e.nome+' · ':''};
+const paleta=(tela,topo,card,linha,verde,verdeEsc,ouro,ouroEsc,texto,padrao)=>({tela,topo,card,linha,verde,verdeEsc,ouro,ouroEsc,texto,padrao});
+registrarEstadoHud({id:'fim',pri:120,nome:'Fim da vida',ico:'🕯️',ok:()=>!P.vivo,
+  cores:paleta(['#d6d3d1','#0c0a09'],['#e7e5e4','#1c1917'],['#f5f5f4','#171412'],['#b8b2ad','#38322d'],'#57534e','#292524','#a8a29e','#78716c',['#292524','#d6d3d1'],'rgba(68,64,60,.10)')});
+registrarEstadoHud({id:'escravizado',pri:100,nome:'Trabalho escravo',ico:'⛓️',ok:()=>P.cativeiro?.tipo==='escravidao',
+  cores:paleta(['#e5d9cc','#0f0a06'],['#ecdcc9','#241810'],['#faf4ec','#1a120b'],['#cdb89f','#4a3524'],'#92400e','#451a03','#d97706','#92400e',['#451a03','#f1c9a0'],'rgba(120,53,15,.12)')});
+registrarEstadoHud({id:'sequestrado',pri:95,nome:'Sequestrado(a)',ico:'🔗',ok:()=>P.cativeiro?.tipo==='sequestro',
+  cores:paleta(['#d9dbea','#07070f'],['#e3e4f3','#14142a'],['#f5f5fc','#101022'],['#b9bcdc','#2b2b52'],'#3730a3','#1e1b4b','#a5b4fc','#6366f1',['#1e1b4b','#c7d2fe'],'rgba(55,48,163,.12)')});
+registrarEstadoHud({id:'preso',pri:90,nome:'Preso(a)',ico:'🔒',ok:()=>estaPreso(),
+  cores:paleta(['#cfd3d8','#0b0d10'],['#dfe3e8','#1a1e24'],['#f4f5f7','#15181d'],['#b8bec7','#2e343d'],'#4b5563','#2b323c','#e0b72b','#a98a12',['#2b323c','#cbd2dc'],'rgba(60,70,85,.12)')});
+registrarEstadoHud({id:'guerra',pri:80,nome:'Em guerra',ico:'💥',ok:()=>!!P.emGuerra||!!(P.crime?.guerra&&naCrime()),
+  cores:paleta(['#ead6d3','#120706'],['#f0dcd9','#2a100e'],['#fcf3f1','#1d0d0b'],['#d4aaa5','#512623'],'#7f1d1d','#450a0a','#f59e0b','#b45309',['#450a0a','#fecaca'],'rgba(127,29,29,.12)')});
+registrarEstadoHud({id:'internado',pri:70,nome:'Internado(a)',ico:'🏥',ok:()=>!!P.internado||P.s.sau<=12,
+  cores:paleta(['#dff1f4','#06141a'],['#e8f6f8','#0f2229'],['#f7fcfd','#0d1c22'],['#b5dbe2','#24454f'],'#0e7490','#155e75','#67e8f9','#0891b2',['#155e75','#a5f3fc'],'rgba(14,116,144,.10)')});
+registrarEstadoHud({id:'foragido',pri:60,nome:'Foragido(a)',ico:'🚨',ok:()=>!!(P.prisao?.foragido&&P.prisao.restantes>0),
+  cores:paleta(['#f4e3d3','#150d08'],['#f8dcc2','#26150b'],['#fff8f1','#1e130c'],['#ebc7a4','#4a2c16'],'#c2410c','#7c2d12','#fbbf24','#d97706',['#7c2d12','#fed7aa'],'rgba(194,65,12,.12)')});
+
+// ---------- cativeiro: sequestro e trabalho escravo (ficção; só adultos) ----------
+// Quem é sequestrado perde tudo: dinheiro, bens, emprego e contatos ficam para trás. Os caminhos de saída são o resgate da polícia,
+// o pagamento de resgate pela família, a fuga ou, no pior caso, ser vendido para o trabalho forçado numa fábrica. A fábrica e as
+// empresas são inventadas (nenhuma marca real) e o tema é inspirado em casos reais de trabalho análogo à escravidão.
+const emCativeiro=()=>!!P?.cativeiro;
+const FABRICAS=[
+  {n:'Montadora Rio Amarelo Veículos Elétricos',cidade:'um polo industrial perto de Changsha, na China'},
+  {n:'Grupo Pérola do Leste Automotiva',cidade:'um distrito industrial da província de Guangdong, na China'},
+  {n:'Fábrica de Motores Garça Branca',cidade:'uma zona fabril nos arredores de Wuhan, na China'},
+  {n:'Montadora Nova Aurora Auto',cidade:'um parque industrial da província de Jiangsu, na China'},
+  {n:'Indústria Automotiva Lótus Dourado',cidade:'uma cidade fabril da província de Zhejiang, na China'}
+];
+const novoSequestrador=()=>({ativo:false,calor:0,plano:null,total:0,ganho:0,prisoes:0,saiu:null,historico:[]});
+function localLongeDeCasa(){
+  const rk=pick(Object.keys(REG).filter(k=>k!==P.reg)),i=rnd(0,REG[rk].uf.length-1),[uf,cap]=REG[rk].uf[i],interior=chance(.5);
+  return {reg:rk,uf,cid:interior?'interior de '+uf:cap,texto:interior?'um cativeiro no interior de '+uf:'um cativeiro em '+cap};
+}
+function localExibido(){
+  if(P.cativeiro)return P.cativeiro.tipo==='escravidao'?'Fábrica na China':'Cativeiro · '+(P.cativeiro.local.uf);
+  return P.cid.startsWith('interior')?'Interior de '+P.uf:P.cid;
+}
+function perderTudoNoCativeiro(){
+  const patrimonioAntes=Math.max(0,reais(patrimonio()));
+  const perdeu={dinheiro:Math.max(0,P.m),bens:Object.keys(P.ativos||{}).length+(P.luxo||[]).length+(P.biz?1:0),emprego:P.job?P.job.n:null,contatos:pessoasSociais().filter(n=>n.vivo).length,patrimonio:patrimonioAntes};
+  if(P.caixaCent>0)M(-reais(P.caixaCent),'Levado pelos sequestradores');
+  if(P.pol?.cargo)encerrarMandato('Sequestro');
+  if(naFarda())sairFarda('Sequestro');
+  if(naCrime())sairCrime('Sequestrado(a)');
+  if(P.job)sairEmprego('Sequestro');
+  if(P.fac){registrarEducacao(P.fac.c,'Interrupção por sequestro');P.fac=null}
+  P.bens={casa:0,carro:0,moto:0};P.ativos={};P.encargosBens={};P.luxo=[];P.biz=null;
+  return perdeu;
+}
+function sequestrar(circ='abordagem',direto=false){
+  if(P.cativeiro||P.age<18)return false;
+  Q.length=0;P.episodio=null;
+  const origem={reg:P.reg,uf:P.uf,cid:P.cid},local=localLongeDeCasa(),perdeu=perderTudoNoCativeiro();
+  const familiaViva=[...P.pais,...P.fil.filter(f=>f.a>=18),...(P.par?[P.par]:[])].some(n=>n.vivo&&(n.rel??50)>=25);
+  const valor=Math.round(cl(perdeu.patrimonio*.4,30000,2500000)/1000)*1000;
+  const podeFamilia=familiaViva&&(P.cls>=2||perdeu.patrimonio>=valor||chance(P.cls===1?.5:.2));
+  P.cativeiro={tipo:'sequestro',desde:year(),anos:0,origem,local,perdeu,circ,resgate:{valor,podeFamilia},busca:5,vigia:60,confianca:10,plano:0,pistas:0,tentativas:0};
+  P.flags.sequestrado=year();
+  const quem={abordagem:'Você foi abordad'+o_a()+' na rua e levad'+o_a(),oferta:'A vaga no exterior era uma armadilha: levaram o seu passaporte e você foi levad'+o_a()}[circ]||'Você foi levad'+o_a();
+  const msg=`${quem} para ${local.texto}, muito longe de todos. Dinheiro, bens, emprego e contatos ficaram para trás: você já não tem nada além de você mesm${o_a()}.`;
+  log(msg,B);S('fel',-12);S('sau',-3);
+  if(direto){vendidoParaTrabalhoForcado('o aliciador',true);return [msg,B]}
+  return [msg,B];
+}
+function vendidoParaTrabalhoForcado(quem,silencioso=false){
+  const c=P.cativeiro;if(!c||c.tipo==='escravidao')return '';
+  const f=pick(FABRICAS);
+  Object.assign(c,{tipo:'escravidao',fabrica:f,local:{reg:c.origem.reg,uf:'China',cid:f.cidade,texto:f.n+', em '+f.cidade},denuncia:0,evid:0,rede:0,plano:0,vigia:70,confianca:0,tentativas:0,divida:rnd(30,80)*1000,anosEscravo:0,desdeEscravo:year()});
+  S('fel',-10);
+  const x=`Você foi passad${o_a()} de mão em mão por ${quem||'uma rede de aliciadores'}, com documentos falsos e uma viagem sem volta, até ${f.cidade}. A fábrica se chama "${f.n}" (empresa fictícia). O seu passaporte foi recolhido e inventaram uma dívida de ${R$(c.divida)} pela "passagem e hospedagem". Os turnos têm 14 horas, o alojamento é lotado e ninguém deixa você sair. Isto é trabalho análogo à escravidão, e é crime em qualquer país.`;
+  log(`Você foi vendid${o_a()} para trabalhar de graça na ${f.n}, em ${f.cidade}.`,B);
+  if(!silencioso)dialogoPrioritario('⛓️ Vendid'+o_a()+' para o trabalho forçado',x,[['Continuar',()=>'']]);
+  else ask('⛓️ Trabalho escravo',x,[['Continuar',()=>'']]);
+  return '';
+}
+function textoCativeiro(){
+  const c=P.cativeiro;
+  return c.tipo==='escravidao'?`Em trabalho escravo · ${c.anosEscravo} ano(s)`:`Sequestrad${o_a()} · ${c.anos} ano(s)`;
+}
+// ---- ações do cativeiro ----
+function punicaoCativeiro(c,pesada=false){
+  const esc=c.tipo==='escravidao';
+  S('sau',-(pesada?rnd(7,11):rnd(3,6)));S('fel',-rnd(3,6));c.vigia=cl(c.vigia+rnd(8,14));
+  return esc?'O supervisor aplicou um castigo: turnos dobrados, comida cortada e dias sem folga.':'Os captores perderam a paciência: ficou sem comida por dias e a vigilância aumentou.';
+}
+function tentarFuga(){
+  const c=P.cativeiro,esc=c.tipo==='escravidao';
+  c.tentativas++;
+  const p=cl(.05+c.plano/220+(esc?c.rede/500:c.confianca/400)-c.vigia/450+(P.s.sau-50)/600,.03,.4);
+  if(chance(p))return fimCativeiro('fuga');
+  c.plano=Math.max(0,c.plano-15);
+  const castigo=punicaoCativeiro(c,true);
+  if(!esc&&c.tentativas>=2&&chance(.35)){vendidoParaTrabalhoForcado('os captores');return ['A fuga falhou e os captores decidiram se livrar do "problema".',B]}
+  return ['A fuga deu errado: '+castigo,B];
+}
+function acoesCativeiro(){
+  const c=P.cativeiro,esc=c.tipo==='escravidao',L=[];
+  const add=(grp,k,t,sub,fn,ok=true,motivo='')=>L.push({grp,k:'cat:'+k,t,sub,fn,ok,motivo});
+  if(!esc){
+    add('Sobreviver','observar','Observar a rotina dos captores','Preparo da fuga +',()=>{c.plano=cl(c.plano+rnd(15,25));if(chance(.1+c.vigia/600)){c.vigia=cl(c.vigia+8);return ['Um captor percebeu o seu olhar e passou a vigiar mais.',B]}return 'Você decorou os horários, as portas e o barulho da rua.'});
+    add('Sobreviver','confianca','Ganhar a confiança dos captores','Vigilância − · confiança +',()=>{c.confianca=cl(c.confianca+rnd(10,18));c.vigia=cl(c.vigia-rnd(6,12));S('fel',-1);return 'Você ficou quiet'+o_a()+', obedeceu e começou a ser tratad'+o_a()+' como alguém que não vai criar problema.'});
+    add('Sobreviver','cuidar','Racionar a comida e cuidar da saúde','Saúde +',()=>{S('sau',rnd(2,5));S('fel',1);return 'Você dormiu quando deu, bebeu água e manteve o corpo em pé.'});
+    add('Pedir ajuda','sinal','Deixar uma pista para quem procura','Esforço de busca +',()=>{c.pistas++;c.busca=cl(c.busca+rnd(8,14));if(chance(.2+c.vigia/400)){c.vigia=cl(c.vigia+10);S('sau',-4);return ['Descobriram o seu sinal e o castigo veio em seguida.',B]}return ['Você escondeu uma mensagem onde só uma pessoa de fora veria.',G]});
+    add('Pedir ajuda','ligar','Pedir para falar com a família','Exige confiança dos captores',()=>{
+      if(!chance(.15+c.confianca/200))return ['O pedido foi negado, e a vigilância aumentou um pouco.',B];
+      c.resgate.apressado=true;S('fel',5);
+      return c.resgate.podeFamilia?['Você ouviu a voz da sua família por alguns segundos. Eles vão correr atrás do dinheiro.',G]:['Você falou com a sua família, mas eles não têm como pagar o que os captores pedem.',B];
+    },c.confianca>=20,c.confianca>=20?'':'Ganhe confiança primeiro');
+    add('Fuga','fuga','Tentar fugir','Risco de castigo · quanto mais preparo, melhor',()=>{
+      ask('Tentar a fuga',`Preparo da fuga: ${c.plano}% · vigilância dos captores: ${c.vigia}%. Se der errado, o castigo é duro.`,[['Tentar agora',tentarFuga],['Esperar uma chance melhor',()=>'Você guardou a ideia para depois.']]);return '';
+    });
+  }else{
+    add('Sobreviver','meta','Cumprir a meta do turno','Vigilância − · saúde −',()=>{c.vigia=cl(c.vigia-rnd(5,10));c.confianca=cl(c.confianca+8);S('sau',-2);S('fel',-1);return 'Você bateu a meta da linha de montagem. O supervisor te deixou em paz por uns dias.'});
+    add('Sobreviver','cuidar','Descansar no alojamento e pedir o ambulatório','Saúde +',()=>{S('sau',rnd(2,4));return 'Um colega cobriu o seu posto por duas horas e você conseguiu descansar.'});
+    add('Sobreviver','rede','Fazer amizade com outros trabalhadores','Rede de apoio + · felicidade +',()=>{c.rede=cl(c.rede+rnd(12,20));S('fel',3);return ['Você descobriu que muita gente ali tem a mesma história. Combinaram sinais para se avisar.',G]});
+    add('Reagir','evid','Registrar datas, nomes e provas','Evidências + · risco de ser descoberto',()=>{
+      if(chance(.12+c.vigia/500)){c.evid=cl(c.evid-10);return ['Um capataz achou o seu caderno escondido. '+punicaoCativeiro(c),B]}
+      c.evid=cl(c.evid+rnd(12,20));return ['Você anotou horários, nomes de supervisores e as multas inventadas, e escondeu tudo no forro do colchão.',G];
+    });
+    add('Reagir','plano','Estudar as saídas e os horários da segurança','Preparo da fuga +',()=>{c.plano=cl(c.plano+rnd(12,22));return 'Você decorou as trocas de turno, as câmeras e o portão dos fundos.'});
+    const podeDenunciar=c.evid>=15||c.rede>=20;
+    add('Reagir','denunciar','Denunciar aos fiscais do trabalho e ao consulado','Um colega empresta um celular escondido · exige evidências ou rede de apoio',()=>{
+      if(chance(.22+c.vigia/300-c.rede/400)){c.denuncia=cl(c.denuncia-15);return ['O celular foi apreendido e a denúncia travou. '+punicaoCativeiro(c,true),B]}
+      const g=rnd(20,30)+Math.round(c.evid/4)+Math.round(c.rede/8);c.denuncia=cl(c.denuncia+g);S('fel',4);
+      return [`A denúncia chegou aos auditores-fiscais do trabalho e ao consulado do Brasil (peso ${c.denuncia}%). Agora é preciso resistir até a operação.`,G];
+    },podeDenunciar,podeDenunciar?'':'Junte provas ou apoio dos colegas');
+    add('Fuga','fuga','Tentar fugir','Risco de castigo · quanto mais preparo e apoio, melhor',()=>{
+      ask('Tentar a fuga',`Preparo da fuga: ${c.plano}% · rede de apoio: ${c.rede}% · vigilância: ${c.vigia}%. Fora do portão, é um país estranho, sem passaporte.`,[['Tentar agora',tentarFuga],['Esperar uma chance melhor',()=>'Você guardou a ideia para depois.']]);return '';
+    });
+  }
+  return L;
+}
+function executarCativeiro(k){
+  const a=acoesCativeiro().find(x=>x.k===k);
+  if(!a||!a.ok||bloqueioTempo(k))return false;
+  act(k,a.fn);return true;
+}
+function renderCativeiro(aba){
+  const c=P.cativeiro,esc=c.tipo==='escravidao';
+  const barra=(n,v,cor,ico)=>`<div class="pol-meter"><span>${ico} ${n}</span><b>${v}%</b><i><em style="width:${v}%;background:${cor}"></em></i></div>`;
+  const facts=rows=>`<div class="facts">${rows.map(([a,b])=>`<div><span>${esc2(a)}</span><b>${esc2(b)}</b></div>`).join('')}</div>`;
+  if(aba==='c')return '<p class="relmuted">Sem carreira, sem estudos, sem documentos. Você perdeu o emprego e tudo o que tinha. Quando a liberdade chegar, recomeçar será a primeira tarefa.</p>';
+  if(aba==='r')return `<p class="relmuted">Você está longe de todos. ${c.perdeu.contatos} pessoa(s) ficaram para trás e ninguém aqui sabe o seu nome de verdade. As ligações só acontecem quando os captores permitem.</p>`;
+  if(aba==='s')return '<p class="relmuted">Sem celular, sem redes, sem internet.</p>';
+  if(aba==='p')return facts([['Caixa','R$ 0'],['Bens','Nenhum: tudo ficou para trás'],...(c.perdeu.patrimonio?[['Patrimônio perdido',R$(c.perdeu.patrimonio)]]:[])]);
+  let h=`<div class="pol-hero" style="--pc:${esc?'#92400e':'#3730a3'}"><div class="pol-ico">${esc?'⛓️':'🔗'}</div><div><b>${esc?'Trabalho escravo':'Sequestrad'+o_a()}</b><small>${esc2(esc?c.local.texto:c.local.texto+' · '+c.local.uf)}</small></div></div>`;
+  if(esc)h+=`<div class="pol-meters">${barra('Rede de apoio',c.rede,'linear-gradient(90deg,#22c55e,#15803d)','🤝')}${barra('Evidências',c.evid,'linear-gradient(90deg,#f59e0b,#ea580c)','📓')}${barra('Denúncia aos fiscais',c.denuncia,'linear-gradient(90deg,#0ea5e9,#6366f1)','📣')}${barra('Vigilância',c.vigia,'linear-gradient(90deg,#f87171,#b91c1c)','👁️')}</div>`;
+  else h+=`<div class="pol-meters">${barra('Preparo da fuga',c.plano,'linear-gradient(90deg,#22c55e,#15803d)','🧭')}${barra('Esforço de busca',c.busca,'linear-gradient(90deg,#0ea5e9,#6366f1)','🔎')}${barra('Confiança dos captores',c.confianca,'linear-gradient(90deg,#f59e0b,#ea580c)','🤐')}${barra('Vigilância',c.vigia,'linear-gradient(90deg,#f87171,#b91c1c)','👁️')}</div>`;
+  h+=facts(esc?[['Situação',textoCativeiro()],['Empresa (fictícia)',c.fabrica.n],['Dívida inventada',R$(c.divida)],['Preparo da fuga',c.plano+'%'],['Vida antes',c.origem.cid.startsWith('interior')?'Interior de '+c.origem.uf:c.origem.cid]]:[['Situação',textoCativeiro()],['Resgate pedido',c.resgate.podeFamilia?R$(c.resgate.valor):'A família não tem como pagar'],['Vida antes',c.origem.cid.startsWith('interior')?'Interior de '+c.origem.uf:c.origem.cid],['Perdeu',R$(c.perdeu.dinheiro)+' e '+c.perdeu.bens+' bem(ns)']]);
+  let g='';
+  for(const x of acoesCativeiro()){
+    if(x.grp!==g){g=x.grp;h+=`<h5>${esc2(g)}</h5>`}
+    const motivo=!x.ok?x.motivo:bloqueioTempo(x.k);
+    h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc2(x.t)}<small>${esc2(motivo||x.sub+' · 1 ponto')}</small></button>`;
+  }
+  return h;
+}
+const esc2=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ---- virada do ano em cativeiro ----
+function anoCativeiro(anterior){
+  const c=P.cativeiro;if(!c)return;
+  const esc=c.tipo==='escravidao';
+  c.anos++;if(esc)c.anosEscravo++;
+  S('sau',-(esc?rnd(5,10):rnd(2,5)));S('fel',-(esc?rnd(5,9):rnd(4,8)));
+  P.condicionamento=cl((P.condicionamento??50)-(esc?3:2));
+  c.vigia=cl(c.vigia+rnd(-8,6));
+  log(esc?`Mais um ano na ${c.fabrica.n}: ${pick(['turnos de 14 horas','a dívida que nunca diminui','o alojamento lotado','a saudade de casa'])}.`:`Mais um ano em cativeiro: ${pick(['a espera que não acaba','a comida racionada','as horas contadas pela luz da janela','o medo de ser esquecid'+o_a()])}.`,B);
+  if(P.s.sau<=0)return die(esc?'exaustão e maus-tratos no trabalho forçado':'maus-tratos e privação no cativeiro');
+  let fim=false;
+  if(esc)fim=resolverEscravidao(c);else fim=resolverSequestro(c);
+  if(!fim&&P.cativeiro)eventoCativeiro(c);
+  if(P.vivo&&P.age>=68&&chance((P.age-66)*.014))return die('causas naturais');
+}
+function resolverSequestro(c){
+  c.busca=cl(c.busca+rnd(6,16)+c.pistas*3);
+  if(c.resgate.podeFamilia&&chance(.28+c.anos*.08+(c.resgate.apressado?.18:0))){fimCativeiro('resgate');return true}
+  if(chance(cl((c.busca-35)/220+c.pistas*.03,0,.5))){fimCativeiro('policia');return true}
+  if(c.anos>=5){if(chance(.5))fimCativeiro('policia');else vendidoParaTrabalhoForcado('os captores');return true}
+  if(c.anos>=2&&chance(.1+c.anos*.06+(c.resgate.podeFamilia?0:.08))){vendidoParaTrabalhoForcado('os captores');return true}
+  return false;
+}
+function resolverEscravidao(c){
+  // Mesmo sem denúncia, uma fiscalização por acaso pode chegar à fábrica.
+  if(c.denuncia>=100||(c.denuncia>=60&&chance(.4))||(c.denuncia>0&&chance(.04+c.denuncia/400))||(c.anosEscravo>=2&&chance(.05))||(c.anosEscravo>=7&&chance(.4))){fimCativeiro('fiscais');return true}
+  return false;
+}
+const EVENTOS_CATIVEIRO_SEQ=[
+  {t:'📞 A ligação para a sua família',x:'Os captores usaram o seu celular antigo para ligar para a sua família. Do outro lado, ninguém acredita de primeira, e depois pedem uma prova de que você está vivo.',ch:[['Mandar um recado que só a família entenderia',c=>{c.busca=cl(c.busca+10);c.pistas++;return ['O recado escapou do roteiro dos captores e a polícia ganhou uma pista.',G]}],['Dizer o que os captores mandaram',c=>{c.confianca=cl(c.confianca+8);return 'Você repetiu o que mandaram, sem chamar atenção.'}],['Pedir para a família não pagar nada',c=>{c.resgate.apressado=false;S('fel',-2);return ['A família ficou desesperada com o pedido.',B]}]]},
+  {t:'🗣️ O captor puxa conversa',x:'Um dos captores, mais novo, começou a falar da própria vida. Tem filho pequeno, está endividado e parece cansado do que faz.',ch:[['Ouvir e criar um laço',c=>{c.confianca=cl(c.confianca+12);c.vigia=cl(c.vigia-8);return 'Falar com ele ajudou a passar o tempo, e a guarda baixou um pouco.'}],['Tentar convencê-lo a soltar você',c=>{if(chance(.2+c.confianca/300)){c.plano=cl(c.plano+20);return ['Ele não soltou você, mas deixou escapar o horário da troca de turno.',G]}c.vigia=cl(c.vigia+10);return ['Ele contou aos outros e a vigilância aumentou.',B]}],['Ficar em silêncio',c=>'Você não disse nada e ele desistiu da conversa.']]},
+  {t:'🤒 Febre no cativeiro',x:'Você acordou com febre e dor de garganta. Ninguém ali quer o trabalho de levar você a um médico.',ch:[['Pedir um remédio e água limpa',c=>{if(chance(.5+c.confianca/250)){S('sau',3);return 'Trouxeram um comprimido e água. Foi o suficiente.'}S('sau',-4);return ['O pedido foi ignorado e a febre demorou a passar.',B]}],['Aguentar sozinh@ e racionar as forças',c=>{S('sau',-2);return 'Você passou uns dias muito mal, mas melhorou.'}]]},
+  {t:'🚗 Mudança de esconderijo',x:'No meio da noite, os captores vendaram você e levaram para outro lugar. Havia sirenes ao longe.',ch:[['Memorizar o caminho pelos sons e pelas curvas',c=>{c.plano=cl(c.plano+15);return 'Você guardou cada curva e cada buzina.'}],['Tentar deixar uma pista no carro',c=>{if(chance(.45)){c.busca=cl(c.busca+14);c.pistas++;return ['Uma pista ficou para trás, e a polícia achou.',G]}c.vigia=cl(c.vigia+8);return ['Perceberam e redobraram a atenção.',B]}],['Obedecer e não chamar atenção',c=>{c.vigia=cl(c.vigia-5);return 'Tudo correu sem sobressaltos.'}]]},
+  {t:'📺 A notícia na televisão',x:'Pela fresta da porta, você ouviu o seu nome no noticiário: a sua família faz apelos e a polícia diz que investiga.',ch:[['Se agarrar a isso para ter esperança',c=>{S('fel',5);c.busca=cl(c.busca+4);return ['Saber que procuram você deu forças para o ano que vem.',G]}],['Ficar ainda mais ansios@',c=>{S('fel',-4);return ['A ansiedade pesou a semana inteira.',B]}]]}
+];
+const EVENTOS_CATIVEIRO_ESC=[
+  {t:'🏭 Turno dobrado na linha',x:'Uma encomenda urgente de carros elétricos fez a fábrica dobrar o turno. Quem não aguentar o ritmo perde o único dia de folga do mês.',ch:[['Aguentar o ritmo até o fim',c=>{S('sau',-5);c.vigia=cl(c.vigia-6);return ['Você aguentou, mas o corpo cobrou.',B]}],['Pedir uma pausa para beber água',c=>{if(chance(.5)){S('sau',-1);return 'O supervisor deixou, a contragosto.'}punicaoCativeiro(c);return ['O pedido foi negado e rendeu uma advertência.',B]}],['Combinar com os colegas um revezamento',c=>{c.rede=cl(c.rede+10);S('sau',-2);return ['O revezamento aliviou a todos.',G]}]]},
+  {t:'📄 O passaporte e a dívida',x:'O gerente de pessoal mostrou uma planilha: passagem, hospedagem, uniforme e comida viraram uma dívida que só aumenta. "Quando quitar, você vai embora", disse.',ch:[['Anotar os valores e as datas em segredo',c=>{c.evid=cl(c.evid+14);return ['Um dia essa planilha será prova.',G]}],['Contestar a dívida',c=>{punicaoCativeiro(c);return ['Contestar custou caro: castigo e advertência.',B]}],['Aceitar sem discutir',c=>{c.vigia=cl(c.vigia-6);S('fel',-3);return 'Você baixou a cabeça. A dívida continua lá.'}]]},
+  {t:'🤕 Acidente na linha de montagem',x:'Um colega se machucou numa máquina sem proteção e foi levado ao ambulatório da fábrica, sem registro nenhum.',ch:[['Ajudar o colega e guardar o nome dele',c=>{c.rede=cl(c.rede+10);c.evid=cl(c.evid+8);S('sau',-1);return ['Você ajudou e anotou tudo que viu.',G]}],['Ficar no posto para não ser punido',c=>{S('fel',-3);return ['O medo falou mais alto, e isso pesou depois.',B]}]]},
+  {t:'🔍 Visita de auditoria de fachada',x:'Uma comitiva de auditoria visitou a fábrica. Horas antes, os supervisores esconderam os trabalhadores que estavam piores e limparam os alojamentos.',ch:[['Tentar falar com um dos auditores',c=>{if(chance(.3+c.rede/300)){c.denuncia=cl(c.denuncia+25);return ['Você conseguiu passar um bilhete e o nome da fábrica. A denúncia ganhou peso.',G]}punicaoCativeiro(c,true);return ['Você foi flagrado: castigo severo.',B]}],['Ficar em silêncio',c=>{S('fel',-2);return 'A auditoria foi embora sem ver nada.'}]]},
+  {t:'📱 O celular escondido',x:'Um colega guardou um celular velho dentro da marmita. Ele diz que dá para mandar uma mensagem para o consulado do Brasil e para a família, mas só uma vez.',ch:[['Denunciar aos fiscais e ao consulado',c=>{if(chance(.2+c.vigia/400)){punicaoCativeiro(c);return ['O aparelho foi encontrado antes do envio.',B]}c.denuncia=cl(c.denuncia+28+Math.round(c.evid/5));return ['A mensagem saiu. Agora é resistir até alguém aparecer.',G]}],['Mandar só um recado para a família',c=>{S('fel',6);return ['A sua família agora sabe que você está vivo.',G]}],['Recusar por medo',c=>{S('fel',-3);return 'O medo de ser descoberto falou mais alto.'}]]},
+  {t:'🧱 A proposta do supervisor',x:'O supervisor ofereceu um turno mais leve em troca de você dedurar quem anda conversando de portão a portão.',ch:[['Recusar',c=>{c.rede=cl(c.rede+8);S('fel',2);return ['Você preferiu o turno pesado a trair os colegas.',G]}],['Aceitar',c=>{c.vigia=cl(c.vigia-10);c.rede=cl(c.rede-20);S('fel',-6);return ['O turno ficou mais leve, mas você perdeu a confiança dos colegas.',B]}]]}
+];
+function eventoCativeiro(c){
+  const lista=(c.tipo==='escravidao'?EVENTOS_CATIVEIRO_ESC:EVENTOS_CATIVEIRO_SEQ).filter(e=>e.t!==c.ultimoEvento);
+  const e=pick(lista);c.ultimoEvento=e.t;
+  ask(e.t,e.x,e.ch.map(([l,fn])=>[l,()=>P.cativeiro?fn(P.cativeiro):'']));
+}
+// ---- saída do cativeiro ----
+const FINS_CATIVEIRO={
+  policia:{t:'🚔 Resgate pela polícia',x:()=>'Uma operação policial bem planejada chegou ao esconderijo ao amanhecer. Os captores foram presos e você saiu andando, exaust'+o_a()+', com um cobertor nos ombros.',fx:()=>{S('fel',8);S('sau',-3);return 'A polícia usou as pistas que você deixou e as ligações dos captores para chegar até você.'}},
+  resgate:{t:'💵 A família pagou o resgate',x:c=>`Depois de meses de negociação, a sua família reuniu ${R$(c.resgate.valor)} (vendeu carro, juntou economias, pediu emprestado) e pagou. Os captores deixaram você num posto de gasolina, à noite.`,fx:c=>{S('fel',6);for(const n of P.pais.filter(x=>x.vivo))n.rel=cl((n.rel??50)+10);P.flags.resgatePago=year();return 'A sua família não mediu esforços para trazer você de volta. O laço com eles ficou mais forte.'}},
+  fuga:{t:'🏃 A fuga deu certo',x:c=>c.tipo==='escravidao'?'Numa troca de turno, você atravessou o portão dos fundos e foi parar numa delegacia, onde pediu para falar com o consulado do Brasil.':'Numa distração dos captores, você correu até uma estrada e pediu ajuda ao primeiro carro que passou.',fx:()=>{S('fel',10);S('sau',-4);return 'Você escapou sem nada além da roupa do corpo.'}},
+  fiscais:{t:'🛡️ Resgate pelos fiscais do trabalho',x:c=>`Uma operação conjunta de auditores-fiscais do trabalho e autoridades locais, acionada pelas denúncias, entrou na ${c.fabrica.n}. Os trabalhadores foram retirados dos alojamentos e a empresa foi autuada.`,fx:()=>{const v=1518*3,ind=rnd(18000,45000);M(v,'Seguro-desemprego do trabalhador resgatado');M(ind,'Verbas rescisórias e indenização');S('fel',12);return `Você foi repatriad${o_a()} com apoio do consulado e recebeu o seguro-desemprego do trabalhador resgatado (${R$(v)}) e ${R$(ind)} de verbas rescisórias e indenização.`}}
+};
+function fimCativeiro(como){
+  const c=P.cativeiro;if(!c)return '';
+  const f=FINS_CATIVEIRO[como]||FINS_CATIVEIRO.fuga,anos=c.anos;
+  const x=f.x(c);
+  const efeito=f.fx(c);
+  P.sequestros.push({ano:year(),tipo:c.tipo,anos,desfecho:como,local:c.local.texto});
+  P.flags.sequestrado=year();
+  const origem=c.origem;
+  P.cativeiro=null;
+  P.traumaCativeiro=Math.min(6,2+Math.ceil(anos/2)+(c.tipo==='escravidao'?1:0));
+  for(const n of pessoasSociais())if(n.vivo)n.rel=cl((n.rel??50)-Math.min(25,6+anos*3));
+  log(`${f.t.replace(/^\S+\s/,'')}. ${efeito}`,G);
+  const casa=origem.cid.startsWith('interior')?'o interior de '+origem.uf:origem.cid;
+  dialogoPrioritario(f.t,x+' '+efeito+' Você passou '+anos+' ano(s) longe de todos. Os documentos, o dinheiro, os bens e o emprego não existem mais. Para onde você vai agora?',[
+    ['Voltar para casa, em '+casa,()=>{
+      const ajuda=P.pais.find(n=>n.vivo&&(n.rel??50)>=40);
+      if(ajuda){const v=rnd(2000,6000)+P.cls*2000;M(v,'Ajuda da família');S('fel',4);return [`${ajuda.n.split(' ')[0]} recebeu você com um abraço longo, deu um teto e ${R$(v)} para recomeçar. Tirar a segunda via dos documentos foi o primeiro passo.`,G]}
+      S('fel',2);return ['Você voltou para casa com a roupa do corpo e um plano: tirar a segunda via dos documentos e recomeçar do zero.',G];
+    }],
+    ['Recomeçar em outro estado, longe de tudo isso',()=>{escolherEstado();return ''}]
+  ]);
+  return '';
+}
+function anoTraumaCativeiro(){
+  if(!(P.traumaCativeiro>0))return;
+  P.traumaCativeiro--;S('fel',-rnd(1,3));S('sau',-1);
+  log(pick(['Os pesadelos do cativeiro ainda voltam de madrugada.','Barulho de carro freando faz você tremer.','Você evita lugares escuros e ruas vazias.','Em dias bons, você quase esquece. Em dias ruins, tudo volta.']),B);
+  if(P.flags.terapiaCativeiro!==P.flags.sequestrado){
+    P.flags.terapiaCativeiro=P.flags.sequestrado;
+    ask('🧠 As marcas do cativeiro','Passar por um sequestro ou por trabalho escravo deixa marcas. Um profissional de saúde mental pode ajudar a atravessar isso.',[
+      ['Procurar atendimento psicológico no SUS (grátis, com fila)',()=>{P.traumaCativeiro=Math.max(0,P.traumaCativeiro-1);S('fel',3);return ['Depois de uma fila de meses, você começou a terapia. Falar ajudou.',G]}],
+      ['Pagar terapia particular (R$ 6.000)',()=>{M(-6000,'Terapia após o cativeiro');P.traumaCativeiro=Math.max(0,P.traumaCativeiro-3);S('fel',6);return ['Sessões toda semana mudaram o seu ano.',G]},()=>!temSaldo(6000)],
+      ['Seguir em frente sozinho(a)',()=>{S('fel',-2);return ['Você preferiu não mexer no assunto.',B]}]
+    ]);
+  }
+}
+// ---- quando o sequestro acontece ----
+function chanceSequestro(){
+  if(P.age<18||P.age>75||P.cativeiro||estaPreso()||P.reality)return 0;
+  let p=.004;
+  const pat=reais(patrimonio());
+  p+=pat>3e6?.012:pat>5e5?.006:0;
+  if(P.cls===3)p+=.004;
+  if(P.pol?.cargo)p+=.006;
+  if(P.social?.ativo&&totalSeg()>1e6)p+=.004;
+  if(P.biz||(P.job&&P.job.sal>=15000))p+=.003;
+  if(P.sequestros?.length)p*=.5;
+  return Math.min(p,.03);
+}
+function abordagemSequestro(){
+  ask('🚗 Abordagem na rua','Na volta para casa, um carro fecha a sua frente. Dois homens desembarcam e mandam você entrar. Tudo acontece em segundos.',[
+    ['Tentar correr e pedir ajuda',()=>{
+      if(chance(.25+(P.condicionamento??50)/400)){S('fel',-3);return ['Você correu e gritou até aparecer gente. O carro sumiu na esquina e você chegou em casa tremendo, mas livre.',G]}
+      S('sau',-3);return sequestrar();
+    }],
+    ['Obedecer e não reagir',()=>sequestrar()],
+    ['Tentar negociar',()=>{
+      if(chance(.12)){const v=Math.min(Math.max(0,P.m),rnd(500,3000));M(-v,'Dado aos assaltantes');S('fel',-5);return [`Você convenceu os homens de que era só um assalto e entregou ${R$(v)} e o celular. Eles foram embora.`,B]}
+      return sequestrar();
+    }]
+  ]);
+}
+function propostaExterior(){
+  ask('🌏 Vaga no exterior','Uma agência que você nunca ouviu falar ("Ponte Dourada Recrutamento", fictícia) ofereceu uma vaga numa montadora na China, com salário em dólar, passagem paga e alojamento incluído. Pede só o passaporte e uma taxa simbólica.',[
+    ['Pesquisar a agência e ligar para o consulado antes',()=>{S('int',1);return ['A agência não existia nos cadastros oficiais, e o consulado confirmou que era golpe de tráfico de pessoas. Você se livrou de uma armadilha.',G]}],
+    ['Aceitar a vaga e entregar o passaporte',()=>{if(chance(.5)){S('fel',4);return ['A empresa era séria, mas a vaga era bem menos do que prometeram. Você voltou para casa depois de seis meses.']}return sequestrar('oferta',true)}],
+    ['Recusar por desconfiança',()=>{S('fel',1);return 'Desconfiou da oferta boa demais e seguiu a vida.'}]
+  ]);
+}
+function falsoSequestroVitima(){
+  const parentes=[...P.pais,...P.fil.filter(f=>f.a>=18),...(P.par?[P.par]:[])].filter(n=>n.vivo);
+  if(!parentes.length)return false;
+  const n=pick(parentes),nome=n.n.split(' ')[0],valor=pick([3000,5000,8000,12000]);
+  ask('📞 Ligação de número desconhecido',`Uma voz abafada diz que sequestrou ${nome} e exige ${R$(valor)} por Pix em dez minutos. Ao fundo, alguém chora. "Não desliga ou ele(a) paga por isso!"`,[
+    ['Desligar e ligar direto para '+nome,()=>{S('fel',-1);return ['Era o golpe do falso sequestro: '+nome+' estava bem, no trabalho. Você bloqueou o número.',G]}],
+    ['Fazer o Pix para não arriscar',()=>{M(-valor,'Golpe do falso sequestro');S('fel',-8);return [`Era golpe. ${R$(valor)} perdidos e uma raiva enorme.`,B]},()=>!temSaldo(valor)],
+    ['Avisar a polícia e manter a calma',()=>{S('int',1);return ['A polícia confirmou que era golpe, comum, aplicado por quem liga de dentro de presídios e de outros estados.',G]}]
+  ]);
+  return true;
+}
+// Sorteio que só espia a sequência do jogo, sem consumi-la: acrescentar este evento raro não muda o resto dos sorteios do ano.
+function sorteioFixo(sal){
+  let x=((P.seed||1)^Math.imul(sal+1,2654435761))>>>0;
+  x=Math.imul(x^(x>>>15),2246822519)>>>0;x=Math.imul(x^(x>>>13),3266489917)>>>0;x^=x>>>16;
+  return (x>>>0)/4294967296;
+}
+function sequestroAleatorio(){
+  if(!P.vivo||estaPreso()||emCativeiro())return false;
+  anoTraumaCativeiro();
+  anoSequestrador();
+  const p=chanceSequestro();
+  if(p&&sorteioFixo(1)<p){abordagemSequestro();return true}
+  if(P.age>=18&&P.age<=40&&(!P.job||P.job.sal<4000)&&sorteioFixo(2)<.006)propostaExterior();
+  else if(P.age>=18&&sorteioFixo(3)<.02)falsoSequestroVitima();
+  return false;
+}
+
+// ---------- a carreira de sequestrador (só adultos como alvo) ----------
+// Regra ficcional e abstrata: planejar, escolher um alvo ADULTO, negociar, fugir da polícia. O jogo nunca permite crianças como alvo.
+// Extorsão mediante sequestro é crime hediondo no Brasil (reclusão de 8 a 15 anos, art. 159 do Código Penal).
+const NIVEIS_SEQ=['Aprendiz','Planejador(a)','Chefe de quadrilha','Mente da organização'];
+const nivelSeq=()=>{const t=P.sequestrador.total;return t>=6?3:t>=3?2:t>=1?1:0};
+const ALVOS_SEQ={
+  herdeiro:{n:'Profissional liberal ou herdeiro(a) adulto(a)',d:'Ganho médio · risco menor',custo:8000,ganho:[60000,300000],risco:.22,prep:1,equipe:1,idade:[28,55]},
+  empresario:{n:'Empresário(a) rico(a)',d:'Ganho alto · segurança particular',custo:25000,ganho:[300000,1500000],risco:.34,prep:2,equipe:1,idade:[35,68]},
+  politico:{n:'Político(a) ou autoridade',d:'Ganho enorme · a Polícia Federal entra no caso',custo:60000,ganho:[800000,4000000],risco:.5,prep:3,equipe:2,idade:[38,70]},
+  falso:{n:'Golpe do falso sequestro',d:'Ninguém é levado: só uma ligação e um Pix · ganho baixo, risco menor',custo:2000,ganho:[3000,25000],risco:.12,prep:1,equipe:0,idade:[30,60],falso:true}
+};
+function bloqueioSequestrador(){
+  if(P.age<18)return 'A partir dos 18 anos';
+  if(estaPreso())return 'Na prisão';
+  if(emCativeiro())return 'Você está em cativeiro';
+  if(P.pol?.cargo)return 'Você tem um mandato político';
+  if(naFarda())return 'Você está na '+corpAtual().s+': entregue a farda antes';
+  return '';
+}
+function presoSequestrador(motivo,anos){
+  const s=P.sequestrador;
+  s.prisoes++;s.plano=null;s.calor=Math.round(s.calor*.4);
+  registrarCrime('Prisão',motivo+' · '+anos+' anos');s.historico.push({ano:year(),tipo:'Prisão',detalhe:motivo});
+  recolherPrisao(anos,motivo);
+  return anos;
+}
+function renderSequestrador(){
+  const s=P.sequestrador;if(!s)return '';
+  const btn=(k,tit,sub,motivo)=>`<button class="act" data-k="${esc2(k)}" ${motivo||!P.vivo?'disabled':''}>${esc2(tit)}<small>${esc2(motivo||sub)}</small></button>`;
+  let h='<h5>🕶️ Sequestrador (carreira do crime)</h5>';
+  h+='<p class="relmuted">Ficção: planejar, negociar e escapar da polícia. Os alvos são sempre adultos, e o jogo não permite escolher crianças. Extorsão mediante sequestro é crime hediondo: reclusão de 8 a 15 anos.</p>';
+  if(!s.ativo){
+    h+=btn('crime:seq-entrar','Virar sequestrador','Planejar sequestros de alvos adultos · risco de prisão ou morte',bloqueioSequestrador());
+    if(s.saiu)h+=`<div class="facts"><div><span>Saiu da carreira em</span><b>${s.saiu}</b></div></div>`;
+  }else{
+    const pl=s.plano,al=pl?ALVOS_SEQ[pl.alvo]:null;
+    h+=`<div class="facts">${[['Nível',NIVEIS_SEQ[nivelSeq()]],['Calor da polícia',s.calor+'%'],['Sequestros concluídos',String(s.total)],['Ganhos',R$(s.ganho)],['Prisões',String(s.prisoes)],...(pl?[['Plano atual',al.n+' · '+pl.nome+', '+pl.idade+' anos'],['Preparo',`vigilância ${pl.prep}/${al.prep}`+(al.equipe?` · equipe ${pl.equipe}/${al.equipe}`:'')]]:[])].map(([a,b])=>`<div><span>${esc2(a)}</span><b>${esc2(b)}</b></div>`).join('')}</div>`;
+    const bloq=bloqueioSequestrador();
+    if(!pl)h+=btn('crime:seq-planejar','Planejar um sequestro','Escolher um alvo adulto · custo de R$ 2.000 a R$ 60.000 · 1 ponto',bloq||bloqueioTempo('crime:seq-planejar'));
+    else{
+      h+=btn('crime:seq-vigiar','Estudar a rotina do alvo','Vigilância +, calor um pouco maior · 1 ponto',bloq||(pl.prep>=al.prep+1?'Já sabe tudo o que precisa':bloqueioTempo('crime:seq-vigiar')));
+      if(al.equipe)h+=btn('crime:seq-equipe','Montar a equipe e o esconderijo','Custa 40% do plano · risco de informante · 1 ponto',bloq||(pl.equipe>=al.equipe+1?'Equipe completa':bloqueioTempo('crime:seq-equipe')));
+      const falta=pl.prep<al.prep?'Falta estudar a rotina':pl.equipe<al.equipe?'Falta montar a equipe':'';
+      h+=btn('crime:seq-executar',al.falso?'Fazer a ligação do golpe':'Executar o sequestro','Depois vem a negociação do resgate · 1 ponto',bloq||falta||bloqueioTempo('crime:seq-executar'));
+      h+=btn('crime:seq-abortar','Abandonar o plano','Perde o dinheiro investido','');
+    }
+    h+=btn('crime:seq-sair','Largar essa vida','Calor esfria com o tempo','');
+  }
+  if(s.historico.length)h+='<h5>📜 Ficha de sequestrador</h5>'+`<div class="facts">${s.historico.slice(-6).reverse().map(x=>`<div><span>${x.ano} · ${esc2(x.tipo)}</span><b>${esc2(x.detalhe)}</b></div>`).join('')}</div>`;
+  return h;
+}
+function executarSequestrador(acao){
+  const s=P.sequestrador,k='crime:'+acao;
+  if(!s)return false;
+  if(acao==='seq-sair'){if(!s.ativo)return false;s.ativo=false;s.plano=null;s.saiu=year();s.historico.push({ano:year(),tipo:'Saída',detalhe:'Largou a carreira'});log('Você largou a vida de sequestrador.',G);render();save();return true}
+  if(acao==='seq-abortar'){if(!s.plano)return false;s.plano=null;s.historico.push({ano:year(),tipo:'Plano abortado',detalhe:'Desistiu antes de executar'});log('Você abandonou o plano.');render();save();return true}
+  if(bloqueioSequestrador())return false;
+  if(acao==='seq-entrar'){
+    if(s.ativo)return false;
+    ask('Virar sequestrador','Você vai planejar sequestros de adultos para exigir resgate. É um crime hediondo, com pena longa e risco de morte. Nunca crianças. Tem certeza?',[
+      ['Entrar nessa vida',()=>{s.ativo=true;s.historico.push({ano:year(),tipo:'Entrada',detalhe:'Começou como aprendiz'});S('fel',-3);return ['Você começou a planejar. Agora cada passo conta.',B]}],
+      ['Desistir',()=>'Você preferiu ficar longe disso.']
+    ]);
+    return true;
+  }
+  if(!s.ativo)return false;
+  const pl=s.plano,al=pl?ALVOS_SEQ[pl.alvo]:null;
+  if(acao==='seq-planejar'){
+    if(pl||bloqueioTempo(k))return false;
+    ask('Escolher o alvo','Quem entra no plano? São sempre pessoas adultas. Planejar custa dinheiro: pesquisa, carro, aluguel de um local.',[
+      ...Object.entries(ALVOS_SEQ).map(([ak,a])=>[`${a.n} — ${a.d} · ${R$(a.custo)}`,()=>{
+        if(!gastarTempo(k))return '';
+        M(-a.custo,'Planejamento de sequestro');
+        const g=pick(['M','F']);
+        s.plano={alvo:ak,nome:randName(g,P.reg),idade:rnd(a.idade[0],a.idade[1]),prep:0,equipe:0,ano:year(),custo:a.custo};
+        s.historico.push({ano:year(),tipo:'Plano',detalhe:a.n});
+        return `Você escolheu o alvo: ${s.plano.nome}, ${s.plano.idade} anos. Agora é estudar a rotina.`;
+      },()=>!temSaldo(a.custo)]),
+      ['Desistir',()=>'']
+    ]);
+    return true;
+  }
+  if(!pl||bloqueioTempo(k))return false;
+  if(acao==='seq-vigiar'){
+    act(k,()=>{pl.prep=Math.min(al.prep+1,pl.prep+1);s.calor=cl(s.calor+rnd(2,5));
+      if(chance(.12)){pl.prep=Math.max(0,pl.prep-1);return ['O alvo contratou seguranças e mudou de rotina: parte do estudo foi perdida.',B]}
+      return 'Você passou semanas anotando horários, trajetos e hábitos de '+pl.nome+'.'});
+    return true;
+  }
+  if(acao==='seq-equipe'){
+    if(!al.equipe||pl.equipe>=al.equipe+1||!temSaldo(Math.round(pl.custo*.4)))return false;
+    act(k,()=>{M(-Math.round(pl.custo*.4),'Equipe e esconderijo');pl.equipe++;
+      if(chance(.12)){s.calor=cl(s.calor+10);return ['Um dos recrutados falou demais num bar, e a polícia pode ter ouvido.',B]}
+      return 'Você fechou a equipe e alugou um local discreto.'});
+    return true;
+  }
+  if(acao==='seq-executar'){
+    if(pl.prep<al.prep||pl.equipe<al.equipe)return false;
+    act(k,realizarSequestro);return true;
+  }
+  return false;
+}
+function realizarSequestro(){
+  const s=P.sequestrador,pl=s.plano,al=ALVOS_SEQ[pl.alvo];
+  const base=.74+pl.prep*.04+pl.equipe*.04+nivelSeq()*.04-s.calor/400-al.risco*.35;
+  s.calor=cl(s.calor+(al.falso?6:18));
+  if(!chance(cl(base,.2,.92))){
+    s.plano=null;s.calor=cl(s.calor+15);
+    if(chance(.3+s.calor/250)){const anos=presoSequestrador(al.falso?'Extorsão (falso sequestro)':'Tentativa de extorsão mediante sequestro',al.falso?rnd(3,6):rnd(5,9));return ['A polícia estava esperando: você foi preso. Pena de '+anos+' anos.',B]}
+    return ['O plano desandou: o alvo mudou de rota e a polícia foi avisada. Você perdeu o dinheiro investido e saiu de cena.',B];
+  }
+  if(al.falso){
+    if(chance(.7)){const v=rnd(al.ganho[0],al.ganho[1]);M(v,'Golpe do falso sequestro');s.total++;s.ganho+=v;registrarCrime('Golpe','Falso sequestro: '+R$(v));s.historico.push({ano:year(),tipo:'Golpe',detalhe:R$(v)});s.plano=null;S('fel',-2);return [`A vítima do golpe entrou em pânico e fez o Pix de ${R$(v)} sem ligar para o parente. Ninguém foi levado, mas a polícia já monta o caso.`,B]}
+    s.plano=null;
+    if(chance(.35)){const anos=presoSequestrador('Extorsão (falso sequestro)',rnd(3,7));return ['A ligação foi rastreada: você foi preso. Pena de '+anos+' anos.',B]}
+    return ['A vítima desconfiou e desligou. O golpe não rendeu nada.',B];
+  }
+  pl.teto=rnd(al.ganho[0],al.ganho[1]);
+  negociarSequestro();
+  return '';
+}
+function negociarSequestro(){
+  const s=P.sequestrador,pl=s.plano,al=ALVOS_SEQ[pl.alvo],t=pl.teto;
+  ask('📞 Negociação do resgate',`${pl.nome}, de ${pl.idade} anos, está sob o seu controle e a família espera a sua ligação. Quanto você pede?`,[
+    [`Pedir pouco e rápido (${R$(Math.round(t*.5))})`,()=>desfechoSequestro(.5,.82)],
+    [`Pedir o valor justo (${R$(t)})`,()=>desfechoSequestro(1,.62)],
+    [`Pedir muito mais (${R$(Math.round(t*1.8))})`,()=>desfechoSequestro(1.8,.4)]
+  ]);
+}
+function desfechoSequestro(mult,pPago){
+  const s=P.sequestrador,pl=s.plano,al=ALVOS_SEQ[pl.alvo],valor=Math.round(pl.teto*mult);
+  const policia=cl(al.risco*(.55+s.calor/160)-nivelSeq()*.04,.05,.8);
+  if(chance(policia)){cercoPolicial(pl);return ''}
+  if(!chance(pPago)){
+    s.plano=null;s.calor=cl(s.calor+10);s.historico.push({ano:year(),tipo:'Fracasso',detalhe:'A família não pagou'});
+    return ['A família não pagou, ou foi à polícia: você libertou a vítima, sã e salva, ficou sem o investimento e com a polícia farejando.',B];
+  }
+  M(valor,'Resgate recebido');s.total++;s.ganho+=valor;s.calor=cl(s.calor+22);S('fel',-3);
+  registrarCrime('Sequestro','Resgate de '+R$(valor));s.historico.push({ano:year(),tipo:'Sequestro',detalhe:R$(valor)});s.plano=null;
+  return [`A família pagou ${R$(valor)}, e a vítima foi libertada sã e salva. O dinheiro está limpo? Não. E o calor da polícia subiu.`,B];
+}
+function cercoPolicial(pl){
+  const s=P.sequestrador;
+  const pena=(a,b)=>presoSequestrador('Extorsão mediante sequestro',rnd(a,b));
+  ask('🚨 Cerco da polícia','A Delegacia Antissequestro rastreou as ligações e cercou o local. A vítima está bem, mas não há muito tempo.',[
+    ['Entregar-se e libertar a vítima sã e salva',()=>{const anos=pena(8,12);return [`Você se entregou. Condenação por extorsão mediante sequestro: ${anos} anos.`,B]}],
+    ['Tentar fugir pelos fundos',()=>{
+      if(chance(.4+nivelSeq()*.05)){s.plano=null;s.calor=cl(s.calor+20);return ['Você escapou por pouco, sem o dinheiro e com o rosto conhecido.',B]}
+      if(chance(.3)){die('um confronto com a polícia durante um sequestro');return ''}
+      const anos=pena(12,18);return [`Você foi capturado e condenado a ${anos} anos.`,B];
+    }],
+    ['Abandonar o local e sumir na cidade',()=>{
+      if(chance(.55)){s.plano=null;s.calor=cl(s.calor+15);return ['Você sumiu antes do cerco fechar. A vítima foi encontrada por policiais.',B]}
+      const anos=pena(9,14);return [`A polícia identificou você pelas câmeras: ${anos} anos de reclusão.`,B];
+    }]
+  ]);
+}
+function anoSequestrador(){
+  const s=P.sequestrador;if(!s)return;
+  if(s.calor>0)s.calor=Math.max(0,s.calor-(s.ativo?6:10));
+  if(!s.ativo)return;
+  if(s.plano&&s.plano.ano<year()-1){s.plano=null;log('O plano esfriou e foi arquivado.')}
+  if(s.calor>=55&&chance((s.calor-45)/160)){
+    ask('🕵️ Delegacia Antissequestro','Um delegado ligou os pontos: ligações, aluguéis e rostos repetidos. Um inquérito sobre você está aberto.',[
+      ['Sumir por um tempo (R$ 5.000)',()=>{M(-5000,'Sumiço');s.calor=cl(s.calor-20);return 'Você mudou de endereço e de rotina.'},()=>!temSaldo(5000)],
+      ['Pagar um bom advogado (R$ 15.000)',()=>{M(-15000,'Advogado');s.calor=cl(s.calor-30);return 'O advogado enrolou o inquérito.'},()=>!temSaldo(15000)],
+      ['Manter a rotina',()=>{if(chance(.4)){const anos=presoSequestrador('Extorsão mediante sequestro',rnd(8,13));return ['Operação policial: você foi preso. Pena de '+anos+' anos.',B]}s.calor=cl(s.calor+5);return ['Por ora, nada aconteceu.',B]}]
+    ]);
+  }
 }
 
 // ---------- atualização automática ----------
