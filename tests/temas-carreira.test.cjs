@@ -89,3 +89,10 @@ test('0.34 temas: cada situação ativa o seu tema e as crises continuam por cim
   assert.equal(hud(k), 'farda');
   p.farda = null; assert.equal(hud(k), '');
 });
+
+test('0.34.3 legibilidade: o dock dos temas tem texto branco e o texto escuro usa cores que funcionam no modo escuro', () => {
+  assert.match(html, /body\[data-estado\] \.dock \.db,[^{]*\{color:#fff/);
+  assert.match(html, /body\[data-estado\] \.st \.stat-name[^{]*\{color:var\(--azulTxt\)\}/);
+  assert.match(html, /body\[data-estado\] \.profile-card \.balance[^{]*\{color:#1c1300/);
+  assert.match(html, /body \.st \.stat-name[^{]*\{color:light-dark\(var\(--verdeEsc\),#cfeadb\)\}/);
+});
