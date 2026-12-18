@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.39.1 — Estatísticas do futebol
+
+- Os jogos simulados da temporada voltam a aparecer nas estatísticas: jogador reserva ainda entra em rodízio (no mínimo cerca de 30% dos jogos, antes quase zero quando o nível era bem abaixo do time), e as partidas que você joga na mão passam a contar nos jogos totais, sem contar gols duas vezes.
+
 ## Versão 0.39 — Carreiras de Ator e de Jiu-Jitsu
 
 - **🎭 Ator (aba Carreira):** começa nas aulas de teatro da infância (escola pública, Ponto de Cultura, Sesc, O Tablado, Macunaíma, Célia Helena, CAL, Martins Pena, ELT, EAD-USP, UNIRIO, UFBA, UFRGS), com bolsa para quem não pode pagar. Depois vêm o registro profissional (DRT), o book, a agência, testes de elenco para novela (Globo, RecordTV, SBT), série e filme (Netflix, Prime Video, Globoplay, Disney+, Max, Globo Filmes e outros), comercial de marcas reais, dublagem e teatro. Há foco de carreira (TV, audiovisual ou teatro), oficinas de métodos (Stanislavski, Meisner, Boal, Strasberg), companhia própria, audiência, bilheteria e prêmios reais (Contigo!, Shell, APCA, Kikito de Gramado, Emmy Internacional, Oscar e outros).
