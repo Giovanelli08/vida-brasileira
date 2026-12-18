@@ -20,7 +20,7 @@ function jogo({ age = 10, g = 'M', seed = 4242, m = 100000, extra = {} } = {}) {
       rodadasRestantes,calendario,decisaoNaLiga,resolverChute,resolverChuteMira,resolverDefesaPenalti,resolverArbitro,TONS_ARB,ESTILOS_CHUTE,cobrarBolaParada,conversaArbitro,partidaDecisiva,anoFutebol,assinarContrato,
       iniciarTalento,fazerPeneira,entrarBase,exigeBase,valorMercado,salarioFut,categoriaDe,gerarOfertas,mostrarOfertas,aposentarFut,convocacao,copaDoMundo,lesionar,sortearLesao,naFut,proFut,clubeFut,
       escolherPeneira,trabalhoComum,novoFut,fecharDivisoes,temporadaPro,marcosFama:typeof marcosFama==='function'?marcosFama:null,ganharSeguidores,totalSeg,gerarPropostas,occ,bloqueioMudanca,
-      eventoFut,EVENTOS_FUT,LANCES,efLance,fimDeTemporada,jogoCategoria,renderPolitica,ACTS,CARR,migrate,income,remuneracaoCent,mostrarResultado};`);
+      setPausa:v=>{pausaFila=v},setFrente:v=>{frenteFila=v},dlg,next,ask,eventoFut,EVENTOS_FUT,LANCES,efLance,fimDeTemporada,jogoCategoria,renderPolitica,ACTS,CARR,migrate,income,remuneracaoCent,mostrarResultado};`);
   const ctx = { document, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, scrollTo() {}, window: {}, Math };
   vm.runInNewContext(setup, ctx);
   const api = ctx.api;
@@ -246,4 +246,23 @@ test('0.31 treino extra: sobe o nível de jogo só até o teto do talento', () =
   f.pot = 90; let subiu = 0;
   for (let i = 0; i < 40; i++) { f.ovr = 60; { const t = j.personagem().tempo; t.gastoAno = 0; t.gastoDia = 0; t.hoje = []; t.contagem.treino = 0; } j.personagem().fut.lesao = null; j.executarAcao('fut:treino'); j.responder(); if (f.ovr > 60) subiu++; assert.ok(f.ovr <= 61); }
   assert.ok(subiu > 5 && subiu < 38, 'chance razoável de subir longe do teto: ' + subiu + '/40');
+});
+
+test('0.31 fila: durante o minijogo os outros eventos esperam e o próximo lance da partida vem na frente', () => {
+  const j = jogo();
+  const titulo = () => j.elements.get('mt')?.textContent || '';
+  j.ask('Evento sem relação com o jogo', 'x', [['Ok', () => '']]);   // fica na frente: abre agora
+  j.ask('Outro evento da vida', 'y', [['Ok', () => '']]);
+  j.responder();                                                       // esvazia a fila
+  j.dlg('Lance do jogo', 'bola na área', [['Bater', () => { j.setPausa(1); return ''; }]]);
+  j.ask('Evento da fila', 'z', [['Ok', () => '']]);                    // entra na fila enquanto o lance está aberto
+  j.clicar(/Bater/);                                                   // o minijogo assume a tela
+  assert.notEqual(titulo(), 'Evento da fila', 'a fila não pode aparecer por baixo do minijogo');
+  // fim do minijogo: o próximo lance é criado na frente
+  j.setPausa(0); j.setFrente(1);
+  j.dlg('Próximo lance', 'cabeceio', [['Cabecear', () => '']]);
+  j.setFrente(0); j.next();
+  assert.match(titulo(), /Próximo lance/, 'o lance da partida vem antes do evento da fila');
+  j.clicar(/Cabecear/);
+  assert.match(titulo(), /Evento da fila/, 'só depois a fila continua');
 });
