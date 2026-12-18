@@ -4,6 +4,13 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.28 — Prisões por nível, plástica e transição por escolha
+
+- **Transição de gênero por escolha:** a partir dos 16 anos, em Vida amorosa > Identidade, há o botão "Quero fazer a transição de gênero". Não depende de sorteio. Nome social, acompanhamento, hormônios, retificação e cirurgias seguem como antes.
+- **Plástica e identidade ajudam a fugir da polícia:** cirurgia plástica (clandestina por R$ 18.000 ou completa por R$ 60.000, em Crime e nos luxos), transição, retificação do registro e cirurgias de afirmação criam um disfarce de nível 1 a 3, válido por 10 anos. Ele reduz o calor, a captura de foragidos e a recaptura depois de uma fuga da prisão.
+- **Prisões com nível de segurança (5 níveis, de cadeia pública a presídio federal RDD):** o nível depende de quantas vezes você já foi preso, de quantas vezes fugiu, de ser recaptura e da gravidade do crime.
+- **Fuga da prisão mais difícil:** o mapa tem menos turnos (de 13 no nível 1 a 9 no nível 5), a partir do nível 3 há menos esconderijos e o policial começa mais perto, e a partir do nível 2 a ronda dá um passo a mais a cada 4 turnos. Falhar custa mais anos nas unidades pesadas. O mapa sempre tem solução.
+
 ## Versão 0.27 — Versão visível no celular
 
 - O número da versão voltou a aparecer ao lado do nome do jogo na barra do topo em telas estreitas (até 400 px), onde antes ficava escondido.
