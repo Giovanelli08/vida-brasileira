@@ -4,6 +4,12 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.35.2 — Limites contra abuso
+
+- **Treino:** academia, pelada e treino de futebol dividem um limite de **6 por ano**; **estudo** também tem 6 por ano. O botão mostra o contador (por exemplo, 3/6 no ano) e, no limite, avisa que o corpo ou a cabeça precisa descansar.
+- **Relacionamentos:** cada tipo de interação com a mesma pessoa tem teto anual (conviver e conversar 4, elogiar e dar presente 3, pedir desculpas e discutir 2, encontros e intimidade 4 a 6).
+- O limite zera na virada do ano. Nada disso é orçamento de pontos: o resto das ações segue livre.
+
 ## Versão 0.35.1 — Sobrenomes e pedidos de dinheiro
 
 - **Cada lado da família tem o seu sobrenome.** Quem tem dois sobrenomes leva o da mãe e o do pai; com um só, é o do pai e a mãe vem de outra família. O avô de cada lado carrega o sobrenome da linhagem (materno ≠ paterno) e as avós vêm de outras famílias.

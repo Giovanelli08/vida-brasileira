@@ -181,10 +181,16 @@ test('melhor amizade e reconciliação preservam o identificador',()=>{
   interagir(j,n,'amizade');assert.equal(p.amigos[0],n);assert.equal(p.afastados.length,0);
 });
 
-test('sem pontos de ação: agir não tem teto por dia nem por ano, só o que é pontual fica por ano', () => {
+test('sem pontos de ação: não há orçamento diário, só limites por ano no que dá ganho repetível', () => {
   const j = jogo(), p = j.personagem();
-  for (let i = 0; i < 40; i++) assert.equal(j.gastarTempo('est'), true, 'estudar à vontade');
-  for (let i = 0; i < 40; i++) assert.equal(j.gastarTempo('pel'), true, 'treinar à vontade');
+  for (let i = 0; i < 6; i++) assert.equal(j.gastarTempo('est'), true, 'estudar até o limite');
+  assert.equal(j.gastarTempo('est'), false);
+  assert.match(j.bloqueioTempo('est'), /limite de 6 por ano/);
+  // academia e pelada dividem o mesmo limite de treinos
+  for (let i = 0; i < 3; i++) { assert.equal(j.gastarTempo('acad'), true); assert.equal(j.gastarTempo('pel'), true); }
+  assert.equal(j.gastarTempo('acad'), false);
+  assert.equal(j.gastarTempo('pel'), false);
+  assert.match(j.bloqueioTempo('pel'), /Seu corpo precisa descansar/);
   assert.equal(j.bloqueioTempo('via'), '');
   assert.equal(j.gastarTempo('via'), true);
   assert.equal(j.bloqueioTempo('via'), 'Feito este ano');
@@ -652,4 +658,17 @@ test('pedir dinheiro: o valor muda com a renda da família e a pessoa pode recus
     if(p.m>m0||(p.caixaCent||0)>0&&/te deu|abriu a carteira/.test(txt))dados++;else negados++;
   }
   assert.ok(dados>0&&negados>0,'há aceites e recusas: '+dados+'/'+negados);
+});
+
+test('limites por ano: interações com uma pessoa e a virada do ano zera tudo', () => {
+  const j = jogo(), p = j.personagem(), n = pessoa(j);
+  const k = 'rel:' + n.id + ':conviver';
+  for (let i = 0; i < 4; i++) assert.equal(j.gastarTempo(k), true);
+  assert.equal(j.gastarTempo(k), false, 'conviver com a mesma pessoa tem teto');
+  assert.equal(j.gastarTempo('rel:' + n.id + ':elogio'), true, 'outro tipo de interação tem a sua conta');
+  assert.equal(j.gastarTempo('rel:outra:conviver'), true, 'e outra pessoa também');
+  for (let i = 0; i < 6; i++) j.gastarTempo('acad');
+  j.confirmarAno(); j.Q.shift().ch[0][1]();
+  assert.equal(j.bloqueioTempo(k), '');
+  assert.equal(j.bloqueioTempo('acad'), '');
 });
