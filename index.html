@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.30</title>
+<title>Vida Brasileira — 0.31</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -268,6 +268,25 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 .pol-meter{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:13px}.pol-meter b{font:800 13px Rubik,system-ui}
 .pol-meter i{grid-column:1/-1;height:9px;border-radius:99px;background:light-dark(#e8eef0,#22302b);overflow:hidden}.pol-meter em{display:block;height:100%;border-radius:99px}
 @media(max-width:880px){.pol-meters{grid-template-columns:1fr}}
+#mini{position:fixed;inset:0;z-index:60;background:rgba(8,14,12,.84);display:grid;place-items:center;padding:14px;overscroll-behavior:contain}
+.mini-card{width:min(580px,100%);max-height:100%;overflow:auto;background:light-dark(#fff,#16211d);border-radius:18px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:grid;gap:10px}
+.mini-card h3{margin:0;font:800 19px Rubik,system-ui}.mini-sub{margin:0;font-size:13px;opacity:.8}
+.mini-estilos{display:flex;flex-wrap:wrap;gap:6px}.mini-estilos.trava button:not(.on){opacity:.35}.mini-estilos.trava{pointer-events:none}
+.mini-estilos button{flex:1 1 110px;border:2px solid light-dark(#d6e0db,#2d3d36);background:transparent;color:inherit;border-radius:12px;padding:7px 8px;font:700 13px Rubik,system-ui;text-align:left;cursor:pointer}
+.mini-estilos button small{display:block;font:500 11px Inter,system-ui;opacity:.7}.mini-estilos button.on{border-color:#15803d;background:light-dark(#e6f6ec,#173326)}
+.mini-campo{position:relative;aspect-ratio:2.1/1;background:repeating-linear-gradient(90deg,#3d9157 0 34px,#378550 34px 68px);border-radius:12px;overflow:hidden;border:2px solid #2a6b40}
+.mini-gol{position:absolute;left:12%;right:12%;top:12%;bottom:20%;border:5px solid #f5f5f5;border-bottom:0;border-radius:3px 3px 0 0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,rgba(255,255,255,.16) 0 2px,transparent 2px 9px),rgba(10,40,20,.3);transition:box-shadow .3s}
+.mini-gol.gol-ok{box-shadow:0 0 0 4px #22c55e,0 0 40px #22c55e}.mini-gol.gol-no{box-shadow:0 0 0 4px #ef4444}
+.mini-gk{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:clamp(26px,7vw,40px);line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.mini-barr{position:absolute;bottom:-4px;width:34%;height:46%;display:flex;justify-content:space-around;align-items:flex-end;font-size:clamp(26px,8vw,46px);line-height:1;opacity:.95}
+.mini-mira{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:3px solid #ff3b3b;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 12px #ff3b3b;pointer-events:none}
+.mini-mira:before,.mini-mira:after{content:"";position:absolute;background:#ff3b3b;left:50%;top:50%}.mini-mira:before{width:2px;height:40px;margin:-20px 0 0 -1px}.mini-mira:after{height:2px;width:40px;margin:-1px 0 0 -20px}
+.mini-bola{position:absolute;left:50%;top:150%;transform:translate(-50%,-50%);font-size:clamp(20px,5vw,28px);line-height:1}
+.mini-forca{position:relative;height:22px;border-radius:99px;background:linear-gradient(90deg,#60a5fa,#facc15 55%,#ef4444);overflow:hidden}
+.mini-forca i{position:absolute;inset:0;background:rgba(0,0,0,.18)}.mini-forca em{position:absolute;top:0;bottom:0;background:rgba(34,197,94,.9);border:2px solid #fff;border-radius:6px}
+.mini-forca b{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#111;border:1px solid #fff;border-radius:3px}
+.mini-msg{margin:0;min-height:38px;font-size:14px}.mini-msg.ok{color:#15803d;font-weight:800}.mini-msg.no{color:#c2410c;font-weight:700}
+.mini-bt{border:0;border-radius:12px;background:#15803d;color:#fff;padding:13px;font:800 16px Rubik,system-ui;cursor:pointer}.mini-bt:disabled{opacity:.6}
 .subtabs{display:flex;gap:8px;margin:0 0 14px}.subtabs button{flex:1;padding:11px 8px;border-radius:14px;border:0;font:800 14px Rubik,system-ui;background:light-dark(#eef2f7,#1f2b27);color:var(--ink);cursor:pointer}.subtabs button[aria-pressed=true]{background:linear-gradient(135deg,#3b82f6,#0ea5e9);color:#fff;box-shadow:0 6px 16px rgba(14,165,233,.3)}
 /* ===== interface 0.12: coluna única, abas embaixo e listas em linhas ===== */
 :root{--azul:#1f63c2;--azul2:#2a73e0;--azulEsc:#17498f;--verde2:#1d9a63;--faixa:light-dark(#707680,#2f3b36);--linha:light-dark(#d8dfe5,#2c3b33);--tela:light-dark(#d9e0dc,#070d0a);--topo:light-dark(#e8eef6,#16221d);--azulTxt:light-dark(#1f63c2,#7fb2ff)}
@@ -607,7 +626,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.30</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.31</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -630,7 +649,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.30</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.31</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -7056,6 +7075,7 @@ const skillChute=tipo=>{const f=P.fut;return Math.round(f.ovr*.55+f[FUT_SKILL[ti
 const pressaoFut=base=>cl(base*(1.25-P.fut.disc/100),0,1.2);
 // duas etapas: o lado e o jeito do chute. "fim" recebe o resultado.
 function cobrarBolaParada(tipo,ctx,fim){
+  if(podeMinigame())return minigameChute(tipo,ctx,fim);
   const f=P.fut,ehPen=tipo==='penalti',titulo=ehPen?'⚽ Cobrança de pênalti':'⚽ Cobrança de falta';
   const gk=ctx.gk??rnd(52,78),base=ehPen?`A bola está na marca da cal. ${ctx.sub||'O goleiro se estica, a torcida prende a respiração.'}`:`Falta perigosa a uns 22 metros do gol, de frente para a área. ${ctx.sub||'A barreira se arma e o goleiro grita para ela.'}`;
   dlg(titulo,base+'\n\nPara onde você vai chutar?',[
@@ -7071,11 +7091,123 @@ function cobrarBolaParada(tipo,ctx,fim){
     }])
   ]);
 }
+// ---------- minijogo de falta e pênalti (0.31): mira, força, barreira e goleiro ----------
+// Resolução pura: recebe onde a mira parou (mx,my de 0 a 1 dentro do gol) e a força (0 a 1).
+function resolverChuteMira({tipo='penalti',estilo='colocado',mx=.5,my=.5,forca=.8,skill=50,gk=60,pressao=0,barX=null,r=random}){
+  const e=ESTILOS_CHUTE[estilo]||ESTILOS_CHUTE.colocado,falta=tipo==='falta';
+  const sd=cl(.02+e.dif*.12+pressao*.012+(falta?.012:0)-(skill-50)/1800,.01,.14);
+  const gauss=()=>(r()+r()+r()-1.5)*2;
+  const x=mx+gauss()*sd;let y=my+gauss()*sd;
+  const f=cl(forca,0,1);
+  if(estilo==='cavadinha'){
+    const alto=y>=.5&&y<=.95&&Math.abs(x-.5)<.3;
+    if(y>.95)return {res:'fora',ladoGk:'c',x,y};
+    const ladoGk=r()<.2?'c':r()<.5?'e':'d';
+    return {res:ladoGk==='c'||!alto?'defesa':'gol',ladoGk,x,y};
+  }
+  if(f>.94)y+=(f-.94)*4;
+  // erro de execução: bola na trave ou para fora, mesmo com a mira boa
+  const pErro=falta?cl(.52+e.dif*.5-(skill-35)/200+pressao*.05+(f<.5?.1:0),.1,.8):cl(.06+e.dif*.5-(skill-50)/300+pressao*.05+(f<.5?.08:0),.02,.5);
+  if(r()<pErro){const tr=r()<.35,lado=r()<.5?-1:1,topo=r()<.5;return tr?{res:'trave',ladoGk:r()<.5?'e':'d',x:topo?x:(lado<0?-.01:1.01),y:topo?1.01:y}:{res:'fora',ladoGk:r()<.5?'e':'d',x:topo?x:(lado<0?-.08:1.08),y:topo?1.1:y}}
+  if(y>1||x<0||x>1||y<0){
+    const perto=(x>=-.04&&x<=1.04&&y>=-.04&&y<=1.045);
+    return {res:perto&&r()<.7?'trave':'fora',ladoGk:r()<.5?'e':'d',x,y};
+  }
+  if(falta&&barX!=null&&x>=barX-.02&&x<=barX+.36&&y<.45)return {res:'barreira',ladoGk:'c',x,y};
+  const Ls=x<.36?'e':x>.64?'d':'c';
+  const leitura=cl(.3+(gk-60)/220+(falta?.12:0),.15,.62);
+  let ladoGk;
+  if(r()<leitura)ladoGk=Ls;else{const o=['e','c','d'].filter(l=>l!==Ls);ladoGk=r()<.5?o[0]:o[1]}
+  let pega;
+  if(ladoGk===Ls){
+    const canto=cl(Math.abs(x-.5)*1.6+(y-.5)*.9,0,1);
+    pega=cl(.78+(gk-60)/200-canto*.35-(Math.min(f,.95)-.6)*.7-e.salv*.6+(f<.5?.18:0)+(falta?.08:0),.04,.9);
+  }else{
+    pega=.03+Math.max(0,gk-60)/1000+((Math.abs(x-.5)<.18&&y<.45&&f<.6)?.15:0);
+  }
+  return {res:r()<pega?'defesa':'gol',ladoGk,x,y};
+}
+const podeMinigame=()=>typeof requestAnimationFrame==='function'&&typeof document!=='undefined'&&!!document.body&&typeof document.body.appendChild==='function';
+function minigameChute(tipo,ctx,fim){
+  const f=P.fut,ehPen=tipo==='penalti',skill=skillChute(tipo),gk=ctx.gk??rnd(52,78),pressao=pressaoFut(ctx.pressao??0);
+  const barX=ehPen?null:rnd(16,42)/100;
+  const titulo=ehPen?'⚽ Cobrança de pênalti':'⚽ Cobrança de falta';
+  const sub=ehPen?(ctx.sub||'A bola está na marca da cal. O goleiro se estica, a torcida prende a respiração.'):(ctx.sub||'Falta perigosa a uns 22 metros do gol. A barreira se arma e o goleiro grita para ela.');
+  const el=document.createElement('div');el.id='mini';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+  const estilos=Object.entries(ESTILOS_CHUTE).filter(([k])=>k!=='cavadinha'||ehPen);
+  const dicas={colocado:'Mais precisa',forte:'Mais potente',efeito:'Difícil, mas o goleiro sofre',cavadinha:'Arriscada: mire no meio, no alto'};
+  el.innerHTML=`<div class="mini-card"><h3>${esc(titulo)}</h3><p class="mini-sub">${esc(generoTexto(sub))}</p>
+    <div class="mini-estilos" id="mini-est">${estilos.map(([k,e],i)=>`<button type="button" data-e="${k}" class="${i===0?'on':''}">${esc(e.n)}<small>${esc(dicas[k]||'')}</small></button>`).join('')}</div>
+    <div class="mini-campo"><div class="mini-gol" id="mini-gol">${barX!=null?`<div class="mini-barr" style="left:${barX*100}%"><span>🧍</span><span>🧍</span><span>🧍</span><span>🧍</span></div>`:''}<span class="mini-gk" id="mini-gk">🧤</span><i class="mini-mira" id="mini-mira" hidden></i><span class="mini-bola" id="mini-bola">⚽</span></div></div>
+    <div class="mini-forca" id="mini-forca" hidden><i></i><em id="mini-zona"></em><b id="mini-ponto"></b></div>
+    <p class="mini-msg" id="mini-msg" aria-live="polite">Escolha o jeito de bater e comece a mirar.</p>
+    <button type="button" class="mini-bt" id="mini-bt">Começar a mirar</button></div>`;
+  document.body.appendChild(el);
+  const q=s=>el.querySelector(s);
+  let fase='estilo',estilo=estilos[0][0],t0=0,raf=0,mx=.5,my=.5,forca=0,out=null,fechou=false;
+  const vel=()=>cl(2.6+ESTILOS_CHUTE[estilo].dif*7+pressao*.7-(skill-50)/45,1.5,5.2);
+  const fv=cl(3.1+pressao*.5-(skill-50)/80,2.2,4.6);
+  const alvoForca=estilo=>estilo==='forte'?[.76,.95]:[.64,.9];
+  const larg=(skill-50)/400;
+  const mostrarZona=()=>{const [a,b]=alvoForca(estilo);const z=q('#mini-zona');z.style.left=(a-larg/2)*100+'%';z.style.width=(b-a+larg)*100+'%'};
+  const botao=q('#mini-bt'),msg=q('#mini-msg');
+  const tick=now=>{
+    const t=(now-t0)/1000;
+    if(fase==='mira'){const v=vel();mx=.5+.56*Math.sin(t*v);my=.5+.56*Math.sin(t*v*1.37+1.1);const m=q('#mini-mira');m.style.left=mx*100+'%';m.style.top=(1-my)*100+'%'}
+    else if(fase==='forca'){forca=(1-Math.cos(t*fv))/2;q('#mini-ponto').style.left=forca*100+'%'}
+    raf=requestAnimationFrame(tick);
+  };
+  const fechar=()=>{if(fechou)return;fechou=true;cancelAnimationFrame(raf);document.removeEventListener('keydown',tecla);el.remove()};
+  const chutar=()=>{
+    fase='chute';botao.disabled=true;botao.textContent='…';
+    out=resolverChuteMira({tipo,estilo,mx,my,forca,skill,gk,pressao,barX});
+    const gol=q('#mini-gol'),bola=q('#mini-bola'),k=q('#mini-gk');q('#mini-mira').hidden=true;
+    const tx=cl(out.x,-.12,1.12),ty=cl(out.y,-.1,1.15);
+    bola.style.transition='left .55s cubic-bezier(.2,.7,.3,1),top .55s cubic-bezier(.2,.7,.3,1),transform .55s';
+    bola.style.left=tx*100+'%';bola.style.top=(1-ty)*100+'%';bola.style.transform='translate(-50%,-50%) scale(.6)';
+    k.style.transition='left .45s ease-out,transform .45s';
+    k.style.left=out.ladoGk==='e'?'20%':out.ladoGk==='d'?'80%':'50%';
+    k.style.transform='translateX(-50%) rotate('+(out.ladoGk==='e'?-70:out.ladoGk==='d'?70:0)+'deg) scale(1.15)';
+    setTimeout(()=>{
+      const resFim=out.res==='barreira'?'defesa':out.res;
+      const txt={gol:pick(['GOOOOL! A bola estufou a rede.','Bola no fundo do gol! A torcida explode.','Gol! O goleiro nem se mexeu direito.']),defesa:pick(['O goleiro foi no canto certo e espalmou.','Defesaça! O goleiro adivinhou o canto.','Ele pegou! A bola ficou nas luvas.']),fora:pick(['A bola passou por cima do travessão.','Chutou para fora, raspando a trave.','Isso foi para a arquibancada.']),trave:'A bola explodiu na trave! Por centímetros.',barreira:'A bola bateu na barreira e saiu.'}[out.res];
+      out={...out,res:resFim,txt};
+      gol.classList.add(out.res==='gol'?'gol-ok':'gol-no');
+      msg.textContent=txt;msg.className='mini-msg '+(out.res==='gol'?'ok':'no');
+      botao.disabled=false;botao.textContent='Continuar';fase='fim';
+    },650);
+  };
+  const acao=()=>{
+    if(fase==='estilo'){
+      fase='mira';t0=performance.now();q('#mini-est').classList.add('trava');q('#mini-mira').hidden=false;
+      msg.textContent='Toque quando a mira estiver onde você quer a bola. Cuidado com as bordas e a trave.';botao.textContent='Fixar mira';
+    }else if(fase==='mira'){
+      fase='forca';t0=performance.now();q('#mini-forca').hidden=false;mostrarZona();
+      msg.textContent=estilo==='cavadinha'?'Cavadinha: a força quase não conta, mas a mira precisa estar no meio, no alto.':'Agora a força: solte na faixa verde. Fraco o goleiro pega, forte demais vai por cima.';botao.textContent='Chutar!';
+    }else if(fase==='forca')chutar();
+    else if(fase==='fim'){
+      fechar();
+      if(!ctx.treino&&out.res==='gol')futFama(ctx.peso||1);
+      fim(out);
+    }
+  };
+  const tecla=e=>{if(e.code==='Space'||e.key==='Enter'){e.preventDefault();if(!botao.disabled)acao()}};
+  document.addEventListener('keydown',tecla);
+  botao.addEventListener('click',acao);
+  q('#mini-est').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b||fase!=='estilo')return;estilo=b.dataset.e;q('#mini-est').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  raf=requestAnimationFrame(tick);
+  setTimeout(()=>botao.focus(),50);
+}
 function treinarBolaParada(tipo){
   const f=P.fut;
   cobrarBolaParada(tipo,{treino:true,gk:55,pressao:0,sub:'Treino no fim da tarde, só você, o preparador de goleiros e uma pilha de bolas.'},out=>{
-    const k=FUT_SKILL[tipo];f[k]=cl(f[k]+(out.res==='gol'?4:2));
-    const t=out.txt+` Depois de uma hora de treino, a sua ${tipo==='penalti'?'cobrança de pênalti':'cobrança de falta'} subiu para ${f[k]}%.`;
+    const k=FUT_SKILL[tipo],antes=f[k],nome=tipo==='penalti'?'cobrança de pênalti':'cobrança de falta';
+    // quanto mais alta a habilidade, menos cada treino rende: começa rápido, depois exige muita repetição
+    const base=out.res==='gol'?4:out.res==='fora'?1:3,fator=cl((98-antes)/60,.12,1);
+    let g=base*fator;g=Math.floor(g)+(chance(g%1)?1:0);
+    if(antes<70&&g<1)g=1;
+    f[k]=Math.min(98,antes+g);
+    const t=out.txt+(g>0?` Depois de uma hora de treino, a sua ${nome} subiu de ${antes}% para ${f[k]}%.`:` Depois de uma hora de treino, a sua ${nome} ficou em ${f[k]}%: nesse nível, cada ponto custa muita repetição.`);
     log(t,G);mostrarResultado(t,G);render();save();return '';
   });
 }
@@ -7107,12 +7239,262 @@ function partidaDecisiva(ctx,fim){
     ['Deixar o jogo correr (simular)',()=>{encerrarPartida(ctx,{gm:poisson(1.4*Math.exp((ctx.meuF-ctx.advF)/50+.1)),ga:poisson(1.1*Math.exp((ctx.advF-ctx.meuF)/50-.05)),golsEu:0,assEu:0,nota:6.2,sim:true},fim);return ''}]
   ]);
 }
+// ---------- lances de jogo (0.31): mais de 40 situações que podem acontecer durante uma partida ----------
+// Cada lance: posições que o vivem (null = todas), condição extra (ok), título, texto e opções.
+// Opção: [rótulo, chance de dar certo (null = sem sorteio), [texto bom, efeitos], [texto ruim, efeitos], modificador (cond|disc)].
+// Efeitos (texto separado por espaço): gol, ass, gm (gol do time), ga (gol sofrido), anula (gol anulado), am (amarelo), ve (vermelho),
+// nota±n, moral±n, disc±n, fama±n, sau±n, fel±n, les (lesão leve) ou les+2 (lesão séria), com (já comemorou).
+const LN=(id,pos,ico,t,x,ch,extra={})=>({id,pos:pos?pos.split(' '):null,ico,t,x,ch,...extra});
+const LANCES=[
+  LN('cara-a-cara','ata pon mei','🥅','Cara a cara com o goleiro','Você escapou da zaga e está sozinh@ diante do goleiro.',[
+    ['Bater no canto',.5,['Chute rasteiro, no cantinho. GOL!','gol'],['O goleiro se esticou e espalmou para escanteio.','nota-.2']],
+    ['Driblar o goleiro e rolar para o gol vazio',.42,['Você deixou o goleiro no chão e empurrou para a rede. Que categoria!','gol fama+1'],['O goleiro fechou o ângulo e ficou com a bola.','nota-.3']],
+    ['Tentar a cavadinha',.28,['Cavadinha por cima do goleiro! O estádio levantou.','gol fama+2'],['Você cavou mal e o goleiro pegou com calma.','nota-.5 moral-2']]
+  ],{g:1}),
+  LN('cabeceio-area','ata zag vol mei','🤕','Cabeceio livre na área','O cruzamento veio na medida e você está livre na marca do pênalti.',[
+    ['Cabecear forte para baixo',.42,['Cabeçada firme, quicando no chão. GOL!','gol'],['A bola foi por cima do travessão.','nota-.2']],
+    ['Escorar para o companheiro',.5,['Você escorou de cabeça e o companheiro só empurrou. Assistência!','ass'],['Ninguém chegou na bola e ela saiu pela linha de fundo.','']],
+    ['Desviar de leve no canto',.38,['Um toquinho no cantinho enganou o goleiro. GOL!','gol'],['O toque saiu fraco e o goleiro agarrou.','']]
+  ],{g:1}),
+  LN('chute-fora','mei vol pon lat ata','🚀','Chute de fora da área','A bola sobrou na entrada da área e a zaga ainda está se arrumando.',[
+    ['Bater de primeira',.22,['Pancada! A bola explodiu no ângulo. GOL!','gol fama+1'],['A bola foi parar na arquibancada.','']],
+    ['Ajeitar e bater colocado',.3,['Você dominou, ajeitou e bateu no canto. GOL!','gol'],['A zaga bloqueou o chute.','']],
+    ['Tocar de lado e manter a posse',null,['O time rodou a bola e esperou a hora certa.','nota+.2']]
+  ],{g:1}),
+  LN('contra-3x2','ata pon mei','🏃','Contra-ataque em três contra dois','O time roubou a bola e saiu em velocidade: você tem dois companheiros ao lado.',[
+    ['Tocar para o companheiro livre',.55,['Passe açucarado, e o companheiro bateu no cantinho. Assistência sua!','ass'],['O passe saiu forte demais e o goleiro agarrou.','nota-.2']],
+    ['Seguir sozinh@ até o fim',.38,['Você bateu cruzado, no canto. GOL!','gol'],['Você perdeu a bola e o time ficou desprotegido.','nota-.4']],
+    ['Segurar a bola e esperar a cobertura',null,['O time subiu junto e o ataque seguiu organizado.','nota+.2']]
+  ],{g:1}),
+  LN('bicicleta','ata pon','🤸','Bola viva na área','A bola sobrou quicando na pequena área, de costas para o gol.',[
+    ['Tentar a bicicleta',.14,['BICICLETA! Gol de placa, e o estádio inteiro de pé.','gol fama+3'],['Você caiu de costas e o árbitro mandou seguir.','sau-1']],
+    ['Dominar no peito e bater',.38,['Peito, giro e chute. GOL!','gol'],['O zagueiro chegou antes e cortou.','']],
+    ['Cabecear para trás',.3,['A cabeçada de costas deixou o companheiro na cara do gol. Assistência!','ass'],['A bola foi fraca e o goleiro pegou.','']]
+  ],{g:1}),
+  LN('lancamento-costas','ata pon mei','🎯','Lançamento nas costas da zaga','Um lançamento longo passou por cima da defesa e veio na sua direção.',[
+    ['Matar no peito e finalizar',.36,['Matou no peito e bateu de primeira. GOL!','gol'],['O primeiro toque foi pesado e o goleiro saiu na frente.','nota-.2']],
+    ['Arrancar na velocidade',.35,['Você deixou o zagueiro para trás e finalizou. GOL!','gol'],['Faltou fôlego na hora de finalizar.','nota-.2'],'cond'],
+    ['Prender a bola e esperar o apoio',.55,['Você segurou, o time chegou junto e a jogada continuou.','nota+.3'],['A zaga fechou os espaços.','']]
+  ],{g:1}),
+  LN('drible-dois','pon mei lat ata','🕺','Dois marcadores na frente','Dois marcadores fecharam o seu caminho perto da linha lateral.',[
+    ['Aplicar um elástico',.4,['Elástico! Os dois ficaram no chão e o estádio gritou.','nota+.6 fama+1'],['Perdeu a bola no drible e o rival saiu no contra-ataque.','nota-.5 moral-2']],
+    ['Tabelar com o companheiro',.55,['Tabelinha de primeira e o time entrou na área.','nota+.4'],['O companheiro devolveu mal e a bola saiu.','']],
+    ['Recuar e girar o jogo',null,['Você recuou, o time rodou a bola e o ataque recomeçou com calma.','']]
+  ]),
+  LN('cruzamento-lateral','lat','📐','Linha de fundo livre','Você chegou ao fundo livre, com companheiros brigando na área.',[
+    ['Cruzar rasteiro na pequena área',.42,['Cruzamento perfeito, e o companheiro só empurrou. Assistência!','ass'],['O zagueiro cortou na hora H.','']],
+    ['Bola alta na marca do pênalti',.38,['A bola caiu na cabeça do centroavante. Assistência!','ass'],['A bola foi longa demais e saiu.','']],
+    ['Chutar a gol',.17,['Você chutou no ângulo do goleiro, na surpresa. GOL!','gol'],['O chute saiu fraco.','nota-.2']]
+  ],{g:1}),
+  LN('apoio-ataque','lat vol','⬆️','Apoio ao ataque','O time está pressionando e há um buraco no corredor.',[
+    ['Ultrapassar o meia e receber',.45,['Você apareceu na linha de fundo, cruzou e o companheiro empurrou. Assistência!','ass'],['Perdeu a bola lá na frente e o rival saiu em velocidade: gol deles.','ga nota-.6']],
+    ['Ficar na cobertura',null,['Você ficou atrás e o time seguiu seguro.','nota+.1']]
+  ]),
+  LN('escanteio-cobrar','mei pon lat vol','🚩','Escanteio a favor','Você foi escalad@ para cobrar o escanteio.',[
+    ['Bola fechada na cabeça do zagueiro',.24,['Cobrança perfeita, e o zagueiro de cabeça. Assistência!','ass'],['A zaga afastou de cabeça.','']],
+    ['Bola curta e tabela',.5,['A tabela abriu espaço e o time seguiu pressionando.','nota+.3'],['O rival desarmou na saída.','']],
+    ['Bater direto no gol',.05,['GOL OLÍMPICO! A bola foi direto para dentro. Ninguém acredita.','gol fama+4'],['A bola passou perto da trave.','']]
+  ],{g:1}),
+  LN('escanteio-area','zag ata vol','🚩','Escanteio: atacar a bola','O time vai cobrar um escanteio e você é um dos mais altos da área.',[
+    ['Subir mais alto que a zaga',.3,['Você ganhou no alto e a bola entrou. GOL!','gol'],['A bola foi na trave, rente.','']],
+    ['Ficar na sobra da área',.32,['O rebote sobrou para você e a bola entrou. GOL!','gol'],['A zaga afastou antes da sua chegada.','']],
+    ['Bloquear o goleiro para o companheiro',.4,['O seu bloqueio abriu espaço e o companheiro cabeceou. Gol do time!','gm'],['O árbitro marcou falta no ataque.','']]
+  ],{g:1}),
+  LN('var-gol','ata pon mei lat vol zag','📺','Gol sob análise do VAR','O árbitro levou o dedo ao ouvido: o VAR chamou para checar o seu gol.',[
+    ['Esperar a decisão com calma',.78,['O VAR confirmou: gol legal!','nota+.2'],['Impedimento por centímetros. Gol anulado.','anula']],
+    ['Continuar comemorando',.78,['O VAR confirmou, e a torcida enlouqueceu de vez.','fama+1'],['Impedimento por centímetros. Gol anulado, e você ficou com cara de tacho.','anula moral-3']]
+  ],{ok:s=>s.golsEu>0&&s.gm>0&&!s.varChecado,marca:'varChecado'}),
+  LN('mao-bola','zag lat vol','🖐️','A bola bateu no seu braço','A bola desviou na sua mão dentro da área. O árbitro não viu.',[
+    ['Levantar a mão e assumir',.25,['Pênalti marcado, mas o cobrador isolou a bola. O fair play foi aplaudido.','disc+4 fama+1'],['Pênalti marcado e convertido. A honestidade custou caro, mas a consciência ficou limpa.','ga disc+4']],
+    ['Fingir que não foi nada',.65,['O árbitro nem percebeu e o jogo seguiu.',''],['O VAR viu o lance: pênalti e cartão amarelo.','ga am disc-3']]
+  ]),
+  LN('saida-bola','zag vol lat gol','🎽','Pressão na saída de bola','O adversário pressiona alto, e a sua defesa está encurralada.',[
+    ['Tocar curto com o companheiro',.65,['Você limpou a marcação com um passe preciso.','nota+.3'],['O passe foi cortado e o atacante chutou: gol deles.','ga nota-.6']],
+    ['Dar um chutão para a frente',null,['A bola foi para longe da área. Sem risco.','']],
+    ['Driblar o atacante dentro da área',.48,['Drible dentro da área! A torcida arregalou o olho e aplaudiu.','nota+.5 fama+1'],['Você perdeu a bola e o atacante fez o gol.','ga nota-.8 moral-3']]
+  ]),
+  LN('corrida-atacante','zag lat','💨','Corrida contra o atacante','O atacante rival recebeu nas suas costas e disparou em direção ao gol.',[
+    ['Correr junto e desarmar',.5,['Você ganhou a corrida e tirou a bola no limite.','nota+.8'],['O atacante levou a melhor e chutou: gol deles.','ga nota-.5'],'cond'],
+    ['Fazer a falta para parar o lance',.6,['O árbitro marcou só a falta, sem cartão.',''],['O árbitro mostrou o cartão amarelo.','am']],
+    ['Fechar o corredor sem dar o bote',.45,['Você fechou o ângulo e empurrou o atacante para fora da jogada.','nota+.3'],['O atacante achou o espaço e chutou: gol.','ga']]
+  ]),
+  LN('dividida','vol zag lat mei','⚔️','Dividida forte no meio','Uma bola dividida no meio de campo, e os dois vão forte.',[
+    ['Entrar firme na bola',.55,['Você ganhou a dividida limpa e o time puxou o contra-ataque.','nota+.5'],['Chegou atrasad@: falta e cartão amarelo.','am']],
+    ['Recuar e fechar a linha',null,['Você preferiu esperar e fechou os espaços.','']],
+    ['Entrar duro, de sola',.3,['O árbitro deixou passar e você intimidou o adversário.','disc-1 nota+.3'],['Cartão vermelho direto por entrada violenta.','ve disc-6']]
+  ]),
+  LN('confusao','','🔥','Confusão em campo','Um jogador rival empurrou um companheiro seu depois de uma falta, e os dois times se juntaram no meio do campo.',[
+    ['Apartar a briga',.75,['Você separou os jogadores e acalmou os ânimos. O árbitro elogiou.','disc+3 nota+.2'],['Levou um empurrão e o árbitro puniu você também.','am']],
+    ['Entrar na confusão',.35,['Foi tumulto, mas ninguém viu o seu empurrão.','moral+1'],['O VAR flagrou você na confusão: cartão vermelho.','ve disc-6']],
+    ['Ficar de longe',null,['Você assistiu à confusão sem se meter.','']]
+  ]),
+  LN('fair-play','','🤝','Rival caído no gramado','Um jogador rival ficou caído depois de uma dividida, e o jogo continua com a bola com o seu time.',[
+    ['Jogar a bola para fora',.8,['Você chutou a bola para a lateral. O rival devolveu na reposição, e a torcida aplaudiu o gesto.','disc+2 fama+1'],['Você jogou fora, mas o rival não devolveu a bola. Fair play de mão única.','nota-.1']],
+    ['Seguir a jogada',.35,['Você seguiu o lance e fez o gol. A torcida rival vaiou.','gol disc-2'],['Você seguiu o lance, perdeu a bola e foi vaiad@ pelo estádio.','disc-2 fama-1']]
+  ]),
+  LN('simulacao','ata pon mei lat','🎭','Contato leve dentro da área','Um zagueiro encostou em você na área. Foi um toque leve, mas dá para cair.',[
+    ['Cair e pedir pênalti',.35,['O árbitro marcou! O companheiro converteu o pênalti.','gm'],['O árbitro não caiu na encenação e deu cartão amarelo por simulação.','am disc-2']],
+    ['Seguir a jogada',.45,['Você manteve o equilíbrio e avançou, mas a zaga afastou.','nota+.2'],['Você perdeu o tempo da bola e a zaga cortou.','']]
+  ]),
+  LN('cera','','⏱️','Hora de fazer cera','O time está na frente e faltam poucos minutos. Quanto tempo dá para ganhar?',[
+    ['Segurar a bola na bandeirinha',.6,['Você levou a bola para a bandeira de escanteio e ganhou quarenta segundos.','nota+.2'],['O árbitro deu o terceiro aviso e mostrou o amarelo por retardar.','am']],
+    ['Cair e pedir atendimento',.5,['O atendimento demorou, o relógio correu e a torcida vaiou.','disc-1'],['O árbitro percebeu a cera e deu cartão amarelo.','am disc-1']],
+    ['Tocar a bola e manter a posse',null,['O time manteve a bola e trocou passes sem pressa.','nota+.3']]
+  ],{ok:s=>s.gm>s.ga&&s.i>=3}),
+  LN('desespero','ata pon mei lat vol zag','⏳','Os últimos minutos','O time está perdendo e o relógio corre. Hora de arriscar.',[
+    ['Alçar a bola na área',.3,['A bola foi alçada, o centroavante cabeceou e a bola entrou. Gol do time!','gm'],['O goleiro rival saiu e agarrou a bola.','']],
+    ['Arriscar o chute de longe',.12,['Pancada de fora da área e a bola entrou. GOL!','gol fama+1'],['A bola passou longe do gol.','']],
+    ['Esperar a chance com paciência',null,['O time trocou passes e buscou a brecha com calma.','nota+.1']]
+  ],{ok:s=>s.gm<s.ga&&s.i>=3&&P.fut.pos!=='gol'}),
+  LN('caimbra','','🦵','Câimbra no segundo tempo','A coxa travou de repente aos setenta minutos. O jogo está parado.',[
+    ['Esticar a perna e continuar',.55,['A câimbra passou e você voltou ao ritmo.','nota+.1'],['A câimbra voltou e você perdeu duas jogadas seguidas.','nota-.5'],'cond'],
+    ['Chamar o massagista',.85,['O massagista resolveu rápido e você voltou inteir@.',''],['Perdeu tempo e o ritmo do jogo.','nota-.3']],
+    ['Beber o isotônico e seguir',.6,['O isotônico ajudou e você terminou o jogo bem.','nota+.1'],['A câimbra continuou e atrapalhou o seu jogo.','nota-.4']]
+  ]),
+  LN('calor','','🥵','Jogo às 16h sob 38 graus','O calor é de rachar e o gramado parece uma frigideira.',[
+    ['Poupar energia nos primeiros minutos',.7,['Você poupou o fôlego e terminou o jogo inteir@.','nota+.3'],['Você ficou parad@ demais e o rival tomou conta do meio.','nota-.3']],
+    ['Intensidade total desde o começo',.45,['Você correu mais que todo mundo e o time cresceu.','nota+.6'],['O fôlego acabou aos sessenta minutos.','nota-.5 sau-2'],'cond'],
+    ['Pedir a pausa para hidratação',null,['O árbitro autorizou a pausa de hidratação e todo mundo respirou.','sau+1']]
+  ]),
+  LN('gramado','','🌧️','Campo alagado','Choveu a tarde inteira e o gramado virou um lamaçal.',[
+    ['Jogar simples, com a bola no chão',.6,['Você escolheu o passe seguro e o time foi bem na lama.','nota+.4'],['A bola parou numa poça e o rival aproveitou.','nota-.3']],
+    ['Arriscar o drible na lama',.3,['Você deslizou para cima do marcador e passou direto. Show!','nota+.7 fama+1'],['A bola parou numa poça e o rival saiu em contra-ataque.','ga nota-.5']],
+    ['Chutão para a frente',null,['Você optou por não arriscar e deu um chutão.','']]
+  ]),
+  LN('sinalizador','','🧨','Sinalizador cai no gramado','Um sinalizador veio da arquibancada e caiu perto de você. O jogo parou.',[
+    ['Chutar o sinalizador para fora',.6,['Você afastou o sinalizador e a torcida aplaudiu.','fama+1'],['Você queimou o pé ao tentar afastar.','sau-2']],
+    ['Pedir calma à torcida',.8,['A torcida ouviu e o jogo recomeçou em paz.','disc+1'],['A torcida vaiou e o clima ficou pesado.','moral-1']],
+    ['Pedir ao árbitro que encerre o jogo',.3,['O árbitro conversou com os capitães e a partida foi retomada.','disc+1'],['O árbitro ignorou o pedido e te deu uma bronca.','disc-1']]
+  ]),
+  LN('intervalo-briga','','🧯','Discussão no intervalo','No intervalo, dois companheiros discutiram no vestiário e a conversa azedou.',[
+    ['Separar e pedir foco',.7,['O vestiário se acalmou e o time voltou concentrado.','moral+4'],['Os dois ficaram bravos com você também.','moral-2']],
+    ['Ficar calad@ no canto',null,['Você preferiu não se meter e o clima ficou pesado.','moral-1']],
+    ['Gritar com todo mundo',.35,['O grito funcionou: o time acordou para o segundo tempo.','moral+2 nota+.2'],['Virou briga e você levou o amarelo no corredor.','am disc-3']]
+  ],{ok:s=>s.i>=2}),
+  LN('tatica','','📋','O técnico grita do banco','O treinador pede que você troque de lado com o companheiro.',[
+    ['Obedecer na hora',.6,['Você trocou de lado, confundiu a marcação e o time ganhou espaço.','nota+.5'],['A troca bagunçou o time e o rival chutou: gol.','ga nota-.4']],
+    ['Sugerir um ajuste ao técnico',.5,['O técnico concordou e o ajuste funcionou.','nota+.4 disc+1'],['O técnico não gostou da sugestão.','disc-1']],
+    ['Ignorar e jogar do seu jeito',.4,['Você jogou do seu jeito e deu certo.','nota+.3 disc-1'],['O técnico fechou a cara e anotou o seu nome.','disc-2 moral-2']]
+  ]),
+  LN('gol-vazio','ata pon mei','🧤','Goleiro rival fora do gol','O goleiro rival saiu para cabecear e você ficou com a bola no meio do campo, com o gol aberto lá longe.',[
+    ['Chutar do meio de campo',.2,['A bola foi em arco e entrou devagar. GOL DE PLACA!','gol fama+3'],['A bola passou raspando a trave.','']],
+    ['Carregar a bola mais um pouco',.35,['Você carregou até a entrada da área e bateu. GOL!','gol'],['O zagueiro voltou e desarmou na hora H.','nota-.2']],
+    ['Tocar para o companheiro mais perto',.5,['O companheiro bateu para o gol vazio. Assistência!','ass'],['A bola saiu pela linha de fundo.','']]
+  ],{g:1}),
+  LN('barreira','zag vol lat','🧱','Você está na barreira','Falta perigosa do rival, e você foi escalad@ para a barreira.',[
+    ['Pular na hora do chute',.55,['A bola bateu em você e o perigo foi embora.','nota+.4'],['Você pulou e a bola passou por baixo: gol de falta.','ga']],
+    ['Virar de costas e se proteger',.65,['Você virou e a bola foi na trave. Susto!',''],['A bola desviou em você e enganou o goleiro: gol deles.','ga nota-.6']],
+    ['Ficar parad@ e fazer corpo',.55,['A bola bateu no seu peito e subiu. Defesa do time!','nota+.3'],['A bola passou perto da sua cabeça e entrou.','ga']]
+  ]),
+  LN('linha-impedimento','zag lat','🚧','Linha de impedimento','O time subiu a linha e o atacante rival está na linha do impedimento.',[
+    ['Subir a linha na hora certa',.55,['O bandeirinha levantou a bandeira: impedimento!','nota+.5'],['A linha furou e o atacante ficou cara a cara: gol deles.','ga']],
+    ['Descer e acompanhar o atacante',.6,['Você acompanhou o atacante e fechou o chute.','nota+.3'],['A defesa desceu e o atacante bateu colocado: gol.','ga']]
+  ]),
+  LN('marcar-craque','lat zag vol','🎯','Marcar o craque rival','O craque do adversário recebeu a bola no seu lado do campo.',[
+    ['Marcação individual colada',.5,['Você anulou o craque rival o jogo todo.','nota+.7 fama+1'],['O craque te deu um drible e o time sofreu gol.','ga nota-.6']],
+    ['Dobrar a marcação com o volante',.6,['A dobradinha travou o craque.','nota+.4'],['A dobra abriu espaço e o rival passou a bola para o gol.','ga']],
+    ['Dar espaço e fechar o passe',.5,['Você fechou o passe e a bola voltou para trás.','nota+.3'],['O craque girou e chutou de fora da área: gol.','ga']]
+  ]),
+  LN('bloquear-chute','vol zag lat','🛡️','Chute de fora do rival','O adversário vai chutar de fora da área e você está na linha da bola.',[
+    ['Bloquear o chute',.5,['Você jogou o corpo na bola e bloqueou!','nota+.6'],['O chute passou por você e entrou.','ga']],
+    ['Sair e pressionar',.5,['Você pressionou e o atacante errou o passe.','nota+.3'],['O atacante driblou e finalizou: gol.','ga']]
+  ]),
+  LN('comemoracao','ata pon mei lat vol zag','🎉','Hora de comemorar','Você marcou e o estádio inteiro está em festa. Como comemorar?',[
+    ['Dedicar o gol à família',null,['Você apontou para o céu e dedicou o gol. A torcida se emocionou.','fel+3 fama+1 com']],
+    ['Fazer a dancinha com os companheiros',null,['A dancinha do grupo viralizou nas redes.','fama+1 moral+2 com']],
+    ['Tirar a camisa',.5,['Você tirou a camisa e a torcida foi à loucura. O árbitro deixou passar.','fama+2 com'],['Cartão amarelo por tirar a camisa.','am com']],
+    ['Fazer silêncio para a torcida rival',.5,['A arquibancada rival ficou muda e a sua torcida delirou.','fama+2 com'],['O estádio inteiro vaiou e o árbitro puniu.','am disc-2 com']]
+  ],{ok:s=>s.golsEu>0&&!s.com,marca:'com'}),
+  LN('torcida-canta','','📣','A torcida canta o seu nome','A arquibancada inteira começou a cantar o seu nome.',[
+    ['Agradecer com os braços abertos',null,['Você agradeceu e a arquibancada vibrou. Fôlego novo.','moral+3 fama+1']],
+    ['Pedir para a torcida cantar mais alto',.6,['A torcida subiu o tom e o time cresceu em campo.','moral+2 nota+.3'],['A torcida vaiou o gesto, achou pretensioso.','moral-1']],
+    ['Manter o foco no jogo',null,['Você respirou fundo e manteve a cabeça no jogo.','nota+.2']]
+  ],{ok:s=>s.i>=2}),
+  LN('tornozelo','','🦶','Pancada no tornozelo','Uma entrada dura pegou o seu tornozelo. A dor é forte.',[
+    ['Pedir atendimento',null,['O médico examinou e liberou depois de gelo e spray.','']],
+    ['Seguir jogando no sacrifício',.5,['Você segurou a dor e foi até o fim. A torcida aplaudiu.','fama+1 nota-.1'],['Você piorou e sentiu o tornozelo. Vai ficar de fora por um tempo.','les nota-.5']],
+    ['Pedir para ser substituíd@',null,['O técnico te tirou. Melhor prevenir.','sau+1']]
+  ]),
+  LN('provocacao','','😤','O adversário provoca','Um jogador rival ficou falando no seu ouvido o jogo inteiro.',[
+    ['Ignorar e responder jogando',.6,['Você deixou ele falando sozinho e jogou mais ainda.','nota+.4 disc+1'],['A provocação mexeu com você.','nota-.3']],
+    ['Responder na mesma moeda',.4,['Você respondeu, a torcida riu e ele parou.','fama+1'],['Você se descontrolou e levou o amarelo.','am disc-2']],
+    ['Reclamar com o árbitro',.5,['O árbitro chamou a atenção do rival.','disc+1'],['O árbitro mandou você parar de reclamar.','disc-1']]
+  ]),
+  // goleiros
+  LN('gol-bola-recuada','gol','🧤','Bola recuada pelo zagueiro','O zagueiro recuou a bola com o pé e o atacante rival vem pressionando.',[
+    ['Dominar e sair jogando',.6,['Você dominou e tocou para o meia. O time respirou.','nota+.4'],['A bola quicou, o atacante chegou e fez o gol.','ga nota-.8']],
+    ['Dar um chutão para a frente',null,['Chutão para a frente e a bola saiu da área.','']],
+    ['Driblar o atacante',.4,['Você deu um drible no atacante dentro da pequena área. Loucura!','nota+.6 fama+2'],['O atacante tomou a bola e fez o gol.','ga nota-1 moral-4']]
+  ]),
+  LN('gol-reposicao','gol','🧤','Reposição rápida','O time recuperou a bola e o ataque rival está desorganizado.',[
+    ['Repor rápido com a mão no lateral',.55,['Reposição rápida e o contra-ataque saiu perfeito. Assistência sua!','ass'],['A reposição foi interceptada e o rival fez o gol.','ga']],
+    ['Repor longo para o centroavante',.5,['Reposição longa e o centroavante dominou: o time ganhou território.','nota+.3'],['A bola saiu pela linha de fundo.','']],
+    ['Esperar e organizar a defesa',null,['Você esperou o time se posicionar.','']]
+  ]),
+  LN('gol-chute-longe','gol','🧤','Chute de longe','O atacante rival soltou uma bomba de fora da área.',[
+    ['Espalmar para escanteio',.55,['Você espalmou para escanteio. Que defesa!','nota+.8'],['A bola escapou e o atacante empurrou: gol.','ga']],
+    ['Encaixar a bola firme',.45,['Você encaixou a bola no peito.','nota+.7'],['A bola escorregou das suas luvas: rebote e gol.','ga nota-1']],
+    ['Socar a bola para longe',.5,['Soco firme e o perigo foi embora.','nota+.5'],['Você socou a bola mal e ela sobrou para o atacante.','ga']]
+  ]),
+  LN('gol-laser','gol','🔦','Laser no rosto','Um torcedor está apontando um laser no seu rosto durante a cobrança.',[
+    ['Pedir ajuda ao árbitro',null,['O árbitro paralisou o jogo e o locutor avisou a torcida. O jogo recomeçou.','disc+1']],
+    ['Fechar os olhos e defender no instinto',.5,['Você defendeu no instinto. Que reflexo!','nota+.9 fama+1'],['O laser te atrapalhou e a bola entrou.','ga']],
+    ['Reclamar com os seguranças',.7,['Os seguranças identificaram o torcedor e o retiraram.','nota+.1'],['Os seguranças demoraram e o jogo parou por minutos.','nota-.1']]
+  ]),
+  LN('gol-barreira','gol','🧤','Falta perigosa contra','O adversário vai cobrar uma falta de frente para o seu gol.',[
+    ['Montar a barreira com cinco jogadores',.5,['A barreira ficou firme e a bola bateu nela.','nota+.6'],['A bola passou por cima da barreira e entrou no ângulo.','ga']],
+    ['Posicionar três e cobrir o canto',.5,['Você adivinhou o canto e espalmou para escanteio.','nota+.9'],['O cobrador bateu no outro canto e marcou.','ga']]
+  ])
+];
+function servelance(l){return !l.pos||l.pos.includes(P.fut.pos)}
+function efLance(s,str,peso){
+  const f=P.fut;let sc=0,txt='';
+  for(const tk of (str||'').split(' ').filter(Boolean)){
+    const m=tk.match(/^([a-z]+)([+-][\d.]+)?$/);if(!m)continue;
+    const k=m[1],v=m[2]?+m[2]:0;
+    if(k==='gol'){s.gm++;s.golsEu++;s.nota+=1.2;futFama(peso);sc+=2}
+    else if(k==='ass'){s.gm++;s.assEu++;s.nota+=.8;sc+=2}
+    else if(k==='gm'){s.gm++;sc+=1}
+    else if(k==='ga'){s.ga++;sc-=2}
+    else if(k==='anula'){s.gm=Math.max(0,s.gm-1);s.golsEu=Math.max(0,s.golsEu-1);s.nota-=1.2;sc-=2}
+    else if(k==='am'){const ja=s.amarelo;s.amarelo=true;f.disc=cl(f.disc-2);if(ja){s.exp=true;f.disc=cl(f.disc-5);txt+=' Segundo amarelo: você está fora do jogo.'}sc-=1}
+    else if(k==='ve'){s.exp=true;txt+=' Você está expuls'+o_a()+'.';sc-=2}
+    else if(k==='nota'){s.nota+=v;sc+=v}
+    else if(k==='moral')f.moral=cl(f.moral+v);
+    else if(k==='disc')f.disc=cl(f.disc+v);
+    else if(k==='fama')futFama(v);
+    else if(k==='sau')S('sau',v);
+    else if(k==='fel')S('fel',v);
+    else if(k==='les'){s.les=Math.max(s.les||0,v>=2?2:1);sc-=1}
+    else if(k==='com')s.com=true;
+  }
+  return {sc,txt};
+}
+function lanceDados(s,id,min,cab,resp,delta,seg){
+  const f=P.fut;let l=LANCES.find(x=>x.id===id);
+  if(!l||(l.ok&&!l.ok(s))){
+    const alt=LANCES.filter(x=>servelance(x)&&!s.usados.has(x.id)&&!s.lances.includes('x:'+x.id)&&(!x.ok||x.ok(s)));
+    l=alt.length?pick(alt):null;
+    if(!l)return seg();
+  }
+  s.usados.add(l.id);if(l.marca)s[l.marca]=true;
+  dlg(`${l.ico} ${min}' · ${l.t}`,cab+generoTexto(l.x),l.ch.map(([rot,p,bom,ruim,m])=>[generoTexto(rot),()=>{
+    const pr=p==null?1:cl(p+(f.ovr-60)/250+delta*.8+(m==='cond'?((P.condicionamento??50)-50)/200:m==='disc'?(f.disc-70)/300:0),.04,.95);
+    const o=(p==null||!ruim||chance(pr))?bom:ruim;
+    const r=efLance(s,o[1],s.ctx.peso||1);
+    return resp(generoTexto(o[0])+r.txt,r.sc>0?G:r.sc<0?B:'');
+  }]));
+  return '';
+}
 function jogarLances(ctx,fim){
-  const f=P.fut,d=(ctx.meuF-ctx.advF)/50;
-  const s={gm:poisson(.6*Math.exp(d+.1)),ga:poisson(.5*Math.exp(-d-.05)),golsEu:0,assEu:0,nota:6,amarelo:false,exp:false,min:[11,29,50,67,84],i:0,ctx};
+  const f=P.fut,d=(ctx.meuF-ctx.advF)/50,n=ctx.lances||5,k5=n/5;
+  const s={gm:poisson(.6*Math.exp(d+.1)*k5),ga:poisson(.5*Math.exp(-d-.05)*k5),golsEu:0,assEu:0,nota:6,amarelo:false,exp:false,min:n>=5?[11,29,50,67,84]:[22,55,83],i:0,ctx,usados:new Set(),les:0};
   const kinds=f.pos==='gol'?['defesa','defesa','bola','pen_contra','arbitro']:['ataque','ataque','defesa','falta','pen','arbitro','ataque'];
-  s.lances=[];while(s.lances.length<5){const k=pick(kinds);if(k==='pen'||k==='falta'||k==='arbitro'||k==='pen_contra'){if(s.lances.includes(k))continue}s.lances.push(k)}
-  if(f.pos!=='gol'&&!s.lances.some(k=>k==='ataque'))s.lances[0]='ataque';
+  const novos=LANCES.filter(servelance).map(l=>'x:'+l.id);
+  const unico=k=>k==='pen'||k==='falta'||k==='arbitro'||k==='pen_contra'||k.startsWith('x:');
+  s.lances=[];while(s.lances.length<n){const k=chance(.3)?pick(kinds):pick(novos);if(unico(k)&&s.lances.includes(k))continue;s.lances.push(k)}
+  const cria=new Set(['ataque',...LANCES.filter(l=>l.g).map(l=>'x:'+l.id)]);
+  if(f.pos!=='gol'&&!s.lances.some(k=>cria.has(k)))s.lances[0]='ataque';
   proximoLance(s,fim);
 }
 const placar=s=>`${s.ctx.meu} ${s.gm} x ${s.ga} ${s.ctx.adv}`;
@@ -7123,6 +7505,7 @@ function proximoLance(s,fim){
   if(s.exp&&k!=='arbitro'){if(chance(.35+Math.max(0,-delta))){s.ga++;log(`${min}': com um a menos, o time sofreu um gol.`,B)}return seg()}
   const resp=(t,c)=>{log(t,c);s.ult=t;seg();return ''};
   const gm=txt=>{s.gm++;return txt},ga=txt=>{s.ga++;return txt};
+  if(k.startsWith('x:'))return lanceDados(s,k.slice(2),min,cab,resp,delta,seg);
   if(k==='ataque'){
     const fin=cl(.08+.32*sk*FIN[f.pos]+delta,.03,.6);
     dlg(`⚽ ${min}' · Chance de gol`,cab+'A bola sobrou na entrada da área e você está de frente para o gol.',[
@@ -7190,6 +7573,10 @@ function encerrarPartida(ctx,s,fim){
     const vence=s.gm>s.ga||(extra?.vence===true),res={gm:s.gm,ga:s.ga,vence,empate:!ctx.mata&&s.gm===s.ga,penaltis:extra?.txt||'',golsEu:s.golsEu,assEu:s.assEu,nota:Math.round(cl(s.nota,3,10)*10)/10};
     const tt=`${s.ult?s.ult+'\n\n':''}Fim de jogo: ${ctx.meu} ${s.gm} x ${s.ga} ${ctx.adv}${extra?.txt?' ('+extra.txt+')':''}. ${res.vence?'Vitória!':res.empate?'Empate.':'Derrota.'}${s.golsEu?` Você marcou ${s.golsEu} gol(s).`:''}${s.assEu?` Deu ${s.assEu} assistência(s).`:''}`;
     if(f.temp){f.temp.gols+=s.golsEu;f.temp.ass+=s.assEu}
+    if(s.les){
+      if(proFut()&&!f.lesao){const l=lesionar(pick(LESOES.filter(x=>x.g===(s.les>=2?2:1))));l.nova=true;l.rest=Math.max(0,l.rest-.5);log(`Lesão no jogo: ${l.n}. ${l.g>=2?'Você vai passar meses fora.':'Você vai desfalcar o time por algumas semanas.'}`,B)}
+      else{S('sau',-rnd(3,7));log('Você saiu do jogo com dores e passou uns dias no departamento médico.',B)}
+    }
     if(res.vence){S('fel',4+(ctx.peso||1));futFama(Math.round((ctx.peso||1)*1.5))}else if(!res.empate){S('fel',-3-(ctx.peso||1));f.moral=cl(f.moral-4)}
     log(tt,res.vence?G:res.empate?'':B);
     dlg('⚽ '+ctx.titulo+' · Fim de jogo',tt,[['Seguir',()=>{if(fim)fim(res);return ''}]]);
@@ -7357,14 +7744,29 @@ function temporadaPro(fim){
   const L=novaLiga(ids,eu,(f.ovr-forcaClube(c.id))*.15*disp);
   const jogarTudo=()=>{while(rodadasRestantes(L)>0)jogarRodada(L)};
   const depoisLiga=()=>{
-    const est=estatisticasTemp(L,serie,disp),pos=posicaoNaLiga(L);
+    const est=estatisticasTemp(L,serie,disp),pos=posicaoNaLiga(L);est.gols+=t.gols;est.ass+=t.ass;
     Object.assign(t,est,{pos,liga:{pts:L.pts[eu],v:L.v[eu],gp:L.gp[eu],gc:L.gc[eu],n:L.n}});
     f.jogos+=est.jogos;f.gols+=est.gols;f.ass+=est.ass;
     const nomeSerie=serie==='X'?'a liga nacional':'a Série '+serie;
     log(`${c.n} terminou ${nomeSerie} em ${pos}º lugar com ${L.pts[eu]} pontos. Você jogou ${est.jogos} partidas, marcou ${est.gols} gol(s) e deu ${est.ass} assistência(s), com nota média ${String(est.nota).replace('.',',')}.`,pos<=(REGRAS_LIGA[serie]?.limites[0]||1)?G:'');
     fim(L,serie);
   };
-  while(rodadasRestantes(L)>1)jogarRodada(L);
+  const N=L.cal.length,destaques=(f.contrato&&falta<.6&&N>10)?[...new Set([rnd(3,Math.floor(N/2)-1),rnd(Math.floor(N/2),N-4)].slice(0,chance(.7)?2:1))]:[];
+  const jogarAteFinal=cb=>{
+    while(rodadasRestantes(L)>1){
+      if(destaques.length&&L.rodada>=destaques[0]){
+        destaques.shift();
+        const par=L.cal[L.rodada].find(([h,a])=>h===eu||a===eu);
+        if(par){
+          const adv=par[0]===eu?par[1]:par[0],rival=CLUBES[L.ids[adv]]?.n||'o adversário';
+          return partidaDecisiva({titulo:'Jogo em destaque',texto:(L.rodada+1)+'ª rodada, '+(par[0]===eu?'em casa':'fora de casa')+' contra '+rival+'. O jogo da semana passa na TV.',meu:c.n,adv:rival,meuF:L.forca[eu],advF:L.forca[adv],mata:false,peso:1,lances:3},r=>{jogarRodada(L,[r.gm,r.ga]);jogarAteFinal(cb)});
+        }
+      }
+      jogarRodada(L);
+    }
+    cb();
+  };
+  const restoTemporada=()=>{
   const dec=rodadasRestantes(L)===1&&falta<.7&&f.contrato?decisaoNaLiga(L,serie):null;
   if(!dec){jogarTudo();return depoisLiga()}
   const par=L.cal[L.rodada].find(([h,a])=>h===eu||a===eu),adv=par[0]===eu?par[1]:par[0];
@@ -7374,8 +7776,38 @@ function temporadaPro(fim){
     jogarRodada(L,[r.gm,r.ga]);
     depoisLiga();
   });
+  };
+  jogarAteFinal(restoTemporada);
 }
 
+// ---------- aviso de fim de temporada: campanha, acesso e rebaixamento ----------
+function fimDeTemporada(c,serie,t,fd,prox){
+  const f=P.fut,brasil=serie!=='X',ordD=fd.res.D.ord.map(i=>fd.res.D.L.ids[i]);
+  const nomeS=x=>x==='X'?'liga nacional':'Série '+x;
+  let sobe='',desce='';
+  if(serie==='A'&&fd.downA.includes(c.id))desce='B';
+  if(serie==='B'){if(fd.upB.includes(c.id))sobe='A';else if(fd.downB.includes(c.id))desce='C'}
+  if(serie==='C'){if(fd.oC.slice(0,4).includes(c.id))sobe='B';else if(fd.oC.slice(20).includes(c.id))desce='D'}
+  if(serie==='D'&&ordD.slice(0,4).includes(c.id))sobe='C';
+  const lg=t.liga||{pts:0,v:0,gp:0,gc:0},sg=lg.gp-lg.gc;
+  const L=['O '+c.n+' terminou em '+t.pos+'º lugar na '+nomeS(serie)+', com '+lg.pts+' pontos ('+lg.v+' vitórias e saldo de '+(sg>0?'+':'')+sg+' gols).'];
+  if(t.jogos)L.push('Você jogou '+t.jogos+' partida(s), marcou '+t.gols+' gol(s), deu '+t.ass+' assistência(s) e teve nota média '+String(t.nota).replace('.',',')+'.');
+  if(t.copa)L.push('Outras competições: '+t.copa+'.');
+  if(f.lesao&&f.lesao.rest>.05)L.push('Você termina o ano lesionad'+o_a()+': '+f.lesao.n+'.');
+  let titulo='📅 Fim da temporada '+t.ano;
+  if(t.pos===1&&brasil){titulo='🏆 Campeão da '+nomeS(serie)+'!';L.push('Seu clube levantou a taça.')}
+  else if(serie==='A'&&t.pos<=6)L.push('O clube garantiu vaga na Libertadores.');
+  if(sobe){
+    titulo='🎉 ACESSO! O time subiu para a Série '+sobe;
+    L.push('O '+c.n+' vai disputar a Série '+sobe+' na próxima temporada. Salários e exposição tendem a subir, e a torcida está em festa. O seu contrato continua.');
+    S('fel',6);f.moral=cl(f.moral+8);futFama(3);confete(24);log('O '+c.n+' conquistou o acesso à Série '+sobe+'!',G);
+  }else if(desce){
+    titulo='📉 REBAIXAMENTO! O time caiu para a Série '+desce;
+    L.push('O '+c.n+' vai disputar a Série '+desce+' na próxima temporada. O seu contrato continua, mas o clima no vestiário está pesado.');
+    S('fel',-6);f.moral=cl(f.moral-10);log('O '+c.n+' foi rebaixado para a Série '+desce+'.',B);
+  }else if(brasil&&serie!=='A'&&t.pos>1)L.push('O clube segue na Série '+serie+' em '+year()+'.');
+  dlg(titulo,L.join('\n\n'),[['Seguir',()=>{prox();return ''}]]);
+}
 // ---------- contratos, transferências, salário e fama ----------
 function criarRedesFut(){
   const s=P.social;if(s.ativo)return;
@@ -7436,7 +7868,7 @@ function mostrarOfertas(ofertas,cb,permitirFicar=true){
       if(atual&&f.contrato?.fim>=year()){f.vendas++;if(taxa)log(`${c.n} pagou ${R$(taxa)} ao ${atual.n} pela sua transferência.`,'')}
       if(P.job?.fut)sairEmprego('Transferência');
       const a=assinarContrato(c,o.sal,o.anos,o.luvas,'Transferência');
-      futFama(c.s0==='X'?6:c.f>=forcaClube(atual?.id||'')?3:1);
+      futFama(c.s0==='X'?6:c.f>=(atual?forcaClube(atual.id):0)?3:1);
       cb(true);return [`Você deixou ${ex} e assinou com o ${c.n} até ${a.fim}. Salário de ${R$(o.sal)} por mês${o.luvas?' e luvas de '+R$(o.luvas):''}.`,G];
     }]),
     [permitirFicar?'Recusar todas e continuar':'Recusar todas',()=>{cb(false);return 'Você dispensou as propostas e seguiu o jogo.'}]
@@ -7565,13 +7997,7 @@ function anoPro(){
       const terminar=()=>{
         if(copas.length)log('Competições do ano: '+copas.join(' · ')+'.');
         t.copa=copas.join(' · ');financasTemporada(t);f.ult={...t};
-        fecharDivisoes(brasil?L:null,brasil?serie:'',serie==='B'&&t.pos>=3&&t.pos<=6,fd=>{
-          if(serie==='A'&&t.pos>=17)log(`${c.n} foi rebaixado para a Série B. O seu contrato continua, e o clube vai disputar a segunda divisão.`,B);
-          if(serie==='B'&&fd.upB.includes(c.id))log(`${c.n} conquistou o acesso à Série A!`,G);
-          if(serie==='B'&&fd.downB.includes(c.id))log(`${c.n} foi rebaixado para a Série C.`,B);
-          if(serie==='C'&&fd.oC.slice(0,4).includes(c.id))log(`${c.n} subiu para a Série B.`,G);
-          prox();
-        });
+        fecharDivisoes(brasil?L:null,brasil?serie:'',serie==='B'&&t.pos>=3&&t.pos<=6,fd=>fimDeTemporada(c,serie,t,fd,prox));
       };
       const continente=(tipo)=>continental(tipo,x=>{
         copas.push(x.texto);
@@ -7596,7 +8022,7 @@ function anoPro(){
       prox();
     },
     prox=>{if(f.nivel!=='pro')return;decidirContrato(prox)},
-    prox=>{if(f.nivel==='pro')eventoFut();prox()}
+    prox=>{if(f.nivel==='pro'){eventoFut();if(chance(.55))eventoFut()}prox()}
   ]);
 }
 
@@ -7683,7 +8109,12 @@ function anoBase(){
     if(of.length)return mostrarOfertas(of,ok=>{if(!ok)dispensarBase('fim da idade da categoria',null)},false);
     return dispensarBase('fim da idade da categoria',null);
   }
-  eventoFut();
+  if(P.age>=12&&chance(.7))jogoCategoria(c);
+  eventoFut();if(chance(.4))eventoFut();
+}
+function jogoCategoria(c){
+  const f=P.fut,id=pick(Object.keys(CLUBES).filter(k=>k!==c.id&&CLUBES[k].s0!=='X'));
+  partidaDecisiva({titulo:'Jogo da categoria · '+f.cat,texto:'O '+c.n+' enfrenta o '+CLUBES[id].n+' pelo campeonato de base. Os olheiros estão na arquibancada.',meu:c.n,adv:CLUBES[id].n,meuF:Math.round(f.ovr+rnd(-2,5)),advF:Math.round(f.ovr+rnd(-8,6)),mata:false,peso:1,lances:3},()=>{});
 }
 
 // ---------- eventos do futebol ----------
@@ -7759,6 +8190,138 @@ const EVENTOS_FUT=[
     ['Jogar com tudo para impressionar',{fama:3,moral:2},'Você jogou o fino e saiu aplaudid@.',.6,{moral:-4},'Pesou a pressão e você foi mal.'],
     ['Jogar como sempre',{fama:1},'O olheiro anotou algo no caderno.']
   ],()=>P.fut.nivel==='base'&&P.age>=14)
+  ,
+  // ---------- 0.31: fora de campo ----------
+  evFut('janela','🔄 Janela de transferências','A janela abriu e o seu nome aparece em todo programa esportivo. Um jornalista garante que um clube rival fez sondagem por você.',[
+    ['Deixar o empresário cuidar disso',{moral:1},'Ele tocou as conversas e você seguiu o treino sem distração.'],
+    ['Dar entrevista dizendo que sonha em jogar lá',{fama:2,moral:2},'O clube rival gostou e a proposta ficou mais perto.',.5,{moral:-5,fama:-3,disc:-3},'A torcida do seu clube não gostou e vaiou você no treino aberto.'],
+    ['Reafirmar a lealdade ao clube',{moral:3,fama:1,disc:2},'Você disse que quer ficar e a torcida adorou.']
+  ],()=>proF()&&P.age<=32&&P.fut.fama>=15),
+  evFut('post-antigo','📱 Post antigo desenterrado','Um perfil de torcedores desenterrou um comentário seu de anos atrás, do tempo da escola. A história já está em todo o noticiário esportivo.',[
+    ['Pedir desculpas publicamente',{fama:1,disc:2,fel:-2},'Você pediu desculpas com sinceridade e a maioria aceitou.'],
+    ['Apagar tudo e ficar em silêncio',{fama:-3,moral:-3},'O silêncio só alimentou a polêmica.'],
+    ['Rebater com ironia',{seg:30000,rep:-5,fama:-2},'Deu engajamento, mas o patrocinador pediu uma conversa.']
+  ],()=>proF()&&P.age>=18),
+  evFut('salario-atrasado','💰 Salário atrasado','O clube atrasou três meses de salário. O elenco está sem pagar aluguel e o presidente só promete "regularizar até sexta".',[
+    ['Entrar na Justiça do Trabalho (R$ 15.000)',{$:-15000,moral:2},'O advogado abriu o processo e o clube pagou parte para evitar o pior.',.6,{moral:-3},'A Justiça demorou e você ficou no prejuízo.'],
+    ['Fazer greve com o elenco',{moral:4,disc:-3,fama:1},'O elenco ficou unido, e o clube pagou um mês para todo mundo voltar.'],
+    ['Esperar e economizar',{fel:-4,moral:-3},'O dinheiro entrou parcelado, quase dois meses depois.']
+  ],()=>proF()&&['C','D'].includes(serieDe(P.fut.clube))),
+  evFut('perdeu-vaga','🪑 Perdeu a vaga','O técnico escalou um garoto da base no seu lugar, e você começou o jogo no banco.',[
+    ['Conversar com o técnico',{moral:2},'Ele explicou o que espera de você e você saiu com um plano.',.7,{moral:-3},'Ele foi seco: "o time é meu e quem decide sou eu".'],
+    ['Treinar dobrado para voltar ao time',{ovr:1,cond:2,sau:-2},'A dedicação apareceu e você voltou ao time em duas semanas.'],
+    ['Pedir para ser emprestad@',{moral:-2,fel:-2},'O clube analisou, mas você ficou onde estava.']
+  ],()=>proF()),
+  evFut('concentracao','🛏️ Concentração','Véspera de jogo importante, hotel fechado. O elenco joga truco, baralho e videogame até de madrugada.',[
+    ['Entrar no truco e ganhar a rodada',{fel:3,moral:3},'Você ganhou no truco e a resenha virou assunto da semana.'],
+    ['Dormir cedo para recuperar',{sau:3,cond:1,moral:1},'Você descansou e acordou inteir@.'],
+    ['Ficar no videogame até de manhã',{fel:3,sau:-3},'Você perdeu a hora e foi para o treino sem dormir.']
+  ],()=>proF()||baseFut()),
+  evFut('pagode-vestiario','🥁 Resenha no vestiário','Depois da vitória, o elenco armou um pagode no vestiário, com pandeiro, tamborim e caixa de som. Estão te chamando.',[
+    ['Cantar e tocar com a turma',{fel:5,moral:4},'Você cantou um clássico do pagode e virou parte do grupo.'],
+    ['Ir só para ver',{fel:2,moral:1},'Você curtiu de longe e riu até a barriga doer.'],
+    ['Ir embora cedo',{},'Você foi para casa.']
+  ],()=>proF()),
+  evFut('selecao-lista','🇧🇷 Seu nome na lista da seleção','Os jornais publicaram uma lista de 40 nomes para a próxima convocação, e o seu está lá. O telefone não para.',[
+    ['Dar entrevista dizendo que sonha com a camisa',{fama:2,moral:3},'A declaração viralizou, e até a torcida do clube aplaudiu.'],
+    ['Manter o foco no clube',{moral:2,disc:2},'Você disse que o foco é o clube, e o técnico gostou da postura.'],
+    ['Postar uma foto com a camisa da seleção da infância',{seg:40000,fama:1,rep:-1},'A foto bombou e virou meme nas redes.']
+  ],()=>proF()&&P.age<=33&&P.fut.fama>=35),
+  evFut('rival-provoca','🗣️ Provocação de rival','Na véspera do clássico, um jogador rival deu entrevista dizendo que "o seu time não tem coragem de jogar no nosso estádio".',[
+    ['Responder em campo, sem falar nada',{moral:4,disc:2},'A resposta veio dentro de campo e o rival nem falou mais nada.'],
+    ['Provocar de volta nas redes',{seg:25000,fama:2,disc:-3,rep:-3},'A provocação viralizou, e a federação mandou um recado.'],
+    ['Postar um gesto de respeito',{fama:1,disc:3,rep:2},'O gesto foi elogiado, e o rival acabou seguindo você.']
+  ],()=>proF()),
+  evFut('semana-classico','🚌 Semana de clássico','A torcida organizada foi ao CT cobrar vitória. No dia do jogo, duas mil pessoas fizeram festa na saída do hotel e na chegada ao estádio.',[
+    ['Acenar da janela do ônibus',{fama:2,moral:4},'A festa te deu energia e você entrou em campo ligad@.'],
+    ['Ficar concentrad@ e ignorar',{disc:2,moral:1},'Fone no ouvido e foco no jogo. O técnico agradeceu.'],
+    ['Pedir mais segurança ao clube',{moral:-1,disc:1},'O clube reforçou a segurança, mas o clima ficou pesado.']
+  ],()=>proF()),
+  evFut('camisa-crianca','👶 A camisa do menino','Na saída do treino, um menino com a camisa do clube pediu a sua, suada mesmo. A mãe dele ficou ao lado, sem graça.',[
+    ['Dar a camisa e tirar uma foto',{fel:5,fama:1,seg:15000,rep:2},'A foto viralizou e a mãe chorou de emoção.'],
+    ['Dar também uma chuteira nova (R$ 1.500)',{$:-1500,fel:6,fama:2,rep:3},'O menino saiu correndo para mostrar aos amigos.'],
+    ['Pedir desculpas e seguir',{fel:-2},'Você estava com pressa e acabou indo embora.']
+  ],()=>proF()),
+  evFut('colega-lesao','🏥 Colega se machuca','Um companheiro rompeu o ligamento do joelho em um treino e vai passar a temporada em recuperação. O vestiário ficou em silêncio.',[
+    ['Visitar no hospital',{fel:2,moral:2,disc:1},'A visita fez diferença: ele chorou e agradeceu.'],
+    ['Organizar uma homenagem com o elenco',{moral:4,fama:1,rep:2},'O elenco entrou com camisas de apoio e a torcida aplaudiu.'],
+    ['Seguir o treino normalmente',{moral:-2},'A vida de atleta é assim, mas ficou um gosto amargo.']
+  ],()=>proF()||baseFut()),
+  evFut('tecnico-demitido','🪓 O técnico foi demitido','Depois de cinco jogos sem vitória, a diretoria demitiu o treinador. O interino assumiu e o elenco está dividido.',[
+    ['Defender o ex-treinador na imprensa',{fama:1,disc:1,moral:-2},'Você foi leal, mas o interino ficou de olho em você.'],
+    ['Dar boas-vindas ao interino',{moral:3,disc:2},'O interino gostou do gesto e prometeu chances.'],
+    ['Procurar o diretor de futebol e pedir garantias',{moral:2},'O diretor garantiu o seu espaço no elenco.',.5,{moral:-3},'O diretor fugiu da conversa e você ficou sem resposta.']
+  ],()=>proF()),
+  evFut('pre-temporada','🏝️ Pré-temporada pesada','O preparador físico montou três semanas de pré-temporada no interior: corrida em subida, treino na areia e dieta rígida.',[
+    ['Dar tudo nos treinos',{cond:4,ovr:1,sau:-2},'Você terminou a pré-temporada mais forte e leve.',.7,{cond:2,sau:-6,moral:-3},'Você exagerou e acabou com dores musculares.'],
+    ['Poupar-se',{cond:-1,moral:-1},'O preparador percebeu e chamou você para conversar.'],
+    ['Pedir um programa individual',{cond:3,sau:1},'O preparador montou um plano só para você.']
+  ],()=>proF()),
+  evFut('carro-elenco','🚗 O carrão do elenco','Todo mundo do elenco chegou ao CT de carrão. O pessoal te chamou na concessionária: "você também precisa ter um!"',[
+    ['Comprar um importado (R$ 450.000)',{$:-450000,fel:5,apa:1,fama:1},'O carro chamou atenção e rendeu assunto no vestiário.'],
+    ['Comprar um carro simples e guardar o resto (R$ 90.000)',{$:-90000,fel:1,moral:1},'Você foi zoad@ no começo, mas a conta bancária agradece.'],
+    ['Ficar com o carro que tem',{fel:-1},'Você ignorou a pressão do elenco.']
+  ],()=>proF()&&P.fut.contrato?.sal>=30000),
+  evFut('socio-amigo','🍔 Sociedade com um amigo','Um amigo de infância propõe abrir uma hamburgueria com o seu nome. Ele garante: "isso aqui vai bombar".',[
+    ['Investir R$ 100.000 na sociedade',{$:80000,fel:4,fama:1},'A hamburgueria abriu cheia e deu lucro logo no primeiro ano.',.5,{$:-100000,fel:-3,rep:-2},'O negócio quebrou em um ano e o amigo sumiu.'],
+    ['Recusar com educação',{},'O amigo entendeu, e vocês seguem amigos.']
+  ],()=>proF()&&P.fut.contrato?.sal>=15000&&temSaldo(100000)),
+  evFut('curso-treinador','🎓 Curso de treinador','A federação abriu inscrições para o curso de treinador, e muitos veteranos estão se preparando para a vida depois da bola.',[
+    ['Fazer o curso (R$ 6.000)',{$:-6000,int:3,fel:2,moral:1},'Você aprendeu muito sobre tática, e o curso abriu portas para depois.'],
+    ['Deixar para depois',{},'Você adiou o plano.']
+  ],()=>proF()&&P.age>=28),
+  evFut('imposto','🧾 O Leão bateu','A Receita notificou você por rendimentos não declarados dos direitos de imagem. Tem multa, juros e uma carta cheia de código.',[
+    ['Contratar um contador especialista (R$ 25.000)',{$:-25000,fel:-1},'O contador resolveu tudo e você pagou o mínimo.'],
+    ['Tentar resolver sozinh@',{fel:-1},'Deu certo e você economizou.',.4,{$:-90000,fel:-4},'Você errou o formulário e acabou pagando multa pesada.']
+  ],()=>proF()&&P.fut.contrato?.sal>=40000),
+  evFut('comentarista','📺 O comentarista malha você','Um comentarista famoso passou o programa inteiro criticando a sua atuação e disse que você "não tem nível pra essa camisa".',[
+    ['Responder com bons jogos',{moral:3,disc:2},'A resposta veio dentro de campo e o comentarista até se corrigiu.',.55,{moral:-3},'O jogo seguinte foi ruim e a crítica voltou mais forte.'],
+    ['Postar uma resposta atravessada',{seg:25000,rep:-4,fama:-1,disc:-2},'O vídeo viralizou, mas o clube chamou você para conversar.'],
+    ['Ignorar e seguir o treino',{moral:1},'Você silenciou o ruído e seguiu em frente.']
+  ],()=>proF()),
+  evFut('racismo','✊ Ofensa na arquibancada','Durante o jogo, uma parte da torcida adversária fez ofensas racistas contra um companheiro seu. A partida continua.',[
+    ['Parar o jogo e acionar o protocolo antirracismo',{moral:3,fama:3,disc:3,rep:4},'O árbitro paralisou a partida, o estádio anunciou o protocolo e os torcedores foram identificados e retirados. O clube agradeceu.'],
+    ['Apoiar o companheiro no vestiário',{moral:3,fel:2},'O elenco ficou ao lado do colega, e o clube fez a denúncia depois.'],
+    ['Seguir jogando para não desconcentrar',{fel:-3,moral:-3,disc:-2},'O jogo terminou, mas o vestiário ficou pesado e muita gente criticou o silêncio.']
+  ],()=>proF()),
+  evFut('ansiedade','🧠 Ansiedade antes dos jogos','Você acorda com dor de barriga antes dos jogos. O coração dispara no túnel e o sono sumiu.',[
+    ['Procurar o psicólogo do clube',{fel:5,moral:4,sau:2},'Você começou a fazer respiração e visualização. Melhorou muito.'],
+    ['Esconder para não parecer fraco',{fel:-4,moral:-4},'A pressão cresceu e o rendimento caiu.'],
+    ['Conversar com um veterano',{fel:3,moral:3},'O veterano contou que já passou pelo mesmo e deu dicas valiosas.']
+  ],()=>proF()||baseFut()),
+  evFut('pelada-fim-de-ano','🍻 Pelada de fim de ano','Os amigos de infância organizaram a tradicional pelada de fim de ano no campinho do bairro, com churrasco depois. O clube proíbe, mas todo mundo quer você lá.',[
+    ['Ir escondid@ e jogar',{fel:7,moral:3},'Foi uma tarde incrível, com gols, risadas e churrasco.',.75,{sau:-6,moral:-5,fel:-2},'Você torceu o tornozelo na pelada e o clube ficou furioso.'],
+    ['Ir só para o churrasco',{fel:4},'Foi um churrasco ótimo e você escapou da lesão.'],
+    ['Recusar',{disc:1},'Você ficou em casa.']
+  ],()=>(proF()||baseFut())&&P.age>=16),
+  evFut('noticia-falsa','📰 Notícia falsa','Um site publicou que você "brigou com o técnico e quer sair". Não é verdade, mas já está em todo grupo de WhatsApp.',[
+    ['Desmentir com um vídeo curto',{fama:1,disc:1,moral:1},'O vídeo desfez o boato em poucas horas.'],
+    ['Pedir para o clube desmentir',{moral:-1},'A nota do clube saiu devagar e o boato rodou mais do que devia.'],
+    ['Processar o site (R$ 15.000)',{$:-15000,fama:1,rep:2},'Você abriu o processo e o site apagou a notícia.']
+  ],()=>proF()&&P.fut.fama>=25),
+  evFut('camarote-show','🎤 Camarote de show','Um cantor famoso de sertanejo convidou você para o camarote do show dele, no fim de semana de folga.',[
+    ['Ir e aproveitar',{fel:6,fama:1,seg:20000,sau:-1},'O show foi demais e você voltou com fotos e contatos novos.',.8,{fama:-3,rep:-4,moral:-3,disc:-3},'Um vídeo seu bebendo vazou e o clube não gostou.'],
+    ['Recusar para descansar',{sau:2,moral:1},'Você descansou e aproveitou a folga em casa.']
+  ],()=>proF()&&P.fut.fama>=30),
+  evFut('camisa-nome','👕 Camisa com o seu nome','O clube vai lançar uma camisa de edição especial com o seu nome. Querem a sua presença no lançamento.',[
+    ['Aparecer e tirar fotos com os torcedores',{fama:3,seg:30000,fel:4,$:20000},'A loja do clube ficou lotada e a camisa esgotou. Você ganhou parte das vendas.'],
+    ['Mandar só um vídeo gravado',{fama:1,$:8000},'O vídeo bombou, e você ficou com uma parte menor.']
+  ],()=>proF()&&P.fut.fama>=40),
+  evFut('amigo-dispensado','💔 Amigo dispensado','O seu melhor amigo da base acabou de ser dispensado. Ele arrumou a mala em silêncio.',[
+    ['Ficar com ele até a hora de partir',{fel:-2,moral:-1,disc:1},'Vocês conversaram a noite toda e você ficou com um nó na garganta.'],
+    ['Prometer que vão se ver',{fel:1},'Vocês se abraçaram e prometeram manter contato.'],
+    ['Evitar a despedida',{fel:-3,disc:-1},'Você não conseguiu olhar nos olhos dele e se arrependeu depois.']
+  ],()=>baseFut()&&P.age>=12),
+  evFut('trote-novato','🎶 Trote do novato','É tradição: o novato precisa cantar uma música na frente do elenco inteiro no primeiro dia. Os veteranos já formaram a roda.',[
+    ['Cantar com vergonha, mas com coragem',{moral:4,fel:3},'Você cantou desafinad@, mas com coragem, e o elenco aplaudiu.'],
+    ['Cantar o hino do próprio clube',{moral:5,fama:1},'A galera cantou junto e você ganhou a simpatia do grupo.'],
+    ['Recusar o trote',{moral:-3,disc:-1},'Ficou um clima estranho e o apelido virou "o chato".']
+  ],()=>proF()&&P.fut.anosClube<=1),
+  evFut('altitude','⛰️ Jogo na altitude','O time viaja para jogar a 3.600 metros de altitude, e o ar é tão fino que o corpo todo reclama.',[
+    ['Chegar dois dias antes para se adaptar',{cond:2,sau:-1,moral:2},'Você se adaptou e jogou bem.'],
+    ['Chegar no dia do jogo',{sau:-2},'Foi difícil, mas funcionou.',.55,{sau:-5,moral:-3},'Você passou mal no segundo tempo.'],
+    ['Usar oxigênio no intervalo',{sau:1,moral:1},'O oxigênio ajudou um pouco.']
+  ],()=>proF()&&serieDe(P.fut.clube)==='A'&&P.fut.fama>=30)
 ];
 function eventoFut(){
   const f=P.fut,pool=EVENTOS_FUT.filter(e=>(f.eventos[e.id]??-99)<year()-2&&e.ok());
@@ -7814,10 +8377,11 @@ function renderFut(){
   h+=`<div class="pol-hero" style="--pc:#15803d"><div class="pol-ico">⚽</div><div><b>${esc(titulo)}</b><small>${esc(sub)}</small></div></div>`;
   if(f.ativo||f.nivel!=='nenhum'){
     h+=`<div class="pol-meters">${barra('Nível de jogo',f.ovr,'linear-gradient(90deg,#22c55e,#15803d)','⭐')}${barra('Fama no futebol',f.fama,'linear-gradient(90deg,#f59e0b,#ea580c)','📣')}${barra('Moral',f.moral,'linear-gradient(90deg,#0ea5e9,#6366f1)','💪')}${barra('Disciplina',f.disc,'linear-gradient(90deg,#94a3b8,#334155)','🫡')}</div>`;
+    h+=`<h5>🎯 Habilidades</h5><div class="pol-meters">${barra('Cobrança de falta',f.falta,'linear-gradient(90deg,#38bdf8,#0369a1)','🎯')}${barra('Cobrança de pênalti',f.penalti,'linear-gradient(90deg,#a78bfa,#6d28d9)','🥅')}${barra('Físico',P.condicionamento??50,'linear-gradient(90deg,#fb7185,#be123c)','🏃')}</div><p class="relmuted">Treinar sobe a habilidade, mas cada ponto custa mais conforme ela cresce. O seu nível de jogo sobe até o teto do seu talento (${f.ovr} de ${f.pot||f.ovr}).</p>`;
     const pot=f.nivel==='base'?(f.pot>=80?'Fenômeno, na opinião dos olheiros':f.pot>=68?'Grande promessa':f.pot>=55?'Bom jogador':'Limitado'):'';
     h+=fatos([
       ...(f.nivel==='pro'&&f.contrato?[['Salário',R$(f.contrato.sal)+'/mês'],['Valor de mercado',R$(valorMercado())],['Multa rescisória',R$(f.contrato.multa)]]:f.nivel==='base'&&c?[['Ajuda de custo',R$(ajudaCustoBase(c,P.age)/12)+'/mês'],['Futuro segundo os olheiros',pot]]:[]),
-      ['Fama',nivelFutFama()],['Posição',posNome()||'—'],['Cobrança de falta',f.falta+'%'],['Cobrança de pênalti',f.penalti+'%'],['Relação com árbitros',f.arb+'%'],
+      ['Fama',nivelFutFama()],['Posição',posNome()||'—'],['Relação com árbitros',f.arb+'%'],
       ['Jogos · gols · assistências',`${f.jogos} · ${f.gols} · ${f.ass}`],['Títulos',String(f.titulos)],['Lesão',f.lesao?`${f.lesao.n} (${f.lesao.rest>1?'longa':f.lesao.rest>.4?'média':'curta'} recuperação)`:'Nenhuma'],
       ['Empresário',f.empresario?'Sim':'Não'],['Seleção brasileira',f.selecao.conv||f.selecao.base?`${f.selecao.conv} convocação(ões) · ${f.selecao.jogos} jogos · ${f.selecao.copas} Copa(s) · ${f.selecao.campea} título(s) mundial(is)`:'Nunca foi convocad'+o_a()],
       ...(f.premios.length?[['Prêmios',f.premios.slice(-3).join(', ')]]:[]),
@@ -7830,9 +8394,9 @@ function renderFut(){
   h+='<h5>🏃 Carreira</h5>';
   h+=btn('fut:peneira','Fazer peneira em um clube','Escolha o tamanho do clube · 1 ponto',bloqueioFut('peneira')||bloqueioTempo('fut:peneira'));
   h+=btn('fut:teste','Fazer teste em um clube profissional','Contrato profissional se passar · 1 ponto',bloqueioFut('teste')||bloqueioTempo('fut:teste'));
-  h+=btn('fut:treino','Treino extra','Nível de jogo + condicionamento · 1 ponto',bloqueioFut('treino')||bloqueioTempo('fut:treino'));
-  h+=btn('fut:faltas','Treinar cobrança de falta','Minijogo · melhora a cobrança · 1 ponto',bloqueioFut('faltas')||bloqueioTempo('fut:faltas'));
-  h+=btn('fut:penaltis','Treinar pênaltis','Minijogo · melhora a cobrança · 1 ponto',bloqueioFut('penaltis')||bloqueioTempo('fut:penaltis'));
+  h+=btn('fut:treino','Treino extra','Chance de subir o nível de jogo + físico · 1 ponto',bloqueioFut('treino')||bloqueioTempo('fut:treino'));
+  h+=btn('fut:faltas','Treinar cobrança de falta','Minijogo de mira e força · sobe a habilidade · 1 ponto',bloqueioFut('faltas')||bloqueioTempo('fut:faltas'));
+  h+=btn('fut:penaltis','Treinar pênaltis','Minijogo de mira e força · sobe a habilidade · 1 ponto',bloqueioFut('penaltis')||bloqueioTempo('fut:penaltis'));
   h+=btn('fut:conversa','Conversar com o treinador','Pedir mais chances e orientação · 1 ponto',bloqueioFut('conversa')||bloqueioTempo('fut:conversa'));
   h+='<h5>💼 Negócios</h5>';
   h+=btn('fut:empresario',f.empresario?'Dispensar o empresário':'Contratar um empresário','Melhores propostas, mas leva 8% das luvas',bloqueioFut('empresario'));
@@ -7853,7 +8417,7 @@ function executarFut(k){
   switch(a){
     case'peneira':act('fut:peneira',()=>{escolherPeneira();return ''});return true;
     case'teste':act('fut:teste',()=>fazerTeste());return true;
-    case'treino':act('fut:treino',()=>{const lesao=chance(riscoLesao()*.18);f.ovr=cl(f.ovr+(chance(.55)?1:0),10,99);P.condicionamento=ganho(P.condicionamento??50,3);S('sau',1);if(lesao){const l=lesionar(sortearLesao());f.lesao.rest=Math.min(f.lesao.rest,.35);return [`Você se lesionou no treino: ${l.n}.`,B]}return ['Você ficou depois do treino coletivo para trabalhar fundamentos.',G]});return true;
+    case'treino':act('fut:treino',()=>{const lesao=chance(riscoLesao()*.18);const ovrAntes=f.ovr,teto=Math.max(f.pot||0,f.ovr),sobe=f.ovr<teto&&chance(cl(.12+(teto-f.ovr)*.035,.08,.7));if(sobe)f.ovr=cl(f.ovr+1,10,99);P.condicionamento=ganho(P.condicionamento??50,3);S('sau',1);if(lesao){const l=lesionar(sortearLesao());f.lesao.rest=Math.min(f.lesao.rest,.35);return [`Você se lesionou no treino: ${l.n}.`,B]}return [sobe?`Você ficou depois do treino coletivo para trabalhar fundamentos. Nível de jogo: ${ovrAntes} → ${f.ovr}.`:f.ovr>=teto?'Você já está no teto do seu talento. O treino ajudou só no físico.':'Treino puxado, mas o nível de jogo não mexeu desta vez. Quanto mais longe do teto, mais rápido ele sobe.',G]});return true;
     case'faltas':act('fut:faltas',()=>{treinarBolaParada('falta');return ''});return true;
     case'penaltis':act('fut:penaltis',()=>{treinarBolaParada('penalti');return ''});return true;
     case'conversa':act('fut:conversa',()=>{ask('🧢 Conversa com o treinador','Você pediu uns minutos com o treinador. O que quer dizer?',[

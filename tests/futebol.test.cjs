@@ -17,10 +17,10 @@ function jogo({ age = 10, g = 'M', seed = 4242, m = 100000, extra = {} } = {}) {
   const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, querySelectorAll: () => [], createElement: element };
   const setup = script.replace('\nbuildStart();', `
     globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,year,ageUp,executarAcao,renderFut,renderSheet,CLUBES,CLUBES_2027,ORDEM_CLUBES,CLUBES_EXT,ligaFut,serieDe,forcaClube,novaLiga,jogarRodada,classificar,
-      rodadasRestantes,calendario,decisaoNaLiga,resolverChute,resolverDefesaPenalti,resolverArbitro,TONS_ARB,ESTILOS_CHUTE,cobrarBolaParada,conversaArbitro,partidaDecisiva,anoFutebol,assinarContrato,
+      rodadasRestantes,calendario,decisaoNaLiga,resolverChute,resolverChuteMira,resolverDefesaPenalti,resolverArbitro,TONS_ARB,ESTILOS_CHUTE,cobrarBolaParada,conversaArbitro,partidaDecisiva,anoFutebol,assinarContrato,
       iniciarTalento,fazerPeneira,entrarBase,exigeBase,valorMercado,salarioFut,categoriaDe,gerarOfertas,mostrarOfertas,aposentarFut,convocacao,copaDoMundo,lesionar,sortearLesao,naFut,proFut,clubeFut,
       escolherPeneira,trabalhoComum,novoFut,fecharDivisoes,temporadaPro,marcosFama:typeof marcosFama==='function'?marcosFama:null,ganharSeguidores,totalSeg,gerarPropostas,occ,bloqueioMudanca,
-      eventoFut,EVENTOS_FUT,renderPolitica,ACTS,CARR,migrate,income,remuneracaoCent,mostrarResultado};`);
+      eventoFut,EVENTOS_FUT,LANCES,efLance,fimDeTemporada,jogoCategoria,renderPolitica,ACTS,CARR,migrate,income,remuneracaoCent,mostrarResultado};`);
   const ctx = { document, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, scrollTo() {}, window: {}, Math };
   vm.runInNewContext(setup, ctx);
   const api = ctx.api;
@@ -264,7 +264,7 @@ test('primeiro contrato profissional da base vira emprego, cria as redes e entra
   }
   assert.equal(f.nivel, 'pro', j.diario());
   assert.ok(p.job?.fut, 'o emprego é de jogador');
-  assert.ok(p.job.sal > 0 && /Flamengo/.test(p.job.n));
+  assert.ok(p.job.sal > 0 && p.job.n.includes(j.CLUBES[f.clube].n), 'emprego no clube do contrato');
   assert.equal(p.job.conc, 1);
   assert.equal(p.social.ativo, true, 'o clube abre as redes');
   assert.ok(j.totalSeg() > 1000);
@@ -336,7 +336,7 @@ test('partida decisiva com lances: gol, pênalti, falta e árbitro se resolvem a
   const vistos = new Set();
   for (let g = 0; g < 300 && !fim; g++) {
     const t = j.texto();
-    for (const k of ['Chance de gol', 'Falta perigosa', 'Pênalti a favor', 'Conversa com o árbitro', 'Contra-ataque', 'Pênaltis']) if (t.includes(k)) vistos.add(k);
+    for (const k of ['Chance de gol', 'Falta perigosa', 'Pênalti a favor', 'Conversa com o árbitro', 'Contra-ataque', 'Pênaltis', ...j.LANCES.map(l => l.t)]) if (t.includes(k)) vistos.add(k);
     const b = j.mc().find(x => !x.disabled && /Finalizar de primeira|Chamar a responsabilidade|Pegar a bola|Pedir calma|Dar o bote|Cobrar|canto direito|Colocada|Seguir/.test(x.textContent)) || j.mc().find(x => !x.disabled);
     b.onclick();
   }
