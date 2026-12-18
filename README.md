@@ -4,6 +4,25 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.33 — Treinador e comentarista de verdade
+
+Ao se aposentar do futebol, as duas carreiras agora são completas (Carreira → 🧢 Treinador e 🎙️ Comentarista).
+
+### 🧢 Treinador
+- Licenças C, B, A e Pro; propostas de clubes da Série A à D conforme a licença e o prestígio.
+- Elenco de 26 jogadores com posição, nível, idade, moral, energia, lesão e personalidade.
+- Dirige a partida em três tempos: pré-jogo, intervalo e 70 minutos. Dá para fazer substituições, mudar a formação (4-3-3, 4-4-2, 4-2-3-1, 3-5-2, 5-3-2, 4-5-1, 3-4-3), mudar o estilo (equilibrado, ofensivo, defensivo, contra-ataque, posse), ir para o ataque ou fechar o time e falar com o vestiário.
+- O estilo certo contra o adversário dá vantagem (pedra-papel-tesoura), e o analista de desempenho revela o rival.
+- Campeonato, Copa do Brasil e Libertadores ou Sul-Americana na temporada, e o auxiliar toca os jogos que você não quiser dirigir.
+- Mercado: contratar, vender, dispensar e garimpar jovens da base. Conversa com cada jogador, coletiva de imprensa, diretoria, comissão técnica e cursos.
+- Mais de 30 eventos, no trabalho e fora dele. Demissão, rescisão, renovação e novas propostas. Seleção Brasileira para quem tem licença Pro e prestígio, com Copa do Mundo.
+
+### 🎙️ Comentarista
+- Seis cargos, da web TV ao âncora de TV aberta. A fama define onde você começa.
+- Entrevistar jogadores e técnicos: três perguntas, e cada perfil reage de um jeito (a pergunta difícil pode viralizar ou fazer o entrevistado sair da sala).
+- Comentar a rodada com palpite, buscar furos de reportagem, narrar partidas (e criar um bordão), postar nas redes, programa próprio, cobertura de Copa e cursos.
+- Credibilidade, audiência, carisma, contatos e polêmica. Mais de 18 eventos, promoção, aumento e rebaixamento.
+
 ## Versão 0.32.1 — Só partidos reais
 
 - Os partidos fictícios saíram. Agora há 15 partidos com nomes reais, do extremo da esquerda ao extremo da direita, cada um com a sua descrição e a sua posição política: PSOL, PCdoB, PT, PSB, PDT, MDB, PSD, PSDB, Podemos, União Brasil, PP, Republicanos, PL, NOVO e MISSÃO.

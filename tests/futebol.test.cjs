@@ -514,9 +514,11 @@ test('aposentadoria: sai do emprego, escolhe o pós-carreira e para de jogar', (
   assert.equal(j.executarAcao('fut:aposentar'), true);
   assert.match(j.texto(), /Pendurar as chuteiras/);
   j.clicar(/treinador/i);
+  assert.match(j.texto(), /Propostas para dirigir/);
+  j.clicar(/Série/);
   assert.equal(f.nivel, 'aposentado');
   assert.equal(f.clube, null);
-  assert.ok(!p.job.fut && /Treinador/.test(p.job.n));
+  assert.ok(p.job.tec && /Técnico/.test(p.job.n));
   assert.equal(f.posCarreira, 'treinador');
   assert.match(j.renderFut(), /aposentad/i);
   // depois de aposentado, a virada do ano não joga mais
@@ -525,7 +527,7 @@ test('aposentadoria: sai do emprego, escolhe o pós-carreira e para de jogar', (
   assert.equal(f.hist.length, hist);
 });
 
-test('aposentadoria automática pela idade e comentarista exige fama', () => {
+test('aposentadoria automática pela idade e a fama define a emissora do comentarista', () => {
   const j = profissional({ age: 41, ovr: 50, clube: 'cam', seed: 21 });
   const p = j.personagem(), f = p.fut;
   p.age = 41; f.anoFeito = 0; f.fama = 10;
@@ -536,12 +538,13 @@ test('aposentadoria automática pela idade e comentarista exige fama', () => {
   k.personagem().fut.fama = 10;
   k.aposentarFut('Teste');
   k.clicar(/comentarista/i);
-  assert.ok(!/Comentarista/.test(k.personagem().job?.n || ''), 'sem fama não vira comentarista');
+  assert.match(k.personagem().job?.n || '', /web TV/, 'sem fama começa numa web TV pequena');
   const m = profissional({ age: 38, ovr: 50, clube: 'cam', seed: 23 });
   m.personagem().fut.fama = 80;
   m.aposentarFut('Teste');
   m.clicar(/comentarista/i);
   assert.match(m.personagem().job.n, /Comentarista/);
+  assert.ok(m.personagem().com.nivel >= 2, 'com fama alta já começa numa TV grande');
 });
 
 test('aba Futebol: aparece em Carreira, funciona sem clube e mostra os botões do jogador', () => {

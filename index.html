@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.32.1</title>
+<title>Vida Brasileira — 0.33</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -626,7 +626,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.32.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.33</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -649,7 +649,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.32.1</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.33</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -8301,11 +8301,1536 @@ function aposentarFut(motivo,cb){
   f.nivel='aposentado';f.clube=null;f.contrato=null;f.lesao=null;
   const total=f.ganhoTotal;
   ask('🏆 Pendurar as chuteiras',`Depois de ${f.jogos} jogos, ${f.gols} gols e ${f.titulos} título(s), você encerrou a carreira (${motivo.toLowerCase()}). Último clube: ${clubeAnt}. ${f.selecao.conv?`Foi convocad${o_a()} ${f.selecao.conv} vez(es) para a seleção. `:''}O que vem agora?`,[
-    ['Virar treinador(a) de futebol',()=>{assumirCargo({n:'Treinador'+(P.g==='F'?'a':'')+' de futebol',sal:Math.round(Math.max(5000,Math.min(90000,(f.fama*900)+(f.jogos*40)))),trilha:'atendimento',nivel:1,fut:0});f.posCarreira='treinador';S('fel',4);if(cb)cb();return ['Você estudou, tirou a licença da CBF e foi para a beira do campo.',G]}],
-    ['Virar comentarista de TV',()=>{if(f.fama>=40){assumirCargo({n:'Comentarista esportivo'+(P.g==='F'?'a':''),sal:Math.round(Math.max(6000,f.fama*600)),trilha:'atendimento',nivel:1});f.posCarreira='comentarista';S('fel',5);if(cb)cb();return ['Uma emissora te chamou para a bancada da mesa-redonda, e a fama ajudou.',G]}if(cb)cb();return ['Nenhuma emissora se interessou: faltou nome para a bancada.',B]}],
+    ['Virar treinador(a) de futebol',()=>{if(P.com?.ativo)return ['Você já é comentarista. Encerre essa carreira antes de virar treinador.',B];virarTreinador(cb);return ['Você estudou, tirou a licença da CBF e foi atrás de um clube para dirigir.',G]}],
+    ['Virar comentarista de TV',()=>{if(P.tec?.ativo)return ['Você já é treinador. Encerre essa carreira antes de virar comentarista.',B];virarComentarista(cb);return ['Uma emissora abriu a porta para você falar de futebol no microfone.',G]}],
     ['Curtir a vida e cuidar da família',()=>{f.posCarreira='livre';S('fel',8);S('sau',3);if(cb)cb();return ['Você aproveitou o descanso, a família e o que juntou na carreira.',G]}]
   ]);
 }
+// ---------- 0.33: carreira de treinador ----------
+// Depois de pendurar as chuteiras dá para dirigir clubes: tática, elenco, mercado, comissão técnica, diretoria e uma temporada com compromissos.
+const FORMACOES={
+  '4-3-3':{s:['gol','lat','zag','zag','lat','vol','mei','mei','pon','ata','pon'],a:1.06,d:.97,t:'Ataque pelos lados e três no meio'},
+  '4-4-2':{s:['gol','lat','zag','zag','lat','vol','mei','pon','pon','ata','ata'],a:1,d:1,t:'O clássico: equilibrado e fácil de entender'},
+  '4-2-3-1':{s:['gol','lat','zag','zag','lat','vol','vol','pon','mei','pon','ata'],a:1.03,d:1.02,t:'Dois volantes protegem e um meia arma o jogo'},
+  '3-5-2':{s:['gol','zag','zag','zag','lat','vol','mei','mei','lat','ata','ata'],a:1.04,d:.98,t:'Os alas apoiam e dois atacantes ficam na frente'},
+  '5-3-2':{s:['gol','lat','zag','zag','zag','lat','vol','mei','vol','ata','ata'],a:.93,d:1.1,t:'Defesa fechada e saída em velocidade'},
+  '4-5-1':{s:['gol','lat','zag','zag','lat','vol','vol','mei','pon','pon','ata'],a:.94,d:1.08,t:'Meio povoado e um atacante isolado'},
+  '3-4-3':{s:['gol','zag','zag','zag','lat','vol','mei','lat','pon','ata','pon'],a:1.1,d:.92,t:'Ataque total, com a defesa arriscada'}
+};
+const ESTILOS_TEC={
+  equilibrado:{n:'Equilibrado',a:1,d:1,t:'Sem riscos exagerados'},
+  ofensivo:{n:'Ofensivo (pressão alta)',a:1.1,d:.93,t:'Marca na saída de bola e arrisca atrás'},
+  defensivo:{n:'Defensivo (bloco baixo)',a:.9,d:1.1,t:'Fecha os espaços e segura o resultado'},
+  contra:{n:'Contra-ataque',a:1.03,d:1.02,t:'Espera o rival e ataca em velocidade'},
+  posse:{n:'Posse de bola',a:1.04,d:1,t:'Controla o jogo com muitos passes'}
+};
+// pedra-papel-tesoura: quem tem vantagem ganha pontos de nível no jogo
+const VS_ESTILO={ofensivo:{posse:1.5,contra:-2,defensivo:-1.5},posse:{defensivo:2,ofensivo:-1.5,contra:-1},contra:{ofensivo:2,posse:1,defensivo:-1},defensivo:{ofensivo:1.5,contra:1,posse:-2},equilibrado:{}};
+const vsEstilo=(a,b)=>VS_ESTILO[a]?.[b]||0;
+const AFIN={zag:{lat:.92,vol:.9},lat:{zag:.92,pon:.9,vol:.88,mei:.86},vol:{zag:.9,mei:.94,lat:.88},mei:{vol:.93,pon:.93,ata:.9},pon:{ata:.94,mei:.93,lat:.88},ata:{pon:.94,mei:.9}};
+const encaixe=(pos,slot)=>pos===slot?1:pos==='gol'||slot==='gol'?.35:(AFIN[pos]?.[slot]||.8);
+const PERSONAS=['Profissional','Vaidoso','Esquentado','Líder','Tímido','Piadista','Irresponsável'];
+const STAFF_TEC={
+  aux:{n:'Auxiliar técnico',d:'+1 de nível no jogo e você aprende tática mais rápido',custo:120000},
+  prep:{n:'Preparador físico',d:'+1 de nível e menos lesões no elenco',custo:150000},
+  ana:{n:'Analista de desempenho',d:'Mostra o estilo e a formação do adversário antes do jogo e rende +1 contra ele',custo:100000},
+  med:{n:'Departamento médico',d:'Os lesionados voltam bem mais rápido',custo:140000},
+  psi:{n:'Psicólogo esportivo',d:'O vestiário aguenta melhor a pressão e os conflitos diminuem',custo:90000}
+};
+const LICENCAS=['C','B','A','Pro'];
+const CURSO_LIC=[[0,0],[12000,1],[30000,2],[70000,4]];
+const NOMES_PERSONA={Profissional:'profissional',Vaidoso:'vaidoso',Esquentado:'esquentado',Líder:'líder',Tímido:'tímido',Piadista:'piadista',Irresponsável:'irresponsável'};
+const FRASES_GOL=['sobe mais alto que a zaga e cabeceia','chuta cruzado e abre o placar do lance','aproveita o rebote e empurra para a rede','cobra com categoria','finaliza de fora da área no ângulo','recebe na entrada da área e bate firme','sai cara a cara com o goleiro e não perdoa','completa o cruzamento na pequena área'];
+const FRASES_GOL_ADV=['abre a defesa e marca','aproveita a falha e balança a rede','faz um golaço de fora da área','completa um cruzamento sem marcação','cobra bem e não dá chance ao goleiro'];
+const jog=id=>P.tec.elenco.find(p=>p.id===id);
+const nomePos=k=>FUT_POS[k]?FUT_POS[k].n:k;
+const salJog=(ovr,idade)=>Math.max(1500,Math.round(valorMercado(ovr,idade)/160/100)*100);
+function novoJogTec(pos,ovr,idade,extra={}){
+  const T=P.tec;T.seq=(T.seq||0)+1;ovr=cl(Math.round(ovr),25,95);
+  const pot=cl(ovr+(idade<=21?rnd(2,10):idade<=25?rnd(0,4):0),30,96);
+  return {id:T.seq,n:randName('M',P.reg),pos,ovr,pot,idade,sal:salJog(ovr,idade),moral:rnd(55,85),les:0,gols:0,ass:0,jogos:0,per:pick(PERSONAS),fim:year()+rnd(1,4),...extra};
+}
+function melhorXI(form,E,ex=[]){
+  const sl=FORMACOES[form].s,usados=new Set(ex),res=Array(sl.length);
+  const ordem=sl.map((s,i)=>i).sort((a,b)=>(sl[a]==='gol'?0:1)-(sl[b]==='gol'?0:1));
+  for(const i of ordem){
+    let melhor=null,bs=-1;
+    for(const p of E){if(usados.has(p.id)||p.les>0)continue;const s=p.ovr*encaixe(p.pos,sl[i]);if(s>bs){bs=s;melhor=p}}
+    if(!melhor)for(const p of E){if(usados.has(p.id))continue;const s=p.ovr*encaixe(p.pos,sl[i]);if(s>bs){bs=s;melhor=p}}
+    res[i]=melhor;if(melhor)usados.add(melhor.id);
+  }
+  return res.filter(Boolean);
+}
+const forcaXI=(xi,form)=>{const sl=FORMACOES[form].s;return xi.length?xi.reduce((s,p,i)=>s+p.ovr*encaixe(p.pos,sl[i]||p.pos),0)/xi.length:40};
+function gerarElencoTec(F){
+  const q={gol:3,zag:5,lat:4,vol:3,mei:4,pon:3,ata:4},E=[];
+  P.tec.seq=P.tec.seq||0;
+  for(const [pos,n] of Object.entries(q)){
+    const base=[...Array(n)].map(()=>F+rnd(-9,7)).sort((a,b)=>b-a);
+    base.forEach((o,i)=>E.push(novoJogTec(pos,o-(i>=Math.ceil(n/2)?rnd(2,6):0),rnd(18,35))));
+  }
+  const xi=melhorXI('4-4-2',E),m=forcaXI(xi,'4-4-2'),d=Math.round(F-m);
+  E.forEach(p=>{p.ovr=cl(p.ovr+d,25,95);p.pot=Math.max(p.pot,p.ovr);p.sal=salJog(p.ovr,p.idade)});
+  return E;
+}
+const moralMedia=E=>E.length?E.reduce((s,p)=>s+p.moral,0)/E.length:60;
+const temStaff=k=>!!P.tec?.staff?.[k];
+const fClubeTec=()=>P.tec.sel?84:forcaClube(P.tec.clube);
+const custoStaff=k=>{const F=P.tec.sel?84:fClubeTec();return Math.round(STAFF_TEC[k].custo*Math.exp((F-50)*.05)/1000)*1000};
+// força do time para os jogos que o auxiliar toca sozinho e para a tabela
+function forcaTecAuto(){
+  const T=P.tec,xi=melhorXI(T.form,T.elenco),F=forcaXI(xi,T.form);
+  return F+(T.tat-50)/25+(T.ent-50)/30+(moralMedia(T.elenco)-60)/25+(temStaff('aux')?1:0)+(temStaff('prep')?1:0)+(T.ves-60)/40+(ESTILOS_TEC[T.estilo].a*ESTILOS_TEC[T.estilo].d-1)*0;
+}
+const verbaClube=F=>Math.round(1200000*Math.exp((F-45)*.115)/100000)*100000;
+const salarioTec=(F,prest)=>Math.round(5000*Math.exp((F-45)*.085)*(1+prest/250)/100)*100;
+const baseSerie=s=>({A:3,B:2,C:1,D:0})[s]??0;
+const licOk=(serie)=>({D:0,C:0,B:1,A:2})[serie]<=P.tec.lic;
+
+// ---------- entrar na carreira ----------
+function virarTreinador(cb){
+  const f=P.fut;
+  const lic=f.jogos>=400||f.fama>=75?2:f.jogos>=150||f.fama>=45?1:0;
+  P.tec={ativo:true,lic,prest:cl(Math.round(f.fama*.4+f.titulos*1.5),4,60),dir:60,tor:60,ves:60,tat:cl(35+Math.round(f.fama/5)+rnd(0,8),20,70),ent:50,form:'4-4-2',estilo:'equilibrado',staff:{},pts:0,
+    ano0:year(),anos:0,hist:[],titulos:0,v:0,e:0,d:0,jogos:0,clube:null,sel:false,seq:0,estiloAdv:{},elenco:[],orc:0,temp:null,cursoAno:0,vaga:null,sem:0};
+  f.posCarreira='treinador';
+  log(`Você tirou a licença ${LICENCAS[lic]} da CBF e foi à procura de um clube.`,G);
+  ofertasTec(cb,true);
+}
+function clubesElegiveis(){
+  const T=P.tec,lg=ligaFut(),L=[];
+  for(const s of ['A','B','C','D'])for(const id of lg[s]){
+    if(id===T.clube||!licOk(s))continue;
+    const F=forcaClube(id);
+    if(s==='A'&&T.prest<38)continue;
+    if(F<=50+T.prest*.45+T.lic*3+6)L.push({id,s,F});
+  }
+  if(!L.length)for(const id of lg.D.slice(0,12))L.push({id,s:'D',F:forcaClube(id)});
+  return L;
+}
+function gerarPropostasTec(n=3){
+  const T=P.tec,L=clubesElegiveis().sort(()=>random()-.5).slice(0,n);
+  return L.map(c=>({id:c.id,s:c.s,F:c.F,sal:salarioTec(c.F,T.prest),anos:rnd(1,2)}));
+}
+function ofertasTec(cb,primeira,obrig){
+  const T=P.tec,of=gerarPropostasTec(3);
+  const txt=of.map(o=>`• ${CLUBES[o.id].n} (Série ${o.s}) · ${R$(o.sal)}/mês · ${o.anos} ano(s)`).join('\n');
+  ask('🧢 Propostas para dirigir',`${primeira?'Com a licença no bolso, ':''}três clubes ligaram para saber se você topa assumir o comando:\n${txt}`,[
+    ...of.map(o=>[`${CLUBES[o.id].n} · Série ${o.s}`,()=>{assumirClubeTec(o.id,o.anos,o.sal);if(cb)cb();return ''}]),
+    ['Esperar uma proposta melhor',()=>{T.sem=(T.sem||0)+1;if(cb)cb();return primeira?'Você preferiu esperar. Enquanto isso, estuda jogos e conversa com treinadores.':'Você segue sem clube, atento ao mercado.'},()=>!!obrig]
+  ]);
+}
+function assumirClubeTec(id,anos,sal){
+  const T=P.tec,c=CLUBES[id];
+  T.clube=id;T.sel=false;T.vaga=null;T.dir=60;T.tor=60;T.ves=60;T.sem=0;
+  T.contrato={fim:year()+anos-1,sal,ini:year()};
+  assumirCargo({n:'Técnico · '+c.n,sal,fut:1,conc:1,tec:1,trilha:'esporte',nivel:4});
+  const F=forcaClube(id);
+  T.elenco=gerarElencoTec(F);T.orc=verbaClube(F);T.ent=50;
+  T.form='4-4-2';T.estilo='equilibrado';
+  const xi=melhorXI(T.form,T.elenco);
+  // escolhe a formação que mais combina com o elenco
+  let melhor=T.form,bf=-1;for(const k of Object.keys(FORMACOES)){const v=forcaXI(melhorXI(k,T.elenco),k)*(FORMACOES[k].a+FORMACOES[k].d)/2;if(v>bf){bf=v;melhor=k}}
+  T.form=melhor;
+  iniciarTemporadaTec();
+  registrarTec('Novo clube',`${c.n} · ${R$(sal)}/mês até ${T.contrato.fim}`);
+  S('fel',5);
+  log(`Você assumiu o comando do ${c.n}, na Série ${serieDe(id)}, com contrato até ${T.contrato.fim}.`,G);
+}
+function registrarTec(tipo,detalhe){const T=P.tec;(T.hist=T.hist||[]).push({ano:year(),tipo,detalhe});if(T.hist.length>80)T.hist.shift()}
+
+// ---------- a temporada: compromissos ----------
+function metaClube(id,serie){
+  const lg=ligaFut(),ids=lg[serie],r=[...ids].sort((a,b)=>forcaClube(b)-forcaClube(a)).indexOf(id)+1,n=ids.length;
+  if(serie==='A')return r<=2?{pos:1,t:'Brigar pelo título'}:r<=6?{pos:6,t:'Terminar no G6 e jogar a Libertadores'}:r<=12?{pos:10,t:'Terminar no meio da tabela'}:{pos:16,t:'Fugir do rebaixamento'};
+  if(serie==='B')return r<=4?{pos:2,t:'Conseguir o acesso à Série A'}:r<=10?{pos:6,t:'Chegar aos playoffs de acesso'}:{pos:16,t:'Ficar na Série B'};
+  if(serie==='C')return r<=4?{pos:4,t:'Subir para a Série B'}:{pos:Math.min(n-4,18),t:'Escapar do rebaixamento'};
+  return r<=6?{pos:4,t:'Subir para a Série C'}:{pos:Math.min(n-4,12),t:'Fazer uma boa campanha'};
+}
+function montarMarcos(serie,N,vaga){
+  const cortes=[.2,.4,.6,.8,1].map(x=>Math.max(1,Math.round(N*x)));
+  const copaN=serie==='A'?5:serie==='B'?6:7;
+  const cup=FASES_COPA.slice(-copaN).map(f=>({t:'copa',fase:f}));
+  const cont=vaga?[...(vaga.previa?[{t:'cont',fase:'Fase prévia',comp:vaga.comp}]:[]),{t:'cont',fase:'Fase de grupos',comp:vaga.comp},...(vaga.comp==='lib'?['Oitavas de final']:['Playoff','Oitavas de final']).map(f=>({t:'cont',fase:f,comp:vaga.comp})),...['Quartas de final','Semifinal','Final'].map(f=>({t:'cont',fase:f,comp:vaga.comp}))]:[];
+  const extras=[];let a=[...cup],b=[...cont];
+  while(a.length||b.length){if(a.length)extras.push(a.shift());if(b.length)extras.push(b.shift())}
+  const por=Math.ceil(extras.length/4),M=[];
+  cortes.forEach((c,i)=>{M.push({t:'liga',ate:c});if(i<4)M.push(...extras.splice(0,por))});
+  M.push(...extras);
+  return M;
+}
+function iniciarTemporadaTec(){
+  const T=P.tec,c=CLUBES[T.clube],lg=ligaFut(),serie=serieDe(c.id),ids=lg[serie],eu=ids.indexOf(c.id);
+  const vaga=T.vaga&&T.vaga.ano===year()?T.vaga:null;
+  const L=novaLiga(ids,eu,forcaTecAuto()-forcaClube(c.id)),N=L.cal.length;
+  T.temp={ano:year(),serie,L,idx:0,marcos:montarMarcos(serie,N,vaga),vaga,copa:{vivo:true,res:''},cont:vaga?{vivo:true,res:'',grupo:null}:null,meta:metaClube(c.id,serie),res:[],golsTime:0,sofr:0,v:0,e:0,d:0,jr:0,titulos:[],notas:[]};
+  T.estiloAdv={};
+  for(const p of T.elenco){p.gols=0;p.ass=0;p.jogos=0}
+}
+function proxMarco(){
+  const T=P.tec,tp=T.temp;if(!tp)return null;
+  while(tp.idx<tp.marcos.length){
+    const m=tp.marcos[tp.idx];
+    if(m.t==='copa'&&!tp.copa.vivo){tp.idx++;continue}
+    if(m.t==='cont'&&!(tp.cont&&tp.cont.vivo)){tp.idx++;continue}
+    return m;
+  }
+  return null;
+}
+const nomeMarco=m=>{
+  const T=P.tec,tp=T.temp,L=tp.L;
+  if(m.t==='liga'){const par=L.cal[Math.min(m.ate,L.cal.length)-1].find(([h,a])=>h===L.eu||a===L.eu),adv=par?CLUBES[L.ids[par[0]===L.eu?par[1]:par[0]]]?.n:'';return {t:`Campeonato · até a ${m.ate}ª rodada`,s:`${L.rodada}ª → ${m.ate}ª rodada · jogo-chave contra ${adv}`}}
+  if(m.t==='copa')return {t:`Copa do Brasil · ${m.fase.toLowerCase()}`,s:['Quartas de final','Semifinal','Final'].includes(m.fase)?'Ida e volta, e você comanda os dois jogos':'Mata-mata contra um adversário sorteado'};
+  if(m.t==='cont'){const cc=tp.cont?.comp||m.comp;return {t:`${cc==='lib'?'Libertadores':'Sul-Americana'} · ${m.fase.toLowerCase()}`,s:m.fase==='Fase de grupos'?'Seis jogos contra clubes de toda a América do Sul':['Quartas de final','Semifinal','Final'].includes(m.fase)?'Ida e volta, e você comanda os jogos':'Mata-mata continental'}};
+  return {t:m.t,s:''};
+};
+
+// ---------- a partida do treinador ----------
+const nomeMeuTec=()=>P.tec.sel?'Brasil':CLUBES[P.tec.clube].n;
+function estiloAdvTec(adv){
+  const T=P.tec,k=adv.id||adv.n;
+  if(!T.estiloAdv[k]){
+    const d=adv.f-forcaTecAuto(),pool=d>3?['posse','ofensivo','equilibrado','posse','ofensivo']:d<-3?['defensivo','contra','defensivo','equilibrado','contra']:['equilibrado','contra','posse','ofensivo','defensivo'];
+    T.estiloAdv[k]={estilo:pick(pool),form:pick(Object.keys(FORMACOES))};
+  }
+  return T.estiloAdv[k];
+}
+function criarPartidaTec(ctx){
+  const T=P.tec,e=estiloAdvTec(ctx.adv);
+  return {ctx,casa:ctx.casa,gm:0,ga:0,min:0,form:T.form,estilo:T.estilo,xi:melhorXI(T.form,T.elenco).map(p=>p.id),usados:[],subs:0,expul:0,expulAdv:0,log:[],adv:{...ctx.adv,estilo:e.estilo,form:e.form},radical:null,motiv:T.estudo?1.2:0,lesionados:[],artilheiros:[]};
+}
+function forcaPartida(m){
+  const T=P.tec,xi=m.xi.map(jog),F=forcaXI(xi,m.form);
+  return F+(T.tat-50)/25+(T.ent-50)/30+(moralMedia(xi)-60)/25+(temStaff('aux')?1:0)+(temStaff('prep')?1:0)+(T.ves-60)/40+m.motiv-m.expul*7
+    +vsEstilo(m.estilo,m.adv.estilo)+(temStaff('ana')?1:0);
+}
+function lambdasTec(m,frac){
+  const Fm=forcaPartida(m),Fa=m.adv.f-m.expulAdv*7,d=(Fm-Fa)/50;
+  const eo=ESTILOS_TEC[m.estilo],fo=FORMACOES[m.form],rad=m.radical==='atq'?1.15:m.radical==='def'?.88:1,radD=m.radical==='atq'?.88:m.radical==='def'?1.15:1;
+  const A=fo.a*eo.a*rad,D=fo.d*eo.d*radD,ea=ESTILOS_TEC[m.adv.estilo],fa=FORMACOES[m.adv.form],Aa=fa.a*ea.a,Da=fa.d*ea.d;
+  const neutro=m.ctx.neutro;
+  let lm=neutro?1.25*Math.exp(d):m.casa?1.4*Math.exp(d+.1):1.1*Math.exp(d-.05);
+  let la=neutro?1.25*Math.exp(-d):m.casa?1.1*Math.exp(-d-.05):1.4*Math.exp(-d+.1);
+  return {lm:lm*A/Da*frac,la:la*Aa/D*frac};
+}
+function escolherGoleador(m){
+  const xi=m.xi.map(jog),W={gol:0,zag:.6,lat:.7,vol:.9,mei:2.4,pon:3.2,ata:5.5};
+  const pesos=xi.map(p=>(W[p.pos]||1)*Math.pow(p.ovr/70,2));
+  let x=random()*pesos.reduce((a,b)=>a+b,0),i=0;for(;i<pesos.length-1;i++){x-=pesos[i];if(x<=0)break}
+  const g=xi[i],as=xi.filter(p=>p.id!==g.id&&p.pos!=='gol');
+  return [g,random()<.7&&as.length?pick(as):null];
+}
+function melhorReserva(m,pos){
+  const T=P.tec;
+  return T.elenco.filter(p=>!m.xi.includes(p.id)&&!m.usados.includes(p.id)&&!p.les).sort((a,b)=>b.ovr*encaixe(b.pos,pos)-a.ovr*encaixe(a.pos,pos))[0]||null;
+}
+function evTec(m,e){
+  if(e.k==='m'){
+    m.gm++;const [g,a]=escolherGoleador(m);g.gols++;if(a)a.ass++;m.artilheiros.push(g.id);
+    m.log.push(`${e.min}' ⚽ GOL! ${g.n} ${pick(FRASES_GOL)}${a?`, com passe de ${a.n}`:''}.`);
+  }else if(e.k==='a'){
+    m.ga++;m.log.push(`${e.min}' 😬 Gol do ${m.adv.n}: ${pick(FRASES_GOL_ADV)}.`);
+  }else if(e.k==='vm'){
+    const xi=m.xi.map(jog).filter(p=>p.pos!=='gol'),p=pick(xi);
+    m.expul++;m.log.push(`${e.min}' 🟥 ${p.n} é expulso! Você joga com um a menos.`);p.moral=cl(p.moral-8);
+  }else if(e.k==='va'){
+    m.expulAdv++;m.log.push(`${e.min}' 🟥 Expulsão no ${m.adv.n}! Eles ficam com um a menos.`);
+  }else if(e.k==='les'){
+    const i=rnd(0,m.xi.length-1),p=jog(m.xi[i]);if(p.pos==='gol'&&chance(.7))return;
+    p.les=Math.max(1,Math.round(rnd(1,7)*(temStaff('med')?.6:1)));m.lesionados.push(p.id);
+    const r=m.subs<5?melhorReserva(m,p.pos):null;
+    if(r){m.xi[i]=r.id;m.subs++;m.usados.push(p.id);m.log.push(`${e.min}' 🩹 ${p.n} se machuca. O auxiliar manda ${r.n} para o lugar dele.`)}
+    else{m.expul+=.5;m.log.push(`${e.min}' 🩹 ${p.n} se machuca e você não tem como repor. O time sente.`)}
+  }
+}
+function simSegTec(m,de,ate){
+  const frac=(ate-de)/90,{lm,la}=lambdasTec(m,frac),ev=[];
+  for(let i=poisson(lm);i>0;i--)ev.push({min:rnd(de+1,ate),k:'m'});
+  for(let i=poisson(la);i>0;i--)ev.push({min:rnd(de+1,ate),k:'a'});
+  if(chance(.05*frac*2))ev.push({min:rnd(de+1,ate),k:'vm'});
+  if(chance(.05*frac*2))ev.push({min:rnd(de+1,ate),k:'va'});
+  if(chance(.1*(temStaff('prep')?.6:1)*frac*2))ev.push({min:rnd(de+1,ate),k:'les'});
+  ev.sort((a,b)=>a.min-b.min).forEach(e=>evTec(m,e));
+  m.min=ate;
+  if(!ev.length)m.log.push(`${de+1}'–${ate}': jogo truncado, sem grandes chances.`);
+}
+const placarTec=m=>{const eu=nomeMeuTec();return m.casa||m.ctx.neutro?`${eu} ${m.gm} x ${m.ga} ${m.adv.n}`:`${m.adv.n} ${m.ga} x ${m.gm} ${eu}`};
+function textoAdvTec(m){
+  const e=ESTILOS_TEC[m.adv.estilo];
+  return temStaff('ana')||m.min>0?`Adversário: ${m.adv.n} (nível ${Math.round(m.adv.f)}) · ${m.adv.form} · ${e.n}`:`Adversário: ${m.adv.n} (nível ${Math.round(m.adv.f)}) · estilo desconhecido. Um analista de desempenho mostraria isso.`;
+}
+function climaTec(m){
+  const d=forcaPartida(m)-(m.adv.f-m.expulAdv*7)+(m.casa||m.ctx.neutro?1.5:-1.5);
+  return d>6?'Você é o favorito':d>2?'Você é ligeiramente favorito':d>-2?'Jogo equilibrado':d>-6?'Você é ligeiramente azarão':'Você é o azarão';
+}
+function menuJogoTec(m,fase){
+  const T=P.tec,ctx=m.ctx;
+  const nome=fase==='pre'?`🧢 ${ctx.titulo}`:`🧢 ${fase==='int'?'Intervalo':'70 minutos'} · ${placarTec(m)}`;
+  const agg=ctx.agg?`Agregado antes deste jogo: ${nomeMeuTec()} ${ctx.agg[0]} x ${ctx.agg[1]} ${m.adv.n}. `:'';
+  const linhas=[fase==='pre'?`${ctx.local||''}${agg}${textoAdvTec(m)}.\n${climaTec(m)}.`:`${agg}${m.log.slice(-7).join('\n')}`];
+  linhas.push(`Formação: ${m.form} · ${ESTILOS_TEC[m.estilo].n}${m.radical?' · '+(m.radical==='atq'?'todo mundo ao ataque':'fechando o time'):''} · Substituições: ${m.subs}/5`);
+  if(fase!=='pre'){linhas.push(textoAdvTec(m));if(ctx.agg||ctx.mata){const a=(ctx.agg?ctx.agg[0]:0)+m.gm,b=(ctx.agg?ctx.agg[1]:0)+m.ga;if(ctx.agg)linhas.push(`Placar agregado: ${a} x ${b}.`)}}
+  const perdendo=m.gm<m.ga,ganhando=m.gm>m.ga;
+  const ch=[
+    [fase==='pre'?'Trocar um titular':'Fazer uma substituição',()=>{trocarTec(m,fase);return ''},()=>fase!=='pre'&&m.subs>=5],
+    ['Mudar a formação',()=>{formacaoTec(m,fase);return ''}],
+    ['Mudar o estilo de jogo',()=>{estiloTec(m,fase);return ''}]
+  ];
+  if(fase!=='pre')ch.push([perdendo||!ganhando?'Pôr todo mundo ao ataque':'Fechar o time e segurar o resultado',()=>{m.radical=perdendo||!ganhando?'atq':'def';m.log.push(`${m.min}' 📣 Você grita na beira do campo e muda a postura do time.`);menuJogoTec(m,fase);return ''}]);
+  if(fase==='int')ch.push(['Falar com o time no vestiário',()=>{falaTec(m,fase);return ''}]);
+  ch.push([fase==='pre'?'Apitar o início do jogo':fase==='int'?'Voltar para o segundo tempo':'Seguir até o apito final',()=>{avancarTec(m,fase);return ''}]);
+  dlg(nome,linhas.join('\n\n'),ch);
+}
+function trocarTec(m,fase){
+  const pre=fase==='pre',xi=m.xi.map(jog);
+  dlg(pre?'🔁 Trocar um titular':'🔁 Substituição',pre?'Qual titular você quer tirar do time?':`Quem sai? Você ainda tem ${5-m.subs} substituição(ões).`,[
+    ...xi.map((p,i)=>[`${p.n} · ${nomePos(p.pos)} · nível ${p.ovr}`,()=>{entradaTec(m,fase,i);return ''}]),
+    ['Voltar',()=>{menuJogoTec(m,fase);return ''}]
+  ]);
+}
+function entradaTec(m,fase,i){
+  const T=P.tec,pre=fase==='pre',sai=jog(m.xi[i]);
+  const banco=T.elenco.filter(p=>!m.xi.includes(p.id)&&!m.usados.includes(p.id)&&!p.les).sort((a,b)=>b.ovr*encaixe(b.pos,sai.pos)-a.ovr*encaixe(a.pos,sai.pos)).slice(0,9);
+  dlg('🔁 Quem entra no lugar de '+sai.n+'?',banco.length?'Os melhores do banco para essa posição:':'Não há ninguém disponível no banco.',[
+    ...banco.map(p=>[`${p.n} · ${nomePos(p.pos)} · nível ${p.ovr}${encaixe(p.pos,sai.pos)<1?' · improvisado':''}`,()=>{
+      m.xi[i]=p.id;if(!pre){m.subs++;m.usados.push(sai.id);m.log.push(`${m.min}' 🔁 Sai ${sai.n}, entra ${p.n}.`)}
+      p.moral=cl(p.moral+(pre?4:2));if(pre)sai.moral=cl(sai.moral-3);
+      menuJogoTec(m,fase);return '';
+    }]),
+    ['Voltar',()=>{trocarTec(m,fase);return ''}]
+  ]);
+}
+function formacaoTec(m,fase){
+  dlg('📋 Mudar a formação','Escolha o desenho tático. Os jogadores se ajeitam nas posições, mas quem joga fora da função rende menos.',[
+    ...Object.entries(FORMACOES).map(([k,f])=>[`${k} · ${f.t}`,()=>{
+      m.form=k;const novos=melhorXI(k,P.tec.elenco,m.usados);
+      // mantém as substituições já feitas e reorganiza o resto
+      m.xi=novos.map(p=>p.id);
+      if(fase!=='pre')m.log.push(`${m.min}' 📋 Você muda para o ${k}.`);
+      menuJogoTec(m,fase);return '';
+    },()=>k===m.form]),
+    ['Voltar',()=>{menuJogoTec(m,fase);return ''}]
+  ]);
+}
+function estiloTec(m,fase){
+  dlg('🎯 Estilo de jogo',`O adversário joga assim: ${temStaff('ana')||m.min>0?ESTILOS_TEC[m.adv.estilo].n:'você ainda não sabe'}. Cada estilo ganha de um e perde de outro.`,[
+    ...Object.entries(ESTILOS_TEC).map(([k,e])=>[`${e.n} · ${e.t}`,()=>{m.estilo=k;if(fase!=='pre')m.log.push(`${m.min}' 🎯 O time muda o jeito de jogar.`);menuJogoTec(m,fase);return ''},()=>k===m.estilo]),
+    ['Voltar',()=>{menuJogoTec(m,fase);return ''}]
+  ]);
+}
+function falaTec(m,fase){
+  const perdendo=m.gm<m.ga;
+  dlg('🗣️ Conversa de vestiário',`${placarTec(m)}. O que você diz ao elenco?`,[
+    ['Discurso motivacional',()=>{const ok=chance(.55+(P.tec.ves-60)/200);m.motiv=ok?1.5:-.5;m.log.push(`${m.min}' 🗣️ ${ok?'O discurso incendeia o vestiário.':'O discurso não pega, e o time volta dispersos.'}`);menuJogoTec(m,fase);return ''}],
+    ['Cobrar e dar uma bronca',()=>{const ok=chance(.4+(perdendo?.15:-.1));m.motiv=ok?2:-1.5;P.tec.ves=cl(P.tec.ves+(ok?1:-3));m.log.push(`${m.min}' 🗣️ ${ok?'A bronca acorda o time.':'A bronca derruba o ânimo dos jogadores.'}`);menuJogoTec(m,fase);return ''}],
+    ['Pedir calma e confiar no trabalho',()=>{m.motiv=.8;m.log.push(`${m.min}' 🗣️ Você acalma o grupo e o plano segue o mesmo.`);menuJogoTec(m,fase);return ''}],
+    ['Voltar',()=>{menuJogoTec(m,fase);return ''}]
+  ]);
+}
+function avancarTec(m,fase){
+  if(fase==='pre'){
+    // quem foi escalado já entra em campo
+    m.log.push(`0' 🎽 Apita o árbitro e começa o jogo.`);
+    simSegTec(m,0,45);return menuJogoTec(m,'int');
+  }
+  if(fase==='int'){simSegTec(m,45,70);return menuJogoTec(m,'70')}
+  simSegTec(m,70,90);fimPartidaTec(m);
+}
+function penaltisTec(m){
+  const Fm=forcaPartida(m),Fa=m.adv.f,pm=cl(.74+(Fm-Fa)/500,.62,.86),pa=cl(.74-(Fm-Fa)/500,.62,.86);
+  let a=0,b=0;
+  for(let i=0;i<5;i++){if(chance(pm))a++;if(chance(pa))b++}
+  while(a===b){if(chance(pm))a++;if(chance(pa))b++}
+  return {eu:a,adv:b};
+}
+function jogarPartidaTec(ctx){
+  const m=criarPartidaTec(ctx);
+  P.tec.estudo=0;
+  menuJogoTec(m,'pre');
+}
+function fimPartidaTec(m){
+  const T=P.tec,ctx=m.ctx,agg=ctx.agg;
+  const aM=(agg?agg[0]:0)+m.gm,aA=(agg?agg[1]:0)+m.ga;
+  let pen=null,vence=aM>aA;
+  if(ctx.mata&&aM===aA){pen=penaltisTec(m);vence=pen.eu>pen.adv}
+  const res={gm:m.gm,ga:m.ga,aggM:aM,aggA:aA,pen,vence:ctx.mata?vence:m.gm>m.ga,empate:m.gm===m.ga,artilheiros:m.artilheiros,lesionados:m.lesionados};
+  for(const p of m.xi.map(jog)){p.jogos++;p.moral=cl(p.moral+(m.gm>m.ga?4:m.gm<m.ga?-4:0))}
+  for(const id of m.usados){const p=jog(id);if(p)p.jogos++}
+  const tx=[m.log.slice(-9).join('\n'),'',`Fim de jogo: ${placarTec(m)}${ctx.agg||pen?` · agregado ${aM} x ${aA}`:''}.`];
+  if(pen)tx.push(`Nos pênaltis, ${pen.eu>pen.adv?nomeMeuTec():m.adv.n} venceu por ${Math.max(pen.eu,pen.adv)} x ${Math.min(pen.eu,pen.adv)}.`);
+  if(m.lesionados.length)tx.push('Lesionados no jogo: '+m.lesionados.map(id=>jog(id).n).join(', ')+'.');
+  const t=m.gm>m.ga?'🏆':m.gm<m.ga?'😞':'🤝';
+  dlg(`${t} Fim de jogo`,tx.join('\n'),[['Continuar',()=>{const r=ctx.fim(res);return r||''}]]);
+}
+
+// ---------- compromissos: campeonato, Copa do Brasil e continentais ----------
+const recLiga=L=>{const i=L.eu,v=L.v[i],e=L.pts[i]-3*v;return {v,e,d:L.j[i]-v-e}};
+function distribuirGols(n){
+  const T=P.tec,xi=melhorXI(T.form,T.elenco),W={gol:0,zag:.6,lat:.7,vol:.9,mei:2.4,pon:3.2,ata:5.5};
+  for(let k=0;k<n;k++){
+    const ps=xi.map(p=>(W[p.pos]||1)*Math.pow(p.ovr/70,2));let x=random()*ps.reduce((a,b)=>a+b,0),i=0;for(;i<ps.length-1;i++){x-=ps[i];if(x<=0)break}
+    xi[i].gols++;if(chance(.7)){const as=xi.filter(p=>p!==xi[i]&&p.pos!=='gol');if(as.length)pick(as).ass++}
+  }
+}
+function tickRodadaTec(manual){
+  const T=P.tec,E=T.elenco,xi=melhorXI(T.form,E),fm=temStaff('med')?2:1;
+  for(const p of E)if(p.les>0)p.les=Math.max(0,p.les-fm);
+  for(const p of xi){if(!manual)p.jogos++;if(chance(.011*(temStaff('prep')?.65:1)*(p.idade>31?1.3:1)))p.les=Math.max(1,Math.round(rnd(1,8)*(temStaff('med')?.6:1)))}
+  for(const p of E)p.moral=cl(Math.round(p.moral+(65+(T.ves-60)/5-p.moral)*.1));
+}
+function simAutoLiga(alvo){
+  const T=P.tec,L=T.temp.L;
+  while(L.rodada<alvo&&rodadasRestantes(L)>0){
+    L.forca[L.eu]=forcaTecAuto();
+    const g0=L.gp[L.eu];jogarRodada(L);tickRodadaTec();
+    const dg=L.gp[L.eu]-g0;if(dg>0)distribuirGols(dg);
+  }
+}
+function avaliarBloco(){
+  const T=P.tec,tp=T.temp,L=tp.L,pos=posicaoNaLiga(L),dif=cl((tp.meta.pos-pos)/6,-2,2);
+  T.dir=cl(T.dir+Math.round(dif*3+(pos<=tp.meta.pos?1:-1)));
+  T.tor=cl(T.tor+Math.round(dif*3));T.ves=cl(T.ves+Math.round(dif*2));T.ent=cl(T.ent+2);
+  return pos;
+}
+function regJogoTec(gm,ga){const T=P.tec;T.jogos++;if(gm>ga)T.v++;else if(gm===ga)T.e++;else T.d++}
+function executarMarcoTec(m,modo,done){
+  if(m.t==='liga')return ligaMarco(m,modo,done);
+  if(m.t==='copa')return copaMarco(m,modo,done);
+  if(m.t==='cont')return contMarco(m,modo,done);
+  if(m.t==='sel')return selMarco(m,modo,done);
+  P.tec.temp.idx++;done('');
+}
+function ligaMarco(m,modo,done){
+  const T=P.tec,tp=T.temp,L=tp.L,a0=recLiga(L),r0=L.rodada;
+  const fechar=()=>{
+    const a1=recLiga(L),pos=avaliarBloco();
+    const t=`${r0+1}ª a ${L.rodada}ª rodada: ${a1.v-a0.v} vitória(s), ${a1.e-a0.e} empate(s) e ${a1.d-a0.d} derrota(s). Você está em ${pos}º, com ${L.pts[L.eu]} pontos.`;
+    tp.res.push(t);tp.idx++;
+    return t;
+  };
+  if(modo==='auto'||rodadasRestantes(L)<=1&&L.rodada>=m.ate){simAutoLiga(m.ate);done(fechar());return}
+  simAutoLiga(m.ate-1);
+  if(L.rodada>=m.ate||!L.cal[L.rodada]){simAutoLiga(m.ate);done(fechar());return}
+  L.forca[L.eu]=forcaTecAuto();
+  const par=L.cal[L.rodada].find(([h,a])=>h===L.eu||a===L.eu),casa=par[0]===L.eu,ai=casa?par[1]:par[0],id=L.ids[ai],pos=posicaoNaLiga(L,ai);
+  jogarPartidaTec({titulo:`${L.rodada+1}ª rodada · ${nomeMeuTec()} x ${CLUBES[id].n}`,adv:{n:CLUBES[id].n,f:L.forca[ai],id},casa,mata:false,peso:1,
+    local:`${L.rodada+1}ª rodada do campeonato, ${casa?'em casa':'fora de casa'}. O adversário é o ${pos}º colocado. `,
+    fim:r=>{
+      jogarRodada(L,casa?[r.gm,r.ga]:[r.ga,r.gm]);tickRodadaTec(true);
+      simAutoLiga(m.ate);
+      const t=fechar();done(t);return t;
+    }});
+}
+// disputa de um mata-mata (um ou dois jogos). o:{titulo,adv,legs,jogavel,peso,neutro,meuF}
+function dueloTec(o,fim){
+  const T=P.tec,F0=o.meuF??forcaTecAuto(),legs=o.legs||1,coin=chance(.5);
+  const fechar=(aM,aA,pen,jogos)=>{
+    let vence=aM>aA;if(aM===aA)vence=pen?pen.eu>pen.adv:chance(.5+(F0-o.adv.f)/300);
+    return fim({vence,aM,aA,pen});
+  };
+  if(!o.jogavel){
+    let aM=0,aA=0;
+    for(let i=0;i<legs;i++){
+      const casa=legs===1?true:(i===0?coin:!coin),f=F0-.5;
+      const r=casa?resultadoAuto(f,o.adv.f):(()=>{const x=resultadoAuto(o.adv.f,f);return {gm:x.ga,ga:x.gm}})();
+      aM+=r.gm;aA+=r.ga;regJogoTec(r.gm,r.ga);
+    }
+    let pen=null;
+    if(aM===aA){const eu=chance(.5+(F0-o.adv.f)/300);pen=eu?{eu:rnd(4,5),adv:rnd(2,3)}:{eu:rnd(2,3),adv:rnd(4,5)}}
+    return fechar(aM,aA,pen);
+  }
+  const jogar=(i,agg)=>jogarPartidaTec({titulo:`${o.titulo}${legs===2?(i?' · volta':' · ida'):''}`,adv:o.adv,casa:legs===1?!o.neutro:(i===0?coin:!coin),neutro:!!o.neutro&&legs===1,mata:i===legs-1,agg,peso:o.peso,
+    local:o.local||'',
+    fim:r=>{
+      regJogoTec(r.gm,r.ga);
+      if(i<legs-1){jogar(i+1,[r.gm,r.ga]);return ''}
+      return fechar(r.aggM,r.aggA,r.pen);
+    }});
+  jogar(0,null);
+}
+function premiarTitulo(nome,mult,prest,fama){
+  const T=P.tec,tp=T.temp,sal=T.contrato?.sal||60000;
+  T.titulos++;tp.titulos.push(nome);T.prest=cl(T.prest+prest);T.tor=cl(T.tor+12);T.dir=cl(T.dir+10);T.ves=cl(T.ves+8);
+  M(Math.round(sal*mult),'Bônus por título · '+nome);S('fel',10);registrarTec('Título',nome+' '+tp.ano);
+  P.fut.premios.push(`${nome} ${tp.ano} (técnico)`);if(typeof confete==='function')confete();
+  log(`Você é campeão: ${nome}!`,G);
+}
+function copaMarco(m,modo,done){
+  const T=P.tec,tp=T.temp,c=CLUBES[T.clube],adv=adversarioCopa(m.fase,c.id),f2=['Quartas de final','Semifinal','Final'].includes(m.fase);
+  dueloTec({titulo:`Copa do Brasil · ${m.fase}`,adv,legs:f2?2:1,jogavel:f2&&modo==='dirigir',peso:m.fase==='Final'?3:m.fase==='Semifinal'?2:1,local:`Copa do Brasil, ${m.fase.toLowerCase()}, contra o ${adv.n}. `},r=>{
+    tp.idx++;let t;
+    const placar=`${r.aM} x ${r.aA}${r.pen?` (pênaltis ${r.pen.eu} x ${r.pen.adv})`:''}`;
+    if(r.vence){
+      if(m.fase==='Final'){tp.copa.res='Campeão da Copa do Brasil';tp.copa.vivo=false;tp.copaTitulo=true;premiarTitulo('Copa do Brasil',rnd(3,6),12);t=`🏆 Campeão da Copa do Brasil! Agregado de ${placar} sobre o ${adv.n}.`}
+      else t=`Copa do Brasil: o ${c.n} passou pelo ${adv.n} (${placar}) na fase "${m.fase.toLowerCase()}".`;
+    }else{tp.copa.vivo=false;tp.copa.res=m.fase==='Final'?'Vice-campeão da Copa do Brasil':'Eliminado na Copa do Brasil · '+m.fase.toLowerCase();t=`Copa do Brasil: eliminado pelo ${adv.n} (${placar}) na fase "${m.fase.toLowerCase()}".`;T.tor=cl(T.tor-3)}
+    tp.res.push(t);done(t);return t;
+  });
+}
+// continentais
+const advContTec=(lo,hi)=>{const L=Object.values(CLUBES_SUL).flat().filter(([n,f])=>f>=lo&&f<=hi);const [n,f]=L.length?pick(L):pick(Object.values(CLUBES_SUL).flat());return {n,f:f<=60?f:60+(f-60)/.72}};
+function gruposContTec(comp){
+  const T=P.tec,F=comprimeBR(forcaTecAuto()),rv=[advContTec(74,90),advContTec(66,78),advContTec(55,70)];
+  const G=novaLiga(['a','b','c','d']);G.forca=[F,...rv.map(x=>comprimeBR(x.f))];
+  while(rodadasRestantes(G)>0)jogarRodada(G);
+  const ord=classificar(G),pos=ord.indexOf(0)+1,nomes=[nomeMeuTec(),...rv.map(x=>x.n)];
+  return {pos,tab:ord.map((i,k)=>`${k+1}º ${nomes[i]} · ${G.pts[i]} pts (${G.gp[i]}:${G.gc[i]})`).join('\n')};
+}
+function contMarco(m,modo,done){
+  const T=P.tec,tp=T.temp,ct=tp.cont,comp=ct.comp||m.comp,nome=comp==='lib'?'Libertadores':'Sul-Americana',c=CLUBES[T.clube];
+  const sair=txt=>{ct.vivo=false;ct.res=txt;tp.idx++;tp.res.push(txt);T.tor=cl(T.tor-2)};
+  if(m.fase==='Fase de grupos'){
+    const g=gruposContTec(comp);tp.idx++;
+    const lib=comp==='lib';let t,fx='';
+    if(lib&&g.pos<=2)t=`Você avançou às oitavas da Libertadores como ${g.pos}º do grupo.`;
+    else if(lib&&g.pos===3){t='Você terminou em 3º no grupo e cai para o playoff da Sul-Americana.';ct.comp='sula';tp.marcos.splice(tp.idx,0,{t:'cont',fase:'Playoff',comp:'sula'})}
+    else if(!lib&&g.pos===1){t='Você ganhou o grupo da Sul-Americana e vai direto às oitavas.';tp.marcos=tp.marcos.filter((x,i)=>!(i>=tp.idx&&x.fase==='Playoff'))}
+    else if(!lib&&g.pos===2){t='Segundo no grupo: você joga o playoff contra um terceiro colocado da Libertadores.';if(!tp.marcos.some((x,i)=>i>=tp.idx&&x.fase==='Playoff'))tp.marcos.splice(tp.idx,0,{t:'cont',fase:'Playoff',comp:'sula'})}
+    else{ct.vivo=false;ct.res=`Eliminado na fase de grupos da ${nome}`;t=`Eliminado na fase de grupos da ${nome}, em ${g.pos}º lugar.`}
+    tp.res.push(`${nome}: ${t}`);
+    const txt=`Fase de grupos da ${nome}\n${g.tab}\n\n${t}`;
+    if(modo==='auto'){done(txt);return}
+    dlg(`🌎 ${nome} · fase de grupos`,txt,[['Continuar',()=>{done(txt);return ''}]]);return;
+  }
+  const f2=['Quartas de final','Semifinal','Final'].includes(m.fase),previa=m.fase==='Fase prévia';
+  const adv=advContTec(previa?58:m.fase==='Final'?76:m.fase==='Semifinal'?74:m.fase==='Quartas de final'?72:66,previa?72:m.fase==='Final'?90:m.fase==='Semifinal'?88:84);
+  dueloTec({titulo:`${nome} · ${m.fase}`,adv,legs:m.fase==='Final'?1:2,neutro:m.fase==='Final',jogavel:f2&&modo==='dirigir',peso:m.fase==='Final'?3:2,local:`${nome}, ${m.fase.toLowerCase()}, contra o ${adv.n}. `},r=>{
+    const placar=`${r.aM} x ${r.aA}${r.pen?` (pênaltis ${r.pen.eu} x ${r.pen.adv})`:''}`;
+    let t;tp.idx++;
+    if(r.vence){
+      if(m.fase==='Final'){ct.vivo=false;ct.res=`Campeão da ${nome}`;tp.contTitulo=comp;premiarTitulo(nome,comp==='lib'?rnd(4,8):rnd(3,5),comp==='lib'?20:12);t=`🏆 Campeão da ${nome}! Final contra o ${adv.n}: ${placar}.`}
+      else if(previa)t=`Fase prévia da Libertadores: passou pelo ${adv.n} (${placar}) e vai aos grupos.`;
+      else t=`${nome}: o ${c.n} eliminou o ${adv.n} (${placar}) na fase "${m.fase.toLowerCase()}".`;
+    }else if(previa){ct.comp='sula';t=`Você perdeu a fase prévia para o ${adv.n} (${placar}) e cai para os grupos da Sul-Americana.`}
+    else{ct.vivo=false;ct.res=m.fase==='Final'?`Vice-campeão da ${nome}`:`Eliminado na ${nome} · ${m.fase.toLowerCase()}`;t=`${nome}: eliminado pelo ${adv.n} (${placar}) na fase "${m.fase.toLowerCase()}".`}
+    if(!r.vence&&!previa)T.tor=cl(T.tor-2);
+    tp.res.push(t);done(t);return t;
+  });
+}
+function rodarMarcosAuto(){let g=0;while(g++<80){const m=proxMarco();if(!m)break;executarMarcoTec(m,'auto',()=>{})}}
+function concluirTemporadaTec(){
+  const T=P.tec;if(!T.temp)return;
+  T.dentro=true;rodarMarcosAuto();T.dentro=false;
+  const L=T.temp.L;L.forca[L.eu]=forcaTecAuto();while(rodadasRestantes(L)>0)simAutoLiga(L.rodada+1);
+}
+
+// ---------- fim de temporada, contratos, elenco ----------
+function campanhaTec(serie,pos,fd,id){
+  const sobe=serie==='B'&&fd.upB.includes(id)?'A':serie==='C'&&fd.oC.slice(0,4).includes(id)?'B':serie==='D'&&pos<=4?'C':'';
+  const desce=serie==='A'&&fd.downA.includes(id)?'B':serie==='B'&&fd.downB.includes(id)?'C':serie==='C'&&fd.oC.slice(20).includes(id)?'D':'';
+  const titulo=pos===1;
+  return {sobe,desce,titulo};
+}
+function fecharTemporadaTec(prox){
+  const T=P.tec,tp=T.temp,c=CLUBES[T.clube],L=tp.L,serie=tp.serie,sal=T.contrato.sal,eu=L.eu;
+  const pos=posicaoNaLiga(L),pts=L.pts[eu],rc=recLiga(L);
+  T.v+=rc.v;T.e+=rc.e;T.d+=rc.d;T.jogos+=L.j[eu];
+  ligaFut().forca[c.id]=cl(Math.round(forcaTecAuto()-c.f),-12,12);
+  fecharDivisoes(L,serie,false,fd=>{
+    const lg=ligaFut();lg.forca[c.id]=cl(Math.round(forcaTecAuto()-c.f),-12,12);
+    const camp=campanhaTec(serie,pos,fd,c.id);
+    const meta=tp.meta,ok=pos<=meta.pos,folga=pos<=meta.pos-4;
+    const L2=[];
+    L2.push(`${pos}º colocado na Série ${serie} com ${pts} pontos: ${rc.v}V ${rc.e}E ${rc.d}D, saldo de gols ${L.gp[eu]-L.gc[eu]}.`);
+    L2.push(`Meta da diretoria: ${meta.t.toLowerCase()}. ${ok?(folga?'Superada com sobras.':'Cumprida.'):'Não foi cumprida.'}`);
+    if(tp.copa.res)L2.push(tp.copa.res+'.');
+    if(tp.cont?.res)L2.push(tp.cont.res+'.');
+    if(camp.titulo&&serie==='A'){premiarTitulo('Campeonato Brasileiro',rnd(4,8),22);L2.push('🏆 Campeão brasileiro!')}
+    else if(camp.titulo&&serie!=='A'){premiarTitulo('Série '+serie,rnd(2,4),10);L2.push(`🏆 Campeão da Série ${serie}!`)}
+    if(camp.sobe){M(Math.round(sal*3),'Bônus pelo acesso');T.prest=cl(T.prest+6);L2.push(`⬆️ Acesso para a Série ${camp.sobe}! Bônus de 3 salários.`);registrarTec('Acesso','Série '+camp.sobe)}
+    if(camp.desce){T.prest=cl(T.prest-8);T.dir=cl(T.dir-25);T.tor=cl(T.tor-15);L2.push(`⬇️ Rebaixamento para a Série ${camp.desce}.`);registrarTec('Rebaixamento','Série '+camp.desce)}
+    // dinheiro, prestígio e humor da diretoria
+    if(ok&&!camp.titulo){M(Math.round(sal*(folga?2:1)),'Bônus por cumprir a meta');T.dir=cl(T.dir+(folga?14:8));T.prest=cl(T.prest+(folga?5:2))}
+    if(!ok&&!camp.desce){T.dir=cl(T.dir-12);T.prest=cl(T.prest-2)}
+    // vaga continental
+    T.vaga=null;
+    const tpv={ano:tp.ano,copaTitulo:!!tp.copaTitulo,contTitulo:tp.contTitulo||''};
+    if(serie==='A'){definirVagas(c,'A',tpv,fd);const v=P.fut.vaga;T.vaga=v?{...v}:null;P.fut.vaga=null;if(tpv.vagaTxt)L2.push(tpv.vagaTxt)}
+    else if(tp.copaTitulo||tp.contTitulo==='lib'){T.vaga={comp:'lib',previa:false,ano:tp.ano+1,via:'pelo título'};L2.push(`Vaga na Libertadores ${tp.ano+1} pelo título.`)}
+    else if(tp.contTitulo==='sula'){T.vaga={comp:'lib',previa:false,ano:tp.ano+1,via:'pelo título da Sul-Americana'};L2.push(`Vaga na Libertadores ${tp.ano+1} pelo título da Sul-Americana.`)}
+    // artilheiro e estatísticas
+    const art=[...T.elenco].sort((a,b)=>b.gols-a.gols)[0];if(art&&art.gols>0)L2.push(`Artilheiro do time: ${art.n}, com ${art.gols} gol(s).`);
+    T.ult={ano:tp.ano,clube:c.n,serie,pos,pts,v:rc.v,e:rc.e,d:rc.d,copa:tp.copa.res,cont:tp.cont?.res||'',titulos:[...tp.titulos,...(camp.titulo?['Série '+serie]:[])],meta:meta.t,ok};
+    T.anos++;registrarTec('Temporada',`${c.n} · Série ${serie} · ${pos}º lugar`);
+    T.hist.push({ano:tp.ano,tipo:'Campanha',detalhe:`${c.n} · Série ${serie} · ${pos}º`});
+    T.retorno={camp,ok,pos};
+    log(L2[0],ok?G:B);
+    dlg(`🧢 Fim da temporada · ${c.n}`,L2.join('\n\n'),[['Continuar',()=>{prox();return ''}]]);
+  });
+}
+function demitirTec(motivo,prox){
+  const T=P.tec,c=CLUBES[T.clube],sal=T.contrato.sal,rest=Math.max(1,T.contrato.fim-year()+1);
+  const mult=Math.min(6,Math.max(1.5,rest*2));
+  M(Math.round(sal*mult),'Rescisão do clube');
+  registrarTec('Demissão',`${c.n} · ${motivo}`);
+  T.prest=cl(T.prest-6);S('fel',-10);
+  sairEmprego('Demissão do clube');T.clube=null;T.contrato=null;T.elenco=[];T.temp=null;
+  log(`O ${c.n} demitiu você (${motivo}). A rescisão foi de ${R$(Math.round(sal*mult))}.`,B);
+  dlg('🪓 Você foi demitido',`O ${c.n} anunciou a sua saída: ${motivo}. Você recebeu ${R$(Math.round(sal*mult))} de rescisão.`,[['Seguir em frente',()=>{ofertasTec(prox,false,false);return ''}]]);
+}
+function contratoTec(prox){
+  const T=P.tec;if(!T.clube)return prox();
+  const rc=T.retorno||{},c=CLUBES[T.clube],sal=T.contrato.sal;
+  if(rc.camp?.desce&&T.dir<60||T.dir<=12||(!rc.ok&&T.dir<30))return demitirTec(T.dir<=12?'perda de confiança da diretoria':rc.camp?.desce?'rebaixamento':'resultados abaixo da meta',prox);
+  const vencido=T.contrato.fim<=year()-1;
+  const proposta=()=>{
+    const maior=Object.keys(CLUBES).filter(id=>CLUBES[id].s0!=='X'&&id!==T.clube&&licOk(serieDe(id))&&forcaClube(id)>fClubeTec()+2&&forcaClube(id)<=58+T.prest*.45+T.lic*3).sort(()=>random()-.5)[0];
+    if(!maior||T.prest<25||!chance(.28+(rc.ok?.1:-.1)))return prox();
+    const novoSal=Math.round(salarioTec(forcaClube(maior),T.prest)*(1+rnd(0,10)/100)/100)*100;
+    dlg('📞 Proposta de um clube maior',`${CLUBES[maior].n} (Série ${serieDe(maior)}) quer você no comando, com ${R$(novoSal)}/mês por 2 anos. ${T.contrato.fim>year()-1?`Seu contrato com o ${c.n} ainda vale até ${T.contrato.fim}.`:''}`,[
+      ['Aceitar o desafio',()=>{sairEmprego('Mudança de clube');T.dir=60;registrarTec('Saída',`${c.n} → ${CLUBES[maior].n}`);assumirClubeTec(maior,2,novoSal);T.prest=cl(T.prest+2);prox();return `Você deixou o ${c.n} e assumiu o ${CLUBES[maior].n}.`}],
+      ['Recusar e continuar onde está',()=>{T.dir=cl(T.dir+4);prox();return 'Você preferiu terminar o trabalho no clube.'}]
+    ]);
+  };
+  if(!vencido)return proposta();
+  const novoSal=Math.round(sal*(1+(rc.ok?.18:.05)+(rc.camp?.titulo?.15:0))/100)*100,anos=rnd(1,3);
+  const t=`Seu contrato com o ${c.n} terminou. ${T.dir>=55?'A diretoria quer renovar':'A diretoria hesita'}, com ${R$(novoSal)}/mês por ${anos} ano(s).`;
+  dlg('📝 Fim de contrato',t,[
+    ['Renovar com o clube',()=>{T.contrato={fim:year()+anos-1,sal:novoSal,ini:year()};P.job.sal=novoSal;registrarTec('Renovação',`${c.n} até ${T.contrato.fim}`);prox();return `Contrato renovado até ${T.contrato.fim}.`},()=>T.dir<40],
+    ['Pedir aumento e mais verba',()=>{if(chance(.45+(T.dir-50)/150)){const s2=Math.round(novoSal*1.25/100)*100;T.contrato={fim:year()+anos-1,sal:s2,ini:year()};P.job.sal=s2;T.orc=Math.round(T.orc*1.3);prox();return ['A diretoria topou o aumento e liberou mais verba.',G]}T.dir=cl(T.dir-8);const s2=Math.round(sal*1.02/100)*100;T.contrato={fim:year()+1,sal:s2,ini:year()};P.job.sal=s2;prox();return ['A diretoria não gostou da pressão e só renovou por um ano, sem aumento.',B]},()=>T.dir<50],
+    ['Não renovar e procurar outro clube',()=>{sairEmprego('Fim de contrato');T.clube=null;T.contrato=null;T.elenco=[];T.temp=null;registrarTec('Saída',`${c.n} · fim de contrato`);ofertasTec(prox,false,false);return ''}]
+  ]);
+}
+function evoluirElencoTec(){
+  const T=P.tec,F=T.sel?84:fClubeTec();
+  for(const p of T.elenco){
+    p.idade++;
+    const i=p.idade,d=i<=22?rnd(0,4):i<=25?rnd(-1,3):i<=29?rnd(-1,1):i<=32?rnd(-3,0):i<=35?rnd(-4,-1):rnd(-5,-2);
+    p.ovr=cl(p.ovr+(d>0?Math.min(d,Math.max(0,p.pot-p.ovr)+rnd(0,1)):d),25,95);p.pot=Math.max(p.pot,p.ovr);
+    p.sal=salJog(p.ovr,p.idade);p.les=0;p.moral=cl(Math.round((p.moral+65)/2));
+  }
+  const saem=T.elenco.filter(p=>p.idade>=37||(p.fim<year()&&chance(.45)));
+  T.elenco=T.elenco.filter(p=>!saem.includes(p));
+  const q={gol:3,zag:5,lat:4,vol:3,mei:4,pon:3,ata:4},base=Math.round(F);
+  for(const [pos,n] of Object.entries(q)){
+    let tem=T.elenco.filter(p=>p.pos===pos).length;
+    while(tem<n){T.elenco.push(novoJogTec(pos,base-rnd(2,9),tem%2?rnd(17,20):rnd(24,31),{moral:70}));tem++}
+  }
+  // um garoto da base sobe por ano
+  const g=novoJogTec(pick(['zag','mei','pon','ata','vol','lat']),base-rnd(10,18),rnd(17,19),{moral:80});g.pot=cl(base+rnd(2,12),35,92);T.elenco.push(g);
+  T.elenco.forEach(p=>{if(p.fim<year())p.fim=year()+rnd(1,3)});
+  const custo=Object.keys(T.staff).filter(k=>T.staff[k]).reduce((s,k)=>s+custoStaff(k),0);
+  T.orc=Math.max(0,Math.round(T.orc*.4+verbaClube(F)*(T.dir>=60?1.1:.9)-custo));
+}
+function desempregadoTec(){
+  const T=P.tec;if(T.clube||T.sel)return;
+  T.sem=(T.sem||0)+1;T.prest=cl(T.prest-(T.sem>2?2:0));
+  if(chance(.7))ofertasTec(null,false,false);else log('Você passou o ano estudando jogos, viajando para ver treinos e conversando com técnicos, sem proposta de clube.','');
+}
+function anoTreinador(){
+  const T=P.tec;if(!T?.ativo)return;
+  T.pts=0;T.cursoAno=0;
+  if(!T.clube&&!T.sel){desempregadoTec();return}
+  if(T.sel)return anoSelecao();
+  seq([
+    p=>{concluirTemporadaTec();p()},
+    p=>fecharTemporadaTec(p),
+    p=>contratoTec(p),
+    p=>{if(T.clube){evoluirElencoTec();T.tat=cl(T.tat+(temStaff('aux')?2:1)+rnd(0,2));p()}else p()},
+    p=>{if(T.clube)eventosAnoTec();p()},
+    p=>{if(T.clube){const v=T.vaga;if(v&&v.ano!==year())T.vaga=null;iniciarTemporadaTec()}p()}
+  ]);
+}
+
+// ---------- eventos do treinador ----------
+function efTec(e){
+  const T=P.tec;if(!e)return;
+  if(typeof e==='function')return e();
+  for(const [k,v] of Object.entries(e)){
+    if(k==='dir')T.dir=cl(T.dir+v);else if(k==='tor')T.tor=cl(T.tor+v);else if(k==='ves')T.ves=cl(T.ves+v);
+    else if(k==='prest')T.prest=cl(T.prest+v);else if(k==='tat')T.tat=cl(T.tat+v);else if(k==='ent')T.ent=cl(T.ent+v);
+    else if(k==='fel')S('fel',v);else if(k==='sau')S('sau',v);else if(k==='int')S('int',v);
+    else if(k==='din'){if(v>0||temSaldo(-v))M(v,'Carreira de treinador')}
+    else if(k==='orc')T.orc=Math.max(0,T.orc+v);else if(k==='mor')T.elenco.forEach(p=>{p.moral=cl(p.moral+v)});
+    else if(k==='fama')futFama(v);
+  }
+}
+const melhorJog=()=>[...P.tec.elenco].sort((a,b)=>b.ovr-a.ovr)[0];
+const EV_TEC=[];
+const evTe=(id,tipo,t,x,ch,ok)=>EV_TEC.push({id,tipo,t,x,ch,ok:ok||(()=>true)});
+const emClube=()=>!!P.tec.elenco.length;
+// no trabalho
+evTe('craque-sair','trab','⭐ O craque quer sair',()=>{const p=melhorJog();return `${p.n}, o melhor jogador do elenco, procurou você: um clube maior fez uma proposta e ele quer ouvir. A torcida não sabe de nada ainda.`},[
+  ['Vender e usar o dinheiro em reforços',()=>{const p=melhorJog(),v=Math.round(valorMercado(p.ovr,p.idade)*rnd(85,115)/100);P.tec.elenco=P.tec.elenco.filter(x=>x!==p);P.tec.orc+=v;P.tec.tor=cl(P.tec.tor-6);P.tec.ves=cl(P.tec.ves-2);registrarTec('Venda',`${p.n} · ${R$(v)}`);return `${p.n} foi vendido por ${R$(v)}. A torcida não gostou, mas a verba cresceu.`}],
+  ['Segurar com um aumento de salário',{orc:-250000,mor:2,ves:3,dir:-2},'Você convenceu o craque a ficar com um aumento e o vestiário viu que você segura os melhores.'],
+  ['Proibir a saída e exigir foco',{ves:-4},'Ele ficou, mas sem vontade, e o vestiário percebeu o clima.',.55,{ves:-8,mor:-3},'Ele ficou revoltado e passou a treinar mal. O grupo todo sentiu.']
+],emClube);
+evTe('briga-vestiario','trab','🥊 Briga no vestiário',()=>{const a=pick(P.tec.elenco),b=pick(P.tec.elenco.filter(x=>x!==a));return `${a.n} e ${b.n} discutiram depois do treino e a coisa foi para o empurra-empurra. Os dois são importantes e o grupo está dividido.`},[
+  ['Multar e afastar os dois por uma semana',{ves:3,dir:2,mor:-2,ent:-2},'A punição foi dura, mas todos entenderam quem manda.'],
+  ['Chamar os dois e promover a paz',{ves:5,ent:3},'A conversa funcionou e os dois se abraçaram diante do grupo.',.6,{ves:-6},'A paz durou meia hora. A discussão voltou no corredor.'],
+  ['Fingir que não viu',{ves:-8,ent:-3},'O elenco entendeu que não existe regra.']
+],emClube);
+evTe('torcida-protesto','trab','📢 A torcida organizada protesta',()=>`Depois de um jogo ruim, a torcida organizada foi ao centro de treinamento com faixas e bandeiras. Querem conversar com você e com os jogadores.`,[
+  ['Receber os líderes e explicar o trabalho',{tor:6,dir:2},'A conversa foi dura, mas respeitosa. Os líderes pediram raça e foram embora.',.6,{tor:-6,dir:-2},'A conversa virou bate-boca e foi parar nas redes.'],
+  ['Cancelar o treino e trancar o portão',{tor:-6,ves:2},'O portão fechou, e a torcida ficou mais irritada.'],
+  ['Colocar o elenco para ouvir a cobrança',{tor:4,ves:-3,mor:-3},'Os jogadores ouviram calados. A torcida gostou, os atletas nem tanto.']
+],emClube);
+evTe('rumor-demissao','trab','📰 A imprensa fala em demissão',()=>`Um programa esportivo disse que a diretoria já conversa com outros treinadores para o seu lugar. Você ainda não foi avisado de nada.`,[
+  ['Pedir uma reunião com o presidente',()=>{const ok=chance(.4+(P.tec.dir-50)/120);if(ok){P.tec.dir=cl(P.tec.dir+8);return 'O presidente garantiu apoio publicamente.'}P.tec.dir=cl(P.tec.dir-5);return 'A reunião foi fria e o presidente não garantiu nada.'}],
+  ['Ironizar na coletiva',{tor:3,dir:-4},'A frase virou meme e a diretoria não gostou da exposição.'],
+  ['Ignorar e trabalhar',{ves:2,tat:1},'Você respondeu com o trabalho e manteve o grupo focado.']
+],emClube);
+evTe('verba-cortada','trab','💸 A diretoria corta gastos',()=>`O clube está com as contas apertadas e a diretoria avisou: a verba para contratações vai cair neste ano.`,[
+  ['Aceitar e apostar na base',()=>{P.tec.orc=Math.round(P.tec.orc*.7);const g=novoJogTec(pick(['mei','ata','zag','pon']),fClubeTec()-rnd(6,12),rnd(17,19),{moral:80});g.pot=cl(Math.round(fClubeTec())+rnd(4,14),35,92);P.tec.elenco.push(g);P.tec.dir=cl(P.tec.dir+3);return `Você aceitou o corte e promoveu o garoto ${g.n}, de ${g.idade} anos.`}],
+  ['Reclamar publicamente',{dir:-8,tor:2},'Você falou o que pensava na imprensa, e a diretoria considerou deslealdade.'],
+  ['Negociar um meio-termo',()=>{const ok=chance(.5+(P.tec.dir-50)/150);P.tec.orc=Math.round(P.tec.orc*(ok?.9:.65));return ok?'O corte foi menor do que o previsto.':'A diretoria manteve o corte e achou que você forçou a barra.'}]
+],emClube);
+evTe('joia-base','trab','🌱 Uma joia da base explode',()=>`Um garoto de 17 anos, treinado no sub-20, fez quatro gols no último jogo e o preparador diz que ele já está pronto para treinar com os profissionais.`,[
+  ['Promover agora',()=>{const F=fClubeTec(),g=novoJogTec(pick(['ata','mei','pon','vol']),F-rnd(4,9),17,{moral:90});g.pot=cl(F+rnd(8,18),40,94);P.tec.elenco.push(g);P.tec.tor=cl(P.tec.tor+4);P.tec.ves=cl(P.tec.ves+1);return `${g.n} foi promovido e a torcida já sonha com um novo ídolo.`}],
+  ['Esperar mais um ano para amadurecer',{tat:1,ves:1},'Você preferiu preservar o garoto. O pai dele ficou ansioso, mas aceitou.']
+],emClube);
+evTe('escandalo-festa','trab','🍻 Jogador flagrado em festa',()=>{const p=pick(P.tec.elenco);return `${p.n} apareceu em vídeos numa festa na véspera do jogo. O vídeo está rodando as redes e a torcida cobra uma atitude.`},[
+  ['Afastar do próximo jogo e multar',{ves:3,tor:3,dir:2},'A punição mostrou firmeza e a torcida aprovou.'],
+  ['Conversar em particular e dar uma segunda chance',{ves:-1,mor:1,ent:2},'Ele pediu desculpas e jurou que não repete.',.6,{ves:-6,tor:-3},'Ele repetiu o erro na semana seguinte, e você ficou como mole.'],
+  ['Defender o jogador publicamente',{tor:-3,ves:4},'O elenco gostou da lealdade, mas parte da imprensa te criticou.']
+],emClube);
+evTe('rival-provoca','trab','🎙️ O técnico rival te provoca',()=>`O treinador do maior rival disse em entrevista que o seu time "joga para não perder" e que "ninguém tem medo desse esquema".`,[
+  ['Responder à altura',{tor:4,ves:2},'A resposta viralizou e a torcida adorou.',.5,{tor:-3,dir:-3},'A resposta foi mal calibrada e você virou piada.'],
+  ['Responder dentro de campo',{ves:3,tat:1,fama:1},'Você ficou calado e o elenco abraçou o recado: "vamos responder jogando".'],
+  ['Ligar para ele depois do jogo e se acertar',{prest:2,dir:1},'A conversa foi franca e vocês acabaram se respeitando.']
+]);
+evTe('arbitro-polemico','trab','🟨 Arbitragem polêmica',()=>`Um pênalti claro não foi marcado a favor do seu time no último minuto. O VAR confirmou o lance, e o vestiário está furioso.`,[
+  ['Reclamar duro na coletiva',()=>{M(-Math.min(20000,Math.max(0,P.job?.sal||0)*.2),'Multa por declarações');P.tec.tor=cl(P.tec.tor+5);P.tec.dir=cl(P.tec.dir-2);return 'Você foi multado pela federação, mas a torcida adorou o desabafo.'}],
+  ['Respeitar a decisão e olhar para frente',{prest:2,dir:2,ves:-1},'Você foi elogiado pelo fair play, mas o grupo queria mais emoção.'],
+  ['Fazer um relatório formal para a federação',{dir:1,tat:0,prest:1},'O clube ganhou um pedido formal de explicações. Nada mudou no jogo.']
+]);
+evTe('auxiliar-ideia','trab','🧠 O auxiliar tem uma ideia',()=>`O seu auxiliar mostrou um esquema novo, com laterais por dentro e um meia-atacante. Ele jura que vai abrir as defesas dos adversários.`,[
+  ['Testar a ideia no treino',{tat:3,ent:-2},'O esquema deu trabalho para encaixar, mas você aprendeu muito com ele.',.6,{tat:1,ves:-3},'A mudança confundiu o elenco e o treino terminou em reclamação.'],
+  ['Manter o que está dando certo',{ves:2,ent:2},'Você preferiu a segurança e o time agradeceu.']
+],()=>emClube()&&temStaff('aux'));
+evTe('patrocinador-exige','trab','💼 O patrocinador quer um jogador',()=>`O principal patrocinador pediu, "só como sugestão", que um jogador dele comece jogando. O garoto é apenas mediano.`,[
+  ['Aceitar a sugestão',{orc:400000,dir:4,ves:-5},'A verba subiu, mas os outros jogadores ficaram revoltados.'],
+  ['Recusar e bancar o time',{dir:-5,ves:5,tat:1},'Você deixou claro que o time é decidido por você.']
+],emClube);
+evTe('jogador-doping','trab','🧪 Exame do atleta deu positivo',()=>{const p=pick(P.tec.elenco);return `O exame antidoping de ${p.n} deu positivo para um estimulante. Ele jura que foi um suplemento contaminado e o clube pede a sua opinião.`},[
+  ['Apoiar o jogador na defesa',{ves:5,dir:-3,prest:-1},'O elenco valorizou a lealdade. A federação ainda vai julgar o caso.',.5,{ves:-2,dir:-8,prest:-4},'O caso se mostrou grave e você ficou associado ao escândalo.'],
+  ['Deixar o clube resolver e afastá-lo',{ves:-3,dir:3,prest:1},'Você manteve distância e o clube achou profissional.']
+],emClube);
+evTe('ultimato','trab','⚠️ Ultimato da diretoria',()=>`Depois de uma sequência de maus resultados, o presidente chamou você e disse: "Você tem as próximas rodadas para reagir."`,[
+  ['Prometer reação e mudar o time',{tat:2,ent:-4,dir:3,ves:-2},'Você mexeu no time, e a diretoria aliviou a pressão por enquanto.'],
+  ['Pedir mais tempo e confiar no processo',()=>{const ok=chance(.4);P.tec.dir=cl(P.tec.dir+(ok?6:-6));return ok?'O presidente aceitou esperar um pouco mais.':'O presidente ficou irritado com a falta de reação.'}]
+],()=>emClube()&&P.tec.dir<50);
+evTe('veterano-lider','trab','🎖️ O veterano pede para liderar',()=>{const v=[...P.tec.elenco].filter(p=>p.idade>=31).sort((a,b)=>b.ovr-a.ovr)[0]||melhorJog();return `${v.n}, o mais experiente do elenco, se ofereceu para ser a ponte entre você e os jogadores. Ele quer a braçadeira de capitão.`},[
+  ['Dar a braçadeira',{ves:6,ent:2},'O vestiário respeitou a escolha e a rotina melhorou.'],
+  ['Manter o capitão atual',{ves:-1,tat:1},'Você manteve o capitão e o veterano disfarçou a decepção.']
+],emClube);
+evTe('documentario','trab','🎬 Documentário sobre o clube',()=>`Uma plataforma de streaming quer filmar os bastidores do clube por uma temporada, com acesso total ao vestiário.`,[
+  ['Topar o projeto',{prest:4,fama:2,fel:3,tor:3,ves:-2},'As câmeras viraram parte do dia a dia. A exposição foi grande, e o vestiário se queixou da falta de privacidade.'],
+  ['Vetar as câmeras no vestiário',{ves:3,prest:1},'Você aceitou o documentário, mas fora do vestiário.']
+],emClube);
+evTe('estadio-interditado','trab','🏟️ Estádio interditado',()=>`Uma vistoria apontou problemas no gramado e nas saídas de emergência. O estádio está interditado por uma semana.`,[
+  ['Treinar e mandar o jogo em outro estádio',{tor:-3,ent:-3,tat:1},'Você mandou o jogo para outra cidade. A torcida reclamou da viagem.'],
+  ['Pedir à diretoria que resolva rápido',()=>{const ok=chance(.5+(P.tec.dir-50)/150);P.tec.dir=cl(P.tec.dir+(ok?3:-3));return ok?'A diretoria resolveu a vistoria a tempo.':'A diretoria demorou, e a imprensa culpou você pelo caos.'}]
+]);
+evTe('garoto-rua','trab','🧒 Um garoto pede teste',()=>`Um garoto de 18 anos, que joga na várzea, esperou você sair do treino e pediu uma chance. Um olheiro disse que ele pode ser diferenciado.`,[
+  ['Dar um teste na base',()=>{const F=fClubeTec(),g=novoJogTec(pick(['ata','pon','mei']),F-rnd(8,14),18,{moral:90});g.pot=cl(F+rnd(4,22),40,94);P.tec.elenco.push(g);return `O garoto ${g.n} impressionou e entrou no grupo.`}],
+  ['Indicar para um clube pequeno',{fel:2,prest:1},'Você fez uma indicação. Ele agradeceu com os olhos cheios de lágrimas.']
+],emClube);
+evTe('lesao-craque','trab','🩹 Lesão no craque',()=>{const p=melhorJog();return `${p.n} saiu de maca no treino. O médico pede cuidado, e o próximo jogo é decisivo.`},[
+  ['Poupar e deixar tratar direito',()=>{const p=melhorJog();p.les=rnd(3,6);P.tec.ves=cl(P.tec.ves+2);return `${p.n} ficará fora por algumas rodadas, mas voltará inteiro.`}],
+  ['Arriscar e escalar com dor',()=>{const p=melhorJog();if(chance(.45)){p.les=rnd(10,18);P.tec.ves=cl(P.tec.ves-6);return [`${p.n} se machucou de vez e ficará meses fora.`,B]}P.tec.ves=cl(P.tec.ves+1);return `${p.n} jogou no sacrifício e deu conta do recado.`}]
+],emClube);
+evTe('proposta-contratar','trab','🤝 Empresário oferece um jogador',()=>`Um empresário bem relacionado oferece um meia de 23 anos, com preço bom e "excelente futuro". Ele jura que é bom negócio para o clube.`,[
+  ['Contratar sem olhar muito',()=>{const F=fClubeTec(),ok=chance(.4),p=novoJogTec('mei',F+(ok?rnd(2,6):-rnd(2,7)),23,{moral:75});P.tec.elenco.push(p);const v=Math.min(P.tec.orc,valorMercado(p.ovr,23));P.tec.orc-=v;return [ok?`${p.n} era bom e logo virou titular.`:`${p.n} chegou bem abaixo do prometido. O dinheiro foi embora.`,ok?G:B]}],
+  ['Pedir os vídeos e os dados antes',{tat:1,prest:1},'Você estudou o caso e preferiu não fechar. A decisão foi respeitada.']
+],emClube);
+evTe('copa-final-pressao','trab','🏆 A pressão de um clássico',()=>`O clássico da semana vale mais do que três pontos. A cidade inteira só fala nisso, e o seu elenco está tenso.`,[
+  ['Levar o grupo para uma concentração mais tranquila',{ves:3,ent:2,mor:2},'O clima melhorou e o grupo chegou mais leve ao jogo.'],
+  ['Subir a cobrança e a pressão',()=>{const ok=chance(.45);P.tec.ves=cl(P.tec.ves+(ok?4:-5));P.tec.elenco.forEach(p=>{p.moral=cl(p.moral+(ok?3:-4))});return ok?'A pressão deixou o grupo afiado.':'A pressão deixou o grupo nervoso.'}],
+  ['Chamar um ex-ídolo para falar com o elenco',{ves:5,tor:3,prest:1},'O ex-ídolo emocionou o vestiário.']
+],emClube);
+// fora do trabalho
+evTe('familia-ausencia','fora','👪 A família sente a sua falta',()=>`Seu cônjuge e seus filhos reclamam: você vive no clube, trabalha nos fins de semana e quase nunca está em casa.`,[
+  ['Tirar uma semana para viajar com a família',{fel:10,sau:3,ent:-2,tat:-1},'A viagem reaproximou todo mundo, e você voltou mais leve.'],
+  ['Prometer compensar depois',{fel:-5,sau:-1},'Você prometeu, mas todos sabem como é a rotina de técnico.'],
+  ['Levar a família para o treino de domingo',{fel:4,ves:1},'Os filhos adoraram o gramado e o elenco achou simpático.']
+]);
+evTe('estresse','fora','😵 O corpo cobra a conta',()=>`Insônia, dor de cabeça e pressão alta. O médico avisou que a rotina de técnico está passando do limite.`,[
+  ['Marcar terapia e tirar uma semana (R$ 3.000)',()=>{if(temSaldo(3000))M(-3000,'Terapia e descanso');S('sau',8);S('fel',5);return 'O descanso fez bem e você aprendeu a respirar.'}],
+  ['Ignorar e seguir trabalhando',{sau:-8,fel:-4,ves:-1},'O corpo reclamou, e o cansaço apareceu nos treinos.']
+]);
+evTe('podcast','fora','🎧 Convite para um podcast',()=>`Um dos podcasts esportivos mais ouvidos do país chamou você para uma entrevista longa sobre a sua visão de jogo.`,[
+  ['Aceitar e falar de tática',{prest:3,fama:2,fel:2},'A conversa foi elogiada e virou matéria em vários sites.',.7,{prest:-2,tor:-2},'Uma frase mal colocada foi cortada e viralizou fora de contexto.'],
+  ['Recusar para focar no trabalho',{tat:1},'Você ficou fora da polêmica e dedicou o tempo aos treinos.']
+]);
+evTe('palestra','fora','🎤 Palestra para uma empresa',()=>`Uma empresa de tecnologia quer pagar para você falar sobre liderança e gestão de grupos num evento corporativo.`,[
+  ['Aceitar o convite',()=>{const v=Math.round(rnd(12000,45000)*(1+P.tec.prest/100));M(v,'Palestra corporativa');S('fel',3);P.tec.prest=cl(P.tec.prest+1);return `Você recebeu ${R$(v)} e o auditório aplaudiu de pé.`}],
+  ['Recusar',{}, 'Você preferiu ficar longe de eventos corporativos.']
+]);
+evTe('pelada','fora','🥅 Pelada com os velhos amigos',()=>`Os antigos companheiros de time marcaram uma pelada de sábado. Dá para rever a turma e lembrar dos velhos tempos.`,[
+  ['Ir e jogar de verdade',()=>{if(chance(.1)){S('sau',-4);return ['Você se machucou numa dividida boba. Tinha avisado que não era mais criança.',B]}S('fel',7);S('sau',2);return 'A pelada terminou em churrasco e boas histórias.'}],
+  ['Ir só para assistir e matar a saudade',{fel:4}, 'Você assistiu do banco e riu muito.']
+]);
+evTe('ex-companheiro','fora','🤝 Um velho amigo pede emprego',()=>`Um antigo companheiro de time, que está desempregado, pede uma chance na sua comissão técnica. Ele não tem muita experiência.`,[
+  ['Contratar para uma função leve',()=>{P.tec.ves=cl(P.tec.ves+2);P.tec.dir=cl(P.tec.dir-2);S('fel',5);return 'Seu amigo agradeceu, mas a diretoria reparou no apadrinhamento.'}],
+  ['Recusar com educação e indicar outro lugar',{fel:-1,prest:1},'Ele ficou chateado, mas entendeu.']
+]);
+evTe('livro','fora','📚 Proposta de um livro',()=>`Uma editora quer lançar a sua biografia, com a história da carreira de jogador e a transição para o banco de reservas.`,[
+  ['Assinar o contrato',()=>{const v=rnd(20000,90000)+P.fut.fama*400;M(Math.round(v),'Adiantamento do livro');futFama(2);P.tec.prest=cl(P.tec.prest+2);S('fel',4);return `O livro rendeu um adiantamento de ${R$(Math.round(v))} e uma noite de autógrafos lotada.`}],
+  ['Recusar por falta de tempo',{}, 'Você preferiu adiar o livro para depois da carreira.']
+]);
+evTe('selfie','fora','📱 Um vídeo viraliza',()=>`Você ajudou um torcedor que estava com o carro quebrado na estrada, e alguém filmou. O vídeo está bombando nas redes.`,[
+  ['Postar um agradecimento simples',{fama:2,tor:4,prest:1,fel:2},'A simpatia rendeu seguidores e elogios.'],
+  ['Pedir para apagar o vídeo',{fel:1},'Você preferiu discrição, e o assunto morreu sozinho.']
+]);
+evTe('investimento','fora','📈 Investimento "garantido"',()=>`Um amigo de infância diz que descobriu um negócio com retorno certo, só precisa de R$ 50.000 seus para entrar.`,[
+  ['Investir',()=>{if(!temSaldo(50000))return 'Você não tinha esse dinheiro.';if(chance(.35)){M(110000,'Retorno do investimento');return ['O negócio deu certo e você recebeu R$ 110.000.',G]}M(-50000,'Investimento que deu errado');S('fel',-4);return ['O negócio era furada e o dinheiro sumiu.',B]}],
+  ['Recusar e agradecer',{fel:0,prest:0},'Você agradeceu e recusou. Não existe retorno certo.']
+]);
+evTe('mentor','fora','☕ Café com um treinador veterano',()=>`Um treinador campeão, que já dirigiu meio país, convidou você para um café e quer trocar ideias sobre o ofício.`,[
+  ['Ir e aprender o que der',{tat:4,prest:1,fel:2},'Você ouviu histórias de décadas de beira de campo e voltou cheio de ideias.'],
+  ['Mandar o auxiliar no seu lugar',{tat:1},'Seu auxiliar foi, anotou tudo e te passou um resumo.']
+]);
+evTe('homenagem','fora','🎖️ Homenagem na cidade natal',()=>`A prefeitura da sua cidade natal quer dar o seu nome a uma quadra e prepara uma cerimônia.`,[
+  ['Ir à cerimônia',{fel:8,fama:1,prest:1},'Foi emocionante ver o seu nome na quadra onde tudo começou.'],
+  ['Mandar um vídeo agradecendo',{fel:2},'Você mandou um vídeo e a família foi no seu lugar.']
+]);
+evTe('redes-criticas','fora','💬 A internet te ataca',()=>`Depois da última derrota, os comentários nas suas redes viraram um mar de críticas. Alguns torcedores até mexem com a sua família.`,[
+  ['Responder o hater',{fel:-3,tor:-2},'A resposta só deu mais assunto ao grupo.',.3,{fel:-6,tor:-5},'A resposta virou print, circulou e piorou tudo.'],
+  ['Desativar as redes por um tempo',{fel:3,sau:2},'O silêncio ajudou a respirar.'],
+  ['Fazer uma live explicando o trabalho',{tor:4,prest:1},'A live acalmou parte da torcida.',.55,{tor:-3},'A live virou palco de mais ofensas.']
+]);
+evTe('parente-doente','fora','🏥 Parente doente',()=>`Um familiar muito próximo foi internado em outra cidade. Você precisa decidir entre ir ao hospital e ficar com o time na véspera de um jogo.`,[
+  ['Viajar e ficar com a família',{fel:4,dir:-3,ves:1,ent:-2},'Você ficou ao lado de quem importa. A diretoria entendeu, mas reclamou.'],
+  ['Ficar e acompanhar por telefone',{fel:-5,sau:-2,tat:1},'Você ficou, mas o coração ficou lá. Foi um fim de semana pesado.']
+]);
+evTe('europa','fora','✈️ Estágio na Europa',()=>`Um clube europeu abriu as portas para você passar duas semanas acompanhando a comissão técnica deles. É uma chance rara de aprendizado.`,[
+  ['Fazer o estágio (R$ 20.000)',()=>{if(!temSaldo(20000))return 'Faltou dinheiro para a viagem.';M(-20000,'Estágio na Europa');P.tec.tat=cl(P.tec.tat+6);P.tec.prest=cl(P.tec.prest+3);P.tec.dir=cl(P.tec.dir-2);S('fel',4);return 'Você voltou com ideias novas e um caderno cheio. A diretoria reclamou da ausência.'}],
+  ['Deixar a viagem para outra hora',{tat:1},'Você preferiu ficar no clube, e acompanhou tudo por vídeos.']
+]);
+function dispararEvTec(ev,cb){
+  const T=P.tec;
+  T.evVisto=T.evVisto||{};T.evVisto[ev.id]=year();
+  dlg(ev.t,typeof ev.x==='function'?ev.x():ev.x,ev.ch.map(c=>{
+    const [lab,ef,txt,prob,efF,txtF]=c;
+    return [lab,()=>{
+      let r='',ok=true;
+      if(typeof ef==='function'){const o=ef();r=Array.isArray(o)?o[0]:o;if(Array.isArray(o))ok=o[1]!==B}
+      else{ok=prob==null||chance(prob);efTec(ok?ef:(efF||{}));r=ok?txt:(txtF||txt)}
+      if(cb)cb();
+      return r?[r,ok?G:B]:'';
+    }];
+  }));
+}
+function sortearEvTec(tipo){
+  const T=P.tec;T.evVisto=T.evVisto||{};
+  const L=EV_TEC.filter(e=>e.tipo===tipo&&e.ok()&&!(T.evVisto[e.id]>=year()-3));
+  return L.length?pick(L):null;
+}
+function eventosAnoTec(){
+  const a=sortearEvTec('trab'),b=sortearEvTec('fora');
+  if(a)dispararEvTec(a);
+  if(b)dispararEvTec(b);
+}
+function eventoTrabalhoTec(){if(chance(.2)){const e=sortearEvTec('trab');if(e)dispararEvTec(e)}}
+
+// ---------- seleção brasileira ----------
+const SELECOES_TEC=[['Argentina',90],['França',91],['Espanha',90],['Inglaterra',89],['Alemanha',87],['Portugal',88],['Holanda',86],['Itália',85],['Bélgica',84],['Croácia',83],['Uruguai',82],['Colômbia',80],['Marrocos',80],['Suíça',78],['Japão',78],['Equador',76],['Senegal',77],['México',77],['Estados Unidos',77],['Coreia do Sul',76]];
+const SUL_SEL=['Argentina','Uruguai','Colômbia','Equador','Paraguai','Chile','Peru','Venezuela','Bolívia'];
+const anoCopaMundo=y=>y>=2026&&(y-2026)%4===0;
+function podeSelecao(){const T=P.tec;return T.lic>=3&&T.prest>=80&&T.titulos>=2&&!T.sel}
+function assumirSelecao(){
+  const T=P.tec,sal=Math.round(280000*(1+T.prest/200)/1000)*1000;
+  const antes=T.clube?CLUBES[T.clube].n:'';
+  if(T.clube)sairEmprego('Convite da seleção');
+  T.clube=null;T.sel=true;T.temp=null;
+  assumirCargo({n:'Técnico da Seleção Brasileira',sal,fut:1,conc:1,tec:1,trilha:'esporte',nivel:4});
+  let fim=year();while(!anoCopaMundo(fim)||fim<year()+1)fim++;
+  T.contrato={fim,sal,ini:year()};T.elenco=gerarElencoTec(85);T.orc=0;T.form='4-3-3';T.estilo='equilibrado';T.dir=65;T.tor=70;T.ves=65;T.ent=45;
+  iniciarTemporadaSel();
+  registrarTec('Seleção',`Técnico da Seleção Brasileira · ${R$(sal)}/mês até ${fim}`);
+  log(`Você é o novo técnico da Seleção Brasileira${antes?', deixando o '+antes:''}! O contrato vai até a Copa de ${fim}.`,G);
+  S('fel',12);futFama(8);
+}
+function iniciarTemporadaSel(){
+  const T=P.tec,wc=anoCopaMundo(year()),M=[{t:'sel',fase:'Eliminatórias'},{t:'sel',fase:'Eliminatórias'},{t:'sel',fase:'Amistoso'}];
+  if(wc)for(const f of ['Fase de grupos','Oitavas de final','Quartas de final','Semifinal','Final'])M.push({t:'sel',fase:f,copa:true});
+  T.temp={ano:year(),sel:true,idx:0,marcos:M,res:[],titulos:[],copaM:wc?{vivo:true,res:''}:null,v:0,e:0,d:0,meta:{pos:0,t:wc?'Brigar pelo título da Copa do Mundo':'Vencer as Eliminatórias'}};
+  T.estiloAdv={};
+}
+function proxMarcoSel(){
+  const tp=P.tec.temp;
+  while(tp&&tp.idx<tp.marcos.length){const m=tp.marcos[tp.idx];if(m.copa&&!tp.copaM.vivo){tp.idx++;continue}return m}
+  return null;
+}
+function selMarco(m,modo,done){
+  const T=P.tec,tp=T.temp,F=forcaTecAuto();
+  const fecha=(t)=>{tp.res.push(t);tp.idx++;done(t);return t};
+  if(!m.copa){
+    const n=m.fase==='Amistoso'?pick(SELECOES_TEC.map(x=>x[0])):pick(SUL_SEL),f=(SELECOES_TEC.find(x=>x[0]===n)||[n,rnd(66,76)])[1];
+    const adv={n,f:f+rnd(-1,2)},casa=chance(.5);
+    if(modo==='auto'){
+      const r=casa?resultadoAuto(F,adv.f):(()=>{const x=resultadoAuto(adv.f,F);return {gm:x.ga,ga:x.gm}})();regJogoTec(r.gm,r.ga);
+      T.dir=cl(T.dir+(r.gm>r.ga?3:r.gm<r.ga?-5:-1));
+      return fecha(`${m.fase}: ${casa?'Brasil':n} ${casa?r.gm:r.ga} x ${casa?r.ga:r.gm} ${casa?n:'Brasil'}.`);
+    }
+    return jogarPartidaTec({titulo:`Seleção · ${m.fase} contra ${n}`,adv,casa,mata:false,peso:1,local:`${m.fase} da Seleção Brasileira, ${casa?'no Brasil':'fora de casa'}. `,fim:r=>{
+      regJogoTec(r.gm,r.ga);T.dir=cl(T.dir+(r.gm>r.ga?4:r.gm<r.ga?-6:-1));T.tor=cl(T.tor+(r.gm>r.ga?3:r.gm<r.ga?-4:0));
+      return fecha(`${m.fase}: Brasil ${r.gm} x ${r.ga} ${n}.`);
+    }});
+  }
+  if(m.fase==='Fase de grupos'){
+    let pts=0,tx=[];
+    for(let i=0;i<3;i++){const o=SELECOES_TEC[rnd(2,16)],r=resultadoAuto(F-1,o[1]-(i===0?6:0));regJogoTec(r.gm,r.ga);pts+=r.gm>r.ga?3:r.gm===r.ga?1:0;tx.push(`Brasil ${r.gm} x ${r.ga} ${o[0]}`)}
+    const ok=pts>=4;
+    if(!ok){tp.copaM.vivo=false;tp.copaM.res='Eliminado na fase de grupos da Copa do Mundo';T.dir=cl(T.dir-35)}
+    const t=`Copa do Mundo, fase de grupos: ${tx.join(' · ')}. ${ok?'Brasil avança.':'Brasil é eliminado!'}`;
+    tp.idx++;tp.res.push(t);
+    if(modo==='auto')return done(t);
+    return dlg('🌍 Copa do Mundo · fase de grupos',t,[['Continuar',()=>{done(t);return ''}]]);
+  }
+  const f2=['Quartas de final','Semifinal','Final'].includes(m.fase),o=SELECOES_TEC[rnd(m.fase==='Final'?0:1,m.fase==='Oitavas de final'?14:8)],adv={n:o[0],f:o[1]};
+  dueloTec({titulo:`Copa do Mundo · ${m.fase} contra ${o[0]}`,adv,legs:1,neutro:true,jogavel:f2&&modo==='dirigir',peso:m.fase==='Final'?3:2,local:`Copa do Mundo, ${m.fase.toLowerCase()}, contra a seleção de ${o[0]}. `},r=>{
+    const p=`${r.aM} x ${r.aA}${r.pen?` (pênaltis ${r.pen.eu} x ${r.pen.adv})`:''}`;let t;
+    if(r.vence){
+      if(m.fase==='Final'){tp.copaM.vivo=false;tp.copaM.res='Campeão da Copa do Mundo';tp.mundial=true;T.dir=cl(T.dir+40);premiarTitulo('Copa do Mundo',rnd(10,16),40);t=`🏆 O Brasil é campeão do mundo! ${p} sobre ${o[0]}.`}
+      else t=`Copa do Mundo: Brasil passa pela seleção de ${o[0]} (${p}) nas ${m.fase.toLowerCase()}.`;
+    }else{tp.copaM.vivo=false;tp.copaM.res=m.fase==='Final'?'Vice-campeão da Copa do Mundo':'Eliminado na Copa do Mundo · '+m.fase.toLowerCase();T.dir=cl(T.dir-(m.fase==='Final'?-20:m.fase==='Semifinal'?-8:m.fase==='Quartas de final'?10:20));t=`Copa do Mundo: eliminado por ${o[0]} (${p}) nas ${m.fase.toLowerCase()}.`}
+    return fecha(t);
+  });
+}
+function anoSelecao(){
+  const T=P.tec;
+  seq([
+    p=>{rodarMarcosAutoSel();p()},
+    p=>{
+      const tp=T.temp,r=[...tp.res];const copa=tp.copaM?.res;
+      registrarTec('Seleção',copa||`Ano na Seleção · ${tp.res.length} compromissos`);
+      dlg('🇧🇷 Ano na Seleção Brasileira',[copa?copa+'.':'Ano sem Copa do Mundo: Eliminatórias e amistosos.',...r.slice(-4)].join('\n\n'),[['Continuar',()=>{p();return ''}]]);
+    },
+    p=>{
+      if(T.dir<=12||(T.contrato.fim<=year()-1&&T.dir<45)){
+        sairEmprego('Saída da seleção');T.sel=false;T.elenco=[];T.temp=null;T.contrato=null;T.prest=cl(T.prest-8);T.clube=null;
+        dlg('🪓 A CBF encerra o ciclo','A CBF decidiu trocar o comando da Seleção. Você sai com a carreira marcada pelo cargo.',[['Seguir em frente',()=>{ofertasTec(p,false,false);return ''}]]);return;
+      }
+      if(T.contrato.fim<=year()-1){let fim=year()+1;while(!anoCopaMundo(fim))fim++;T.contrato.fim=fim;log('A CBF renovou o seu contrato até a próxima Copa.',G)}
+      p();
+    },
+    p=>{if(T.sel){evoluirElencoTec();eventosAnoTec();iniciarTemporadaSel()}p()}
+  ]);
+}
+function rodarMarcosAutoSel(){let g=0;while(g++<20){const m=proxMarcoSel();if(!m)break;executarMarcoTec(m,'auto',()=>{})}}
+
+// ---------- ações e tela do treinador ----------
+const PTS_TEC=8;
+function pontoTec(){const T=P.tec;return T.pts<PTS_TEC}
+function gastaTec(n=1){P.tec.pts+=n}
+function actTec(fn){
+  if(!P?.vivo||open||P.episodio)return;
+  const r=fn();
+  if(r){const [t,c]=Array.isArray(r)?r:[r];log(t,c);mostrarResultado(t,c)}
+  render();save();
+}
+function marcoAtual(){const T=P.tec;return T.sel?proxMarcoSel():proxMarco()}
+function renderTec(){
+  const T=P.tec;
+  if(!T?.ativo)return `<p class="relmuted">${P.fut?.nivel==='aposentado'?'Você ainda não começou a carreira de treinador.':'A carreira de treinador fica disponível depois que você se aposenta como jogador'+(P.g==='F'?'a':'')+'.'}</p>`+(P.fut?.nivel==='aposentado'?uiBtn('tec:comecar','Virar treinador'+(P.g==='F'?'a':''),'Tira a licença e recebe propostas de clubes',P.com?.ativo?'Encerre antes a carreira de comentarista':''):'');
+  let h='';
+  const c=T.clube?CLUBES[T.clube]:null,lic='Licença '+LICENCAS[T.lic];
+  const titulo=T.sel?'Técnico da Seleção Brasileira':c?`Técnico do ${c.n}`:'Treinador sem clube';
+  const sub=T.sel?`${lic} · contrato até ${T.contrato.fim}`:c?`Série ${serieDe(c.id)} · ${lic} · contrato até ${T.contrato.fim}`:`${lic} · aguardando proposta`;
+  h+=`<div class="pol-hero" style="--pc:#1d4ed8"><div class="pol-ico">🧢</div><div><b>${esc(titulo)}</b><small>${esc(sub)}</small></div></div>`;
+  h+=`<div class="pol-meters">${uiBarra('Prestígio',T.prest,'linear-gradient(90deg,#f59e0b,#ea580c)','⭐')}${uiBarra('Conhecimento tático',T.tat,'linear-gradient(90deg,#0ea5e9,#6366f1)','🧠')}`;
+  if(T.clube||T.sel)h+=`${uiBarra(T.sel?'Confiança da CBF':'Confiança da diretoria',T.dir,'linear-gradient(90deg,#22c55e,#15803d)','🤝')}${uiBarra('Apoio da torcida',T.tor,'linear-gradient(90deg,#f43f5e,#be123c)','📣')}${uiBarra('Vestiário',T.ves,'linear-gradient(90deg,#a78bfa,#6d28d9)','🧴')}${uiBarra('Entrosamento',T.ent,'linear-gradient(90deg,#38bdf8,#0369a1)','🔗')}`;
+  h+='</div>';
+  if(!T.clube&&!T.sel){
+    h+='<p class="relmuted">Você está sem clube. Todo ano chegam propostas, e você pode procurar agora.</p>';
+    h+=uiBtn('tec:propostas','Ouvir propostas','Clubes interessados no seu trabalho','');
+    h+=uiBtn('tec:curso','Fazer o curso de licença',cursoTxt(),cursoBloqueio());
+    h+=uiBtn('tec:aposentar','Encerrar a carreira de treinador','Você deixa o banco para sempre','');
+    if(T.hist?.length)h+='<h5>📜 Histórico</h5>'+uiFatos(T.hist.slice(-10).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
+    return h;
+  }
+  const tp=T.temp,F=forcaTecAuto(),xi=melhorXI(T.form,T.elenco);
+  const rows=[['Salário',R$(T.contrato.sal)+'/mês'],T.sel?null:['Verba para contratações',R$(T.orc)],['Time titular (nível)',String(Math.round(forcaXI(xi,T.form)))],['Formação · estilo',`${T.form} · ${ESTILOS_TEC[T.estilo].n}`],['Carreira',`${T.jogos} jogos · ${T.v}V ${T.e}E ${T.d}D${T.jogos?` · ${Math.round((T.v*3+T.e)/(T.jogos*3)*100)}%`:''}`],['Títulos',String(T.titulos)]].filter(Boolean);
+  if(!T.sel&&tp){const L=tp.L;rows.splice(2,0,['Campeonato',`${posicaoNaLiga(L)}º lugar · ${L.pts[L.eu]} pontos em ${L.j[L.eu]} jogos`],['Meta da diretoria',tp.meta.t]);if(tp.copa.res)rows.push(['Copa do Brasil',tp.copa.res]);else if(tp.copa.vivo)rows.push(['Copa do Brasil','Ainda na disputa']);if(tp.cont)rows.push([tp.cont.comp==='sula'||tp.vaga?.comp==='sula'?'Sul-Americana':'Libertadores',tp.cont.res||'Ainda na disputa'])}
+  if(T.sel&&tp&&tp.copaM)rows.push(['Copa do Mundo',tp.copaM.res||'Ainda na disputa']);
+  h+=uiFatos(rows);
+  if(T.vaga&&T.vaga.ano===year()+1)h+=`<p class="relmuted">Vaga garantida na ${T.vaga.comp==='lib'?'Libertadores':'Sul-Americana'} ${T.vaga.ano}.</p>`;
+  // temporada
+  const mm=marcoAtual();
+  h+='<h5>📅 Temporada</h5>';
+  if(mm){const nm=nomeMarco2(mm);h+=uiBtn('tec:marco','Dirigir: '+nm.t,nm.s,'')+uiBtn('tec:auto','Deixar o auxiliar comandar este compromisso','Simula sem você na beira do campo (rende um pouco menos)','')+uiBtn('tec:fim','Simular o restante da temporada','Passa por todos os compromissos até o fim do ano','')}
+  else h+='<p class="relmuted">Todos os compromissos do ano foram cumpridos. Avance o ano para fechar a temporada.</p>';
+  if(!T.sel)h+=uiBtn('tec:tabela','Ver a classificação','Tabela completa do campeonato','');
+  // tática
+  h+='<h5>📋 Tática e elenco</h5>';
+  h+=uiBtn('tec:tatica','Formação e estilo de jogo',`${T.form} · ${ESTILOS_TEC[T.estilo].n}`,'');
+  h+=uiBtn('tec:time','Ver o time titular',`${xi.slice(0,3).map(p=>p.n.split(' ')[0]).join(', ')}…`,'');
+  h+=`<details class="det"><summary>Elenco completo (${T.elenco.length} jogadores)</summary>${uiFatos([...T.elenco].sort((a,b)=>b.ovr-a.ovr).map(p=>[`${p.n} · ${nomePos(p.pos)} · ${p.idade} anos`,`nível ${p.ovr}${p.les?' · lesionado':''} · ${p.per}`]))}</details>`;
+  // mercado
+  if(!T.sel){
+    h+='<h5>💼 Mercado</h5>';
+    h+=uiBtn('tec:contratar','Contratar reforço','Veja jogadores do mercado e negocie',T.orc<=0?'Sem verba':T.elenco.length>=30?'Elenco cheio':pontoTec()?'':'Sem agenda neste ano');
+    h+=uiBtn('tec:vender','Vender jogador','Receba propostas de outros clubes',pontoTec()?'':'Sem agenda neste ano');
+    h+=uiBtn('tec:dispensar','Dispensar jogador','Rescinde o contrato e libera espaço',T.elenco.length<=20?'Elenco enxuto demais':'');
+    h+=uiBtn('tec:base','Garimpar jovens da base','Promova uma promessa para o elenco',pontoTec()?'':'Sem agenda neste ano');
+  }
+  // dia a dia
+  h+=`<h5>🏋️ Trabalho do dia a dia</h5><p class="relmuted">Agenda do ano: ${T.pts}/${PTS_TEC} atividades.</p>`;
+  const pt=pontoTec()?'':'Sem agenda neste ano';
+  h+=uiBtn('tec:tatico','Treino tático','Sobe o conhecimento tático e o entrosamento',pt);
+  h+=uiBtn('tec:fisico','Treino físico','Reduz as lesões e dá fôlego ao elenco',pt);
+  h+=uiBtn('tec:folga','Dar folga ao elenco','O moral sobe, o entrosamento cai um pouco',pt);
+  h+=uiBtn('tec:conversa','Conversar com um jogador','Cada personalidade reage de um jeito',pt);
+  h+=uiBtn('tec:coletiva','Dar uma entrevista coletiva','Mexe com a torcida, a diretoria e o prestígio',pt);
+  h+=uiBtn('tec:video','Estudar vídeos do próximo adversário','Dá vantagem no próximo jogo',pt||(T.estudo?'Já estudou o próximo adversário':''));
+  h+=uiBtn('tec:diretoria','Reunião com a diretoria','Pedir verba, apoio ou renovação',pt);
+  h+=uiBtn('tec:staff','Comissão técnica','Contrate auxiliar, preparador, analista, médicos e psicólogo','');
+  h+=uiBtn('tec:curso','Fazer o curso de licença',cursoTxt(),cursoBloqueio());
+  h+='<h5>🧭 Carreira</h5>';
+  h+=uiBtn('tec:propostas','Ouvir propostas de outros clubes','Veja quem quer o seu trabalho','');
+  h+=uiBtn('tec:demissao','Pedir demissão','Deixa o cargo e sai sem rescisão','');
+  h+=uiBtn('tec:aposentar','Encerrar a carreira de treinador','Você deixa o banco para sempre','');
+  if(T.ult)h+='<h5>🏟️ Última temporada</h5>'+uiFatos([['Ano',String(T.ult.ano)],['Clube',T.ult.clube],['Posição',`${T.ult.pos}º na Série ${T.ult.serie} (${T.ult.pts} pontos)`],['Campanha',`${T.ult.v}V ${T.ult.e}E ${T.ult.d}D`],['Meta',T.ult.meta+(T.ult.ok?' · cumprida':' · não cumprida')],...(T.ult.copa?[['Copa do Brasil',T.ult.copa]]:[]),...(T.ult.cont?[['Continental',T.ult.cont]]:[]),...(T.ult.titulos.length?[['Títulos',T.ult.titulos.join(', ')]]:[])]);
+  if(T.hist?.length)h+='<h5>📜 Histórico</h5>'+uiFatos(T.hist.slice(-10).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
+  return h;
+}
+function nomeMarco2(m){return m.t==='sel'?{t:m.copa?`Copa do Mundo · ${m.fase.toLowerCase()}`:`Seleção · ${m.fase.toLowerCase()}`,s:m.copa?'Mata-mata em jogo único, com a Copa em jogo':'Jogo oficial da Seleção Brasileira'}:nomeMarco(m)}
+const cursoTxt=()=>{const T=P.tec;return T.lic>=3?'Você já tem a licença Pro':`Licença ${LICENCAS[T.lic+1]} · ${R$(CURSO_LIC[T.lic+1][0])}`};
+function cursoBloqueio(){
+  const T=P.tec;if(T.lic>=3)return 'Você já tem a licença máxima';
+  if(T.cursoAno)return 'Um curso por ano';
+  if(!temSaldo(CURSO_LIC[T.lic+1][0]))return 'Sem dinheiro';
+  if(T.lic===1&&(T.anos<1||T.prest<20))return 'Precisa de uma temporada e 20 de prestígio';
+  if(T.lic===2&&(T.anos<4||T.prest<45))return 'Precisa de 4 temporadas e 45 de prestígio';
+  return '';
+}
+function bloqueioTecAg(){return pontoTec()?'':'Sem agenda neste ano'}
+function executarTec(k){
+  const a=k.split(':')[1],T=P.tec;
+  if(!P.vivo||estaPreso())return false;
+  if(a==='comecar'){if(P.fut?.nivel!=='aposentado'||T?.ativo||P.com?.ativo)return false;virarTreinador();return true}
+  if(!T?.ativo)return false;
+  const emprego=!!(T.clube||T.sel);
+  const so=['marco','auto','fim','tabela','tatica','time','contratar','vender','dispensar','base','tatico','fisico','folga','conversa','coletiva','video','diretoria','staff'];
+  if(so.includes(a)&&!emprego)return false;
+  switch(a){
+    case'marco':{const m=marcoAtual();if(!m)return false;executarMarcoTec(m,'dirigir',()=>{render();save()});return true}
+    case'auto':{const m=marcoAtual();if(!m)return false;actTec(()=>{let t='';executarMarcoTec(m,'auto',x=>{t=x});return t?[t,G]:''});return true}
+    case'fim':{if(!marcoAtual())return false;actTec(()=>{T.sel?rodarMarcosAutoSel():rodarMarcosAuto();if(!T.sel){const L=T.temp.L;while(rodadasRestantes(L)>0)simAutoLiga(L.rodada+1)}return ['Você deixou o auxiliar tocar o resto da temporada. Os resultados estão no resumo de fim de ano.','']});return true}
+    case'tabela':{if(T.sel)return false;const L=T.temp.L,ord=classificar(L);ask('📊 Classificação · Série '+T.temp.serie,ord.map((i,n)=>`${n+1}º ${i===L.eu?'👉 ':''}${CLUBES[L.ids[i]]?.n||L.ids[i]} · ${L.pts[i]} pts · ${L.j[i]} j · saldo ${L.gp[i]-L.gc[i]}`).join('\n'),[['Fechar',()=>'']]);return true}
+    case'tatica':{menuTaticaTec();return true}
+    case'time':{const xi=melhorXI(T.form,T.elenco),r=xi.map((p,i)=>`${nomePos(FORMACOES[T.form].s[i])}: ${p.n} (${p.ovr}${p.pos!==FORMACOES[T.form].s[i]?', improvisado':''})`);ask('🧢 Time titular · '+T.form,r.join('\n')+`\n\nReservas lesionados: ${T.elenco.filter(p=>p.les>0).map(p=>p.n).join(', ')||'nenhum'}.`,[['Fechar',()=>'']]);return true}
+    case'contratar':if(T.orc<=0||T.elenco.length>=30||!pontoTec())return false;abrirMercado();return true;
+    case'vender':if(!pontoTec())return false;abrirVenda();return true;
+    case'dispensar':if(T.elenco.length<=20)return false;abrirDispensa();return true;
+    case'base':if(!pontoTec())return false;abrirBase();return true;
+    case'tatico':if(!pontoTec())return false;actTec(()=>{gastaTec();const g=Math.round(rnd(1,3)*(temStaff('aux')?1.5:1));T.tat=cl(T.tat+g);T.ent=cl(T.ent+5);if(chance(.15)){const p=pick(T.elenco);p.les=Math.max(1,Math.round(rnd(1,3)*(temStaff('med')?.6:1)));return [`O treino tático rendeu (+${g} em tática), mas ${p.n} se machucou.`,'']}return [`Um treino tático caprichado: +${g} em conhecimento tático e mais entrosamento.`,G]});return true;
+    case'fisico':if(!pontoTec())return false;actTec(()=>{gastaTec();T.elenco.forEach(p=>{p.moral=cl(p.moral+1);if(p.les>0)p.les=Math.max(0,p.les-1)});T.ent=cl(T.ent+2);T.pf=(T.pf||0)+1;if(chance(.12)){const p=pick(T.elenco);p.les=Math.max(1,rnd(1,2));return [`O treino físico foi puxado, e ${p.n} sentiu a coxa.`,'']}return ['O preparador puxou o ritmo e o elenco ficou mais forte. Os lesionados também se recuperaram mais rápido.',G]});return true;
+    case'folga':if(!pontoTec())return false;actTec(()=>{gastaTec();T.elenco.forEach(p=>{p.moral=cl(p.moral+6)});T.ves=cl(T.ves+3);T.ent=cl(T.ent-2);if(chance(.12)){T.ves=cl(T.ves-4);return ['A folga foi boa, mas alguns jogadores voltaram atrasados e a imprensa percebeu.','']}return ['A folga fez bem ao grupo e o moral subiu.',G]});return true;
+    case'conversa':if(!pontoTec())return false;abrirConversa();return true;
+    case'coletiva':if(!pontoTec())return false;abrirColetiva();return true;
+    case'video':if(!pontoTec()||T.estudo)return false;actTec(()=>{gastaTec();T.estudo=1;T.tat=cl(T.tat+1);return ['Você passou a noite analisando vídeos do próximo adversário e preparou um plano para o jogo.',G]});return true;
+    case'diretoria':if(!pontoTec())return false;abrirDiretoria();return true;
+    case'staff':abrirStaff();return true;
+    case'curso':{const b=cursoBloqueio();if(b)return false;actTec(()=>{const [v,p]=CURSO_LIC[T.lic+1];M(-v,'Curso de licença de treinador');T.lic++;T.cursoAno=1;T.tat=cl(T.tat+p);T.prest=cl(T.prest+3);registrarTec('Licença',LICENCAS[T.lic]);return [`Você concluiu o curso e agora tem a licença ${LICENCAS[T.lic]} da CBF.`,G]});return true}
+    case'propostas':abrirPropostas();return true;
+    case'demissao':if(!emprego)return false;ask('Pedir demissão',`Se você sair agora, perde o contrato e o clube não paga rescisão. Tem certeza?`,[['Pedir demissão',()=>{const n=T.sel?'a Seleção':CLUBES[T.clube].n;sairEmprego('Pedido de demissão');registrarTec('Saída',n+' · pediu demissão');T.clube=null;T.sel=false;T.contrato=null;T.elenco=[];T.temp=null;T.prest=cl(T.prest-3);return ['Você deixou o cargo. O mercado vai saber que você abriu mão do contrato.','']}],['Ficar',()=>'']]);return true;
+    case'aposentar':ask('Encerrar a carreira',`Você tem ${T.titulos} título(s), ${T.jogos} jogos e ${T.anos} temporada(s) como treinador${P.g==='F'?'a':''}. Quer mesmo pendurar a prancheta?`,[['Encerrar a carreira',()=>{if(P.job?.tec)sairEmprego('Aposentadoria do treinador');T.ativo=false;T.clube=null;T.sel=false;T.temp=null;P.fut.posCarreira='livre';registrarTec('Aposentadoria','Treinador');S('fel',6);return ['Você pendurou a prancheta e passou a aproveitar a vida.',G]}],['Continuar no banco',()=>'']]);return true;
+  }
+  return false;
+}
+
+// ---------- mercado, elenco, conversa, coletiva, diretoria, comissão ----------
+function menuTaticaTec(){
+  const T=P.tec;
+  ask('📋 Tática do time',`Formação: ${T.form} · ${FORMACOES[T.form].t}.\nEstilo: ${ESTILOS_TEC[T.estilo].n} · ${ESTILOS_TEC[T.estilo].t}.\n\nVale para os jogos que o auxiliar comanda e é o ponto de partida quando você dirige uma partida. Mudar muito atrapalha o entrosamento.`,[
+    ['Mudar a formação',()=>{dlg('📋 Formação',`Atual: ${T.form}.`,[...Object.entries(FORMACOES).map(([k,f])=>[`${k} · ${f.t}`,()=>{if(k!==T.form){T.form=k;T.ent=cl(T.ent-3)}return [`Você passou a usar o ${k}.`,'']},()=>k===T.form]),['Voltar',()=>'']]);return ''}],
+    ['Mudar o estilo',()=>{dlg('🎯 Estilo',`Atual: ${ESTILOS_TEC[T.estilo].n}.`,[...Object.entries(ESTILOS_TEC).map(([k,e])=>[`${e.n} · ${e.t}`,()=>{if(k!==T.estilo){T.estilo=k;T.ent=cl(T.ent-2)}return [`O time passa a jogar no estilo ${e.n.toLowerCase()}.`,'']},()=>k===T.estilo]),['Voltar',()=>'']]);return ''}],
+    ['Voltar',()=>'']
+  ]);
+}
+function candidatosMercado(){
+  const T=P.tec,F=forcaTecAuto(),n={},xi=melhorXI(T.form,T.elenco);
+  const fracas=xi.map(p=>p.pos).filter((_,i)=>xi[i].ovr<F-1);
+  const pos=['gol','zag','zag','lat','lat','vol','vol','mei','mei','pon','pon','ata','ata','ata',...fracas,...fracas];
+  return [...Array(7)].map(()=>{
+    const ps=pick(pos),ovr=Math.round(F+rnd(-7,9)),idade=rnd(19,34);
+    return {pos:ps,ovr:cl(ovr,30,92),idade,n:randName('M',P.reg),preco:Math.max(50000,Math.round(valorMercado(cl(ovr,30,92),idade)*rnd(80,125)/100/10000)*10000)};
+  });
+}
+function abrirMercado(){
+  const T=P.tec,L=candidatosMercado();
+  dlg(`💼 Mercado da bola · verba ${R$(T.orc)}`,'Estes jogadores estão disponíveis. Quem custa mais do que a sua verba aparece bloqueado.',[
+    ...L.map(c=>[`${c.n} · ${nomePos(c.pos)} · ${c.idade} anos · nível ${c.ovr} · ${R$(c.preco)}`,()=>{negociarCompra(c);return ''},()=>c.preco>T.orc]),
+    ['Voltar',()=>'']
+  ]);
+}
+function negociarCompra(c){
+  const T=P.tec;
+  const fecha=preco=>{T.orc-=preco;const p=novoJogTec(c.pos,c.ovr,c.idade,{n:c.n,moral:80});T.elenco.push(p);T.ent=cl(T.ent-3);gastaTec();T.tor=cl(T.tor+(c.ovr>=forcaTecAuto()+4?3:0));registrarTec('Contratação',`${c.n} · ${R$(preco)}`);return [`${c.n} chegou por ${R$(preco)} e se apresentou ao grupo.`,G]};
+  dlg(`🤝 Negociar ${c.n}`,`${nomePos(c.pos)} de ${c.idade} anos, nível ${c.ovr}. O clube pede ${R$(c.preco)}. Sua verba: ${R$(T.orc)}.`,[
+    [`Pagar o preço pedido (${R$(c.preco)})`,()=>fecha(c.preco),()=>c.preco>T.orc],
+    [`Tentar um desconto de 25% (${R$(Math.round(c.preco*.75))})`,()=>{if(chance(.5+(T.prest-40)/200)){return fecha(Math.round(c.preco*.75))}gastaTec();return ['O clube vendedor se ofendeu e levou o jogador para outro lado.',B]}],
+    ['Desistir',()=>'']
+  ]);
+}
+function abrirVenda(){
+  const T=P.tec,L=[...T.elenco].sort((a,b)=>valorMercado(b.ovr,b.idade)-valorMercado(a.ovr,a.idade)).slice(0,14);
+  dlg('💰 Vender jogador','Qual jogador você aceita negociar?',[
+    ...L.map(p=>[`${p.n} · ${nomePos(p.pos)} · ${p.idade} anos · nível ${p.ovr} · vale ${R$(valorMercado(p.ovr,p.idade))}`,()=>{ofertaVenda(p);return ''}]),
+    ['Voltar',()=>'']
+  ]);
+}
+function ofertaVenda(p){
+  const T=P.tec,val=valorMercado(p.ovr,p.idade),of=Math.round(val*rnd(80,130)/100/10000)*10000||10000;
+  const comprador=pick(Object.values(CLUBES).filter(c=>c.id!==T.clube)).n;
+  const vende=v=>{T.elenco=T.elenco.filter(x=>x!==p);T.orc+=v;gastaTec();const top=[...T.elenco].sort((a,b)=>b.ovr-a.ovr).slice(0,3).some(x=>x.ovr<p.ovr);if(top){T.tor=cl(T.tor-5);T.ves=cl(T.ves-2)}registrarTec('Venda',`${p.n} · ${R$(v)}`);return [`${p.n} foi vendido ao ${comprador} por ${R$(v)}.`,G]};
+  dlg(`💰 Proposta por ${p.n}`,`${comprador} oferece ${R$(of)} por ${p.n} (nível ${p.ovr}, ${p.idade} anos). O valor de mercado é ${R$(val)}.`,[
+    [`Aceitar ${R$(of)}`,()=>vende(of)],
+    ['Pedir 20% a mais',()=>{if(chance(.5)){return vende(Math.round(of*1.2))}gastaTec();return ['O clube desistiu da compra depois do pedido.',B]}],
+    ['Recusar',()=>'']
+  ]);
+}
+function abrirDispensa(){
+  const T=P.tec,L=[...T.elenco].sort((a,b)=>a.ovr-b.ovr||b.idade-a.idade).slice(0,12);
+  dlg('✂️ Dispensar jogador','A rescisão custa seis meses de salário e sai da sua verba.',[
+    ...L.map(p=>{const c=p.sal*6;return [`${p.n} · ${nomePos(p.pos)} · ${p.idade} anos · nível ${p.ovr} · rescisão ${R$(c)}`,()=>{T.elenco=T.elenco.filter(x=>x!==p);T.orc=Math.max(0,T.orc-c);T.ves=cl(T.ves-1);registrarTec('Dispensa',p.n);return [`${p.n} foi dispensado.`,'']},()=>T.elenco.filter(x=>x.pos===p.pos).length<=({gol:2,zag:3,lat:2,vol:2,mei:2,pon:2,ata:2})[p.pos]]})
+    ,['Voltar',()=>'']
+  ]);
+}
+function abrirBase(){
+  const T=P.tec,F=forcaTecAuto(),L=[...Array(3)].map(()=>({pos:pick(['gol','zag','lat','vol','mei','pon','ata']),idade:rnd(17,19),ovr:Math.round(F-rnd(8,16)),pot:Math.round(cl(F+rnd(0,18),40,93)),n:randName('M',P.reg)}));
+  dlg('🌱 Garimpando a base','Os olheiros trouxeram três promessas. Escolha quem sobe para o grupo profissional.',[
+    ...L.map(c=>[`${c.n} · ${nomePos(c.pos)} · ${c.idade} anos · nível ${c.ovr} · potencial ${c.pot>=F+10?'altíssimo':c.pot>=F+4?'alto':'médio'}`,()=>{const p=novoJogTec(c.pos,c.ovr,c.idade,{n:c.n,moral:85});p.pot=c.pot;T.elenco.push(p);gastaTec();T.tor=cl(T.tor+2);registrarTec('Base',c.n);return [`${c.n} subiu para o time profissional.`,G]}]),
+    ['Nenhum deles me convenceu',()=>'']
+  ]);
+}
+const REACAO={
+  Profissional:{elogio:[3,0,'agradeceu e prometeu manter o ritmo'],cobrar:[2,1,'aceitou a cobrança numa boa'],minutos:[1,0,'entendeu que precisa merecer'],conselho:[4,1,'anotou cada palavra'],ajuda:[3,2,'topou ajudar o grupo']},
+  Vaidoso:{elogio:[7,-1,'amou o elogio e ficou radiante'],cobrar:[-6,-2,'se achou injustiçado'],minutos:[5,-1,'ficou animado e vai cobrar o prometido'],conselho:[-1,0,'ouviu com cara de quem já sabe tudo'],ajuda:[-2,0,'disse que já faz demais']},
+  Esquentado:{elogio:[3,0,'sorriu aliviado'],cobrar:[-9,-3,'bateu a porta e saiu irritado'],minutos:[3,0,'se acalmou'],conselho:[4,1,'respirou fundo e agradeceu'],ajuda:[2,1,'topou']},
+  Líder:{elogio:[3,2,'seguiu liderando o grupo'],cobrar:[1,1,'entendeu o recado'],minutos:[2,0,'respeitou a decisão'],conselho:[3,2,'virou seu braço direito'],ajuda:[4,4,'assumiu a liderança do vestiário']},
+  Tímido:{elogio:[6,0,'ficou emocionado e ganhou confiança'],cobrar:[-5,-1,'ficou ainda mais calado'],minutos:[4,0,'ficou aliviado'],conselho:[5,0,'abriu o jogo sobre as inseguranças'],ajuda:[1,0,'sem graça, mas topou']},
+  Piadista:{elogio:[4,1,'fez piada e o grupo riu'],cobrar:[-1,-1,'levou na brincadeira, mas ficou sério'],minutos:[3,0,'prometeu merecer'],conselho:[3,0,'levou a sério pela primeira vez'],ajuda:[3,3,'animou todo o vestiário']},
+  Irresponsável:{elogio:[3,-1,'achou que estava tudo certo'],cobrar:[3,1,'levou um susto necessário'],minutos:[-2,-2,'achou que isso é obrigação'],conselho:[2,1,'prometeu mudar'],ajuda:[-3,-2,'não se interessou']}
+};
+function abrirConversa(){
+  const T=P.tec,L=[...new Set([...[...T.elenco].sort((a,b)=>a.moral-b.moral).slice(0,5),melhorJog()])];
+  dlg('🗣️ Conversa individual','Com quem você quer falar? Quem está mais desanimado aparece primeiro.',[
+    ...L.map(p=>[`${p.n} · ${nomePos(p.pos)} · nível ${p.ovr} · moral ${p.moral}% · ${p.per}`,()=>{
+      dlg(`🗣️ Conversa com ${p.n}`,`${p.n} é ${NOMES_PERSONA[p.per]||p.per}. O que você diz?`,[
+        ['Elogiar o desempenho',()=>falarJog(p,'elogio')],['Cobrar mais dedicação',()=>falarJog(p,'cobrar')],['Prometer mais minutos',()=>falarJog(p,'minutos')],['Dar um conselho de carreira',()=>falarJog(p,'conselho')],['Pedir que ajude o grupo',()=>falarJog(p,'ajuda')],['Voltar',()=>'']]);
+      return '';
+    }]),
+    ['Voltar',()=>'']
+  ]);
+}
+function falarJog(p,a){
+  const T=P.tec,[m,v,t]=REACAO[p.per][a];gastaTec();
+  p.moral=cl(p.moral+m*1.5);T.ves=cl(T.ves+Math.round(v/1.5));
+  return [`${p.n} ${t}.`,m>=0?G:B];
+}
+function abrirColetiva(){
+  const T=P.tec;
+  dlg('🎙️ Coletiva de imprensa','Os repórteres lotaram a sala. Qual será o tom da sua fala?',[
+    ['Elogiar o grupo e pedir paciência',()=>{gastaTec();T.tor=cl(T.tor+3);T.dir=cl(T.dir+1);T.elenco.forEach(p=>{p.moral=cl(p.moral+1)});return ['A coletiva foi tranquila e o grupo se sentiu prestigiado.',G]}],
+    ['Cobrar torcida e jogadores',()=>{gastaTec();const ok=chance(.5);T.tor=cl(T.tor+(ok?2:-5));T.ves=cl(T.ves+(ok?2:-3));return ok?['A cobrança foi vista como liderança.',G]:['A cobrança soou como desabafo e dividiu opiniões.',B]}],
+    ['Reclamar do calendário e da arbitragem',()=>{gastaTec();T.tor=cl(T.tor+4);T.dir=cl(T.dir-2);if(chance(.3)){const mu=Math.min(15000,Math.round((P.job?.sal||0)*.2));if(mu>0&&temSaldo(mu))M(-mu,'Multa por declarações');return [`A federação multou você em ${R$(mu)} pelo que disse.`,B]}return ['A torcida adorou e a federação ficou quieta.',G]}],
+    ['Falar de tática com profundidade',()=>{gastaTec();if(chance(.7)){T.prest=cl(T.prest+3);T.tat=cl(T.tat+1);return ['A explicação foi elogiada pelos comentaristas.',G]}return ['O jornalista pediu uma resposta mais simples e a coletiva esfriou.','']}],
+    ['Provocar o rival',()=>{gastaTec();const ok=chance(.5);T.tor=cl(T.tor+(ok?6:-3));T.dir=cl(T.dir-(ok?0:2));T.prest=cl(T.prest+(ok?1:0));return ok?['A provocação virou manchete e a torcida vibrou.',G]:['A provocação foi exagerada e o rival respondeu bem.',B]}],
+    ['Sair sem falar',()=>'']
+  ]);
+}
+function abrirDiretoria(){
+  const T=P.tec,pr=cl(.35+(T.dir-50)/150,.05,.85);
+  dlg('🏛️ Reunião com a diretoria',`Sua confiança com a diretoria está em ${Math.round(T.dir)}%. O que você leva para a mesa?`,[
+    ['Pedir mais verba para contratações',()=>{gastaTec();if(chance(pr)){const v=Math.round(verbaClube(fClubeTec())*.3);T.orc+=v;T.dir=cl(T.dir-2);return [`A diretoria liberou mais ${R$(v)}.`,G]}T.dir=cl(T.dir-4);return ['A diretoria negou, alegando as contas apertadas.',B]},()=>!!T.sel],
+    ['Pedir apoio público contra a pressão',()=>{gastaTec();if(chance(pr+.1)){T.dir=cl(T.dir+5);T.tor=cl(T.tor+2);return ['O presidente fez uma declaração de apoio.',G]}T.dir=cl(T.dir-3);return ['A diretoria achou que você estava terceirizando a cobrança.',B]}],
+    ['Pedir a renovação e um aumento',()=>{gastaTec();if(T.dir>=65&&chance(.6)){const s=Math.round(T.contrato.sal*1.12/100)*100;T.contrato={fim:T.contrato.fim+1,sal:s,ini:T.contrato.ini};P.job.sal=s;return [`A diretoria estendeu o contrato até ${T.contrato.fim} e elevou o salário para ${R$(s)}.`,G]}T.dir=cl(T.dir-4);return ['A diretoria pediu para conversar depois.',B]}],
+    ['Voltar',()=>'']
+  ]);
+}
+function abrirStaff(){
+  const T=P.tec;
+  dlg('👥 Comissão técnica',`Cada profissional custa por ano, descontado da verba do clube (${R$(T.orc)}). Contratar já desconta o primeiro ano.`,[
+    ...Object.entries(STAFF_TEC).map(([k,s])=>{const c=custoStaff(k),tem=!!T.staff[k];return [`${tem?'✅ Dispensar':'Contratar'} · ${s.n} · ${R$(c)}/ano · ${s.d}`,()=>{
+      if(tem){T.staff[k]=false;return [`${s.n} foi dispensado.`,'']}
+      if(T.sel){T.staff[k]=true;return [`${s.n} entrou para a comissão.`,G]}
+      T.staff[k]=true;T.orc=Math.max(0,T.orc-c);return [`${s.n} entrou para a sua comissão técnica.`,G];
+    },()=>!tem&&!T.sel&&c>T.orc]}),
+    ['Voltar',()=>'']
+  ]);
+}
+function abrirPropostas(){
+  const T=P.tec,of=gerarPropostasTec(3),sel=podeSelecao()&&chance(.7);
+  const txt=[...of.map(o=>`• ${CLUBES[o.id].n} (Série ${o.s}) · ${R$(o.sal)}/mês · ${o.anos} ano(s)`),...(sel?['• Seleção Brasileira · convite da CBF']:[])].join('\n');
+  dlg('📞 Propostas',`Estes são os convites que chegaram para você${T.clube||T.sel?', mesmo com contrato vigente':''}:\n${txt}`,[
+    ...of.map(o=>[`${CLUBES[o.id].n} · Série ${o.s}`,()=>{
+      const velho=T.clube?CLUBES[T.clube].n:T.sel?'a Seleção':'';
+      if(T.sel){T.sel=false;T.elenco=[]}
+      assumirClubeTec(o.id,o.anos,o.sal);if(velho)T.prest=cl(T.prest-2);return [`Você assumiu o ${CLUBES[o.id].n}.`,G];
+    },()=>o.id===T.clube]),
+    ...(sel?[['Seleção Brasileira',()=>{assumirSelecao();return ['A CBF anunciou você como novo técnico da Seleção.',G]}]]:[]),
+    ['Ficar onde está',()=>'']
+  ]);
+}
+
+// ---------- 0.33: carreira de comentarista esportivo ----------
+const CARGOS_COM=[
+  {n:'Comentarista de web TV',emp:'Web TV Bola na Rede',sal:3200},
+  {n:'Comentarista de rádio',emp:'Rádio Gol de Placa',sal:6500},
+  {n:'Comentarista de mesa-redonda',emp:'TV Canal 7',sal:14000},
+  {n:'Comentarista de canal esportivo',emp:'Esportes+',sal:28000},
+  {n:'Comentarista das transmissões principais',emp:'Rede Brasil Esporte',sal:55000},
+  {n:'Âncora nacional de esportes',emp:'Rede Brasil Esporte',sal:95000}
+];
+const LIM_COM=[[0,0],[25,20],[40,35],[55,50],[68,62],[80,75]];
+const PTS_COM=10;
+const MATRIZ_ENT={
+  Profissional:{leve:[1,1],tecnica:[2,1],dificil:[2,0],pessoal:[0,-1]},
+  Vaidoso:{leve:[1,1],tecnica:[1,0],dificil:[1,-2],pessoal:[2,1]},
+  Esquentado:{leve:[1,1],tecnica:[1,0],dificil:[3,-3],pessoal:[1,-2]},
+  Tímido:{leve:[1,2],tecnica:[1,0],dificil:[0,-2],pessoal:[0,-2]},
+  Piadista:{leve:[2,1],tecnica:[1,0],dificil:[2,0],pessoal:[2,1]},
+  Líder:{leve:[1,1],tecnica:[2,1],dificil:[2,1],pessoal:[1,0]}
+};
+const PERG_ENT={leve:'Pergunta leve (carreira e família)',tecnica:'Pergunta técnica (tática e desempenho)',dificil:'Pergunta difícil (crise e polêmica)',pessoal:'Pergunta pessoal (vida fora de campo)'};
+const PERSONA_TEC={Reservado:'Tímido',Boquirroto:'Piadista','Pavio curto':'Esquentado',Diplomático:'Profissional'};
+const BORDAOES=['É gol, é gol, é gol!','Tá na rede, meu amigo!','Que lindeza, minha gente!','Ninguém segura!'];
+const FUROS=['A diretoria de um grande clube já escolheu o novo técnico','Um craque do Brasileirão está de malas prontas para a Europa','O presidente de um clube de ponta vai renunciar','Um clube gigante negocia a contratação de um astro estrangeiro','A federação prepara mudanças no calendário do ano que vem'];
+function virarComentarista(cb){
+  const f=P.fut;
+  if(f.fama<40)log('Nenhuma grande emissora se interessou, mas uma web TV pequena abriu a porta.','');
+  const nivel=f.fama>=80?3:f.fama>=60?2:f.fama>=40?1:0;
+  P.com={ativo:true,nivel,cred:cl(Math.round(18+f.fama*.3+rnd(0,8))),aud:cl(Math.round(f.fama*.55+rnd(0,10))),car:cl(rnd(30,55)+Math.round(f.fama/10)),pol:15,fontes:cl(Math.round(f.fama*.4+rnd(0,10))),
+    pts:0,anos:0,ano0:year(),hist:[],palpites:0,acertos:0,entrevistas:0,furos:0,erros:0,bordao:'',programa:false,evVisto:{},cursoAno:0,coberturaAno:0,sal:0};
+  f.posCarreira='comentarista';
+  trocarCargoCom(nivel,true);
+  log(`${CARGOS_COM[nivel].emp} contratou você como ${CARGOS_COM[nivel].n.toLowerCase()}.`,G);
+  S('fel',5);if(cb)cb();
+}
+function trocarCargoCom(nivel){
+  const C=P.com,c=CARGOS_COM[nivel],sal=Math.round(c.sal*(1+C.cred/400)*(1+P.fut.fama/300)/100)*100;
+  C.nivel=nivel;C.sal=sal;C.emp=c.emp;
+  assumirCargo({n:c.n+' · '+c.emp,sal,fut:1,conc:1,com:1,trilha:'esporte',nivel:Math.min(4,nivel+1)});
+  registrarCom('Cargo',`${c.n} · ${c.emp} · ${R$(sal)}/mês`);
+}
+function registrarCom(tipo,detalhe){const C=P.com;C.hist.push({ano:year(),tipo,detalhe});if(C.hist.length>80)C.hist.shift()}
+const pontoCom=()=>P.com.pts<PTS_COM;
+const gastaCom=(n=1)=>{P.com.pts+=n};
+function efCom(e){
+  const C=P.com;if(!e)return;if(typeof e==='function')return e();
+  for(const [k,v] of Object.entries(e)){
+    if(k==='cred')C.cred=cl(C.cred+v);else if(k==='aud')C.aud=cl(C.aud+v);else if(k==='car')C.car=cl(C.car+v);
+    else if(k==='pol')C.pol=cl(C.pol+v);else if(k==='fontes')C.fontes=cl(C.fontes+v);
+    else if(k==='fel')S('fel',v);else if(k==='sau')S('sau',v);else if(k==='fama')futFama(v);
+    else if(k==='din'){if(v>0||temSaldo(-v))M(v,'Carreira de comentarista')}
+  }
+}
+// ---------- eventos ----------
+const EV_COM=[];
+const evC=(id,tipo,t,x,ch,ok)=>EV_COM.push({id,tipo,t,x,ch,ok:ok||(()=>true)});
+evC('jogador-reclama','trab','😠 O jogador critica a sua crítica',()=>`Um jogador que você criticou no ar te encontrou no corredor da emissora. Ele disse que você "nunca pisou num gramado de verdade".`,[
+  ['Explicar com calma e respeito',{cred:2,fontes:2,fel:1},'A conversa terminou em aperto de mão, e ele passou a atender as suas ligações.'],
+  ['Lembrar que você jogou profissionalmente',{cred:1,pol:3,aud:2},'Você usou a sua história como argumento, e o clima esfriou.'],
+  ['Manter a opinião e sair',{pol:4,fontes:-3},'Você manteve a crítica, mas o jogador virou um desafeto.']
+]);
+evC('clube-processa','trab','⚖️ O clube ameaça processar',()=>`Um clube grande mandou uma notificação: dizem que você ofendeu a diretoria em rede nacional e querem uma retratação.`,[
+  ['Retratar-se no ar',{cred:-2,pol:-6,fontes:3},'Você pediu desculpas e o assunto morreu rápido.'],
+  ['Bancar a crítica com dados',()=>{const ok=chance(.5+P.com.cred/200);if(ok){P.com.cred=cl(P.com.cred+4);P.com.aud=cl(P.com.aud+3);return ['Você mostrou os dados e o clube recuou. A sua fama de corajoso cresceu.',G]}P.com.cred=cl(P.com.cred-6);if(temSaldo(15000))M(-15000,'Acordo no processo');return ['O clube foi à Justiça e você teve de pagar R$ 15.000 num acordo.',B]}]
+]);
+evC('erro-ao-vivo','trab','🙈 Você erra ao vivo',()=>`Você chamou o zagueiro de outro nome durante a transmissão e discutiu um gol que nem tinha acontecido. A internet não perdoou.`,[
+  ['Corrigir com bom humor',{aud:3,car:2,cred:-1},'O seu humor desarmou os críticos e o erro virou meme leve.'],
+  ['Ignorar e seguir a transmissão',{cred:-3,aud:-1},'O erro ficou pairando e a internet continuou cobrando.']
+]);
+evC('convite-concorrente','trab','📺 Convite de uma emissora rival',()=>`A emissora concorrente ofereceu um salário maior pelo mesmo cargo e quer anunciar você como contratação de peso.`,[
+  ['Aceitar a proposta',()=>{const C=P.com,s=Math.round(C.sal*1.2/100)*100;C.sal=s;C.emp='Emissora Rival';P.job.sal=s;C.cred=cl(C.cred-1);registrarCom('Troca de emissora','Emissora Rival · '+R$(s));return `Você trocou de emissora e passou a ganhar ${R$(s)}/mês.`}],
+  ['Usar a oferta para pedir aumento',()=>{if(chance(.5)){P.com.sal=Math.round(P.com.sal*1.15/100)*100;P.job.sal=P.com.sal;return ['A emissora cobriu a oferta e deu 15% de aumento.',G]}P.com.cred=cl(P.com.cred-1);return ['A emissora não gostou da pressão e não mexeu no salário.',B]}],
+  ['Recusar, a casa é aqui',{cred:2,fel:2},'A lealdade foi bem recebida pela direção.']
+]);
+evC('direcao-polemica','trab','🔥 A direção pede mais polêmica',()=>`O diretor do programa quer que você exagere nas críticas para a audiência subir. Segundo ele, "consenso não dá ibope".`,[
+  ['Aceitar e subir o tom',()=>{P.com.aud=cl(P.com.aud+6);P.com.pol=cl(P.com.pol+8);P.com.cred=cl(P.com.cred-3);return 'A audiência subiu, mas a credibilidade sofreu.'}],
+  ['Manter a análise séria',{cred:3,aud:-2},'O diretor reclamou, mas a sua credibilidade ficou intacta.'],
+  ['Negociar um quadro de debates',{aud:3,cred:1,pol:3},'O quadro de debates deu o tom certo entre análise e entretenimento.']
+]);
+evC('jogador-exclusivo','trab','🎯 Um craque oferece uma exclusiva',()=>`O assessor de um craque ligou: ele quer dar uma entrevista exclusiva com você, mas pede que as perguntas sejam combinadas.`,[
+  ['Aceitar com perguntas combinadas',{aud:4,fontes:5,cred:-3},'A entrevista foi bonita, mas todo mundo percebeu que era chapa-branca.'],
+  ['Aceitar só com perguntas livres',()=>{if(chance(.5)){P.com.aud=cl(P.com.aud+8);P.com.fontes=cl(P.com.fontes+4);return ['O craque topou e a entrevista foi um sucesso.',G]}P.com.aud=cl(P.com.aud-1);return ['O assessor desistiu e a entrevista não saiu.',B]}],
+  ['Recusar',{cred:2},'Você manteve a independência jornalística.']
+]);
+evC('audiencia-cai','trab','📉 A audiência cai',()=>`Os números do programa caíram nas últimas semanas. A emissora quer mudanças no formato.`,[
+  ['Renovar o formato e trazer convidados',{aud:6,car:2,fel:-1},'Os convidados e o novo cenário animaram o público.',.6,{aud:-2,fel:-3},'A mudança não pegou e o público estranhou.'],
+  ['Insistir no que sempre fez',{aud:-3,cred:1},'Você não mexeu em nada, e os números ficaram parados.']
+]);
+evC('torcida-hostil','trab','🏟️ A torcida te hostiliza',()=>`Ao cobrir um jogo no estádio, torcedores do clube que você criticou gritaram contra você na arquibancada.`,[
+  ['Responder com bom humor',{car:3,aud:3},'Você fez piada e o vídeo rendeu elogios.',.6,{pol:3,aud:1},'A resposta foi mal interpretada e viralizou do jeito errado.'],
+  ['Ignorar e seguir a cobertura',{cred:2},'Você manteve a postura profissional.']
+]);
+evC('lenda-critica','trab','🎙️ Uma lenda critica a sua análise',()=>`Um treinador campeão do mundo disse em entrevista que você "não entende nada de tática". O vídeo está nas redes.`,[
+  ['Responder com um vídeo explicando a análise',()=>{if(chance(.5+P.com.cred/250)){P.com.cred=cl(P.com.cred+5);P.com.aud=cl(P.com.aud+4);return ['A explicação foi tão boa que ele próprio elogiou.',G]}P.com.pol=cl(P.com.pol+4);P.com.cred=cl(P.com.cred-3);return ['A resposta soou como orgulho ferido.',B]}],
+  ['Convidá-lo para uma conversa no programa',{aud:6,cred:2,fontes:3},'A conversa foi a mais assistida da temporada.'],
+  ['Ficar quieto',{fel:-2},'Você deixou a poeira baixar.']
+]);
+evC('video-viraliza','trab','🚀 Seu comentário viraliza',()=>`Um corte de dez segundos com a sua análise de um lance polêmico viralizou nas redes e está sendo compartilhado por jogadores.`,[
+  ['Aproveitar e abrir um canal de cortes',{aud:7,fama:2,fel:3,din:4000},'O canal de cortes cresceu rápido e já rende anúncios.'],
+  ['Agradecer e seguir a vida',{aud:3,fel:2},'Você agradeceu e voltou à rotina.']
+]);
+evC('vazamento','trab','🕵️ Uma fonte vaza um documento',()=>`Uma fonte de dentro de um clube te mandou um documento confidencial. Pode render uma grande matéria, mas a origem é duvidosa.`,[
+  ['Publicar a reportagem',()=>{if(chance(.5+P.com.fontes/200)){P.com.aud=cl(P.com.aud+8);P.com.cred=cl(P.com.cred+4);return ['O documento era verdadeiro e a matéria foi destaque.',G]}P.com.cred=cl(P.com.cred-9);P.com.aud=cl(P.com.aud-2);return ['O documento era falso. Você publicou e teve de se retratar.',B]}],
+  ['Checar com outras fontes antes',{cred:2,fontes:2,aud:1},'A checagem confirmou parte do documento e a matéria saiu sólida.'],
+  ['Descartar para proteger a fonte',{fontes:4,cred:1},'Você protegeu a fonte e ganhou a confiança dela.']
+]);
+evC('cobertura-especial','trab','🌍 Escala puxada de cobertura',()=>`A emissora precisa de alguém para cobrir uma final de campeonato, com muitas transmissões e plantões de madrugada.`,[
+  ['Topar a escala puxada',{aud:5,cred:3,sau:-4,fel:-1,din:6000},'Você trabalhou como nunca e o resultado apareceu na audiência.'],
+  ['Passar a vez a um colega',{fel:2,sau:2,aud:-1},'Você descansou e viu o colega ganhar os holofotes.']
+]);
+evC('fonte-quer-dinheiro','trab','💼 Uma "fonte" quer dinheiro',()=>`Alguém ligado a um clube diz ter informação quente e pede R$ 5.000 em troca. Jornalismo sério não paga por informação.`,[
+  ['Pagar para ver',()=>{if(!temSaldo(5000))return 'Você não tinha o dinheiro.';M(-5000,'Informação comprada');if(chance(.35)){P.com.aud=cl(P.com.aud+6);P.com.fontes=cl(P.com.fontes+3);return ['A informação era verdadeira, mas o ato foi sujo e você sabe disso.',G]}P.com.cred=cl(P.com.cred-4);return ['Era golpe. Você perdeu o dinheiro e a vergonha ficou.',B]}],
+  ['Recusar e denunciar à direção',{cred:3,fontes:-1},'Você agiu com ética e a direção elogiou.']
+]);
+evC('familia-reclama','fora','👪 A rotina pesa em casa',()=>`Os plantões e viagens de cobertura tomam o seu tempo. Em casa, a família pede um final de semana inteiro com você.`,[
+  ['Tirar uma folga e viajar com a família',{fel:9,sau:3,aud:-1},'A viagem foi leve e reaproximou todo mundo.'],
+  ['Prometer compensar depois',{fel:-4},'A família entendeu, mas ficou esperando.']
+]);
+evC('estresse-com','fora','😵 O corpo reclama',()=>`Voz rouca, noites mal dormidas e cafeína demais. O médico mandou parar um pouco.`,[
+  ['Fazer fonoterapia e descansar (R$ 2.500)',()=>{if(temSaldo(2500))M(-2500,'Fonoterapia');S('sau',7);P.com.car=cl(P.com.car+2);return 'Você recuperou a voz e aprendeu a respeitar o corpo.'}],
+  ['Ignorar e seguir trabalhando',{sau:-7,car:-2,fel:-2},'Você forçou a voz, e o desempenho no ar caiu.']
+]);
+evC('reencontro','fora','🥹 Reencontro com um ídolo',()=>`Você encontrou o ídolo da sua infância num evento. Ele te reconheceu e puxou conversa.`,[
+  ['Pedir uma entrevista com ele',{fontes:5,aud:3,fel:5},'Ele topou na hora, e o papo rendeu um episódio emocionante.'],
+  ['Tirar uma foto e agradecer',{fel:6},'Você guardou a foto como um troféu.']
+]);
+evC('palestra-com','fora','🎤 Palestra sobre comunicação',()=>`Uma faculdade de jornalismo quer que você fale com os alunos sobre a carreira esportiva.`,[
+  ['Aceitar e falar de coração aberto',()=>{const v=Math.round(rnd(3000,12000));M(v,'Palestra');P.com.cred=cl(P.com.cred+1);P.com.aud=cl(P.com.aud+1);S('fel',3);return `Você recebeu ${R$(v)} e saiu cercado de estudantes.`}],
+  ['Recusar por falta de tempo',{},'Você preferiu poupar a agenda.']
+]);
+evC('podcast-amigo','fora','🎧 Convite para um podcast de amigos',()=>`Dois amigos jornalistas te convidam para um podcast descontraído, sem roteiro e com muita resenha.`,[
+  ['Topar e soltar a franga',{aud:3,car:2,fel:3,pol:2},'Você foi muito mais solto do que no ar e o público adorou.',.7,{cred:-2,pol:5},'Você soltou uma piada que foi cortada fora de contexto.'],
+  ['Recusar para manter o tom profissional',{cred:1},'Você preservou a imagem séria.']
+]);
+evC('selfie-com','fora','📸 Torcedores pedem fotos',()=>`No aeroporto, um grupo de torcedores te reconheceu e pediu fotos e opiniões sobre o jogo de ontem.`,[
+  ['Parar e conversar',{aud:2,fel:3,car:1},'A conversa virou vídeo e os torcedores elogiaram a simpatia.'],
+  ['Seguir correndo para pegar o voo',{fel:-1},'Você perdeu a chance de fazer um fã, mas pegou o voo.']
+]);
+function dispararEvCom(ev,cb){
+  const C=P.com;C.evVisto[ev.id]=year();
+  dlg(ev.t,typeof ev.x==='function'?ev.x():ev.x,ev.ch.map(c=>{
+    const [lab,ef,txt,prob,efF,txtF]=c;
+    return [lab,()=>{
+      let r='',ok=true;
+      if(typeof ef==='function'){const o=ef();r=Array.isArray(o)?o[0]:o;if(Array.isArray(o))ok=o[1]!==B}
+      else{ok=prob==null||chance(prob);efCom(ok?ef:(efF||{}));r=ok?txt:(txtF||txt)}
+      if(cb)cb();return r?[r,ok?G:B]:'';
+    }];
+  }));
+}
+function sortearEvCom(tipo){const C=P.com,L=EV_COM.filter(e=>e.tipo===tipo&&e.ok()&&!(C.evVisto[e.id]>=year()-3));return L.length?pick(L):null}
+function eventosAnoCom(){const a=sortearEvCom('trab'),b=sortearEvCom('fora');if(a)dispararEvCom(a);if(b)dispararEvCom(b)}
+
+// ---------- entrevistas ----------
+function alvosEntrevista(tec){
+  const A=ligaFut().A,L=[];
+  for(let i=0;i<4;i++){
+    const per=tec?pick(Object.keys(PERSONA_TEC)):pick(Object.keys(MATRIZ_ENT)),clube=CLUBES[pick(A)];
+    L.push({n:randName('M',P.reg),clube:clube.n,per,tec:!!tec});
+  }
+  return L;
+}
+const personaEnt=a=>a.tec?PERSONA_TEC[a.per]:a.per;
+function abrirEntrevista(tec){
+  const C=P.com,L=alvosEntrevista(tec),sabe=C.fontes>=35;
+  dlg(tec?'🎙️ Entrevistar um técnico':'🎙️ Entrevistar um jogador',`Quem você quer entrevistar? ${sabe?'Pelos seus contatos, você já sabe o jeitão de cada um.':'Você ainda não conhece o jeitão de cada um. Contatos melhores revelam o perfil.'}`,[
+    ...L.map(a=>[`${a.n} · ${tec?'técnico':'jogador'} do ${a.clube}${sabe?' · perfil '+a.per.toLowerCase():''}`,()=>{comecarEntrevista(a);return ''}]),
+    ['Voltar',()=>'']
+  ]);
+}
+function comecarEntrevista(a){perguntaEntrevista({a,q:0,inter:0,rel:2,tecn:0,dif:0,hist:[],saiu:false})}
+function perguntaEntrevista(E){
+  dlg(`🎙️ Pergunta ${E.q+1} de 3 · ${E.a.n}`,`${E.hist.length?E.hist[E.hist.length-1]+'\n\n':''}Qual pergunta você faz agora?`,
+    Object.entries(PERG_ENT).map(([k,t])=>[t,()=>{responderEntrevista(E,k);return ''}]));
+}
+function responderEntrevista(E,k){
+  const a=E.a,[ji,jc]=MATRIZ_ENT[personaEnt(a)][k];
+  E.inter+=ji;E.rel+=jc;if(k==='tecnica')E.tecn++;if(k==='dificil')E.dif++;
+  E.hist.push(jc>=1?`${a.n} respondeu com gosto e se soltou.`:jc===0?`${a.n} respondeu de forma protocolar.`:jc===-1?`${a.n} ficou desconfortável e respondeu seco.`:`${a.n} fechou a cara e respondeu de má vontade.`);
+  E.q++;
+  if(E.rel<=-3){E.saiu=true;return finalEntrevista(E)}
+  if(E.q>=3)return finalEntrevista(E);
+  perguntaEntrevista(E);
+}
+function finalEntrevista(E){
+  const C=P.com,a=E.a;gastaCom();C.entrevistas++;
+  const sc=E.inter*(1+(C.car-50)/200);
+  let aud=Math.round(sc*1.1),cred=(E.tecn>=2?2:0)+(E.rel>=3?1:0)-(E.dif>=2&&E.rel<0?2:0),fontes=E.rel>=3?4:E.rel>=1?2:E.rel<0?-2:0,pol=0,txt;
+  const viral=!E.saiu&&((E.dif>=1&&E.inter>=6&&personaEnt(a)==='Esquentado'&&chance(.6))||(E.inter>=8&&chance(.35)));
+  if(E.saiu){aud=-1;cred=-2;fontes=-4;txt=`${a.n} encerrou a entrevista no meio e saiu da sala. Foi um desastre.`}
+  else if(viral){aud+=6;pol=4;txt=`A entrevista com ${a.n} rendeu uma declaração bombástica que viralizou! A audiência explodiu.`}
+  else txt=E.rel>=3?`${a.n} gostou da conversa e prometeu voltar ao programa. Boa entrevista.`:E.rel>=0?`A entrevista com ${a.n} foi correta, sem grandes momentos.`:`A entrevista com ${a.n} foi tensa e pouco produtiva.`;
+  C.aud=cl(C.aud+aud);C.cred=cl(C.cred+cred);C.fontes=cl(C.fontes+fontes);C.pol=cl(C.pol+pol);
+  if(viral)futFama(1);
+  registrarCom('Entrevista',`${a.n} (${a.clube})${viral?' · viralizou':''}`);
+  log(txt,E.saiu?B:G);
+  dlg('🎙️ Entrevista encerrada',`${txt}\n\nAudiência ${aud>=0?'+':''}${aud} · Credibilidade ${cred>=0?'+':''}${cred} · Contatos ${fontes>=0?'+':''}${fontes}`,[['Continuar',()=>'']]);
+}
+// ---------- comentar a rodada (jogo, ângulo e palpite) ----------
+function abrirComentario(){
+  const bag=[...ligaFut().A].sort(()=>random()-.5),jogos=[];
+  for(let i=0;i<6;i+=2)jogos.push([bag[i],bag[i+1]]);
+  dlg('📺 Comentar a rodada','Qual jogo você vai analisar no programa?',[
+    ...jogos.map(([h,a])=>[`${CLUBES[h].n} (${forcaClube(h)}) x ${CLUBES[a].n} (${forcaClube(a)})`,()=>{anguloComentario(h,a);return ''}]),
+    ['Voltar',()=>'']
+  ]);
+}
+function anguloComentario(h,a){
+  dlg('📺 Qual será o seu ângulo?',`${CLUBES[h].n} x ${CLUBES[a].n}. A forma de falar muda o que o público e os colegas pensam de você.`,[
+    ['Análise tática detalhada',()=>{palpiteComentario(h,a,'tatica');return ''}],
+    ['Emoção, história e torcida',()=>{palpiteComentario(h,a,'emocao');return ''}],
+    ['Uma opinião polêmica',()=>{palpiteComentario(h,a,'polemica');return ''}],
+    ['Uma leitura equilibrada e neutra',()=>{palpiteComentario(h,a,'neutra');return ''}]
+  ]);
+}
+function palpiteComentario(h,a,ang){
+  dlg('📺 Dê o seu palpite',`Como termina ${CLUBES[h].n} x ${CLUBES[a].n}?`,[
+    [`Vitória do ${CLUBES[h].n}`,()=>resolverComentario(h,a,ang,'H')],
+    ['Empate',()=>resolverComentario(h,a,ang,'E')],
+    [`Vitória do ${CLUBES[a].n}`,()=>resolverComentario(h,a,ang,'A')]
+  ]);
+}
+function resolverComentario(h,a,ang,p){
+  const C=P.com,r=resultadoAuto(forcaClube(h)+1.5,forcaClube(a)),res=r.gm>r.ga?'H':r.gm<r.ga?'A':'E',ok=res===p;
+  gastaCom();C.palpites++;if(ok)C.acertos++;
+  let aud=0,cred=ok?2:-1,pol=0,ext='';
+  if(ang==='tatica'){cred+=ok?2:1;aud+=1}
+  else if(ang==='emocao'){aud+=3}
+  else if(ang==='polemica'){aud+=5;pol=5;cred+=ok?1:-2;if(chance(.25)){cred-=2;ext=' O clube reclamou da sua fala.'}}
+  else{cred+=1;aud+=1}
+  C.aud=cl(C.aud+Math.round(aud*(1+(C.car-50)/200)));C.cred=cl(C.cred+cred);C.pol=cl(C.pol+pol);
+  const t=`${CLUBES[h].n} ${r.gm} x ${r.ga} ${CLUBES[a].n}. ${ok?'Você acertou o palpite!':'Você errou o palpite.'}${ext}`;
+  log(t,ok?G:B);
+  return [t,ok?G:B];
+}
+// ---------- furo, narração, redes ----------
+function buscarFuro(){
+  const C=P.com;gastaCom();
+  if(!chance(cl(.3+C.fontes/160,.1,.8)))return ['Você rodou as suas fontes, mas ninguém tinha novidade.',''];
+  dlg('🕵️ Uma fonte te passa uma informação',`"${pick(FUROS)}". Você precisa decidir o que fazer com isso.`,[
+    ['Publicar agora, antes dos concorrentes',()=>{if(chance(.5+C.fontes/200)){C.aud=cl(C.aud+8);C.cred=cl(C.cred+4);C.furos++;C.fontes=cl(C.fontes+2);return ['Furo confirmado! Você saiu na frente de todo mundo.',G]}C.cred=cl(C.cred-8);C.aud=cl(C.aud-2);C.erros++;return ['A informação estava errada, e você teve de se retratar publicamente.',B]}],
+    ['Confirmar com uma segunda fonte antes',()=>{if(chance(.4)){C.aud=cl(C.aud+1);C.cred=cl(C.cred+1);return ['Enquanto você checava, um concorrente publicou primeiro.','']}C.aud=cl(C.aud+6);C.cred=cl(C.cred+5);C.furos++;return ['A checagem confirmou e você publicou uma matéria sólida.',G]}],
+    ['Guardar a informação',()=>{C.fontes=cl(C.fontes+3);return ['Você guardou a informação e ganhou a gratidão da fonte.','']}]
+  ]);
+  return '';
+}
+function narrarJogo(){
+  const C=P.com,cenas=['O atacante domina na área e bate no ângulo!','O goleiro espalma o pênalti nos acréscimos!','Apita o árbitro: é campeão!'];
+  let acertos=0,i=0;
+  const passo=()=>{
+    if(i>=cenas.length){
+      gastaCom();const aud=acertos*3+(C.bordao?2:0),cred=acertos>=2?2:-1;
+      C.aud=cl(C.aud+aud);C.cred=cl(C.cred+cred);C.car=cl(C.car+acertos);
+      let t=`Você narrou a partida com ${acertos} acerto(s) de 3. Audiência +${aud}.`;
+      if(acertos>=2&&!C.bordao&&chance(.4)){C.bordao=pick(BORDAOES);t+=` Um bordão nasceu: "${C.bordao}".`;C.aud=cl(C.aud+4);futFama(1)}
+      log(t,acertos>=2?G:'');dlg('🎙️ Fim da narração',t,[['Continuar',()=>'']]);return;
+    }
+    dlg(`🎙️ Narração · momento ${i+1} de 3`,`${cenas[i]}\nComo você narra?`,[
+      ['Grito clássico, no tempo do lance',()=>{if(chance(.62+(C.car-50)/200))acertos++;i++;passo();return ''}],
+      ['Um bordão novo e ousado',()=>{if(chance(.4+(C.car-50)/150))acertos++;i++;passo();return ''}],
+      ['Emoção contida, deixando o lance falar',()=>{if(chance(.55+(C.cred-50)/250))acertos++;i++;passo();return ''}]
+    ]);
+  };
+  passo();
+}
+function postarOpiniao(){
+  const C=P.com;
+  dlg('📱 Qual opinião você posta?','Cada tom rende uma coisa diferente.',[
+    ['Uma análise bem argumentada',()=>{gastaCom();C.cred=cl(C.cred+1);C.aud=cl(C.aud+2);if(P.social?.ativo)ganharSeguidores(Math.round(C.aud*rnd(30,120)));return ['A análise foi bem recebida e rendeu seguidores.',G]}],
+    ['Uma opinião quente e provocativa',()=>{gastaCom();if(chance(.55)){C.aud=cl(C.aud+6);C.pol=cl(C.pol+5);if(P.social?.ativo)ganharSeguidores(Math.round(C.aud*rnd(120,500)));return ['O post bombou, mas a polêmica tomou conta da timeline.',G]}C.cred=cl(C.cred-3);C.pol=cl(C.pol+8);return ['O post foi massacrado e a internet cobrou caro.',B]}],
+    ['Um meme engraçado sobre a rodada',()=>{gastaCom();C.aud=cl(C.aud+3);C.car=cl(C.car+1);if(P.social?.ativo)ganharSeguidores(Math.round(C.aud*rnd(50,200)));return ['O meme caiu no gosto do povo.',G]}],
+    ['Voltar',()=>'']
+  ]);
+}
+const pctPalpites=()=>{const C=P.com;return C.palpites?Math.round(C.acertos/C.palpites*100):0};
+function promoverCom(){
+  const C=P.com,n=C.nivel+1;
+  if(n>=CARGOS_COM.length)return ['Você já está no topo da carreira.',''];
+  const [cr,au]=LIM_COM[n];
+  if(C.cred<cr||C.aud<au)return [`Faltam números: a próxima vaga pede ${cr} de credibilidade e ${au} de audiência.`,B];
+  trocarCargoCom(n);S('fel',8);futFama(2);
+  return [`Promoção! Você agora é ${CARGOS_COM[n].n.toLowerCase()} na ${CARGOS_COM[n].emp}, com ${R$(C.sal)}/mês.`,G];
+}
+function renderCom(){
+  const C=P.com;
+  if(!C?.ativo)return `<p class="relmuted">${P.fut?.nivel==='aposentado'?'Você ainda não começou a carreira de comentarista.':'A carreira de comentarista fica disponível depois que você se aposenta como jogador'+(P.g==='F'?'a':'')+'.'}</p>`+(P.fut?.nivel==='aposentado'?uiBtn('com:comecar','Virar comentarista','Quanto maior a sua fama, melhor a emissora de início',P.tec?.ativo?'Encerre antes a carreira de treinador':''):'');
+  const cg=CARGOS_COM[C.nivel],prox=CARGOS_COM[C.nivel+1];let h='';
+  h+=`<div class="pol-hero" style="--pc:#be123c"><div class="pol-ico">🎙️</div><div><b>${esc(cg.n)}</b><small>${esc(C.emp||cg.emp)} · ${R$(C.sal)}/mês</small></div></div>`;
+  h+=`<div class="pol-meters">${uiBarra('Credibilidade',C.cred,'linear-gradient(90deg,#22c55e,#15803d)','🧠')}${uiBarra('Audiência',C.aud,'linear-gradient(90deg,#f59e0b,#ea580c)','📺')}${uiBarra('Carisma',C.car,'linear-gradient(90deg,#a78bfa,#6d28d9)','😄')}${uiBarra('Contatos e fontes',C.fontes,'linear-gradient(90deg,#38bdf8,#0369a1)','📇')}${uiBarra('Risco de polêmica',C.pol,'linear-gradient(90deg,#f59e0b,#b91c1c)','🔥')}</div>`;
+  h+=uiFatos([['Cargo',cg.n],['Emissora',C.emp||cg.emp],['Salário',R$(C.sal)+'/mês'],['Anos de carreira',String(C.anos)],['Palpites certos',C.palpites?`${C.acertos} de ${C.palpites} (${pctPalpites()}%)`:'—'],['Entrevistas feitas',String(C.entrevistas)],['Furos de reportagem',String(C.furos)],...(C.bordao?[['Seu bordão','"'+C.bordao+'"']]:[]),...(C.programa?[['Programa próprio','Sim']]:[]),...(prox?[['Próximo cargo',`${prox.n} (pede ${LIM_COM[C.nivel+1][0]} de credibilidade e ${LIM_COM[C.nivel+1][1]} de audiência)`]]:[])]);
+  h+=`<h5>🎙️ No ar</h5><p class="relmuted">Agenda do ano: ${C.pts}/${PTS_COM} atividades.</p>`;
+  const pt=pontoCom()?'':'Sem agenda neste ano';
+  h+=uiBtn('com:comentar','Comentar a rodada','Escolha o jogo, o ângulo e dê o palpite',pt);
+  h+=uiBtn('com:entrevista','Entrevistar um jogador','Três perguntas, e cada jogador reage de um jeito',pt);
+  h+=uiBtn('com:tecnico','Entrevistar um técnico','Técnicos têm perfis bem diferentes',pt);
+  h+=uiBtn('com:furo','Buscar um furo de reportagem','Depende dos seus contatos',pt);
+  h+=uiBtn('com:narrar','Narrar uma partida','Três momentos decisivos, e talvez nasça um bordão',pt||(C.nivel>=2?'':'A partir da TV aberta'));
+  h+=uiBtn('com:redes','Postar uma opinião nas redes','Análise, polêmica ou meme',pt);
+  if(C.programa)h+=uiBtn('com:gravar','Gravar o seu programa próprio','Rende audiência e dinheiro de anúncios',pt);
+  else h+=uiBtn('com:programa','Criar um programa próprio (R$ 20.000)','Canal e podcast com a sua marca',!(C.nivel>=3||C.aud>=55)?'Precisa de TV paga ou 55 de audiência':!temSaldo(20000)?'Sem dinheiro':'');
+  h+=uiBtn('com:cobertura','Cobertura especial de campeonato',year()%4===2?'Ano de Copa do Mundo: o público quer você nos bastidores':'Ganha audiência e contatos',C.coberturaAno===year()?'Já fez neste ano':pt);
+  h+='<h5>📚 Preparação</h5>';
+  h+=uiBtn('com:estudar','Fazer um curso de oratória e jornalismo (R$ 6.000)','Sobe a credibilidade e o carisma',C.cursoAno===year()?'Um curso por ano':!temSaldo(6000)?'Sem dinheiro':'');
+  h+='<h5>🧭 Carreira</h5>';
+  h+=uiBtn('com:promocao','Pedir uma promoção',prox?`Pede ${LIM_COM[C.nivel+1][0]} de credibilidade e ${LIM_COM[C.nivel+1][1]} de audiência`:'Você já está no topo',prox?'':'Você já está no topo');
+  h+=uiBtn('com:aumento','Pedir aumento','Depende da audiência e da credibilidade','');
+  h+=uiBtn('com:sair','Encerrar a carreira de comentarista','Você deixa o microfone para sempre','');
+  if(C.hist?.length)h+='<h5>📜 Histórico</h5>'+uiFatos(C.hist.slice(-10).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
+  return h;
+}
+function executarCom(k){
+  const a=k.split(':')[1],C=P.com;
+  if(!P.vivo||estaPreso())return false;
+  if(a==='comecar'){if(P.fut?.nivel!=='aposentado'||C?.ativo||P.tec?.ativo)return false;virarComentarista();return true}
+  if(!C?.ativo)return false;
+  if(['comentar','entrevista','tecnico','furo','narrar','redes','gravar'].includes(a)&&!pontoCom())return false;
+  switch(a){
+    case'comentar':abrirComentario();return true;
+    case'entrevista':abrirEntrevista(false);return true;
+    case'tecnico':abrirEntrevista(true);return true;
+    case'furo':actTec(()=>buscarFuro());return true;
+    case'narrar':if(C.nivel<2)return false;narrarJogo();return true;
+    case'redes':postarOpiniao();return true;
+    case'programa':if(!(C.nivel>=3||C.aud>=55)||!temSaldo(20000))return false;actTec(()=>{M(-20000,'Estrutura do programa próprio');C.programa=true;C.aud=cl(C.aud+3);registrarCom('Programa','Programa próprio criado');return ['Seu programa próprio estreou com bom número de visualizações.',G]});return true;
+    case'gravar':if(!C.programa)return false;actTec(()=>{gastaCom();const v=Math.round(C.aud*rnd(120,320));M(v,'Anúncios do programa próprio');C.aud=cl(C.aud+2);C.car=cl(C.car+1);return [`O programa rendeu ${R$(v)} em anúncios e novos seguidores.`,G]});return true;
+    case'cobertura':{
+      if(C.coberturaAno===year()||!pontoCom())return false;
+      const copa=year()%4===2;
+      dlg('🌍 Cobertura especial',copa?'É ano de Copa do Mundo. A emissora quer você viajando com a equipe, de olho nos bastidores.':'A emissora liberou uma cobertura especial de um grande campeonato.',[
+        ['Fazer reportagens de bastidores',()=>{C.coberturaAno=year();gastaCom();C.fontes=cl(C.fontes+(copa?8:4));C.aud=cl(C.aud+(copa?7:3));S('sau',-2);return ['As reportagens renderam contatos e audiência.',G]}],
+        ['Focar em análise tática do torneio',()=>{C.coberturaAno=year();gastaCom();C.cred=cl(C.cred+(copa?5:3));C.aud=cl(C.aud+2);return ['As análises elevaram a sua credibilidade.',G]}],
+        ['Fazer lives diárias com o público',()=>{C.coberturaAno=year();gastaCom();C.aud=cl(C.aud+(copa?9:5));C.car=cl(C.car+2);C.pol=cl(C.pol+2);return ['As lives bombaram nas redes.',G]}],
+        ['Voltar',()=>'']
+      ]);return true;
+    }
+    case'estudar':if(C.cursoAno===year()||!temSaldo(6000))return false;actTec(()=>{M(-6000,'Curso de oratória e jornalismo');C.cursoAno=year();C.cred=cl(C.cred+3);C.car=cl(C.car+3);return ['O curso afiou a sua dicção e o seu texto.',G]});return true;
+    case'promocao':actTec(()=>promoverCom());return true;
+    case'aumento':actTec(()=>{const sc=C.cred*.5+C.aud*.5;if(sc>=45+C.nivel*5&&chance(.55)){C.sal=Math.round(C.sal*1.12/100)*100;P.job.sal=C.sal;return [`A emissora aceitou o aumento: ${R$(C.sal)}/mês.`,G]}C.aud=cl(C.aud-1);return ['A direção disse que ainda não é o momento.',B]});return true;
+    case'sair':ask('Encerrar a carreira',`Você tem ${C.anos} ano(s) de carreira no microfone. Quer mesmo deixar a bancada?`,[['Encerrar a carreira',()=>{if(P.job?.com)sairEmprego('Aposentadoria do comentarista');C.ativo=false;P.fut.posCarreira='livre';registrarCom('Aposentadoria','Comentarista');S('fel',5);return ['Você deixou o microfone e passou a aproveitar a vida.',G]}],['Continuar no ar',()=>'']]);return true;
+  }
+  return false;
+}
+function anoComentarista(){
+  const C=P.com;if(!C?.ativo)return;
+  C.anos++;
+  const ativo=C.pts>=5;
+  C.aud=cl(C.aud-(ativo?1:4));C.cred=cl(C.cred-(C.pol>55?2:0)+(ativo?1:0));C.pol=cl(C.pol-5);
+  C.pts=0;
+  let extra=0;if(C.bordao)C.aud=cl(C.aud+2);
+  if(C.programa){extra=Math.round(C.aud*rnd(300,900));M(extra,'Receita do programa próprio')}
+  const nota=C.cred*.5+C.aud*.5,min=[0,20,30,42,55,68][C.nivel];
+  registrarCom('Ano',`${C.anos}º ano · audiência ${Math.round(C.aud)}, credibilidade ${Math.round(C.cred)}${extra?` · programa rendeu ${R$(extra)}`:''}`);
+  seq([
+    p=>{
+      if(nota<min&&C.nivel>0&&chance(.5)){trocarCargoCom(C.nivel-1);dlg('📉 A emissora te rebaixa','Os números do ano ficaram abaixo do esperado e a emissora te realocou para um cargo menor.',[['Entendi',()=>{p();return ''}]]);return}
+      if(nota<min*.7&&C.nivel===0&&chance(.4)){sairEmprego('Dispensa da emissora');C.ativo=false;P.fut.posCarreira='livre';dlg('🪓 Fim da linha','A web TV fechou as portas e você ficou sem microfone.',[['Seguir em frente',()=>'']]);return}
+      const lim=LIM_COM[C.nivel+1];
+      if(lim&&C.cred>=lim[0]&&C.aud>=lim[1]){const n=C.nivel+1;trocarCargoCom(n);S('fel',6);futFama(2);dlg('🎉 Promoção no fim do ano',`A direção promoveu você: agora é ${CARGOS_COM[n].n.toLowerCase()}, com ${R$(C.sal)}/mês.`,[['Que notícia!',()=>{p();return ''}]]);return}
+      if(nota>=min+10){C.sal=Math.round(C.sal*1.07/100)*100;if(P.job)P.job.sal=C.sal;log('A emissora deu um reajuste pela sua boa fase.',G)}
+      p();
+    },
+    p=>{if(C.ativo)eventosAnoCom();p()}
+  ]);
+}
+
 function riscoAposentadoria(){
   const f=P.fut;
   if(P.age>=40)return 1;
@@ -8748,7 +10273,8 @@ function anoFutebol(){
     ]);
     return;
   }
-  if(f.nivel==='aposentado'||!f.ativo&&f.nivel==='nenhum')return;
+  if(f.nivel==='aposentado'){if(P.tec?.ativo)anoTreinador();if(P.com?.ativo)anoComentarista();return}
+  if(!f.ativo&&f.nivel==='nenhum')return;
   if(estaPreso()&&naFut()){if(proFut())rescindirContrato('Prisão');f.nivel='nenhum';f.clube=null;f.ativo=false;log('A prisão encerrou a sua carreira no futebol.',B);return}
   if(f.nivel==='nenhum'){evoluirFut();if(P.age>=27){f.ativo=false;log('Você deu adeus ao sonho de ser jogador profissional.','')}return}
   if(f.nivel==='base')return anoBase();
@@ -11317,7 +12843,9 @@ function renderSheet(reset=false){
     if(estaPreso())h+=facts([[P.prisao.internado?'Medida restante':'Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
     list(ACTS());
   }
-  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button></div>`;
+  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}</div>`;
+  if(sheet==='c'&&carreiraAba==='tec')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para dirigir um clube.</p>':renderTec();
+  if(sheet==='c'&&carreiraAba==='com')h+=estaPreso()?'<p class="relmuted">Na prisão não há microfone.</p>':renderCom();
   if(sheet==='c'&&carreiraAba==='fut')h+=estaPreso()?'<p class="relmuted">Na prisão não há futebol profissional.</p>':renderFut();
   if(sheet==='c'&&carreiraAba==='mil')h+=estaPreso()?'<p class="relmuted">Na prisão não há carreira fardada. Quem foi condenado é reprovado na investigação social dos concursos.</p>':renderFarda();
   if(sheet==='c'&&carreiraAba==='crime')h+=estaPreso()?'<p class="relmuted">Na prisão, a vida no crime continua pelas ações da facção em Atividades.</p>':renderCrime();
@@ -11351,7 +12879,7 @@ function renderSheet(reset=false){
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
-  if(k.startsWith('carr:')){const a=k.slice(5);carreiraAba=['pol','crime','mil','fut'].includes(a)?a:'trab';renderSheet(true);return true}
+  if(k.startsWith('carr:')){const a=k.slice(5);carreiraAba=['pol','crime','mil','fut','tec','com'].includes(a)?a:'trab';renderSheet(true);return true}
   if(emCativeiro()&&k.startsWith('cat:'))return executarCativeiro(k);
   if(emCativeiro()&&!['agenda','dia','rel-voltar'].includes(k))return false;
   if(estaPreso()&&!k.startsWith('prisao:')&&!['agenda','dia','rel-voltar'].includes(k))return false;
@@ -11371,6 +12899,8 @@ function executarAcao(k){
   if(k.startsWith('crime:'))return executarCrime(k);
   if(k.startsWith('farda:'))return executarFarda(k);
   if(k.startsWith('fut:'))return executarFut(k);
+  if(k.startsWith('tec:'))return executarTec(k);
+  if(k.startsWith('com:'))return executarCom(k);
   if(k.startsWith('int:'))return executarIntimo(k);
   if(k.startsWith('idn:'))return executarIdentidade(k);
   if(k==='rel-voltar'){relPerfil=null;renderSheet(true);return true}
