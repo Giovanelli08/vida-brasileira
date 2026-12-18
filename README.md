@@ -4,6 +4,14 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.32 — Libertadores, Sul-Americana e doping
+
+- **Libertadores e Sul-Americana como na vida real**, com 32 clubes em 8 grupos de 4 (ida e volta), sorteio por potes, tabela do seu grupo, oitavas, quartas e semifinais em **ida e volta** (vale o agregado, com pênaltis no empate) e final em jogo único. Rivais reais da Argentina, Uruguai, Chile, Colômbia, Equador, Paraguai, Peru, Bolívia e Venezuela, com jogo na altitude para os clubes de La Paz, Quito e Bogotá.
+- **Vagas pela tabela**: no fim da temporada, o 1º ao 4º da Série A vão direto aos grupos da Libertadores, o 5º e o 6º jogam a **fase prévia** (quem perde cai na Sul-Americana), e o 7º ao 12º vão para a Sul-Americana. O campeão da **Copa do Brasil** também ganha vaga na Libertadores (se já estiver entre os seis primeiros, a vaga passa para o próximo da tabela). Quem é campeão da Libertadores joga a seguinte.
+- **Sul-Americana**: o 1º do grupo vai direto às oitavas, e o 2º enfrenta no playoff um 3º colocado da Libertadores. Quem termina em 3º na Libertadores cai para esse playoff.
+- Você joga a estreia e a última rodada da fase de grupos (mais uma às vezes), a volta de cada mata-mata, as duas partidas da semifinal e a final. O resto dos jogos é automático, e o torneio inteiro é simulado para saber o campeão.
+- **Doping**: na aba Futebol, o profissional pode usar cinco substâncias (estimulante, anabolizante, EPO, hormônio do crescimento e o coquetel de um "médico"). Quanto maior o ganho de nível de jogo, maior o risco e a punição. Há exame ao fim de cada temporada, e jogos grandes podem sortear você. Se der positivo, dá para contratar um advogado, alegar contaminação ou aceitar a punição: você fica **suspenso** (de seis meses a quatro temporadas, o dobro para reincidente), perde nível, fama, patrocínios e, nas penas longas, o contrato. Dá para pagar para mascarar os exames ou parar de usar.
+
 ## Versão 0.31.1 — Correção da ordem dos eventos na partida
 
 - Durante o minijogo de falta e pênalti, outros eventos da vida não aparecem mais no meio do jogo: a fila espera e o próximo lance da partida vem logo depois do minijogo, em ordem.
