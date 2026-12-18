@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.28</title>
+<title>Vida Brasileira — 0.29</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -607,7 +607,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.28</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.29</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -630,7 +630,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.28</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.29</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -5793,6 +5793,7 @@ function anoCrime(){
     }else c.flags.cobrado=year();
   }
   if(estaPreso())return;
+  if(bopeContraTraficante())return;
   if(c.guerra&&c.guerra.ano<year()-2&&chance(.5)){c.guerra=null;log('A guerra entre facções esfriou na sua área.',G)}
   // morte e ferimentos
   const risco=CARGOS_CRIME[c.cargo].risco*(c.guerra?2.5:1);
@@ -6190,7 +6191,7 @@ const CORPORACOES={
   pm:{n:'Polícia Militar',s:'PM',ico:'🚓',cor:'#1e3a8a',esfera:'estadual',quartel:'batalhão',
     trilhas:{praca:{n:'Soldado (curso de formação de praças)',ed:2,idade:[18,30],df:.45,postos:['Soldado','Cabo','3º Sargento','2º Sargento','1º Sargento','Subtenente'],sal:[5200,5900,6800,7500,8300,9500]},
              oficial:{n:'Oficial (academia de polícia militar)',ed:2,idade:[18,30],df:.75,postos:['Cadete','Aspirante a Oficial','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel'],sal:[2500,8500,10500,12500,15000,18500,22000,26000]}},
-    unidades:['Radiopatrulha','Força Tática','Batalhão de Choque','Policiamento Rodoviário','Policiamento Ambiental','Operações Especiais'],especial:'Operações Especiais',curso:'Curso de Operações Especiais'},
+    unidades:['Radiopatrulha','Força Tática','Batalhão de Choque','Policiamento Rodoviário','Policiamento Ambiental','Operações Especiais','BOPE'],especial:'Operações Especiais',curso:'Curso de Operações Especiais'},
   pc:{n:'Polícia Civil',s:'PC',ico:'🕵️',cor:'#0f766e',esfera:'estadual',quartel:'delegacia',
     trilhas:{praca:{n:'Investigador(a) de polícia',ed:3,idade:[18,65],df:.6,postos:['Investigador de 3ª classe','Investigador de 2ª classe','Investigador de 1ª classe','Investigador de classe especial'],sal:[9000,11000,13500,16500]},
              oficial:{n:'Delegado(a) de polícia',ed:3,cur:'Direito',idade:[18,65],df:.85,postos:['Delegado de 3ª classe','Delegado de 2ª classe','Delegado de 1ª classe','Delegado de classe especial','Delegado-Geral'],sal:[18000,21000,24500,28500,33000]}},
@@ -6216,7 +6217,7 @@ const CORPORACOES={
              oficial:{n:'Oficial (academia militar)',ed:2,idade:[18,22],df:.85,postos:['Cadete','Aspirante','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel','General de Brigada','General de Divisão','General de Exército'],sal:[1800,8000,9400,10600,12000,14500,17000,20000,24000,28000,33000]}},
     unidades:['Infantaria','Brigada de Infantaria de Selva','Fronteira','Brigada Paraquedista','Forças Especiais'],especial:'Forças Especiais',curso:'Curso de Forças Especiais'}
 };
-const RISCO_UNIDADE={'Força Tática':1.6,'Batalhão de Choque':1.5,'Operações Especiais':2.2,'Narcóticos':1.5,'Antissequestro':1.7,'Fronteira':1.5,'Grupo tático':1.9,'Combate a incêndio industrial':1.5,'Grupamento aéreo':1.4,'Fuzileiros Navais':1.3,'Esquadrão de caça':1.3,'Brigada Paraquedista':1.3,'Forças Especiais':1.8};
+const RISCO_UNIDADE={'Força Tática':1.6,'Batalhão de Choque':1.5,'Operações Especiais':2.2,'BOPE':2.8,'Narcóticos':1.5,'Antissequestro':1.7,'Fronteira':1.5,'Grupo tático':1.9,'Combate a incêndio industrial':1.5,'Grupamento aéreo':1.4,'Fuzileiros Navais':1.3,'Esquadrão de caça':1.3,'Brigada Paraquedista':1.3,'Forças Especiais':1.8};
 function novaFarda(){return {corp:null,trilha:null,posto:0,unidade:null,merito:50,disciplina:70,integridade:100,anos:0,anosPosto:0,medalhas:[],cursos:[],missoes:0,ferimentos:0,punicoes:0,miliciano:false,alistado:false,historico:[],eventos:{},flags:{}}}
 const naFarda=()=>!!P.farda?.corp;
 const corpAtual=()=>CORPORACOES[P.farda?.corp]||null;
@@ -6257,7 +6258,7 @@ function prestarConcurso(ck,tk){
   });
   return true;
 }
-function salarioFarda(){const t=trilhaAtual();return t?t.sal[Math.min(P.farda.posto,t.sal.length-1)]:0}
+function salarioFarda(){const t=trilhaAtual();return t?Math.round(t.sal[Math.min(P.farda.posto,t.sal.length-1)]*(noBope()?1.25:1)):0}
 function atualizarEmpregoFarda(){
   const c=corpAtual();if(!c)return;
   assumirCargo({n:nomePosto()+' · '+c.s,sal:salarioFarda(),conc:1,farda:1,trilha:'seguranca',nivel:3});
@@ -6313,6 +6314,10 @@ const ACOES_FARDA=[
   {k:'socorro',grp:'Na rua',n:'Atender uma ocorrência',d:'Incêndio, afogamento, resgate',ok:()=>P.farda.corp==='bm',fx:()=>ocorrenciaBM()},
   {k:'missao',grp:'Missões',n:'Partir em missão',d:'Meses longe de casa, mérito e medalha',ok:()=>forcas()&&P.farda.posto>=1,fx:()=>missaoForcas()},
   {k:'curso',grp:'Carreira',n:'Fazer o curso de elite',d:'Muito difícil · libera a unidade especial',ok:()=>!P.farda.cursos.includes(corpAtual().curso)&&P.farda.posto>=1,fx:()=>cursoElite()},
+  {k:'bope-preparo',grp:'BOPE',n:'Preparatório para o curso do BOPE',d:'Treino pesado: condicionamento, tiro e mente · aumenta as chances no COESP',ok:()=>P.farda.corp==='pm'&&!P.farda.bope?.caveira,fx:()=>preparoBope()},
+  {k:'bope-curso',grp:'BOPE',n:'Inscrever-se no COESP (curso do BOPE)',d:'Seis fases eliminatórias · a maioria desiste ou é cortada',ok:()=>P.farda.corp==='pm'&&!P.farda.bope?.caveira,free:1,dis:()=>bloqueioCoesp(),fx:()=>{iniciarCoesp();return ''}},
+  {k:'bope-incursao',grp:'BOPE',n:'Incursão em comunidade dominada',d:'Alto risco, muito mérito · decisões táticas',ok:()=>noBope(),fx:()=>incursaoBope()},
+  {k:'bope-resgate',grp:'BOPE',n:'Resgate de reféns',d:'Negociar ou invadir · vida e morte',ok:()=>noBope(),fx:()=>resgateBope()},
   {k:'unidade',grp:'Carreira',n:'Pedir transferência de unidade',d:'Escolher onde servir',ok:()=>P.farda.posto>=1,free:1,fx:()=>{escolherUnidade();return ''}},
   {k:'proerd',grp:'Comunidade',n:'Dar palestra numa escola',d:'Prevenção às drogas e à violência · felicidade +',ok:()=>['pm','bm'].includes(P.farda.corp),fx:()=>{S('fel',5);fS('merito',3);return [P.farda.corp==='bm'?'Você ensinou as crianças a ligar 193 e a sair de casa em caso de incêndio. Ganhou um desenho de caminhão vermelho.':'Você falou sobre drogas e bullying para o 5º ano. Na saída, um menino disse que quer ser policial.',G]}},
   {k:'redes',grp:'Comunidade',n:'Postar a rotina fardada',d:'Muitos seguidores · risco de punição',ok:()=>!!P.social?.ativo,fx:()=>{const g=ganharSeguidores(rnd(3000,40000));if(chance(.25)){fS('disciplina',-15);P.farda.punicoes++;return [`O vídeo viralizou (+${fmtNum(g)} seguidores), mas o comando abriu sindicância por uso indevido da farda.`,B]}return [`O vídeo da sua rotina bombou: +${fmtNum(g)} seguidores. Até o comando compartilhou.`,G]}},
@@ -6328,7 +6333,7 @@ function irParaReserva(){
 function escolherUnidade(){
   const c=corpAtual(),f=P.farda;
   ask('Transferência de unidade',`Onde você quer servir na ${c.s}?`,[
-    ...c.unidades.filter(u=>u!==f.unidade&&!(u===c.especial&&!f.cursos.includes(c.curso))&&!(u==='Esquadrão de caça'&&f.trilha!=='oficial')).map(u=>[u+(RISCO_UNIDADE[u]?' · alto risco':''),()=>{if(!naFarda())return '';f.unidade=u;registrarFarda('Transferência',u);return [`Transferid${o_a()} para: ${u}.`,G]}]),
+    ...c.unidades.filter(u=>u!==f.unidade&&!(u==='BOPE'&&!f.bope?.caveira)&&!(u===c.especial&&!f.cursos.includes(c.curso))&&!(u==='Esquadrão de caça'&&f.trilha!=='oficial')).map(u=>[u+(RISCO_UNIDADE[u]?' · alto risco':''),()=>{if(!naFarda())return '';f.unidade=u;registrarFarda('Transferência',u);return [`Transferid${o_a()} para: ${u}.`,G]}]),
     ['Ficar onde está',()=>'']
   ]);
 }
@@ -6386,6 +6391,163 @@ function missaoForcas(){
   const [t,m]=pick(MS[f.corp]);
   if(chance(.015*r))return baleadoFarda('durante a missão');
   fS('merito',rnd(8,12));return [t+medalha(m),G];
+}
+// ---------- 0.29: BOPE ----------
+// Ficção: o BOPE do jogo é inspirado na tropa de elite da Polícia Militar. Nomes, fases e números do curso são adaptações simplificadas.
+const BOPE_UF={'Rio de Janeiro':1.8,'Bahia':1.3,'Pernambuco':1.1,'Minas Gerais':1.1,'São Paulo':1.1,'Pará':1,'Ceará':1,'Distrito Federal':1};
+const bopeEstado=()=>P.farda.bope??={prep:0,tent:0,ultimaTent:0,caveira:false,ops:0,reputacao:0,turma:0};
+const noBope=()=>!!(naFarda()&&P.farda.corp==='pm'&&P.farda.unidade==='BOPE'&&P.farda.bope?.caveira);
+function bloqueioCoesp(){
+  const f=P.farda,b=bopeEstado();
+  if(!naFarda()||f.corp!=='pm')return 'Só para policiais militares';
+  if(b.caveira)return 'Você já é caveira';
+  if(estaPreso())return 'Na prisão';
+  if(P.age>40)return 'Idade máxima: 40 anos';
+  if(f.anos<2)return 'Exige 2 anos de serviço (tem '+f.anos+')';
+  if(f.miliciano||f.integridade<70)return 'Integridade mínima de 70%: a investigação reprova quem tem vida dupla';
+  if(f.disciplina<60)return 'Disciplina mínima de 60%';
+  if(f.punicoes>=3)return 'Punições demais na ficha';
+  if((P.condicionamento??50)<65)return 'Condicionamento mínimo de 65% (treine ou faça o preparatório)';
+  if(P.s.sau<70)return 'Saúde mínima de 70%';
+  if(b.ultimaTent===year())return 'Uma inscrição por ano';
+  if(b.tent>=3)return 'Você esgotou as 3 tentativas permitidas';
+  return '';
+}
+function preparoBope(){
+  const b=bopeEstado();
+  if(b.prep>=10)return ['Você já está no auge da preparação. Agora é só ter coragem de se inscrever.',G];
+  b.prep++;P.condicionamento=ganho(P.condicionamento??50,5);P.combate.treino=cl(P.combate.treino+4);S('sau',-1);fS('merito',2);
+  return [pick(['Corrida na areia fofa com a mochila cheia de pedras, depois treino de natação com os pés amarrados. Você nunca se sentiu tão cansad'+o_a()+'.','Treino de tiro em posição incômoda, depois flexões até a falha. Um colega caveira passou dicas valiosas.','Noite sem dormir de propósito, para treinar a cabeça. Quem não aguenta a pressão não passa do segundo dia.']),G];
+}
+const FASES_COESP=[
+  {n:'Fase 1 · Triagem física',x:'Alvorada às quatro, teste de corrida, flexões, barra e abdominais. Metade da turma ainda está enjoada do café da manhã.',p:.7,s:()=>(P.condicionamento??50)/300},
+  {n:'Fase 2 · Resistência e natação',x:'Natação com farda, travessia de lago e rastejo na lama gelada. O instrutor grita que "aqui não tem mamãe".',p:.62,s:()=>P.s.sau/400+(P.condicionamento??50)/400},
+  {n:'Fase 3 · Tiro e procedimentos',x:'Tiro de precisão cansado, desmontagem de fuzil vendada e simulação de entrada tática em casa abandonada.',p:.6,s:()=>P.combate.treino/300+P.s.int/500},
+  {n:'Fase 4 · Pressão psicológica',x:'Noites sem dormir, humilhação verbal, comida jogada no chão e ordens contraditórias. O objetivo é fazer você desistir pelo cansaço da cabeça.',p:.55,s:()=>P.farda.disciplina/300+P.s.fel/400},
+  {n:'Fase 5 · Sobrevivência na mata',x:'Dias na selva com pouca água e pouca comida, navegação sem GPS e emboscada simulada de madrugada.',p:.6,s:()=>P.s.sau/400+P.s.int/500+(P.condicionamento??50)/500},
+  {n:'Fase 6 · Estágio final',x:'Semana do inferno: simulações seguidas de resgate de reféns e incursão, sem dormir, sob avaliação de todos os instrutores.',p:.6,s:()=>P.farda.merito/300+P.combate.treino/400}
+];
+function iniciarCoesp(){
+  if(bloqueioCoesp())return false;
+  const b=bopeEstado();b.tent++;b.ultimaTent=year();
+  ask('💀 Curso de Operações Especiais (COESP)',`Cem policiais se inscreveram, vindos de todo o estado. Os instrutores avisam que só uma pequena parte vai terminar, e que "o sofrimento é parte do processo". Você tem ${b.prep} ponto(s) de preparação. Quer mesmo entrar?`,[
+    ['Entrar para a primeira fase',()=>{faseCoesp(0,100,'');return ''}],
+    ['Desistir antes de começar',()=>{b.tent--;b.ultimaTent=0;return 'Você respirou fundo e achou melhor se preparar mais.'}]
+  ]);
+  return true;
+}
+function faseCoesp(i,turma,nota){
+  if(!naFarda()||!P.vivo)return;
+  const b=bopeEstado(),fa=FASES_COESP[i];
+  const tent=(rotulo,bonus,risco,msgOk)=>[rotulo,()=>{
+    const p=cl(fa.p+fa.s()-.27+b.prep*.02+bonus,.06,.9);
+    const lesao=risco&&chance(risco);
+    if(lesao){const d=rnd(8,18);S('sau',-d);P.farda.ferimentos++}
+    if(chance(p)&&!lesao){
+      const novo=Math.max(i===FASES_COESP.length-1?rnd(6,14):4,Math.round(turma*rnd(60,82)/100));
+      if(i===FASES_COESP.length-1)return formaturaBope(novo);
+      faseCoesp(i+1,novo,msgOk+' Sobraram '+novo+' na turma.');return '';
+    }
+    S('fel',-8);
+    const motivo=lesao?'Uma lesão te tirou do curso. Você saiu de maca, com o respeito de quem viu até onde você foi.':pick(['O instrutor apontou o seu nome na lista de cortados. A fase te venceu.','Na hora mais difícil, você tocou o sino. Ninguém te julgou, mas a vaga foi embora.','Você não aguentou o ritmo e foi desligad'+o_a()+' pelo comando do curso.']);
+    return ['Reprovação na '+fa.n.toLowerCase()+'. '+motivo+(b.tent<3?' Você pode tentar de novo no ano que vem.':' Foi sua última tentativa.'),B];
+  }];
+  ask(fa.n,(nota?nota+'\n\n':'')+fa.x+'\nTurma: '+turma+' em pé.',[
+    tent('Dar tudo, sem poupar nada',.12,.16,'Você deu o sangue e passou, com o corpo destruído.'),
+    tent('Manter um ritmo firme',0,.04,'Você aguentou no seu ritmo e passou.'),
+    tent('Poupar energia para a fase seguinte',-.1,0,'Você passou raspando, guardando forças.')
+  ]);
+}
+function formaturaBope(turma){
+  const f=P.farda,b=bopeEstado();
+  b.caveira=true;b.turma=turma;f.cursos.push('COESP');f.unidade='BOPE';
+  fS('merito',20);S('fel',18);registrarFarda('Caveira','Formado no COESP · turma de '+turma+' sobre 100');atualizarEmpregoFarda();
+  const med=medalha('insígnia da caveira');
+  if(P.social?.ativo)ganharSeguidores(rnd(20000,120000));
+  return ['Faca na caveira! Da turma de 100, só '+turma+' chegaram ao fim. Você recebeu a boina preta e o brasão, foi transferid'+o_a()+' para o BOPE e ganhou 25% de gratificação.'+med,G];
+}
+function incursaoBope(){
+  const f=P.farda,b=bopeEstado(),fac=Object.keys(FACCOES).filter(k=>faccaoPresente(k)).map(k=>FACCOES[k].s),alvo=fac.length?pick(fac):'o tráfico local';
+  const nivel=cl(1+Math.floor(b.ops/4),1,4);
+  const nome=pick(['Operação Escudo','Operação Boina Preta','Operação Muralha de Fogo','Operação Amanhecer','Operação Lâmina','Operação Cerco Total']);
+  const base=.5+P.combate.treino/250+f.merito/400-nivel*.04;
+  const resolve=(rotulo,bonus,risco,textoOk,textoFalha)=>[rotulo,()=>{
+    if(!naFarda())return '';
+    f.missoes++;b.ops++;
+    if(chance(risco*riscoFarda()/2.8)){return baleadoFarda('durante a '+nome)}
+    if(chance(cl(base+bonus,.1,.9))){fS('merito',rnd(12,20));b.reputacao++;return [nome+' contra '+alvo+': '+textoOk+(chance(.3)?medalha('medalha de bravura do BOPE'):''),G]}
+    fS('merito',2);return [nome+': '+textoFalha,B];
+  }];
+  ask('💀 '+nome,'O comando mandou o BOPE subir a comunidade onde '+alvo+' mantém um paiol e bocas de fumo. Mapas, drone e informante dizem que o grupo espera a incursão. Como você conduz a sua equipe?',[
+    resolve('Entrar de madrugada pela mata, em silêncio',.08,.04,'a equipe ocupou os pontos altos sem disparar e o alvo se rendeu de surpresa.','o alvo percebeu a movimentação e fugiu antes de a equipe chegar.'),
+    resolve('Avançar com o blindado "caveirão" pela via principal',.0,.07,'o blindado abriu caminho, a barricada caiu e o paiol foi apreendido.','o blindado atolou numa barricada e a operação ficou exposta a tiros de cima das lajes.'),
+    resolve('Priorizar a retirada de moradores e agir só depois',-.06,.02,'sem civis no caminho, a operação foi limpa e a comunidade agradeceu.','a demora deu tempo para o alvo reorganizar a defesa. Ninguém se feriu, mas a missão fracassou.'),
+    ['Recusar a ordem por considerá-la arriscada demais',()=>{fS('merito',-8);fS('disciplina',-5);return ['O comandante registrou a recusa. Não é covardia, mas a ficha anotou.',B]}]
+  ]);
+  return '';
+}
+function resgateBope(){
+  const f=P.farda,b=bopeEstado();f.missoes++;b.ops++;
+  const base=.5+P.s.int/300+P.combate.treino/300;
+  ask('💀 Reféns em ônibus','Um homem armado tomou um ônibus com 28 passageiros na ponte e exige um helicóptero. O comando mandou o BOPE. Dois atiradores de precisão aguardam a sua ordem.',[
+    ['Negociar por horas e cansar o sequestrador',()=>{if(!naFarda())return '';if(chance(cl(base+.1,.1,.9))){fS('merito',rnd(14,20));return ['Seis horas de conversa. Ele se rendeu e todos saíram vivos.'+medalha('medalha de negociação do BOPE'),G]}return baleadoFarda('quando a negociação falhou e ele atirou')}],
+    ['Autorizar o disparo do atirador de precisão',()=>{if(!naFarda())return '';if(chance(cl(base-.05,.1,.85))){fS('merito',rnd(16,24));return ['Um único disparo, e o ônibus estava livre. Nenhum refém ferido.'+medalha('medalha de bravura do BOPE'),G]}fS('merito',-5);return ['O tiro pegou de raspão e o sequestrador atirou para o alto. Por sorte, ninguém morreu, mas houve sindicância.',B]}],
+    ['Invadir o ônibus com a equipe de assalto',()=>{if(!naFarda())return '';if(chance(cl(base-.12,.1,.8))){fS('merito',rnd(18,26));return ['Três segundos de invasão e o sequestrador estava no chão. Todos os reféns saíram bem.'+medalha('medalha de bravura do BOPE'),G]}return baleadoFarda('durante a invasão do ônibus')}]
+  ]);
+  return '';
+}
+const EVENTOS_BOPE=[
+  {id:'bope-faca',t:'Faca na Caveira',x:'A formatura de uma nova turma do COESP: só os mais duros chegaram ao fim. Os instrutores pedem que você fale com os alunos.',ch:[['Contar que a pior fase é a da cabeça',()=>{fS('merito',5);S('fel',4);return ['A turma ouviu em silêncio e dois alunos disseram que não vão desistir.',G]}],['Dizer que quem não aguenta que desista',()=>{fS('merito',2);return 'Você foi seco, como foi com você.'}]]},
+  {id:'bope-familia',t:'A família no BOPE',x:'A sua família pede para você sair do BOPE: o risco assusta, e o fim de semana de folga nunca chega.',ch:[['Passar o fim de semana em casa',()=>{S('fel',8);return ['Churrasco em família e celular desligado. Você precisava disso.',G]}],['Dizer que é a sua vocação',()=>{S('fel',-4);return ['Ninguém discutiu, mas o clima ficou pesado.',B]}]]},
+  {id:'bope-morte',t:'Perda na tropa',x:'Um colega de equipe morreu num confronto no último fim de semana. Funeral com honras e viúva no portão do batalhão.',ch:[['Ficar ao lado da família dele',()=>{S('fel',-3);fS('integridade',3);return ['Você ajudou com os papéis e a pensão. É o lado que ninguém mostra na televisão.',G]}],['Pedir uma semana de licença',()=>{S('fel',3);S('sau',2);return 'A licença foi concedida. O luto não passou, mas ficou mais leve.'}]]},
+  {id:'bope-midia',t:'Documentário sobre o BOPE',x:'Uma produtora quer gravar um documentário sobre a rotina da sua equipe e pediu a sua autorização.',ch:[['Autorizar a gravação',()=>{if(P.social?.ativo)ganharSeguidores(rnd(10000,80000));fS('merito',3);return ['O documentário bombou e você virou rosto conhecido. O comando não gostou da exposição.',B]}],['Recusar',()=>{fS('disciplina',3);return 'Você evitou os holofotes.'}]]},
+  {id:'bope-dilema',t:'Dilema na operação',x:'Durante uma operação, um suspeito rendido tenta correr. A equipe olha para você, que é o líder.',ch:[['Mandar prender e seguir o protocolo',()=>{fS('integridade',6);fS('merito',4);return ['A câmera corporal registrou tudo. O comando elogiou o seu profissionalismo.',G]}],['Deixar a equipe resolver "à sua maneira"',()=>{fS('integridade',-25);fS('disciplina',-8);return ['O vídeo vazou, e a corregedoria abriu investigação sobre a equipe.',B]}]]},
+  {id:'bope-trauma',t:'O peso da boina preta',x:'As incursões passam na sua cabeça todas as noites. Você acorda suando e briga por qualquer coisa com a família.',ch:[['Procurar o psicólogo da tropa',()=>{S('fel',8);S('sau',4);return ['Conversar ajudou. Os melhores caveiras são os que cuidam da cabeça.',G]}],['Dizer que está tudo bem',()=>{S('fel',-10);S('sau',-3);return ['Você seguiu calado, e o peso aumentou.',B]}]]},
+  {id:'bope-proposta',t:'Proposta de empresa de segurança',x:'Uma empresa de segurança privada oferece o triplo do salário para você treinar a equipe de seguranças dela.',ch:[['Recusar e continuar na farda',()=>{fS('integridade',4);return 'Você ficou no BOPE.'}],['Fazer um bico escondido na folga',()=>{M(salarioFarda()*3,'Bico de segurança');fS('disciplina',-10);return ['Dinheiro bom, mas se a corregedoria descobrir, a punição vem.',B]}]]},
+  {id:'bope-tiroteio',t:'Tiroteio na saída da comunidade',x:'A equipe voltava de uma operação quando um grupo armado atirou da laje. Você tem segundos para decidir.',ch:[['Cobrir a equipe e recuar com o blindado',()=>{if(chance(.12))return baleadoFarda('na saída da comunidade');fS('merito',8);return ['Todos voltaram inteiros. A sua calma salvou a equipe.',G]}],['Contra-atacar pelo beco lateral',()=>{if(chance(.25))return baleadoFarda('no beco lateral');fS('merito',12);return ['O flanco funcionou e o grupo recuou. Você foi citado em boletim.',G]}]]},
+  {id:'bope-treino',t:'Treinamento de tiro com a tropa',x:'O comando organizou uma semana de treinamento com tiro real, rapel e simulações de invasão.',ch:[['Liderar o treino da equipe',()=>{P.combate.treino=cl(P.combate.treino+6);fS('merito',6);return ['Sua equipe saiu afiada. O comandante pediu que você ensine a outras equipes.',G]}],['Participar discretamente',()=>{P.combate.treino=cl(P.combate.treino+3);return 'Você treinou direito, sem aparecer.'}]]}
+];
+function eventoBope(){
+  const f=P.farda,pool=EVENTOS_BOPE.filter(e=>(f.eventos[e.id]??-99)<year()-2);
+  if(!pool.length)return eventoFarda();
+  const e=pick(pool);f.eventos[e.id]=year();
+  ask('💀 '+e.t,e.x,e.ch.map(([l,fn])=>[l,()=>naFarda()?fn():'']));
+  return true;
+}
+// O lado do crime: o BOPE sobe o morro. Quanto mais bocas, mais alto o cargo e mais calor, maior a chance. No Rio de Janeiro é bem mais frequente.
+function bopeContraTraficante(){
+  const c=P.crime,m=morro();
+  if(!naCrime()||P.age<18||estaPreso())return false;
+  const fator=BOPE_UF[P.uf]||.6;
+  const peso=(c.cargo>=2?.6:.2)+m.bocas*.18+c.calor/110+(c.cargo>=4?.6:0)+(c.guerra?.3:0);
+  const p=cl(.02+peso*.045*fator,0,.4);
+  if(!chance(p))return false;
+  c.bopeInc=(c.bopeInc||0)+1;
+  const nivel=cl(1+Math.floor((c.bopeInc-1)/2)+(c.cargo>=4?1:0),1,4);
+  const ex=!!P.farda?.bope?.caveira;
+  const poder=m.armas.pistola*2+m.armas.fuzil*6+m.armas.colete;
+  const perde=()=>{if(m.bocas>0){m.bocas--;}crS('respeito',-6);};
+  const prisao=(t)=>{const anos=prenderCrime('Prisão em operação do BOPE',2);return [t+' Pena: '+anos+' anos.',B]};
+  const fuga=(label,ch,okTxt,falhaFn)=>[label,()=>chance(cl(ch-(nivel-1)*.06+(ex?.12:0),.05,.85))?(crS('calor',8),crS('respeito',3),[okTxt,G]):falhaFn()];
+  ask('💀 O BOPE subiu o morro','Às cinco da manhã, o blindado da tropa de elite passou na rua principal. A comunidade acordou com tiros e helicóptero. Eles vieram pegar a liderança da '+faccaoAtual().s+', e o seu nome está na lista. Nível da operação: '+nivel+' de 4. O que você faz?',[
+    fuga('Fugir pelos becos e pela mata',.4+(P.condicionamento??50)/400,'Você sumiu pela mata antes de o cerco fechar. A operação apreendeu parte do estoque, mas você escapou.',()=>chance(.45)?baleado('na fuga pelos becos'):prisao('Cercad'+o_a()+' no fim do beco, você foi preso.')),
+    ['Avisar a rede e esconder armas e drogas',()=>{
+      const radio=m.armas.radio>0;
+      if(chance(cl((radio?.62:.35)-(nivel-1)*.07+(ex?.1:0),.05,.8))){crS('calor',4);return ['Com o aviso do rádio, o paiol foi escondido a tempo. A operação voltou de mãos abanando.',G]}
+      perde();return prisao('Acharam o paiol e a boca foi fechada.')
+    }],
+    ['Resistir no tiro',()=>{
+      if(chance(cl(.1+poder/70-(nivel-1)*.08+(ex?.1:0),.03,.6))){crS('respeito',10);crS('calor',20);return ['A resistência forçou a tropa a recuar. A área é sua, mas o nome pesa mais ainda para a polícia.',G]}
+      if(chance(.4)){P.flags.causaMorte='confronto com o BOPE';die(P.flags.causaMorte);return ''}
+      return baleado('num confronto com o BOPE')
+    }],
+    ['Me render e pedir advogado',()=>prisao('Você se rendeu sem reagir. O advogado conseguiu uma pena menor.')],
+    ['Tentar negociar com a tropa',()=>{
+      if(chance(.07)){crS('calor',5);return ['Foi um milagre: a tropa deixou passar. Mas isso quase nunca acontece com o BOPE.',G]}
+      perde();return prisao('O BOPE não negocia: foi preso na hora.')
+    }]
+  ]);
+  return true;
 }
 // ---------- eventos aleatórios ----------
 const EVENTOS_FARDA=[
@@ -6675,7 +6837,7 @@ function anoFarda(){
   if(f.anos===30){ask('Hora da reserva?',`Você completou 30 anos de serviço. Pode ir para a reserva remunerada com o salário integral de ${nomePosto()}, ou continuar.`,[['Ir para a reserva',()=>irParaReserva()],['Continuar na ativa',()=>'Ainda tem farda para vestir.']]);return}
   const topo=f.trilha==='oficial'&&f.posto>=trilhaAtual().postos.length-4;
   if(!exigenciaPromocao()&&chance(topo?(f.merito>=90?.22:.06):.85))promover();
-  else if(chance(.75))eventoFarda();
+  else if(chance(.75))(noBope()&&chance(.7)?eventoBope():eventoFarda());
 }
 // ---------- tela ----------
 function renderFarda(){
@@ -6697,12 +6859,12 @@ function renderFarda(){
     h+=`<div class="pol-hero" style="--pc:${c.cor}"><div class="pol-ico">${c.ico}</div><div><b>${esc(nomePosto())}</b><small>${esc(c.n+' · '+f.unidade+(f.miliciano?' · vida dupla':''))}</small></div></div>`;
     h+=`<div class="pol-meters">${barra('Mérito',f.merito,'linear-gradient(90deg,#f59e0b,#ea580c)','🏅')}${barra('Disciplina',f.disciplina,'linear-gradient(90deg,#22c55e,#15803d)','🫡')}${barra('Condicionamento',P.condicionamento??50,'linear-gradient(90deg,#0ea5e9,#6366f1)','💪')}${barra('Integridade',f.integridade,'linear-gradient(90deg,#94a3b8,#334155)','⚖️')}</div>`;
     h+=fatos([['Salário',R$(salarioFarda())+'/mês'],['Tempo de serviço',f.anos+' ano(s)'+(f.anos>=30?' · pode ir para a reserva':'')],['Próximo posto',t.postos[f.posto+1]?generoPosto(t.postos[f.posto+1])+' · '+(ex||'na próxima virada do ano'):'Topo da carreira'],['Unidade',f.unidade],['Cursos',f.cursos.join(', ')||'—'],['Medalhas',f.medalhas.length?f.medalhas.length+' · '+f.medalhas.slice(-2).join(', '):'—'],['Ocorrências e missões',String(f.missoes)],['Punições',String(f.punicoes)],['Ferimentos em serviço',String(f.ferimentos)]]);
-    const ICO={'Rotina':'🫡','Na rua':'🚨','Missões':'🌎','Carreira':'📈','Comunidade':'🤝','Folga':'💸','Saída':'🚪'};
+    const ICO={'BOPE':'💀','Rotina':'🫡','Na rua':'🚨','Missões':'🌎','Carreira':'📈','Comunidade':'🤝','Folga':'💸','Saída':'🚪'};
     let g='';
     for(const a of ACOES_FARDA){
       if(!a.ok())continue;
       if(a.grp!==g){g=a.grp;h+=`<h5>${ICO[g]} ${g}</h5>`}
-      h+=btn('farda:'+a.k,a.k==='curso'?'Fazer o '+c.curso:a.n,a.d+(a.free?'':' · 1 ponto'),a.free?'':bloqueioTempo('farda:'+a.k));
+      h+=btn('farda:'+a.k,a.k==='curso'?'Fazer o '+c.curso:a.n,a.d+(a.free?'':' · 1 ponto'),(a.dis&&a.dis())||(a.free?'':bloqueioTempo('farda:'+a.k)));
     }
   }
   h+=fichaGuerra();
@@ -6716,6 +6878,7 @@ function executarFarda(k){
   if(!naFarda())return false;
   const a=ACOES_FARDA.find(x=>x.k===acao);
   if(!a||!a.ok())return false;
+  if(a.dis&&a.dis())return false;
   if(a.free){const r=a.fx();if(r){const[t,c]=Array.isArray(r)?r:[r,G];log(t,c);mostrarResultado(t,c)}render();save();return true}
   if(bloqueioTempo('farda:'+acao))return false;
   act('farda:'+acao,a.fx);return true;
