@@ -4,6 +4,11 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.35.1 — Sobrenomes e pedidos de dinheiro
+
+- **Cada lado da família tem o seu sobrenome.** Quem tem dois sobrenomes leva o da mãe e o do pai; com um só, é o do pai e a mãe vem de outra família. O avô de cada lado carrega o sobrenome da linhagem (materno ≠ paterno) e as avós vêm de outras famílias.
+- **Pedir dinheiro à família** agora tem três tamanhos de pedido (trocado, ajuda razoável, valor alto). O quanto cada parente pode dar acompanha a renda da família, e a chance de ele recusar depende da afinidade, da confiança, do tamanho do pedido, de briga recente e de você já ter pedido há pouco. Quem recusa explica o motivo; às vezes dá só uma parte.
+
 ## Versão 0.35 — Sem pontos de ação
 
 - **Acabou o orçamento de pontos por dia e por ano.** Estudar, treinar, conviver, postar e o resto não custam mais nada: o card Agenda (pontos de hoje, pontos do ano, Próximo dia, Planejar) saiu da tela e o cabeçalho mostra só o ano.

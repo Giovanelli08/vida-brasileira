@@ -27,7 +27,7 @@ function jogo(saved) {
     setItem: (_, value) => { saved = value; }
   };
   const setup = script.replace('\nbuildStart();', '').replace(/\nhot\?\.ready\?[^\n]*\n}/, `
-    globalThis.api={act,gastarTempo,confirmarAno,boot,migrate,novoTempo,bloqueioTempo,Q,
+    globalThis.api={decidirPedido,chancePedido,capacidadeFamiliar,pedirDinheiro,act,gastarTempo,confirmarAno,boot,migrate,novoTempo,bloqueioTempo,Q,
       personagem:()=>P, carregar:p=>{P=migrate(p)}, salvar:()=>save(), abrirEpisodio,
       executarAcao,executarRelacao,atualizarCaixa,assumirCargo,sairEmprego,remuneracaoCent,
       adquirirBem,venderBem,patrimonio,atualizarBens,criarDivida,M,ganho,ofertaPromocao,
@@ -621,4 +621,35 @@ test('Prisão: estado persiste pela migração e eventos não são os da vida ex
   const k=jogo();k.carregar(JSON.parse(j.salvo()));assert.equal(k.estaPreso(),true);
   assert.equal(k.personagem().prisao.restantes,3);
   assert.equal(k.pickEvents(),1);assert.match(k.Q[0].t,/Prisão/);
+});
+
+test('família: cada lado tem o seu sobrenome (avô materno ≠ avô paterno)',()=>{
+  for(const nome of ['Helena Souza Lima','Helena Costa']){
+    const j=jogo();j.configurar({reg:'SE',cls:2,nome});j.born();
+    const p=j.personagem(),ult=n=>n.split(' ').pop();
+    const mae=p.pais[0],pai=p.pais[1];
+    assert.notEqual(ult(mae.n),ult(pai.n),'mãe e pai vêm de famílias diferentes');
+    assert.equal(ult(pai.n),ult(nome),'o pai tem o último sobrenome do personagem');
+    if(nome.split(' ').length>2)assert.equal(ult(mae.n),'Souza');
+    const avoM=p.familia.find(x=>x.papel==='Avô materno'),avoP=p.familia.find(x=>x.papel==='Avô paterno');
+    assert.equal(ult(avoM.n),ult(mae.n));assert.equal(ult(avoP.n),ult(pai.n));
+    assert.notEqual(ult(avoM.n),ult(avoP.n));
+  }
+});
+
+test('pedir dinheiro: o valor muda com a renda da família e a pessoa pode recusar',()=>{
+  const valor=cls=>{const j=jogo(),p=j.personagem();p.cls=cls;const n=pessoa(j,{a:45,rel:80});return j.capacidadeFamiliar(n,'fam')};
+  assert.ok(valor(3)>valor(1)*5,'família rica pode dar muito mais');
+  assert.ok(valor(0)<=valor(1));
+  const j=jogo(),p=j.personagem();p.cls=1;
+  const amigavel=pessoa(j,{a:45,rel:95,confianca:90}),distante=pessoa(j,{a:45,rel:10,confianca:10});
+  assert.ok(j.chancePedido(amigavel,'fam',.25)>j.chancePedido(distante,'fam',.25));
+  assert.ok(j.chancePedido(amigavel,'fam',1)<j.chancePedido(amigavel,'fam',.25),'pedir demais é mais arriscado');
+  let dados=0,negados=0;
+  for(let sd=1;sd<=60;sd++){
+    p.seed=sd*977;const m0=p.m;const n=pessoa(j,{a:45,rel:35});
+    const [txt]=[].concat(j.decidirPedido(n,'fam',1,j.capacidadeFamiliar(n,'fam')));
+    if(p.m>m0||(p.caixaCent||0)>0&&/te deu|abriu a carteira/.test(txt))dados++;else negados++;
+  }
+  assert.ok(dados>0&&negados>0,'há aceites e recusas: '+dados+'/'+negados);
 });
