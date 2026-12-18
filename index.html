@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.12</title>
+<title>Vida Brasileira — 0.21</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -552,7 +552,7 @@ body{background-color:var(--tela);background-image:repeating-linear-gradient(45d
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.12</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser. O Brasil escolhe onde e em que família você nasce.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.21</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser. O Brasil escolhe onde e em que família você nasce.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Gênero e nome</h2><div class="row"><div class="chips" id="qgen" style="flex:0 1 auto"></div><div class="row" style="flex:2 1 280px"><input id="qname" aria-label="Nome" placeholder="Nome e sobrenome"><button id="qrand" style="flex:0 0 auto">Sortear nome</button></div></div></div>
@@ -574,7 +574,7 @@ body{background-color:var(--tela);background-image:repeating-linear-gradient(45d
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.12</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.21</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -1102,7 +1102,7 @@ function M(valor,motivo='Movimentação do cotidiano'){
 }
 const temSaldo=valor=>P.caixaCent>=cent(valor);
 const totalDividas=()=>P.div.reduce((total,d)=>total+d.sCent,0);
-const patrimonio=()=>P.caixaCent+Object.values(P.ativos).reduce((total,b)=>total+b.valorCent,0)+valorLuxoCent()-totalDividas();
+const patrimonio=()=>P.caixaCent+Object.values(P.ativos).reduce((total,b)=>total+b.valorCent,0)+valorLuxoCent()+valorNegocioCent()-totalDividas();
 const novoId=prefixo=>prefixo+'-'+(++P.sequencia);
 const TRILHAS={atendimento:'Atendimento',tecnica:'Área técnica',software:'Software'};
 function trilhaCargo(j){
@@ -3673,15 +3673,7 @@ function anoIntimo(){
     ['Ignorar',()=>'Você preferiu não pensar nisso.']
   ]);
   // Gestações e pensões
-  for(const g of I.gestacoes.filter(g=>g.ano<=year())){
-    const sexo=pick(['M','F']),f=npcFamilia(sexo,0,sexo==='F'?'Filha':'Filho',pick(NM[sexo])+' '+P.nome.split(' ').pop());
-    f.parentId=g.parId;f.mora=g.mora;if(g.ausente){f.rel=5;f.confianca=5}
-    P.fil.push(f);S('fel',g.ausente?-2:10);
-    log(g.ausente?`Nasceu ${f.n}, filh${sexo==='F'?'a':'o'} seu com ${g.parNome}. Você não estava lá.`:`Nasceu ${f.n}, filh${sexo==='F'?'a':'o'} seu com ${g.parNome}!`,g.ausente?B:G);
-    marcoVida(`Nasceu ${sexo==='F'?'sua filha':'seu filho'}!`,g.ausente?`${g.parNome} deu à luz ${f.n}, ${sexo==='F'?'filha':'filho'} seu. Você não estava lá, mas agora existe uma criança com o seu sangue.`:`É ${sexo==='F'?'uma menina':'um menino'}! ${g.parNome} e o bebê estão bem. Que nome vocês vão dar?`,nomesBebe(sexo,f.n).map(nm=>[`Chamar de ${nm.split(' ')[0]}`,()=>{f.n=nm;if(!g.ausente){confete(22);tocar('conquista')}return [`${nm} nasceu${g.ausente?'':'. Bem-vind'+(sexo==='F'?'a':'o')+' ao mundo!'}`,g.ausente?'':G]}]));
-    if(g.pensao)I.pensoes.push({filhoId:f.id,nome:f.n,tipo:g.pensao,ate:year()+18,valor:g.pensao==='paga'?Math.max(4800,Math.round(reais(remuneracaoCent())*.2*(g.dobro?1.3:1))):rnd(3600,9600)});
-  }
-  I.gestacoes=I.gestacoes.filter(g=>g.ano>year());
+  nascerGestacoes();
   let saldo=0;
   for(const p of I.pensoes.filter(p=>p.ate>=year())){const v=p.tipo==='paga'?-p.valor:p.valor;M(v,'Pensão alimentícia');saldo+=v}
   if(saldo)log(saldo<0?`Pagou ${R$(-saldo)} de pensão alimentícia no ano.`:`Recebeu ${R$(saldo)} de pensão alimentícia no ano.`,saldo<0?'':G);
@@ -6307,6 +6299,7 @@ function ageUp(){
   anoArmas();
   anoDoencas();if(!P.vivo)return;
   anoIdentidade();
+  anoLote021();if(!P.vivo)return;
   if(P.age>45)S('sau',-rnd(0,2));
   if(P.age>70)S('sau',-rnd(1,5));
   recuperacaoNatural();
@@ -6402,11 +6395,7 @@ function finance(salarioCent,mensalidades){
   let bz=0;
   if(salarioCent)M(reais(salarioCent),'Salário proporcional');
   if(P.apos)M(P.apos*13,'Aposentadoria');
-  if(P.biz){
-    bz=Math.round(rnd(-10000,32000)*(1+P.s.int/200));
-    if(chance(.07)){log(`${P.biz.n} faliu.`,B);P.biz=null;S('fel',-8);bz=0}
-    else {M(bz,'Resultado do negócio');log(`Seu negócio ${bz>=0?'lucrou':'deu prejuízo de'} ${R$(Math.abs(bz))} este ano.`,bz>=0?G:B)}
-  }
+  if(P.biz)bz=anoNegocio();
   if(P.age>=10&&P.age<18)M(CLS[P.cls].mes*12,'Mesada anual');
   if(cost&&!salarioCent&&!P.apos&&!P.biz)redeDeApoio(cost);
   // Contas novas não são cobradas duas vezes no mesmo fechamento.
@@ -6468,6 +6457,9 @@ function explicarMorte(c){
     if(semTrat.length)porque=`A doença avançou sem tratamento. ${semTrat.some(d=>!d.diag)?'Os sintomas foram adiados, o diagnóstico nunca saiu a tempo':'Você sabia do problema, mas o tratamento ficou para depois'}, e ${nome(semTrat[0])} cobrou a conta.${lista}`;
     else if(comTrat.length)porque=`Mesmo com o tratamento em dia, ${nome(comTrat[0])} foi mais forte. Às vezes a medicina faz tudo certo e o corpo não responde.${lista}`;
     else porque=`Uma doença grave surgiu e evoluiu rápido demais para qualquer tratamento fazer efeito.${lista}`;
+  }else if(/overdose|cirrose|abstin|depend[eê]ncia/i.test(c)){
+    const dr=Object.entries(P.vic?.d||{}).filter(([,d])=>d.dep>=30).map(([k])=>nomeDroga(k));
+    porque=`O uso de ${dr.length?dr.join(', '):'substâncias'} foi tomando conta da vida. ${P.vic?.trat||(P.vic?.hist||[]).length?'Houve tentativas de tratamento, mas a dependência é uma condição crônica, e a recaída faz parte do caminho de muita gente.':'A ajuda profissional não chegou a tempo.'} Dependência tem tratamento: o CAPS AD atende de graça e sem encaminhamento, e os grupos de apoio acolhem sem julgamento.${lista}`;
   }else if(/natura|idade|velhice|sono/i.test(c)){
     porque=`Aos ${idade} anos, o corpo simplesmente chegou ao limite. ${pick(['O coração parou durante o sono, em paz.','Foi uma gripe mal curada que virou pneumonia, e a saúde já frágil não reagiu.','Depois de uma queda em casa e da internação que veio depois, o organismo não se recuperou.','Foi sem sofrimento: você foi dormir e não acordou.'])}`;
   }else if(/aids|hiv/i.test(c)){
@@ -6533,8 +6525,8 @@ function bloqueioTempo(k){
   if(t.hoje.includes(grupo))return 'Atividade já feita hoje';
   if((grupo==='estudo'||grupo==='treino')&&t.contagem[grupo]>=3)return 'Limite de 3 sessões neste ano';
   if(!repetivel&&P.used.includes(k))return 'Feito este ano';
-  if(t.gastoAno+custoTempo(k)>TEMPO_ANO)return 'Sem pontos neste ano';
-  if(t.gastoDia+custoTempo(k)>TEMPO_DIA)return 'Sem pontos hoje';
+  if(t.gastoAno+custoTempo(k)>tetoAno())return 'Sem pontos neste ano';
+  if(t.gastoDia+custoTempo(k)>tetoDia())return 'Sem pontos hoje';
   return '';
 }
 function gastarTempo(k){
@@ -6556,7 +6548,7 @@ function proximoDia(destino=P.tempo.dia+1){
 }
 function act(k,fn){
   if(!P?.vivo||open||P.episodio)return;
-  if(!['emp','curso','est','amigo','promocao','amor'].includes(k)&&!k.startsWith('lux:')&&!k.startsWith('vf:')&&!gastarTempo(k))return;
+  if(!['emp','curso','est','amigo','promocao','amor'].includes(k)&&!k.startsWith('lux:')&&!k.startsWith('vf:')&&!livre021(k)&&!gastarTempo(k))return;
   const r=fn();
   if(r){const[t,c]=Array.isArray(r)?r:[r];log(t,c);mostrarResultado(t,c)}
   if(P.job&&['conc','fura'].includes(k))P.desempenho=cl(P.desempenho+2);
@@ -6592,7 +6584,7 @@ function ACTS(){
   add('Lazer','mudar','Mudar de estado',bloqueioMudanca()||'R$ 5.000 · recomeçar a vida em outro estado',!bloqueioMudanca(),()=>{escolherEstado();return ''});
   add('Lazer','bal','Sair para a balada','R$ 200',a>=18&&a<60&&P.m>=200,()=>{M(-200);S('fel',5);if(chance(.15)){S('sau',-3);return['Ressaca de dois dias.',B]}return'Noite boa, voltou de app às 5 da manhã.'});
   add('Lazer','mega','Jogar na Mega-Sena','R$ 6 · chance de 1 em 50 milhões',a>=18&&P.m>=6,()=>{M(-6);const x=random();if(x<2e-8){M(60e6);S('fel',30);return['VOCÊ GANHOU A MEGA-SENA! R$ 60 milhões!',G]}if(x<1/17000){M(45000);return['Acertou a quina: R$ 45.000!',G]}if(x<1/2300){M(1000);return['Acertou a quadra: R$ 1.000.',G]}return'Nenhum número. Como sempre.'});
-  return L;
+  return [...L,...acoes021()];
 }
 const CURSOS_INTENSIVOS={
   atendimento:{nome:'Atendimento e vendas',preco:300,idade:14,escolaridade:1},
@@ -6680,7 +6672,7 @@ function CARR(){
     add('Trabalho','dem','Pedir demissão','Salário acumulado será pago na virada',true,()=>{const n=P.job.n;sairEmprego('Pedido de demissão');return `Você pediu demissão do cargo de ${n}.`;});
   }
   add('Trabalho','conc','Estudar para concurso',`Preparação atual: ${P.conc}`,a>=17,()=>{P.conc++;S('int',1);habilidade('atendimento',2);S('fel',-2);return'Mais um ano de apostila e videoaula.'});
-  add('Negócio próprio','biz',P.biz?'Fechar o negócio':`Abrir ${R().neg}`,P.biz?'Encerrar as atividades':'Investimento de R$ 15.000',a>=18&&(P.biz||P.m>=15000),()=>{if(P.biz){const n=P.biz.n;P.biz=null;return`Você fechou ${n}.`}M(-15000);P.biz={n:R().neg};S('fel',5);return[`Você abriu ${R().neg}!`,G]});
+  L.push(...negocioAcoes());
   return L;
 }
 function vagasCatalogo(){
@@ -7018,7 +7010,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(estaPreso())return'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.job)return cargoExibido(P.job);if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(estaPreso())return'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.job)return cargoExibido(P.job);if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -7052,9 +7044,9 @@ function render(){
   $('headerYear').textContent=year()+' · dia '+P.tempo.dia;
   $('diarySubtitle').textContent=P.vivo?'Sua história em '+year():'Memórias de uma vida';
   $('todayLabel').textContent='Dia '+P.tempo.dia;
-  const dia=Math.max(0,TEMPO_DIA-P.tempo.gastoDia),ano=Math.max(0,TEMPO_ANO-P.tempo.gastoAno);
-  $('dailyLabel').textContent=dia+'/'+TEMPO_DIA;$('annualLabel').textContent=ano+'/'+TEMPO_ANO;
-  $('dailyTrack').style.width=(dia/TEMPO_DIA*100)+'%';$('annualTrack').style.width=(ano/TEMPO_ANO*100)+'%';
+  const dia=Math.max(0,tetoDia()-P.tempo.gastoDia),ano=Math.max(0,tetoAno()-P.tempo.gastoAno);
+  $('dailyLabel').textContent=dia+'/'+tetoDia();$('annualLabel').textContent=ano+'/'+tetoAno();
+  $('dailyTrack').style.width=(dia/tetoDia()*100)+'%';$('annualTrack').style.width=(ano/tetoAno()*100)+'%';
   $('dayButton').disabled=$('planButton').disabled=!P.vivo||P.tempo.dia>=DIAS_ANO||!!P.episodio;
   $('netLabel').textContent=R$(reais(patrimonio()));$('debtLabel').textContent=R$(reais(totalDividas()));
   const agora=Date.now(),mesmo=ANT_STATS.vida===P;
@@ -7200,7 +7192,7 @@ function renderSheet(reset=false){
   const[t,c]=SH_T[sheet];$('sht').textContent=t;$('shh').style.setProperty?.('--sectionAccent',c);
   const box=$('acts'),scroll=box.scrollTop||0;
   let h='';
-  const list=L=>{let g='';for(const x of L){if(x.grp!==g){g=x.grp;h+=`<h5>${esc(g)}</h5>`}const livre=['emp','curso','est','promocao'].includes(x.k)||x.k.startsWith('lux:')||x.k.startsWith('vf:'),motivo=!x.ok?(x.motivo||motivoAcao(x)):livre?'':bloqueioTempo(x.k),custo=custoTempo(x.k);h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc(x.t)}<small>${esc(motivo||[x.sub,livre?'':custo+(custo===1?' ponto':' pontos')].filter(Boolean).join(' · '))}</small></button>`}};
+  const list=L=>{let g='';for(const x of L){if(x.grp!==g){g=x.grp;h+=`<h5>${esc(g)}</h5>`}const livre=['emp','curso','est','promocao'].includes(x.k)||x.k.startsWith('lux:')||x.k.startsWith('vf:')||livre021(x.k),motivo=!x.ok?(x.motivo||motivoAcao(x)):livre?'':bloqueioTempo(x.k),custo=custoTempo(x.k);h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc(x.t)}<small>${esc(motivo||[x.sub,livre?'':custo+(custo===1?' ponto':' pontos')].filter(Boolean).join(' · '))}</small></button>`}};
   const facts=rows=>`<div class="facts">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
   if(sheet==='a'){
     if(estaPreso())h+=facts([['Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
@@ -7229,6 +7221,7 @@ function renderSheet(reset=false){
     h+='<h5>Histórico de confrontos</h5>'+facts([['Treino',P.combate.treino+'%'],['Confrontos',String(P.combate.total)],['Vitórias',String(P.combate.vitorias)],['Derrotas',String(P.combate.derrotas)],['Encerrados',String(P.combate.encerrados)],['Situação penal',estaPreso()?P.prisao.restantes+' ano(s) restantes':P.prisao.foragido?'Pena pendente (fuga)':'Em liberdade'],['Anos cumpridos',String(P.prisao.cumpridos)],['Fugas',String(P.prisao.fugas)]]);
     if(P.prisao.historico.length)h+='<h5>Histórico penal</h5>'+facts(P.prisao.historico.slice(-8).reverse().map(e=>[e.ano+' · '+esc(e.tipo),e.detalhe]));
   }
+  if(sheet==='f')h+=ficha021(facts);
   if(sheet==='f'&&doencasFacts().length)h+='<h5>Saúde: doenças e tratamentos</h5>'+facts(doencasFacts());
   if(sheet==='f'&&P.ultimoRelatorio){
     const r=P.ultimoRelatorio;
@@ -7261,7 +7254,7 @@ function executarAcao(k){
   if(k==='amigo'&&P.age>=5){act(k,novaAmizade);return true}
   const x=[...ACTS(),...CARR(),...PAT(),...PATLUXO()].find(z=>z.k===k);
   if(!x?.ok)return false;
-  if(!['emp','curso','est','promocao'].includes(k)&&!k.startsWith('lux:')&&!k.startsWith('vf:')&&bloqueioTempo(k))return false;
+  if(!['emp','curso','est','promocao'].includes(k)&&!k.startsWith('lux:')&&!k.startsWith('vf:')&&!livre021(k)&&bloqueioTempo(k))return false;
   act(x.k,x.fn);
   return true;
 }
@@ -7286,6 +7279,920 @@ document.querySelectorAll('.db[data-s]').forEach(b=>b.onclick=()=>{if(!P||open)r
 $('av').onclick=()=>openSheet('f');
 $('age').onclick=confirmarAno;
 addEventListener('keydown',e=>{const pop=$('resultPop');if(e.key==='Escape'&&pop&&!pop.hidden){pop.hidden=true;return}if(e.key==='Escape'&&sheet&&!open)closeSheet();if(e.key===' '&&!open&&P&&!$('game').hidden&&e.target===document.body){e.preventDefault();if(!e.repeat)confirmarAno()}});
+
+// ---------- 0.21: fés, vícios, negócios, filhos atípicos e gravidez na adolescência ----------
+// Este bloco tem o próprio sorteio (P.rng21), para não mexer na sequência aleatória do resto do jogo.
+const r21=()=>{P.rng21=(Math.imul(P.rng21||(((P.seed||1)^0x9e3779b9)>>>0)||1,1664525)+1013904223)>>>0;return P.rng21/4294967296};
+const rnd21=(a,b)=>a+Math.floor(r21()*(b-a+1)),pick21=l=>l[Math.floor(r21()*l.length)],ch21=p=>r21()<p;
+const nomeCurto=n=>String(n||'').split(' ')[0];
+const maiusc=s=>String(s).charAt(0).toUpperCase()+String(s).slice(1);
+const cansaco=()=>P?.cansaco||0;
+// O cansaço de quem cuida (ou de quem está em abstinência) tira pontos de ação do dia e do ano.
+const tetoDia=()=>TEMPO_DIA-(cansaco()>=60?1:0);
+const tetoAno=()=>TEMPO_ANO-Math.min(5,Math.floor(cansaco()/20));
+const livre021=k=>String(k).startsWith('m21:');
+const gastar021=k=>!bloqueioTempo(k)&&gastarTempo(k);
+const falhou021=k=>bloqueioTempo(k)||'';
+ICO_ACAO.unshift(
+  [/gravid|pr[eé]-natal|planejamento reprodutivo/i,'🤰'],
+  [/droga|[aá]lcool|bebida|cigarro|vape|maconha|crack|coca[ií]na|v[ií]cio|reabilita|\bcaps\b|abstin|reca[ií]da|parar de usar/i,'🚭'],
+  [/religi|\bf[eé]\b|igreja|missa|culto|terreiro|templo|mesquita|sinagoga|centro esp[ií]rita|comunidade de f|dízimo|converter/i,'🙏'],
+  [/autis|down|at[ií]pic|terapia|\bbpc\b|inclus|cuidados de/i,'🧩'],
+  [/neg[oó]cio|empreend|funcion[aá]rio|capital de giro|microcr[eé]dito|nova unidade|vender o neg|fechar o neg/i,'🏪']
+);
+
+// ===== Fés =====
+const FES={
+  catolica:{n:'Católica',lugar:'a paróquia',rito:'a missa',festa:'a festa do padroeiro',pop:58},
+  evangelica:{n:'Evangélica',lugar:'a igreja',rito:'o culto',festa:'o congresso de jovens da igreja',pop:27},
+  espirita:{n:'Espírita',lugar:'o centro espírita',rito:'o estudo e o passe',festa:'a feira do livro espírita',pop:2},
+  umbanda:{n:'Umbanda',lugar:'o terreiro',rito:'a gira',festa:'a festa de Cosme e Damião',pop:.8},
+  candomble:{n:'Candomblé',lugar:'o terreiro',rito:'a festa de orixá',festa:'a festa de Iemanjá',pop:.5},
+  judaica:{n:'Judaica',lugar:'a sinagoga',rito:'o Shabat',festa:'o Rosh Hashaná, o ano novo judaico',pop:.12},
+  islamica:{n:'Islâmica',lugar:'a mesquita',rito:'a oração de sexta-feira',festa:'o Eid al-Fitr, a festa do fim do Ramadã',pop:.12},
+  budista:{n:'Budista',lugar:'o templo',rito:'a meditação em grupo',festa:'o Vesak, o dia de Buda',pop:.2},
+  agnosticismo:{n:'Agnosticismo',lugar:'o grupo de convivência',rito:'o encontro de amigos',festa:'o encontro de fim de ano do grupo',pop:4,sec:1},
+  ateismo:{n:'Ateísmo',lugar:'o grupo de convivência',rito:'o encontro de amigos',festa:'o encontro de fim de ano do grupo',pop:3,sec:1},
+  outras:{n:'Outra tradição (Testemunhas de Jeová, Santo Daime, hinduísmo e outras)',lugar:'o local de encontro da sua comunidade',rito:'o encontro da comunidade',festa:'a celebração anual da comunidade',pop:1.2}
+};
+function pesoFe(id,reg,uf,cls){
+  let w=FES[id].pop;
+  const R={N:{evangelica:1.25,catolica:.92},NE:{catolica:1.08,evangelica:.8,candomble:2.2,umbanda:1.2},CO:{evangelica:1.12,espirita:1.6},SE:{evangelica:1.05,umbanda:1.8,espirita:1.6,budista:3,judaica:5,islamica:2,ateismo:1.4,agnosticismo:1.4},S:{catolica:1.1,judaica:2,islamica:2.5}}[reg]||{};
+  const U={Bahia:{candomble:2.5},'Rio de Janeiro':{umbanda:2.2,evangelica:1.2},'Rio Grande do Sul':{umbanda:3},'Minas Gerais':{espirita:1.5},'São Paulo':{budista:2,judaica:2,islamica:1.5},'Paraná':{islamica:2}}[uf]||{};
+  w*=(R[id]??1)*(U[id]??1);
+  if(cls===0&&id==='evangelica')w*=1.15;
+  if(cls>=2&&['espirita','ateismo','agnosticismo','budista','judaica'].includes(id))w*=1.8;
+  return w;
+}
+function novaFe(reg,uf,cls){
+  const ids=Object.keys(FES),ws=ids.map(id=>pesoFe(id,reg,uf,cls)),t=ws.reduce((a,b)=>a+b,0);
+  let x=Math.random()*t,i=0;while(i<ids.length-1&&x>=ws[i]){x-=ws[i];i++}
+  const id=ids[i],sec=!!FES[id].sec;
+  return {id,origem:id,fervor:sec?0:Math.floor(35+Math.random()*50),com:sec?0:Math.floor(30+Math.random()*50),conv:[],intol:0,freq:0};
+}
+const religiosa=()=>!!P.fe&&!FES[P.fe.id].sec;
+const minoriaFe=()=>!!P.fe&&['umbanda','candomble','judaica','islamica','budista','ateismo','outras','espirita'].includes(P.fe.id);
+function marcosFe(id){
+  const bar=P.g==='F'?'Bat Mitzvá':'Bar Mitzvá';
+  return {
+    catolica:[[8,'Você fez a Primeira Eucaristia depois de um ano de catequese, com a família toda na paróquia.'],[15,'Você fez a Crisma, depois de meses de encontros com a turma da catequese.']],
+    evangelica:[[7,'Você passou a frequentar a Escola Bíblica Dominical e decorou versículos para a apresentação do fim do ano.'],[14,'Você se batizou nas águas, numa cerimônia emocionante com a igreja inteira.']],
+    espirita:[[7,'Você começou a evangelização infantil no centro espírita, com histórias e desenhos sobre amor ao próximo.'],[16,'Na mocidade espírita você ajudou a montar cestas e a servir sopa para quem precisava.']],
+    umbanda:[[6,'Na festa de Cosme e Damião, você ajudou a encher saquinhos de doces para as crianças do bairro inteiro.'],[13,'Você passou a acompanhar a gira e a entender o papel de cada guia dentro da casa.']],
+    candomble:[[9,'Você acompanhou a festa de um orixá no terreiro, com atabaques, cantigas e comida de santo dividida com todo mundo.'],[15,'A mãe ou pai de santo conversou com você sobre o caminho de iniciação e as obrigações da casa. A decisão é sua, no seu tempo.']],
+    judaica:[[P.g==='F'?12:13,`Você celebrou o seu ${bar}, lendo um trecho da Torá diante da comunidade, com a família emocionada.`]],
+    islamica:[[11,'Você jejuou pela primeira vez durante o Ramadã, ao lado da família, e quebrou o jejum ao pôr do sol com tâmaras e água.']],
+    budista:[[10,'Você aprendeu a meditar com a comunidade do templo e descobriu o valor do silêncio.']],
+    agnosticismo:[[12,'Você começou a fazer perguntas sobre tudo, inclusive sobre fé. Em casa, ouviu que pensar com liberdade faz parte de crescer.']],
+    ateismo:[[12,'Você percebeu que não acredita em deus nenhum. Em casa, a conversa foi sincera e respeitosa.']],
+    outras:[[10,'Você acompanhou os costumes e valores da sua comunidade, aprendendo as histórias contadas pelos mais velhos.']]
+  }[id]||[];
+}
+function converterFe(id,motivo){
+  const f=P.fe;if(!f||id===f.id||!FES[id])return '';
+  const antes=f.id,sec=!!FES[id].sec;
+  f.conv.push({ano:year(),de:antes,para:id,motivo});f.id=id;f.fervor=sec?0:rnd21(40,70);f.com=sec?0:rnd21(15,35);f.freq=0;
+  registrarEducacaoFe(id);
+  const vivos=P.pais.filter(p=>p.vivo),reacoes=[];
+  if(f.origem!==id&&P.age<30)for(const p of vivos){
+    if(ch21(.5)){p.rel=cl(p.rel-rnd21(3,9));reacoes.push(`${nomeCurto(p.n)} estranhou, mas a conversa foi aberta`)}
+  }
+  S('fel',2);
+  return [`Seu caminho de fé agora: ${FES[id].n.replace(/^(Agnosticismo|Ateísmo)$/,x=>x.toLowerCase())}. ${reacoes.length?reacoes.join('; ')+'.':'A família respeitou a sua escolha.'} Fé é um direito de cada um, e mudar de caminho faz parte da liberdade de crença.`,G];
+}
+function registrarEducacaoFe(id){P.fe.hist??=[];P.fe.hist.push({ano:year(),id})}
+function menuMudarFe(){
+  if(P.age<16)return ask('Sua fé','Aos poucos, você vai poder escolher sozinho(a) o que acredita. Por enquanto, a fé da sua casa acompanha você.',[['Entendi',()=>'']]);
+  ask('🙏 Repensar a sua fé','Cada pessoa tem o direito de crer, de não crer e de mudar de ideia, e a Constituição garante isso. Em qual caminho você quer estar?',[
+    ...Object.entries(FES).filter(([k])=>k!==P.fe.id).map(([k,x])=>[x.n,()=>converterFe(k,'escolha')]),
+    ['Continuar onde estou',()=>'']
+  ],0);
+}
+const INTOL={
+  umbanda:['Alguém pichou o muro do terreiro que você frequenta com ofensas.','Na escola ou no trabalho, um colega debochou das suas guias e roupas brancas e disse que era "coisa do mal".'],
+  candomble:['Alguém jogou lixo e pichou a porta do terreiro que você frequenta.','Num ponto de ônibus, uma pessoa xingou você por causa das suas contas e roupas de santo.'],
+  judaica:['Uma pichação com símbolo nazista apareceu perto da sinagoga.','Um colega fez uma piada sobre judeus e dinheiro, e o grupo riu.'],
+  islamica:['No ônibus, alguém fez comentários sobre o seu jeito de se vestir e perguntou se você era "terrorista".','Um conhecido disse que a sua religião era violenta, sem conhecer nada sobre ela.'],
+  budista:['Um vizinho perguntou se o templo era "seita" e se vocês "adoravam estátua".'],
+  espirita:['Um colega chamou o centro espírita de "macumba", num tom de desprezo.'],
+  ateismo:['Em um almoço de família, uma tia disse que "quem não acredita em nada não tem valores".','Um colega falou que você "só pensa assim porque ainda não passou por uma dificuldade de verdade".'],
+  agnosticismo:['Em um almoço de família, um parente insistiu que "quem tem dúvida é só porque ainda não encontrou o caminho".'],
+  outras:['Vizinhos criticaram os costumes da sua comunidade e passaram a evitar o seu grupo.'],
+  evangelica:['Colegas debocharam da sua igreja, chamando todo mundo de "crente" e dizendo que "só querem o seu dinheiro".'],
+  catolica:['Um colega de outra fé criticou a sua devoção e deixou o clima tenso na hora do almoço.']
+};
+function eventoIntolerancia(){
+  const id=P.fe.id,lista=INTOL[id];if(!lista)return false;
+  const crime=['umbanda','candomble','judaica','islamica','budista','espirita','outras'].includes(id);
+  ask('🕊️ Preconceito religioso',lista[Math.floor(r21()*lista.length)]+' O que você faz?',[
+    [crime?'Registrar boletim de ocorrência (intolerância religiosa é crime)':'Conversar com firmeza e respeito',()=>{
+      if(crime&&ch21(.65)){S('fel',3);P.fe.com=cl(P.fe.com+6);return ['A delegacia registrou o caso e a comunidade se uniu em apoio. O Disque 100 também recebe denúncias.',G]}
+      if(crime){S('fel',-1);return ['O registro foi feito, mas o processo vai demorar. Ao menos o caso ficou documentado.','']}
+      if(ch21(.6)){S('fel',3);return ['A conversa abriu os olhos de quem estava ali. Nem sempre é assim, mas hoje foi.',G]}
+      S('fel',-1);return ['A conversa não mudou a opinião de ninguém, mas você se posicionou.','']
+    }],
+    ['Explicar a sua fé com calma, sem rebater',()=>{if(ch21(.55)){S('fel',2);return ['Parte das pessoas ouviu de verdade. Informação ajuda a diminuir o preconceito.',G]}S('fel',-2);return ['A pessoa fingiu que ouviu e não mudou de ideia.','']}],
+    ['Procurar apoio na sua comunidade e em um coletivo de direitos humanos',()=>{P.fe.com=cl(P.fe.com+8);S('fel',3);return ['Você não está sozinho(a): a comunidade e o coletivo acolheram e orientaram.',G]}],
+    ['Ignorar para evitar confusão',()=>{S('fel',-3);P.fe.intol++;return ['Você engoliu a raiva, mas o episódio ficou pesando por semanas.',B]}]
+  ]);
+  return true;
+}
+const EVENTOS_FE=[
+  {id:'festa',w:4,ok:()=>religiosa(),t:()=>`${maiusc(FES[P.fe.id].festa)} reuniu a comunidade, e a cidade inteira parece ter passado por perto.`,c:()=>[
+    ['Participar e ajudar na organização',()=>{S('fel',5);P.fe.com=cl(P.fe.com+6);return ['Você ajudou, serviu, conversou e voltou cansado(a) e feliz.',G]}],
+    ['Ir só para ver os amigos',()=>{S('fel',3);return 'Passou um tempo agradável e foi embora.'}],
+    ['Ficar em casa descansando',()=>{P.fe.com=cl(P.fe.com-3);return 'Hoje o corpo pediu descanso.'}]]},
+  {id:'crise',w:2,ok:()=>religiosa()&&(P.s.fel<45||P.s.sau<40)&&P.age>=14,t:()=>`${maiusc(FES[P.fe.id].lugar)} sempre foi um porto seguro, mas, depois de tanta coisa difícil, você sentiu a fé balançar.`,c:()=>[
+    ['Conversar com alguém de confiança da comunidade',()=>{P.fe.fervor=cl(P.fe.fervor+6);S('fel',3);return ['A conversa não resolveu tudo, mas fez bem ser ouvido(a) sem julgamento.',G]}],
+    ['Buscar um psicólogo (o SUS oferece) além da fé',()=>{S('fel',4);S('sau',1);return ['Fé e cuidado profissional andam juntos: a terapia ajudou a organizar os sentimentos.',G]}],
+    ['Se afastar um pouco para pensar',()=>{P.fe.fervor=cl(P.fe.fervor-8);P.fe.com=cl(P.fe.com-5);return 'Você se afastou por um tempo para pensar com calma.'}]]},
+  {id:'convite',w:3,ok:()=>P.age>=12,t:()=>'Um colega convidou você para conhecer a casa de oração da religião dele(a), numa celebração aberta ao público.',c:()=>[
+    ['Ir com curiosidade e respeito',()=>{S('fel',3);S('int',1);return ['Foi uma experiência bonita, e você viu semelhanças que não esperava.',G]}],
+    ['Agradecer e recusar com educação',()=>'Vocês continuaram amigos, sem constrangimento.'],
+    ['Ir e se interessar de verdade pelo caminho dele(a)',()=>{if(P.age>=16){menuMudarFe();return 'Você saiu de lá pensando muito.'}S('fel',2);return 'Você ficou pensando no que viu.'}]]},
+  {id:'comunitaria',w:3,ok:()=>religiosa()&&P.fe.com>=30,t:()=>`${maiusc(FES[P.fe.id].lugar)} organizou uma campanha de arrecadação de alimentos e agasalhos para famílias da região.`,c:()=>[
+    [P.age>=18?'Doar R$ 100 e ajudar a separar as cestas':'Ajudar a separar as cestas',()=>{if(P.age>=18)M(-100,'Doação à comunidade');S('fel',5);P.fe.com=cl(P.fe.com+6);return ['Ajudar os outros fez o seu ano ficar mais leve.',G]}, ()=>P.age>=18&&!temSaldo(100)],
+    ['Divulgar a campanha nas redes e no trabalho',()=>{S('fel',2);return 'A campanha passou da meta.'}],
+    ['Não conseguir participar este ano',()=>'Faltou tempo, mas ficou a intenção.']]},
+  {id:'peregrinacao',w:2,ok:()=>religiosa()&&P.age>=10&&['catolica','evangelica','candomble','umbanda','islamica','judaica'].includes(P.fe.id),t:()=>({catolica:'A família foi a uma romaria para visitar o santuário de um santo muito querido na região.',evangelica:'A igreja organizou uma viagem de ônibus para um grande encontro nacional de louvor.',candomble:'O terreiro viajou para a festa de um orixá numa cidade vizinha.',umbanda:'O terreiro organizou uma ida à praia para a festa de Iemanjá, com flores e cantigas.',islamica:'A comunidade se reuniu num encontro nacional de famílias muçulmanas.',judaica:'A comunidade se reuniu para as grandes festas do calendário judaico.'}[P.fe.id]),c:()=>[
+    ['Ir e aproveitar',()=>{M(P.age>=18?-300:0,'Viagem da comunidade');S('fel',6);P.fe.fervor=cl(P.fe.fervor+5);return ['Foi emocionante estar entre tanta gente com a mesma fé.',G]},()=>P.age>=18&&!temSaldo(300)],
+    ['Ficar em casa',()=>'Você acompanhou de longe, pelo celular.']]},
+  {id:'casal',w:2,ok:()=>!!P.par&&P.age>=16,t:()=>`${nomeCurto(P.par.n)} tem uma relação diferente da sua com a fé, e o assunto veio à tona durante uma conversa.`,c:()=>[
+    ['Conversar com respeito e entender o outro lado',()=>{efeitoRel(P.par,'Conversa sobre fé',6,6,3);return ['Vocês perceberam que valores em comum importam mais que rótulos.',G]}],
+    ['Evitar o assunto',()=>{P.par.rel=cl(P.par.rel-2);return 'O assunto ficou por baixo do tapete.'}],
+    ['Discutir e perder a paciência',()=>{efeitoRel(P.par,'Discussão sobre fé',-8,-5,-3);return ['Vocês discutiram feio, e ficou um clima ruim.',B]}]]},
+  {id:'ateu',w:2,ok:()=>!religiosa()&&P.age>=13,t:()=>'Num almoço de família, alguém puxou o assunto "religião" e todos olharam para você.',c:()=>[
+    ['Explicar com calma a sua visão de mundo',()=>{S('fel',2);return 'Ficou claro que respeito vale para os dois lados.'}],
+    ['Mudar de assunto com bom humor',()=>'A mesa riu e o almoço seguiu em paz.'],
+    ['Responder atravessado',()=>{S('fel',-2);const p=P.pais.find(x=>x.vivo);if(p)p.rel=cl(p.rel-3);return ['O almoço ficou pesado.',B]}]]}
+];
+function eventoFe(){
+  const f=P.fe;if(!f||P.age<5)return false;
+  if(minoriaFe()&&P.age>=7&&ch21(.22)&&eventoIntolerancia())return true;
+  const pool=EVENTOS_FE.filter(e=>e.ok());if(!pool.length||!ch21(.4))return false;
+  const tot=pool.reduce((t,e)=>t+e.w,0);let x=r21()*tot,e=pool[0];for(const c of pool){if(x<c.w){e=c;break}x-=c.w}
+  const tit=P.fe.id&&!FES[P.fe.id].sec?'🙏 Fé e comunidade':'🕊️ Convivência e crenças';
+  ask(tit,e.t(),e.c());return true;
+}
+function anoFe(){
+  const f=P.fe;if(!f)return;
+  if(P.age===18)ask('🙏 Sua fé na vida adulta','Você chegou aos 18 anos. A fé da sua família ajudou a formar quem você é, mas agora a escolha é sua.',[
+    [religiosa()?'Seguir na fé em que cresci':'Continuar sem religião',()=>{S('fel',2);return religiosa()?['Você escolheu continuar na fé que conhece, agora por decisão própria.',G]:'Você segue com a sua visão de mundo, sem religião.'}],
+    ['Conhecer outras tradições e escolher com calma',()=>{menuMudarFe();return ''}]
+  ]);
+  for(const [idade,texto] of marcosFe(f.id))if(idade===P.age&&f.id===f.origem){log(texto,G);S('fel',3);f.com=cl(f.com+5);if(!FES[f.id].sec)f.fervor=cl(f.fervor+4)}
+  if(!religiosa())return;
+  if(P.age>=5){f.com=cl(f.com+(f.freq>0?rnd21(2,5):-rnd21(2,6)));if(f.freq===0&&f.fervor>20)f.fervor-=2}
+  f.freq=0;
+  if(f.com>=60)S('fel',1);
+  if(f.com>=70&&ch21(.25))S('sau',1);
+}
+
+// ===== Rede de apoio e cansaço de quem cuida =====
+function redeApoio(){
+  let n=0;
+  if(P.par&&P.par.vivo!==false&&P.par.rel>=50&&(P.par.cas||P.par.noivo||P.par.mora))n++;
+  n+=Math.min(2,[...P.pais,...P.familia.filter(x=>/^Av[óo]/.test(x.papel||''))].filter(x=>x.vivo&&x.rel>=50&&x.a<80).length);
+  if(P.fe&&religiosa()&&P.fe.com>=50)n++;
+  if(P.cuid?.grupo)n++;
+  return Math.min(4,n);
+}
+const filhosAtip=()=>P.fil.filter(f=>f.vivo&&f.atip&&f.atip.dx);
+function cargaCuidado(){
+  let c=0;
+  for(const f of filhosAtip()){if(f.mora===false||f.a>=24)continue;c+=f.atip.nv*(f.a<12?1:f.a<18?.8:.5)}
+  if(P.age<18)c+=2*P.fil.filter(f=>f.vivo&&f.a<=3&&f.mora!==false).length;
+  return c;
+}
+function atualizarCansaco(){
+  const carga=cargaCuidado(),rede=redeApoio();
+  const alvo=carga*14-(carga>0?rede*8:0)+(P.s.sau<35?10:0);
+  const antes=cansaco();
+  P.cansaco=Math.max(0,Math.min(100,Math.round(alvo)));
+  if(P.cansaco>=40&&P.cansaco!==antes)log(`Você está exausto(a): cuidar de tudo cobra o preço. Neste ano você tem ${tetoAno()} pontos de ação e ${tetoDia()} por dia. Pedir ajuda à rede de apoio ajuda a recuperar o fôlego.`,B);
+  return P.cansaco;
+}
+
+// ===== Álcool, tabaco e outras drogas: cada substância tem o próprio potencial de dependência, custo e dano. Nada de glamour. =====
+const DROGAS={
+  alcool:{n:'Álcool',leg:1,pot:.15,custo:2400,sau:[0,3],trab:3,rel:3,od:.001,abst:'tremores, suor frio e insônia'},
+  tabaco:{n:'Cigarro',leg:1,pot:.35,custo:3600,sau:[0,2],trab:0,rel:1,od:0,abst:'irritação, ansiedade e vontade constante de fumar'},
+  vape:{n:'Cigarro eletrônico',leg:0,pot:.3,custo:2400,sau:[0,2],trab:0,rel:1,od:0,abst:'irritação, ansiedade e fissura'},
+  maconha:{n:'Maconha',leg:0,pot:.09,custo:3000,sau:[0,2],trab:3,rel:2,od:0,abst:'irritabilidade, insônia e perda de apetite'},
+  cocaina:{n:'Cocaína',leg:0,pot:.3,custo:12000,sau:[2,5],trab:4,rel:4,od:.02,abst:'depressão, exaustão e fissura intensa'},
+  crack:{n:'Crack',leg:0,pot:.55,custo:9000,sau:[4,9],trab:7,rel:7,od:.03,abst:'fissura intensa, agitação e muita angústia'},
+  sintetica:{n:'Drogas sintéticas (ecstasy, ácido)',leg:0,pot:.1,custo:3600,sau:[1,4],trab:2,rel:2,od:.012,abst:'tristeza profunda e cansaço extremo'}
+};
+DOENCAS.dpoc={n:'DPOC (bronquite crônica e enfisema)',peso:0,idade:[35,95],cron:true,anual:[2,5],letalSem:.02,custoAno:1200,med:'broncodilatadores e acompanhamento pneumológico'};
+DOENCAS.cirrose={n:'Cirrose hepática',peso:0,idade:[30,95],cron:true,anual:[3,7],letalSem:.06,custoAno:2400,med:'acompanhamento no SUS e abstinência de álcool',grave:true};
+const riscoTxt=pot=>pot>=.5?'risco de dependência muito alto':pot>=.3?'risco de dependência alto':pot>=.15?'risco de dependência médio':'risco de dependência menor, mas existe';
+const vic=()=>P.vic??={d:{},trat:null,od:0,hist:[]};
+const usando=id=>{const d=vic().d[id];return !!d&&d.uso!=='nao'};
+const emTratamento=()=>{const t=vic().trat;return !!t&&t.ate>=year()};
+const viciado=()=>Object.values(vic().d).some(d=>d.uso!=='nao'&&d.dep>=50);
+const nomeDroga=id=>DROGAS[id].n.toLowerCase();
+const TXT_USO={
+  alcool:['Você bebeu mais do que pretendia. Acordou com ressaca e sem lembrar de parte da noite.','Você bebeu com o pessoal. O corpo pagou na manhã seguinte, e o dinheiro, na conta.'],
+  tabaco:['O primeiro cigarro deu tosse e tontura. O segundo, vontade de repetir, e é assim que se cria o hábito.'],
+  vape:['O vape parecia inofensivo, com aquele cheiro de fruta, mas tem nicotina. A vontade de repetir veio rápido.'],
+  maconha:['Você usou e ficou lento(a) e esquecido(a). Se você tem pouca idade, o cérebro em formação sofre mais.'],
+  cocaina:['O efeito durou pouco e a queda foi pesada: ansiedade, coração acelerado e vontade de repetir. Isso assusta, mas é assim que a dependência começa.'],
+  crack:['O efeito dura minutos e a fissura vem imediatamente. É a droga que mais rápido prende, e a que mais destrói vidas.'],
+  sintetica:['A noite pareceu intensa, mas o dia seguinte foi de tristeza e esgotamento. Misturas desconhecidas são arriscadas.']
+};
+function experimentar(id){
+  const D=DROGAS[id],V=vic(),d=V.d[id]??={uso:'nao',dep:0,limpo:0,rec:0,ini:year(),anos:0};
+  d.uso=d.uso==='regular'?'regular':'ocasional';d.ult=year();d.limpo=0;
+  d.dep=cl(d.dep+Math.round(D.pot*rnd21(8,20)*(D.pot>=.5?2:1)));
+  if(P.age>=18&&D.custo)M(-Math.round(D.custo*.08),'Gasto com '+nomeDroga(id));
+  S('sau',-rnd21(0,2));S('fel',rnd21(-2,2));
+  if(!D.leg&&P.age>=18&&ch21(.06)){S('fel',-3);log('Uma abordagem policial terminou em termo circunstanciado: porte para uso pessoal não leva à prisão, mas dá trabalho e vergonha.',B)}
+  return [pick21(TXT_USO[id])+` (${riscoTxt(D.pot)})`,B];
+}
+function menuUsar(){
+  ask('Álcool, tabaco e outras drogas','Cada substância tem o próprio potencial de dependência e de dano. Pense bem antes de usar: parar depois costuma ser bem mais difícil.',[
+    ...Object.entries(DROGAS).map(([k,D])=>[`${D.n} · ${D.leg?'legal para maiores de 18':'ilegal'} · ${riscoTxt(D.pot)}`,()=>{if(!gastar021('v21:usar:'+k))return falhou021('v21:usar:'+k);return experimentar(k)}]),
+    ['Voltar',()=>'']
+  ]);
+}
+// Tentar parar: a abstinência cobra um preço, e o tratamento e o apoio aumentam a chance de dar certo.
+function pararDeUsar(id,metodo){
+  const V=vic(),d=V.d[id],D=DROGAS[id];if(!d||d.uso==='nao')return '';
+  const bonus={sozinho:0,grupo:.2,caps:.28,clinica:.34}[metodo]||0;
+  const apoio=Math.min(.16,redeApoio()*.04);
+  const p=cl(.8-d.dep/130+bonus+apoio+(emTratamento()?.08:0),.12,.92);
+  S('sau',-Math.round(rnd21(2,8)*(D.pot>=.3?1.3:1)));S('fel',-rnd21(3,7));
+  P.cansaco=Math.min(100,cansaco()+25);
+  if(ch21(p)){
+    d.uso='nao';d.limpo=0;d.dep=Math.max(0,d.dep-25);
+    if(metodo!=='sozinho')V.trat={tipo:metodo,ate:year()+(metodo==='clinica'?1:2)};
+    S('fel',4);
+    return [`Você enfrentou a abstinência (${D.abst}) e ficou sem usar ${nomeDroga(id)}. É um dia de cada vez, e pedir ajuda não é fraqueza.`,G];
+  }
+  d.rec++;S('fel',-4);
+  return [`A fissura foi mais forte desta vez. Voltar a tentar faz parte do processo, e há ajuda: o CAPS AD atende sem precisar de encaminhamento.`,B];
+}
+function menuParar(){
+  const lista=Object.entries(vic().d).filter(([,d])=>d.uso!=='nao');
+  if(!lista.length)return;
+  ask('Tentar parar','Qual substância você quer largar? A abstinência pesa, e quem tem acompanhamento costuma ter mais chance.',[
+    ...lista.map(([k,d])=>[`${DROGAS[k].n} · dependência ${d.dep}%`,()=>{
+      ask(`Parar de usar ${nomeDroga(k)}`,'Como você quer tentar? A abstinência pode causar '+DROGAS[k].abst+'.',[
+        ['Tentar parar por conta própria',()=>gastar021('v21:parar:'+k)?pararDeUsar(k,'sozinho'):falhou021('v21:parar:'+k)],
+        ['Ir ao CAPS AD (SUS, grátis, sem encaminhamento)',()=>gastar021('v21:parar:'+k)?pararDeUsar(k,'caps'):falhou021('v21:parar:'+k)],
+        ['Entrar num grupo de apoio (AA, NA, Amor-Exigente: grátis)',()=>gastar021('v21:parar:'+k)?pararDeUsar(k,'grupo'):falhou021('v21:parar:'+k)],
+        ['Internação voluntária em clínica (R$ 18.000)',()=>{if(!gastar021('v21:parar:'+k))return falhou021('v21:parar:'+k);M(-18000,'Clínica de reabilitação');return pararDeUsar(k,'clinica')},()=>!temSaldo(18000)],
+        ['Voltar',()=>'']
+      ]);return '';
+    }]),
+    ['Voltar',()=>'']
+  ]);
+}
+function buscarAjuda(){
+  ask('Buscar ajuda profissional','Dependência é uma condição de saúde, não falta de caráter. Existem caminhos gratuitos e acolhedores.',[
+    ['CAPS AD (SUS, grátis e sem encaminhamento)',()=>{vic().trat={tipo:'caps',ate:year()+2};S('fel',3);return ['No CAPS AD você tem equipe multiprofissional, grupos e acompanhamento. Ninguém precisa enfrentar isso sozinho.',G]}],
+    ['Grupo de apoio (AA, NA, Amor-Exigente)',()=>{vic().trat={tipo:'grupo',ate:year()+3};S('fel',2);return ['As reuniões são gratuitas e anônimas. Ouvir quem passou pelo mesmo ajuda a seguir.',G]}],
+    ['Clínica ou comunidade terapêutica (R$ 18.000, internação voluntária)',()=>{M(-18000,'Clínica de reabilitação');vic().trat={tipo:'clinica',ate:year()+1};S('fel',3);return ['A internação voluntária dá um tempo de afastamento e cuidado. Depois, o acompanhamento precisa continuar.',G]},()=>!temSaldo(18000)],
+    ['Voltar',()=>'']
+  ]);
+}
+function riscoRecaida(d){return cl(.1+d.dep/250+(d.limpo<=1?.1:0)-(emTratamento()?.1:0)-(P.fe&&religiosa()&&P.fe.com>=60?.03:0)-(P.s.fel>=70?.04:0)+(P.s.fel<35?.08:0),.02,.45)}
+function recaida(id){
+  const d=vic().d[id],D=DROGAS[id];
+  ask('⚠️ Recaída',`Depois de ${d.limpo} ${d.limpo===1?'ano':'anos'} sem usar, um gatilho trouxe a vontade de volta: ${pick21(['um dia muito ruim no trabalho','uma briga em casa','uma festa em que todo mundo usava','uma notícia triste','a solidão de um domingo'])}. Recaída acontece, e não apaga o caminho que você fez.`,[
+    ['Ligar para o CAPS ou para o grupo e contar',()=>{d.rec++;d.dep=cl(d.dep+4);vic().trat={tipo:'caps',ate:year()+2};S('fel',2);return ['Você não escondeu: pediu ajuda na hora e segue sem usar. É isso que protege.',G]}],
+    ['Voltar a usar',()=>{d.rec++;d.uso='regular';d.dep=cl(d.dep+15);d.limpo=0;S('fel',-6);return [`Você voltou a usar ${nomeDroga(id)}. Dá para recomeçar quantas vezes forem necessárias.`,B]}]
+  ]);
+}
+function overdose(id){
+  const V=vic(),D=DROGAS[id];V.od++;
+  const morre=ch21(.12+(V.od>1?.1:0)+(redeApoio()?0:.08));
+  if(morre){P.flags.causaMorte='overdose de '+nomeDroga(id);die(P.flags.causaMorte);return true}
+  S('sau',-rnd21(12,28));S('fel',-8);
+  log(`Você teve uma overdose de ${nomeDroga(id)} e foi socorrido(a) pelo SAMU. Foi por pouco.`,B);
+  ask('🚑 Um aviso sério',`Depois da overdose, a equipe do hospital propôs um encaminhamento para o CAPS AD. É uma segunda chance.`,[
+    ['Aceitar o encaminhamento e se tratar',()=>{V.trat={tipo:'caps',ate:year()+2};S('fel',3);return ['Você aceitou o acompanhamento. Os primeiros meses são difíceis, mas existe equipe e existe saída.',G]}],
+    ['Dizer que foi só um episódio isolado',()=>{S('fel',-3);return ['Você preferiu não falar sobre isso. O risco continua.',B]}]
+  ]);
+  return true;
+}
+function incidenteVicio(id,d){
+  const D=DROGAS[id];
+  const trab=P.job&&!P.job.pol&&!P.job.farda,carro=!!(P.bens?.carro||P.bens?.moto||P.ativos?.carro||P.ativos?.moto);
+  const tipos=[];
+  if(trab)tipos.push('trabalho');if(P.par||P.pais.some(p=>p.vivo))tipos.push('familia');
+  if(id==='alcool'&&carro)tipos.push('transito');
+  if(['crack','cocaina'].includes(id))tipos.push('divida');
+  if(!tipos.length)return false;
+  const t=pick21(tipos);
+  if(t==='trabalho')ask('💼 Faltas no trabalho',`As faltas e o rendimento caíram por causa do ${nomeDroga(id)}, e o gestor chamou você para conversar.`,[
+    ['Contar a verdade e aceitar o encaminhamento',()=>{if(ch21(.7)){vic().trat={tipo:'caps',ate:year()+2};S('fel',2);return ['A empresa apoiou o encaminhamento e você manteve o emprego.',G]}sairEmprego('Demissão após afastamento por dependência');S('fel',-5);return ['A empresa preferiu desligar. Mas você tem direito a atendimento no SUS, e o primeiro passo foi dado.',B]}],
+    ['Negar e prometer melhorar',()=>{if(ch21(.35+d.dep/300)){sairEmprego('Demissão por faltas');S('fel',-6);return ['As faltas continuaram e você foi demitido(a).',B]}P.desempenho=cl(P.desempenho-8);return ['Você segurou o emprego por pouco.',B]}]
+  ]);
+  else if(t==='familia')ask('🏠 Conversa difícil em casa',`Sua família chamou você para conversar: eles percebem que o ${nomeDroga(id)} está tomando conta.`,[
+    ['Ouvir e aceitar ajuda',()=>{S('fel',3);for(const p of P.pais.filter(x=>x.vivo))p.rel=cl(p.rel+3);if(P.par)P.par.rel=cl(P.par.rel+3);d.dep=cl(d.dep-6);return ['Foi duro ouvir, mas ficou claro que você não está sozinho(a).',G]}],
+    ['Negar e sair batendo a porta',()=>{S('fel',-4);for(const p of P.pais.filter(x=>x.vivo))p.rel=cl(p.rel-5);if(P.par)P.par.rel=cl(P.par.rel-6);return ['A conversa terminou em briga, e o silêncio em casa ficou pesado.',B]}]
+  ]);
+  else if(t==='transito')ask('🚗 Bebida e direção',`Você foi dirigir depois de beber. Numa blitz da Lei Seca, o bafômetro acusou álcool.`,[
+    ['Aceitar a multa e a suspensão da CNH (R$ 2.934)',()=>{M(-2934,'Multa da Lei Seca');S('fel',-3);return ['A multa e a suspensão doeram menos que o que poderia ter acontecido.',B]}],
+    ['Fugir da blitz',()=>{if(ch21(.35)){S('sau',-rnd21(10,25));return ['Você bateu o carro na fuga. Sobreviveu, mas por muito pouco.',B]}M(-2934,'Multa da Lei Seca');return ['Conseguiu escapar, mas a multa chegou pelo correio.',B]}]
+  ]);
+  else ask('⚠️ Dívida com o tráfico',`O ${nomeDroga(id)} deixou uma dívida com quem vende, e as ameaças começaram.`,[
+    ['Pedir ajuda à família e ao CAPS AD',()=>{vic().trat={tipo:'caps',ate:year()+2};S('fel',-2);return ['Você contou a verdade. A família ajudou a renegociar e a rede de proteção foi acionada.',G]}],
+    [`Pagar o que dá (R$ ${P.age>=18?'1.500':'0'})`,()=>{M(-1500,'Dívida com traficante');S('fel',-3);return ['Pagou, mas a dívida continuou crescendo. O tráfico não perdoa.',B]},()=>!temSaldo(1500)]
+  ]);
+  return true;
+}
+function anoVicios(){
+  const V=vic();let incidente=false;
+  for(const [id,d] of Object.entries(V.d)){
+    const D=DROGAS[id];if(!D)continue;
+    if(d.uso==='nao'){
+      d.limpo++;d.dep=Math.max(0,d.dep-12);
+      if(d.limpo<=6&&d.dep>=15&&ch21(riscoRecaida(d)))recaida(id);
+      continue;
+    }
+    d.anos++;const reg=d.uso==='regular';
+    d.dep=cl(d.dep+Math.round(D.pot*(reg?rnd21(5,14):rnd21(2,8))*(D.pot>=.5?1.6:1)));
+    if(!reg&&d.dep>=35){d.uso='regular';log(`O uso de ${nomeDroga(id)} deixou de ser eventual e virou rotina.`,B)}
+    const peso=d.uso==='regular'?.6+d.dep/100*.8:.2,custo=Math.round(D.custo*peso);
+    if(P.age>=18&&custo)M(-custo,'Gasto com '+nomeDroga(id));
+    S('sau',-Math.round(rnd21(D.sau[0],D.sau[1])*(d.uso==='regular'?1:.4)*(P.age>=45?1.4:1)));
+    if(d.uso==='regular'){
+      if(P.job&&D.trab)P.desempenho=cl(P.desempenho-Math.round(D.trab*(1+d.dep/100)));
+      S('fel',-1-Math.floor(d.dep/40));
+      if(ch21(.6))for(const p of P.pais.filter(x=>x.vivo))p.rel=cl(p.rel-rnd21(0,D.rel));
+      if(P.par&&ch21(.6))P.par.rel=cl(P.par.rel-rnd21(0,Math.round(D.rel*1.5)));
+      if(D.od&&ch21(D.od*(.5+d.dep/80)*(P.s.sau<40?1.5:1))&&overdose(id))return;
+      if(id==='tabaco'||id==='vape'){
+        if(d.anos>=8&&ch21(.012*d.anos)&&!temDoenca('dpoc')){adoecer('dpoc');log('O cigarro cobrou a conta: você foi diagnosticado(a) com DPOC. Parar de fumar ainda ajuda.',B)}
+        if(d.anos>=15&&ch21(.012)&&!temDoenca('cancer')){adoecer('cancer');log('Exames mostraram um câncer ligado ao tabagismo. O SUS tem tratamento e dá para lutar.',B)}
+      }
+      if(id==='alcool'&&d.anos>=10&&ch21(.03)&&!temDoenca('cirrose')){adoecer('cirrose');log('O fígado deu sinais: o diagnóstico foi de cirrose. Parar de beber é parte do tratamento.',B)}
+    }
+    if(!incidente&&d.uso==='regular'&&d.dep>=30&&ch21(.12+d.dep/400)&&incidenteVicio(id,d))incidente=true;
+  }
+  if(V.trat&&V.trat.ate<year())V.trat=null;
+  if(V.trat&&!viciado())S('fel',1);
+  const dep=Object.entries(V.d).find(([,d])=>d.uso!=='nao'&&d.dep>=50);
+  if(!incidente&&dep&&!emTratamento()&&ch21(.5))ask('⚠️ Você perdeu o controle',`O uso de ${nomeDroga(dep[0])} já não é uma escolha de todo dia: é uma necessidade. Isso é dependência, uma condição de saúde que tem tratamento.`,[
+    ['Procurar ajuda profissional',()=>{buscarAjuda();return ''}],
+    ['Pedir apoio à família',()=>{for(const p of P.pais.filter(x=>x.vivo))p.rel=cl(p.rel+4);if(P.par)P.par.rel=cl(P.par.rel+3);dep[1].dep=cl(dep[1].dep-5);S('fel',2);return ['Contar para quem te ama foi o primeiro passo.',G]}],
+    ['Dizer que está tudo sob controle',()=>{S('fel',-3);return ['Negar é humano, mas o problema não some sozinho.',B]}]
+  ]);
+}
+function ofertaVicio(){
+  if(P.age<13||viciado()||P.age>50)return false;
+  const jovem=P.age<18,p=jovem?.2:.1;
+  if(!ch21(p))return false;
+  const pool=jovem?[['alcool',.4],['vape',.35],['maconha',.15],['tabaco',.1]]:[['alcool',.5],['tabaco',.15],['maconha',.14],['cocaina',.1],['sintetica',.06],['vape',.05]];
+  let x=r21(),id=pool[0][0];for(const [k,w] of pool){if(x<w){id=k;break}x-=w}
+  const D=DROGAS[id];
+  ask(jovem?'🥤 Pressão do grupo':'🍻 Convite numa festa',jovem?`Na saída da escola, uns colegas ofereceram ${nomeDroga(id)} para você experimentar. "Todo mundo faz", disseram.`:`Numa festa de amigos, alguém ofereceu ${nomeDroga(id)}: "só um pouquinho, relaxa".`,[
+    ['Recusar sem se justificar',()=>{S('fel',jovem?-1:0);return jovem?['Dizer não é uma escolha corajosa. Os verdadeiros amigos respeitam.',G]:'Você recusou e a conversa seguiu.'}],
+    ['Experimentar para não ficar de fora',()=>experimentar(id)],
+    [jovem?'Contar para um adulto de confiança':'Sair da festa',()=>{S('fel',1);return jovem?['Você contou para a coordenação e para os seus pais, que ajudaram a lidar com a situação.',G]:'Você foi embora mais cedo.'}]
+  ]);
+  return true;
+}
+
+// ===== Empreendedor: ramos, capital, funcionários, fluxo de caixa, crises, crescimento e falência =====
+const RAMOS={
+  restaurante:{n:'Restaurante',emoji:'🍽️',cat:'alim',cap:70000,rec:420000,marg:.45,vol:.3,fmin:3,fmax:15},
+  padaria:{n:'Padaria',emoji:'🥖',cat:'alim',cap:90000,rec:380000,marg:.4,vol:.2,fmin:3,fmax:12},
+  lanchonete:{n:'Lanchonete ou food truck',emoji:'🌭',cat:'alim',cap:25000,rec:150000,marg:.4,vol:.3,fmin:0,fmax:6},
+  loja:{n:'Loja de roupas e acessórios',emoji:'👗',cat:'com',cap:30000,rec:130000,marg:.4,vol:.3,fmin:0,fmax:8},
+  mercado:{n:'Mercadinho de bairro',emoji:'🛒',cat:'com',cap:100000,rec:520000,marg:.3,vol:.15,fmin:2,fmax:12},
+  oficina:{n:'Oficina mecânica',emoji:'🔧',cat:'com',cap:45000,rec:200000,marg:.45,vol:.2,fmin:1,fmax:8},
+  salao:{n:'Salão de beleza',emoji:'💇',cat:'com',cap:25000,rec:120000,marg:.55,vol:.2,fmin:0,fmax:8},
+  academia:{n:'Academia',emoji:'🏋️',cat:'com',cap:110000,rec:300000,marg:.45,vol:.25,fmin:2,fmax:10},
+  petshop:{n:'Pet shop e banho e tosa',emoji:'🐕',cat:'com',cap:50000,rec:220000,marg:.4,vol:.2,fmin:1,fmax:8},
+  agro:{n:'Sítio e agricultura',emoji:'🌾',cat:'campo',cap:120000,rec:330000,marg:.42,vol:.5,fmin:1,fmax:10},
+  obra:{n:'Construção e reformas',emoji:'🧱',cat:'campo',cap:50000,rec:400000,marg:.3,vol:.35,fmin:2,fmax:15},
+  tec:{n:'Empresa de tecnologia',emoji:'💻',cat:'dig',cap:15000,rec:180000,marg:.65,vol:.45,fmin:0,fmax:10},
+  ecommerce:{n:'Loja virtual (e-commerce)',emoji:'📦',cat:'dig',cap:20000,rec:140000,marg:.45,vol:.4,fmin:0,fmax:8}
+};
+const CATS_RAMO={alim:['🍽️ Alimentação','Restaurante, padaria ou lanchonete'],com:['🏪 Comércio e serviços','Loja, mercadinho, oficina, salão, academia ou pet shop'],campo:['🌾 Campo e construção','Agricultura e obras'],dig:['💻 Digital','Tecnologia e comércio eletrônico']};
+const NOMES_NEG=['Sabor da Terra','do Bairro','Nova Esperança','Dois Irmãos','Central','Primavera','Brasil','Família'];
+const demanda=x=>1+.22*x/(1+.2*x);
+const SAL_FUNC=Math.round(1518*13*1.35);
+const valorNegocio=()=>P.biz?Math.max(0,Math.round((P.biz.cx||0)+(P.biz.imob||0))):0;
+const valorNegocioCent=()=>cent(valorNegocio());
+function corrigirCaixaNegocio(){
+  const b=P.biz;if(!b)return;
+  if(b.cx>=0)return;
+  const falta=-b.cx;criarDivida('Capital de giro do negócio',falta,Math.round(falta*.5),.25);
+  log(`O caixa de ${b.n} ficou no vermelho e você recorreu ao capital de giro: ${R$(falta)} em dívida com juros altos.`,B);
+  b.cx=0;b.aperto=(b.aperto||0)+1;
+  if(b.aperto>=2)falencia();
+}
+function pagarNegocio(valor,motivo){
+  const b=P.biz;
+  if(b&&b.cx>=valor){b.cx-=valor;return}
+  M(-valor,motivo);
+}
+function liquidarNegocio(parcial){
+  const b=P.biz;if(!b)return 0;
+  const v=Math.round((b.cx||0)+(b.imob||0)*(parcial?.35:.7));
+  P.biz=null;if(v>0)M(v,'Venda do negócio');
+  return v;
+}
+function falencia(){
+  const b=P.biz;if(!b||b.falindo)return;b.falindo=true;
+  ask('📉 O negócio não se sustenta mais',`${b.n} acumulou prejuízos e dívidas, e o caixa não fecha. Encerrar não é fracasso pessoal: muita gente começa de novo depois de aprender com o primeiro negócio.`,[
+    ['Encerrar as atividades e pagar o que for possível',()=>{const v=liquidarNegocio(true);S('fel',-10);P.sujo=P.div.length?1:0;return [`${b.n} fechou as portas${v>0?` e a venda dos bens rendeu ${R$(v)}`:''}. Foi duro, mas o aprendizado fica.`,B]}],
+    ['Tentar renegociar com os credores (R$ 2.000 de assessoria)',()=>{M(-2000,'Assessoria de renegociação');if(ch21(.5)){b.aperto=0;b.falindo=false;b.cx=Math.max(b.cx,6000);S('fel',2);return ['A renegociação deu fôlego e os prazos foram esticados. O negócio segue.',G]}const v=liquidarNegocio(true);S('fel',-10);return ['A renegociação não saiu e o negócio acabou fechando.',B]},()=>!temSaldo(2000)]
+  ]);
+}
+const CRISES_NEG=[
+  {id:'fiscal',peso:3,ok:b=>b.formal==='informal',t:b=>`Fiscais da prefeitura visitaram ${b.n} e encontraram a atividade sem registro.`,c:b=>[
+    ['Pagar a multa e formalizar (R$ 3.000)',()=>{pagarNegocio(3000,'Multa e regularização');b.formal='mei';return ['O negócio foi regularizado como MEI e a dor de cabeça passou.',G]}],
+    ['Contestar na burocracia',()=>{if(ch21(.4))return 'O processo foi arquivado, por enquanto.';pagarNegocio(6000,'Multa por atividade irregular');return ['A multa saiu em dobro.',B]}]]},
+  {id:'inadimplencia',peso:3,ok:b=>b.anos>=1&&['restaurante','mercado','obra','tec','loja','oficina'].includes(b.ramo),t:b=>`Alguns clientes de ${b.n} atrasaram os pagamentos e o caixa apertou.`,c:b=>[
+    ['Renegociar e parcelar com os clientes',()=>{b.cx-=Math.round(valorNegocio()*.03);b.rep=cl(b.rep+3);corrigirCaixaNegocio();return 'Você perdeu um pouco, mas manteve os clientes.'}],
+    ['Cobrar com rigor e cortar o crédito',()=>{b.rep=cl(b.rep-5);return ['O dinheiro entrou, mas alguns clientes se afastaram.',B]}]]},
+  {id:'concorrente',peso:3,ok:b=>b.anos>=1&&['restaurante','padaria','mercado','loja','academia','petshop','lanchonete','salao'].includes(b.ramo),t:b=>`Uma grande rede abriu uma unidade a duas quadras de ${b.n}.`,c:b=>[
+    ['Investir em atendimento e diferenciar (R$ 4.000)',()=>{pagarNegocio(4000,'Reposicionamento do negócio');b.rep=cl(b.rep+8);corrigirCaixaNegocio();return ['A clientela fiel ficou, e o seu atendimento virou o diferencial.',G]}],
+    ['Baixar os preços para segurar a clientela',()=>{b.rep=cl(b.rep-3);b.margAno=(b.margAno||0)-.04;return ['O movimento segurou, mas a margem apertou.',B]}]]},
+  {id:'equipamento',peso:3,ok:b=>b.anos>=1,t:b=>`Um equipamento essencial de ${b.n} quebrou de vez.`,c:b=>[
+    ['Comprar um novo (R$ 8.000)',()=>{pagarNegocio(8000,'Equipamento novo');b.imob+=8000;corrigirCaixaNegocio();return 'O equipamento novo resolveu e vale como ativo.'}],
+    ['Consertar de novo e torcer',()=>{pagarNegocio(2500,'Conserto emergencial');return ch21(.5)?['O conserto aguentou.',G]:['Quebrou outra vez no meio do ano, com prejuízo.',B]}]]},
+  {id:'trabalhista',peso:2,ok:b=>b.func>=1&&b.anos>=2,t:b=>`Um ex-funcionário de ${b.n} entrou com uma ação trabalhista.`,c:b=>[
+    ['Fazer acordo (R$ 7.000)',()=>{pagarNegocio(7000,'Acordo trabalhista');corrigirCaixaNegocio();return 'O acordo encerrou o caso.'}],
+    ['Defender na Justiça',()=>{if(ch21(.45))return ['A Justiça deu razão ao negócio.',G];pagarNegocio(14000,'Condenação trabalhista');corrigirCaixaNegocio();return ['A Justiça decidiu a favor do ex-funcionário.',B]}]]},
+  {id:'clima',peso:4,ok:b=>b.ramo==='agro',t:b=>`Uma seca forte castigou a região de ${b.n}, e a safra ficou em risco.`,c:b=>[
+    ['Acionar o Proagro e o seguro rural',()=>{b.cx-=Math.round(valorNegocio()*.03);corrigirCaixaNegocio();return 'O seguro cobriu parte do prejuízo.'}],
+    ['Arriscar e seguir sem proteção',()=>{if(ch21(.5)){b.cx-=Math.round(valorNegocio()*.12);corrigirCaixaNegocio();return ['A safra perdeu muito.',B]}return ['A chuva voltou a tempo e a colheita foi boa.',G]}]]},
+  {id:'fraude',peso:3,ok:b=>b.ramo==='ecommerce'||b.ramo==='tec',t:b=>`${b.n} sofreu uma fraude: clientes pediram estorno de compras que não reconhecem.`,c:b=>[
+    ['Investir em segurança e antifraude (R$ 3.000)',()=>{pagarNegocio(3000,'Antifraude');b.rep=cl(b.rep+3);corrigirCaixaNegocio();return ['O prejuízo ficou contido e o sistema ficou mais seguro.',G]}],
+    ['Segurar o prejuízo e seguir',()=>{b.cx-=7000;corrigirCaixaNegocio();return ['O estorno doeu no caixa.',B]}]]},
+  {id:'economia',peso:3,ok:b=>true,t:b=>`A economia desacelerou e o juro subiu. O movimento de ${b.n} caiu.`,c:b=>[
+    ['Cortar custos e segurar o caixa',()=>{b.choque=.85;return 'Você apertou o cinto e protegeu o caixa neste ano.'}],
+    ['Investir em marketing mesmo assim (R$ 3.000)',()=>{pagarNegocio(3000,'Marketing em época de crise');b.choque=.92;b.rep=cl(b.rep+5);corrigirCaixaNegocio();return 'A aposta segurou parte das vendas.'}]]},
+  {id:'oportunidade',peso:3,ok:b=>b.anos>=1,t:b=>`Um vídeo mostrando ${b.n} viralizou, e um cliente grande pediu um contrato.`,c:b=>[
+    ['Aproveitar e expandir a capacidade (R$ 5.000)',()=>{pagarNegocio(5000,'Ampliação da capacidade');b.choque=1.18;b.rep=cl(b.rep+8);corrigirCaixaNegocio();return ['A aposta deu certo: o faturamento deste ano cresceu.',G]}],
+    ['Aceitar na medida do que dá para atender',()=>{b.choque=1.06;b.rep=cl(b.rep+4);return ['Você atendeu bem, sem se atropelar.',G]}]]}
+];
+function sortearCrise(b){
+  if(!ch21(.28))return null;
+  const pool=CRISES_NEG.filter(c=>c.ok(b));if(!pool.length)return null;
+  const tot=pool.reduce((t,c)=>t+c.peso,0);let x=r21()*tot;
+  for(const c of pool){if(x<c.peso)return c;x-=c.peso}
+  return pool[0];
+}
+function anoNegocio(){
+  const b=P.biz;if(!b)return 0;
+  const RM=RAMOS[b.ramo]||RAMOS.loja;b.anos=(b.anos||0)+1;
+  b.choque=1;b.margAno=0;
+  const crise=sortearCrise(b);
+  const vol=1+(r21()*2-1)*RM.vol;
+  const rec=Math.round(RM.rec*b.porte*demanda(Math.max(0,b.func-RM.fmin))*(1+.7*(b.filiais||0))*(.6+b.rep/100*.8)*vol*(1+P.s.int/500));
+  // a crise do ano já altera o choque antes de fechar as contas (as decisões chegam em seguida)
+  if(crise&&crise.id==='economia')b.choque=.9;
+  const receita=Math.round(rec*b.choque);
+  const folha=b.func*SAL_FUNC;
+  const imposto=b.formal==='informal'?0:b.formal==='mei'?972:Math.round(receita*.07);
+  const lucro=Math.round(receita*(RM.marg+b.margAno))-folha-imposto;
+  b.ultima={ano:year()-1,receita,lucro,folha,imposto};b.hist=(b.hist||[]).concat([{ano:year()-1,receita,lucro}]).slice(-8);
+  b.imob=Math.round((b.imob||0)*.93);
+  let retirada=0;
+  if(lucro>0){
+    const pct={baixa:.3,media:.55,alta:.8}[b.retirada]||.55;
+    retirada=Math.round(lucro*pct);b.cx+=lucro-retirada;
+    b.aperto=0;
+    M(retirada,'Retirada (pró-labore) do negócio');
+    S('fel',lucro>RM.rec*.1?3:1);
+    log(`${b.n}: faturou ${R$(receita)}, lucrou ${R$(lucro)} e você retirou ${R$(retirada)}.`,G);
+  }else{
+    b.cx+=lucro;S('fel',-4);
+    log(`${b.n}: faturou ${R$(receita)} e fechou o ano com prejuízo de ${R$(-lucro)}.`,B);
+    corrigirCaixaNegocio();
+  }
+  if(crise&&P.biz){
+    ask(`🏪 ${crise.id==='oportunidade'?'Oportunidade no negócio':'Crise no negócio'}`,crise.t(b),crise.c(b).map(([l,fn,dis])=>[l,()=>P.biz===b?fn():'O negócio já não existe mais.',dis]));
+  }else if(P.biz&&lucro>RM.rec*.18&&b.func<RM.fmax&&b.anos>=2&&ch21(.3)){
+    ask('📈 O negócio está crescendo',`${b.n} anda bem e a demanda pede mais gente.`,[
+      ['Contratar mais um funcionário',()=>{if(b.formal==='mei'&&b.func>=1)return 'Como MEI, você só pode ter um funcionário. Formalize como microempresa (ME) para crescer.';b.func++;b.rep=cl(b.rep+2);return [`Mais um funcionário na equipe de ${b.n}.`,G]}],
+      ['Manter o tamanho e reforçar o caixa',()=>{b.cx+=2000;return 'Você preferiu crescer devagar.'}]
+    ]);
+  }
+  return lucro;
+}
+function abrirNegocio(){
+  if(P.age<18||P.biz)return;
+  ask('🏪 Abrir um negócio','Qual setor interessa mais? Cada ramo tem investimento, margem e riscos diferentes.',[
+    ...Object.entries(CATS_RAMO).map(([k,[n,d]])=>[`${n} · ${d}`,()=>{
+      ask(n,'Escolha o ramo.',[
+        ...Object.entries(RAMOS).filter(([,r])=>r.cat===k).map(([id,r])=>[`${r.emoji} ${r.n} · a partir de ${R$(Math.round(r.cap*.5))}`,()=>{escolherPorte(id);return ''}]),
+        ['Voltar',()=>{abrirNegocio();return ''}]
+      ]);return '';
+    }]),
+    ['Voltar',()=>'']
+  ]);
+}
+function escolherPorte(id){
+  const r=RAMOS[id],peq=Math.round(r.cap*.5),padrao=r.cap;
+  ask(`${r.emoji} ${r.n}`,`Como começar? O pequeno começa mais barato, mas com menos faturamento. Com microcrédito você financia 80% do valor, com juros.`,[
+    [`Pequeno, com o meu dinheiro (${R$(peq)})`,()=>fundarNegocio(id,.5,false),()=>!temSaldo(peq)],
+    [`Pequeno, com microcrédito (entrada de ${R$(Math.round(peq*.2))})`,()=>fundarNegocio(id,.5,true),()=>!temSaldo(Math.round(peq*.2))||!!P.sujo],
+    [`Padrão, com o meu dinheiro (${R$(padrao)})`,()=>fundarNegocio(id,1,false),()=>!temSaldo(padrao)],
+    [`Padrão, com microcrédito (entrada de ${R$(Math.round(padrao*.2))})`,()=>fundarNegocio(id,1,true),()=>!temSaldo(Math.round(padrao*.2))||!!P.sujo],
+    ['Voltar',()=>'']
+  ]);
+}
+function fundarNegocio(id,porte,credito){
+  const r=RAMOS[id];if(P.biz||P.age<18)return '';
+  const total=Math.round(r.cap*porte),emp=credito?Math.round(total*.8):0;
+  M(-(total-emp),'Investimento no negócio');
+  if(emp)criarDivida('Microcrédito do negócio',emp,Math.round(emp*.4),.16);
+  const nome=`${r.n.split(' ')[0]} ${pick21(NOMES_NEG)}`;
+  P.biz={n:nome,ramo:id,porte,ano:year(),anos:0,cx:Math.round(total*.25),imob:Math.round(total*.75),func:r.fmin,rep:50,formal:'mei',retirada:'media',aperto:0,hist:[],filiais:0};
+  S('fel',6);
+  return [`${nome} abriu as portas! Começa a aventura de ser dono(a) do próprio negócio: a lucratividade, os funcionários e as contas agora dependem de você.`,G];
+}
+function negocioAcoes(){
+  const b=P.biz,a=P.age,L=[],add=(grp,k,t,sub,ok,fn,motivo)=>L.push({grp,k,t,sub,ok,fn,motivo});
+  const GR='Negócio próprio';
+  if(!b){
+    add(GR,'m21:abrirneg','Abrir um negócio','Ramos de restaurante a tecnologia · vários portes e formas de financiar',a>=18,()=>{abrirNegocio();return ''});
+    return L;
+  }
+  const RM=RAMOS[b.ramo]||RAMOS.loja,u=b.ultima;
+  add(GR,'neg:info',`${RM.emoji} ${b.n}`,'',false,()=>'',`${b.func} funcionário(s) · caixa do negócio ${R$(Math.round(b.cx))} · reputação ${b.rep}% · ${b.formal==='informal'?'sem registro':b.formal==='mei'?'MEI':'microempresa (ME)'}${u?` · último ano: faturou ${R$(u.receita)} e lucrou ${R$(u.lucro)}`:''}`);
+  add(GR,'neg:contratar','Contratar um funcionário',`${R$(SAL_FUNC)} por ano entre salário e encargos`,b.func<RM.fmax,()=>{
+    if(b.formal==='mei'&&b.func>=1)return ['Como MEI, você só pode ter um funcionário. Formalize como microempresa (ME) para crescer.',B];
+    b.func++;b.rep=cl(b.rep+2);return [`Você contratou mais uma pessoa para ${b.n}.`,G]});
+  add(GR,'neg:demitir','Reduzir a equipe',`Mínimo do ramo: ${RM.fmin} · indenização de R$ 4.000`,b.func>RM.fmin,()=>{pagarNegocio(4000,'Verbas rescisórias');b.func--;S('fel',-3);corrigirCaixaNegocio();return ['Reduzir a equipe nunca é fácil, mas as contas pediram.',B]});
+  add(GR,'neg:marketing','Campanha de marketing','R$ 4.000 · reputação +10',b.rep<100&&(b.cx>=4000||temSaldo(4000)),()=>{pagarNegocio(4000,'Marketing do negócio');b.rep=cl(b.rep+10);return ['A campanha trouxe gente nova para o negócio.',G]});
+  if(b.formal!=='me')add(GR,'neg:formalizar',b.formal==='informal'?'Registrar como MEI':'Virar microempresa (ME)',b.formal==='informal'?'Grátis · CNPJ, nota fiscal e contribuição ao INSS':'R$ 1.500 de contador · sem limite de funcionários, imposto de 7%',b.formal==='informal'||temSaldo(1500),()=>{if(b.formal==='mei')M(-1500,'Contador e registro');b.formal=b.formal==='informal'?'mei':'me';b.rep=cl(b.rep+2);return ['O negócio está mais seguro e pode crescer com mais tranquilidade.',G]});
+  add(GR,'neg:retirada',`Mudar a retirada (hoje: ${b.retirada})`,'Quanto do lucro vai para o seu bolso: baixa (30%), média (55%) ou alta (80%)',true,()=>{b.retirada=b.retirada==='baixa'?'media':b.retirada==='media'?'alta':'baixa';return `Retirada ajustada para ${b.retirada}.`});
+  add(GR,'neg:aporte','Colocar dinheiro do bolso no negócio','R$ 10.000 para o caixa',temSaldo(10000),()=>{M(-10000,'Aporte no negócio');b.cx+=10000;return 'O caixa do negócio ganhou fôlego.'});
+  add(GR,'neg:giro','Pedir capital de giro (Pronampe)','R$ 30.000 com juros de 14% ao ano',!P.sujo&&!P.div.some(d=>d.n==='Pronampe'),()=>{criarDivida('Pronampe',30000,15000,.14);b.cx+=30000;return ['O capital de giro entrou no caixa do negócio. Cuidado para não se enrolar com as parcelas.',G]});
+  add(GR,'neg:ampliar','Abrir uma nova unidade',`${R$(Math.round(RM.cap*.8))} do seu bolso · mais faturamento e mais equipe`,(b.filiais||0)<2&&b.anos>=2&&(u?.lucro||0)>0&&temSaldo(Math.round(RM.cap*.8)),()=>{M(-Math.round(RM.cap*.8),'Nova unidade');b.filiais=(b.filiais||0)+1;b.imob+=Math.round(RM.cap*.6);b.func+=RM.fmin||1;return [`${b.n} ganhou uma nova unidade.`,G]});
+  add(GR,'neg:vender','Vender o negócio',`Valor estimado: ${R$(Math.round(valorNegocio()*.9+(u?Math.max(0,u.lucro)*2:0)))}`,true,()=>{
+    ask('Vender o negócio?',`Você vende ${b.n} pelo valor estimado e o dinheiro entra no seu caixa.`,[['Vender',()=>{const v=Math.round(valorNegocio()*.9+(u?Math.max(0,u.lucro)*2:0));P.biz=null;M(v,'Venda do negócio');S('fel',2);return [`Você vendeu o negócio por ${R$(v)}.`,G]}],['Voltar',()=>'']]);return ''});
+  add(GR,'neg:fechar','Fechar o negócio','Liquidar bens e quitar o caixa',true,()=>{
+    ask('Fechar o negócio?',`${b.n} encerra as atividades e o que sobrar volta para você.`,[['Fechar',()=>{const n=b.n,v=liquidarNegocio(false);S('fel',-3);return `Você fechou ${n}${v>0?` e recebeu ${R$(v)} pelos bens`:''}.`}],['Voltar',()=>'']]);return ''});
+  return L;
+}
+
+// ===== Gravidez na adolescência: um acontecimento indesejado, tratado com realismo e respeito (nada explícito) =====
+function nascerGestacoes(){
+  const I=P.intimo;if(!I)return;
+  for(const g of I.gestacoes.filter(g=>g.ano<=year())){
+    const sexo=pick(['M','F']),f=npcFamilia(sexo,0,sexo==='F'?'Filha':'Filho',pick(NM[sexo])+' '+P.nome.split(' ').pop());
+    f.parentId=g.parId;f.mora=g.mora;if(g.ausente){f.rel=5;f.confianca=5}
+    P.fil.push(f);S('fel',g.ausente?-2:10);
+    log(g.ausente?`Nasceu ${f.n}, filh${sexo==='F'?'a':'o'} seu com ${g.parNome}. Você não estava lá.`:`Nasceu ${f.n}, filh${sexo==='F'?'a':'o'} seu com ${g.parNome}!`,g.ausente?B:G);
+    marcoVida(`Nasceu ${sexo==='F'?'sua filha':'seu filho'}!`,g.ausente?`${g.parNome} deu à luz ${f.n}, ${sexo==='F'?'filha':'filho'} seu. Você não estava lá, mas agora existe uma criança com o seu sangue.`:`É ${sexo==='F'?'uma menina':'um menino'}! ${g.parNome} e o bebê estão bem. Que nome vocês vão dar?`,nomesBebe(sexo,f.n).map(nm=>[`Chamar de ${nm.split(' ')[0]}`,()=>{f.n=nm;if(!g.ausente){confete(22);tocar('conquista')}return [`${nm} nasceu${g.ausente?'':'. Bem-vind'+(sexo==='F'?'a':'o')+' ao mundo!'}`,g.ausente?'':G]}]));
+    if(g.pensao)I.pensoes.push({filhoId:f.id,nome:f.n,tipo:g.pensao,ate:year()+18,valor:g.pensao==='paga'?Math.max(4800,Math.round(reais(remuneracaoCent())*.2*(g.dobro?1.3:1))):rnd(3600,9600)});
+    if(g.adolescente)P.flags.maeouPaiAdolescente=year();
+  }
+  I.gestacoes=I.gestacoes.filter(g=>g.ano>year());
+}
+function pausarEscola(){
+  if(!P.sch||P.escolaPausada)return;
+  P.escolaPausada={sch:P.sch,escola:JSON.parse(JSON.stringify(P.escola))};
+  P.sch=null;registrarEducacao('Escola','Afastamento temporário (gravidez ou paternidade na adolescência)');
+}
+function retomarEscola(){
+  const e=P.escolaPausada;if(!e)return '';
+  P.sch=e.sch;P.escola=e.escola;P.escola.ano={};P.escolaPausada=null;
+  registrarEducacao('Escola','Retomada dos estudos');S('fel',4);S('int',1);
+  return ['Você voltou a estudar, com o bebê na creche ou com a família ajudando. Terminar a escola é um passo importante para o futuro.',G];
+}
+function gestAdol(n,extra){P.intimo.gestacoes.push({ano:year()+1,parId:n.id,parNome:n.n,adolescente:true,...extra})}
+function parceiroAdolescente(){
+  if(P.par&&P.par.a>=14&&P.par.a<=22&&P.par.g!==P.g&&P.par.vivo!==false)return P.par;
+  const g=P.g==='F'?'M':'F';
+  const n=prepararNPC({...person(g,Math.max(14,Math.min(19,P.age+rnd21(-1,2))),rnd21(0,2),pick21(COR)),rel:rnd21(45,75)},'Namoro');
+  n.origem='Escola';n.confianca=40;n.status='Solteiro(a)';n.romance=40;
+  if(!P.par)P.conhecidos.push(n);
+  return n;
+}
+// 0: a família acolheu · 1: ficou abalada, mas apoiou · 2: reagiu mal no início
+function reacaoFamiliaGravidez(){
+  const pais=P.pais.filter(p=>p.vivo);if(!pais.length)return 1;
+  const media=pais.reduce((t,p)=>t+p.rel,0)/pais.length;
+  const rigida=P.fe&&['catolica','evangelica','islamica'].includes(P.fe.id)&&P.fe.fervor>=60;
+  const p=cl(media/100-(rigida?.1:0),.2,.9);
+  return ch21(p)?0:ch21(.8)?1:2;
+}
+function textoReacao(r){
+  const mae=P.pais[0]&&P.pais[0].vivo?nomeCurto(P.pais[0].n):'Seus pais';
+  const rel=P.fe&&religiosa()&&P.fe.com>=50?' A comunidade de fé da família também ofereceu apoio.':'';
+  return r===0?[`${mae} chorou, abraçou você e disse que vão resolver tudo juntos.${rel}`,G]:r===1?[`${mae} ficou muito abalada e a conversa foi dura, mas a família decidiu apoiar.${rel}`,'']:[`A primeira reação foi de raiva e silêncio. Passaram semanas até a poeira baixar, e o apoio veio depois.`,B];
+}
+function efeitoFamiliaGravidez(r){
+  for(const p of P.pais.filter(x=>x.vivo))p.rel=cl(p.rel+(r===0?4:r===1?-2:-9));
+  S('fel',r===0?3:r===1?-3:-8);
+}
+function gravidezAdolescenteEu(){
+  const n=parceiroAdolescente();
+  ask('🤰 Teste positivo na adolescência',`Aos ${P.age} anos, o teste de farmácia deu positivo. É normal sentir medo, dúvida e culpa, e é normal querer conversar com alguém. O SUS faz o pré-natal, o parto e o acompanhamento de graça, e você tem direito a atendimento com sigilo. Para quem você conta primeiro?`,[
+    ['Para a minha mãe, o meu pai ou um responsável',()=>{const r=reacaoFamiliaGravidez();efeitoFamiliaGravidez(r);decisaoGravidezEu(n,r);return textoReacao(r)}],
+    ['Para a enfermeira do posto de saúde',()=>{P.flags.apoioProfissional=year();S('fel',2);decisaoGravidezEu(n,1,true);return ['A enfermeira acolheu, explicou o pré-natal e ofereceu ajuda para contar à família.',G]}],
+    [`Para ${nomeCurto(n.n)}`,()=>{n.rel=cl(n.rel+(ch21(.6)?5:-8));decisaoGravidezEu(n,1);return `${nomeCurto(n.n)} ficou assustado(a), mas ouviu você.`}]
+  ]);
+}
+function decisaoGravidezEu(n,r,prof){
+  ask('🤰 E agora?',`A gravidez segue, e agora vem a decisão do que fazer a partir daqui. Existem caminhos legais e acolhedores: ficar com o bebê com o apoio da família, ou fazer a entrega voluntária para adoção, que é um direito previsto no ECA e é feita com acompanhamento e sigilo.`,[
+    ['Ter o bebê e continuar estudando (exercícios domiciliares e licença escolar previstos em lei)',()=>{
+      const copai=ch21(cl(n.rel/100,.2,.8));gestAdol(n,{mora:true,copai});
+      if(P.escola?.ano)P.escola.ano.suspenso=1;
+      efeitoRel(n,'Gravidez na adolescência',copai?4:-8,copai?4:-8,0);
+      return [`Você vai seguir com a gravidez e com a escola, que concedeu os exercícios domiciliares. ${copai?`${nomeCurto(n.n)} prometeu participar.`:`${nomeCurto(n.n)} se afastou.`}`,copai?G:B]}],
+    ['Ter o bebê e parar de estudar por um tempo',()=>{
+      const copai=ch21(cl(n.rel/100,.2,.8));gestAdol(n,{mora:true,copai});pausarEscola();S('fel',-2);
+      return ['Você vai ficar um tempo longe da escola para cuidar da gravidez e do bebê. Voltar a estudar depois (inclusive pela EJA) continua possível.',B]}],
+    ['Fazer a entrega voluntária para adoção (acompanhada e em sigilo)',()=>{
+      S('fel',-8);log('A entrega voluntária foi feita com acompanhamento da Vara da Infância, em sigilo e sem julgamento.');
+      return 'Uma decisão difícil, tomada com cuidado, e que a lei protege.'}]
+  ]);
+}
+function gravidezAdolescenteEle(n){
+  ask('🤰 Uma notícia que muda tudo',`${nomeCurto(n.n)} contou que está grávida e que você é o pai. Você tem ${P.age} anos, e uma criança vai precisar de você.`,[
+    ['Assumir e continuar na escola, com a ajuda da família',()=>{
+      gestAdol(n,{mora:false,copai:true});if(P.escola?.ano)P.escola.ano.suspenso=1;efeitoRel(n,'Paternidade assumida',8,10,0);S('fel',-2);
+      for(const p of P.pais.filter(x=>x.vivo))p.rel=cl(p.rel-2);
+      return ['Você assumiu a paternidade e vai conciliar a escola com a nova responsabilidade. A família vai ajudar como puder.',G]}],
+    ['Assumir e largar a escola para trabalhar',()=>{
+      gestAdol(n,{mora:false,copai:true});pausarEscola();efeitoRel(n,'Paternidade assumida',8,10,0);
+      if(P.age>=16)M(rnd21(2500,6000),'Bicos para ajudar com o bebê');S('fel',-3);
+      return ['Você largou a escola para trabalhar e ajudar com o bebê. Voltar a estudar depois (EJA, supletivo) continua possível.',B]}],
+    ['Ficar com medo e se afastar',()=>{
+      gestAdol(n,{mora:false,pensao:'paga',dobro:true});efeitoRel(n,'Abandono',-20,-25,-5);S('fel',-6);
+      for(const p of P.pais.filter(x=>x.vivo))p.rel=cl(p.rel-6);
+      return ['Você se afastou. A paternidade será reconhecida e a pensão virá quando você tiver renda, mas a criança vai crescer sentindo a sua ausência.',B]}]
+  ]);
+}
+function anoGravidezAdolescente(){
+  if(P.age<14||P.age>17||estaPreso()||P.trans?.assumida)return;
+  if((P.intimo.gestacoes||[]).length)return;
+  const feminino=P.g==='F',ori=P.sexual?.orient;
+  if(ori==='gay'&&!P.sexual?.reprimida)return;
+  const par=!!(P.par&&P.par.g!==P.g&&P.par.a>=14);
+  let p=feminino?.016+(P.cls===0?.012:P.cls===1?.005:0)+(par?.025:0):(par?.02:.004);
+  if(P.age===14)p*=.5;
+  if(P.flags.preven&&year()-P.flags.preven<=1)p*=.3;
+  if(P.intimo?.contracepcao)p*=.2;
+  if(!ch21(p))return;
+  if(feminino)gravidezAdolescenteEu();else gravidezAdolescenteEle(parceiroAdolescente());
+}
+
+// ===== Filhos com autismo ou síndrome de Down =====
+const ATIP={autismo:{curto:'autismo',n:'Transtorno do Espectro Autista (TEA)'},down:{curto:'síndrome de Down',n:'síndrome de Down'}};
+const TERAPIAS={
+  fono:{n:'Fonoaudiologia',custo:7200,para:['autismo','down']},
+  to:{n:'Terapia ocupacional',custo:7200,para:['autismo','down']},
+  psi:{n:'Psicologia (abordagem comportamental)',custo:9600,para:['autismo']},
+  fisio:{n:'Fisioterapia',custo:6000,para:['down']},
+  musica:{n:'Musicoterapia ou equoterapia',custo:4800,para:['autismo','down']}
+};
+const ele=f=>f.g==='F'?'ela':'ele',oa=f=>f.g==='F'?'a':'o';
+function rolarAtipia(f){
+  if(f.atip!==undefined)return;
+  if(f.a>6){f.atip=null;return}
+  const idadeMae=P.g==='F'?P.age:(P.par?.g==='F'?P.par.a:30);
+  const down=.003*(idadeMae>=35?4:1),tea=.025,x=r21();
+  if(x<down)f.atip={t:'down',nv:rnd21(1,2),dx:null,dxIdade:0,prog:40,terap:{},cardio:ch21(.4)};
+  else if(x<down+tea)f.atip={t:'autismo',nv:pick21([1,1,2,2,3]),dx:null,dxIdade:rnd21(2,4),prog:40,terap:{}};
+  else f.atip=null;
+}
+function suspeitaAutismo(f){
+  const n=nomeCurto(f.n),at=f.atip;
+  ask(`🧩 ${n}: sinais que chamam atenção`,`${n} fala pouco, evita o olhar e se incomoda muito com barulho e mudanças na rotina. Você percebe que ${ele(f)} se desenvolve num ritmo diferente. Quanto antes a avaliação, melhor a estimulação, e ninguém tem culpa.`,[
+    ['Levar ao pediatra e pedir encaminhamento pelo SUS',()=>{at.dxQuando=year()+1;return 'A consulta foi marcada: a fila é longa, mas o encaminhamento saiu.'}],
+    ['Pagar uma avaliação particular com neuropediatra (R$ 1.800)',()=>{M(-1800,'Avaliação com neuropediatra');confirmarDx(f);return ''},()=>!temSaldo(1800)],
+    ['Esperar: "cada criança tem o seu tempo"',()=>{at.dxQuando=year()+2;at.atraso=true;return ['Esperar custa tempo de estimulação, e a angústia cresce.',B]}]
+  ]);
+}
+function confirmarDx(f){
+  const at=f.atip,n=nomeCurto(f.n),down=at.t==='down';
+  at.dx=year();at.terap=down?{fono:'sus',fisio:'sus'}:{fono:'sus',to:'sus'};
+  const txt=down?`${n} nasceu com síndrome de Down, uma condição genética (trissomia do 21), que não é doença. Com estimulação precoce, escola e carinho, crianças com síndrome de Down aprendem, se desenvolvem e têm vida plena, e a família não está sozinha: o SUS e as associações ajudam.`:`O diagnóstico veio: ${n} está no espectro autista (nível de suporte ${at.nv}). Autismo não é doença nem culpa de ninguém: é uma forma diferente de perceber o mundo. A Lei Berenice Piana garante direitos, como terapias, escola inclusiva e atendimento prioritário.`;
+  ask(`🧩 ${down?'Chegou':'Diagnóstico de'} ${n}`,txt,[
+    ['Abraçar e procurar a equipe de saúde',()=>{S('fel',down?6:2);f.rel=cl(f.rel+5);return ['Vocês abraçaram a notícia juntos. Os primeiros passos: fila do SUS e acompanhamento do pediatra.',G]}],
+    ['Buscar informações e outras famílias (associação e grupo de pais)',()=>{P.cuid={...P.cuid,grupo:true};S('fel',3);return ['Conhecer outros pais e mães foi um alívio: tem muita informação boa e muito acolhimento.',G]}],
+    ['Precisar de um tempo para absorver a notícia',()=>{S('fel',-3);return ['É normal precisar de um tempo. Sentir medo e amor ao mesmo tempo faz parte.','']}]
+  ]);
+}
+const estadoTerapia=(f,id)=>{const v=f.atip.terap?.[id];return !v?'não faz':v==='sus'?(f.atip.vaga?.[id]?'SUS (com vaga)':'SUS (na fila)'):v==='plano'?'plano de saúde':'particular'};
+function menuTerapias(f){
+  const at=f.atip,n=nomeCurto(f.n);
+  ask(`Terapias de ${n}`,'No SUS é grátis, mas costuma ter fila; o plano cobre com coparticipação; o particular é mais rápido e mais caro.',[
+    ...Object.entries(TERAPIAS).filter(([,T])=>T.para.includes(at.t)).map(([id,T])=>[`${T.n} · ${estadoTerapia(f,id)}`,()=>{
+      ask(T.n,`Como ${n} vai fazer ${T.n.toLowerCase()}?`,[
+        ['Pelo SUS (grátis, com fila)',()=>{at.terap[id]='sus';return `${T.n} de ${n} pelo SUS.`}],
+        ['Pelo plano de saúde',()=>{at.terap[id]='plano';return `${T.n} de ${n} pelo plano de saúde.`},()=>!temPlano()],
+        [`Particular (${R$(T.custo)} por ano)`,()=>{at.terap[id]='part';return `${T.n} de ${n} no particular.`},()=>P.age<18||!temSaldo(T.custo)],
+        ['Parar',()=>{delete at.terap[id];return `${n} parou ${T.n.toLowerCase()}.`}],
+        ['Voltar',()=>'']
+      ]);return '';
+    }]),
+    ['Voltar',()=>'']
+  ]);
+}
+function menuEscola(f){
+  const at=f.atip,n=nomeCurto(f.n);
+  ask(`Escola de ${n}`,'A Lei Brasileira de Inclusão garante a matrícula na escola comum, com atendimento educacional especializado. Recusar a matrícula é crime.',[
+    ['Escola comum, com atendimento especializado (inclusão)',()=>{
+      if(ch21(.25)){
+        ask('🏫 A escola recusou a matrícula',`A escola disse que "não está preparada" para receber ${n}. Isso é proibido: recusar a matrícula de pessoa com deficiência é crime (Lei 13.146/2015).`,[
+          ['Denunciar ao Ministério Público, ao Conselho Tutelar e à Defensoria',()=>{if(ch21(.85)){at.esc='inclusiva';S('fel',3);return [`A matrícula saiu e a escola foi orientada. ${n} vai estudar com apoio.`,G]}at.esc='casa';S('fel',-2);return ['O processo vai demorar e, enquanto isso, '+n+' fica em casa. Mas a denúncia foi feita e ajuda outras famílias.','']}],
+          ['Procurar outra escola',()=>{at.esc='inclusiva';return `${n} foi matriculad${oa(f)} em outra escola, que recebeu bem.`}],
+          ['Matricular numa escola especial (como as APAEs) por enquanto',()=>{at.esc='especial';return `${n} vai para a escola especial, com equipe preparada.`}]
+        ]);return 'A conversa não foi simples, e a escola mostrou resistência.'}
+      at.esc='inclusiva';S('fel',2);return [`${n} foi matriculad${oa(f)} na escola comum, com apoio do atendimento educacional especializado.`,G]}],
+    ['Escola especial (como as APAEs)',()=>{at.esc='especial';return `${n} vai estudar numa escola especial, com equipe preparada.`}],
+    ['Em casa, por enquanto',()=>{at.esc='casa';return `${n} segue em casa por enquanto.`}],
+    ['Voltar',()=>'']
+  ]);
+}
+function rendaPerCapita(){
+  const pess=1+(P.par&&(P.par.cas||P.par.mora)?1:0)+P.fil.filter(x=>x.vivo&&x.a<21&&x.mora!==false).length;
+  return (rendaMensal()+(P.biz?.ultima?Math.max(0,P.biz.ultima.lucro)/12:0))/pess;
+}
+function pedirBpc(f){
+  const at=f.atip,n=nomeCurto(f.n),teto=1518/4;
+  if(at.bpc)return `${n} já recebe o BPC.`;
+  if(rendaPerCapita()>teto)return [`A renda por pessoa da família passa de 1/4 do salário mínimo (${R$(Math.round(teto))}), o limite do BPC. Se a situação mudar, vale pedir de novo.`,B];
+  if(ch21({1:.5,2:.75,3:.92}[at.nv]||.5)){at.bpc=true;S('fel',4);return [`O BPC de ${n} foi aprovado: ${R$(1518)} por mês, um salário mínimo. O CRAS ajuda a manter o cadastro em dia.`,G]}
+  return [`O INSS negou o BPC na perícia. Cabe recurso, e a Defensoria Pública ajuda de graça.`,B];
+}
+function menuCuidados(f){
+  const at=f.atip,n=nomeCurto(f.n);
+  ask(`🧩 Cuidados de ${n}`,`${ATIP[at.t].curto[0].toUpperCase()+ATIP[at.t].curto.slice(1)} · nível de suporte ${at.nv} · desenvolvimento ${at.prog}%. O que você quer organizar?`,[
+    ['Terapias',()=>{menuTerapias(f);return ''}],
+    ['Escola',()=>{menuEscola(f);return ''},()=>f.a<4],
+    [at.bpc?'BPC já aprovado':'Pedir o BPC (benefício do INSS)',()=>pedirBpc(f),()=>!!at.bpc],
+    ['Voltar',()=>'']
+  ]);
+}
+const faixaTxt=(a,L)=>a<4?L[0]:a<8?L[1]:a<14?L[2]:L[3];
+const EVENTOS_ATIP=[
+  {id:'marco',w:4,ok:(f,at)=>at.prog>=45,t:(f,at,n)=>faixaTxt(f.a,[`${n} deu um passo à frente: ${at.t==='down'?'andou sozinh'+oa(f)+' pela primeira vez':'disse uma palavra nova e olhou para você'}, e a casa inteira chorou de emoção.`,`${n} aprendeu a escrever o próprio nome e fez questão de mostrar para todo mundo.`,`${n} aprendeu a andar de bicicleta depois de muita insistência e muita paciência da família.`,`${n} fez uma tarefa totalmente sozinh${oa(f)} pela primeira vez, e o orgulho foi enorme.`]),c:(f,at,n)=>[
+    ['Comemorar com a família',()=>{S('fel',6);f.rel=cl(f.rel+4);at.prog=cl(at.prog+3);return ['Cada conquista, no tempo de cada um, merece festa.',G]}],
+    ['Contar na terapia e na escola para dar continuidade',()=>{S('fel',3);at.prog=cl(at.prog+5);return ['A equipe comemorou junto e ajustou o plano de estímulos.',G]}]]},
+  {id:'sensorial',w:3,ok:(f,at)=>at.t==='autismo'&&f.a>=3&&f.a<=14,t:(f,at,n)=>`${n} teve uma crise sensorial no meio do mercado: luzes, barulho e gente demais. Algumas pessoas olharam torto e fizeram comentários.`,c:(f,at,n)=>[
+    ['Acolher e levar para um lugar calmo',()=>{S('fel',-1);f.rel=cl(f.rel+4);return ['Respirar junto e baixar o estímulo ajudou. Você não precisa se explicar para estranhos.','']}],
+    ['Explicar com calma e usar o cordão de girassol, que identifica deficiências ocultas',()=>{S('fel',2);return ['O cordão e a explicação mudaram o tom: algumas pessoas pediram desculpas e ofereceram ajuda.',G]}],
+    ['Responder o julgamento dos curiosos',()=>{S('fel',-2);f.rel=cl(f.rel+2);return ['Você defendeu o seu filho com firmeza, mas o desgaste foi grande.','']}]]},
+  {id:'bullying',w:3,ok:(f,at)=>f.a>=6&&f.a<=16&&['inclusiva','comum'].includes(at.esc),t:(f,at,n)=>`${n} chegou da escola quieto${oa(f)==='a'?'a':''} e chorando: alguns colegas imitam o jeito dele(a) e fazem piada.`,c:(f,at,n)=>[
+    ['Conversar com a coordenação e pedir um plano de inclusão',()=>{if(ch21(.7)){S('fel',3);return ['A escola agiu, fez uma roda de conversa com a turma e o clima mudou.',G]}S('fel',-2);return ['A escola prometeu, mas pouco mudou. Vale insistir e registrar tudo.','']}],
+    ['Acolher, ouvir e ensinar a pedir ajuda a um adulto',()=>{f.rel=cl(f.rel+6);S('fel',2);return ['O abraço em casa foi o maior remédio.',G]}],
+    ['Procurar outra escola',()=>{S('fel',-1);return 'A troca de escola deu um recomeço, mas exigiu energia.'}]]},
+  {id:'irmao',w:2,ok:(f)=>P.fil.some(o=>o!==f&&o.vivo&&o.a<18),t:(f,at,n)=>`O outro filho começou a reclamar que ${n} "leva toda a atenção" e que ele(a) fica de lado.`,c:(f,at,n)=>[
+    ['Reservar um tempo só com o irmão ou irmã',()=>{const o=P.fil.find(x=>x!==f&&x.vivo&&x.a<18);if(o)o.rel=cl(o.rel+8);S('fel',2);return ['Atenção dividida com cuidado: ele(a) voltou a sorrir.',G]}],
+    ['Explicar com carinho como cada um é diferente',()=>{S('fel',1);return 'A conversa ajudou, mas o assunto vai voltar.'}],
+    ['Deixar quieto por ora',()=>{const o=P.fil.find(x=>x!==f&&x.vivo&&x.a<18);if(o)o.rel=cl(o.rel-6);return ['O ciúme ficou guardado.',B]}]]},
+  {id:'casal',w:3,ok:()=>!!P.par,t:(f,at,n)=>`A rotina de terapias, escola e consultas de ${n} pesou no relacionamento: vocês quase não têm tempo juntos.`,c:(f,at,n)=>[
+    ['Dividir as tarefas e marcar um tempo a dois',()=>{efeitoRel(P.par,'Divisão de cuidados',8,8,3);return ['Pequenas combinações tiraram o peso das costas de um só.',G]}],
+    ['Procurar um grupo de apoio para famílias',()=>{P.cuid={...P.cuid,grupo:true};efeitoRel(P.par,'Grupo de apoio',4,4,1);return ['O grupo mostrou que muitas famílias passam pelo mesmo.',G]}],
+    ['Deixar quase tudo nas costas de uma só pessoa',()=>{efeitoRel(P.par,'Sobrecarga',-8,-5,-3);return ['O cansaço virou briga.',B]}]]},
+  {id:'sobrecarga',w:4,ok:()=>cansaco()>=40,t:(f,at,n)=>`Você está exausto(a). Cuidar de ${n} é um ato de amor, mas ninguém dá conta de tudo sozinho.`,c:(f,at,n)=>[
+    ['Pedir ajuda à família e aos amigos',()=>{if(redeApoio()>=1){P.cansaco=Math.max(0,cansaco()-20);S('fel',3);return ['A ajuda chegou: alguém ficou com a criança no fim de semana e você respirou.',G]}S('fel',-1);return ['Você pediu, mas quase ninguém pôde ajudar. Procurar grupos de pais pode abrir portas.','']}],
+    ['Entrar num grupo de pais ou numa associação',()=>{P.cuid={...P.cuid,grupo:true};S('fel',3);return ['Entrar no grupo foi como encontrar uma segunda família.',G]}],
+    ['Tentar dar conta de tudo sozinho(a)',()=>{P.cansaco=Math.min(100,cansaco()+10);S('sau',-3);S('fel',-3);return ['O corpo cobrou o preço do esforço sem pausa.',B]}]]},
+  {id:'plano',w:2,ok:(f,at)=>Object.values(at.terap||{}).includes('plano'),t:(f,at,n)=>`O plano de saúde negou parte das sessões de terapia de ${n}.`,c:(f,at,n)=>[
+    ['Reclamar na ANS e pedir uma liminar na Justiça (a lei garante as terapias)',()=>{if(ch21(.7)){S('fel',3);return ['A Justiça determinou que o plano cubra. Foi trabalhoso, mas valeu.',G]}M(-500,'Custas da ação');S('fel',-2);return ['O processo ficou parado, mas você segue lutando.','']},()=>P.age>=18&&!temSaldo(500)],
+    ['Pagar particular por ora (R$ 3.000)',()=>{M(-3000,'Terapias particulares');return 'Você pagou para não parar o tratamento.'},()=>!temSaldo(3000)],
+    ['Voltar para a fila do SUS',()=>{for(const k of Object.keys(at.terap))if(at.terap[k]==='plano')at.terap[k]='sus';return ['As terapias voltaram para o SUS, mas com mais espera.',B]}]]},
+  {id:'bpc',w:3,ok:(f,at)=>!at.bpc&&rendaPerCapita()<=1518/4&&f.a<30,t:(f,at,n)=>`Uma assistente social do CRAS contou que ${n} pode ter direito ao BPC, o benefício de um salário mínimo para pessoas com deficiência.`,c:(f,at,n)=>[
+    ['Dar entrada no pedido pelo Meu INSS',()=>pedirBpc(f)],
+    ['Deixar para depois',()=>'Você guardou a informação para mais tarde.']]},
+  {id:'puberdade',w:2,ok:(f)=>f.a>=12&&f.a<=15,t:(f,at,n)=>`${n} entrou na adolescência, e surgiram dúvidas sobre o corpo, a autonomia e a convivência com os colegas.`,c:(f,at,n)=>[
+    ['Conversar com linguagem clara sobre corpo, limites e consentimento',()=>{S('fel',2);f.rel=cl(f.rel+5);return ['Informação clara protege e ajuda a crescer com segurança.',G]}],
+    ['Pedir apoio da equipe de saúde e da escola',()=>{S('fel',2);return ['A equipe ajudou a preparar a transição com cuidado.',G]}],
+    ['Deixar o tempo resolver',()=>{S('fel',-1);return 'Ficou faltando conversa.'}]]},
+  {id:'conquista',w:3,ok:(f,at)=>at.prog>=60&&f.a>=8,t:(f,at,n)=>`${n} foi destaque numa apresentação da escola e a plateia aplaudiu de pé.`,c:(f,at,n)=>[
+    ['Chorar de orgulho na plateia',()=>{S('fel',7);f.rel=cl(f.rel+6);return ['Esse tipo de dia fica para sempre na memória.',G]}]]},
+  {id:'convite',w:2,ok:(f,at)=>f.a>=6&&f.a<=12&&at.esc!=='casa',t:(f,at,n)=>`Pela primeira vez, a turma da escola convidou ${n} para um aniversário.`,c:(f,at,n)=>[
+    ['Levar, apresentar e ficar por perto',()=>{S('fel',5);f.rel=cl(f.rel+3);return ['A festa foi um sucesso, e ainda saiu convite para a próxima.',G]}],
+    ['Deixar na festa e buscar depois',()=>{S('fel',3);return 'Foi uma tarde de alegria e de um pouco de ansiedade para você.'}]]},
+  {id:'cardio',w:5,ok:(f,at)=>at.t==='down'&&at.cardio&&!at.cardioOk&&f.a<=3,t:(f,at,n)=>`Os exames de ${n} mostraram uma cardiopatia congênita, comum em bebês com síndrome de Down. É tratável, e a cirurgia costuma dar certo.`,c:(f,at,n)=>[
+    ['Fazer a cirurgia pelo SUS no hospital de referência',()=>{at.cardioOk=true;S('fel',-2);return [`A cirurgia de ${n} deu certo, e a recuperação foi tranquila.`,G]}],
+    ['Fazer a cirurgia na rede particular (R$ 60.000)',()=>{M(-60000,'Cirurgia cardíaca');at.cardioOk=true;return [`A cirurgia de ${n} foi um sucesso.`,G]},()=>!temSaldo(60000)]]}
+];
+function eventoAtip(){
+  const lista=filhosAtip();if(!lista.length||!ch21(.5))return false;
+  const f=pick21(lista),at=f.atip,n=nomeCurto(f.n);
+  const pool=EVENTOS_ATIP.filter(e=>e.ok(f,at));if(!pool.length)return false;
+  const tot=pool.reduce((t,e)=>t+e.w,0);let x=r21()*tot,e=pool[0];for(const c of pool){if(x<c.w){e=c;break}x-=c.w}
+  ask(`🧩 ${n}: ${e.id==='bpc'?'direitos da família':e.id==='casal'?'a família':'o dia a dia'}`,e.t(f,at,n),e.c(f,at,n));
+  return true;
+}
+function anoAtipicos(){
+  for(const f of P.fil){
+    if(!f.vivo)continue;
+    rolarAtipia(f);
+    const at=f.atip;if(!at)continue;
+    const n=nomeCurto(f.n);
+    if(!at.dx){
+      if(at.t==='down'&&f.a<=1)confirmarDx(f);
+      else if(at.t==='autismo'){
+        if(at.dxQuando&&year()>=at.dxQuando)confirmarDx(f);
+        else if(!at.dxQuando&&f.a>=at.dxIdade)suspeitaAutismo(f);
+      }
+      continue;
+    }
+    if(f.a===5&&!at.esc)menuEscola(f);
+    if(f.a===18)ask(`🧩 ${n}: o futuro`,`${n} fez 18 anos. É hora de pensar no futuro com respeito à autonomia: pessoas com deficiência têm capacidade civil e direito de decidir, com apoio quando necessário.`,[
+      ['Tomada de decisão apoiada: apoiadores ajudam, sem tirar a autonomia',()=>{S('fel',4);f.rel=cl(f.rel+4);return ['Escolheram apoiadores de confiança, e a decisão continua sendo d'+(f.g==='F'?'ela.':'ele.'),G]}],
+      ['Procurar trabalho pela Lei de Cotas e oficinas de capacitação',()=>{S('fel',3);at.prog=cl(at.prog+5);return ['A Lei de Cotas obriga empresas maiores a contratar pessoas com deficiência, e há oficinas de capacitação no CRAS.',G]}],
+      ['Manter tudo como está por ora',()=>'Vocês decidiram esperar mais um pouco.']
+    ]);
+    let ben=0;
+    for(const [tid,via] of Object.entries(at.terap||{})){
+      const T=TERAPIAS[tid];if(!T)continue;
+      let custo=0,efic=0;
+      if(via==='sus'){at.vaga??={};if(!at.vaga[tid]&&ch21(.45)){at.vaga[tid]=true;log(`Saiu a vaga de ${T.n.toLowerCase()} pelo SUS para ${n}.`,G)}efic=at.vaga[tid]?.5:0}
+      else if(via==='plano'){if(temPlano()){custo=Math.round(T.custo*.2);efic=1}else{at.terap[tid]='sus';log(`Sem plano de saúde, a ${T.n.toLowerCase()} de ${n} voltou para a fila do SUS.`,B)}}
+      else{custo=T.custo;efic=1}
+      if(custo&&P.age>=18){if(temSaldo(custo))M(-custo,`${T.n} de ${n}`);else{efic=0;log(`Sem dinheiro para as sessões de ${T.n.toLowerCase()} de ${n} neste ano.`,B)}}
+      ben+=efic;
+    }
+    at.prog=cl(at.prog+rnd21(1,3)+Math.round(ben*rnd21(2,4))-(at.atraso?1:0));
+    if(P.age>=18&&f.a<24)M(-(900*at.nv+(f.a<12?600:0)),`Despesas com ${n} (consultas, transporte e adaptações)`);
+    if(at.bpc){
+      if(rendaPerCapita()>1518/4&&P.age>=18){at.bpc=false;log(`Na reavaliação, a renda da família passou do limite do BPC de ${n}. O benefício foi cancelado.`,B)}
+      else{M(BPC_ANO,`BPC de ${n}`);log(`O BPC de ${n} entrou no orçamento da família: ${R$(BPC_ANO)} no ano.`,G)}
+    }
+    if(f.a>=3&&Object.keys(at.terap||{}).length)f.rel=cl(f.rel+1);
+  }
+}
+
+// ===== Ações, ficha, migração e o gancho anual do lote 0.21 =====
+function acoes021(){
+  const a=P.age,L=[],add=(grp,k,t,sub,ok,fn,motivo)=>L.push({grp,k,t,sub,ok,fn,motivo});
+  const f=P.fe;
+  if(f&&a>=3){
+    const x=FES[f.id],GR='Fé e comunidade';
+    add(GR,'fe:ir',`Frequentar ${x.lugar}`,religiosa()?'Ânimo, amizades e vínculo com a comunidade':'Convivência com pessoas que pensam parecido',true,()=>{f.freq++;S('fel',rnd21(2,5));f.com=cl(f.com+rnd21(4,8));if(religiosa())f.fervor=cl(f.fervor+rnd21(1,3));return [`Você participou d${x.rito.startsWith('a ')?'a':'o'} ${x.rito.slice(2)}: ${pick21(['conversas, música e boas lembranças','um abraço e uma palavra amiga','um tempo de silêncio que fez bem'])}.`,G]});
+    if(religiosa()&&a>=18)add(GR,'fe:doar','Contribuir com a comunidade','R$ 150 · ajuda na manutenção e nas ações sociais',temSaldo(150),()=>{M(-150,'Contribuição à comunidade');f.com=cl(f.com+8);S('fel',2);return ['Sua contribuição ajudou nas ações sociais da comunidade.',G]});
+    if(religiosa()&&a>=18&&f.com>=40)add(GR,'fe:apoio','Pedir apoio à comunidade','Cesta básica, conversa e rede de ajuda',true,()=>{if(P.m<1500){const v=rnd21(300,900);M(v,'Ajuda da comunidade');S('fel',3);return [`A comunidade ajudou com ${R$(v)} em mantimentos e dinheiro.`,G]}S('fel',3);return ['Você foi ouvido(a) e acolhido(a) por quem conhece a sua história.',G]});
+    if(a>=16)add(GR,'m21:mudarfe','Repensar a sua fé','Mudar de caminho ou ficar sem religião · um direito de todos',true,()=>{menuMudarFe();return ''});
+  }
+  if(a>=13&&a<18)add('Saúde','prev:posto','Educação sexual e planejamento no posto','Grátis, com sigilo · camisinha, pílula e prevenção de ISTs',true,()=>{P.flags.preven=year();S('int',1);S('fel',1);return ['A enfermeira do posto explicou camisinha, pílula e prevenção de ISTs, tudo de graça e com sigilo.',G]});
+  if(P.escolaPausada&&a<=24)add('Estudos','m21:voltar','Voltar a estudar','Retoma a escola de onde parou',true,()=>retomarEscola());
+  if(a>=18){
+    const GV='Vícios e recuperação';
+    add(GV,'m21:usar','Álcool, tabaco e outras drogas','Cada substância tem risco e dano próprios · pense bem',true,()=>{menuUsar();return ''});
+  }
+  const usos=Object.entries(vic().d).filter(([,d])=>d.uso!=='nao');
+  if(usos.length||Object.keys(vic().d).length){
+    const GV='Vícios e recuperação';
+    add(GV,'vic:info','Seu histórico','',false,()=>'',Object.entries(vic().d).map(([k,d])=>`${DROGAS[k].n}: ${d.uso==='nao'?`sem usar há ${d.limpo} ano(s)`:`${d.uso}, dependência ${d.dep}%`}`).join(' · ')+(emTratamento()?` · em tratamento (${vic().trat.tipo.toUpperCase()})`:''));
+    if(usos.length){
+      add(GV,'m21:parar','Tentar parar de usar','Abstinência pesa, mas é possível · com ou sem tratamento',true,()=>{menuParar();return ''});
+      add(GV,'m21:ajuda','Buscar ajuda profissional','CAPS AD (grátis), grupo de apoio ou clínica',a>=14,()=>{buscarAjuda();return ''});
+    }
+  }
+  const atip=filhosAtip();
+  if(atip.length){
+    const GF='Família atípica';
+    for(const k of atip)add(GF,'m21:cuid:'+k.id,`Cuidados de ${nomeCurto(k.n)}`,`${ATIP[k.atip.t].curto} · terapias, escola e BPC`,true,()=>{menuCuidados(k);return ''});
+    add(GF,'cuid:descanso','Pedir ajuda e descansar de verdade','Reduz o cansaço de quem cuida · precisa de rede de apoio',cansaco()>=20&&redeApoio()>=1,()=>{P.cansaco=Math.max(0,cansaco()-25);S('fel',3);S('sau',2);return ['A família ficou com a criança e você descansou. Descansar também é cuidar.',G]});
+    if(!P.cuid?.grupo)add(GF,'cuid:grupo','Entrar num grupo de pais e associação','Troca de informações e acolhimento',true,()=>{P.cuid={...P.cuid,grupo:true};S('fel',3);return ['O grupo trouxe informação, amizade e a sensação de não estar sozinho(a).',G]});
+    add(GF,'cuid:info','Seu cansaço','',false,()=>'',`${cansaco()}% · ${tetoAno()} pontos por ano e ${tetoDia()} por dia · rede de apoio: ${redeApoio()} pessoa(s) ou grupo(s)`);
+  }
+  return L;
+}
+function ficha021(facts){
+  const rows=[];
+  if(P.fe){
+    rows.push(['Fé',FES[P.fe.id].n+(religiosa()?` · vínculo com a comunidade ${P.fe.com}%`:'')]);
+    if(P.fe.origem!==P.fe.id)rows.push(['Fé de criação',FES[P.fe.origem].n]);
+  }
+  for(const [k,d] of Object.entries(vic().d))rows.push([DROGAS[k].n,d.uso==='nao'?`sem usar há ${d.limpo} ano(s) · ${d.rec} recaída(s)`:`${d.uso} · dependência ${d.dep}%`]);
+  if(P.biz&&RAMOS[P.biz.ramo])rows.push([RAMOS[P.biz.ramo].n,`${P.biz.n} · ${P.biz.func} funcionário(s) · valor estimado ${R$(valorNegocio())}`]);
+  for(const k of filhosAtip())rows.push([nomeCurto(k.n),`${ATIP[k.atip.t].curto} (suporte ${k.atip.nv}) · desenvolvimento ${k.atip.prog}%${k.atip.bpc?' · recebe BPC':''}`]);
+  if(cansaco()>=20)rows.push(['Cansaço',`${cansaco()}% · ${tetoAno()} pontos por ano`]);
+  return rows.length?'<h5>Fé, saúde, negócios e família</h5>'+facts(rows):'';
+}
+function migrar021(p){
+  p.fe??=novaFe(p.reg,p.uf,p.cls);
+  p.fe.freq??=0;p.fe.conv??=[];
+  p.vic??={d:{},trat:null,od:0,hist:[]};
+  p.cansaco??=0;p.cuid??={grupo:false};
+  if(p.biz&&!p.biz.ramo){const nm=p.biz.n||'Negócio próprio';p.biz={n:nm,ramo:'loja',porte:.5,ano:ANO0+(p.age||0),anos:1,cx:3000,imob:12000,func:0,rep:50,formal:'mei',retirada:'media',aperto:0,hist:[],filiais:0}}
+  for(const f of p.fil||[])if(f.atip===undefined&&f.a>6)f.atip=null;
+  return p;
+}
+function anoLote021(){
+  if(!P.fe)migrar021(P);
+  if(P.age<18)nascerGestacoes();
+  anoVicios();if(!P.vivo)return;
+  anoFe();
+  if(!estaPreso())anoGravidezAdolescente();
+  anoAtipicos();
+  atualizarCansaco();
+  if(estaPreso())return;
+  let orc=2;
+  if(orc>0&&ofertaVicio())orc--;
+  if(orc>0&&eventoFe())orc--;
+  if(orc>0&&eventoAtip())orc--;
+}
 
 // ---------- salvar ----------
 function save(){try{if(P)localStorage.setItem('vida-br',JSON.stringify(P))}catch(e){}}
@@ -7377,6 +8284,7 @@ function migrate(p){
   }
   if(!p.look)p.look={h:p.g==='F'?'longo':(p.hs?'afro':'curto'),hc:p.hair||'#1d1410',b:'nenhuma',t:1,sh:p.shirt||'#0f8a4f'};
   for(const x of [...(p.pais||[]),...(p.fil||[]),...(p.par?[p.par]:[])])if(!x.look)x.look=npcLook(x.g);
+  migrar021(p);
   return p;
 }
 
