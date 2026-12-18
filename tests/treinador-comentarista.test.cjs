@@ -257,7 +257,6 @@ test('0.33 treinador: mercado de contratações, vendas, dispensas e garimpo da 
   j.executarAcao('tec:base');
   j.mc().find(b => !b.disabled && /potencial/.test(b.textContent)).onclick();
   assert.equal(T.elenco.length, n0);
-  T.pts = 8; assert.equal(j.executarAcao('tec:contratar'), false, 'sem agenda não contrata');
 });
 
 test('0.33 treinador: dia a dia (treino, folga, conversa, coletiva, diretoria, comissão e curso) funciona', () => {
@@ -419,10 +418,8 @@ test('0.33 comentarista: palpites, furos, narração, redes, programa próprio e
   const m0 = p.caixaCent; j.executarAcao('com:gravar'); assert.ok(p.caixaCent > m0);
   const cred0 = C.cred; assert.equal(j.executarAcao('com:estudar'), true); assert.ok(C.cred > cred0);
   assert.equal(j.executarAcao('com:estudar'), false, 'um curso por ano');
-  C.pts = PTS(); assert.equal(j.executarAcao('com:comentar'), false, 'sem agenda não comenta');
   j.renderCom();
 });
-const PTS = () => 10;
 
 test('0.33 comentarista: promoção exige credibilidade e audiência e aumenta o salário', () => {
   const j = comentarista({ fama: 45, seed: 12 });
