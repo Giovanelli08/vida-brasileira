@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.38.3</title>
+<title>Vida Brasileira — 0.38.4</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.38.3</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.38.4</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -668,7 +668,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.38.3</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.38.4</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -7778,7 +7778,7 @@ function encerrarPartida(ctx,s,fim){
   const fecha=(extra)=>{
     const vence=s.gm+AG[0]>s.ga+AG[1]||(extra?.vence===true),res={gm:s.gm,ga:s.ga,vence,empate:!ctx.mata&&s.gm===s.ga,penaltis:extra?.txt||'',golsEu:s.golsEu,assEu:s.assEu,nota:Math.round(cl(s.nota,3,10)*10)/10};
     const tt=`${s.ult?s.ult+'\n\n':''}Fim de jogo: ${ctx.meu} ${s.gm} x ${s.ga} ${ctx.adv}${extra?.txt?' ('+extra.txt+')':''}. ${res.vence?'Vitória!':res.empate?'Empate.':'Derrota.'}${s.golsEu?` Você marcou ${s.golsEu} gol(s).`:''}${s.assEu?` Deu ${s.assEu} assistência(s).`:''}${ctx.agg?` No agregado: ${s.gm+AG[0]} x ${s.ga+AG[1]}. ${res.vence?'Vocês avançam!':'Vocês estão eliminados.'}`:''}`;
-    if(f.temp){f.temp.gols+=s.golsEu;f.temp.ass+=s.assEu}
+    if(f.temp){f.temp.gols+=s.golsEu;f.temp.ass+=s.assEu;f.temp.notaSoma=(f.temp.notaSoma||0)+res.nota;f.temp.notaN=(f.temp.notaN||0)+1}
     if(f.dop?.ativo&&(ctx.peso||1)>=2&&!f.dop.flag&&chance(.25)){f.dop.flag=true;log('Você foi sorteado para o exame antidoping depois do jogo. O resultado sai nas próximas semanas.','')}
     if(s.les){
       if(proFut()&&!f.lesao){const l=lesionar(pick(LESOES.filter(x=>x.g===(s.les>=2?2:1))));l.nova=true;l.rest=Math.max(0,l.rest-.5);log(`Lesão no jogo: ${l.n}. ${l.g>=2?'Você vai passar meses fora.':'Você vai desfalcar o time por algumas semanas.'}`,B)}
@@ -8273,12 +8273,20 @@ function tratarLesao(cb){
     [`Pagar um especialista particular (${R$(preco)})`,()=>{M(-preco,'Cirurgia e reabilitação');l.rest=Math.max(.1,l.rest-.35);if(l.g===3&&chance(.5))f.ovr=cl(f.ovr-1,10,99);cb();return ['O especialista acelerou a recuperação e cuidou de cada detalhe da volta.',G]},()=>!temSaldo(preco)]
   ]);
 }
+// Nota média da temporada: parte do nível em relação ao time, soma o que você fez em gols e assistências (todos os jogos, inclusive os que você jogou no controle)
+// e mistura com a nota real das partidas que você jogou lance a lance.
+function notaTemporada(est,t,F){
+  const f=P.fut,ni=t.notaN||0,J=Math.max(est.jogos,ni),gj=J?est.gols/J:0,aj=J?est.ass/J:0;
+  const base=cl(6+(f.ovr-F)/20+gj*1.4+aj*.9+rnd(-3,3)/10,4.5,9.5);
+  const n=ni?(base*Math.max(0,J-ni)+(t.notaSoma||0))/J:base;
+  return Math.round(cl(n,3,10)*10)/10;
+}
 function estatisticasTemp(L,serie,disp){
   const f=P.fut,F=L.forca[L.eu],pos=FUT_POS[f.pos],N=L.cal.length;
   const tit=cl(.5+(f.ovr-(F-4))/22,.08,.98)*(pos.tit||1);
   const jogos=Math.round(N*disp*tit),k=Math.exp((f.ovr-F)/18);
   let g=0,a=0;for(let i=0;i<jogos;i++){if(chance(Math.min(.9,pos.gols*.8*k)))g++;if(chance(Math.min(.9,pos.ass*.8*k)))a++}
-  const nota=cl(6+(f.ovr-F)/12+(jogos?g/jogos*1.5:0)+rnd(-3,3)/10,4.5,9.2);
+  const nota=cl(6+(f.ovr-F)/20+(jogos?g/jogos*1.4+a/jogos*.9:0)+rnd(-3,3)/10,4.5,9.2);
   return {jogos,gols:g,ass:a,nota:Math.round(nota*10)/10,titular:tit};
 }
 function fecharDivisoes(Lp,serieP,playoff,fim){
@@ -8331,7 +8339,7 @@ function temporadaPro(fim){
   const L=novaLiga(ids,eu,(f.ovr-forcaClube(c.id))*.15*disp);
   const jogarTudo=()=>{while(rodadasRestantes(L)>0)jogarRodada(L)};
   const depoisLiga=()=>{
-    const est=estatisticasTemp(L,serie,disp),pos=posicaoNaLiga(L);est.gols+=t.gols;est.ass+=t.ass;
+    const est=estatisticasTemp(L,serie,disp),pos=posicaoNaLiga(L);est.gols+=t.gols;est.ass+=t.ass;est.nota=notaTemporada(est,t,L.forca[L.eu]);
     Object.assign(t,est,{pos,liga:{pts:L.pts[eu],v:L.v[eu],gp:L.gp[eu],gc:L.gc[eu],n:L.n}});
     f.jogos+=est.jogos;f.gols+=est.gols;f.ass+=est.ass;
     const nomeSerie=serie==='X'?'a liga nacional':'a Série '+serie;
@@ -10149,6 +10157,9 @@ function financasTemporada(t){
 }
 function evoluirFut(){
   const f=P.fut,a=P.age,cond=P.condicionamento??50;
+  // quem joga bem e se cuida passa da projeção: o potencial sobe junto com as boas temporadas
+  const ult=f.temp||f.temporadas?.at(-1);
+  if(a<=29&&ult&&ult.jogos>=8&&ult.nota>=6.8&&f.pot<95)f.pot=Math.min(95,f.pot+(ult.nota>=7.8?2:1));
   if(a<=26)f.ovr=Math.min(f.pot+(f.dop?.ativo?f.dop.bonus:0),f.ovr+Math.max(0,Math.round((f.pot-f.ovr)*.22+rnd(-1,2)+(cond-50)/40)));
   else if(a<=30)f.ovr+=rnd(-1,1);
   else f.ovr-=Math.max(0,Math.round(rnd(1,2)+(a-30)*.35-(cond-50)/60));
@@ -10608,7 +10619,7 @@ function executarFut(k){
   switch(a){
     case'peneira':act('fut:peneira',()=>{escolherPeneira();return ''});return true;
     case'teste':act('fut:teste',()=>fazerTeste());return true;
-    case'treino':act('fut:treino',()=>{const lesao=chance(riscoLesao()*.18);const ovrAntes=f.ovr,teto=Math.max(f.pot||0,f.ovr),sobe=f.ovr<teto&&chance(cl(.12+(teto-f.ovr)*.035,.08,.7));if(sobe)f.ovr=cl(f.ovr+1,10,99);P.condicionamento=ganho(P.condicionamento??50,3);S('sau',1);if(lesao){const l=lesionar(sortearLesao());f.lesao.rest=Math.min(f.lesao.rest,.35);return [`Você se lesionou no treino: ${l.n}.`,B]}return [sobe?`Você ficou depois do treino coletivo para trabalhar fundamentos. Nível de jogo: ${ovrAntes} → ${f.ovr}.`:f.ovr>=teto?'Você já está no teto do seu talento. O treino ajudou só no físico.':'Treino puxado, mas o nível de jogo não mexeu desta vez. Quanto mais longe do teto, mais rápido ele sobe.',G]});return true;
+    case'treino':act('fut:treino',()=>{const lesao=chance(riscoLesao()*.18);const ovrAntes=f.ovr,teto=Math.max(f.pot||0,f.ovr),sobe=f.ovr<teto&&chance(cl(.12+(teto-f.ovr)*.035,.08,.7));if(sobe)f.ovr=cl(f.ovr+1,10,99);let acima=false;if(!sobe&&f.ovr>=teto&&P.age<=30&&f.ovr<95&&chance(P.age<=22?.3:P.age<=26?.2:.1)){f.pot=Math.min(95,Math.max(f.pot||0,f.ovr)+1);f.ovr=cl(f.ovr+1,10,99);acima=true}P.condicionamento=ganho(P.condicionamento??50,3);S('sau',1);if(lesao){const l=lesionar(sortearLesao());f.lesao.rest=Math.min(f.lesao.rest,.35);return [`Você se lesionou no treino: ${l.n}.`,B]}return [acima?`Você treinou além do que o seu talento prometia e superou a projeção dos olheiros. Nível de jogo: ${ovrAntes} → ${f.ovr}.`:sobe?`Você ficou depois do treino coletivo para trabalhar fundamentos. Nível de jogo: ${ovrAntes} → ${f.ovr}.`:f.ovr>=teto?'Você já está no teto do seu talento. O treino ajudou só no físico.':'Treino puxado, mas o nível de jogo não mexeu desta vez. Quanto mais longe do teto, mais rápido ele sobe.',G]});return true;
     case'faltas':act('fut:faltas',()=>{treinarBolaParada('falta');return ''});return true;
     case'penaltis':act('fut:penaltis',()=>{treinarBolaParada('penalti');return ''});return true;
     case'conversa':act('fut:conversa',()=>{ask('🧢 Conversa com o treinador','Você pediu uns minutos com o treinador. O que quer dizer?',[

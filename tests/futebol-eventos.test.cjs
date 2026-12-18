@@ -239,10 +239,10 @@ test('0.31 treino: a habilidade sobe rápido no começo e cada ponto custa mais 
   assert.ok(alto > 0 && alto < 1.2, 'no topo ainda dá para subir, devagar: ' + alto);
 });
 
-test('0.31 treino extra: sobe o nível de jogo só até o teto do talento', () => {
+test('0.31 treino extra: sobe o nível de jogo até o teto do talento (e só passa dele puxando o potencial)', () => {
   const j = profissional({ ovr: 60, seed: 11 });
   const f = j.personagem().fut; f.pot = 60;
-  for (let i = 0; i < 20; i++) { f.ovr = 60; { const t = j.personagem().tempo; t.gastoAno = 0; t.gastoDia = 0; t.hoje = []; t.contagem.treino = 0; } j.executarAcao('fut:treino'); j.responder(); assert.equal(f.ovr, 60, 'no teto não sobe'); }
+  for (let i = 0; i < 20; i++) { f.ovr = 60; { const t = j.personagem().tempo; t.gastoAno = 0; t.gastoDia = 0; t.hoje = []; t.contagem.treino = 0; } j.executarAcao('fut:treino'); j.responder(); assert.ok(f.ovr <= 61 && f.ovr <= f.pot, 'no teto só sobe puxando o potencial junto'); f.pot = 60; }
   f.pot = 90; let subiu = 0;
   for (let i = 0; i < 40; i++) { f.ovr = 60; { const t = j.personagem().tempo; t.gastoAno = 0; t.gastoDia = 0; t.hoje = []; t.contagem.treino = 0; } j.personagem().fut.lesao = null; j.executarAcao('fut:treino'); j.responder(); if (f.ovr > 60) subiu++; assert.ok(f.ovr <= 61); }
   assert.ok(subiu > 5 && subiu < 38, 'chance razoável de subir longe do teto: ' + subiu + '/40');

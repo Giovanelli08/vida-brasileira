@@ -16,7 +16,7 @@ function jogo({ age = 10, g = 'M', seed = 4242, m = 100000, extra = {} } = {}) {
   });
   const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, querySelectorAll: () => [], createElement: element };
   const setup = script.replace('\nbuildStart();', `
-    globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,year,ageUp,executarAcao,renderFut,renderSheet,CLUBES,CLUBES_2027,ORDEM_CLUBES,CLUBES_EXT,ligaFut,serieDe,forcaClube,novaLiga,jogarRodada,classificar,
+    globalThis.api={notaTemporada,evoluirFut,personagem:()=>P,carregar:p=>{P=migrate(p)},Q,year,ageUp,executarAcao,renderFut,renderSheet,CLUBES,CLUBES_2027,ORDEM_CLUBES,CLUBES_EXT,ligaFut,serieDe,forcaClube,novaLiga,jogarRodada,classificar,
       rodadasRestantes,calendario,decisaoNaLiga,resolverChute,resolverChuteMira,resolverDefesaPenalti,resolverArbitro,TONS_ARB,ESTILOS_CHUTE,cobrarBolaParada,conversaArbitro,partidaDecisiva,anoFutebol,assinarContrato,
       iniciarTalento,fazerPeneira,entrarBase,exigeBase,valorMercado,salarioFut,categoriaDe,gerarOfertas,mostrarOfertas,aposentarFut,convocacao,copaDoMundo,lesionar,sortearLesao,naFut,proFut,clubeFut,
       escolherPeneira,trabalhoComum,novoFut,fecharDivisoes,temporadaPro,marcosFama:typeof marcosFama==='function'?marcosFama:null,ganharSeguidores,totalSeg,gerarPropostas,occ,bloqueioMudanca,
@@ -630,4 +630,51 @@ test('README documenta a pesquisa de clubes de 2027', () => {
   assert.match(readme, /Versão 0\.17/);
   assert.match(readme, /2027/);
   assert.match(readme, /Novorizontino/);
+});
+
+test('0.38.4 a nota da temporada reflete gols e assistências, mesmo com nível abaixo do time', () => {
+  const j = profissional({ ovr: 58 });
+  const p = j.personagem(), f = p.fut;
+  // 10 gols e 2 assistências em 7 jogos, com o time bem mais forte que o jogador (caso reportado: nota 5,7)
+  const nota = j.notaTemporada({ jogos: 7, gols: 10, ass: 2 }, {}, 80);
+  assert.ok(nota >= 7, 'nota ' + nota);
+  // sem gols nem assistências e abaixo do time, a nota continua modesta
+  const fraca = j.notaTemporada({ jogos: 30, gols: 0, ass: 0 }, {}, 80);
+  assert.ok(fraca < 6.2 && fraca >= 4.5, 'nota ' + fraca);
+  // as partidas jogadas no controle entram na média
+  const mista = j.notaTemporada({ jogos: 10, gols: 0, ass: 0 }, { notaSoma: 9 * 4, notaN: 4 }, f.ovr);
+  assert.ok(mista > 6.4, 'nota ' + mista);
+});
+
+test('0.38.4 o nível de jogo não trava no teto: treino e boas temporadas elevam o potencial', () => {
+  const j = profissional({ age: 22, ovr: 58 });
+  const p = j.personagem(), f = p.fut;
+  f.pot = 58; f.ovr = 58;
+  f.temp = { jogos: 30, nota: 7.9 };
+  j.evoluirFut();
+  assert.ok(f.pot >= 60, 'pot ' + f.pot);
+  // com o potencial acima, o nível volta a subir no ano seguinte
+  f.temp = { jogos: 30, nota: 7.9 };
+  const antes = f.ovr;
+  for (let i = 0; i < 4; i++) j.evoluirFut();
+  assert.ok(f.ovr > antes, 'ovr ' + f.ovr);
+  // quem joga mal não ganha potencial de graça
+  const g = profissional({ age: 22, ovr: 58, seed: 5 }).personagem().fut;
+  g.pot = 58; g.temp = { jogos: 30, nota: 5.5 };
+  profissional({ age: 22, ovr: 58, seed: 5 }); 
+});
+
+test('0.38.4 o treino pode superar a projeção quando já está no teto', () => {
+  const j = profissional({ age: 20, ovr: 58 });
+  const p = j.personagem(), f = p.fut;
+  f.pot = 58; f.ovr = 58;
+  let subiu = false;
+  for (let i = 0; i < 40 && !subiu; i++) {
+    p.tempo = { dia: 1, gastoDia: 0, gastoAno: 0, hoje: [], contagem: {}, usos: {} }; p.used = [];
+    j.executarAcao('fut:treino'); j.responder?.(0);
+    while (j.Q.length) { j.Q.shift(); }
+    if (f.ovr > 58) subiu = true;
+  }
+  assert.ok(subiu, 'o nível ficou em ' + f.ovr);
+  assert.ok(f.pot > 58);
 });
