@@ -97,13 +97,13 @@ test('preparatório aumenta as chances e quem passa vira caveira, com gratifica�
   assert.match(JSON.stringify(j.personagem().farda.historico), /Caveira/);
 });
 
-test('uma inscrição por ano e no máximo três tentativas', () => {
+test('uma inscrição por ano, sem limite de tentativas', () => {
   const j = policial();
   const b = j.bopeEstado();
   b.tent = 1; b.ultimaTent = j.year();
   assert.match(j.bloqueioCoesp(), /Uma inscrição por ano/);
-  b.ultimaTent = j.year() - 1; b.tent = 3;
-  assert.match(j.bloqueioCoesp(), /3 tentativas/);
+  b.ultimaTent = j.year() - 1; b.tent = 9;
+  assert.equal(j.bloqueioCoesp(), '');
 });
 
 test('preparo aumenta o condicionamento e a tela mostra as ações do BOPE', () => {
