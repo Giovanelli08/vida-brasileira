@@ -4,10 +4,14 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.35.3 — Menos interações por pessoa
+
+- **Tetos mais apertados por tipo** (conviver, conversar e encontro 3 por ano; elogio e presente 2; desculpas e discussão 1; intimidade 3 a 4) e um **total por pessoa**: no máximo 6 interações por ano com cada amigo, colega ou parceiro e **3 com cada familiar**. Dá para evoluir uma relação, mas não maximizar em um ano.
+
 ## Versão 0.35.2 — Limites contra abuso
 
 - **Treino:** academia, pelada e treino de futebol dividem um limite de **6 por ano**; **estudo** também tem 6 por ano. O botão mostra o contador (por exemplo, 3/6 no ano) e, no limite, avisa que o corpo ou a cabeça precisa descansar.
-- **Relacionamentos:** cada tipo de interação com a mesma pessoa tem teto anual (conviver e conversar 4, elogiar e dar presente 3, pedir desculpas e discutir 2, encontros e intimidade 4 a 6).
+- **Relacionamentos:** cada tipo de interação com a mesma pessoa tem teto anual (veja os tetos da 0.35.3).
 - O limite zera na virada do ano. Nada disso é orçamento de pontos: o resto das ações segue livre.
 
 ## Versão 0.35.1 — Sobrenomes e pedidos de dinheiro
