@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.35.1</title>
+<title>Vida Brasileira — 0.35.2</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.35.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.35.2</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -663,7 +663,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.35.1</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.35.2</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -12203,7 +12203,24 @@ function pay(c,fed,nota,pub){
 const TEMPO_DIA=3,TEMPO_ANO=12,DIAS_ANO=365;
 const GRUPOS={est:'estudo',fura:'estudo',acad:'treino',pel:'treino','fut:treino':'treino'};
 const custoTempo=k=>k==='via'||k==='curso'||k==='passeio'?2:1;
-const novoTempo=()=>({dia:1,gastoDia:0,gastoAno:0,hoje:[],contagem:{}});
+const novoTempo=()=>({dia:1,gastoDia:0,gastoAno:0,hoje:[],contagem:{},usos:{}});
+// Sem pontos de ação, o que dá ganho e pode ser repetido tem um limite por ano (zera na virada), para não dar para maximizar atributo clicando.
+const MAX_TREINO_ANO=6,MAX_ESTUDO_ANO=6;
+const MAX_REL_ANO={conviver:4,conversa:4,elogio:3,desculpa:2,presente:3,encontro:4,discussao:2,intimo:6,cama:6,motel:4};
+function limiteAno(k){
+  const g=grupoTempo(k);
+  if(g==='treino')return {chave:g,max:MAX_TREINO_ANO,porGrupo:1,txt:'Seu corpo precisa descansar'};
+  if(g==='estudo')return {chave:g,max:MAX_ESTUDO_ANO,porGrupo:1,txt:'A cabeça precisa descansar'};
+  if(k.startsWith('rel:')){const m=MAX_REL_ANO[k.split(':').pop()];if(m)return {chave:k,max:m,txt:'Já foi demais por este ano'}}
+  if(k.startsWith('int:'))return {chave:k,max:6,txt:'Já foi demais por este ano'};
+  return null;
+}
+function usosAno(k){
+  const l=limiteAno(k);if(!l||!P?.tempo)return 0;
+  const t=P.tempo;return l.porGrupo?(t.contagem?.[l.chave]||0):((t.usos||{})[l.chave]||0);
+}
+const restamAno=k=>{const l=limiteAno(k);return l?Math.max(0,l.max-usosAno(k)):Infinity};
+const rotuloLimite=k=>{const l=limiteAno(k);return l?`${usosAno(k)}/${l.max} no ano`:''};
 function grupoTempo(k){
   if(k==='est'||k.startsWith('est:'))return 'estudo';
   if(k.startsWith('rel:'))return k.split(':').slice(0,2).join(':');
@@ -12216,6 +12233,8 @@ function grupoTempo(k){
 function bloqueioTempo(k){
   const grupo=grupoTempo(k),repetivel=grupo==='estudo'||grupo==='treino'||(k.startsWith('rel:')&&['conviver','conversa','elogio','desculpa','presente','encontro','discussao','intimo','cama','motel'].includes(k.split(':').pop()))||k.startsWith('int:');
   if(!repetivel&&P.used.includes(k))return 'Feito este ano';
+  const lim=limiteAno(k);
+  if(lim&&usosAno(k)>=lim.max)return `${lim.txt} (limite de ${lim.max} por ano)`;
   return '';
 }
 function gastarTempo(k){
@@ -12223,6 +12242,8 @@ function gastarTempo(k){
   const t=P.tempo,grupo=grupoTempo(k);
   t.gastoAno++; // só um contador de atividades do ano: não limita nada
   t.contagem[grupo]=(t.contagem[grupo]||0)+1;
+  const lim=limiteAno(k);
+  if(lim&&!lim.porGrupo){t.usos||(t.usos={});t.usos[lim.chave]=(t.usos[lim.chave]||0)+1}
   P.used.push(k);
   return true;
 }
@@ -12245,10 +12266,10 @@ function ACTS(){
   if(estaPreso())return acoesPrisao();
   const a=P.age,r=culturaDe(P.reg,P.uf),L=[];
   const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok,fn});
-  add('Corpo e mente','est','Estudar um tema','Inteligência e habilidade',a>=5,()=>{estudar();return ''});
-  add('Corpo e mente','acad','Academia',a>=18?'R$ 1.200 · saúde e aparência':'Saúde e aparência',a>=14&&(a<18||P.m>=1200),()=>{if(a>=18)M(-1200);S('sau',rnd(3,6));S('apa',rnd(1,3));P.condicionamento=ganho(P.condicionamento,3);return'Você saiu do treino com as pernas bambas.'});
+  add('Corpo e mente','est','Estudar um tema','Inteligência e habilidade · '+rotuloLimite('est'),a>=5,()=>{estudar();return ''});
+  add('Corpo e mente','acad','Academia',(a>=18?'R$ 1.200 · saúde e aparência':'Saúde e aparência')+' · '+rotuloLimite('acad'),a>=14&&(a<18||P.m>=1200),()=>{if(a>=18)M(-1200);S('sau',rnd(3,6));S('apa',rnd(1,3));P.condicionamento=ganho(P.condicionamento,3);return'Você saiu do treino com as pernas bambas.'});
   add('Corpo e mente','vis',P.g==='M'?'Ir à barbearia':'Ir ao salão',(a>=18?'R$ 80 · ':'')+'Mudar cabelo, cor'+(P.g==='M'&&a>=16?' e barba':''),a>=10&&(a<18||P.m>=80),()=>{if(a>=18)M(-80);visual();return''});
-  add('Corpo e mente','pel','Bater uma pelada','Saúde e felicidade',a>=5&&a<75,()=>{S('sau',2);S('fel',4);P.condicionamento=ganho(P.condicionamento,3);if(chance(.08)){S('sau',-6);return['Torceu o tornozelo na pelada.',B]}return'Pelada no campinho, gol de canela.'});
+  add('Corpo e mente','pel','Bater uma pelada','Saúde e felicidade · '+rotuloLimite('pel'),a>=5&&a<75,()=>{S('sau',2);S('fel',4);P.condicionamento=ganho(P.condicionamento,3);if(chance(.08)){S('sau',-6);return['Torceu o tornozelo na pelada.',B]}return'Pelada no campinho, gol de canela.'});
   if(a>=18)add('Esporte','combate-treino','Treino de combate esportivo','Treino simulado: '+P.combate.treino+'%',true,combateTreino);
   add('Corpo e mente','des','Descansar e maratonar séries','Felicidade',a>=6,()=>{S('fel',5);return'Um dia de sofá merecido.'});
   add('Saúde','checkup','Check-up médico','Encontra problemas cedo · SUS grátis ou particular R$ 400',true,()=>checkup());
