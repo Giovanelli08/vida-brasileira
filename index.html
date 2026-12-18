@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.37.1</title>
+<title>Vida Brasileira — 0.38.1</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.37.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.38.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -668,7 +668,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.37.1</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.38.1</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -8580,34 +8580,84 @@ const baseSerie=s=>({A:3,B:2,C:1,D:0})[s]??0;
 const licOk=(serie)=>({D:0,C:0,B:1,A:2})[serie]<=P.tec.lic;
 
 // ---------- entrar na carreira ----------
+// Só vira treinador ou comentarista quem se aposentou como jogador ou concluiu o curso (um ano de formação). Depois de sair de
+// uma das carreiras, é preciso esperar alguns anos para começar a outra.
+const CURSO_FORMACAO={
+  tec:{n:'Curso de treinador (Licença C da CBF)',preco:3500,d:'Um ano de aulas, estágio em categorias de base e prova da CBF.'},
+  com:{n:'Curso de jornalismo esportivo e locução',preco:2500,d:'Um ano de aulas de redação, locução e cobertura de jogos.'}
+};
+const ESPERA_CARREIRA=3;
+const cursoConcluido=t=>{const a=P.formacaoFut?.[t];return a!=null&&year()>a};
+function bloqueioEntradaCarreira(t){
+  const outro=t==='tec'?P.com:P.tec,esta=t==='tec'?P.tec:P.com;
+  if(esta?.ativo)return 'Você já está nessa carreira';
+  if(outro?.ativo)return 'Encerre antes a carreira de '+(t==='tec'?'comentarista':'treinador');
+  if(P.age<18)return 'A partir dos 18 anos';
+  const saiu=P.fut?.saiuCarreira;
+  if(saiu!=null&&year()-saiu<ESPERA_CARREIRA)return 'Espere até '+(saiu+ESPERA_CARREIRA)+' para recomeçar em outra carreira do futebol';
+  if(P.fut?.nivel==='aposentado'||cursoConcluido(t))return '';
+  const a=P.formacaoFut?.[t];
+  return a!=null?'Curso em andamento: conclui em '+(a+1):'Aposente-se como jogador ou faça o curso';
+}
+function bloqueioFormacao(t){
+  if(P.age<18)return 'A partir dos 18 anos';
+  if(P.fut?.nivel==='aposentado')return 'Como ex-jogador, você já pode começar sem o curso';
+  if(P.formacaoFut?.[t]!=null)return cursoConcluido(t)?'Curso concluído':'Curso em andamento: conclui em '+(P.formacaoFut[t]+1);
+  if(!temSaldo(CURSO_FORMACAO[t].preco))return 'Saldo insuficiente: '+R$(CURSO_FORMACAO[t].preco);
+  return '';
+}
+function fazerFormacao(t){
+  if(bloqueioFormacao(t))return false;
+  const c=CURSO_FORMACAO[t];
+  ask(c.n,`${c.d} Custa ${R$(c.preco)} e termina no fim do ano que vem. Só depois dele você pode começar a carreira.`,[
+    ['Matricular-se ('+R$(c.preco)+')',()=>{if(bloqueioFormacao(t))return '';M(-c.preco,c.n);(P.formacaoFut||(P.formacaoFut={}))[t]=year();log('Você se matriculou no curso: '+c.n+'.',G);return ['Matrícula feita. O curso termina em '+(year()+1)+'.',G]}],
+    ['Agora não',()=>'']
+  ]);
+  return true;
+}
+function entradaCarreira(t){
+  const nome=t==='tec'?'treinador':'comentarista',bl=bloqueioEntradaCarreira(t);
+  const sufixo=t==='tec'&&P.g==='F'?'a':'';
+  let h=`<p class="relmuted">${t==='tec'?'Para dirigir um time':'Para trabalhar no microfone'}, é preciso ter se aposentado como jogador${P.g==='F'?'a':''} ou concluir o curso de formação.</p>`;
+  h+=uiBtn(t+':comecar','Virar '+nome+sufixo,t==='tec'?'Tira a licença e recebe propostas de clubes':'Quanto maior a sua fama, melhor a emissora de início',bl);
+  if(!P.fut||P.fut.nivel!=='aposentado')h+=uiBtn(t+':formacao','Fazer o '+CURSO_FORMACAO[t].n.toLowerCase(),CURSO_FORMACAO[t].d+' · '+R$(CURSO_FORMACAO[t].preco),bloqueioFormacao(t));
+  return h;
+}
 function virarTreinador(cb){
+  P.fut??=novoFut();
   const f=P.fut;
   const lic=f.jogos>=400||f.fama>=75?2:f.jogos>=150||f.fama>=45?1:0;
-  P.tec={ativo:true,lic,prest:cl(Math.round(f.fama*.4+f.titulos*1.5),4,60),dir:60,tor:60,ves:60,tat:cl(35+Math.round(f.fama/5)+rnd(0,8),20,70),ent:50,form:'4-4-2',estilo:'equilibrado',staff:{},pts:0,
+  P.tec={ativo:true,lic,prest:cl(Math.round(f.fama*.4+f.titulos*1.5),4,60),dir:60,tor:60,ves:60,tat:cl(35+Math.round(f.fama/5)+rnd(0,8),20,70),ent:50,form:'4-4-2',estilo:'equilibrado',staff:{},pts:0,novato:f.nivel!=='aposentado',
     ano0:year(),anos:0,hist:[],titulos:0,v:0,e:0,d:0,jogos:0,clube:null,sel:false,seq:0,estiloAdv:{},elenco:[],orc:0,temp:null,cursoAno:0,vaga:null,sem:0};
   f.posCarreira='treinador';
   log(`Você tirou a licença ${LICENCAS[lic]} da CBF e foi à procura de um clube.`,G);
   ofertasTec(cb,true);
 }
+// Quem nunca foi jogador profissional começa de baixo: só clubes pequenos (Série D nos dois primeiros anos), poucas propostas, salário menor.
+const restritoTec=()=>!!P.tec?.novato&&(P.tec.anos<4||P.tec.prest<30);
 function clubesElegiveis(){
-  const T=P.tec,lg=ligaFut(),L=[];
+  const T=P.tec,lg=ligaFut(),L=[],R=restritoTec();
   for(const s of ['A','B','C','D'])for(const id of lg[s]){
     if(id===T.clube||!licOk(s))continue;
+    if(R&&(s==='A'||s==='B'||(s==='C'&&T.anos<2)))continue;
     const F=forcaClube(id);
     if(s==='A'&&T.prest<38)continue;
-    if(F<=50+T.prest*.45+T.lic*3+6)L.push({id,s,F});
+    if(F<=50+T.prest*.45+T.lic*3+6-(R?8:0))L.push({id,s,F});
   }
   if(!L.length)for(const id of lg.D.slice(0,12))L.push({id,s:'D',F:forcaClube(id)});
   return L;
 }
-function gerarPropostasTec(n=3){
-  const T=P.tec,L=clubesElegiveis().sort(()=>random()-.5).slice(0,n);
-  return L.map(c=>({id:c.id,s:c.s,F:c.F,sal:salarioTec(c.F,T.prest),anos:rnd(1,2)}));
+function gerarPropostasTec(n=3,obrig=false){
+  const T=P.tec,R=restritoTec();
+  if(R){n=1;if(!obrig&&!T.clube&&!T.sel&&chance(.45))return []}
+  const L=clubesElegiveis().sort(()=>random()-.5).slice(0,n);
+  return L.map(c=>({id:c.id,s:c.s,F:c.F,sal:Math.round(salarioTec(c.F,T.prest)*(R?.6:1)/100)*100,anos:rnd(1,2)}));
 }
 function ofertasTec(cb,primeira,obrig){
-  const T=P.tec,of=gerarPropostasTec(3);
+  const T=P.tec,of=gerarPropostasTec(3,obrig);
+  if(!of.length){ask('🧢 Ninguém ligou','Sem nome no futebol, os clubes mal atendem o telefone. Nenhuma proposta chegou desta vez. Continue estudando jogos e tente de novo.',[['Seguir tentando',()=>{T.sem=(T.sem||0)+1;if(cb)cb();return ''}]]);return}
   const txt=of.map(o=>`• ${CLUBES[o.id].n} (Série ${o.s}) · ${R$(o.sal)}/mês · ${o.anos} ano(s)`).join('\n');
-  ask('🧢 Propostas para dirigir',`${primeira?'Com a licença no bolso, ':''}três clubes ligaram para saber se você topa assumir o comando:\n${txt}`,[
+  ask('🧢 Propostas para dirigir',`${primeira?'Com a licença no bolso, ':''}${of.length===1?'um clube ligou':of.length+' clubes ligaram'} para saber se você topa assumir o comando:\n${txt}`,[
     ...of.map(o=>[`${CLUBES[o.id].n} · Série ${o.s}`,()=>{assumirClubeTec(o.id,o.anos,o.sal);if(cb)cb();return ''}]),
     ['Esperar uma proposta melhor',()=>{T.sem=(T.sem||0)+1;if(cb)cb();return primeira?'Você preferiu esperar. Enquanto isso, estuda jogos e conversa com treinadores.':'Você segue sem clube, atento ao mercado.'},()=>!!obrig]
   ]);
@@ -9415,7 +9465,7 @@ function actTec(fn){
 function marcoAtual(){const T=P.tec;return T.sel?proxMarcoSel():proxMarco()}
 function renderTec(){
   const T=P.tec;
-  if(!T?.ativo)return `<p class="relmuted">${P.fut?.nivel==='aposentado'?'Você ainda não começou a carreira de treinador.':'A carreira de treinador fica disponível depois que você se aposenta como jogador'+(P.g==='F'?'a':'')+'.'}</p>`+(P.fut?.nivel==='aposentado'?uiBtn('tec:comecar','Virar treinador'+(P.g==='F'?'a':''),'Tira a licença e recebe propostas de clubes',P.com?.ativo?'Encerre antes a carreira de comentarista':''):'');
+  if(!T?.ativo)return entradaCarreira('tec');
   let h='';
   const c=T.clube?CLUBES[T.clube]:null,lic='Licença '+LICENCAS[T.lic];
   const titulo=T.sel?'Técnico da Seleção Brasileira':c?`Técnico do ${c.n}`:'Treinador sem clube';
@@ -9491,7 +9541,8 @@ function bloqueioTecAg(){return pontoTec()?'':'Sem agenda neste ano'}
 function executarTec(k){
   const a=k.split(':')[1],T=P.tec;
   if(!P.vivo||estaPreso())return false;
-  if(a==='comecar'){if(P.fut?.nivel!=='aposentado'||T?.ativo||P.com?.ativo)return false;virarTreinador();return true}
+  if(a==='formacao')return fazerFormacao('tec');
+  if(a==='comecar'){if(bloqueioEntradaCarreira('tec'))return false;virarTreinador();return true}
   if(!T?.ativo)return false;
   const emprego=!!(T.clube||T.sel);
   const so=['marco','auto','fim','tabela','tatica','time','contratar','vender','dispensar','base','tatico','fisico','folga','conversa','coletiva','video','diretoria','staff'];
@@ -9518,7 +9569,7 @@ function executarTec(k){
     case'curso':{const b=cursoBloqueio();if(b)return false;actTec(()=>{const [v,p]=CURSO_LIC[T.lic+1];M(-v,'Curso de licença de treinador');T.lic++;T.cursoAno=1;T.tat=cl(T.tat+p);T.prest=cl(T.prest+3);registrarTec('Licença',LICENCAS[T.lic]);return [`Você concluiu o curso e agora tem a licença ${LICENCAS[T.lic]} da CBF.`,G]});return true}
     case'propostas':abrirPropostas();return true;
     case'demissao':if(!emprego)return false;ask('Pedir demissão',`Se você sair agora, perde o contrato e o clube não paga rescisão. Tem certeza?`,[['Pedir demissão',()=>{const n=T.sel?'a Seleção':CLUBES[T.clube].n;sairEmprego('Pedido de demissão');registrarTec('Saída',n+' · pediu demissão');T.clube=null;T.sel=false;T.contrato=null;T.elenco=[];T.temp=null;T.prest=cl(T.prest-3);return ['Você deixou o cargo. O mercado vai saber que você abriu mão do contrato.','']}],['Ficar',()=>'']]);return true;
-    case'aposentar':ask('Encerrar a carreira',`Você tem ${T.titulos} título(s), ${T.jogos} jogos e ${T.anos} temporada(s) como treinador${P.g==='F'?'a':''}. Quer mesmo pendurar a prancheta?`,[['Encerrar a carreira',()=>{if(P.job?.tec)sairEmprego('Aposentadoria do treinador');T.ativo=false;T.clube=null;T.sel=false;T.temp=null;P.fut.posCarreira='livre';registrarTec('Aposentadoria','Treinador');S('fel',6);return ['Você pendurou a prancheta e passou a aproveitar a vida.',G]}],['Continuar no banco',()=>'']]);return true;
+    case'aposentar':ask('Encerrar a carreira',`Você tem ${T.titulos} título(s), ${T.jogos} jogos e ${T.anos} temporada(s) como treinador${P.g==='F'?'a':''}. Quer mesmo pendurar a prancheta?`,[['Encerrar a carreira',()=>{if(P.job?.tec)sairEmprego('Aposentadoria do treinador');T.ativo=false;T.clube=null;T.sel=false;T.temp=null;P.fut.posCarreira='livre';P.fut.saiuCarreira=year();registrarTec('Aposentadoria','Treinador');S('fel',6);return ['Você pendurou a prancheta e passou a aproveitar a vida.',G]}],['Continuar no banco',()=>'']]);return true;
   }
   return false;
 }
@@ -9670,6 +9721,8 @@ const CARGOS_COM=[
 ];
 const empDe=(nivel,exceto)=>{const l=CARGOS_COM[nivel].emps.filter(e=>e!==exceto);return pick(l.length?l:CARGOS_COM[nivel].emps)};
 const LIM_COM=[[0,0],[25,20],[40,35],[55,50],[68,62],[80,75]];
+// sem passado como jogador, subir de cargo exige 35% mais audiência e credibilidade nos primeiros seis anos
+const limCom=n=>{if(!LIM_COM[n])return undefined;const [a,b]=LIM_COM[n],k=P.com?.novato&&P.com.anos<6?1.35:1;return [Math.round(a*k),Math.round(b*k)]};
 const MATRIZ_ENT={
   Profissional:{leve:[1,1],tecnica:[2,1],dificil:[2,0],pessoal:[0,-1]},
   Vaidoso:{leve:[1,1],tecnica:[1,0],dificil:[1,-2],pessoal:[2,1]},
@@ -9683,18 +9736,20 @@ const PERSONA_TEC={Reservado:'Tímido',Boquirroto:'Piadista','Pavio curto':'Esqu
 const BORDAOES=['É gol, é gol, é gol!','Tá na rede, meu amigo!','Que lindeza, minha gente!','Ninguém segura!'];
 const FUROS=['A diretoria de um grande clube já escolheu o novo técnico','Um craque do Brasileirão está de malas prontas para a Europa','O presidente de um clube de ponta vai renunciar','Um clube gigante negocia a contratação de um astro estrangeiro','A federação prepara mudanças no calendário do ano que vem'];
 function virarComentarista(cb){
+  P.fut??=novoFut();
   const f=P.fut;
-  if(f.fama<40)log('Nenhuma grande emissora se interessou, mas uma web TV pequena abriu a porta.','');
-  const nivel=f.fama>=80?3:f.fama>=60?2:f.fama>=40?1:0;
-  P.com={ativo:true,nivel,cred:cl(Math.round(18+f.fama*.3+rnd(0,8))),aud:cl(Math.round(f.fama*.55+rnd(0,10))),car:cl(rnd(30,55)+Math.round(f.fama/10)),pol:15,fontes:cl(Math.round(f.fama*.4+rnd(0,10))),
-    pts:0,anos:0,ano0:year(),hist:[],palpites:0,acertos:0,entrevistas:0,furos:0,erros:0,bordao:'',programa:false,evVisto:{},cursoAno:0,coberturaAno:0,sal:0};
+  if(f.nivel!=='aposentado')log('Sem ter sido jogador, você começa do zero: só uma web TV pequena deu uma chance, por pouco dinheiro.','');
+  else if(f.fama<40)log('Nenhuma grande emissora se interessou, mas uma web TV pequena abriu a porta.','');
+  const nov=f.nivel!=='aposentado',nivel=nov?0:f.fama>=80?3:f.fama>=60?2:f.fama>=40?1:0;
+  P.com={ativo:true,nivel,cred:cl(Math.round(nov?10+rnd(0,6):18+f.fama*.3+rnd(0,8))),aud:cl(Math.round(nov?2+rnd(0,6):f.fama*.55+rnd(0,10))),car:cl(rnd(30,55)+Math.round(f.fama/10)),pol:15,fontes:cl(Math.round(nov?4+rnd(0,6):f.fama*.4+rnd(0,10))),
+    pts:0,novato:f.nivel!=='aposentado',anos:0,ano0:year(),hist:[],palpites:0,acertos:0,entrevistas:0,furos:0,erros:0,bordao:'',programa:false,evVisto:{},cursoAno:0,coberturaAno:0,sal:0};
   f.posCarreira='comentarista';
   trocarCargoCom(nivel,true);
   log(`${P.com.emp} contratou você como ${CARGOS_COM[nivel].n.toLowerCase()}.`,G);
   S('fel',5);if(cb)cb();
 }
 function trocarCargoCom(nivel){
-  const C=P.com,c=CARGOS_COM[nivel],sal=Math.round(c.sal*(1+C.cred/400)*(1+P.fut.fama/300)/100)*100;
+  const C=P.com,c=CARGOS_COM[nivel],sal=Math.round(c.sal*(1+C.cred/400)*(1+P.fut.fama/300)*(C.novato?.7:1)/100)*100;
   C.nivel=nivel;C.sal=sal;C.emp=nivel===0&&!P.com.hist.length&&P.fut.fama<40?c.emps[0]:empDe(nivel,C.emp);
   assumirCargo({n:c.n+' · '+C.emp,sal,fut:1,conc:1,com:1,trilha:'esporte',nivel:Math.min(4,nivel+1)});
   registrarCom('Cargo',`${c.n} · ${C.emp} · ${R$(sal)}/mês`);
@@ -9936,18 +9991,18 @@ const pctPalpites=()=>{const C=P.com;return C.palpites?Math.round(C.acertos/C.pa
 function promoverCom(){
   const C=P.com,n=C.nivel+1;
   if(n>=CARGOS_COM.length)return ['Você já está no topo da carreira.',''];
-  const [cr,au]=LIM_COM[n];
+  const [cr,au]=limCom(n);
   if(C.cred<cr||C.aud<au)return [`Faltam números: a próxima vaga pede ${cr} de credibilidade e ${au} de audiência.`,B];
   trocarCargoCom(n);S('fel',8);futFama(2);
   return [`Promoção! Você agora é ${CARGOS_COM[n].n.toLowerCase()} na ${C.emp}, com ${R$(C.sal)}/mês.`,G];
 }
 function renderCom(){
   const C=P.com;
-  if(!C?.ativo)return `<p class="relmuted">${P.fut?.nivel==='aposentado'?'Você ainda não começou a carreira de comentarista.':'A carreira de comentarista fica disponível depois que você se aposenta como jogador'+(P.g==='F'?'a':'')+'.'}</p>`+(P.fut?.nivel==='aposentado'?uiBtn('com:comecar','Virar comentarista','Quanto maior a sua fama, melhor a emissora de início',P.tec?.ativo?'Encerre antes a carreira de treinador':''):'');
+  if(!C?.ativo)return entradaCarreira('com');
   const cg=CARGOS_COM[C.nivel],prox=CARGOS_COM[C.nivel+1];let h='';
   h+=`<div class="pol-hero" style="--pc:#be123c"><div class="pol-ico">🎙️</div><div><b>${esc(cg.n)}</b><small>${esc(C.emp||cg.emp)} · ${R$(C.sal)}/mês</small></div></div>`;
   h+=`<div class="pol-meters">${uiBarra('Credibilidade',C.cred,'linear-gradient(90deg,#22c55e,#15803d)','🧠')}${uiBarra('Audiência',C.aud,'linear-gradient(90deg,#f59e0b,#ea580c)','📺')}${uiBarra('Carisma',C.car,'linear-gradient(90deg,#a78bfa,#6d28d9)','😄')}${uiBarra('Contatos e fontes',C.fontes,'linear-gradient(90deg,#38bdf8,#0369a1)','📇')}${uiBarra('Risco de polêmica',C.pol,'linear-gradient(90deg,#f59e0b,#b91c1c)','🔥')}</div>`;
-  h+=uiFatos([['Cargo',cg.n],['Emissora',C.emp||cg.emp],['Salário',R$(C.sal)+'/mês'],['Anos de carreira',String(C.anos)],['Palpites certos',C.palpites?`${C.acertos} de ${C.palpites} (${pctPalpites()}%)`:'—'],['Entrevistas feitas',String(C.entrevistas)],['Furos de reportagem',String(C.furos)],...(C.bordao?[['Seu bordão','"'+C.bordao+'"']]:[]),...(C.programa?[['Programa próprio','Sim']]:[]),...(prox?[['Próximo cargo',`${prox.n} (pede ${LIM_COM[C.nivel+1][0]} de credibilidade e ${LIM_COM[C.nivel+1][1]} de audiência)`]]:[])]);
+  h+=uiFatos([['Cargo',cg.n],['Emissora',C.emp||cg.emp],['Salário',R$(C.sal)+'/mês'],['Anos de carreira',String(C.anos)],['Palpites certos',C.palpites?`${C.acertos} de ${C.palpites} (${pctPalpites()}%)`:'—'],['Entrevistas feitas',String(C.entrevistas)],['Furos de reportagem',String(C.furos)],...(C.bordao?[['Seu bordão','"'+C.bordao+'"']]:[]),...(C.programa?[['Programa próprio','Sim']]:[]),...(prox?[['Próximo cargo',`${prox.n} (pede ${limCom(C.nivel+1)[0]} de credibilidade e ${limCom(C.nivel+1)[1]} de audiência)`]]:[])]);
   h+=`<h5>🎙️ No ar</h5>`;
   const pt=pontoCom()?'':'Sem agenda neste ano';
   h+=uiBtn('com:comentar','Comentar a rodada','Escolha o jogo, o ângulo e dê o palpite',pt);
@@ -9962,7 +10017,7 @@ function renderCom(){
   h+='<h5>📚 Preparação</h5>';
   h+=uiBtn('com:estudar','Fazer um curso de oratória e jornalismo (R$ 6.000)','Sobe a credibilidade e o carisma',C.cursoAno===year()?'Um curso por ano':!temSaldo(6000)?'Sem dinheiro':'');
   h+='<h5>🧭 Carreira</h5>';
-  h+=uiBtn('com:promocao','Pedir uma promoção',prox?`Pede ${LIM_COM[C.nivel+1][0]} de credibilidade e ${LIM_COM[C.nivel+1][1]} de audiência`:'Você já está no topo',prox?'':'Você já está no topo');
+  h+=uiBtn('com:promocao','Pedir uma promoção',prox?`Pede ${limCom(C.nivel+1)[0]} de credibilidade e ${limCom(C.nivel+1)[1]} de audiência`:'Você já está no topo',prox?'':'Você já está no topo');
   h+=uiBtn('com:aumento','Pedir aumento','Depende da audiência e da credibilidade','');
   h+=uiBtn('com:sair','Encerrar a carreira de comentarista','Você deixa o microfone para sempre','');
   if(C.hist?.length)h+='<h5>📜 Histórico</h5>'+uiFatos(C.hist.slice(-10).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
@@ -9971,7 +10026,8 @@ function renderCom(){
 function executarCom(k){
   const a=k.split(':')[1],C=P.com;
   if(!P.vivo||estaPreso())return false;
-  if(a==='comecar'){if(P.fut?.nivel!=='aposentado'||C?.ativo||P.tec?.ativo)return false;virarComentarista();return true}
+  if(a==='formacao')return fazerFormacao('com');
+  if(a==='comecar'){if(bloqueioEntradaCarreira('com'))return false;virarComentarista();return true}
   if(!C?.ativo)return false;
   if(['comentar','entrevista','tecnico','furo','narrar','redes','gravar'].includes(a)&&!pontoCom())return false;
   switch(a){
@@ -9996,7 +10052,7 @@ function executarCom(k){
     case'estudar':if(C.cursoAno===year()||!temSaldo(6000))return false;actTec(()=>{M(-6000,'Curso de oratória e jornalismo');C.cursoAno=year();C.cred=cl(C.cred+3);C.car=cl(C.car+3);return ['O curso afiou a sua dicção e o seu texto.',G]});return true;
     case'promocao':actTec(()=>promoverCom());return true;
     case'aumento':actTec(()=>{const sc=C.cred*.5+C.aud*.5;if(sc>=45+C.nivel*5&&chance(.55)){C.sal=Math.round(C.sal*1.12/100)*100;P.job.sal=C.sal;return [`A emissora aceitou o aumento: ${R$(C.sal)}/mês.`,G]}C.aud=cl(C.aud-1);return ['A direção disse que ainda não é o momento.',B]});return true;
-    case'sair':ask('Encerrar a carreira',`Você tem ${C.anos} ano(s) de carreira no microfone. Quer mesmo deixar a bancada?`,[['Encerrar a carreira',()=>{if(P.job?.com)sairEmprego('Aposentadoria do comentarista');C.ativo=false;P.fut.posCarreira='livre';registrarCom('Aposentadoria','Comentarista');S('fel',5);return ['Você deixou o microfone e passou a aproveitar a vida.',G]}],['Continuar no ar',()=>'']]);return true;
+    case'sair':ask('Encerrar a carreira',`Você tem ${C.anos} ano(s) de carreira no microfone. Quer mesmo deixar a bancada?`,[['Encerrar a carreira',()=>{if(P.job?.com)sairEmprego('Aposentadoria do comentarista');C.ativo=false;P.fut.posCarreira='livre';P.fut.saiuCarreira=year();registrarCom('Aposentadoria','Comentarista');S('fel',5);return ['Você deixou o microfone e passou a aproveitar a vida.',G]}],['Continuar no ar',()=>'']]);return true;
   }
   return false;
 }
@@ -10013,8 +10069,8 @@ function anoComentarista(){
   seq([
     p=>{
       if(nota<min&&C.nivel>0&&chance(.5)){trocarCargoCom(C.nivel-1);dlg('📉 A emissora te rebaixa','Os números do ano ficaram abaixo do esperado e a emissora te realocou para um cargo menor.',[['Entendi',()=>{p();return ''}]]);return}
-      if(nota<min*.7&&C.nivel===0&&chance(.4)){sairEmprego('Dispensa da emissora');C.ativo=false;P.fut.posCarreira='livre';dlg('🪓 Fim da linha',`A ${C.emp} cortou o seu contrato e você ficou sem microfone.`,[['Seguir em frente',()=>'']]);return}
-      const lim=LIM_COM[C.nivel+1];
+      if(nota<min*.7&&C.nivel===0&&chance(C.novato?.6:.4)){sairEmprego('Dispensa da emissora');C.ativo=false;P.fut.posCarreira='livre';dlg('🪓 Fim da linha',`A ${C.emp} cortou o seu contrato e você ficou sem microfone.`,[['Seguir em frente',()=>'']]);return}
+      const lim=limCom(C.nivel+1);
       if(lim&&C.cred>=lim[0]&&C.aud>=lim[1]){const n=C.nivel+1;trocarCargoCom(n);S('fel',6);futFama(2);dlg('🎉 Promoção no fim do ano',`A direção promoveu você: agora é ${CARGOS_COM[n].n.toLowerCase()}, com ${R$(C.sal)}/mês.`,[['Que notícia!',()=>{p();return ''}]]);return}
       if(nota>=min+10){C.sal=Math.round(C.sal*1.07/100)*100;if(P.job)P.job.sal=C.sal;log('A emissora deu um reajuste pela sua boa fase.',G)}
       p();
@@ -10465,7 +10521,7 @@ function anoFutebol(){
     ]);
     return;
   }
-  if(f.nivel==='aposentado'){if(P.tec?.ativo)anoTreinador();if(P.com?.ativo)anoComentarista();return}
+  if(f.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo){if(P.tec?.ativo)anoTreinador();if(P.com?.ativo)anoComentarista();return}
   if(!f.ativo&&f.nivel==='nenhum')return;
   if(estaPreso()&&naFut()){if(proFut())rescindirContrato('Prisão');f.nivel='nenhum';f.clube=null;f.ativo=false;log('A prisão encerrou a sua carreira no futebol.',B);return}
   if(f.nivel==='nenhum'){evoluirFut();if(P.age>=27){f.ativo=false;log('Você deu adeus ao sonho de ser jogador profissional.','')}return}
@@ -13093,7 +13149,7 @@ function renderSheet(reset=false){
     if(estaPreso())h+=facts([[P.prisao.internado?'Medida restante':'Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
     list(ACTS());
   }
-  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}</div>`;
+  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}</div>`;
   if(sheet==='c'&&carreiraAba==='tec')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para dirigir um clube.</p>':renderTec();
   if(sheet==='c'&&carreiraAba==='com')h+=estaPreso()?'<p class="relmuted">Na prisão não há microfone.</p>':renderCom();
   if(sheet==='c'&&carreiraAba==='fut')h+=estaPreso()?'<p class="relmuted">Na prisão não há futebol profissional.</p>':renderFut();

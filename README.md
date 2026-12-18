@@ -4,6 +4,15 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.38.1 — Treinador e comentarista exigem formação
+
+- **Como entrar:** só vira treinador ou comentarista quem **se aposentou como jogador** ou **concluiu o curso de formação** (treinador: Licença C da CBF, R$ 3.500; comentarista: jornalismo esportivo e locução, R$ 2.500; cada um leva um ano e exige 18 anos). As sub-abas Treinador e Comentarista aparecem para qualquer adulto, com o botão do curso.
+- **Troca de carreira com espera:** depois de encerrar uma das duas, é preciso esperar 3 anos para começar a outra (não dá mais para virar as duas num clique).
+- **Quem nunca foi jogador começa de baixo:**
+  - *Treinador:* uma proposta por vez e, às vezes, nenhuma; só clubes da Série D nos dois primeiros anos (Séries A e B ficam fechadas até quatro anos de carreira e 30 de prestígio); salário 40% menor.
+  - *Comentarista:* começa numa web TV pequena, com credibilidade e audiência quase zero e salário 30% menor; subir de cargo pede 35% a mais nos seis primeiros anos e o risco de dispensa é maior.
+- Ex-jogadores seguem com o caminho rápido, e a fama deles continua valendo.
+
 ## Versão 0.37.1 — Mais chances nas peneiras
 
 - Dá para fazer **3 peneiras e 3 testes em clubes de futebol por ano** (antes era 1 de cada). O botão mostra o contador (por exemplo, 1/3 no ano) e o limite zera na virada do ano.
