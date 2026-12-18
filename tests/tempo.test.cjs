@@ -658,21 +658,13 @@ test('Prisão: interrompe emprego, bloqueia ações externas e libera ao cumprir
   j.anoPrisao();assert.equal(j.estaPreso(),false);assert.equal(p.prisao.cumpridos,2);
   assert.ok(j.ACTS().some(a=>a.k==='acad'));
 });
-test('Prisão: minijogo de símbolos permite êxito e falha com efeitos distintos',()=>{
-  for(const sucesso of [true,false]){
-    const j=jogo(),p=j.personagem();
-    j.recolherPrisao(3,'Teste');j.executarAcao('prisao:fuga');
-    for(let i=0;i<3;i++){
-      const q=j.Q[0],linha=q.x.split('\n\n')[1],simbolos=[...linha].filter(c=>'●▲■◆'.includes(c));
-      const correto=q.x.startsWith('Complete')?simbolos[0]:simbolos.find(c=>simbolos.filter(x=>x===c).length===1);
-      const idx=q.ch.findIndex(c=>c[0]===correto);
-      assert.ok(idx>=0);j.responder(sucesso?idx:(idx+1)%4);
-    }
-    assert.equal(p.prisao.foragido,sucesso);assert.equal(p.prisao.fugas,sucesso?1:0);
-    assert.equal(p.prisao.restantes,sucesso?3:4);
-    assert.equal(j.estaPreso(),!sucesso);
-    assert.equal(j.Q.length,0);
-  }
+test('Prisão: a fuga virou um mapa em grade, e desistir não custa pena',()=>{
+  const j=jogo(),p=j.personagem();
+  j.recolherPrisao(3,'Teste');j.executarAcao('prisao:fuga');
+  const q=j.Q[0];
+  assert.match(q.t,/Fuga · turno 1/);assert.equal(q.mapa,7);assert.equal(q.ch.length,51);
+  j.responder(50);
+  assert.equal(p.prisao.restantes,3);assert.equal(p.prisao.foragido,false);assert.equal(j.estaPreso(),true);assert.equal(j.Q.length,0);
 });
 test('Prisão: estado persiste pela migração e eventos não são os da vida externa',()=>{
   const j=jogo(),p=j.personagem();
