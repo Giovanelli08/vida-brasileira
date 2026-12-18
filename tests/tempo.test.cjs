@@ -759,3 +759,16 @@ test('futebol: 3 peneiras e 3 testes em clubes por ano, cada um com a sua conta'
   assert.equal(j.bloqueioTempo('fut:peneira'), '');
   assert.equal(j.bloqueioTempo('fut:teste'), '');
 });
+
+test('parceiro(a): até 10 interações por ano, mesmo repetindo o mesmo tipo', () => {
+  const j = jogo(), p = j.personagem(), n = pessoa(j, { n: 'Namorada' });
+  p.par = n;
+  const k = t => 'rel:' + n.id + ':' + t;
+  for (let i = 0; i < 10; i++) assert.equal(j.gastarTempo(k(i % 2 ? 'conviver' : 'conversa')), true, 'interação ' + (i + 1));
+  assert.equal(j.gastarTempo(k('conviver')), false);
+  assert.match(j.bloqueioTempo(k('elogio')), /limite de 10 por pessoa/);
+  // quem não é o parceiro segue com 6
+  const amigo = pessoa(j); let ok = 0;
+  for (const t of ['conviver', 'conversa', 'elogio', 'presente', 'encontro', 'intimo', 'cama']) if (j.gastarTempo('rel:' + amigo.id + ':' + t)) ok++;
+  assert.equal(ok, 6);
+});
