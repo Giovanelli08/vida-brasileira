@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.23</title>
+<title>Vida Brasileira — 0.24</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -587,7 +587,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.23</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser. Você escolhe a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.24</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser. Você escolhe a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -610,7 +610,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.23</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.24</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -6671,7 +6671,7 @@ function ovrNaIdade(idade,t=P.fut.talento,pot=P.fut.pot){return Math.round(pot-(
 function iniciarTalento(){
   const f=P.fut;if(f.talento)return;
   f.talento=cl(Math.round((rnd(5,70)+rnd(5,70))/2+(chance(.04)?rnd(18,32):0)+((P.condicionamento??50)-50)/10),5,99);
-  f.pot=Math.round(cl(38+f.talento*.58,36,95));
+  f.pot=Math.round(cl(14+f.talento*.66,18,95));
   f.ovr=cl(ovrNaIdade(Math.max(10,P.age))+rnd(-2,2),12,99);
 }
 // o que um clube de força f exige de alguém dessa idade na base, e quanto vale um jogador
@@ -7361,7 +7361,7 @@ function fazerPeneira(tier){
   const lg=ligaFut(),ufP=SIGLA_UF[P.uf];
   const lista=tier==='grande'?lg.A.filter(id=>forcaClube(id)>=66):tier==='medio'?[...lg.A.filter(id=>forcaClube(id)<66),...lg.B]:[...lg.C,...lg.D];
   const daqui=lista.filter(id=>CLUBES[id].uf===ufP),c=CLUBES[daqui.length&&chance(.6)?pick(daqui):pick(lista)];
-  const d=f.ovr-exigeBase(c,P.age),p=cl(.06+d/18+(tier==='pequeno'?.08:0)-Math.min(.1,(f.peneiras-1)*.012),.01,.7);
+  const d=f.ovr-exigeBase(c,P.age),p=cl(.02+d/22+(tier==='pequeno'?.03:0)-Math.min(.2,(f.peneiras-1)*.03)-f.dispensas*.04,.003,.5);
   if(chance(p)){entrarBase(c);return [`Você passou na peneira do ${c.n}! Foi aprovad${o_a()} entre dezenas de meninos e vai treinar no ${f.cat}.`,G]}
   f.moral=cl(f.moral-3);
   return [`Você foi à peneira do ${c.n}, mas não passou. ${d<-6?'O treinador disse que ainda falta bastante.':'Foi por pouco, e o olheiro pediu para tentar de novo.'}`,B];
@@ -7389,7 +7389,7 @@ function fazerTeste(){
   iniciarTalento();
   const lg=ligaFut(),faixa=Object.values(CLUBES).filter(c=>c.s0!=='X'&&forcaClube(c.id)<=f.ovr+8&&forcaClube(c.id)>=f.ovr-6&&!(serieDe(c.id)==='D'&&f.ovr>52));
   const c=faixa.length?pick(faixa):CLUBES[pick(lg.D)];
-  const p=cl(.34+(f.ovr-forcaClube(c.id))/16-Math.min(.15,f.dispensas*.03),.04,.8);
+  const p=cl(.24+(f.ovr-forcaClube(c.id))/16-Math.min(.2,f.dispensas*.04)-Math.min(.12,(f.testes||0)*.02),.02,.8);f.testes=(f.testes||0)+1;
   if(!chance(p)){f.moral=cl(f.moral-3);return [`Você fez um teste no ${c.n}, mas não ficou. A concorrência é grande.`,B]}
   const sal=Math.round(salarioFut(c)*.7/100)*100;
   assinarContrato(c,sal,rnd(1,2),0,'Contrato após teste');
@@ -7410,9 +7410,9 @@ function anoBase(){
   }
   if(chance(riscoLesao()*.75)){const l=lesionar();log(`Lesão na base: ${l.n}. Você passou meses no departamento médico.`,B);f.lesao.rest=Math.min(f.lesao.rest,.9);if(f.lesao.g>=2){tratarLesao(()=>{f.lesao=null})}else f.lesao=null}
   convocacao();
-  const dispensa=d<-8||(P.age>=12&&chance(cl(.2-d/35,.03,.9))),forcado=P.age>=20;
+  const dispensa=d<-8||(P.age>=12&&chance(cl(.34-d/26,.14,.9))),forcado=P.age>=20;
   if(dispensa&&!(P.age>=17&&f.ovr>=c.f-6))return seq([p=>dispensarBase(d<-9?'nível técnico abaixo do exigido':'corte na reestruturação do elenco',p),p=>{eventoFut();p()}]);
-  const quer=P.age>=16&&f.ovr>=c.f-6&&chance(P.age>=20?1:P.age===19?.8:P.age===18?.6:P.age===17?.4:.15);
+  const quer=P.age>=16&&f.ovr>=c.f-6&&chance(P.age>=20?.75:P.age===19?.55:P.age===18?.4:P.age===17?.25:.1);
   if(quer){
     const sal=Math.round(salarioFut(c)*.45/100)*100,anos=rnd(2,3),luvas=Math.round(sal*rnd(0,2));
     return ask('📝 Contrato profissional',`O ${c.n} quer te profissionalizar com ${P.age} anos: ${R$(sal)} por mês por ${anos} ano(s)${luvas?' e luvas de '+R$(luvas):''}. É a virada de chave de todo menino da base.`,[
@@ -7420,6 +7420,7 @@ function anoBase(){
       ['Recusar e esperar propostas melhores',()=>{if(forcado){dispensarBase('contrato recusado',null)}else{S('fel',-1)}return 'Você apostou em uma proposta melhor.'}]
     ]);
   }
+  if(forcado&&f.ovr<c.f-10)return dispensarBase('fim da idade da categoria',null);
   if(forcado){
     const of=gerarOfertas(2).map(o=>({...o,sal:Math.round(o.sal*.5/100)*100,luvas:0}));
     if(of.length)return mostrarOfertas(of,ok=>{if(!ok)dispensarBase('fim da idade da categoria',null)},false);

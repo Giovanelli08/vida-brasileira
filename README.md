@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.24 — Futebol mais difícil
+
+- Menos talento médio, peneiras e testes que ficam mais difíceis a cada tentativa, dispensas mais frequentes na base e menos contratos automáticos aos 20 anos. Quem insiste todo ano passa de quase certo para cerca de 4 em 10.
+
 ## Versão 0.23 — Escolha da região
 
 - Na criação do personagem dá para escolher a região de nascimento (Norte, Nordeste, Centro-Oeste, Sudeste ou Sul) ou deixar o Brasil sortear. O estado, a cidade e a classe social da família continuam sorteados.
