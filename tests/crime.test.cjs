@@ -157,9 +157,9 @@ test('sair pela igreja tira do crime sem virar jurado', () => {
   assert.match(j.bloqueioEntrarCrime(), /igreja/);
 });
 
-test('briga desde os 2 anos entre crianças, sem processo nem prisão', () => {
-  const j = jogo({ age: 2 });
-  const irmao = j.npc(4, 'M', { disponivel: true });
+test('briga entre crianças desde os 4 anos, sem processo nem prisão', () => {
+  const j = jogo({ age: 5 });
+  const irmao = j.npc(6, 'M', { disponivel: true });
   assert.ok(j.alvoCombate(irmao, 'fam'));
   const acao = j.acoesPessoa(irmao, 'fam').find(a => a[2] === 'combate');
   assert.ok(acao, 'a briga aparece nas ações');
@@ -168,17 +168,20 @@ test('briga desde os 2 anos entre crianças, sem processo nem prisão', () => {
   assert.match(j.Q[0].t, /Brigar com/);
   assert.ok(j.Q[0].ch.some(c => /Cabeçada/.test(c[0])));
   const golpe = j.Q[0].ch.find(c => /Empurrão/.test(c[0]));
-  const r = golpe[1]();
-  assert.ok(Array.isArray(r) && typeof r[0] === 'string');
+  golpe[1]();
+  assert.match(j.Q[0].t, /turno 2/, 'a briga segue por turnos');
   assert.ok(!j.alvoCombate(j.npc(35, 'F', { disponivel: true }), 'fam'), 'adulto não entra na briga infantil');
-  assert.ok(!jogo({ age: 1 }).alvoCombate(irmao, 'fam'), 'com 1 ano ainda não');
+  assert.ok(!jogo({ age: 3 }).alvoCombate(irmao, 'fam'), 'com 3 anos ainda não');
+  assert.ok(!j.alvoCombate(j.npc(1, 'F', { disponivel: true }), 'fam'), 'bebê nunca é alvo');
 });
 
-test('menor de idade pego no crime cumpre medida socioeducativa, não prisão', () => {
+test('menor de idade pego no crime vai para a internação, não para a prisão', () => {
   const j = jogo({ age: 15 }), p = j.personagem();
   j.recolherPrisao(5, 'teste');
-  assert.equal(p.prisao.restantes, 0);
-  assert.ok(p.prisao.historico.some(h => h.tipo === 'Medida socioeducativa'));
+  assert.equal(p.prisao.restantes, 3, 'internação de no máximo 3 anos');
+  assert.equal(p.prisao.internado, true);
+  assert.equal(p.prisao.entradas, 0);
+  assert.ok(p.prisao.historico.some(h => h.tipo === 'Internação'));
   const adulto = jogo({ age: 20 });
   adulto.recolherPrisao(5, 'teste');
   assert.equal(adulto.personagem().prisao.restantes, 5);
