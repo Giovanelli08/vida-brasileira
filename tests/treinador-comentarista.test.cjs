@@ -17,7 +17,7 @@ function jogo({ age = 10, g = 'M', seed = 4242, m = 100000, extra = {} } = {}) {
   const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, querySelectorAll: () => [], createElement: element };
   const setup = script.replace('\nbuildStart();', `
     globalThis.api={virarTreinador,virarComentarista,assumirClubeTec,renderTec,renderCom,FORMACOES,melhorXI,vsEstilo,ESTILOS_TEC,marcoAtual,executarMarcoTec,iniciarTemporadaTec,podeSelecao,assumirSelecao,REACAO,PERSONAS,EV_TEC,dispararEvTec,EV_COM,dispararEvCom,comecarEntrevista,CARGOS_COM,MATRIZ_ENT,anoTreinador,anoComentarista,personagem:()=>P,carregar:p=>{P=migrate(p)},Q,year,ageUp,executarAcao,renderFut,renderSheet,CLUBES,CLUBES_2027,ORDEM_CLUBES,CLUBES_EXT,ligaFut,serieDe,forcaClube,novaLiga,jogarRodada,classificar,
-      rodadasRestantes,calendario,decisaoNaLiga,resolverChute,resolverChuteMira,resolverDefesaPenalti,resolverArbitro,TONS_ARB,ESTILOS_CHUTE,cobrarBolaParada,conversaArbitro,partidaDecisiva,anoFutebol,assinarContrato,
+      rodadasRestantes,calendario,decisaoNaLiga,resolverChute,resolverChuteMira,resolverDefesaPenalti,resolverArbitro,TONS_ARB,ESTILOS_CHUTE,cobrarBolaParada,conversaArbitro,partidaDecisiva,anoFutebol,bloqueioEntradaCarreira,gerarPropostasTec,restritoTec,limCom,assinarContrato,
       iniciarTalento,fazerPeneira,entrarBase,exigeBase,valorMercado,salarioFut,categoriaDe,gerarOfertas,mostrarOfertas,aposentarFut,convocacao,copaDoMundo,lesionar,sortearLesao,naFut,proFut,clubeFut,
       escolherPeneira,trabalhoComum,novoFut,fecharDivisoes,temporadaPro,marcosFama:typeof marcosFama==='function'?marcosFama:null,ganharSeguidores,totalSeg,gerarPropostas,occ,bloqueioMudanca,
       torneioContinental,definirVagas,camposContinentais,sortearGrupos,simularCampoAuto,vagasPadrao,rankSul,empateAuto,CLUBES_SUL,NACOES,SUBSTANCIAS,usarDoping,pararDoping,exameDoping,flagrado,baixaSuspensao,riscoDoping,abrirDoping,dopAtivo,gerarOfertas,fimDeTemporada,setPausa:v=>{pausaFila=v},setFrente:v=>{frenteFila=v},dlg,next,ask,eventoFut,EVENTOS_FUT,LANCES,efLance,fimDeTemporada,jogoCategoria,renderPolitica,ACTS,CARR,migrate,income,remuneracaoCent,mostrarResultado};`);
@@ -467,7 +467,7 @@ test('0.33 pós-carreira: abas aparecem para aposentados, as carreiras não se m
   j.executarAcao('carr:tec'); j.executarAcao('carr:com');
   const k = jogo({ age: 40, seed: 17 }); const f = k.personagem().fut; f.nivel = 'aposentado'; f.posCarreira = 'treinador';
   assert.match(k.renderTec(), /Virar treinador/); assert.match(k.renderCom(), /Virar comentarista/);
-  const novo = jogo({ age: 20 }); assert.match(novo.renderTec(), /disponível depois/);
+  const novo = jogo({ age: 20 }); assert.match(novo.renderTec(), /é preciso ter se aposentado/);
   assert.equal(novo.executarAcao('tec:marco'), false); assert.equal(novo.executarAcao('com:furo'), false);
   const t = tecnico({ clube: 'gre', seed: 19 });
   const p = t.personagem(); p.tec.pts = 0;
@@ -491,4 +491,92 @@ test('0.33.2 comentarista: só emissoras reais, e a proposta rival cita uma emis
   assert.notEqual(C.emp, antes);
   assert.ok(todas.includes(C.emp));
   assert.match(j.personagem().job.n, new RegExp(C.emp));
+});
+
+test('0.38 treinador e comentarista exigem aposentadoria como jogador ou o curso de formação', () => {
+  for (const [t, curso] of [['tec', /curso de treinador/i], ['com', /curso de jornalismo esportivo/i]]) {
+    const j = jogo({ age: 30, seed: 11, m: 50000 });
+    const p = j.personagem();
+    assert.equal(p.fut.nivel, 'nenhum');
+    const tela = t === 'tec' ? j.renderTec() : j.renderCom();
+    assert.match(tela, new RegExp('data-k="' + t + ':formacao"'));
+    assert.match(tela, curso);
+    assert.match(j.bloqueioEntradaCarreira(t), /Aposente-se como jogador ou faça o curso/);
+    assert.equal(j.executarAcao(t + ':comecar'), false, 'não dá para começar sem curso nem aposentadoria');
+    assert.ok(!p.tec?.ativo && !p.com?.ativo);
+    // matrícula
+    assert.equal(j.executarAcao(t + ':formacao'), true);
+    j.clicar(/Matricular/);
+    assert.equal(typeof p.formacaoFut[t], 'number');
+    assert.match(j.bloqueioEntradaCarreira(t), /Curso em andamento/);
+    assert.equal(j.executarAcao(t + ':comecar'), false, 'o curso leva um ano');
+    // passou o ano
+    p.formacaoFut[t] -= 1;
+    assert.equal(j.bloqueioEntradaCarreira(t), '');
+    assert.equal(j.executarAcao(t + ':comecar'), true);
+    rodar(j);
+    assert.ok(t === 'tec' ? p.tec.ativo : p.com.ativo);
+  }
+});
+
+test('0.38 ex-jogador não precisa do curso; menor de idade não entra; quem sai espera para recomeçar', () => {
+  const novo = jogo({ age: 16, seed: 3, m: 50000 });
+  assert.match(novo.bloqueioEntradaCarreira('tec'), /18 anos/);
+  const j = tecnico();
+  const p = j.personagem();
+  assert.ok(p.tec.ativo);
+  assert.ok(!p.formacaoFut, 'ex-jogador entrou sem curso');
+  assert.match(j.bloqueioEntradaCarreira('com'), /Encerre antes/);
+  j.executarAcao('tec:aposentar'); j.clicar(/Encerrar a carreira/); rodar(j);
+  assert.ok(!p.tec.ativo);
+  assert.equal(typeof p.fut.saiuCarreira, 'number');
+  assert.match(j.bloqueioEntradaCarreira('com'), /Espere até/);
+  assert.equal(j.executarAcao('com:comecar'), false);
+  p.fut.saiuCarreira -= 3;
+  assert.equal(j.bloqueioEntradaCarreira('com'), '');
+  assert.equal(j.executarAcao('com:comecar'), true);
+  assert.ok(p.com.ativo);
+});
+
+test('0.38.1 começar sem ter sido jogador é muito mais difícil (treinador)', () => {
+  const j = jogo({ age: 30, seed: 21, m: 50000 });
+  const p = j.personagem();
+  p.formacaoFut = { tec: 2000 };
+  assert.equal(j.executarAcao('tec:comecar'), true);
+  const T = p.tec;
+  while (j.Q.length) j.Q.shift();
+  assert.equal(T.novato, true);
+  assert.equal(j.restritoTec(), true);
+  let vazias = 0, cheias = 0;
+  for (let sd = 1; sd <= 80; sd++) {
+    p.seed = sd * 131;
+    const o = j.gerarPropostasTec(3);
+    assert.ok(o.length <= 1, 'no máximo uma proposta');
+    if (!o.length) vazias++; else { cheias++; assert.equal(o[0].s, 'D', 'só Série D nos dois primeiros anos'); }
+  }
+  assert.ok(vazias > 10 && cheias > 10, 'às vezes ninguém liga: ' + vazias + '/' + cheias);
+  // um ex-jogador famoso recebe três propostas
+  const k = tecnico({ fama: 85, jogos: 600 });
+  const kt = k.personagem().tec;
+  assert.equal(kt.novato, false);
+  kt.clube = null;
+  assert.equal(k.gerarPropostasTec(3).length, 3);
+});
+
+test('0.38.1 começar sem ter sido jogador é muito mais difícil (comentarista)', () => {
+  const j = jogo({ age: 30, seed: 8, m: 50000 });
+  const p = j.personagem();
+  p.formacaoFut = { com: 2000 };
+  assert.equal(j.executarAcao('com:comecar'), true);
+  const C = p.com;
+  assert.equal(C.novato, true);
+  assert.equal(C.nivel, 0);
+  assert.ok(C.cred <= 16 && C.aud <= 8, 'começa com pouca credibilidade e audiência');
+  assert.match(C.emp, /Web|TV|Cazé|Desimpedidos|Jovem|Rádio/i);
+  assert.equal(JSON.stringify(j.limCom(1)), '[34,27]', 'a promoção pede 35% a mais');
+  C.anos = 6;
+  assert.equal(JSON.stringify(j.limCom(1)), '[25,20]', 'depois de seis anos volta ao normal');
+  const ex = comentarista({ fama: 0 }).personagem().com;
+  assert.equal(ex.novato, false);
+  assert.ok(C.sal < ex.sal, 'salário inicial menor para quem nunca jogou');
 });
