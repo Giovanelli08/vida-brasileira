@@ -4,6 +4,19 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.20 — A seita de Baphomet e a Sociedade Aurora
+
+Duas histórias de longa duração, em ritmo lento (no máximo um acontecimento a cada um ou dois anos). Tudo é ficção inspirada em teorias da conspiração. **Nenhuma criança é vítima ou personagem: a seita rouba e leva cabras.**
+
+- **O rebanho de cabras:** entre 22 e 55 anos, uma oferta de compra de dez cabras com cercado (R$ 7.000) pode aparecer, com mais chance para quem tem sítio, trabalha no campo ou mora no Norte, Nordeste e Centro-Oeste. Quem tem fazenda já começa com rebanho. O rebanho cria, rende leite, queijo e cabritos todo ano e é o que a seita vem buscar.
+- **A seita de Baphomet, em fases:** sinais (cabras sumindo, bode dentro de uma estrela pintado na porteira, vizinhos esquisitos, carta sem remetente, cantoria na madrugada), investigação (delegacia, repórter, noite de campana, o embarcadouro), e então uma escolha: ir atrás da ilha misteriosa ou largar tudo. **A ilha só é descoberta se o jogador escolher procurar** (barqueiro, investigador ou cartas náuticas, com chance de falhar). Quem ignora continua perdendo cabras, recebe um recado e ganha uma última chance.
+- **Na ilha:** currais com centenas de cabras, um templo de pedra e traficantes de animais silvestres por trás, liderados pelo Capitão Amaro. Dá para tirar fotos, soltar as cabras ou entrar no galpão, e depois denunciar, procurar a imprensa, se infiltrar ou virar sócio dos traficantes.
+- **Infiltração:** abordagem, iniciação, primeira carga, o rosto do Grão-Bode e a suspeita. A ameaça sobe com cada risco, e se passar de 75 o personagem é descoberto e pode morrer na tentativa de fuga.
+- **Desfecho e finais:** o resultado depende de provas, aliados na polícia e na imprensa, ameaça e inteligência. Há 11 finais: Operação Bode Negro, reportagem que derruba a rede, resgate na ilha, inquérito arquivado, processo por calúnia, fuga, silêncio, cúmplice dos traficantes (com risco de operação anos depois), fiel da seita, delator e condenação. O personagem também pode morrer, e o obituário explica o porquê.
+- **Sociedade Aurora (alta sociedade):** quem chega a R$ 15 milhões de patrimônio, ou a 1 milhão de seguidores com R$ 3 milhões, pode receber um envelope dourado. A sociedade secreta faz rituais com cabras brancas e promete vida longa e rejuvenescimento. Funciona como o crime, pelas sombras: taxa de entrada, contribuição anual, favores em licitações, abafar escândalos, galeria de arte para lavar dinheiro, cobrança de devedores, jornalista bisbilhoteira, ex-membro com pen drive e Polícia Federal no encalço. A **chantagem** (as fotos do juramento) e a **exposição** crescem a cada ano.
+- **Finais da Sociedade:** Grão-Mestre (rende dinheiro todo ano, com risco de queda), escândalo, condenação com bens bloqueados, delação, exílio, marionete, saída pagando caro e recusa (o convite volta uma vez depois de oito anos). Só animais são usados nos rituais, nenhum humano é vítima.
+- **Por baixo:** usa o framework compacto de eventos (`rodarCompacto` e `compilarOpcoes`) com mapas de efeitos próprios (`EF_BAPH`, `EF_SOC`). O estado vai no save em `baph` e `sociedade` e é migrado por `migrate()`. Testes em `tests/baphomet.test.cjs`.
+
 ## Versão 0.15 — Nascimento sorteado, filtro de vagas e identidade
 
 - **Criação de personagem:** não dá mais para escolher região, estado nem classe social. O lugar e a família são sorteados com peso pela população real (Sudeste, Nordeste e classe baixa e média saem mais). Em troca, há botão de sortear aparência e detalhes (óculos, sardas, brinco, piercing e tatuagem).

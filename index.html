@@ -2016,7 +2016,7 @@ const EF_CRIME={...EF_GERAL,resp:v=>crS('respeito',v),leal:v=>crS('lealdade',v),
 const EF_POL={...EF_GERAL,pop:v=>polS('pop',v),ace:v=>polS('ace',v),inf:v=>polS('inf',v),sus:v=>polS('sus',v),sujo:v=>{sujar(ganhoCorrupcao(v),'Dinheiro por fora',14)},seg:v=>{if(P.social?.ativo)ganharSeguidores(v)}};
 const EF_FARDA={...EF_GERAL,merito:v=>fS('merito',v),disc:v=>fS('disciplina',v),integ:v=>fS('integridade',v),cond:v=>{P.condicionamento=ganho(P.condicionamento??50,v)},med:v=>{const m=medalha(v);if(m)log(m.trim(),G)}};
 const EF_REALITY={...EF_GERAL,pop:v=>pop(v),grupo:v=>grupoR(v),nota:v=>nota(Array.isArray(v)?rnd(v[0],v[1]):v),lider:()=>{P.reality.lideres++},romance:()=>{P.reality.romance=true}};
-const RUINS_SOBEM=new Set(['calor','sus']);
+const RUINS_SOBEM=new Set(['calor','sus','ameaca','expo','chant']);
 // "@" nos textos vira o ou a, conforme o gênero do personagem (resolvido na hora de mostrar, porque estes textos nascem antes do personagem).
 const generoTexto=t=>typeof t==='string'&&t.includes('@')&&P?t.replace(/@/g,o_a()):t;
 function pesoEfeitos(ef){let t=0;for(const [k,v] of Object.entries(ef||{})){if(typeof v!=='number')continue;t+=k==='$'||k==='$sal'?Math.sign(v)*1.5:RUINS_SOBEM.has(k)?-v:v}return t}
@@ -6306,6 +6306,8 @@ function ageUp(){
   anoFarda();
   anoArmas();
   anoDoencas();if(!P.vivo)return;
+  anoBaph();if(!P.vivo)return;
+  anoSociedade();if(!P.vivo)return;
   anoIdentidade();
   if(P.age>45)S('sau',-rnd(0,2));
   if(P.age>70)S('sau',-rnd(1,5));
@@ -6457,7 +6459,9 @@ function explicarMorte(c){
   if(!temPlano()&&idade>=40)fatores.push('a ausência de plano de saúde e as longas filas do SUS');
   const lista=fatores.length?` Pesaram também ${fatores.slice(0,3).join(', ')}.`:'';
   let porque;
-  if(/confronto|ferimento|tiro|baleado|atingid|disparo|facada|esfaque|opera[cç][aã]o|ocorr[eê]ncia|combat|luta/i.test(c)){
+  if(/Baphomet/i.test(c))porque='Você foi atrás de uma verdade que gente poderosa queria enterrada. A seita e os traficantes da ilha não deixam testemunhas, e a sua história acabou antes de chegar ao jornal.';
+  else if(/Sociedade Aurora/i.test(c))porque='A Sociedade Aurora promete vida longa, mas cobra caro de quem sabe demais. Chantagem, poder e medo se encontraram numa noite, e o seu nome saiu da lista dos vivos.';
+  else if(/confronto|ferimento|tiro|baleado|atingid|disparo|facada|esfaque|opera[cç][aã]o|ocorr[eê]ncia|combat|luta/i.test(c)){
     if(P.crime?.faccao&&!P.crime.saiu)porque=`A vida no crime cobrou o preço: ${P.crime.calor>=60?'o calor da polícia e dos rivais estava no limite':'a rotina de risco e as dívidas de guerra'} e, num momento de descuido, a violência chegou até você.`;
     else if(P.farda?.corp)porque=`Você morreu em serviço, cumprindo a missão que escolheu. O risco da farda é real, e dessa vez ele venceu.`;
     else porque=`Foi um episódio de violência: ${f.briga?'uma briga que saiu do controle':'você estava no lugar errado, na hora errada'}. A saúde não aguentou os ferimentos.`;
@@ -7326,6 +7330,7 @@ function migrate(p){
   p.doencas??=[];p.historicoDoencas??=[];p.armas??={legal:0,ilegal:0,treino:0};p.carreiras??={};if(p.job&&!p.job.pol&&!p.job.farda)lembrarCarreira(p.job,p);
   p.social??=novoSocial();for(const [k,v] of Object.entries({equipe:{},produtos:[],metas:[],hist:[],colabs:0,freq:{ano:0,n:0}}))p.social[k]??=v;p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.crime??=novoCrime();p.farda??=novaFarda();p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;p.sexual??=novaSexualidade();p.trans??=novaIdentidade();
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};
+  p.baph??=null;p.sociedade??=null;if(p.baph){p.baph.feitos??=[];p.baph.ali??={pol:0,imp:0}}if(p.sociedade)p.sociedade.feitos??=[];
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};
   p.bens??={};
@@ -7379,6 +7384,434 @@ function migrate(p){
   for(const x of [...(p.pais||[]),...(p.fil||[]),...(p.par?[p.par]:[])])if(!x.look)x.look=npcLook(x.g);
   return p;
 }
+
+// ---------- 0.20: a seita de Baphomet e a Sociedade Aurora (histórias de longa duração) ----------
+// Tudo é ficção inspirada em teorias da conspiração. Nenhuma criança é vítima ou personagem: a seita rouba e leva CABRAS.
+// Estado em P.baph (rebanho e trama da seita) e P.sociedade (ramo da alta sociedade). Os dois vão no save e são migrados em migrate().
+// Efeitos extras dos eventos (além dos de EF_GERAL): cab, pista, prova, ameaca, pol, imp, ilha, infil, cumplice, via, fase, fim, repetir, cadeia, seg e tiro.
+// tiro: texto da causa. "!texto" mata na hora, "?texto" fere gravemente, "!!texto" mata com essa causa exata.
+const FASES_BAPH_PERDA=['sinais','investigacao','procura','dormente'];
+const BAPH_ESPERA={sinais:[1,2],investigacao:[1,2],dormente:[1,2],procura:[1,2],ilha:[1,1],infiltracao:[1,2],esquema:[1,2],confronto:[1,1]};
+function novaBaph(cabras=10){return {inicio:year(),cabras,fase:'rebanho',passo:0,pistas:0,provas:0,ameaca:0,ali:{pol:0,imp:0},ilha:false,infil:false,cumplice:false,via:null,roubadas:0,proximo:year()+rnd(2,4),fim:null,fimAno:null,feitos:[],atual:null}}
+function novaSociedade(){return {convites:1,convite:year(),fase:'convite',grau:0,poder:0,expo:0,chant:0,seguro:0,pf:0,pago:0,passo:0,proximo:year(),fim:null,fimAno:null,feitos:[],atual:null}}
+function baphCab(v){const b=P.baph;if(!b)return;const antes=b.cabras;b.cabras=Math.max(0,b.cabras+v);if(v<0)b.roubadas+=antes-b.cabras}
+function baphFase(f){const b=P.baph;b.fase=f;b.passo=0;b.proximo=year()+rnd(...(BAPH_ESPERA[f]||[1,2]))}
+function ferirSeita(v,rotulo){
+  v=String(v);
+  if(v.startsWith('!!')){die(v.slice(2));return ''}
+  let letal=false,grave=false,causa=v;
+  if(v[0]==='!'){letal=true;causa=v.slice(1)}else if(v[0]==='?'){grave=true;causa=v.slice(1);if(chance(.45))letal=true}
+  S('sau',letal?-200:grave?-rnd(30,60):-rnd(12,35));S('fel',-5);
+  if(P.s.sau<=0){if(P.baph&&rotulo.includes('seita'))P.baph.fim='morte';die('ferimentos '+causa+' ligados '+rotulo);return ''}
+  return [`Você ficou ferid${o_a()} ${causa}. Passou semanas se recuperando, de olho na janela.`,B];
+}
+const ferirBaph=v=>ferirSeita(v,'à seita de Baphomet');
+const ferirSoc=v=>ferirSeita(v,'à Sociedade Aurora');
+const EF_BAPH={...EF_GERAL,
+  cab:v=>baphCab(v),pista:v=>{P.baph.pistas+=v},prova:v=>{P.baph.provas+=v},ameaca:v=>{P.baph.ameaca=cl(P.baph.ameaca+v)},
+  pol:v=>{P.baph.ali.pol=cl(P.baph.ali.pol+v,0,5)},imp:v=>{P.baph.ali.imp=cl(P.baph.ali.imp+v,0,5)},
+  ilha:()=>{P.baph.ilha=true},infil:()=>{P.baph.infil=true},cumplice:()=>{P.baph.cumplice=true},via:v=>{P.baph.via=v},
+  fase:v=>baphFase(v),fim:v=>encerrarBaph(v),repetir:()=>{P.baph.feitos=P.baph.feitos.filter(i=>i!==P.baph.atual)},
+  seg:v=>{if(P.social?.ativo)ganharSeguidores(v)},cadeia:v=>recolherPrisao(v,'Tráfico de animais silvestres e associação criminosa')};
+const EF_SOC={...EF_GERAL,
+  expo:v=>{P.sociedade.expo=cl(P.sociedade.expo+v)},chant:v=>{P.sociedade.chant=cl(P.sociedade.chant+v)},grau:v=>{P.sociedade.grau+=v},poder:v=>{P.sociedade.poder=Math.max(0,P.sociedade.poder+v)},
+  seguro:v=>{P.sociedade.seguro+=v},pf:v=>{P.sociedade.pf+=v},fase:v=>{P.sociedade.fase=v;P.sociedade.passo=0},fim:v=>encerrarSociedade(v),
+  seg:v=>{if(P.social?.ativo)ganharSeguidores(v)},cadeia:v=>recolherPrisao(v,'Associação criminosa, corrupção e lavagem de dinheiro')};
+const BAPH_EV=[],SOC_EV=[];
+const evBaph=(fase,id,t,x,ops,extra={})=>{BAPH_EV.push({fase,id,t,x,ops,...extra})};
+const evSoc=(fase,id,t,x,ops,extra={})=>{SOC_EV.push({fase,id,t,x,ops,...extra})};
+// Chance de uma saída dar certo: sobe com provas, aliados e inteligência, e cai com a ameaça da seita.
+const pBaph=(b,base)=>cl(base+b.provas*.06+b.ali.pol*.05+b.ali.imp*.04+(b.infil?.05:0)+P.s.int/700-b.ameaca/500,.1,.9);
+const pSoc=(s,base)=>cl(base+s.seguro*.15-s.chant/400+s.poder*.01,.1,.9);
+
+// ----- o rebanho de cabras do personagem -----
+const PROF_RURAL=/Pe[aã]o|Agricult|Tratorista|Agr[oô]nom|Pecuar|Pescador|Veterin|Fazend|Sitiante|Produtor/i;
+const temLuxoId=id=>(P.luxo||[]).some(x=>x.id===id);
+function ofertaRebanho(){
+  if(P.baph||P.age<22||P.age>55||estaPreso()||P.reality)return false;
+  const f=P.flags;
+  if(temLuxoId('fazenda')){P.baph=novaBaph(rnd(18,30));log(`Na sua fazenda, você montou um rebanho de ${P.baph.cabras} cabras, para leite, queijo e a venda de cabritos.`,G);return false}
+  if(f.rebanhoRecusado!=null&&(year()-f.rebanhoRecusado<6||(f.rebanhoTentativas||0)>=3))return false;
+  const p=.03*(temLuxoId('sitio')?6:1)*(P.job&&PROF_RURAL.test(P.job.n)?3:1)*(['N','NE','CO'].includes(P.reg)?1.5:1);
+  if(!chance(p))return false;
+  f.rebanhoTentativas=(f.rebanhoTentativas||0)+1;
+  ask(`Aos ${P.age} anos — 🐐 Um rebanho de cabras`,'Um conhecido do interior vai se mudar e está vendendo dez cabras de leite com o cercado de arame por R$ 7.000. Dá para fazer queijo, vender leite e ter uma renda a mais.',[
+    ['Comprar o rebanho (R$ 7.000)',()=>{M(-7000,'Compra de cabras');P.baph=novaBaph(10);S('fel',3);return ['Dez cabras no cercado, nomes escolhidos e uma rotina nova: leite fresco de manhã.',G]},()=>!temSaldo(7000)],
+    ['Recusar: cabra dá trabalho demais',()=>{f.rebanhoRecusado=year();return 'Cabra dá trabalho. Fica para outra vida.'}]
+  ]);
+  return true;
+}
+function anoRebanho(b){
+  if(b.cabras>0){
+    const nasc=Math.round(b.cabras*rnd(8,22)/100);
+    if(nasc)b.cabras=Math.min(80,b.cabras+nasc);
+    const renda=b.cabras*rnd(150,260);
+    M(renda,'Leite, queijo e cabritos');
+    log(`Seu rebanho de ${b.cabras} cabras rendeu ${R$(renda)} em leite, queijo e cabritos.`);
+  }
+  if(b.cabras>0&&FASES_BAPH_PERDA.includes(b.fase)&&chance(.5)){
+    const n=Math.min(b.cabras,rnd(1,3));baphCab(-n);
+    log(`${n===1?'Mais uma cabra sumiu':'Mais '+n+' cabras sumiram'} do cercado sem deixar rastro. Restam ${b.cabras}.`,B);
+  }
+}
+const FALLBACK_BAPH={sinais:'investigacao',investigacao:'dormente',ilha:'confronto',infiltracao:'confronto',dormente:'!silencio',esquema:'!cumplice',confronto:'!silencio'};
+function rodarBaph(e){
+  const b=P.baph;
+  if(e.perda&&b.cabras>0){const n=Math.min(b.cabras,rnd(e.perda[0],e.perda[1]));if(n){baphCab(-n);log(`Rebanho: ${n} cabra${n>1?'s':''} a menos. Restam ${b.cabras}.`,B)}}
+  if(!e.repete)b.feitos.push(e.id);
+  b.atual=e.id;b.passo++;b.proximo=year()+rnd(...(BAPH_ESPERA[b.fase]||[1,2]));
+  const ops=typeof e.ops==='function'?e.ops(b):e.ops;
+  ask(`Aos ${P.age} anos — ${e.t}`,typeof e.x==='function'?e.x(b):e.x,compilarOpcoes(ops,EF_BAPH,e.t,{tiro:ferirBaph}));
+}
+function eventoBaphDisponivel(b){
+  const ev=BAPH_EV.filter(e=>e.fase===b.fase&&(e.repete||!b.feitos.includes(e.id))&&(!e.ok||e.ok(b)));
+  const ord=ev.filter(e=>e.ordem!==undefined).sort((a,c)=>a.ordem-c.ordem);
+  return ord.length?ord[0]:ev.length?pick(ev):null;
+}
+function anoBaph(){
+  const b=P.baph;
+  if(!b){ofertaRebanho();return}
+  if(estaPreso())return;
+  if(b.fase==='fim'){
+    if(b.fim==='cumplice'&&!b.operacaoPF&&!estaPreso()&&chance(.07)){b.operacaoPF=true;operacaoCumplice()}
+    if(b.cabras>0)anoRebanho(b);
+    return;
+  }
+  anoRebanho(b);
+  if(estaPreso()||P.reality||P.episodio)return;
+  if(b.fase==='rebanho'){if(year()<b.proximo||b.cabras<3||P.age>66)return;baphFase('sinais');b.proximo=year()}
+  if(year()<b.proximo)return;
+  if(b.fase==='sinais'&&b.passo>=3){baphFase('investigacao');return}
+  if(b.ameaca>=75&&['ilha','infiltracao'].includes(b.fase)){rodarBaph(BAPH_EV.find(e=>e.id==='descoberto'));return}
+  const e=eventoBaphDisponivel(b);
+  if(e){rodarBaph(e);return}
+  const f=FALLBACK_BAPH[b.fase];
+  if(!f)return;
+  if(f[0]==='!')encerrarBaph(f.slice(1));else baphFase(f);
+  if(b.fase==='confronto')b.via??='fuga';
+}
+const BAPH_FINS={
+  heroi:{ef:{fel:15,'$':[60000,120000],cab:[6,12],seg:[50000,300000],ameaca:-100},log:'Operação Bode Negro: a Polícia Federal prendeu o Capitão Amaro, o Grão-Bode e dezenas de integrantes. Centenas de animais foram resgatados, e você virou testemunha-chave e herói da região.',cor:G},
+  imprensa:{ef:{fel:10,'$':[20000,60000],cab:3,seg:[80000,500000],ameaca:-80},log:'A reportagem especial derrubou a seita e os traficantes. Deputados pediram CPI, a Polícia Federal abriu inquérito e você virou entrevistad@ em programas nacionais.',cor:G},
+  resgate:{ef:{fel:12,sau:-8,cab:[8,14],ameaca:-100},log:'Com policiais honestos, a ilha foi tomada. Suas cabras e centenas de animais silvestres foram resgatados. Você ficou com uma cicatriz e uma medalha da cidade.',cor:G},
+  arquivado:{ef:{fel:-10,cab:-5,'$':-15000},log:'O inquérito foi arquivado "por falta de provas". O Grão-Bode tinha amigos demais. A seita continua, e você aprendeu a olhar por cima do ombro.',cor:B},
+  processado:{ef:{fel:-12,'$':-80000,seg:-20000},log:'A reportagem caiu por liminar, e você foi processad@ por calúnia pelo empresário. A verdade ficou pendente, e o processo, não.',cor:B},
+  fuga:{ef:{fel:-6,'$':-20000,cab:-99,ameaca:-100},log:'Você vendeu o que pôde, mudou de cidade e apagou o rastro. A seita seguiu sem você, e o susto ficou.',cor:B},
+  silencio:{ef:{fel:-4,cab:-3,ameaca:-100},log:'Você deixou a história de lado. O rebanho foi minguando, e a seita ficou no passado. Fica a dúvida do que existia na ilha.',cor:''},
+  cumplice:{ef:{fel:-8,'$':[200000,400000]},log:'O dinheiro do tráfico engordou a conta. A consciência, não.',cor:B},
+  fiel:{ef:{fel:-3,cab:12,ameaca:-100},log:'Você virou fiel do Senhor das Cabras. A cidade jura que você mudou: calm@, sorridente e com um olhar vazio. O rebanho está sempre cheio, e você já não conta as que somem.',cor:B},
+  delator:{ef:{fel:-5,'$':-30000,ameaca:-60},log:'Você firmou acordo de colaboração: contou tudo, ficou sob proteção e mudou de cidade. A pena foi reduzida, e a vida, reiniciada.',cor:B},
+  preso:{ef:{fel:-10},log:'A operação fechou o cerco. Você foi condenad@ junto com os traficantes de animais.',cor:B}
+};
+function encerrarBaph(id){
+  const b=P.baph,f=BAPH_FINS[id];if(!b||!f)return;
+  b.fase='fim';b.fim=id;b.fimAno=year();
+  for(const [k,v0] of Object.entries(f.ef)){const v=Array.isArray(v0)?rnd(v0[0],v0[1]):v0;if(k==='$')M(v,'Desfecho da história da seita');else EF_BAPH[k]?.(v)}
+  log(generoTexto(f.log),f.cor);
+}
+function operacaoCumplice(){
+  ask(`Aos ${P.age} anos — 🚨 A operação`,'A Polícia Federal bateu na sua porta de madrugada, com mandado de busca. O Capitão Amaro foi preso e entregou os nomes de quem transportou as cargas.',[
+    ['Contratar um advogado de peso (R$ 80.000)',()=>{M(-80000,'Advogado criminalista');if(chance(.5)){S('fel',2);return ['O advogado provou que você nunca soube o conteúdo das caixas. Foi absolvid@, mas ficou marcad@.',G]}recolherPrisao(rnd(4,8),'Tráfico de animais silvestres e associação criminosa');return ['Mesmo com o advogado, os registros do frete pesaram. Condenad@.',B]},()=>!temSaldo(80000)],
+    ['Fazer delação premiada',()=>{M(-20000,'Custas e acordo');S('fel',-4);return ['Você entregou o resto do esquema em troca de pena alternativa. Ficou livre, mas sem amigos.',B]}],
+    ['Fugir antes da prisão',()=>{recolherPrisao(rnd(6,10),'Tráfico de animais silvestres (fuga frustrada)');return ['A fuga durou três dias. A polícia estava esperando na rodoviária.',B]}]
+  ]);
+}
+
+// ----- sinais: as cabras começam a sumir -----
+evBaph('sinais','sumiu','🐐 Cabras sumindo','Ao contar o rebanho de manhã, faltam cabras. A cerca está inteira, o portão estava trancado e não há rastro de onça, de lobo-guará ou de cachorro. Só uma fileira de pegadas de bota que termina na estrada.',[
+  ['Passar a noite vigiando o cercado',{sau:-2,pista:1},'Você viu só vaga-lumes e, ao longe, uma lanterna que se apagou quando olhou para ela. Alguém sabia que você estava acordad@.',.55,{sau:-3,fel:-2,cab:-1},'Você cochilou de frio e acordou com o sol. Mais uma cabra tinha sumido durante o cochilo.'],
+  ['Seguir as pegadas pelo mato',{pista:1,int:1},'As botas e as marcas de pneu de uma caminhonete levam a uma estrada vicinal. Alguém planejou isso com cuidado.'],
+  ['Pensar que foi bicho e reforçar a cerca (R$ 600)',{'$':-600},'A cerca ficou nova e firme. O mistério ficou do lado de fora.']
+],{perda:[2,3]});
+evBaph('sinais','porteira','🔴 A marca na porteira','Na porteira do sítio, alguém pintou com tinta vermelha uma cabeça de bode dentro de uma estrela de cinco pontas de ponta-cabeça. A tinta ainda estava fresca, e outra cabra tinha sumido na mesma noite.',[
+  ['Lavar a porteira e fingir que nada aconteceu',{fel:-1},'A tinta saiu. O incômodo, não.'],
+  ['Fotografar a marca e mostrar ao padre da cidade',{pista:1,int:1},'O padre ficou sério: "Isso é o Baphomet, a figura do bode que certos grupos usam. Esse tipo de marca costuma ser aviso."'],
+  ['Perguntar na vizinhança se alguém viu o desenho',{pista:1,fel:-1},'Dois vizinhos viram o mesmo desenho nas porteiras deles e preferiram não falar. Um pediu que você não contasse que ele disse.']
+],{perda:[1,2]});
+evBaph('sinais','vizinhos','🏚️ Os vizinhos novos','Um casal comprou o sítio vizinho pagando em dinheiro vivo. Eles não plantam, não criam e só saem de casa à noite. Quando você acenou na estrada, os dois olharam sem responder, e um deles sorriu para o seu rebanho.',[
+  ['Levar um bolo e puxar conversa',{pista:1},'A mulher atendeu na porta com a mão no trinco. Atrás dela, na parede da sala, você viu um bode de metal e velas pretas.',.55,{fel:-2,ameaca:3,cab:-1},'Eles agradeceram o bolo sem abrir a porta. Na semana seguinte, uma cabra sumiu.'],
+  ['Observar a casa de longe, sem chamar atenção',{pista:1,ameaca:3},'Todo dia, às onze da noite, um carro sem placa entra pelos fundos. Antes das cinco, sai.'],
+  ['Fingir normalidade e manter distância',{fel:1},'Você evitou o assunto. A vizinhança também.']
+]);
+evBaph('sinais','carta','✉️ A carta sem remetente','Uma carta apareceu debaixo da porta, em papel preto com letras prateadas: "Nenhum rebanho é só seu. O Senhor das Cabras pede o que é Dele. Deixe de olhar." No rodapé, o mesmo bode dentro da estrela.',[
+  ['Levar a carta à delegacia',{pol:1,pista:1,fel:-1},'O escrivão leu, riu e depois parou de rir: "Essa letra eu já vi em outra carta."'],
+  ['Guardar a carta como prova',{prova:1,ameaca:2},'Dentro de um saco plástico, na gaveta, a carta vai esperar o dia certo.'],
+  ['Queimar a carta no fogão',{fel:1,ameaca:-2},'As cinzas foram para o lixo. As letras prateadas continuaram na sua cabeça.']
+],{perda:[1,1]});
+evBaph('sinais','cantoria','🕯️ Cantoria na madrugada','Perto da meia-noite, você ouviu uma cantoria numa língua que não reconheceu, e o cheiro de incenso veio com o vento. De manhã, o pasto do vizinho estava cheio de velas pretas apagadas, e duas cabras suas tinham sumido do cercado.',[
+  ['Ir ver o pasto de dia, com lanterna e facão',{pista:1,sau:-1},'Entre as velas, você achou fitas vermelhas, um sininho e pegadas de casco que seguem em fila até a estrada.'],
+  ['Conversar com os outros criadores da região',{pista:1,fel:1},'Todos perderam cabras no último ano. Ninguém tinha ligado os pontos até você chegar.'],
+  ['Trancar as portas e rezar',{fel:-2},'A noite passou. De manhã, o medo ainda estava na sala.']
+],{perda:[1,2]});
+
+// ----- investigação -----
+evBaph('investigacao','delegacia','🚔 Na delegacia','Você levou o caso à delegacia. O delegado ouviu, mexeu no celular e disse que "furto de cabra não é prioridade". Na saída, uma escrivã sussurrou: "Olha, não é só aqui. Tem boletim igual em cinco cidades."',[
+  ['Registrar o boletim de ocorrência e insistir',{pol:1,pista:1,fel:-1},'O boletim ficou registrado, e a escrivã passou o telefone de um investigador que "gosta de caso esquisito".'],
+  ['Conversar com a escrivã fora do expediente',{pista:2,pol:1},'Ela mostrou uma pasta com 14 casos, todos com fotos de portões e a mesma estrela. "Ninguém liga os pontos", disse.',.65,{fel:-2,ameaca:4},'Ela ficou nervosa e foi embora. Na manhã seguinte, tinha pedido transferência para outra comarca.'],
+  ['Sair e resolver por conta própria',{fel:-1},'A burocracia não vai resolver, e você sabe disso.']
+],{ordem:1});
+evBaph('investigacao','reporter','📰 A repórter do jornal','Marta Queiroz, repórter de um jornal regional, ligou: está investigando sumiços de cabras em cinco cidades e quer ouvir você. "Pode ser só roubo de gado. Pode ser bem pior", disse.',[
+  ['Dar entrevista e contar tudo',{imp:1,pista:1,ameaca:6,seg:3000,fel:1},'A matéria saiu na capa do caderno regional: "Cabras somem em cinco cidades". Rendeu comentários, curiosos e ameaças anônimas.'],
+  ['Passar as informações em sigilo',{imp:1,pista:1,ameaca:1},'Marta guardou a sua identidade e passou as dela. Combinaram de se falar de novo quando houver algo concreto.'],
+  ['Recusar: não quer aparecer',{fel:1},'Marta deixou o cartão: "Se mudar de ideia, ligue a qualquer hora."']
+],{ordem:2});
+evBaph('investigacao','campana','🌑 Noite de campana','Com outros três criadores, você ficou escondido atrás de uma moita numa curva da estrada de terra. Às duas da manhã, uma caminhonete de baú parou sem farol. Homens de capuz preto e máscara de bode desceram, abriram o curral de um vizinho e saíram conduzindo as cabras para dentro do baú.',[
+  ['Anotar a placa e as características, sem se mexer',{prova:1,pista:1},'A placa estava coberta de lama, mas você anotou o resto: o modelo, o reboque e o adesivo de uma empresa de transportes.'],
+  ['Seguir a caminhonete de longe',{pista:2,ameaca:8},'Vocês seguiram por uma hora, no escuro, até um trecho de mangue e um embarcadouro de madeira.',.6,{ameaca:10,tiro:'numa perseguição pela estrada'},'Os faróis apareceram atrás de você, e a perseguição terminou numa vala.'],
+  ['Gritar e correr atrás deles',{ameaca:12,fel:-2},'Os homens largaram as cabras e fugiram. Ninguém foi preso, e a seita agora sabe quem você é.']
+],{ordem:3});
+evBaph('investigacao','porto','⚓ O embarcadouro','No fim do rastro, há um píer de madeira velha com cordas novas. Um pescador que remendava rede ali perto, Seu Anselmo, falou baixo: "Em noite sem lua, um barco sai daqui carregado de bode e volta vazio. Eles vão para uma ilha que não aparece no mapa." E acrescentou que nunca viu ninguém voltar de lá com vontade de contar.',[
+  ['Decidir ir atrás dessa ilha',{pista:1,ameaca:5,fase:'procura'},'Seu Anselmo coçou a barba: "Se vai mesmo, faça direito. Eu conheço quem leva."'],
+  ['Reunir mais provas antes de decidir',{prova:1,pista:1,repetir:1},'Você tirou fotos, anotou nomes de barcos e voltou para casa pensando. A decisão ficou para o próximo ano.'],
+  ['Largar isso e proteger o que resta do rebanho',{fel:1,fase:'dormente'},'Você aproveitou para reforçar o curral e não pensar mais nisso. Por enquanto.']
+],{ordem:4});
+
+// ----- quem ignora: o assunto não larga você -----
+evBaph('dormente','rebanho_some','🐐 O curral esvaziando','Você decidiu não olhar, mas o rebanho não decidiu o mesmo: mais cabras somem a cada lua nova, e à noite se ouve motor de barco ao longe.',[
+  ['Fingir que está tudo bem',{fel:-3},'Você se acostumou com o curral meio vazio. O que é pior que o susto.'],
+  ['Instalar câmeras no curral (R$ 2.500)',{'$':-2500,pista:1,prova:1},'As câmeras filmaram dois vultos de capuz na sexta-feira, mas a imagem tremeu na hora em que importava.'],
+  ['Vender o que resta do rebanho e mudar de assunto',{'$':2500,cab:-99,fel:-2,fim:'silencio'},'Você vendeu as últimas cabras. O curral ficou vazio, e a história, sem final.']
+],{ordem:1,perda:[2,4]});
+evBaph('dormente','recado','🎭 O recado','Dois encapuzados esperaram você na porteira, sem tocar em nada, e disseram baixo: "Quem não olha não é levado. Continue assim." Foram embora a pé, e você nem ouviu o carro.',[
+  ['Agradecer o aviso e prometer silêncio',{fel:-4,ameaca:-10},'Eles assentiram. Você passou a noite acordad@, sentindo-se comprado.'],
+  ['Anotar tudo e decidir ir até o fim',{prova:1,pista:1,ameaca:10,fase:'procura'},'A raiva venceu o medo. Você anotou cada palavra e decidiu procurar a ilha de que falava Seu Anselmo.'],
+  ['Chamar a polícia',{pol:1,ameaca:4,fel:-1},'A viatura chegou uma hora depois. Eles não viram ninguém, e o recado ficou só na sua palavra.']
+],{ordem:2});
+evBaph('dormente','retorno','📺 A notícia que reacendeu tudo','Anos depois, uma notícia no jornal regional reacende tudo: um pescador foi achado à deriva, ferido e delirando sobre "uma ilha de bodes com tochas". A matéria diz que ele sumiu do hospital no dia seguinte.',[
+  ['Procurar o pescador e a ilha',{pista:1,fase:'procura'},'Você saiu com o jornal debaixo do braço. Se há uma segunda chance, ela é agora.'],
+  ['Deixar a história morrer',{fim:'silencio'},'Você dobrou o jornal e foi cuidar do que restou. Algumas portas é melhor deixar fechadas.']
+],{ordem:3});
+
+// ----- a procura da ilha: só quem escolhe procurar chega lá -----
+evBaph('procura','procura','🧭 Atrás da ilha','Você decidiu procurar a ilha dos bodes. Falta saber como chegar a um lugar que não está nos mapas.',[
+  ['Contratar um barqueiro de confiança (R$ 3.000)',{'$':-3000,ilha:1,fase:'ilha',pista:1},'O barqueiro, calado, levou você antes do amanhecer. Entre a neblina, a ilha apareceu: um paredão verde e uma luz de tocha no alto.',.7,{'$':-3000,sau:-3,fel:-2},'O motor falhou, a maré virou e vocês voltaram sem ver nada. O barqueiro sumiu com medo, e o dinheiro não volta.'],
+  ['Pagar um investigador particular (R$ 9.000)',{'$':-9000,ilha:1,fase:'ilha',pista:1,pol:1},'O investigador cruzou imagens de satélite e nomes de barcos e levou você até a ilha, num barco emprestado por um amigo.',.85,{'$':-9000,fel:-1},'O investigador sumiu com o adiantamento e nunca mais atendeu o telefone.'],
+  ['Estudar cartas náuticas e conversar com pescadores',{ilha:1,fase:'ilha',pista:1,int:1},'Num mapa antigo da Marinha, uma ilha sem nome aparece a vinte milhas da costa. Você chegou lá com um pescador, no fim do verão.',.35,{pista:1,int:1,sau:-1},'Meses desenhando rotas a lápis. Você ainda não achou o ponto exato, mas está mais perto.'],
+  ['Desistir de vez',{fim:'silencio'},'Você largou o barco, o mapa e a ideia. O corpo agradece, e a consciência fica em dúvida.']
+],{repete:true});
+
+// ----- a ilha -----
+evBaph('ilha','desembarque','🏝️ A ilha dos bodes','Você chegou a uma ilha sem nome, com um píer escondido por árvores. Entre os coqueiros há currais com mais de duzentas cabras, um galpão de zinco, gaiolas com araras, macacos e filhotes de tartaruga e, no alto, um templo de pedra com um bode de duas cabeças esculpido na entrada. Ao longe, homens armados carregam caixas de madeira para um navio.',[
+  ['Tirar fotos de longe e voltar',{prova:2,ameaca:6},'As fotos mostram o templo, o galpão e as gaiolas. Num dos currais, as suas cabras, com a marca de tinta que você usa para identificar o rebanho.'],
+  ['Soltar as cabras do curral e fugir com as suas',{cab:4,prova:1,ameaca:18},'Você abriu o portão e levou algumas das suas, marcadas, para o barco. O resto se espalhou pelo mato, e o alarme soou atrás de vocês.',.6,{ameaca:25,tiro:'durante a fuga pelo píer'},'Dispararam do paredão quando você já remava.'],
+  ['Esperar a noite e entrar no galpão',{prova:3,pista:2,ameaca:14},'Dentro do galpão, você achou um livro-caixa com nomes de compradores, notas falsas de exportação e um mapa de rotas de barco.',.5,{ameaca:30,tiro:'no galpão da ilha'},'Um vigia ouviu você e acendeu a luz. A saída foi correndo.']
+],{ordem:1});
+evBaph('ilha','traficantes','🦜 Os traficantes de animais','Em casa, você conferiu as fotos e o que levou da ilha. O esquema é maior que a seita: um grupo de traficantes de animais, liderado por um homem conhecido como Capitão Amaro, vende araras, macacos e filhotes de onça para o exterior. A seita compra cabras e paga proteção e esconderijo; os traficantes usam o templo como fachada para ninguém chegar perto.',[
+  ['Estudar tudo e montar um dossiê',{prova:2,int:2},'Em duas semanas você montou um dossiê com datas, nomes e rotas. Sozinho, ele não derruba ninguém, mas é um bom começo.'],
+  ['Mostrar tudo à repórter Marta',{imp:1,prova:1,ameaca:5},'Marta ficou calada por um minuto: "Isso é muito maior do que eu achava. Vamos precisar de mais prova."'],
+  ['Mostrar tudo ao investigador da delegacia',{pol:1,prova:1,ameaca:5},'O investigador pediu sigilo absoluto. Disse que tem um contato na Polícia Federal.']
+],{ordem:2});
+evBaph('ilha','decisao','⚖️ O que fazer com o que sabe','Você tem fotos, um livro-caixa e um mapa. A seita e os traficantes sabem que alguém esteve na ilha, e o tempo está contra você.',[
+  ['Entregar tudo à Polícia Federal e ao Ibama',{via:'denuncia',fase:'confronto'},'Você marcou uma reunião reservada com o delegado da Polícia Federal. A resposta virá quando ele checar o dossiê.'],
+  ['Procurar a imprensa e abrir a matéria',{via:'imprensa',fase:'confronto'},'Marta e a equipe do jornal passaram dias checando cada foto antes de decidir.'],
+  ['Se infiltrar na seita para colher mais provas',{via:'infiltrado',fase:'infiltracao'},'Você decidiu entrar na boca do lobo, usando o que a seita mais quer: o seu rebanho.'],
+  ['Propor sociedade ao Capitão Amaro',{via:'esquema',fase:'esquema'},'O Capitão sorriu devagar: "Sempre cabe mais um sócio, desde que saiba ficar calado."'],
+  ['Esquecer o que viu e voltar para casa',{fim:'silencio'},'Você guardou as fotos numa gaveta, bem no fundo, e fingiu que nunca foi à ilha.']
+],{ordem:3});
+
+// ----- infiltração (vários anos) -----
+evBaph('infiltracao','abordagem','🎭 A porta de entrada','Para entrar na seita, ela precisa querer você. O vizinho do sítio ao lado, o homem que sorriu para o seu rebanho, parece disposto a ouvir.',[
+  ['Dizer que quer a "vida nova" que eles prometem',{infil:1,ameaca:5},'Ele sorriu: "Todo mundo que tem bode forte vira nosso irmão, mais cedo ou mais tarde."',.7,{ameaca:25,fel:-3},'Ele desconfiou do seu entusiasmo. A partir de hoje, vai observar cada passo seu.'],
+  ['Oferecer parte do seu rebanho como "oferenda"',{infil:1,cab:-3,ameaca:-5},'Você entregou três cabras. Foi o preço da confiança, e ele pareceu muito satisfeito.'],
+  ['Desistir da ideia e levar o que já tem às autoridades',{via:'denuncia',fase:'confronto'},'Sem coragem para fingir, você decidiu levar o que já tem à Polícia Federal.']
+],{ordem:1});
+evBaph('infiltracao','iniciacao','🔥 A iniciação','Na noite de lua cheia, você foi levad@ de olhos vendados a um terreno aberto. Homens e mulheres de capa preta e máscara de bode formaram um círculo em volta de uma fogueira. Um mestre de voz grave deu a você um nome de fiel e pediu que oferecesse uma cabra para "alimentar o Senhor".',[
+  ['Entregar uma das suas cabras',{cab:-1,ameaca:-8,prova:1},'A cabra foi levada para o altar, longe da sua vista. Você ficou com um nó na garganta e uma lista de rostos na memória.'],
+  ['Fingir devoção, sem entregar nada',{ameaca:6,prova:1},'Você ajoelhou, cantou o que ouviu dos outros e saiu com uma desculpa. Notaram, mas deixaram passar.',.6,{ameaca:25},'Um dos mascarados percebeu que você só mexia a boca e anotou o seu nome.'],
+  ['Fotografar escondid@ com o celular',{prova:2,ameaca:8},'Com o celular na manga, você registrou as máscaras e o altar. Pelo menos cinco rostos eram de gente conhecida na cidade.',.5,{ameaca:30,tiro:'na fuga da cerimônia'},'O flash disparou na hora errada, e você teve que correr.']
+],{ordem:2});
+evBaph('infiltracao','carga','📦 A primeira carga','Como prova de confiança, pedem que você leve uma caminhonete com caixas tapadas até o píer. Você desconfia que o que há dentro são animais silvestres.',[
+  ['Levar a carga e fotografar o conteúdo',{prova:3,'$':8000,ameaca:6,cumplice:1},'Dentro das caixas, araras e filhotes de macaco dopados. Você fotografou tudo e entregou como se nada soubesse. Ganhou R$ 8.000 de "frete", dinheiro que pesa.',.65,{ameaca:30,prova:1,cumplice:1},'Um vigia viu o celular na sua mão. Disseram que era "curiosidade", mas ficaram de olho.'],
+  ['Recusar a carga',{ameaca:20,fel:1},'"Medo é coisa de quem não está pronto", disse o mestre. Você ficou sob suspeita.'],
+  ['Avisar a polícia antes de a carga sair',{pol:2,prova:1,ameaca:8},'O investigador pediu que você levasse a carga normalmente, para a polícia seguir a rota.']
+],{ordem:3});
+evBaph('infiltracao','segredo','🎩 O rosto do Grão-Bode','Na festa de aniversário da seita, o Grão-Bode tirou a máscara dourada para brindar. Era um empresário respeitado da região, doador de campanhas e dono da empresa de transportes do adesivo que você viu na campana.',[
+  ['Gravar a conversa dele com o Capitão Amaro',{prova:3,ameaca:12},'Você gravou quarenta minutos sobre rotas, propina e "cabras de linhagem". A gravação sozinha já vale uma operação.',.55,{ameaca:30,sau:-3},'O celular tocou no meio do brinde. A sala silenciou, e você saiu com a desculpa de que era a vizinha doente.'],
+  ['Fotografar o livro de membros no escritório dele',{prova:2,ameaca:10},'O livro tinha 63 nomes, entre eles um delegado, um vereador e dois fiscais ambientais. Explicou por que ninguém investigava.'],
+  ['Aceitar o convite do Grão-Bode e abraçar a seita de verdade',{fim:'fiel'},'Você tirou a máscara da farsa e vestiu a de verdade. O Grão-Bode abriu os braços e cantou o seu nome novo.']
+],{ordem:4});
+evBaph('infiltracao','suspeita','⚠️ Alguém desconfia','O Capitão Amaro chamou você de lado: "Alguém vazou uma foto do galpão. Quem foi?" Os olhos dele não saíram dos seus.',[
+  ['Apontar outro irmão como suspeito',{ameaca:-15,fel:-4},'Outro fiel, inocente, foi levado pelos mascarados para "conversar". Você não perguntou mais nada e ficou com o peso na consciência.'],
+  ['Manter a calma e negar',{ameaca:-5},'Você sustentou o olhar. Ele grunhiu e deixou passar.',.55,{ameaca:25,sau:-2},'Ele não acreditou. A partir de agora, você tem um vigia atrás.'],
+  ['Pedir licença e sair da ilha para agir',{via:'infiltrado',fase:'confronto'},'Você pediu licença "para buscar um remédio" e sumiu da ilha com tudo o que tinha. Era hora de agir.']
+],{ordem:5});
+evBaph('infiltracao','saida','🚪 A hora de sair','Você já viu e ouviu o suficiente. Cada dia dentro da seita aumenta o risco de ser descoberto, e as provas que você reuniu já podem fazer a diferença.',[
+  ['Sair e agir com o que reuniu',{via:'infiltrado',fase:'confronto'},'Você deixou o terreno da seita pela última vez. Era hora de acionar quem pode prender essa gente.'],
+  ['Ficar mais um ano para colher mais provas',{prova:1,ameaca:15,repetir:1},'Um ano a mais, um pouco mais de risco, e algumas fotos novas no cartão de memória.']
+],{ordem:6});
+evBaph('ilha','descoberto','💀 Descoberto','Os mascarados cercaram você na ilha. "Traidor", disse o Capitão Amaro. Os olhos dele já tinham decidido.',b=>[
+  ['Tentar fugir pelo píer e pegar o barco',{ameaca:-40,fase:'confronto',via:'fuga'},'Você pulou no barco, cortou a corda e saiu a toda a velocidade. Os tiros passaram raspando.',pBaph(b,.3),{tiro:'!tentando fugir da ilha'},'Os tiros acertaram o barco e o seu corpo. A água era fria e escura.'],
+  ['Negociar: oferecer dinheiro pelo silêncio (R$ 100.000)',{'$':-100000,ameaca:-35,fase:'esquema',via:'esquema',cumplice:1},'O Capitão aceitou, mas deixou claro: a partir de agora são sócios, e quem fala, afunda.',.5,{tiro:'?numa emboscada de capangas'},'O Capitão pegou o dinheiro e mandou os capangas mesmo assim.'],
+  ['Blefar: dizer que a Polícia Federal já está a caminho',{ameaca:-30,fase:'confronto',via:'fuga'},'Os mascarados se entreolharam, e um deles soltou o fuzil. Você aproveitou a dúvida para sair.',pBaph(b,.2)+b.ali.pol*.05,{tiro:'!na ilha, pelas mãos dos capangas'},'O blefe não colou. A água ao redor da ilha guardou o resto.']
+],{repete:true});
+// "descoberto" vale para as fases ilha e infiltração, então tem que ser achado pelo id, não pela fase
+BAPH_EV.find(e=>e.id==='descoberto').fase='-';
+
+// ----- esquema: virar sócio dos traficantes -----
+evBaph('esquema','socio','🤝 Sócio do Capitão','Você procurou o Capitão Amaro. "Todo mundo come, só precisa saber ficar de boca fechada", disse ele, empurrando uma mochila pela mesa.',[
+  ['Aceitar a sociedade e assumir uma rota',{'$':120000,cumplice:1,ameaca:-20,fel:-2},'Dinheiro vivo numa mochila, e o medo de ver uma viatura a cada esquina.'],
+  ['Pedir só uma comissão e seguir a vida normal',{'$':40000,cumplice:1,fel:-1},'Você ganhou menos e dormiu um pouco melhor. Só um pouco.']
+],{ordem:1});
+evBaph('esquema','pf','🚨 A Polícia Federal bate na porta','Dois anos depois, a Polícia Federal bateu na sua porta de madrugada com mandado de busca. O esquema do Capitão Amaro caiu, e a sua assinatura estava nos registros de frete.',b=>[
+  ['Contratar um advogado de peso (R$ 80.000)',{'$':-80000,fim:'cumplice'},'O advogado provou que você nunca soube o conteúdo das caixas. Foi absolvid@, mas ficou com a ficha manchada.',.45,{cadeia:[5,9],fim:'preso'},'Mesmo com o advogado, os registros do frete pesaram. Condenad@ por tráfico de animais.'],
+  ['Fazer delação premiada',{'$':-30000,fim:'delator'},'Você entregou o resto do esquema em troca de pena alternativa. Ficou livre, mas sem amigos e com a cidade inteira ressabiada.'],
+  ['Fugir da cidade',{'$':-20000,fim:'fuga',fel:-4},'Você pegou a estrada na mesma noite, deixando casa, rebanho e o que tinha para trás.',.5,{cadeia:[6,10],fim:'preso'},'A fuga durou três dias. A polícia estava esperando na rodoviária.']
+],{ordem:2});
+
+// ----- confronto: o desfecho depende das provas, dos aliados e da ameaça -----
+evBaph('confronto','desfecho','⚔️ O desfecho','Chegou a hora de acabar com isso. Você reuniu provas, aliados e coragem. Resta decidir a quem entregar a história, e o preço de errar é alto.',b=>{
+  const bonus=b.via==='denuncia'?.12:0,bonusImp=b.via==='imprensa'?.12:0,custo=b.cumplice&&temSaldo(30000)?-30000:0;
+  return [
+    ['Entregar o dossiê à Polícia Federal e ao Ibama',{'$':custo,fim:'heroi'},'A Polícia Federal montou a Operação Bode Negro. Em uma madrugada, os mandados foram cumpridos na ilha, na transportadora e no casarão do Grão-Bode.'+(b.cumplice?' Por ter transportado cargas, você teve de se explicar, mas o acordo de colaboração manteve você fora da cadeia.':''),pBaph(b,.3+bonus),{fim:'arquivado'},'O delegado agradeceu, guardou o dossiê e nunca mais ligou. Na semana seguinte, o processo estava arquivado "por falta de elementos".'],
+    ['Levar tudo à imprensa e publicar a reportagem',{fim:'imprensa'},'A reportagem de capa derrubou a rede. O Grão-Bode foi afastado das empresas, e o Ministério Público abriu inquérito.',pBaph(b,.28+bonusImp+b.ali.imp*.05),{fim:'processado'},'A matéria saiu, mas o empresário conseguiu uma liminar para derrubá-la e processou você por calúnia.'],
+    ['Ir à ilha com policiais honestos na hora da carga',{fim:'resgate'},'Os policiais cercaram o píer na madrugada da carga, e a ilha foi tomada. Foi a noite mais longa da sua vida.',pBaph(b,.18+b.ali.pol*.08),{tiro:'?no tiroteio da ilha',fim:'fuga'},'A operação foi vazada. Os capangas esperavam todos no píer, e a troca de tiros foi feia.'],
+    ['Sumir para outra cidade e deixar tudo para trás',{fim:'fuga'},'Você vendeu o que pôde e sumiu. Algumas verdades são pesadas demais para uma pessoa só.']
+  ];
+},{ordem:1});
+
+// ===== a Sociedade Aurora: o ramo da alta sociedade =====
+// Exige patrimônio ou fama altos. Atua pelas sombras, como o crime: custos, chantagem e risco de queda. Só animais, nenhum humano é vítima.
+const patrimonioReais=()=>reais(patrimonio());
+function elegivelSociedade(){
+  if(P.age<35||estaPreso()||P.reality)return false;
+  const pat=patrimonioReais();
+  return pat>=15000000||(totalSeg()>=1000000&&pat>=3000000);
+}
+function ofertaSociedade(){
+  if(!elegivelSociedade())return false;
+  const s=P.sociedade;
+  if(s){
+    if(s.fim!=='recusou'||s.convites>=2||year()-s.fimAno<8)return false;
+    s.convites++;s.convite=year();s.fim=null;s.fimAno=null;s.fase='convite';s.feitos=[];s.passo=0;s.proximo=year();
+  }else{
+    if(!chance(.07))return false;
+    P.sociedade=novaSociedade();
+  }
+  rodarSoc(SOC_EV.find(e=>e.id==='convite'));
+  return true;
+}
+function rodarSoc(e){
+  const s=P.sociedade;
+  if(!e.repete)s.feitos.push(e.id);
+  s.atual=e.id;s.passo++;s.proximo=year()+rnd(2,3);
+  const ops=typeof e.ops==='function'?e.ops(s):e.ops;
+  ask(`Aos ${P.age} anos — ${e.t}`,typeof e.x==='function'?e.x(s):e.x,compilarOpcoes(ops,EF_SOC,e.t,{tiro:ferirSoc}));
+}
+function anoSociedade(){
+  if(P.age<35)return;
+  let s=P.sociedade;
+  if(!s){ofertaSociedade();return}
+  if(s.fase==='fim'||s.fim){
+    if(s.fim==='grao'&&!estaPreso()){
+      const r=rnd(400000,900000);M(r,'Rendimentos da Sociedade Aurora');log(`Como Grão-Mestre, você recebeu ${R$(r)} dos negócios da Sociedade Aurora.`,G);
+      if(chance(.06)&&!s.estourou){s.estourou=true;rodarSoc(SOC_EV.find(e=>e.id==='estoura'))}
+    }else ofertaSociedade();
+    return;
+  }
+  if(s.fase==='convite'){
+    if(!s.atual&&!estaPreso())rodarSoc(SOC_EV.find(e=>e.id==='convite'));
+    return;
+  }
+  if(estaPreso()||P.reality||P.episodio)return;
+  // anuidade, exposição e chantagem crescem a cada ano de vida dupla
+  const custo=Math.min(Math.round(patrimonioReais()*.01),600000)+80000*s.grau;
+  if(temSaldo(custo)){M(-custo,'Contribuição da Sociedade Aurora');s.pago+=custo}
+  else{s.chant=cl(s.chant+10);log('Você atrasou a contribuição da Sociedade Aurora, e a mensagem que veio depois não foi educada.',B)}
+  s.expo=cl(s.expo+rnd(1,4)+(s.grau>=2?1:0)-(s.seguro?1:0));
+  s.chant=cl(s.chant+1);
+  if(s.expo>=70&&!s.estourou){s.estourou=true;rodarSoc(SOC_EV.find(e=>e.id==='estoura'));return}
+  if(s.chant>=85&&!s.dominado){s.dominado=true;rodarSoc(SOC_EV.find(e=>e.id==='dominado'));return}
+  if(year()<s.proximo)return;
+  const ev=SOC_EV.filter(e=>e.fase==='membro'&&!s.feitos.includes(e.id)&&(!e.ok||e.ok(s)));
+  const ord=ev.filter(e=>e.ordem!==undefined).sort((a,c)=>a.ordem-c.ordem);
+  const e=ord.length?ord[0]:ev.length?pick(ev):null;
+  if(e)rodarSoc(e);
+}
+const SOC_FINS={
+  recusou:{ef:{fel:-1,expo:0},log:'Você recusou a Sociedade Aurora. Nada aconteceu, e é isso que mais preocupa.',cor:''},
+  grao:{ef:{fel:12,grau:1},log:'Você virou Grão-Mestre da Sociedade Aurora. As máscaras douradas se curvam, o dinheiro corre e as cabras brancas pastam no jardim. Mas o poder tem olhos em todo lugar.',cor:G},
+  escandalo:{ef:{fel:-15,seg:-1,confisco:.2},log:'A operação virou escândalo nacional. Você escapou da cadeia, mas perdeu patrocínios, amigos e uma boa parte da fortuna.',cor:B},
+  queda:{ef:{fel:-18,cadeia:[6,12],confisco:.4,seg:-1},log:'A queda foi completa: bens bloqueados, manchete em todos os jornais e uma condenação por corrupção e lavagem de dinheiro.',cor:B},
+  delator:{ef:{fel:-6,confisco:.25},log:'Você colaborou com a Polícia Federal, entregou nomes e livros-caixa e ficou sob proteção. A Sociedade caiu, e você ficou sem amigos na alta roda.',cor:B},
+  exilio:{ef:{fel:-10,confisco:.5},log:'Você fugiu do país antes do mandado. Sem passaporte novo e com os bens bloqueados, a vida de exilad@ não tem nada do glamour que você planejou.',cor:B},
+  marionete:{ef:{fel:-12,confisco:.5},log:'Você assinou a procuração. A Sociedade passou a decidir o que você assina, vende e diz. Você continua rico no papel e é marionete na vida real.',cor:B},
+  saiu:{ef:{fel:3,poder:-99},log:'Você pagou caro e saiu pela porta dos fundos, com um acordo de silêncio dos dois lados. A Sociedade ficou para trás, e a sua tranquilidade, em parte, voltou.',cor:G}
+};
+EF_SOC.confisco=f=>{if(P.m>0)M(-Math.round(P.m*f),'Bens bloqueados e multas')};
+function encerrarSociedade(id){
+  const s=P.sociedade,f=SOC_FINS[id];if(!s||!f)return;
+  s.fase='fim';s.fim=id;s.fimAno=year();
+  for(const [k,v0] of Object.entries(f.ef)){const v=Array.isArray(v0)?rnd(v0[0],v0[1]):v0;if(k==='seg')perderParte(.6);else if(k==='$')M(v,'Desfecho da Sociedade Aurora');else EF_SOC[k]?.(v)}
+  log(generoTexto(f.log),f.cor);
+}
+evSoc('convite','convite','✉️ O envelope dourado','Depois de uma gala beneficente, um mordomo entregou a você um envelope dourado, lacrado com cera: "A Sociedade Aurora reúne os que venceram o tempo. Jantar reservado no casarão da serra, sexta-feira. Traga discrição." Pelos corredores da alta sociedade corre o boato de rituais com cabras brancas e a promessa de vida longa e juventude. Dizem que os fundadores passam de cem anos.',[
+  ['Ir ao jantar',{fase:'membro',expo:2},'O casarão tinha lareira de pedra e um bode dourado sobre ela. Os anfitriões pareciam dez anos mais jovens do que a idade que diziam ter.'],
+  ['Investigar a Sociedade antes de decidir (R$ 20.000)',{'$':-20000,int:1,fase:'membro',expo:-4,chant:-5},'O detetive trouxe boatos de rituais com cabras, ex-membros que sumiram do noticiário e três processos engavetados. Sabendo disso, você entra com cautela.',.6,{'$':-20000,fase:'membro',chant:10},'O detetive foi descoberto, e a Sociedade mandou outro convite, mais insistente e menos educado.'],
+  ['Recusar educadamente',{fim:'recusou'},'Você devolveu o envelope sem abrir. De manhã, havia uma rosa preta no capô do seu carro, sem recado.']
+]);
+evSoc('membro','iniciacao','🐐 O juramento','No porão do casarão, cinco membros de máscara dourada de bode acenderam velas brancas. Uma cabra branca, coroada de flores, foi conduzida ao altar para a cerimônia de "renovação". Você assinou o juramento de sigilo com tinta vermelha enquanto alguém fotografava tudo. A taxa de entrada é de R$ 500.000.',[
+  ['Pagar a taxa e jurar',{'$':-500000,grau:1,chant:20,expo:3},'Agora você é do círculo. Quem fotografou a cerimônia também é do círculo, e guarda a foto.'],
+  ['Negociar um valor menor (R$ 250.000)',{'$':-250000,grau:1,chant:30,expo:4},'Aceitaram, mas anotaram que você "negocia demais". A chantagem começa mais cedo.',.55,{fim:'recusou',chant:10},'Os mestres se entreolharam, e o jantar acabou ali. Seu nome saiu da lista, mas ficou nos arquivos.'],
+  ['Pedir um prazo para pensar',{fim:'recusou'},'Eles entenderam o pedido como recusa.']
+],{ordem:1});
+evSoc('membro','elixir','✨ O elixir da Aurora','Na segunda reunião, serviram uma taça de um líquido dourado com gosto de mel e ervas e anunciaram um banho de juventude com óleos e uma cabra branca, "o animal sagrado da vida longa". Depois, uma médica da Sociedade aplicou injeções de "uso reservado". No espelho, você parecia mais descansad@.',[
+  ['Entregar-se ao tratamento completo (R$ 150.000)',{'$':-150000,apa:4,sau:3,fel:5,chant:5},'Rugas suavizadas, energia nova e a sensação de que os fundadores talvez não estivessem mentindo. Ou foi só o botox e o placebo.',.8,{'$':-150000,sau:-6,fel:-3,chant:5},'Uma reação alérgica deixou você três dias de cama. A médica garantiu que "é sinal de renovação".'],
+  ['Aceitar só o banho e a taça (R$ 30.000)',{'$':-30000,fel:3,apa:1},'Agradável, perfumado e provavelmente inofensivo.'],
+  ['Ficar de fora e só observar',{expo:-1,chant:3},'Eles anotaram a sua cautela como falta de fé.']
+],{ordem:2});
+evSoc('membro','licitacao','📑 O primeiro favor','Um membro pede que você "indique" uma empresa dele numa licitação em que você tem influência. Em troca, a Sociedade abre portas: contratos, alvarás e uma audiência com o governador.',[
+  ['Fazer a indicação',{'$':[200000,500000],expo:6,chant:8,poder:2},'O contrato saiu em duas semanas. Ninguém perguntou nada.',.8,{expo:15,fel:-3},'Um fiscal estranhou os números. Você escapou por pouco, mas o seu nome apareceu num e-mail.'],
+  ['Recusar o favor',{chant:-3,poder:-1},'Eles disseram que "compreendem" e voltaram a falar do tempo.'],
+  ['Cobrar um favor em dobro',{'$':[100000,300000],expo:4,chant:10,poder:2},'Você ganhou menos que o outro, mas o respeito dos mestres subiu.']
+],{ok:s=>s.grau>=1});
+evSoc('membro','abafar','📰 Abafar o escândalo','Um dos membros foi flagrado num vídeo constrangedor, e o jornal quer publicar. A Sociedade pede que você use a sua influência para derrubar a matéria.',[
+  ['Ligar para o dono do jornal e "conversar"',{expo:8,chant:5,poder:2},'A matéria foi engavetada, e o jornal ganhou um novo anunciante: você.',.7,{expo:20,chant:5},'O dono gravou a ligação. A gravação foi parar num cofre e pode voltar a qualquer hora.'],
+  ['Pagar para a matéria virar um perfil elogioso (R$ 200.000)',{'$':-200000,expo:3,poder:1},'O vídeo sumiu, e o membro virou personagem de reportagem de capa. A Sociedade ficou feliz.'],
+  ['Deixar o jornal publicar',{chant:6,poder:-2,expo:-2},'O escândalo saiu, e o membro sumiu do circuito. Você ganhou inimigos e perdeu um aliado.']
+],{ok:s=>s.grau>=1});
+evSoc('membro','galeria','🖼️ A galeria de arte','A Sociedade quer que você compre telas "valorizadas" de um artista desconhecido e as revenda no exterior. O papel diz arte; o resto, lavagem de dinheiro.',[
+  ['Comprar as telas (R$ 600.000) e revender',{'$':[150000,350000],expo:10,chant:10,poder:1},'O dinheiro voltou limpo e aumentado, pelo preço de mais um segredo guardado.',.75,{'$':-100000,expo:20},'A Receita pediu os documentos das telas. Os advogados seguraram, ao custo de R$ 100.000.'],
+  ['Recusar a proposta',{chant:4,poder:-1},'Eles sorriram. A recusa ficou registrada em algum caderno.']
+],{ok:s=>s.grau>=1});
+evSoc('membro','cobranca','💼 Um devedor teimoso','Um empresário deve uma fortuna à Sociedade e ameaçou ir à polícia. "Converse com ele", pediram. Você sabe o que isso quer dizer.',[
+  ['Conversar e pressionar o empresário com informações privadas',{'$':[100000,200000],expo:8,chant:10,poder:2},'Ele pagou na semana seguinte e perdeu o sono. Você ganhou respeito e um inimigo silencioso.'],
+  ['Pagar a dívida dele do próprio bolso (R$ 400.000)',{'$':-400000,poder:1,chant:-10},'Ele ficou devendo a você, e a Sociedade ficou devendo respeito.'],
+  ['Avisar o empresário para sumir',{chant:20,expo:5,fel:2},'Ele sumiu. A Sociedade descobriu quem tinha avisado.']
+],{ok:s=>s.grau>=1});
+evSoc('membro','jornalista','🕵️ Uma jornalista bisbilhoteira','Uma jornalista investigativa descobriu dois membros e o casarão. Ela ligou para você pedindo "um minuto de conversa sobre juventude e cabras brancas".',[
+  ['Convidar para almoçar e oferecer um patrocínio (R$ 300.000)',{'$':-300000,expo:-12,chant:6},'Ela passou a escrever sobre turismo. A pauta morreu.',.65,{expo:20},'Ela gravou o convite e guardou a gravação para depois.'],
+  ['Dar uma entrevista dizendo que é um "clube de bem-estar"',{expo:-3,fel:1},'A matéria saiu com humor e sem provas. Você pareceu sincer@.',.6,{expo:12,fel:-3},'Ela achou a história esquisita e continuou escavando.'],
+  ['Avisar a Sociedade e deixar que ela resolva',{chant:12,expo:-10,poder:-1},'A jornalista foi transferida para outra editoria, e o seu nome passou a ser lembrado como "um dever" dentro do círculo.']
+],{ok:s=>s.grau>=1&&s.expo>=10});
+evSoc('membro','exmembro','👤 O ex-membro','Um antigo membro, magro e assustado, procurou você na porta de casa: "Eles não rejuvenescem ninguém. O que vale é o que sabem de você. Eu saí e perdi tudo." Ele entregou um pen drive com nomes, fotos e contas.',[
+  ['Guardar o pen drive como seguro',{seguro:1,expo:5,chant:5},'Num cofre, com o nome de outra pessoa, o pen drive virou a sua apólice de vida. Se algo acontecer, tudo vai para a imprensa.'],
+  ['Entregar o pen drive à Sociedade',{chant:-10,poder:2,expo:-5},'Eles agradeceram. O ex-membro nunca mais apareceu: o jornal disse que se mudou para o exterior.'],
+  ['Entregar o pen drive à Polícia Federal',{pf:1,expo:10,chant:15},'O delegado sorriu. Um inquérito sigiloso foi aberto, e agora você tem dois lados a temer.']
+],{ok:s=>s.grau>=1});
+evSoc('membro','pf','🛂 O delegado volta a ligar','O delegado federal que recebeu o seu pen drive ligou: o inquérito está avançado, mas precisa de um nome de dentro. "Se você colaborar agora, o seu lado fica protegido."',[
+  ['Colaborar de vez e delatar a Sociedade',{fim:'delator'},'Você assinou o acordo de colaboração. O que a Sociedade guardava, agora é da Justiça.'],
+  ['Pedir mais tempo ao delegado',{expo:10,chant:5},'O delegado deu uma semana. A Sociedade ouviu falar da reunião, e o seu nome apareceu na lista de "pessoas a observar".'],
+  ['Negar tudo e cortar o contato',{expo:-5,chant:-5,fel:-2},'O delegado anotou o seu "não". Você ficou com a sensação de que o fio ainda não foi cortado.']
+],{ok:s=>s.pf>0,ordem:0});
+evSoc('membro','segundocirculo','🥈 O segundo círculo','Os mestres convidam você para o segundo círculo, onde se decide sobre contratos, nomeações e "ajustes de pauta". Em troca, a Sociedade cobra mais e promete a "dose maior da Aurora".',[
+  ['Subir de círculo (R$ 800.000)',{'$':-800000,grau:1,poder:2,chant:10,expo:5,apa:2,sau:2},'No segundo círculo, as máscaras são prateadas e os segredos são maiores. O espelho, outra vez, parece lisonjeiro.'],
+  ['Continuar onde está',{poder:-1},'Eles disseram que "o tempo tem pressa, mas a Aurora espera".']
+],{ok:s=>s.grau===1&&s.poder>=3});
+evSoc('membro','conselho','🐐 O conselho dos bodes','Os fundadores chamam você à sala do conselho. O Grão-Mestre está doente e quer escolher o sucessor. "O trono é seu, se aceitar o preço", diz o secretário.',[
+  ['Aceitar o posto de Grão-Mestre (R$ 3.000.000)',{'$':-3000000,fim:'grao'},'Você assumiu a máscara dourada, a chave do casarão e o livro de segredos. A partir de agora, o que a Sociedade faz é sua responsabilidade.'],
+  ['Recusar e manter o poder atual',{chant:-5,poder:-2},'O conselho assentiu, sem nenhum sinal de decepção, e anotou o seu nome para uma possível segunda chance.']
+],{ok:s=>s.grau>=2&&s.poder>=7});
+evSoc('membro','estoura','🚨 A operação','A Polícia Federal e o Ministério Público abriram uma operação contra a Sociedade Aurora. O seu nome está nas planilhas apreendidas, e o assunto já está nos jornais da noite.',s=>[
+  ['Contratar os melhores advogados (R$ 1.000.000)',{'$':-1000000,fim:'escandalo'},'Os advogados seguraram o processo e garantiram que a sua cadeia seria só social. A fortuna, em parte, foi junto.',pSoc(s,.45),{fim:'queda'},'Nem os melhores advogados seguraram as provas. A condenação saiu em seis meses.'],
+  ['Fazer delação premiada',{fim:'delator'},'Você contou tudo em troca de pena alternativa e proteção. A Sociedade caiu em semanas.'],
+  ['Fugir do país com o que der',{fim:'exilio'},'Você embarcou de madrugada num voo para o exterior. Os bens ficaram para trás.',.5,{fim:'queda'},'A Polícia Federal estava esperando no aeroporto, com mandado.'],
+  ['Negar tudo e apostar no silêncio',{fim:'escandalo'},'A Justiça não conseguiu amarrar tudo. Você ficou livre, mas o nome nunca mais saiu das manchetes.',pSoc(s,.25),{fim:'queda'},'O seu silêncio virou confissão. Condenad@ junto com os outros.']
+],{ordem:99,ok:()=>false});
+evSoc('membro','dominado','🕸️ Marionete','A Sociedade sabe o seu endereço, as suas contas, os seus segredos e as fotos do dia do juramento. Chegou um documento para você assinar: uma procuração com poderes totais sobre as suas empresas.',s=>[
+  ['Assinar a procuração',{fim:'marionete'},'Você assinou. A caneta pesou mais do que parecia.'],
+  ['Resistir e ameaçar contar tudo',{chant:-40,expo:20,poder:-3},'O seu seguro funcionou: eles recuaram, mas agora são adversários declarados.',pSoc(s,.3),{tiro:'!!num acidente suspeito de carro, ligado à Sociedade Aurora'},'Dias depois, os freios do seu carro falharam numa descida de serra.'],
+  ['Pagar para sair (R$ 2.000.000)',{'$':-2000000,fim:'saiu'},'Eles aceitaram. Em troca, você assinou um acordo de silêncio que vale para os dois lados.']
+],{ordem:98,ok:()=>false});
 
 // ---------- atualização automática ----------
 // Quando um deploy novo vai ao ar, as abas abertas recarregam sozinhas.
