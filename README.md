@@ -4,6 +4,12 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.39 — Carreiras de Ator e de Jiu-Jitsu
+
+- **🎭 Ator (aba Carreira):** começa nas aulas de teatro da infância (escola pública, Ponto de Cultura, Sesc, O Tablado, Macunaíma, Célia Helena, CAL, Martins Pena, ELT, EAD-USP, UNIRIO, UFBA, UFRGS), com bolsa para quem não pode pagar. Depois vêm o registro profissional (DRT), o book, a agência, testes de elenco para novela (Globo, RecordTV, SBT), série e filme (Netflix, Prime Video, Globoplay, Disney+, Max, Globo Filmes e outros), comercial de marcas reais, dublagem e teatro. Há foco de carreira (TV, audiovisual ou teatro), oficinas de métodos (Stanislavski, Meisner, Boal, Strasberg), companhia própria, audiência, bilheteria e prêmios reais (Contigo!, Shell, APCA, Kikito de Gramado, Emmy Internacional, Oscar e outros).
+- **🥋 Jiu-Jitsu:** treino desde os 4 anos, no projeto social fictício Tatame Cidadão, na academia fictícia do bairro ou em equipes reais (Gracie Barra, Alliance, Checkmat, Atos, Nova União, Carlson Gracie, Royler Gracie e Rickson Gracie). Faixas e graus como na IBJJF (cinza, amarela, laranja e verde na infância; azul, roxa, marrom e preta; graus da faixa preta até a vermelha), com idade mínima e tempo de faixa. Mais de 40 golpes com nome, campeonatos reais (Mundial, Pan, Brasileiro, Copa Pódio, ADCC, Abu Dhabi, Polaris e outros), chaves com várias lutas, pontuação da IBJJF, luta no automático ou comandada, lesões, patrocínios de marcas de kimono, aulas e academia própria.
+- **Patrocínios das redes sociais** agora usam marcas reais (Coca-Cola, Nubank, Havaianas, iFood, Natura, Nike e outras). Só as golpistas continuam fictícias. Menores de 18 não recebem proposta de apostas.
+
 ## Versão 0.38.4 — Nota e evolução no futebol
 
 - **Nota média da temporada:** agora conta gols e assistências de todos os jogos (inclusive os que você joga lance a lance) e mistura com a nota real dessas partidas. Antes, 10 gols em 7 jogos podiam render nota 5,7 só porque o nível do jogador era menor que o do time, e a diferença pesava demais (agora o peso é menor).
