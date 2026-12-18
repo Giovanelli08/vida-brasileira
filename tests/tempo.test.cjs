@@ -27,7 +27,7 @@ function jogo(saved) {
     setItem: (_, value) => { saved = value; }
   };
   const setup = script.replace('\nbuildStart();', '').replace(/\nhot\?\.ready\?[^\n]*\n}/, `
-    globalThis.api={avatar,npcLook,HAIR,hairPara,ROUPAS,CHAPEUS,ACESSORIOS,BEARD,decidirPedido,chancePedido,capacidadeFamiliar,pedirDinheiro,act,gastarTempo,confirmarAno,boot,migrate,novoTempo,bloqueioTempo,Q,
+    globalThis.api={chanceRecusa,passarTempoComTodos,avatar,npcLook,HAIR,hairPara,ROUPAS,CHAPEUS,ACESSORIOS,BEARD,decidirPedido,chancePedido,capacidadeFamiliar,pedirDinheiro,act,gastarTempo,confirmarAno,boot,migrate,novoTempo,bloqueioTempo,Q,
       personagem:()=>P, carregar:p=>{P=migrate(p)}, salvar:()=>save(), abrirEpisodio,
       executarAcao,executarRelacao,atualizarCaixa,assumirCargo,sairEmprego,remuneracaoCent,
       adquirirBem,venderBem,patrimonio,atualizarBens,criarDivida,M,ganho,ofertaPromocao,
@@ -709,4 +709,23 @@ test('novo visual: avatar desenha todas as opções e a loja de roupas muda o pe
   assert.equal(p.look.c, 'gola_v');
   assert.equal(p.look.hat, 'bandana');
   assert.ok(p.look.acc.includes('oculos') && p.look.acc.includes('brinco') && p.look.acc.includes('piercing') && p.look.acc.includes('colar'));
+});
+
+test('passar um tempo com todo mundo: uma vez por ano, quem tem pouca afinidade pode recusar e aparece um aviso', () => {
+  const j = jogo(), p = j.personagem();
+  const queridos = Array.from({ length: 6 }, (_, i) => pessoa(j, { n: 'Querido ' + i, rel: 98 }));
+  const distantes = Array.from({ length: 30 }, (_, i) => pessoa(j, { n: 'Distante ' + i, rel: 4 }));
+  p.amigos.push(...queridos); p.colegas.push(...distantes);
+  assert.ok(j.chanceRecusa(distantes[0]) > j.chanceRecusa(queridos[0]) + .4);
+  assert.equal(j.executarAcao('rel-todos'), true);
+  assert.equal(j.Q[0].t, 'Quem recusou o convite');
+  assert.match(j.Q[0].x, /Distante/);
+  assert.ok(!/Querido/.test(j.Q[0].x.split('Não quiseram ir')[1]), 'quem tem muita afinidade não recusa');
+  j.responder(0);
+  assert.ok(distantes.some(n => n.rel < 4), 'quem recusou perdeu afinidade');
+  assert.ok(queridos.every(n => n.contato), 'quem aceitou tem contato registrado');
+  assert.equal(j.executarAcao('rel-todos'), false, 'só uma vez por ano');
+  assert.equal(j.bloqueioTempo('rel-todos'), 'Feito este ano');
+  j.confirmarAno(); j.Q.shift().ch[0][1]();
+  assert.equal(j.bloqueioTempo('rel-todos'), '');
 });
