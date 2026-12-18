@@ -4,6 +4,11 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.33.2 — Emissoras reais
+
+- A carreira de comentarista usa emissoras de verdade: Cazé TV, Desimpedidos, Jovem Pan, CBN, ge tv, Band, Record, SBT, ESPN Brasil, TNT Sports, Premiere, Amazon Prime Video, SporTV e TV Globo.
+- Cada cargo tem várias emissoras possíveis, e as propostas de emissora rival e as promoções citam o nome real.
+
 ## Versão 0.33 — Treinador e comentarista de verdade
 
 Ao se aposentar do futebol, as duas carreiras agora são completas (Carreira → 🧢 Treinador e 🎙️ Comentarista).
