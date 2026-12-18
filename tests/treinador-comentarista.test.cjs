@@ -479,3 +479,19 @@ test('0.33 pós-carreira: abas aparecem para aposentados, as carreiras não se m
   const m = comentarista({ fama: 50, seed: 20 }); m.executarAcao('com:sair'); m.clicar(/Encerrar a carreira/);
   assert.equal(m.personagem().com.ativo, false);
 });
+
+test('0.33.2 comentarista: só emissoras reais, e a proposta rival cita uma emissora diferente da atual', () => {
+  const j = comentarista({ fama: 85, seed: 30 });
+  const todas = j.CARGOS_COM.flatMap(c => c.emps);
+  for (const e of ['Cazé TV', 'SporTV', 'ge tv', 'ESPN Brasil', 'TV Globo', 'Jovem Pan']) assert.ok(todas.some(x => x.includes(e)), e);
+  for (const f of ['Bola na Rede', 'Gol de Placa', 'Canal 7', 'Esportes+', 'Rede Brasil Esporte', 'Emissora Rival']) assert.ok(!html.includes(f.replace('Gol de Placa', 'Rádio Gol de Placa')), f);
+  const C = j.personagem().com;
+  assert.ok(C.emp && todas.includes(C.emp));
+  const antes = C.emp;
+  j.dispararEvCom(j.EV_COM.find(e => e.id === 'convite-concorrente'));
+  assert.ok(!new RegExp(antes).test(j.texto()) || antes === 'x');
+  j.mc().filter(b => !b.disabled)[0].onclick();
+  assert.notEqual(C.emp, antes);
+  assert.ok(todas.includes(C.emp));
+  assert.match(j.personagem().job.n, new RegExp(C.emp));
+});
