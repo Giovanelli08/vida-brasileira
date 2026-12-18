@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.32</title>
+<title>Vida Brasileira — 0.32.1</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -626,7 +626,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.32</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.32.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -649,7 +649,7 @@ body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.32</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.32.1</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -4597,19 +4597,26 @@ function PATLUXO(){
 }
 
 // ---------- política ----------
+// 0.32.1: só partidos reais, do extremo da esquerda ao extremo da direita
 const PARTIDOS={
-  ppp:{n:'Partido Popular do Povo',s:'PPP',ideo:'esquerda',cor:'#dc2626',fundo:1.1,corrupcao:.5,forca:{N:1.1,NE:1.35,CO:.85,SE:1,S:.85},d:'Esquerda. Forte no Nordeste, com base sindical e nos movimentos sociais.'},
-  fvb:{n:'Frente Verde Brasileira',s:'FVB',ideo:'esquerda',cor:'#16a34a',fundo:.7,corrupcao:.25,forca:{N:1.25,NE:.9,CO:.8,SE:1.05,S:1},d:'Centro-esquerda ambientalista. Pouco dinheiro e muita militância jovem.'},
-  mcd:{n:'Movimento do Centro Democrático',s:'MCD',ideo:'centro',cor:'#f59e0b',fundo:1.6,corrupcao:1,forca:{N:1.1,NE:1.1,CO:1.1,SE:1,S:1},d:'O famoso centrão. Muito dinheiro e muitos cargos, e as propostas indecentes aparecem toda hora.'},
-  al:{n:'Aliança Liberal',s:'AL',ideo:'direita',cor:'#2563eb',fundo:1,corrupcao:.5,forca:{N:.9,NE:.8,CO:1.1,SE:1.15,S:1.15},d:'Direita liberal na economia. Forte entre empresários do Sul e do Sudeste.'},
-  pop:{n:'Partido Ordem e Progresso',s:'POP',ideo:'direita',cor:'#1e3a8a',fundo:1.2,corrupcao:.6,forca:{N:1.05,NE:.8,CO:1.35,SE:1.05,S:1.25},d:'Direita conservadora. Forte no agro, nas igrejas e no Centro-Oeste.'},
-  pna:{n:'Partido Novo Amanhã',s:'PNA',ideo:'centro',cor:'#ea580c',fundo:.45,corrupcao:.1,forca:{N:.7,NE:.75,CO:.9,SE:1.2,S:1.1},d:'Renovação e ficha limpa. Quase não tem fundo eleitoral: a campanha sai do seu bolso.'},
-  // 0.15: os partidos mais famosos do país, do extremo da esquerda ao extremo da direita
-  psol:{n:'Partido Socialismo e Liberdade',s:'PSOL',ideo:'esquerda',espectro:'Esquerda radical',cor:'#facc15',fundo:.55,corrupcao:.1,forca:{N:.8,NE:.8,CO:.7,SE:1.25,S:.9},d:'Esquerda radical. Militância jovem, pautas de direitos e minorias, pouco dinheiro e muito barulho nas redes.'},
-  pt:{n:'Partido dos Trabalhadores',s:'PT',ideo:'esquerda',espectro:'Esquerda',cor:'#dc2626',fundo:1.3,corrupcao:.55,forca:{N:1.05,NE:1.5,CO:.7,SE:.95,S:.8},d:'Esquerda. Base sindical, programas sociais e força enorme no Nordeste. Rejeição alta no agro e no Sul.'},
-  pdt:{n:'Partido Democrático Trabalhista',s:'PDT',ideo:'centro',espectro:'Centro-esquerda',cor:'#ea1d2c',fundo:.85,corrupcao:.4,forca:{N:.9,NE:1.1,CO:.9,SE:.95,S:1.2},d:'Trabalhismo e educação. Tradição no Sul e no Rio de Janeiro e uma bandeira histórica: escola em tempo integral.'},
-  pl:{n:'Partido Liberal',s:'PL',ideo:'direita',espectro:'Direita radical',cor:'#1d4ed8',fundo:1.5,corrupcao:.6,forca:{N:1.1,NE:.6,CO:1.5,SE:1.15,S:1.35},d:'Direita radical e conservadora. Forte no agro, nas igrejas e entre as forças de segurança, com muito fundo eleitoral.'}
+  psol:{n:'Partido Socialismo e Liberdade',s:'PSOL',ideo:'esquerda',espectro:'Esquerda radical',cor:'#facc15',fundo:0.55,corrupcao:0.3,forca:{N:0.8,NE:0.8,CO:0.7,SE:1.25,S:0.9},d:'Esquerda radical e socialista. Pautas de direitos humanos, minorias, meio ambiente e reforma agrária. Militância jovem e forte nas capitais, com pouco dinheiro.'},
+  pcdob:{n:'Partido Comunista do Brasil',s:'PCdoB',ideo:'esquerda',espectro:'Esquerda',cor:'#b91c1c',fundo:0.6,corrupcao:0.4,forca:{N:0.9,NE:1.3,CO:0.6,SE:0.85,S:0.8},d:'Esquerda de origem comunista. Tem tradição no movimento estudantil e sindical, e força no Nordeste, especialmente no Maranhão e na Bahia.'},
+  pt:{n:'Partido dos Trabalhadores',s:'PT',ideo:'esquerda',espectro:'Esquerda',cor:'#dc2626',fundo:1.3,corrupcao:0.5,forca:{N:1.05,NE:1.5,CO:0.7,SE:0.95,S:0.8},d:'Esquerda. Base sindical, programas sociais e força enorme no Nordeste. Defende o Estado como indutor do desenvolvimento e enfrenta rejeição alta no agro e no Sul.'},
+  psb:{n:'Partido Socialista Brasileiro',s:'PSB',ideo:'esquerda',espectro:'Centro-esquerda',cor:'#f97316',fundo:0.95,corrupcao:0.4,forca:{N:0.9,NE:1.35,CO:0.8,SE:1,S:0.8},d:'Centro-esquerda social-democrata. Forte em Pernambuco e no Nordeste, com perfil moderado, e costuma fazer aliança com os grandes partidos de esquerda.'},
+  pdt:{n:'Partido Democrático Trabalhista',s:'PDT',ideo:'centro',espectro:'Centro-esquerda',cor:'#ea1d2c',fundo:0.85,corrupcao:0.4,forca:{N:0.9,NE:1.1,CO:0.9,SE:0.95,S:1.2},d:'Trabalhismo e educação. Tradição no Sul, no Rio de Janeiro e no Ceará, com uma bandeira histórica: escola em tempo integral.'},
+  mdb:{n:'Movimento Democrático Brasileiro',s:'MDB',ideo:'centro',espectro:'Centro',cor:'#16a34a',fundo:1.2,corrupcao:0.6,forca:{N:1.2,NE:1.1,CO:1.1,SE:1,S:1.1},d:'Centro e pragmático. É o partido mais antigo da lista, com enorme capilaridade em prefeituras e câmaras do país, e costuma participar de quase todos os governos.'},
+  psd:{n:'Partido Social Democrático',s:'PSD',ideo:'centro',espectro:'Centro',cor:'#0891b2',fundo:1.3,corrupcao:0.5,forca:{N:1,NE:0.95,CO:1.2,SE:1.1,S:1.1},d:'Centro e moderado. Forte nas prefeituras, entre o agro e os empresários, com muito dinheiro e pouca ideologia declarada.'},
+  psdb:{n:'Partido da Social Democracia Brasileira',s:'PSDB',ideo:'centro',espectro:'Centro',cor:'#2563eb',fundo:0.7,corrupcao:0.4,forca:{N:0.8,NE:0.8,CO:0.9,SE:1.2,S:1},d:'Centro, social-democrata e liberal na economia. Tem tradição em São Paulo e entre a classe média urbana, mas perdeu força nos últimos anos.'},
+  podemos:{n:'Podemos',s:'PODE',ideo:'centro',espectro:'Centro-direita',cor:'#0ea5e9',fundo:0.7,corrupcao:0.4,forca:{N:1.1,NE:0.9,CO:1,SE:1,S:1.05},d:'Centro-direita moderada. Bandeira de combate à corrupção e de renovação da política, com bancada média e muita flexibilidade nas alianças.'},
+  uniao:{n:'União Brasil',s:'UNIÃO',ideo:'direita',espectro:'Centro-direita',cor:'#1e40af',fundo:1.5,corrupcao:0.55,forca:{N:1.1,NE:1.1,CO:1.2,SE:1,S:0.95},d:'Centro-direita. Nasceu da fusão do DEM com o PSL e tem um dos maiores fundos eleitorais do país, com muita influência em prefeituras e no Congresso.'},
+  pp:{n:'Progressistas',s:'PP',ideo:'direita',espectro:'Centro-direita',cor:'#0369a1',fundo:1.4,corrupcao:0.6,forca:{N:1,NE:1.1,CO:1.2,SE:0.95,S:1.15},d:'Centro-direita e liberal-conservador. Pilar do centrão, forte no interior, no agro e entre os pequenos municípios, com muitos cargos e verbas.'},
+  republicanos:{n:'Republicanos',s:'REPUBLICANOS',ideo:'direita',espectro:'Direita conservadora',cor:'#16a34a',fundo:1.1,corrupcao:0.5,forca:{N:1.2,NE:0.9,CO:1.1,SE:1.15,S:0.9},d:'Direita conservadora. Forte entre os evangélicos, com base nas periferias e nas igrejas, e pautas de família, segurança e valores tradicionais.'},
+  pl:{n:'Partido Liberal',s:'PL',ideo:'direita',espectro:'Direita radical',cor:'#1d4ed8',fundo:1.5,corrupcao:0.5,forca:{N:1.1,NE:0.6,CO:1.5,SE:1.15,S:1.35},d:'Direita radical e conservadora. Forte no agro, nas igrejas e entre as forças de segurança, com muito fundo eleitoral e pautas de costumes e liberdade econômica.'},
+  novo:{n:'Partido Novo',s:'NOVO',ideo:'direita',espectro:'Direita liberal',cor:'#ea580c',fundo:0.45,corrupcao:0.25,forca:{N:0.6,NE:0.6,CO:0.9,SE:1.2,S:1.15},d:'Direita liberal na economia. Defende Estado menor, privatizações e menos impostos. Abre mão do fundo eleitoral, então a campanha sai do seu bolso.'},
+  missao:{n:'Partido Missão',s:'MISSÃO',ideo:'direita',espectro:'Direita liberal',cor:'#7c3aed',fundo:0.35,corrupcao:0.3,forca:{N:0.6,NE:0.6,CO:0.8,SE:1.15,S:1},d:'Partido novo, ligado ao MBL. Direita liberal e antissistema, com foco em redes sociais, privatizações e corte de gastos. Quase sem fundo eleitoral e com militância digital jovem.'}
 };
+// saves antigos usavam partidos fictícios: passam para o partido real mais parecido
+const PARTIDOS_ANTIGOS={ppp:'pt',fvb:'psb',mcd:'mdb',al:'novo',pop:'republicanos',pna:'missao'};
 const CARGOS_POL={
   vereador:{n:['Vereador','Vereadora'],nivel:1,idade:18,tipo:'municipal',sal:15000,anos:4,exec:false,dif:41,custo:[6000,35000,150000],ico:'🏘️'},
   depest:{n:['Deputado estadual','Deputada estadual'],nivel:2,idade:21,tipo:'geral',sal:33000,anos:4,exec:false,dif:56,custo:[40000,300000,1800000],ico:'🏛️'},
@@ -4690,7 +4697,7 @@ function desfiliar(){
 function escolherPartido(){
   const p=P.pol;
   ask(p.partido?'Trocar de partido':'Filiar-se a um partido',p.partido?'Trocar de partido custa popularidade e influência, e cancela uma candidatura em andamento.':'O partido define o dinheiro da campanha, a força em cada região e o tipo de proposta que vai aparecer.',[
-    ...Object.entries(PARTIDOS).map(([k,pa])=>[`${pa.s} · ${pa.n} — ${pa.d}`,()=>{filiar(k);return ''},p.partido===k]),
+    ...Object.entries(PARTIDOS).map(([k,pa])=>[`${pa.s} · ${pa.n} (${pa.espectro}) — ${pa.d}`,()=>{filiar(k);return ''},p.partido===k]),
     ['Voltar',()=>'']
   ]);
 }
@@ -4749,7 +4756,7 @@ function campanha(acao){
   act('pol:camp:'+acao,()=>a.fx(c));return true;
 }
 function apurar(c,anoEleicao){
-  const p=P.pol,cg=CARGOS_POL[c.k],pa=partidoAtual()||PARTIDOS.mcd;
+  const p=P.pol,cg=CARGOS_POL[c.k],pa=partidoAtual()||PARTIDOS.mdb;
   const fama=P.social?.ativo?Math.min(12,Math.log10(Math.max(1,totalSeg()))*1.8):0;
   const incumbente=p.cargo?.k===c.k?(p.ace-50)/3+4:0;
   const escandalo=p.flags.ultimoEscandalo>=anoEleicao-1?9:0;
@@ -5227,7 +5234,7 @@ function renderPolitica(){
   h+=`<div class="pol-meters">${barra('Popularidade',p.pop,'linear-gradient(90deg,#0ea5e9,#6366f1)','📣')}${barra('Aceitação',p.ace,'linear-gradient(90deg,#22c55e,#16a34a)','👍')}${barra('Influência',p.inf,'linear-gradient(90deg,#f59e0b,#f97316)','🤝')}${barra('Suspeita',p.sus,'linear-gradient(90deg,#f87171,#dc2626)','🔎')}</div>`;
   h+=`<div class="facts">${[['Experiência',p.exp+' ano(s) em cargos públicos'],['Próxima eleição municipal',String(proximaEleicao('municipal'))],['Próxima eleição geral',String(proximaEleicao('geral'))],...(p.candidatura?[['Campanha atual',nomeCargo(p.candidatura.k)+' · força '+p.candidatura.forca]]:[]),...(p.sujo>0?[['Dinheiro por fora',R$(p.sujo)]]:[]),...(p.inelegivelAte>=year()?[['Ficha Limpa','Inelegível até '+p.inelegivelAte]]:[]),['Projetos aprovados',p.aprovados+' de '+p.projetos],['Escândalos',String(p.escandalos)]].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
   h+='<h5>🚩 Partido</h5>';
-  h+=btn('pol:partido',p.partido?'Trocar de partido':'Filiar-se a um partido',p.partido?'Popularidade −4 · influência −12':'Escolher entre 6 partidos fictícios',estaPreso()?'Na prisão':'');
+  h+=btn('pol:partido',p.partido?'Trocar de partido':'Filiar-se a um partido',p.partido?'Popularidade −4 · influência −12':'Escolher entre 15 partidos reais',estaPreso()?'Na prisão':'');
   if(p.partido&&!p.cargo)h+=btn('pol:desfiliar','Desfiliar-se','Sair da vida partidária','');
   if(p.partido){
     h+='<h5>🗳️ Eleições</h5>';
@@ -12351,7 +12358,7 @@ function migrate(p){
   if(!p.escola){p.escola=novaEscola();if(p.sch){p.escola.nivel=p.age>=15?'medio':'fund';p.escola.serie=p.age>=15?Math.max(1,p.age-14):Math.max(1,p.age-5)}else if(p.age>=4&&p.age<6)p.escola.nivel='pre'}
   if(p.fac&&p.fac.sem===undefined)Object.assign(p.fac,{sem:p.fac.y*2,periodo:p.fac.y*2,cr:Math.max(5,Math.min(9,(p.fac.resultado||60)/10)),notas:[],atrasos:0,estagio:false,ic:false});
   p.doencas??=[];p.historicoDoencas??=[];p.armas??={legal:0,ilegal:0,treino:0};p.carreiras??={};if(p.job&&!p.job.pol&&!p.job.farda)lembrarCarreira(p.job,p);
-  p.social??=novoSocial();for(const [k,v] of Object.entries({equipe:{},produtos:[],metas:[],hist:[],colabs:0,freq:{ano:0,n:0}}))p.social[k]??=v;p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.crime??=novoCrime();p.farda??=novaFarda();p.fut??=novoFut();p.guerra??=novaGuerra();p.ditadura??=novaDitadura();p.terror??=novoTerror();p.trauma??=0;p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;p.sexual??=novaSexualidade();if(p.prisao)p.prisao.nivel??=0;p.trans??=novaIdentidade();
+  p.social??=novoSocial();for(const [k,v] of Object.entries({equipe:{},produtos:[],metas:[],hist:[],colabs:0,freq:{ano:0,n:0}}))p.social[k]??=v;p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();if(p.pol.partido&&PARTIDOS_ANTIGOS[p.pol.partido])p.pol.partido=PARTIDOS_ANTIGOS[p.pol.partido];p.crime??=novoCrime();p.farda??=novaFarda();p.fut??=novoFut();p.guerra??=novaGuerra();p.ditadura??=novaDitadura();p.terror??=novoTerror();p.trauma??=0;p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;p.sexual??=novaSexualidade();if(p.prisao)p.prisao.nivel??=0;p.trans??=novaIdentidade();
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};p.cativeiro??=null;p.sequestros??=[];p.sequestrador??=novoSequestrador();p.traumaCativeiro??=0;
   p.baph??=null;p.sociedade??=null;if(p.baph){p.baph.feitos??=[];p.baph.ali??={pol:0,imp:0}}if(p.sociedade)p.sociedade.feitos??=[];
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;

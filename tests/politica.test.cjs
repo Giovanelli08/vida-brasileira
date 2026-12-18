@@ -17,7 +17,7 @@ function jogo({ age = 25, g = 'F', m = 0, seed = 12345 } = {}) {
   const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, querySelectorAll: () => [], createElement: element };
   const setup = script.replace('\nbuildStart();', '').replace(/\nhot\?\.ready\?[^\n]*\n}/, `
     globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,acoesPessoa,executarRelacao,RELS,renderIntimo,executarIntimo,anoIntimo,
-      diagnosticar,processoAgressao,anoJustica,precoMulta,alvoCombate,prepararNPC,person,proximoDia,consumar,LUGARES_INTIMOS,executarAcao,PATLUXO,anoLuxo,patrimonio,temCasaPropria,custoVida:typeof previsao==='function'?previsao:null,mensagemPicante,anoPolitica,requisitoCargo,filiar,executarPolitica,investigacaoJornal,operacaoPF,renderPolitica,recolherPrisao,CARGOS_POL,year};
+      diagnosticar,processoAgressao,anoJustica,precoMulta,alvoCombate,prepararNPC,person,proximoDia,consumar,LUGARES_INTIMOS,executarAcao,PATLUXO,anoLuxo,patrimonio,temCasaPropria,custoVida:typeof previsao==='function'?previsao:null,mensagemPicante,anoPolitica,requisitoCargo,filiar,executarPolitica,investigacaoJornal,operacaoPF,renderPolitica,recolherPrisao,CARGOS_POL,PARTIDOS,PARTIDOS_ANTIGOS,year};
   }`);
   const ctx = { document, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, scrollTo() {}, window: {}, Math };
   vm.runInNewContext(setup, ctx);
@@ -37,11 +37,11 @@ const ate = (j, re) => { let g = 0; while (j.Q.length && g++ < 10) { const b = j
 
 test('filiação a partir dos 16 e candidatura só com idade, filiação e ano de eleição', () => {
   const menor = jogo({ age: 15 });
-  assert.equal(menor.filiar('ppp'), false);
+  assert.equal(menor.filiar('pt'), false);
   const j = jogo({ age: 26 }); // 2052, eleição municipal
   const p = j.personagem();
   assert.match(j.requisitoCargo('vereador'), /filiad/);
-  assert.equal(j.filiar('ppp'), true);
+  assert.equal(j.filiar('pt'), true);
   assert.match(j.requisitoCargo('vereador'), /1 ano de filiação/);
   p.pol.filiadoAno = j.year() - 2;
   assert.equal(j.requisitoCargo('vereador'), '');
@@ -52,7 +52,7 @@ test('filiação a partir dos 16 e candidatura só com idade, filiação e ano d
 test('a escada: governador e Presidente exigem carreira antes', () => {
   const j = jogo({ age: 40 }); // 2066, eleição geral
   const p = j.personagem();
-  j.filiar('al'); p.pol.filiadoAno = 2050; p.pol.pop = 90;
+  j.filiar('novo'); p.pol.filiadoAno = 2050; p.pol.pop = 90;
   assert.match(j.requisitoCargo('governador'), /6 anos de mandato/);
   assert.match(j.requisitoCargo('presidente'), /governador/);
   p.pol.historico.push({ ano: 2058, k: 'governador', cargo: 'Governadora', tipo: 'Mandato' }); p.pol.exp = 8;
@@ -62,7 +62,7 @@ test('a escada: governador e Presidente exigem carreira antes', () => {
 test('vencer a eleição dá o cargo, o salário e o mandato, que termina no prazo', () => {
   const j = jogo({ age: 26 });
   const p = j.personagem();
-  j.filiar('ppp'); p.pol.filiadoAno = 2050; p.pol.pop = 60;
+  j.filiar('pt'); p.pol.filiadoAno = 2050; p.pol.pop = 60;
   const ano = j.year();
   p.pol.candidatura = { k: 'vereador', verba: 2, forca: 80, ano, caixa2: false };
   j.anoPolitica(ano);
@@ -81,7 +81,7 @@ test('vencer a eleição dá o cargo, o salário e o mandato, que termina no pra
 test('rachadinha dá dinheiro, aumenta a suspeita e não pode repetir no ano', () => {
   const j = jogo({ age: 30 });
   const p = j.personagem();
-  j.filiar('mcd'); p.pol.cargo = { k: 'depest', inicio: 2055, fim: 2058 };
+  j.filiar('mdb'); p.pol.cargo = { k: 'depest', inicio: 2055, fim: 2058 };
   const antes = p.caixaCent;
   assert.equal(j.executarPolitica('pol:rachadinha'), true);
   assert.ok(p.caixaCent > antes);
@@ -92,7 +92,7 @@ test('rachadinha dá dinheiro, aumenta a suspeita e não pode repetir no ano', (
 test('o jornal descobre o caso extraconjugal e o par fica sabendo', () => {
   const j = jogo({ age: 40 });
   const p = j.personagem();
-  j.filiar('pop'); p.pol.cargo = { k: 'senador', inicio: 2063, fim: 2070 };
+  j.filiar('republicanos'); p.pol.cargo = { k: 'senador', inicio: 2063, fim: 2070 };
   const par = j.npc(41, 'M', { vinculo: 'Casamento', status: 'Casados' }); p.par = par;
   p.intimo.traicoes.push({ id: 'x', nome: 'Rafael Lima', ano: 2065, descoberta: false });
   j.investigacaoJornal();
@@ -106,7 +106,7 @@ test('o jornal descobre o caso extraconjugal e o par fica sabendo', () => {
 test('operação da PF com delação: perde o mandato, vai presa e fica inelegível', () => {
   const j = jogo({ age: 45, m: 1000000 });
   const p = j.personagem();
-  j.filiar('mcd'); p.pol.cargo = { k: 'governador', inicio: 2067, fim: 2070 }; p.pol.sujo = 3000000; p.pol.sus = 90;
+  j.filiar('mdb'); p.pol.cargo = { k: 'governador', inicio: 2067, fim: 2070 }; p.pol.sujo = 3000000; p.pol.sus = 90;
   j.operacaoPF();
   j.clicar(/delação/);
   assert.equal(p.pol.cargo, null);
@@ -118,7 +118,7 @@ test('operação da PF com delação: perde o mandato, vai presa e fica inelegí
 test('prisão por qualquer motivo cassa o mandato', () => {
   const j = jogo({ age: 30 });
   const p = j.personagem();
-  j.filiar('fvb'); p.pol.cargo = { k: 'vereador', inicio: 2055, fim: 2056 };
+  j.filiar('psb'); p.pol.cargo = { k: 'vereador', inicio: 2055, fim: 2056 };
   j.recolherPrisao(2, 'Agressão');
   assert.equal(p.pol.cargo, null);
   assert.ok(p.pol.inelegivelAte >= j.year() + 8);
@@ -127,7 +127,7 @@ test('prisão por qualquer motivo cassa o mandato', () => {
 test('a aba de política mostra os medidores e nunca quebra', () => {
   for (const age of [10, 16, 26, 40]) {
     const j = jogo({ age });
-    if (age >= 16) j.filiar('pna');
+    if (age >= 16) j.filiar('novo');
     const h = j.renderPolitica();
     assert.ok(h.length > 50);
     if (age >= 16) assert.match(h, /Popularidade/);
@@ -137,9 +137,23 @@ test('a aba de política mostra os medidores e nunca quebra', () => {
 test('candidatar-se pela tela abre a escolha de campanha e registra a candidatura', () => {
   const j = jogo({ age: 26, m: 200000 });
   const p = j.personagem();
-  j.filiar('ppp'); p.pol.filiadoAno = 2040;
+  j.filiar('pt'); p.pol.filiadoAno = 2040;
   assert.equal(j.executarPolitica('pol:candidatar:vereador'), true);
   assert.match(j.texto(), /Candidatura a Vereadora/);
   j.clicar(/Campanha média/);
   assert.equal(p.pol.candidatura.k, 'vereador');
+});
+
+test('0.32.1: só existem partidos reais, com descrição e espectro, e saves antigos migram', () => {
+  const j = jogo({ age: 30 });
+  const ks = Object.keys(j.PARTIDOS);
+  for (const k of ['pt', 'pl', 'pdt', 'missao', 'psol', 'mdb', 'novo', 'psb', 'psdb', 'pp', 'republicanos', 'uniao', 'psd', 'podemos', 'pcdob'])
+    assert.ok(ks.includes(k), k);
+  for (const k of ['ppp', 'fvb', 'mcd', 'al', 'pop', 'pna']) assert.ok(!ks.includes(k), k + ' fictício saiu');
+  for (const pa of Object.values(j.PARTIDOS)) {
+    assert.ok(pa.d.length > 40 && pa.espectro && pa.s && pa.n);
+    assert.ok(['esquerda', 'centro', 'direita'].includes(pa.ideo));
+  }
+  assert.equal(j.PARTIDOS.missao.s, 'MISSÃO');
+  assert.equal(j.PARTIDOS_ANTIGOS.ppp, 'pt');
 });

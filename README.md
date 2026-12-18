@@ -4,6 +4,12 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.32.1 — Só partidos reais
+
+- Os partidos fictícios saíram. Agora há 15 partidos com nomes reais, do extremo da esquerda ao extremo da direita, cada um com a sua descrição e a sua posição política: PSOL, PCdoB, PT, PSB, PDT, MDB, PSD, PSDB, Podemos, União Brasil, PP, Republicanos, PL, NOVO e MISSÃO.
+- Cada partido tem fundo eleitoral e força regional próprios, que mudam o custo da campanha e as chances de eleição em cada região.
+- Saves antigos migram sozinhos: quem era filiado a um partido fictício passa para o partido real mais parecido.
+
 ## Versão 0.32 — Libertadores, Sul-Americana e doping
 
 - **Libertadores e Sul-Americana como na vida real**, com 32 clubes em 8 grupos de 4 (ida e volta), sorteio por potes, tabela do seu grupo, oitavas, quartas e semifinais em **ida e volta** (vale o agregado, com pênaltis no empate) e final em jogo único. Rivais reais da Argentina, Uruguai, Chile, Colômbia, Equador, Paraguai, Peru, Bolívia e Venezuela, com jogo na altitude para os clubes de La Paz, Quito e Bogotá.
