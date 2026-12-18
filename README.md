@@ -15,6 +15,16 @@ Fica em **Carreira → Futebol**.
 - **Carreira:** posição, lesões (leve, média e grave, com tratamento), transferências com luvas, empresário (8% das luvas), renovação, salário pelo sistema de emprego, valor de mercado, prêmios, direitos de imagem, perfis de rede abertos pelo clube, marcas esportivas, convocação (base e principal), Copa do Mundo, aposentadoria e pós-carreira (treinador, comentarista). Futebol feminino usa os mesmos clubes, com salários menores.
 - Simplificações: jogo único no mata-mata, estaduais não são simulados e o jogador mantém a residência de origem.
 
+## Versão 0.22 — Guerra, ditaduras e atentados terroristas
+
+- **Guerras atuais** (Leste Europeu, Oriente Médio, Sudão, Haiti): oficiais e praças do Exército, Marinha e Aeronáutica com bom mérito podem ser convocados (ou se voluntariar). Há quatro funções (linha de frente, engenharia, saúde, logística) e a vida passa a girar em torno da campanha até o jogador pedir para voltar ou desertar. Tom sério, sem cenas gráficas.
+- **Minijogos de sobrevivência**: Campo Minado (primeiro passo seguro, bandeiras e detector), primeiros socorros e rota de comboio.
+- **Ramos morais**: abrigos e crianças, prisioneiros, saque, jornalistas, mercenários, refugiados, ordens duvidosas, adoção de uma criança da guerra, trauma, TEPT (doença crônica no sistema de saúde) e eventos de volta para casa.
+- **Ditaduras**: a partir da Presidência ou do generalato, cinco moldes (golpe militar, autoritarismo eleito, partido único, teocracia e ditadura pessoal), cada um com requisitos e duas etapas de decisão. O regime tem controle, repressão, resistência, economia e apoio, aliados, ações anuais, cerca de 25 eventos, quedas (transição, anistia, exílio, prisão ou morte) e legado.
+- **Atentados terroristas**: raros e não gráficos, como testemunha, sobrevivente ou vítima. Um evento raríssimo tira a família do jogador, com luto de até 10 anos, indenização, apoio psicológico e eventos de luto.
+- **Integração**: `explicarMorte` explica mortes em guerra, regime e atentado; HUD de guerra; sorteio dos atentados com sequência própria (não altera o acaso dos outros sistemas); saves antigos migram sozinhos.
+- Testes novos em `tests/guerra-ditadura-terror.test.cjs`.
+
 ## Versão 0.20 — A seita de Baphomet e a Sociedade Aurora
 
 Duas histórias de longa duração, em ritmo lento (no máximo um acontecimento a cada um ou dois anos). Tudo é ficção inspirada em teorias da conspiração. **Nenhuma criança é vítima ou personagem: a seita rouba e leva cabras.**
