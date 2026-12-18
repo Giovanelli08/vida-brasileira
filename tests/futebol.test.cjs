@@ -16,7 +16,7 @@ function jogo({ age = 10, g = 'M', seed = 4242, m = 100000, extra = {} } = {}) {
   });
   const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, querySelectorAll: () => [], createElement: element };
   const setup = script.replace('\nbuildStart();', `
-    globalThis.api={notaTemporada,evoluirFut,personagem:()=>P,carregar:p=>{P=migrate(p)},Q,year,ageUp,executarAcao,renderFut,renderSheet,CLUBES,CLUBES_2027,ORDEM_CLUBES,CLUBES_EXT,ligaFut,serieDe,forcaClube,novaLiga,jogarRodada,classificar,
+    globalThis.api={notaTemporada,evoluirFut,estatisticasTemp,personagem:()=>P,carregar:p=>{P=migrate(p)},Q,year,ageUp,executarAcao,renderFut,renderSheet,CLUBES,CLUBES_2027,ORDEM_CLUBES,CLUBES_EXT,ligaFut,serieDe,forcaClube,novaLiga,jogarRodada,classificar,
       rodadasRestantes,calendario,decisaoNaLiga,resolverChute,resolverChuteMira,resolverDefesaPenalti,resolverArbitro,TONS_ARB,ESTILOS_CHUTE,cobrarBolaParada,conversaArbitro,partidaDecisiva,anoFutebol,assinarContrato,
       iniciarTalento,fazerPeneira,entrarBase,exigeBase,valorMercado,salarioFut,categoriaDe,gerarOfertas,mostrarOfertas,aposentarFut,convocacao,copaDoMundo,lesionar,sortearLesao,naFut,proFut,clubeFut,
       escolherPeneira,trabalhoComum,novoFut,fecharDivisoes,temporadaPro,marcosFama:typeof marcosFama==='function'?marcosFama:null,ganharSeguidores,totalSeg,gerarPropostas,occ,bloqueioMudanca,
@@ -677,4 +677,16 @@ test('0.38.4 o treino pode superar a projeção quando já está no teto', () =>
   }
   assert.ok(subiu, 'o nível ficou em ' + f.ovr);
   assert.ok(f.pot > 58);
+});
+
+test('0.39.1 as estatísticas da temporada incluem os jogos simulados, não só os que você jogou na mão', () => {
+  const j = profissional({ ovr: 45, seed: 5 });
+  const L = { forca: [80], eu: 0, cal: Array.from({ length: 38 }, () => []) };
+  for (let i = 0; i < 20; i++) {
+    const e = j.estatisticasTemp(L, 'A', 1, 0);
+    assert.ok(e.jogos >= 10, 'reserva ainda entra em rodízio: ' + e.jogos);
+  }
+  const e = j.estatisticasTemp(L, 'A', 1, 7);
+  assert.ok(e.jogos >= 10 && e.jogos >= 7);
+  assert.equal(j.estatisticasTemp({ forca: [60], eu: 0, cal: Array.from({ length: 4 }, () => []) }, 'A', 1, 9).jogos, 9, 'nunca menos que os jogados na mão');
 });
