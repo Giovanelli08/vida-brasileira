@@ -547,6 +547,15 @@ body{background-color:var(--tela);background-image:repeating-linear-gradient(45d
 #game .db.age{margin-top:-24px}
 .attributes{padding-bottom:26px}
 @media(max-height:620px){#game .db.age{margin-top:-14px}.attributes{padding-bottom:16px}}
+#modal[data-cat=guerra]{--ev:#7f1d1d}#modal[data-cat=atentado]{--ev:#374151}
+.ch.minado{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.ch.minado button.minado-info{grid-column:1/-1;margin:0 0 4px;font-size:14px;text-align:center;background:transparent;color:var(--ink);box-shadow:none;border:0;opacity:1;min-height:0}
+.ch.minado button{min-height:38px;padding:0;border-radius:6px;font:700 15px Inter,system-ui;background:var(--soft);color:var(--ink);box-shadow:inset 0 -3px 0 var(--ln);border:1px solid var(--ln)}
+.ch.minado button.cel.aberta{background:var(--card);box-shadow:none;border-color:transparent}
+.ch.minado button.cel.n1{color:#2563eb}.ch.minado button.cel.n2{color:#15803d}.ch.minado button.cel.n3{color:#b91c1c}.ch.minado button.cel.n4{color:#7c3aed}.ch.minado button.cel.n5{color:#b45309}
+.ch.minado button.ctl{grid-column:span 2;background:var(--azul2);color:#fff;font-size:13px;min-height:40px;padding:4px;box-shadow:0 3px 0 var(--azulEsc);border:0}
+.ch.minado button.ctl.on{outline:3px solid #fde047}
+.ch.minado button.ctl.wide{grid-column:1/-1;font-size:15px;order:99}
 </style>
 </head>
 <body>
@@ -1557,6 +1566,7 @@ function next(){
   sp.hidden=!(!q.grid&&/^Aos \d+/.test(q.t)&&livres>1);
   sp.onclick=()=>{const bs=Array.from(mc.children).filter(b=>!b.disabled);if(bs.length){tocar('dado');pick(bs).onclick()}};
   $('modal').hidden=false;tocar('abrir');mc.querySelector('button:not(:disabled)')?.focus();
+  if(q.jogo)q.jogo(mc,r=>{if(Q[0]!==q)return;Q.shift();if(r){const[t,c]=Array.isArray(r)?r:[r];log(t,'r '+(c||''));mostrarResultado(t,c)}next()});
 }
 // Emoji de cada botão de escolha: verbo no começo do texto, depois palavras-chave, depois a categoria do evento.
 const ICO_OPCAO=[
@@ -1603,9 +1613,11 @@ const CAT_EV=[
 function infoEvento(t,x){
   let tag='',titulo=String(t),m;
   if((m=titulo.match(/^Aos (\d+) anos?\s+[—-]\s+(.*)$/))){tag='Aos '+m[1]+(m[1]==='1'?' ano':' anos');titulo=m[2]}
-  else if((m=titulo.match(/^(Prisão|Eleição|Campanha)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
+  else if((m=titulo.match(/^(Prisão|Eleição|Campanha|Guerra|Regime|Atentado)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
   let emoji='';const em=titulo.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200d\p{Extended_Pictographic})*)\s*/u);
   if(em){emoji=em[1];titulo=titulo.slice(em[0].length)}
+  const esp={Guerra:['guerra','🪖'],Regime:['politica','👑'],Atentado:['atentado','🕯️']}[tag];
+  if(esp)return{tag,titulo,ico:emoji||esp[1],cat:esp[0]};
   const c=CAT_EV.find(e=>e[0].test(titulo))||CAT_EV.find(e=>e[0].test(String(x||'')));
   return{tag:c?c[1]:(tag||'Decisão'),titulo,ico:emoji||(c?c[2]:'✨'),cat:c?c[3]:'vida'};
 }
@@ -4793,6 +4805,7 @@ function anoPolitica(anterior){
   else polS('pop',-3);
   if(!p.flags.corrupto||p.flags.corrupto<anterior)polS('sus',-4);
   if(p.flags.compraVoto===anterior&&chance(.35)&&p.cargo){encerrarMandato('Cassado pelo TSE');p.inelegivelAte=year()+8;log('O TSE cassou o seu mandato por compra de votos. Inelegível por 8 anos.',B);return}
+  if(P.ditadura?.ativa)return;
   if(!p.partido)return;
   if(p.cargo&&p.ace<15&&p.inf<40&&chance(.6)){processoImpeachment();return}
   if(p.sujo>0&&p.sus>=55&&chance(p.sus/220)&&p.flags.operacao!==anterior){operacaoPF();return}
@@ -4833,6 +4846,7 @@ function renderPolitica(){
     h+=btn('pol:'+a.k,a.n,a.d+(a.free?'':' · 1 ponto'),motivo);
   }
   if(p.historico.length)h+='<h5>📜 Carreira política</h5>'+`<div class="facts">${p.historico.slice(-10).reverse().map(x=>`<div><span>${x.ano} · ${esc(x.tipo)}</span><b>${esc(x.cargo+(x.fim?' · '+x.fim:''))}</b></div>`).join('')}</div>`;
+  h+=renderRegime();
   return h;
 }
 function executarPolitica(k){
@@ -5964,6 +5978,7 @@ function anoFarda(){
   if(P.age===18&&!f.alistado&&!naFarda()&&!estaPreso()){alistamento();return}
   if(!naFarda())return;
   if(estaPreso()){expulsarFarda('Exclusão por condenação');log('Você foi excluíd'+o_a()+' da corporação depois da condenação.',B);return}
+  if(P.guerra?.ativa){f.anos++;f.anosPosto++;return}
   f.anos++;f.anosPosto++;
   if(f.corp==='eb'&&f.trilha==='praca'&&f.posto<=1&&!f.flags.engajou){
     f.flags.engajou=year();
@@ -5991,6 +6006,7 @@ function renderFarda(){
   const f=P.farda,btn=(k,tit,sub,motivo)=>`<button class="act" data-k="${esc(k)}" ${motivo||!P.vivo?'disabled':''}>${esc(tit)}<small>${esc(motivo||sub)}</small></button>`;
   const barra=(n,v,cor,ico)=>`<div class="pol-meter"><span>${ico} ${n}</span><b>${v}%</b><i><em style="width:${v}%;background:${cor}"></em></i></div>`;
   const fatos=l=>`<div class="facts">${l.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
+  if(P.guerra?.ativa&&naFarda())return renderGuerra();
   let h='';
   if(!naFarda()){
     h+=`<div class="pol-hero" style="--pc:#3f6212"><div class="pol-ico">🎖️</div><div><b>Sem farda</b><small>${esc(f.flags.ultima?'Última: '+f.flags.ultima.posto+' · '+CORPORACOES[f.flags.ultima.corp].s:'Segurança pública e Forças Armadas')}</small></div></div>`;
@@ -6013,6 +6029,7 @@ function renderFarda(){
       h+=btn('farda:'+a.k,a.k==='curso'?'Fazer o '+c.curso:a.n,a.d+(a.free?'':' · 1 ponto'),a.free?'':bloqueioTempo('farda:'+a.k));
     }
   }
+  h+=fichaGuerra();
   if(f.historico.length)h+='<h5>📜 Ficha funcional</h5>'+fatos(f.historico.slice(-10).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
   return h;
 }
@@ -6027,6 +6044,1273 @@ function executarFarda(k){
   if(bloqueioTempo('farda:'+acao))return false;
   act('farda:'+acao,a.fx);return true;
 }
+
+// ---------- 0.16: guerra, ditaduras e atentados ----------
+// ---------- 0.16: guerras do mundo atual, ditaduras e atentados ----------
+// Tom sério e sem violência gráfica: o foco está nas escolhas, nas consequências e no luto. Os conflitos e os regimes
+// são inspirados no mundo atual, mas os acontecimentos, os personagens e as regras são ficção.
+RUINS_SOBEM.add('trauma');RUINS_SOBEM.add('repr');RUINS_SOBEM.add('resist');
+const embaralhar=(a,rng=random)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const traumaS=d=>{P.trauma=cl((P.trauma||0)+d);return d};
+function morrerNPC(n,motivo){
+  n.vivo=false;n.disponivel=false;n.saude=0;n.falecimento=year();registrarRelacao(n,motivo);
+  if(P.par===n){n.vinculo='Companheiro(a) falecido(a)';n.cas=0;n.noivo=false;P.afastados.push(n);P.par=null}
+}
+const pessoasProximas=()=>[P.par,...P.fil,...P.pais].filter(n=>n&&n.vivo!==false&&!n.ausente);
+// ===== trauma e TEPT: o trauma sobe com a guerra e os atentados, e vira doença crônica no sistema de saúde =====
+DOENCAS.tept={n:'Transtorno de estresse pós-traumático',peso:0,idade:[10,100],cron:true,anual:[0,2],fel:[-6,-3],letalSem:.004,custoAno:1500,med:'terapia e acompanhamento psiquiátrico'};
+function desenvolverTept(){
+  P.doencas??=[];if(temDoenca('tept'))return false;
+  P.doencas.push({id:'tept',ano:year(),diag:false,tratada:false,anos:0});
+  log('As noites ficaram curtas, o corpo dá um pulo a cada barulho alto e certas lembranças voltam sem pedir licença.',B);
+  investigarDoenca('tept');return true;
+}
+function anoTrauma(){
+  const t=P.trauma||0;if(!t||!P.vivo)return;
+  const tept=(P.doencas||[]).find(d=>d.id==='tept');
+  if(!tept&&t>=50&&chance(Math.min(.6,(t-40)/100)))desenvolverTept();
+  const dec=P.guerra?.ativa?0:tept?(tept.tratada?6:1):2;
+  P.trauma=cl(t-dec);
+}
+// ===== a morte explicada para guerra, regime e atentado =====
+function explicacaoEspecial(c){
+  const g=P.guerra,d=P.ditadura,T=P.terror;
+  if(d?.molde&&/regime|ditadura|golpe|junta|conspira[cç][aã]o|derrubad/i.test(c)){
+    const m=MOLDES_DIT[d.molde];
+    return `Quem toma o poder pela força vive com o risco de perdê-lo do mesmo jeito. ${m.n} (${m.regime}) durou ${d.anos} ano(s), com ${d.presos} preso(s) políticos e ${d.resist}% de resistência nas ruas. A paranoia, os inimigos e a solidão do cargo cobraram o preço.`;
+  }
+  if(g&&(g.teatro||g.campanhas?.length)&&/guerra|bombardeio|drone|m[ií]ssil|campo minado|desminagem|estilha/i.test(c)){
+    const t=TEATROS[g.teatro||g.campanhas.at(-1)?.teatro],fn=FUNCOES_GUERRA[g.funcao||g.campanhas.at(-1)?.funcao];
+    return `Você morreu na guerra${t?` (${t.s})`:''}${fn?`, servindo em ${fn.n.toLowerCase()}`:''}. ${g.civis?`Antes disso, ajudou a levar ${g.civis} civis a salvo, e isso ninguém tira de você. `:''}${(P.trauma||0)>=40?'O desgaste de tanto tempo no front já pesava no corpo e na cabeça. ':''}A bandeira dobrada foi entregue à família.`;
+  }
+  if(/atentado|terroris|explos[aã]o/i.test(c)){
+    return `Foi num atentado, num dia que parecia comum. Ninguém escolhe estar no lugar errado, na hora errada: a violência sem sentido interrompeu a sua vida aos ${P.age} anos, e a cidade ficou de luto.`;
+  }
+  return '';
+}
+function fatoresExtras(f){
+  if(P.terror?.luto)f.push('o luto pela família perdida num atentado, que nunca passou de verdade');
+  if((P.trauma||0)>=40||(P.doencas||[]).some(d=>d.id==='tept'))f.push('as marcas psicológicas da guerra e da violência');
+}
+// ===== minigame 1: Campo Minado (lógica pura, separada da tela para ser testada) =====
+function novoCampoMinado(l=7,c=7,minas=8){
+  return {l,c,minas,celulas:Array.from({length:l*c},()=>({mina:false,aberta:false,flag:false,n:0})),primeiro:true,abertas:0,flags:0,fim:null,detector:0};
+}
+function vizinhosCampo(campo,i){
+  const r=Math.floor(i/campo.c),q=i%campo.c,v=[];
+  for(let dr=-1;dr<=1;dr++)for(let dq=-1;dq<=1;dq++){
+    if(!dr&&!dq)continue;
+    const rr=r+dr,qq=q+dq;
+    if(rr>=0&&rr<campo.l&&qq>=0&&qq<campo.c)v.push(rr*campo.c+qq);
+  }
+  return v;
+}
+// como no jogo clássico, o primeiro clique e os vizinhos nunca têm mina
+function semearMinas(campo,seguro,rng=random){
+  const proibidas=new Set([seguro,...vizinhosCampo(campo,seguro)]);
+  const livres=embaralhar([...campo.celulas.keys()].filter(i=>!proibidas.has(i)),rng);
+  livres.slice(0,Math.min(campo.minas,livres.length)).forEach(i=>{campo.celulas[i].mina=true});
+  campo.celulas.forEach((x,i)=>{x.n=vizinhosCampo(campo,i).filter(j=>campo.celulas[j].mina).length});
+  campo.primeiro=false;
+}
+function abrirCelula(campo,i,rng=random){
+  if(campo.fim)return campo.fim;
+  const x=campo.celulas[i];if(!x||x.aberta||x.flag)return null;
+  if(campo.primeiro)semearMinas(campo,i,rng);
+  if(x.mina){x.aberta=true;campo.fim='explodiu';campo.explodida=i;return 'explodiu'}
+  const pilha=[i];
+  while(pilha.length){
+    const j=pilha.pop(),y=campo.celulas[j];
+    if(y.aberta||y.flag)continue;
+    y.aberta=true;campo.abertas++;
+    if(y.n===0)for(const v of vizinhosCampo(campo,j))if(!campo.celulas[v].aberta)pilha.push(v);
+  }
+  if(campo.abertas>=campo.celulas.length-campo.minas){campo.fim='limpo';return 'limpo'}
+  return 'ok';
+}
+function bandeiraCelula(campo,i){
+  const x=campo.celulas[i];
+  if(campo.fim||!x||x.aberta)return false;
+  x.flag=!x.flag;campo.flags+=x.flag?1:-1;return true;
+}
+// o detector de metais dos engenheiros marca uma mina escondida
+function detectorCelula(campo,rng=random){
+  if(campo.primeiro||campo.detector<=0||campo.fim)return -1;
+  const alvos=campo.celulas.map((x,i)=>x.mina&&!x.flag&&!x.aberta?i:-1).filter(i=>i>=0);
+  if(!alvos.length)return -1;
+  const i=alvos[Math.floor(rng()*alvos.length)];
+  campo.celulas[i].flag=true;campo.flags++;campo.detector--;return i;
+}
+function desenharCampo(mc,campo,estado,fim,o,redesenhar){
+  mc.className='ch minado';mc.innerHTML='';
+  const mk=(txt,fn,cls,dis)=>{const b=document.createElement('button');b.textContent=txt;if(cls)b.className=cls;b.disabled=!!dis;b.onclick=fn;mc.append(b);return b};
+  const info=document.createElement('button');info.className='minado-info';info.disabled=true;info.onclick=()=>{};
+  info.textContent=campo.fim==='limpo'?'Terreno liberado!':campo.fim==='explodiu'?'Uma mina detonou.':campo.fim==='recuou'?'Você recuou.':`Minas restantes: ${campo.minas-campo.flags}`+(campo.primeiro?' · o primeiro passo é seguro':'');
+  mc.append(info);
+  // "Recuar" fica primeiro no DOM (e por último na tela, via CSS order): quem aperta o primeiro botão livre sempre consegue sair do campo
+  if(!campo.fim)mk('Recuar do campo',()=>{campo.fim='recuou';fim(o.aoFim(campo))},'ctl wide');
+  if(!campo.fim){
+    mk('⛏️ Abrir',()=>{estado.modo='abrir';redesenhar()},'ctl'+(estado.modo==='abrir'?' on':''));
+    mk('🚩 Marcar',()=>{estado.modo='marcar';redesenhar()},'ctl'+(estado.modo==='marcar'?' on':''));
+    if(campo.detector>0)mk(`📡 Detector (${campo.detector})`,()=>{detectorCelula(campo);redesenhar()},'ctl',campo.primeiro);
+  }
+  campo.celulas.forEach((x,i)=>{
+    const revelada=campo.fim&&x.mina&&!x.aberta;
+    const txt=x.aberta?(x.mina?'💥':x.n||''):x.flag?'🚩':revelada?'✱':'';
+    const b=mk(txt,()=>{
+      if(campo.fim)return;
+      if(estado.modo==='marcar')bandeiraCelula(campo,i);else abrirCelula(campo,i);
+      redesenhar();
+    },'cel'+(x.aberta?' aberta n'+x.n:''),!!campo.fim);
+    if(b.dataset)b.dataset.i=String(i);
+  });
+  if(campo.fim)mk('Continuar',()=>fim(o.aoFim(campo)),'ctl wide');
+}
+function jogarCampoMinado(o){
+  const campo=novoCampoMinado(7,7,o.minas||8);campo.detector=o.detector||0;
+  const estado={modo:'abrir'};
+  Q.push({t:o.t,x:o.x,ch:[],jogo:(mc,fim)=>{const redesenhar=()=>desenharCampo(mc,campo,estado,fim,o,redesenhar);redesenhar()}});
+  if(!open)next();
+  return campo;
+}
+// ===== minigame 2: primeiros socorros (a primeira alternativa de cada caso é a correta) =====
+const CASOS_SOCORRO=[
+  {t:'Um homem sangra muito pela perna e está consciente.',o:['Aplicar um torniquete acima do ferimento e anotar a hora','Dar água para ele se acalmar','Levantá-lo e correr com ele até o veículo']},
+  {t:'Uma menina respirou fumaça, tosse e não consegue falar direito.',o:['Tirá-la do ambiente com fumaça e mantê-la sentada e calma','Deitá-la de bruços e esperar passar','Dar um copo grande de leite']},
+  {t:'Um soldado desmaiou, não responde, mas respira normalmente.',o:['Colocá-lo na posição lateral de segurança e vigiar a respiração','Sacudi-lo com força até acordar','Dar tapas no rosto e água na boca']},
+  {t:'Uma mulher com suspeita de fratura na perna sente muita dor.',o:['Imobilizar a perna como está e transportar com cuidado','Puxar a perna para endireitar o osso','Pedir que ela ande até o abrigo']},
+  {t:'Uma criança queimou o braço numa panela de água quente.',o:['Resfriar com água limpa corrente e cobrir com um pano limpo','Passar pasta de dente na queimadura','Estourar as bolhas para aliviar']},
+  {t:'Um ferido não responde, não respira e está sem pulso.',o:['Começar compressões torácicas contínuas e pedir ajuda','Esperar o médico chegar para tocar nele','Dar um copo de água para reanimar']},
+  {t:'Depois de um estrondo, um senhor está pálido, com a pele fria e o pulso fraco.',o:['Deitá-lo, aquecê-lo com um cobertor e manter as pernas elevadas','Dar café quente e deixá-lo em pé','Deixá-lo sozinho para descansar']},
+  {t:'Um ferimento aberto no braço está cheio de sujeira e sangrando.',o:['Fazer pressão direta com gaze limpa e fechar com curativo','Lavar com álcool puro e deixar aberto ao ar','Cobrir com terra para estancar']}
+];
+function sortearSocorro(n=3,rng=random){
+  return embaralhar([...CASOS_SOCORRO],rng).slice(0,n).map(c=>({t:c.t,ops:embaralhar(c.o.map((t,i)=>({t,ok:i===0})),rng)}));
+}
+function jogarSocorro(o){
+  const casos=sortearSocorro(3);let pontos=0;
+  const passo=i=>{
+    const c=casos[i];
+    ask(`Guerra · ⚕️ Primeiros socorros (${i+1}/${casos.length})`,c.t+'\n\nO que você faz primeiro?',c.ops.map(op=>[op.t,()=>{
+      if(op.ok)pontos++;
+      if(i+1<casos.length){passo(i+1);return ''}
+      return o.aoFim(pontos,casos.length);
+    }]));
+  };
+  passo(0);return casos;
+}
+// ===== minigame 3: rota do comboio humanitário (descubra a estrada segura pelos sinais) =====
+const SINAIS_PERIGO=['crateras recentes na pista','fumaça escura ao longe','faixas de aviso de campo minado','drones zumbindo acima da estrada','silêncio total, sem nenhum morador à vista','um carro abandonado com a porta aberta no meio da pista','fios caídos e poças de óleo','cães latindo sem parar, longe das casas'];
+const SINAIS_SEGUROS=['pista batida e movimento normal de ônibus','posto sanitário funcionando, com fila de gente','observadores de colete azul no cruzamento','marcas de pneu de ambulância passando há pouco','varal com roupa e crianças brincando ao lado','padaria aberta e cheiro de pão'];
+function bifurcacao(rng=random){
+  const certa=Math.floor(rng()*3),perigos=embaralhar([...SINAIS_PERIGO],rng),seguros=embaralhar([...SINAIS_SEGUROS],rng);
+  const rotas=[0,1,2].map(i=>{
+    if(i===certa)return {sinais:[seguros.pop(),seguros.pop()],perigo:0};
+    return rng()<.5?{sinais:[perigos.pop(),seguros.pop()],perigo:1}:{sinais:[perigos.pop(),perigos.pop()],perigo:2};
+  });
+  rotas.forEach(r=>embaralhar(r.sinais,rng));
+  return {rotas,certa};
+}
+function jogarRota(o){
+  let acertos=0;const forks=[bifurcacao(),bifurcacao(),bifurcacao()];
+  const passo=i=>{
+    const b=forks[i],L='ABC';
+    ask(`Guerra · 🚚 Rota do comboio (${i+1}/3)`,`O comboio chegou a uma bifurcação. Os batedores descreveram as três estradas:\n\n${b.rotas.map((r,k)=>`${L[k]}) ${r.sinais.join(' e ')}`).join('\n')}\n\nQual caminho levar?`,b.rotas.map((r,k)=>['Seguir pela rota '+L[k],()=>{
+      if(k===b.certa)acertos++;
+      if(i+1<3){passo(i+1);return ''}
+      return o.aoFim(acertos);
+    }]));
+  };
+  passo(0);return forks;
+}
+
+// ===== guerras: convocação, função, anos de campanha, voltar para casa e deserção =====
+const TEATROS={
+  leste:{n:'Frente leste da Europa',s:'Leste europeu',ico:'🧊',risco:1.35,d:'A guerra entre Rússia e Ucrânia segue em trincheiras congeladas, com drones sobre as estradas, campos minados e cidades inteiras sendo evacuadas.'},
+  oriente:{n:'Oriente Médio',s:'Oriente Médio',ico:'🏜️',risco:1.25,d:'A guerra na região do Irã e do Oriente Médio mistura mísseis, cidades bombardeadas, calor extremo e milhões de deslocados em busca de abrigo.'},
+  sudao:{n:'Sudão',s:'Sudão',ico:'🌍',risco:1.05,d:'No Sudão, a guerra civil espalhou a fome e o deslocamento em massa. O contingente brasileiro escolta comboios de comida e protege campos de refugiados.'},
+  haiti:{n:'Haiti',s:'Haiti',ico:'🌴',risco:.9,d:'Gangues armadas dominam bairros inteiros de Porto Príncipe. A missão internacional de estabilização tenta abrir corredores para água, remédio e escola.'}
+};
+const FUNCOES_GUERRA={
+  linha:{n:'Infantaria na linha de frente',ico:'🪖',risco:1.5,d:'Patrulhas, defesa de posições e escolta. Mais mérito e mais risco.'},
+  eng:{n:'Engenharia e desminagem',ico:'⛏️',risco:1.1,d:'Limpa minas e munição não detonada. Leva o detector de metais para o Campo Minado.'},
+  saude:{n:'Saúde de campanha',ico:'⚕️',risco:.7,d:'Socorre soldados e civis num hospital de lona. O peso emocional é enorme.'},
+  log:{n:'Logística e comboios humanitários',ico:'🚚',risco:.95,d:'Leva comida, remédio e evacua famílias por estradas perigosas.'}
+};
+function novaGuerra(){return {ativa:false,teatro:null,funcao:null,inicio:0,anos:0,posAnos:0,moral:65,honra:70,civis:0,criancas:0,minas:0,feridos:0,companheiro:null,convocacoes:0,recusas:0,ultima:0,deserto:false,veterano:false,campanhas:[],historico:[],eventos:{},arcos:{},flags:{}}}
+const emGuerra=()=>!!P.guerra?.ativa;
+const gS=(k,d)=>{const g=P.guerra;g[k]=cl(g[k]+d);return d};
+function registrarGuerra(tipo,detalhe=''){const h=P.guerra.historico;h.push({ano:year(),tipo,detalhe});if(h.length>40)h.shift()}
+const gtx=s=>String(s).replace(/\{c\}/g,P.guerra?.companheiro?.n?.split(' ')[0]||'seu companheiro').replace(/\{t\}/g,TEATROS[P.guerra?.teatro]?.s||'o front');
+function avisoGuerra(){mostrarResultado('Você está em campanha: a guerra ocupa todo o seu tempo. Pelo Militar dá para escrever para casa, descansar, cuidar da cabeça ou pedir para voltar.',B);return true}
+const permitidoNaGuerra=k=>/^(guerra:|carr:)/.test(k)||['agenda','dia','rel-voltar','checkup','sus','part','des'].includes(k);
+function elegivelGuerra(){
+  const f=P.farda;
+  return !!(f?.corp&&['eb','mb','fab'].includes(f.corp)&&!emGuerra()&&!estaPreso()&&P.age>=18&&P.age<=55&&P.s.sau>=40&&f.posto>=1&&!f.flags.expulso);
+}
+function chanceConvocacao(){
+  const f=P.farda,g=P.guerra;
+  if(!elegivelGuerra()||year()-g.ultima<4||f.merito<60||f.anos<2)return 0;
+  return Math.min(.35,.05+(f.merito-60)/180+(f.cursos.length?.04:0)+((RISCO_UNIDADE[f.unidade]||1)>=1.3?.04:0)+((P.condicionamento??50)>=70?.02:0));
+}
+function convocar(teatro=pick(Object.keys(TEATROS)),voluntario=false){
+  if(!elegivelGuerra())return false;
+  const g=P.guerra,t=TEATROS[teatro];g.ultima=year();g.convocacoes++;
+  const x=voluntario
+    ?`Você pediu para ir. O comando analisou a sua ficha e abriu uma vaga no contingente brasileiro. ${t.d} Não há prazo para acabar, e voltar para casa é uma decisão que só pesa para quem está lá.`
+    :`O Estado-Maior destacou o seu nome pelo desempenho na ${corpAtual().s}. ${t.d} O contingente brasileiro parte em poucas semanas, sob mandato multilateral. A campanha não tem data para acabar, e você só volta para casa quando decidir pedir.`;
+  const ops=[['Me apresentar e partir',()=>{escolherFuncao(teatro);return ''}]];
+  if(voluntario)ops.push(['Desistir',()=>'Você preferiu esperar uma outra oportunidade.']);
+  else ops.push(
+    ['Pedir adiamento por motivo de família ou saúde',()=>{
+      if(chance(pessoasProximas().length?.6:.35)){g.ultima=year()-2;return ['O adiamento foi concedido. Por enquanto, o seu lugar no embarque vai para outra pessoa.',G]}
+      escolherFuncao(teatro);return ['O pedido foi negado. Convocação é convocação.',B];
+    }],
+    ['Alegar escusa de consciência',()=>{g.recusas++;sairFarda('Escusa de consciência');S('fel',-3);return ['Você alegou escusa de consciência, direito previsto na Constituição, e foi liberad'+o_a()+' do serviço armado mediante serviço alternativo. Deixou a carreira, mas a sua consciência ficou em paz.',G]}],
+    ['Recusar a convocação',()=>{g.recusas++;return expulsarFarda('Recusa de convocação',true)}]
+  );
+  ask('Guerra · 🪖 Convocação',x,ops);
+  return true;
+}
+function escolherFuncao(teatro){
+  ask('Guerra · Sua função na campanha','Cada função tem os seus riscos, os seus dilemas e as suas ações no front.',Object.entries(FUNCOES_GUERRA).map(([k,fn])=>[`${fn.ico} ${fn.n}: ${fn.d}`,()=>iniciarGuerra(teatro,k)]));
+}
+function iniciarGuerra(teatro,funcao){
+  if(!naFarda()||emGuerra())return '';
+  const g=P.guerra,t=TEATROS[teatro],fn=FUNCOES_GUERRA[funcao],gc=pick(['M','F']);
+  Object.assign(g,{ativa:true,teatro,funcao,inicio:year(),anos:0,moral:65,honra:70,civis:0,criancas:0,minas:0,feridos:0,arcos:{},eventos:{},flags:{},deserto:false,
+    companheiro:{n:randName(gc,P.reg),g:gc,vivo:true,ferido:false}});
+  registrarFarda('Guerra','Partida para '+t.s);registrarGuerra('Partida',`${t.n} · ${fn.n}`);
+  ask('Guerra · 🛫 O embarque',`Hangar, caixas numeradas e o cheiro de óleo. Você parte para ${t.n} como ${fn.n.toLowerCase()}. No pelotão, ${g.companheiro.n} vai ser o seu companheiro de turno. Como você se despede de quem fica?`,[
+    ['Me despedir com calma, olhando cada um nos olhos',()=>{pessoasProximas().forEach(n=>efeitoRel(n,'Despedida antes da guerra',8,6,0));gS('moral',4);return ['Foram abraços longos, sem pressa. Quem fica guardou o seu cheiro na camisa.',G]}],
+    ['Partir sem alarde, só com uma carta deixada na mesa',()=>{pessoasProximas().forEach(n=>efeitoRel(n,'Partida sem despedida',-5,-4,0));gS('moral',-2);return ['A carta foi lida em silêncio. Dói menos para você, e mais para quem ficou.',B]}],
+    ['Prometer que volta antes do fim do ano',()=>{pessoasProximas().forEach(n=>efeitoRel(n,'Promessa de voltar',4,0,0));gS('moral',2);traumaS(2);return 'Você prometeu o que não sabe se vai poder cumprir. A promessa vai embarcar com você.'}]
+  ]);
+  return ['Convocação cumprida: você embarcou para a guerra.',G];
+}
+function feridoGuerra(causa,grave=1){
+  const g=P.guerra,t=TEATROS[g.teatro],f=P.farda;
+  const dano=Math.round(rnd(10,28)*grave*(t?t.risco:1)*(1.15-(P.condicionamento??50)/250));
+  S('sau',-dano);S('fel',-4);traumaS(8);g.feridos++;if(f)f.ferimentos++;
+  registrarGuerra('Ferimento',causa);
+  if(P.s.sau<=0){die('ferimentos de guerra, '+causa);return ''}
+  return [`Você foi atingid${o_a()} ${causa}. Evacuação, cirurgia de campanha e uma semana de cama num hospital de lona. Perdeu ${dano} de saúde, e a cicatriz vai contar essa história.`,B];
+}
+function anoGuerra(){
+  const g=P.guerra;if(!g||!P.vivo)return;
+  anoTrauma();
+  if(g.ativa){anoCampanha();return}
+  if(g.veterano)anoPosGuerra();
+  if(!g.ativa){const pc=chanceConvocacao();if(pc>0&&chance(pc))convocar()}
+}
+function anoCampanha(){
+  const g=P.guerra,f=P.farda,t=TEATROS[g.teatro],fn=FUNCOES_GUERRA[g.funcao];
+  if(!naFarda()||estaPreso()){encerrarGuerra('Dispensa do serviço');return}
+  g.anos++;
+  M(Math.round(salarioFarda()*3),'Adicional de campanha');
+  S('sau',-rnd(1,4));S('fel',-rnd(1,3));
+  traumaS(rnd(3,7)-(g.moral>=70?2:0));gS('moral',-rnd(1,4)+(g.honra>=75?1:0));
+  fS('merito',Math.round(6*(fn.risco>=1.4?1.3:1)));
+  for(const n of pessoasProximas())n.rel=cl(n.rel-(n===P.par?7:4));
+  if(P.par&&P.par.rel<20&&chance(.3))log(separarPar(P.par,'distância da guerra'),B);
+  if(g.moral<=15&&chance(.4)){gS('honra',-2);log('A moral da tropa está no chão: você já pensa em desistir de tudo.',B)}
+  if(chance(.045*t.risco*fn.risco*(1.2-(P.condicionamento??50)/150))){
+    const r=feridoGuerra(pick(['num bombardeio','durante um ataque de drones','por estilhaços de uma explosão','numa emboscada']));
+    if(!r)return;log(r[0],B);
+  }
+  const c=g.companheiro;
+  if(c?.vivo&&chance(.06*t.risco)){
+    c.vivo=false;gS('moral',-10);traumaS(8);
+    log(`${c.n}, o seu companheiro de turno, morreu em ação. Você carregou o capacete dele até o fim da campanha.`,B);
+  }
+  if(g.anos===2){const m=medalha('medalha de campanha — '+t.s);if(m)log(m.trim(),G)}
+  if(!exigenciaPromocao()&&chance(.5))promover();
+  if(P.age>=60){log('Pela idade, o comando dispensou você do serviço no front.');encerrarGuerra('Dispensa por idade');return}
+  if(P.s.sau<=0){die('ferimentos de guerra, depois de anos de desgaste');return}
+  eventoGuerra();
+}
+// ===== o fim da campanha: voltar para casa =====
+function encerrarGuerra(motivo){
+  const g=P.guerra;if(!g.ativa)return '';
+  const t=TEATROS[g.teatro],anos=g.anos;
+  g.campanhas.push({teatro:g.teatro,funcao:g.funcao,inicio:g.inicio,fim:year(),anos,civis:g.civis,criancas:g.criancas,feridos:g.feridos,minas:g.minas});
+  registrarGuerra('Volta para casa',`${motivo} · ${anos} ano(s) em ${t.s}`);if(naFarda())registrarFarda('Fim da campanha',t.s);
+  g.ativa=false;g.veterano=true;g.ultima=year();g.posAnos=0;
+  S('fel',rnd(6,12));
+  if(naFarda()){fS('merito',Math.min(25,anos*4+Math.round(g.civis/12)));M(Math.round(salarioFarda()*rnd(4,8)),'Indenização de campanha')}
+  if(g.civis>=60){const m=medalha('medalha de proteção a civis');if(m)log(m.trim(),G)}
+  for(const n of pessoasProximas())efeitoRel(n,'Volta da guerra',10,5,0);
+  if(g.flags.adotarPendente&&!g.flags.adotado)adotarCriancaGuerra();
+  return `Você voltou para casa depois de ${anos} ano(s) em ${t.s}. O aeroporto, a família esperando e o silêncio estranho de uma cidade que não foi bombardeada. A guerra não acabou para você: ela agora mora na cabeça.`;
+}
+function pedirVolta(){
+  ask('Guerra · 🏠 Voltar para casa','O comando aceita o pedido de quem já cumpriu a sua parte. Você tem certeza de que quer deixar o front agora?',[
+    ['Voltar para casa',()=>{if(!emGuerra())return '';return [encerrarGuerra('Pedido de dispensa'),G]}],
+    ['Ficar mais um tempo',()=>{gS('moral',2);return 'Você decidiu aguentar mais um pouco. A tropa precisa de você.'}]
+  ]);
+  return '';
+}
+function desertar(){
+  ask('Guerra · 🚪 Desertar?','Deserção em tempo de guerra é crime militar gravíssimo: se você for pego, o tribunal militar não perdoa. Mesmo se escapar, vai viver com o nome sujo e a pena pendente. Quer mesmo ir embora sem ordem?',[
+    ['Fugir de madrugada',()=>{
+      if(!emGuerra())return '';
+      const g=P.guerra,t=TEATROS[g.teatro];
+      g.campanhas.push({teatro:g.teatro,funcao:g.funcao,inicio:g.inicio,fim:year(),anos:g.anos,civis:g.civis,criancas:g.criancas,feridos:g.feridos,minas:g.minas,deserto:true});
+      g.ativa=false;g.veterano=true;g.deserto=true;g.ultima=year();g.posAnos=0;
+      registrarGuerra('Deserção',t.s);gS('honra',-25);S('fel',-6);traumaS(6);
+      if(chance(.35+(P.condicionamento??50)/300)){
+        sairFarda('Deserção em campanha');P.farda.flags.expulso=true;
+        P.prisao.restantes=Math.max(P.prisao.restantes,rnd(6,12));P.prisao.foragido=true;P.prisao.fugas++;memoriaPenal('Deserção','Fuga do front em '+t.s);
+        return ['Você atravessou a fronteira a pé, de noite, e conseguiu voltar ao Brasil. Em casa, a vida seguiu, mas você é considerad'+o_a()+' desertor(a): a pena está pendente e o medo de ser recapturado nunca passa.',B];
+      }
+      sairFarda('Deserção em campanha');P.farda.flags.expulso=true;
+      recolherPrisao(rnd(4,10),'Deserção em tempo de guerra');
+      return ['Você foi pego pela polícia do exército antes de sair do país. Tribunal militar, farda arrancada e uma condenação por deserção.',B];
+    }],
+    ['Voltar atrás e ficar',()=>{gS('moral',1);return 'Você respirou fundo e ficou. Uma noite ruim não precisa decidir uma vida.'}]
+  ]);
+  return '';
+}
+function adotarCriancaGuerra(){
+  const g=P.guerra;g.flags.adotado=true;
+  const sx=pick(['M','F']),sob=P.nome.split(' ').pop();
+  const f=npcFamilia(sx,rnd(4,9),sx==='F'?'Filha':'Filho',pick(NM[sx])+' '+sob);
+  f.adotado=true;f.origem=TEATROS[g.teatro]?.s||'Exterior';P.fil.push(f);
+  S('fel',14);log(`${f.n}, a criança que você conheceu na guerra, chegou ao Brasil como seu filho${sx==='F'?'a':''} adotiv${sx==='F'?'a':'o'}.`,G);
+  marcoVida(`A criança da guerra é ${sx==='F'?'sua filha':'seu filho'}`,`Depois de meses de papelada, ${f.n} desembarcou no aeroporto com uma mochila pequena. Uma nova fase começou, com tudo o que isso carrega.`,[['Abraçar com todas as forças',()=>{efeitoRel(f,'Chegada ao Brasil',10,10,6);return ['Você chorou pela primeira vez desde que voltou da guerra.',G]}]]);
+}
+// ===== resultados dos minigames =====
+function resultadoMinas(campo){
+  const g=P.guerra;if(!g)return '';
+  if(campo.fim==='limpo'){
+    g.minas+=campo.minas;fS('merito',9);gS('honra',3);gS('moral',5);traumaS(-2);
+    const m=g.minas>=24?medalha('medalha de desminagem humanitária'):'';
+    return [`Terreno limpo: ${campo.minas} minas neutralizadas, uma a uma, de joelhos na terra. O vilarejo ao lado vai poder plantar de novo.${m}`,G];
+  }
+  if(campo.fim==='explodiu')return feridoGuerra('numa mina durante a desminagem',1.7);
+  gS('moral',-3);gS('honra',-1);
+  return 'Você recuou do campo e deixou a limpeza para outra equipe. A área continua minada e isolada com fitas.';
+}
+function resultadoSocorro(p,total){
+  const g=P.guerra;if(!g)return '';
+  if(p===total){g.civis+=rnd(2,5);fS('merito',8);gS('honra',4);gS('moral',4);return ['Três pacientes estabilizados e transferidos com vida. A enfermeira-chefe anotou o seu nome para o próximo turno.',G]}
+  if(p===total-1){g.civis+=rnd(1,2);fS('merito',3);traumaS(4);gS('moral',-1);return ['Você ajudou a maioria, mas um dos casos ficou com sequelas por causa de um erro na ordem do socorro. Foi o que dava para fazer com o que se sabia naquela hora.',B]}
+  traumaS(10);gS('moral',-6);
+  return ['Os erros custaram caro, e nem todos os pacientes aguentaram. Você vai rever esses rostos por muito tempo. Estudar protocolo antes teria feito diferença.',B];
+}
+function resultadoRota(a){
+  const g=P.guerra;if(!g)return '';
+  if(a===3){const n=rnd(60,160);g.civis+=n;g.criancas+=Math.round(n*.35);fS('merito',9);gS('honra',5);gS('moral',5);return [`O comboio chegou intacto ao abrigo, com ${n} civis a salvo, entre eles dezenas de crianças. Você leu os sinais da estrada melhor que o mapa.`,G]}
+  if(a===2){const n=rnd(30,80);g.civis+=n;g.criancas+=Math.round(n*.3);fS('merito',5);gS('honra',3);traumaS(3);return [`O comboio passou com um susto. ${n} pessoas chegaram ao abrigo, e uma das rotas escolhidas poderia ter dado muito errado.`,G]}
+  const n=rnd(5,25);g.civis+=n;traumaS(8);gS('moral',-4);
+  const r=feridoGuerra('numa emboscada, quando o comboio entrou numa rota perigosa');
+  return r?[`A rota errada levou o comboio para uma emboscada. Só ${n} pessoas conseguiram chegar ao abrigo. ${r[0]}`,B]:'';
+}
+
+// ===== tela e ações da guerra =====
+const uiBtn=(k,tit,sub,motivo)=>`<button class="act" data-k="${esc(k)}" ${motivo||!P.vivo?'disabled':''}>${esc(tit)}<small>${esc(motivo||sub)}</small></button>`;
+const uiBarra=(n,v,cor,ico)=>`<div class="pol-meter"><span>${ico} ${n}</span><b>${v}%</b><i><em style="width:${v}%;background:${cor}"></em></i></div>`;
+const uiFatos=l=>`<div class="facts">${l.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
+const ACOES_GUERRA=[
+  {k:'minas',grp:'Sobrevivência',n:'⛏️ Missão de desminagem',d:'Minigame Campo Minado · mérito +',fx:()=>{
+    const g=P.guerra;
+    jogarCampoMinado({t:'Guerra · ⛏️ Desminagem',x:`Um terreno minado perto de ${pick(['uma escola','um poço de água','a estrada de acesso ao abrigo','um campo de plantio','um mercado de bairro'])}. A equipe isolou o perímetro. Os números mostram quantas minas há ao redor de cada quadrado. Use a bandeira para marcar as que você suspeita. O primeiro passo é sempre seguro.`,minas:7+Math.min(4,g.anos),detector:g.funcao==='eng'?2:0,aoFim:resultadoMinas});
+    return '';
+  }},
+  {k:'socorro',grp:'Sobrevivência',n:'⚕️ Atender feridos no posto de socorro',d:'Minigame de primeiros socorros',fx:()=>{jogarSocorro({aoFim:resultadoSocorro});return ''}},
+  {k:'comboio',grp:'Sobrevivência',n:'🚚 Escoltar um comboio de civis',d:'Minigame: leia os sinais e escolha a rota segura',fx:()=>{jogarRota({aoFim:resultadoRota});return ''}},
+  {k:'patrulha',grp:'No front',n:'🪖 Patrulhar o setor',d:'Mérito ++ · risco de ferimento',fx:()=>{
+    const g=P.guerra,t=TEATROS[g.teatro],fn=FUNCOES_GUERRA[g.funcao];
+    fS('merito',rnd(4,8));traumaS(rnd(1,4));
+    if(chance(.07*t.risco*fn.risco))return feridoGuerra('durante uma patrulha');
+    return [pick(['Seis horas de patrulha por uma estrada vazia. Ninguém atirou, e esse foi o melhor resultado possível.','Você achou uma posição abandonada com mantimentos e avisou os civis da região.','Uma patrulha noturna sem lua, de óculos de visão noturna. O silêncio era pior do que o barulho.']),G];
+  }},
+  {k:'protecao',grp:'Proteger civis',n:'🛡️ Resgatar famílias presas na zona de combate',d:'Honra ++ · risco de ferimento',fx:()=>{
+    const g=P.guerra,t=TEATROS[g.teatro];g.flags.protetor=true;
+    const c=Math.round(rnd(6,18)*(g.funcao==='linha'||g.funcao==='log'?1.5:1));
+    g.civis+=c;g.criancas+=Math.round(c*.3);gS('honra',4);gS('moral',2);traumaS(2);fS('merito',3);
+    if(chance(.06*t.risco)){const r=feridoGuerra('num resgate sob fogo');if(!r)return '';return [`Você levou ${c} pessoas a salvo, mas pagou o preço. ${r[0]}`,B]}
+    return [`Casa por casa, você tirou ${c} civis de uma zona de tiro, com idosos nas costas e crianças pela mão. Era o seu caminho: proteger quem não tem arma.`,G];
+  }},
+  {k:'criancas',grp:'Proteger civis',n:'🎒 Montar uma escola de lona no abrigo',d:'Honra +, moral +, trauma −',fx:()=>{const g=P.guerra;gS('honra',2);gS('moral',5);S('fel',3);traumaS(-3);g.criancas+=rnd(0,3);return ['Com lonas, caixotes e giz, você montou uma sala de aula no abrigo. Pela primeira vez em meses, ouviram risadas de criança na tenda.',G]}},
+  {k:'carta',grp:'Cuidar de si',n:'✉️ Escrever ou ligar para casa',d:'Reforça um vínculo · moral +, trauma −',fx:()=>{
+    const alvos=[...pessoasProximas(),...(P.amigos||[]).filter(a=>a.vivo!==false).slice(0,3)];
+    if(!alvos.length){gS('moral',2);return 'Você escreveu uma carta para ninguém e a guardou na mochila. Ajudou mesmo assim.'}
+    ask('Guerra · Para quem você escreve?','A conexão está ruim, mas dá para mandar uma mensagem de voz e uma carta no malote.',alvos.slice(0,8).map(n=>[n.n,()=>{efeitoRel(n,'Carta da guerra',6,5,3);gS('moral',5);traumaS(-3);return [`Você contou o que dava para contar a ${n.n}. A resposta veio em letra miúda, cheia de saudade.`,G]}]));
+    return '';
+  }},
+  {k:'psico',grp:'Cuidar de si',n:'🧠 Procurar o psicólogo da missão',d:'Trauma −− · moral +',fx:()=>{traumaS(-rnd(8,14));gS('moral',4);S('fel',2);return ['Você falou por uma hora sem olhar para o relógio. O psicólogo ensinou a respirar quando a lembrança vem. Pedir ajuda também é coragem.',G]}},
+  {k:'descanso',grp:'Cuidar de si',n:'😴 Descansar no alojamento',d:'Saúde +, moral +',fx:()=>{S('sau',rnd(3,6));gS('moral',3);return 'Você dormiu doze horas seguidas, com tampões nos ouvidos e a farda ainda no corpo. Valeu cada minuto.'}},
+  {k:'licenca',grp:'Cuidar de si',n:'✈️ Pedir licença de campanha',d:'Visitar quem ficou e voltar ao front',fx:()=>{
+    pessoasProximas().forEach(n=>efeitoRel(n,'Licença da guerra',8,6,4));
+    S('fel',8);traumaS(-3);gS('moral',6);
+    if(chance(.25)){traumaS(5);return ['Foram duas semanas em casa. O mercado cheio, a música alta e o barulho de panela fizeram você se jogar no chão duas vezes. Voltar ao front foi mais fácil do que ficar.',B]}
+    return ['Duas semanas em casa: comida da mãe, colo e cama. Quando você voltou ao front, trouxe a fotografia de todo mundo na carteira.',G];
+  }},
+  {k:'voltar',grp:'Saída',free:1,n:'🏠 Pedir para voltar para casa',d:'Encerra a campanha · você volta com as marcas',fx:pedirVolta},
+  {k:'desertar',grp:'Saída',free:1,n:'🚪 Desertar',d:'Gravíssimo: tribunal militar e pena pendente',fx:desertar}
+];
+function renderGuerra(){
+  const g=P.guerra,t=TEATROS[g.teatro],fn=FUNCOES_GUERRA[g.funcao],c=g.companheiro;
+  let h=`<div class="pol-hero" style="--pc:#7f1d1d"><div class="pol-ico">${t.ico}</div><div><b>${esc(t.n)}</b><small>${esc(fn.n)} · ano ${g.anos+1} da campanha</small></div></div>`;
+  h+=`<div class="pol-meters">${uiBarra('Moral da tropa',g.moral,'linear-gradient(90deg,#f59e0b,#ea580c)','🔥')}${uiBarra('Honra e consciência',g.honra,'linear-gradient(90deg,#22c55e,#15803d)','⚖️')}${uiBarra('Trauma',P.trauma||0,'linear-gradient(90deg,#a855f7,#6d28d9)','🧠')}${uiBarra('Saúde',P.s.sau,'linear-gradient(90deg,#f87171,#b91c1c)','❤️')}</div>`;
+  h+=`<p class="relmuted">A sua vida agora é a guerra. As atividades comuns ficam de lado até você decidir voltar para casa. Os minigames de sobrevivência (desminagem, primeiros socorros e rota do comboio) e as escolhas de cada ano contam como missões.</p>`;
+  h+=uiFatos([['Teatro de operações',t.n],['Função',fn.n],['Companheiro de turno',c?`${c.n}${c.vivo?(c.ferido?' · ferido':''):' · morto em ação'}`:'—'],['Civis levados a salvo',String(g.civis)],['Crianças entre eles',String(g.criancas)],['Minas neutralizadas',String(g.minas)],['Ferimentos',String(g.feridos)],['Adicional de campanha',R$(salarioFarda()*3)+' por ano']]);
+  let grp='';
+  for(const a of ACOES_GUERRA){
+    if(a.ok&&!a.ok())continue;
+    if(a.grp!==grp){grp=a.grp;h+=`<h5>${grp}</h5>`}
+    h+=uiBtn('guerra:'+a.k,a.n,a.d+(a.free?'':' · 1 ponto'),a.free?'':bloqueioTempo('guerra:'+a.k));
+  }
+  if(g.historico.length)h+='<h5>📜 Diário de campanha</h5>'+uiFatos(g.historico.slice(-8).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
+  return h;
+}
+function fichaGuerra(){
+  const g=P.guerra;if(!g?.campanhas?.length)return '';
+  const tot=g.campanhas.reduce((a,c)=>({anos:a.anos+c.anos,civis:a.civis+c.civis}),{anos:0,civis:0});
+  return '<h5>🪖 Veterano de guerra</h5>'+uiFatos([['Campanhas',g.campanhas.map(c=>TEATROS[c.teatro].s+(c.deserto?' (deserção)':'')).join(', ')],['Anos em combate',String(tot.anos)],['Civis levados a salvo',String(tot.civis)],['Trauma',(P.trauma||0)+'%']]);
+}
+function executarGuerra(k){
+  const acao=k.split(':')[1];
+  if(!P.vivo||estaPreso()||!emGuerra())return false;
+  const a=ACOES_GUERRA.find(x=>x.k===acao);if(!a||(a.ok&&!a.ok()))return false;
+  if(a.free){const r=a.fx();if(r){const[t,c]=Array.isArray(r)?r:[r,G];log(t,c);mostrarResultado(t,c)}render();save();return true}
+  if(bloqueioTempo('guerra:'+acao))return false;
+  act('guerra:'+acao,a.fx);return true;
+}
+ACOES_FARDA.push({k:'guerravol',grp:'Missões',n:'Apresentar-me como voluntári'+'@ para a guerra',d:'Pedir uma vaga no contingente brasileiro no exterior',ok:()=>elegivelGuerra()&&year()-P.guerra.ultima>=2&&P.farda.merito>=55,fx:()=>{
+  P.guerra.ultima=year();
+  if(chance(.45+P.farda.merito/250)){convocar(pick(Object.keys(TEATROS)),true);return ''}
+  return ['O comando analisou o seu pedido e escolheu outros nomes desta vez. Tente de novo mais tarde.',B];
+}});
+// ===== eventos da guerra (reaproveitam o formato compacto e o sistema de mérito, disciplina e integridade da carreira militar) =====
+const EF_GUERRA={...EF_FARDA,moral:v=>gS('moral',v),honra:v=>gS('honra',v),trauma:v=>traumaS(v),civis:v=>{P.guerra.civis+=v},crian:v=>{P.guerra.criancas+=v},
+  comp:v=>{const c=P.guerra.companheiro;if(!c)return;if(v==='morre'){if(c.vivo){c.vivo=false;gS('moral',-10);traumaS(8)}}else if(v==='ferido')c.ferido=true;else if(v==='salvo')c.ferido=false},
+  arco:v=>{const [k,val]=String(v).split(':');P.guerra.arcos[k]=val},
+  adotar:()=>{P.guerra.flags.adotarPendente=true},
+  fim:v=>{encerrarGuerra(v==='cessar'?'Cessar-fogo':'Pedido de dispensa')}};
+const A_=(k,v)=>()=>P.guerra.arcos[k]===v;
+const T_=(...ts)=>()=>ts.includes(P.guerra.teatro);
+const evG=(id,t,x,ops,ok=()=>true,extra={})=>({id:'g'+id,t,x,ok:()=>emGuerra()&&ok(),ch:compilarOpcoes(ops,EF_GUERRA,t,{tiro:feridoGuerra}),...extra});
+const EVENTOS_GUERRA=[
+  evG('abrigo','🏫 A escola-abrigo','Depois de uma noite de bombardeio, uma professora pede ajuda: quarenta crianças estão no porão de uma escola, e o corredor de saída está bloqueado por escombros.',[
+    ['Organizar a retirada das crianças agora',{civis:[20,40],crian:[15,30],honra:6,moral:4,trauma:3,arco:'abrigo:salvou'},'Vocês fizeram uma fila de mãos dadas e saíram pelo corredor lateral, uma criança de cada vez. Ninguém ficou para trás. A professora chorou ao ver a luz do dia.',.7,{civis:[8,16],crian:[5,12],trauma:8,moral:-3,tiro:'no corredor da escola',arco:'abrigo:salvou'},'A retirada foi mais lenta e perigosa do que o previsto. A maioria saiu, mas parte do teto cedeu quando o último grupo passava.'],
+    ['Pedir autorização ao comando e esperar',{honra:-6,moral:-4,trauma:4,civis:[4,10],arco:'abrigo:esperou'},'A autorização demorou quatro horas. Quando saiu, outra unidade já tinha chegado. Você não esquece o olhar da professora.'],
+    ['Ficar com as crianças e dividir a sua ração até a escolta chegar',{honra:5,moral:2,sau:-2,civis:[10,20],crian:[10,20],arco:'abrigo:ficou'},'Você ficou até o amanhecer, dividindo bolacha e contando histórias para que ninguém prestasse atenção ao barulho lá fora.']
+  ],()=>!P.guerra.arcos.abrigo),
+  evG('abrigoa','✉️ O desenho das crianças','Uma voluntária da ONG que cuida das crianças da escola-abrigo trouxe um pacote: desenhos de um soldado de capacete e uma casa colorida. Num deles, em letra torta, está escrito "obrigada, tio".',[
+    ['Guardar o desenho dentro da farda, perto do coração',{moral:8,trauma:-4,honra:2,arco:'abrigo:fim'},'O desenho vai com você para onde for. Quando a lembrança aperta, é nele que você pensa.'],
+    ['Mandar uma foto das crianças para a sua família',{moral:5,fel:3,arco:'abrigo:fim'},'A sua família chorou ao ver as crianças. Agora todo mundo sabe por que você está aí.']
+  ],A_('abrigo','salvou'),{cont:true}),
+  evG('abrigob','🕯️ A professora volta','A professora da escola-abrigo reencontra você no posto. Ela não grita. Só pergunta, em voz baixa, por que a ajuda demorou tanto naquela noite.',[
+    ['Pedir perdão e se oferecer para reconstruir a escola',{honra:6,moral:2,trauma:-3,civis:[3,8],arco:'abrigo:fim'},'Você passou duas semanas carregando tijolo. A escola reabriu pequena, mas reabriu. A professora apertou a sua mão sem dizer nada.'],
+    ['Dizer que estava cumprindo ordens',{honra:-3,moral:-4,trauma:3,arco:'abrigo:fim'},'Ela assentiu. A resposta era verdadeira, e não adiantou nada.']
+  ],A_('abrigo','esperou'),{cont:true}),
+  evG('ordem','📻 A ordem do comandante','O comandante manda a sua unidade deixar uma vila ao amanhecer, sem escolta, para reforçar outra posição. Mais de cem pessoas, entre idosos e crianças, continuam lá e não têm como sair sozinhas.',[
+    ['Cumprir a ordem e partir',{honra:-12,moral:-6,trauma:6,merito:2,arco:'ordem:cumpriu'},'Você cumpriu a ordem. No caminho, ninguém falou. A imagem dos moradores na estrada ficou colada na janela do caminhão.'],
+    ['Desobedecer e organizar a saída dos moradores',{honra:10,disc:-18,civis:[40,90],crian:[10,25],moral:4,arco:'ordem:desobedeceu'},'Você ficou, arrumou três caminhões e levou a vila inteira até o ponto de ônibus de outra cidade. O comandante vai pedir explicações.'],
+    ['Pedir por escrito que o comandante reconsidere',{disc:2,honra:2,civis:[0,40],arco:'ordem:consultou'},'O comandante cedeu parte das viaturas. Algumas famílias saíram e outras ficaram. Você fez o que o regulamento permitia.',.5,{disc:-3,honra:-3,moral:-3,arco:'ordem:consultou'},'O pedido foi negado com uma palavra: "cumpra". A hierarquia não mudou.']
+  ],()=>!P.guerra.arcos.ordem),
+  evG('conselho','⚖️ Conselho de disciplina','Um coronel da corregedoria abriu um conselho por causa da ordem que você desobedeceu. Moradores da vila mandaram uma carta assinada por oitenta pessoas em sua defesa.',[
+    ['Assumir a responsabilidade e entregar a carta dos moradores',{integ:6,honra:5,merito:4,arco:'ordem:fim',med:'medalha de proteção a civis'},'O conselho reconheceu que a sua decisão salvou vidas. A pena foi só uma advertência, e a medalha veio junto.',.65,{disc:-12,merito:-6,honra:3,arco:'ordem:fim'},'Mesmo com a carta, o conselho puniu a quebra de hierarquia: detenção de dez dias e uma anotação na ficha. Os moradores mandaram flores.'],
+    ['Dizer que agiu por conta própria e que ninguém mais sabia',{integ:3,disc:-8,honra:2,arco:'ordem:fim'},'Você poupou os colegas e levou a punição sozinh@: uma repreensão formal.']
+  ],A_('ordem','desobedeceu'),{cont:true}),
+  evG('ordemb','📰 A vila vazia','Meses depois, uma reportagem mostra a vila de onde a sua unidade saiu: casas fechadas, escola sem telhado e nenhum morador à vista.',[
+    ['Procurar os sobreviventes no campo de refugiados e ajudar',{honra:8,trauma:-3,civis:[5,15],arco:'ordem:fim'},'Você achou onze famílias num campo e conseguiu cestas e colchões para todas. Nenhuma delas cobrou nada de você, e isso pesou mais.'],
+    ['Desligar a TV e seguir em frente',{trauma:5,moral:-3,arco:'ordem:fim'},'Você guardou a imagem em algum lugar fundo. Ela volta nas noites sem sono.']
+  ],A_('ordem','cumpriu'),{cont:true}),
+  evG('menino','🧒 O menino do prédio vazio','Num prédio vazio, você encontra um menino de uns seis anos, sozinho. Ele não fala. Tem um cartão de identificação amassado no bolso e um cachorro de pano.',[
+    ['Levar ao posto da Cruz Vermelha e acompanhar a busca pela família',{honra:5,crian:1,civis:1,moral:3,arco:'menino:cruzvermelha'},'A Cruz Vermelha registrou o menino e abriu a busca pela família. Ele só soltou a sua mão na porta da tenda.'],
+    ['Dividir o seu abrigo e cuidar dele enquanto a missão durar',{honra:7,moral:4,fel:3,crian:1,civis:1,arco:'menino:cuidou'},'Ele dorme encolhido ao lado do seu colchão. Na terceira noite, falou a primeira palavra: o nome do cachorro de pano.'],
+    ['Entregar a uma unidade de apoio e seguir a missão',{honra:-3,moral:-3,trauma:3,arco:'menino:entregou'},'A missão não podia esperar. Você entregou o menino e não olhou para trás, porque olhar para trás doeria.']
+  ],()=>!P.guerra.arcos.menino),
+  evG('meninoa','👵 A tia do menino','Um mês depois, uma mulher chega ao posto com uma foto na mão: é a tia do menino, que o procurou por três campos de refugiados. Ela mal tem dinheiro para comer, mas quer levá-lo.',[
+    ['Entregar o menino à tia e acompanhar a despedida',{honra:7,fel:2,moral:3,arco:'menino:fim'},'Ele abraçou o cachorro de pano e depois abraçou você. A tia agradeceu em uma língua que você não entende, e não precisava.'],
+    ['Pedir para adotar o menino, com a papelada da missão',{adotar:'ok',honra:5,moral:4,trauma:-2,arco:'menino:fim'},'A tia chorou e concordou em conversar. A papelada vai levar meses, mas o menino já tem para onde ir quando a guerra acabar.']
+  ],A_('menino','cuidou'),{cont:true}),
+  evG('meninob','📬 Carta da Cruz Vermelha','Chegou uma carta da Cruz Vermelha: o menino que você levou ao posto foi reunido à avó, num campo no país vizinho. Vem uma foto dele, de cabelo cortado e com o cachorro de pano.',[
+    ['Colar a foto no capacete',{moral:8,trauma:-4,arco:'menino:fim'},'Quando a guerra aperta, você olha a foto. Ela vale mais do que qualquer medalha.']
+  ],A_('menino','cruzvermelha'),{cont:true}),
+  evG('meninoc','🕯️ Onde estará o menino?','Semanas depois, a lembrança do menino volta sem convite. A unidade que o recebeu foi transferida, e ninguém sabe dizer onde ele está.',[
+    ['Procurar nos registros e tentar descobrir',{honra:3,moral:-1,trauma:2,arco:'menino:fim'},'Você só achou um carimbo e uma data. Mas, pelo menos, tentou.'],
+    ['Aceitar que não dá para saber',{trauma:4,moral:-2,arco:'menino:fim'},'Algumas perguntas ficam sem resposta, e a guerra é feita de muitas delas.']
+  ],A_('menino','entregou'),{cont:true}),
+  {id:'gminas',t:'🧨 O terreno minado',x:'Uma criança da aldeia perdeu uma bola num campo coberto de fitas de aviso. Os moradores pedem que alguém limpe a área antes que o próximo menino vá buscar a bola.',ok:()=>emGuerra(),ch:[
+    ['Fazer a desminagem agora (minigame)',()=>{resultadoMinasStub();return ''}],
+    ['Isolar a área e pedir outra equipe',()=>{gS('honra',-1);return 'Você reforçou o isolamento com fitas e placas. A equipe especializada só chega na semana que vem.'}]
+  ]},
+  {id:'ghospital',t:'🏥 O hospital de campanha lotado',x:'Depois de uma ofensiva, o hospital de campanha recebeu dezenas de feridos de uma só vez, soldados e civis. Faltam mãos, e quem sabe o que fazer precisa agir rápido.',ok:()=>emGuerra(),ch:[
+    ['Ajudar na triagem e nos primeiros socorros (minigame)',()=>{jogarSocorro({aoFim:resultadoSocorro});return ''}],
+    ['Seguir para o seu posto',()=>{gS('honra',-2);gS('moral',-1);return 'Você cumpriu o seu turno. Mas as macas do corredor também ficaram no seu caminho.'}]
+  ]},
+  {id:'gcomboio',t:'🚚 O comboio de evacuação',x:'Um bairro inteiro precisa ser evacuado antes do próximo ataque. Há três estradas possíveis, e só uma delas está segura. Os batedores descreveram o que viram em cada rota.',ok:()=>emGuerra(),ch:[
+    ['Liderar o comboio e escolher a rota (minigame)',()=>{jogarRota({aoFim:resultadoRota});return ''}],
+    ['Mandar um batedor decidir a rota',()=>{gS('honra',-2);fS('merito',-2);return 'O batedor escolheu rápido. Você só soube depois que o comboio passou, por sorte, sem incidentes.'}]
+  ]},
+  evG('drone','🛰️ Alerta de drones','A sirene toca. Você tem segundos para escolher um abrigo: o porão de um prédio de concreto, a vala aberta no pátio ou um carro blindado parado na rua.',[
+    ['Correr para o porão do prédio de concreto',{trauma:2,moral:1},'O porão estava cheio de vizinhos. Todos esperaram em silêncio, e o estrondo lá fora passou.',.85,{sau:-8,trauma:6,tiro:'num ataque de drones'},'O ataque derrubou parte da entrada do porão. Você saiu pelos fundos, machucad@.'],
+    ['Pular na vala do pátio',{trauma:4},'Terra, pedras e o coração na boca. Nada aconteceu, mas a vala é só um buraco.',.6,{sau:-10,trauma:8,tiro:'ao se abrigar numa vala exposta'},'A vala não protegia nada: o impacto foi a poucos metros.'],
+    ['Entrar no carro blindado',{trauma:3,moral:-1},'O carro balançou, mas aguentou. Seu coração só desacelerou meia hora depois.',.5,{sau:-9,trauma:7,tiro:'dentro de um veículo atingido'},'O veículo foi atingido. A blindagem segurou o pior, e você saiu com ouvido zumbindo.']
+  ],T_('leste','oriente')),
+  evG('amigo','🩹 {c} está ferid@','No meio de uma operação, {c}, o seu companheiro de turno, é atingido e cai a dez metros do abrigo. Ele está consciente e chama o seu nome.',[
+    ['Arrastar {c} até o abrigo, mesmo sob fogo',{honra:6,moral:2,comp:'salvo',trauma:4},'Você o arrastou pelo colete, cada metro mais pesado que o outro. No abrigo, ele sorriu: "Você demorou".',.6,{sau:-12,trauma:10,comp:'ferido',tiro:'ao tentar resgatar {c}'},'Você chegou até ele, mas foi atingid@ no caminho de volta. Os dois saíram vivos, mas por pouco.'],
+    ['Chamar a evacuação e esperar abrigad@',{comp:'salvo',trauma:5,moral:-2},'A evacuação chegou em quinze minutos. Cada minuto pareceu um dia, mas {c} foi levado a tempo.',.5,{comp:'morre',trauma:12,moral:-6},'A evacuação demorou. {c} não resistiu. Você ficou segurando a mão dele até o fim.'],
+    ['Seguir a missão e deixar com os médicos',{honra:-8,moral:-6,comp:'ferido',trauma:6},'Você cumpriu a missão, como mandava a ordem. Mas {c} nunca esqueceu quem passou direto por ele.']
+  ],()=>{const c=P.guerra.companheiro;return c?.vivo&&!c.ferido}),
+  evG('prisioneiro','🏳️ O soldado que se rendeu','Um soldado do outro lado, ferido e sem arma, levanta as mãos perto da sua posição. Os colegas do pelotão estão furiosos por causa das perdas da semana.',[
+    ['Prestar socorro e entregá-lo à Cruz Vermelha',{honra:8,moral:2,trauma:-1},'Você seguiu as Convenções de Genebra. O soldado, de olhos baixos, só repetiu uma palavra: "obrigado".'],
+    ['Impedir que os colegas o maltratem',{honra:10,disc:-4,moral:-1},'Houve discussão, empurrão e um grito do sargento. O prisioneiro foi tratado como manda o direito internacional.'],
+    ['Fingir que não viu e se afastar',{honra:-8,moral:-4,trauma:5},'Você virou de costas. O que aconteceu depois, você prefere não saber, e esse "não saber" vai pesar.']
+  ],T_('leste','oriente')),
+  evG('saque','🏚️ A casa abandonada','Colegas da sua unidade entram numa casa abandonada e começam a pegar joias, relógios e eletrodomésticos. Um deles oferece uma parte a você.',[
+    ['Participar e ficar com a sua parte',{$:2000,honra:-10,integ:-18,moral:-2},'O dinheiro parecia fácil. Mas a cada vez que você vê um morador voltar para casa, lembra que a casa era de alguém.'],
+    ['Mandar parar e devolver tudo',{honra:6,integ:6,moral:-2,disc:-2},'Houve resmungo, mas todo mundo devolveu. Dias depois, um morador agradeceu com uma panela de comida.'],
+    ['Denunciar ao comando',{honra:4,integ:8,moral:-4,merito:2},'O comando abriu sindicância. Alguns colegas deixaram de falar com você, mas a casa foi devolvida.']
+  ]),
+  evG('jornalista','🎙️ A repórter','Uma jornalista estrangeira, acompanhando a missão, pergunta sem rodeios: o que realmente acontece com os civis nesta região? Ela diz que vai publicar de qualquer jeito.',[
+    ['Contar o que viu, sem enfeites',{honra:6,disc:-6,integ:4},'A matéria saiu com a sua voz anonimizada. Pegou mal com o comando, mas ajudou a mudar um procedimento no posto.'],
+    ['Encaminhar à assessoria de imprensa',{disc:2},'A assessoria mandou um texto bonito e vazio. A repórter agradeceu com um sorriso torto.'],
+    ['Esconder a verdade',{honra:-5,integ:-6},'Você disse que estava tudo sob controle. Naquela noite, não estava.']
+  ]),
+  evG('mercenario','💼 Oferta de uma empresa de segurança','Um executivo de uma empresa privada de segurança oferece o triplo do seu salário para sair do exército e trabalhar para ela na mesma região. Ele garante que não terá ordem de ninguém, só um contrato.',[
+    ['Recusar e continuar no uniforme',{honra:4,moral:2},'Você disse que a sua bandeira não tem preço. O executivo deixou o cartão mesmo assim.'],
+    ['Aceitar a oferta e sair do serviço',{$:150000,honra:-18,integ:-25,fim:'saida'},'Você assinou. O dinheiro entrou na conta, e a farda ficou no armário. Aquele tipo de trabalho também cobra, mas de outro jeito.']
+  ],()=>P.guerra.anos>=1),
+  evG('refugiados','⛺ O campo de refugiados','O campo de refugiados que a sua unidade protege recebeu mais gente do que cabe. Faltam água e remédios, e os ânimos estão ficando tensos.',[
+    ['Organizar a distribuição de água e cobrir os mais velhos primeiro',{honra:6,moral:2,civis:[20,60],crian:[5,15],sau:-2},'Com fila organizada e o apoio dos próprios refugiados, a água chegou para todos. Havia mais gratidão do que palavras para dizer.'],
+    ['Pedir reforço de ONGs e esperar',{civis:[5,15],moral:-2},'O reforço chegou, mas tarde. Na espera, houve discussões e quem perdeu mais foram os mais fracos.'],
+    ['Deixar a administração para a ONU e voltar ao posto',{honra:-3},'A ONU assumiu. Você sentiu um alívio culpado.']
+  ],T_('oriente','sudao','leste')),
+  evG('inverno','❄️ Inverno na trincheira','O inverno chegou: vinte graus abaixo de zero, pés molhados, lenha escassa e pouca comida quente.',[
+    ['Dividir mantimentos e agasalhos com a tropa',{moral:6,honra:3,sau:-3,fel:2},'A sopa rala e a lenha dividida salvaram a noite. Ninguém falou, mas todo mundo olhou para você diferente.'],
+    ['Guardar a sua parte e cuidar de si',{sau:3,moral:-4,honra:-3},'Você passou o inverno bem. Algumas noites o olhar dos colegas pesou mais que o frio.'],
+    ['Organizar um revezamento de aquecimento',{moral:3,sau:-1,merito:3},'A tropa se revezou em turnos curtos perto da fogueira. Ninguém congelou, e a rotina ajudou.']
+  ],T_('leste')),
+  evG('areia','🌪️ Tempestade de areia','Uma tempestade de areia cobriu tudo: o ar vira uma parede alaranjada, os motores engasgam e uma coluna de civis ficou isolada na estrada.',[
+    ['Sair para buscar a coluna de civis',{civis:[15,40],crian:[3,12],honra:5,sau:-4,trauma:3},'A busca durou horas, de lenço no rosto e corda na cintura. Você achou a coluna e trouxe todos de volta.',.8,{civis:[5,12],sau:-10,trauma:7,tiro:'na tempestade de areia'},'A tempestade era mais forte do que o previsto. Você ficou desorientad@ e só voltou ao amanhecer, machucad@.'],
+    ['Esperar a tempestade passar no abrigo',{moral:-2,honra:-3},'Quando a areia baixou, a coluna estava a salvo por conta própria. Foi sorte, não decisão.']
+  ],T_('oriente','sudao')),
+  evG('barreira','🚧 A barreira na estrada','O comboio humanitário foi parado numa barreira de homens armados que exigem metade da carga como "pedágio". Atrás de você, há mil pessoas esperando comida.',[
+    ['Negociar com calma e entregar parte da carga',{civis:[20,50],honra:2,moral:-1,trauma:2},'Duas horas de conversa tensa. Parte da comida ficou para trás, mas o resto chegou ao campo.'],
+    ['Pedir apoio da ONU e esperar',{civis:[10,30],moral:-1},'A ONU mandou observadores, e o comboio passou intacto no dia seguinte, com o tempo e a paciência que a situação exigia.'],
+    ['Recusar e tentar forçar a passagem',{honra:2},'Você acelerou o comboio pela barreira.',.35,{civis:[5,15],trauma:8,tiro:'ao tentar forçar a barreira'},'Os homens armados abriram fogo para o alto, e uma bala atingiu o comboio. A carga se perdeu, e você também se feriu.']
+  ],T_('sudao','haiti')),
+  evG('gangue','🏙️ O bairro cercado','Uma gangue controla o único acesso a um bairro de Porto Príncipe onde faltam água, remédio e comida. A população pede ajuda pelo rádio.',[
+    ['Negociar com os moradores e o líder comunitário um corredor humanitário',{civis:[30,80],crian:[8,25],honra:5,moral:2},'Com a mediação da igreja local, houve uma pausa de quatro horas e o corredor funcionou. Foi frágil, mas funcionou.',.65,{civis:[5,15],trauma:6,moral:-3},'A negociação não saiu como o esperado. Houve tiros para o alto, e você recuou para não fazer ninguém sangrar.'],
+    ['Escoltar os caminhões com apoio armado',{civis:[15,40],honra:1},'A escolta passou. A carga também. A população recebeu, em silêncio, desconfiada.',.7,{civis:[3,10],sau:-8,trauma:7,tiro:'na escolta de caminhões'},'A escolta foi atacada. A comida chegou pela metade, e você se feriu.']
+  ],T_('haiti')),
+  evG('pesadelo','🌙 As noites sem sono','Faz semanas que você acorda de madrugada com o coração disparado. Qualquer barulho vira alerta. Os colegas já perceberam.',[
+    ['Procurar o psicólogo da missão',{trauma:-10,moral:3,fel:2},'Você falou do que não conseguia falar. Chorar na frente de um estranho foi mais fácil do que na frente dos colegas.'],
+    ['Beber para dormir',{trauma:4,sau:-3,disc:-4},'A bebida apagou a noite, mas a manhã veio pior, e o sargento sentiu o cheiro.'],
+    ['Treinar até cair de cansaço',{cond:3,trauma:-3,sau:-1},'O corpo exausto dormiu. A cabeça só adiou o assunto para outro dia.'],
+    ['Escrever um diário',{trauma:-6,moral:2},'Você encheu as páginas de nomes, datas e lugares. Escrever tirou um pouco do peso do peito.']
+  ],()=>(P.trauma||0)>=20),
+  evG('licenca','🏖️ Licença curta','O comando concede cinco dias de folga numa cidade segura a duas horas do front. A tropa pode descansar, telefonar para casa ou beber um pouco.',[
+    ['Dormir, comer bem e ligar para casa',{sau:4,moral:5,trauma:-3,fel:3},'Cinco dias de colchão, banho quente e ligações longas. Voltar ao front foi duro, mas você voltou inteir@.'],
+    ['Aproveitar para conhecer a cidade com os colegas',{moral:6,fel:4,$:-300},'Vocês conheceram o mercado, jogaram bola e tiraram foto na praça. Por cinco dias, a guerra ficou longe.'],
+    ['Passar o tempo sozinh@ no alojamento',{moral:-1,trauma:2},'O silêncio foi bom e ruim ao mesmo tempo.']
+  ],()=>P.guerra.anos>=1),
+  evG('medalha','🏅 Cerimônia de condecoração','O comando organiza uma cerimônia para condecorar quem se destacou nesta campanha. O seu nome está na lista.',[
+    ['Receber a medalha com humildade e dedicar aos que não voltaram',{med:'medalha de mérito de campanha',moral:6,honra:3,merito:5},'Foi um discurso curto, com a voz embargada. Quem estava ali lembrou dos que não puderam ouvir.'],
+    ['Pedir que a medalha vá para o companheiro de turno',{honra:6,moral:4,merito:2},'O comando não esperava, mas topou. {c} chorou ao receber.']
+  ],()=>P.farda.merito>=70&&P.guerra.anos>=1),
+  evG('cessar','🕊️ Cessar-fogo','O rádio anuncia: as partes assinaram um cessar-fogo. A paz ainda é frágil, mas as armas silenciaram. O contingente brasileiro será retirado em ordem.',[
+    ['Voltar para casa com a tropa',{fim:'cessar',moral:5},'Você voltou com a tropa, como todos mereciam.'],
+    ['Ficar na missão de estabilização por mais um ano',{honra:3,moral:-2,merito:4},'Você decidiu ficar até a paz se firmar. Há muito trabalho a fazer.']
+  ],()=>P.guerra.anos>=2,{peso:2}),
+  evG('desertor','🏃 O colega que quer fugir','{c} te chama de lado no alojamento, de madrugada. Ele diz que não aguenta mais: perdeu o sono, o apetite e a esperança. Vai fugir antes do amanhecer e pede a sua ajuda.',[
+    ['Convencê-lo a procurar o psicólogo e ficar',{honra:4,moral:2,trauma:-1},'Foram duas horas de conversa. De manhã, {c} estava na fila do psicólogo. Não foi um final feliz, mas foi um começo.'],
+    ['Ajudar a fugir com um mapa e um pouco de dinheiro',{honra:-4,integ:-12,$:-500},'Você o ajudou. Nunca soube se ele chegou. A culpa por não ter feito mais chegou antes.'],
+    ['Avisar o comando',{honra:-3,integ:6,moral:-4},'O comando o dispensou para tratamento. {c} nunca mais te olhou nos olhos.']
+  ],()=>P.guerra.companheiro?.vivo&&P.guerra.anos>=1),
+  evG('saudade','📞 A ligação','Depois de semanas sem sinal, a rede voltou por uma hora. Você tem tempo para uma ligação só.',[
+    ['Ligar para casa',{moral:6,trauma:-3,fel:3},'A voz do outro lado tremia. Vocês disseram pouca coisa e riram do resto.'],
+    ['Escrever em vez de ligar',{moral:3,trauma:-1},'A carta, em letra pequena, tinha três páginas.'],
+    ['Deixar a linha para um colega mais necessitado',{honra:4,moral:1},'Um soldado jovem chorou de gratidão. Você sorriu de longe.']
+  ],()=>pessoasProximas().length>0),
+  evG('desvio','📦 O desvio de suprimentos','Você descobre que um oficial desvia parte dos alimentos e remédios da missão para revender no mercado negro. Os civis do campo estão ficando sem.',[
+    ['Denunciar à ouvidoria militar',{honra:8,integ:8,merito:3,disc:-4},'A denúncia gerou sindicância. O oficial foi afastado e os suprimentos voltaram a chegar ao campo.',.6,{disc:-8,merito:-4,honra:4},'A denúncia foi arquivada. O oficial ficou sabendo, e você virou alvo de perseguição.'],
+    ['Confrontar o oficial diretamente',{honra:3,disc:-6},'O oficial negou e ameaçou. Os desvios ficaram mais discretos, mas continuaram.'],
+    ['Fingir que não viu',{honra:-6,integ:-6,moral:-3},'Você ficou calad@. Todo dia, o campo ficava um pouco mais vazio de remédios.']
+  ]),
+  evG('ong','🩺 Médicos sem fronteiras','Uma equipe de uma organização médica internacional precisa de ajuda para levar equipamentos até um posto de saúde isolado, numa estrada pouco segura.',[
+    ['Escoltar a equipe pessoalmente',{honra:6,civis:[10,30],merito:4},'A escolta foi tranquila e o posto de saúde reabriu. A médica chefe te deu um abraço e um chá.',.85,{civis:[5,12],sau:-6,trauma:5,tiro:'na estrada do posto de saúde'},'A estrada tinha uma emboscada. A equipe chegou, mas você se feriu no caminho.'],
+    ['Emprestar viaturas e rádio',{honra:2,civis:[5,15]},'Você mandou o essencial. A equipe agradeceu pelo rádio e foi sozinha.']
+  ]),
+  evG('cerco','🏴 A posição cercada','A sua posição foi cercada. Os suprimentos acabam em três dias, e o comando manda aguentar. Os soldados estão exaustos e com medo.',[
+    ['Manter a posição, racionando tudo',{honra:3,moral:-3,merito:6,trauma:6,sau:-4},'Três dias de ração dividida e vigília. O reforço chegou no último dia, e todos sobreviveram.',.75,{sau:-10,trauma:10,tiro:'durante o cerco à posição'},'O cerco apertou mais do que o previsto. Houve feridos antes de o reforço chegar, e você estava entre eles.'],
+    ['Propor uma retirada pela noite',{merito:-2,moral:2,trauma:3},'A retirada foi silenciosa e aprovada em cima da hora. A posição foi perdida, mas todos saíram vivos.',.6,{merito:-6,moral:-6,trauma:8},'A retirada foi descoberta. Foi preciso correr, e dois soldados se feriram no caminho.']
+  ],()=>P.guerra.funcao==='linha'||P.guerra.anos>=2),
+  evG('criancamina','👧 A criança e a mina','Uma menina de dez anos pisou numa mina perto do poço da aldeia. Está consciente, mas sangra muito. Os pais gritam por ajuda.',[
+    ['Atender a menina no local (minigame)',{trauma:3},'Você ajoelhou ao lado dela e começou o procedimento.'],
+    ['Mandar buscar a ambulância e esperar',{trauma:7,honra:-3,moral:-3},'A espera foi longa demais. A menina foi levada, e você não soube mais dela.']
+  ],()=>P.guerra.minas>=0&&P.guerra.anos>=1)
+];
+// o evento "criança e a mina" abre o minigame de socorro na primeira opção
+{const e=EVENTOS_GUERRA.find(x=>x.id==='gcriancamina'),antiga=e.ch[0][1];e.ch[0][1]=()=>{antiga();jogarSocorro({aoFim:resultadoSocorro});return ''}}
+// o terreno minado abre o campo minado na primeira opção
+function resultadoMinasStub(){
+  const g=P.guerra;
+  jogarCampoMinado({t:'Guerra · ⛏️ Desminagem',x:'O terreno da bola perdida. Abra com cuidado, marque as minas com bandeira e lembre: o primeiro passo é seguro.',minas:7+Math.min(4,g.anos),detector:g.funcao==='eng'?2:0,aoFim:resultadoMinas});
+}
+function eventoGuerra(){
+  const g=P.guerra,pool=EVENTOS_GUERRA.filter(e=>(g.eventos[e.id]??-99)<year()-(e.cont?1:3)&&e.ok());
+  if(!pool.length)return false;
+  const cont=pool.filter(e=>e.cont);
+  const e=pick(cont.length&&chance(.85)?cont:pool);g.eventos[e.id]=year();
+  ask('Guerra · '+gtx(e.t),gtx(typeof e.x==='function'?e.x():e.x),e.ch.map(([l,fn,dis])=>[gtx(l),()=>{
+    if(!emGuerra())return '';
+    const r=fn();
+    return typeof r==='string'?gtx(r):Array.isArray(r)?[gtx(r[0]),r[1]]:r;
+  },dis]));
+  return true;
+}
+// ===== depois da guerra: o trauma continua =====
+const evP=(id,t,x,ops,ok=()=>true)=>({id:'p'+id,t,x,ok:()=>!!P.guerra?.veterano&&!P.guerra.ativa&&ok(),ch:compilarOpcoes(ops,EF_GUERRA,t,{})});
+const EVENTOS_POS_GUERRA=[
+  evP('fogos','🎆 Os fogos de Ano-Novo','Na virada do ano, os fogos de artifício começam. O seu corpo reage antes da cabeça: você se joga no chão e fica ali, ouvindo o coração bater.',[
+    ['Sair para um lugar silencioso e respirar',{trauma:-3,fel:-1},'Você respirou, contou até cem e voltou. Ninguém percebeu, ou fingiu que não.'],
+    ['Contar a verdade a quem está com você',{trauma:-5,fel:2},'Ninguém riu. Uma amiga sentou do seu lado até o último fogo e não disse nada.'],
+    ['Fingir que está tudo bem',{trauma:4,fel:-3},'Você forçou um sorriso a noite inteira. Chegou em casa exaust@.']
+  ]),
+  evP('familia','💬 "Você mudou"','Alguém da sua família diz, numa conversa difícil: "Você voltou diferente. Parece que ainda está lá." Tem razão, e dói ouvir.',[
+    ['Admitir e pedir ajuda',{trauma:-6,fel:3},'Foi a conversa mais difícil e mais sincera do ano. Vocês marcaram terapia juntos.'],
+    ['Negar e mudar de assunto',{trauma:3,fel:-3},'O assunto morreu. A distância entre vocês não.'],
+    ['Se irritar e sair batendo a porta',{fel:-4,trauma:4},'Você se arrependeu no corredor.']
+  ],()=>pessoasProximas().length>0),
+  evP('veteranos','🧑‍🤝‍🧑 Grupo de veteranos','Uma associação de veteranos da campanha convida você para uma reunião mensal. Ninguém precisa falar, mas todos entendem.',[
+    ['Participar das reuniões',{trauma:-7,fel:3},'Café fraco, silêncio compartilhado e, na terceira vez, você falou. Fez diferença.'],
+    ['Ir uma vez e não voltar',{trauma:1},'Foi desconfortável. Talvez numa outra época.'],
+    ['Recusar o convite',{trauma:2,fel:-1},'Você preferiu lidar sozinh@, como sempre.']
+  ]),
+  evP('palestra','🎤 Convite para contar a sua história','Uma escola quer que um veterano de guerra converse com os alunos sobre o que viu e o que aprendeu.',[
+    ['Aceitar e falar do que importa, sem glorificar',{fel:4,trauma:-3,honra:2},'Os adolescentes ouviram em silêncio. Um aluno perguntou se você tem medo. Você disse que sim, e foi o melhor da conversa.'],
+    ['Recusar: não consegue falar disso',{trauma:1},'A diretora entendeu e deixou o convite aberto.']
+  ]),
+  evP('bebida','🍺 A bebida virou muleta','Você percebeu que a bebida ajuda a dormir, e que a cada mês a dose aumenta. Um amigo comentou, com cuidado, que está preocupado.',[
+    ['Procurar um grupo de apoio e um acompanhamento médico',{trauma:-5,sau:3,fel:2},'Foi um recomeço. A primeira semana foi dura, mas você não estava sozinh@.'],
+    ['Prometer reduzir sozinh@',{trauma:2,sau:-2},'A promessa durou dez dias.',.4,{trauma:-2,sau:2},'Reduzir sozinh@ funcionou desta vez, com muito esforço.'],
+    ['Dizer que está tudo sob controle',{trauma:4,sau:-4,fel:-3},'Não estava.']
+  ],()=>(P.trauma||0)>=25),
+  evP('companheiro','🕯️ O companheiro de turno','Alguém avisa que o companheiro de turno da campanha vai estar numa reunião de veteranos no mês que vem.',[
+    ['Ir ao encontro, mesmo com medo das lembranças',{fel:5,trauma:-4},'Vocês riram e choraram na mesma hora. Prometeram se encontrar todos os anos.'],
+    ['Não ir',{trauma:2,fel:-2},'Você inventou uma desculpa. Dois dias depois, mandou uma mensagem curta.']
+  ],()=>P.guerra.companheiro?.vivo)
+];
+function anoPosGuerra(){
+  const g=P.guerra,tt=P.trauma||0;g.posAnos=(g.posAnos||0)+1;
+  if(tt>=25)S('fel',-Math.round(tt/18));
+  if(tt>=50&&chance(.3))S('sau',-rnd(1,2));
+  if(g.posAnos>14)return;
+  const pool=EVENTOS_POS_GUERRA.filter(e=>(g.eventos[e.id]??-99)<year()-5&&e.ok());
+  if(pool.length&&chance(tt>=25?.5:.22)){const e=pick(pool);g.eventos[e.id]=year();ask('Guerra · '+e.t,e.x,e.ch)}
+}
+
+// ===== ditaduras: cinco moldes de storyline a partir da carreira política ou militar =====
+const MOLDES_DIT={
+  golpe:{n:'Golpe militar',ico:'🪖',regime:'Junta militar',titulo:['General-Presidente','General-Presidenta'],d:'Os quartéis tomam o poder numa madrugada: tanques nas ruas, rádio e TV ocupadas e uma "revolução" para "restabelecer a ordem".',
+    ini:{controle:72,repr:50,resist:22,eco:45,legit:38,aliados:{forcas:85,igreja:50,emp:55,midia:30}},base:.5,
+    abertura:'Na madrugada, os tanques ocuparam a Esplanada e as emissoras de rádio e TV. Ao amanhecer, você leu pela cadeia nacional o primeiro Ato Institucional e assumiu a Presidência da República. O Congresso foi posto em recesso.',
+    etapas:[
+      {x:'Os oficiais conspiradores esperam a sua palavra. Como você prepara o terreno?',ops:[['Sondar os comandantes de cada quartel, um a um',.08,'Dois comandantes toparam e um pediu tempo para decidir.'],['Convencer empresários e jornalistas de que o país está à beira do caos',.05,'Os editoriais passaram a falar em "ordem" e "autoridade".'],['Não falar com ninguém fora do círculo mais fechado',-.04,'O sigilo foi total, mas o apoio ficou curto.']]},
+      {x:'Chegou a madrugada decisiva. Como você age?',ops:[['Tomar primeiro a rádio, a TV e o Palácio',.08,'As tropas partiram na hora marcada.'],['Prender antes os políticos mais perigosos',.05,'As equipes bateram nas portas ainda no escuro.'],['Esperar um pretexto, como uma greve ou um protesto, para "restaurar a ordem"',.02,'O pretexto veio na terceira semana.']]}
+    ]},
+  eleito:{n:'Autoritarismo eleito',ico:'🗳️',regime:'Democracia de fachada',titulo:['Presidente','Presidenta'],d:'Você ganhou as eleições e agora muda as regras do jogo: tribunais, imprensa e urnas, tudo "dentro da lei".',
+    ini:{controle:58,repr:25,resist:18,eco:52,legit:65,aliados:{forcas:50,igreja:55,emp:65,midia:40}},base:.55,
+    abertura:'Ninguém deu um golpe: você só mudou as regras. O Judiciário foi reformado, a imprensa perdeu verba, a lei eleitoral foi "aperfeiçoada" e o limite de mandatos, "reinterpretado". As eleições continuam acontecendo, mas já não são livres.',
+    etapas:[
+      {x:'Você já tem a faixa e a popularidade. Como começa a mudar as regras?',ops:[['Aparelhar o Judiciário com ministros "técnicos"',.08,'Os novos ministros chegaram com votos prontos.'],['Trocar o comando dos órgãos de controle e da polícia',.05,'O Ministério Público ficou sem fôlego.'],['Mudar a lei eleitoral "para evitar fraudes"',.06,'O texto passou na madrugada, sem debate.']]},
+      {x:'A oposição reage. Qual é a sua jogada?',ops:[['Declarar emergência nacional e governar por decreto',.07,'O decreto foi assinado em rede nacional.'],['Acusar a imprensa de golpismo e cortar a verba pública dela',.04,'As redações encolheram em poucos meses.'],['Convocar um plebiscito para ampliar os seus poderes',.06,'A campanha do "sim" tomou o país.']]}
+    ]},
+  partido:{n:'Regime de partido único',ico:'🚩',regime:'República de partido único',titulo:['Secretário-Geral','Secretária-Geral'],d:'Os outros partidos são proibidos. O partido controla sindicatos, escolas e todo o Estado, e a linha do partido é a linha do país.',
+    ini:{controle:68,repr:45,resist:20,eco:50,legit:45,aliados:{forcas:60,igreja:25,emp:35,midia:60}},base:.5,
+    abertura:'A lei da "unidade nacional" extinguiu os outros partidos. Sindicatos, universidades e a imprensa foram absorvidos pelo partido, e você passou a ser Secretário-Geral. A economia passou a ser dirigida pelo plano e a política, pelo comitê central.',
+    etapas:[
+      {x:'Os outros partidos são pequenos e divididos. Por onde começa?',ops:[['Apresentar uma lei de "unidade nacional"',.07,'O projeto passou na bancada, fechado a portas fechadas.'],['Cooptar sindicatos, associações e conselhos',.06,'Os dirigentes viraram quadros do partido.'],['Criar uma milícia partidária de juventude',.03,'Os jovens uniformizados passaram a patrulhar as ruas.']]},
+      {x:'O momento é agora. Como consolida o domínio do partido?',ops:[['Proibir os outros partidos por decreto',.07,'A Justiça Eleitoral nem foi consultada.'],['Realizar um congresso do partido para votar o novo estatuto',.06,'Mil delegados aprovaram por aclamação.'],['Criar um jornal oficial e um canal de TV do partido',.04,'A narrativa oficial ocupou todos os espaços.']]}
+    ]},
+  teocracia:{n:'Teocracia',ico:'⛪',regime:'Estado confessional',titulo:['Líder Supremo','Líder Suprema'],d:'A lei passa a vir de um livro sagrado e de um conselho de clérigos. A religião vira o Estado e quem discorda vira inimigo da fé.',
+    ini:{controle:64,repr:48,resist:24,eco:42,legit:50,aliados:{forcas:50,igreja:90,emp:40,midia:35}},base:.45,
+    abertura:'O Conselho dos Guardiões da Fé assumiu o controle da Justiça e das escolas. A Constituição passou a se submeter à Lei Sagrada, e você virou Líder Supremo. A moral pública, os costumes e até o calendário do país passaram a ser decididos pelos clérigos.',
+    etapas:[
+      {x:'Você tem uma base religiosa fiel. Como transforma fé em poder?',ops:[['Aproximar-se de líderes religiosos influentes',.08,'Os púlpitos viraram palanques a seu favor.'],['Propor um "conselho de sábios" para aconselhar o governo',.05,'O conselho foi criado, com poder de veto.'],['Pregar nas redes e nos templos contra a "decadência moral"',.06,'Os vídeos viralizaram e lotaram os templos.']]},
+      {x:'A hora de institucionalizar chegou. Qual é a sua jogada?',ops:[['Aprovar a Lei Sagrada como base da Constituição',.07,'O texto foi aprovado sob orações e ameaças.'],['Subordinar tribunais e escolas ao conselho religioso',.06,'As escolas passaram a ensinar só uma doutrina.'],['Decretar feriados e costumes religiosos obrigatórios',.03,'As ruas ficaram cheias e silenciosas.']]}
+    ]},
+  caudilho:{n:'Ditadura pessoal',ico:'👑',regime:'Governo pessoal',titulo:['Líder da Nação','Líder da Nação'],d:'O Estado é você: retratos nas escolas, hino com o seu nome e lealdade pessoal acima de qualquer lei.',
+    ini:{controle:62,repr:40,resist:20,eco:50,legit:58,aliados:{forcas:60,igreja:50,emp:50,midia:55}},base:.55,
+    abertura:'Do dia para a noite, o seu retrato apareceu em todas as repartições, e o hino ganhou uma estrofe com o seu nome. O Congresso virou um coro que aplaude. Você é o Líder da Nação, e o país é uma extensão da sua vontade.',
+    etapas:[
+      {x:'Você é muito querid@, e o poder pessoal tem tudo para crescer. Por onde começa?',ops:[['Montar um culto à personalidade (retratos, hinos, ruas com o seu nome)',.07,'Em seis meses, o seu rosto estava em todas as paredes.'],['Usar a assistência social como moeda de lealdade',.06,'As filas dos benefícios agradeceram, e as urnas também.'],['Promover família e amigos para os postos-chave',.04,'A confiança foi comprada com cargos.']]},
+      {x:'O Congresso atrapalha. Como resolve?',ops:[['Dissolver o Congresso "provisoriamente"',.06,'Os deputados ficaram do lado de fora, com as chaves nas mãos.'],['Convocar uma assembleia constituinte sob medida',.07,'A nova Constituição foi escrita por quem você escolheu.'],['Aprovar um "estado de emergência" sem data para acabar',.05,'O decreto nunca foi revogado.']]}
+    ]}
+};
+function novaDitadura(){return {ativa:false,molde:null,inicio:0,anos:0,controle:50,repr:30,resist:20,eco:50,legit:50,aliados:{forcas:50,igreja:50,emp:50,midia:50},presos:0,desap:0,fortuna:0,censura:false,flags:{},eventos:{},historico:[],fim:null,tentativas:0,legadoAnos:0}}
+const emDitadura=()=>!!P.ditadura?.ativa;
+const dS=(k,d)=>{const x=P.ditadura;x[k]=cl(Math.round(x[k]+d));return d};
+const dA=(k,d)=>{const a=P.ditadura.aliados;a[k]=cl(Math.round(a[k]+d));return d};
+function registrarDit(tipo,detalhe=''){const h=P.ditadura.historico;h.push({ano:year(),tipo,detalhe});if(h.length>40)h.shift()}
+function relFamilia(v){for(const n of pessoasProximas())n.rel=ganho(n.rel,v)}
+const tituloDit=()=>{const m=MOLDES_DIT[P.ditadura.molde];return P.g==='F'?m.titulo[1]:m.titulo[0]};
+function requisitoDitadura(k){
+  const d=P.ditadura,p=P.pol,f=P.farda;
+  if(d.ativa)return 'Já existe um regime em curso';
+  if(d.fim)return 'O seu regime anterior já caiu';
+  if(estaPreso())return 'Na prisão';
+  if(P.age<35)return 'Exige 35 anos ou mais';
+  if(k==='golpe'){
+    if(!naFarda()||!['eb','mb','fab'].includes(f.corp))return 'Exige carreira nas Forças Armadas';
+    if(f.trilha!=='oficial'||!['sup','gen'].includes(nivelFarda()))return 'Exige ser oficial superior ou general';
+    if(f.merito<65)return 'Exige mérito de 65%';
+    return '';
+  }
+  if(p.cargo?.k!=='presidente')return 'Exige ser Presidente da República';
+  if(k==='eleito'&&p.pop<50)return 'Exige popularidade de 50%';
+  if(k==='partido'&&(!p.partido||p.inf<60))return 'Exige partido e 60% de influência';
+  if(k==='teocracia'&&p.pop<55)return 'Exige popularidade de 55% (a base religiosa)';
+  if(k==='caudilho'&&p.pop<70)return 'Exige popularidade de 70%';
+  return '';
+}
+function chanceDitadura(k,mod=0){
+  const p=P.pol,f=P.farda;let b=MOLDES_DIT[k].base;
+  if(k==='golpe')b+=((f?.merito||0)-60)/250+(nivelFarda()==='gen'?.08:0)+(P.ditadura.flags.conspirador?.1:0)+((p?.pop||0)>=50?.04:0);
+  else b+=((p.pop||0)-55)/250+((p.inf||0)-50)/350+((p.ace||0)-40)/400;
+  return Math.max(.12,Math.min(.92,b+mod));
+}
+function iniciarDitadura(k){
+  if(!MOLDES_DIT[k]||requisitoDitadura(k))return false;
+  const m=MOLDES_DIT[k];P.ditadura.tentativas++;let mod=0;
+  const etapa=i=>{
+    const e=m.etapas[i];
+    ask(`Regime · ${m.ico} ${m.n} (${i+1}/2)`,(i===0?m.d+'\n\n':'')+e.x,e.ops.map(([l,mm,res])=>[l,()=>{
+      mod+=mm;
+      if(i===0){etapa(1);return res}
+      const r=desfechoDitadura(k,mod);return [res+' '+r[0],r[1]];
+    }]));
+  };
+  etapa(0);return true;
+}
+function desfechoDitadura(k,mod){return chance(chanceDitadura(k,mod))?estabelecerRegime(k):falhaDitadura(k)}
+function estabelecerRegime(k){
+  const m=MOLDES_DIT[k],d=P.ditadura,p=P.pol,i=m.ini,j=()=>rnd(-4,4);
+  Object.assign(d,{ativa:true,molde:k,inicio:year(),anos:0,controle:cl(i.controle+j()),repr:cl(i.repr+j()),resist:cl(i.resist+j()),eco:cl(i.eco+j()),legit:cl(i.legit+j()),aliados:{...i.aliados},presos:0,desap:0,fortuna:0,censura:false,flags:{},fim:null});
+  if(k==='golpe'){
+    if(naFarda())sairFarda('Assumiu a Presidência por golpe de Estado');
+    p.cargo={k:'presidente',inicio:year(),fim:year()+100};assumirPolitico('presidente');
+  }else p.cargo.fim=year()+100;
+  p.candidatura=null;p.flags.ditador=year();polS('inf',40);
+  registrarDit('Instauração',m.n);S('fel',3);
+  return [m.abertura+' A partir de agora, o seu governo é: '+m.regime+'.',''];
+}
+function falhaDitadura(k){
+  const p=P.pol,m=MOLDES_DIT[k];registrarDit('Tentativa fracassada',m.n);S('fel',-12);
+  if(k==='golpe'){
+    p.inelegivelAte=year()+20;
+    const e=expulsarFarda('Expulsão por tentativa de golpe',false);
+    recolherPrisao(rnd(8,18),'Tentativa de golpe de Estado');
+    return ['O golpe fracassou: os outros quartéis não aderiram e o Judiciário agiu rápido. '+e[0]+' Você foi condenad'+o_a()+' por atentado contra o Estado de Direito.',B];
+  }
+  polS('pop',-25);polS('ace',-20);polS('inf',-15);
+  if(chance(.45)){encerrarMandato('Impeachment');p.inelegivelAte=year()+8;return ['O Congresso, os tribunais e as ruas reagiram juntos. Você sofreu impeachment e ficou inelegível por oito anos.',B]}
+  return ['A tentativa de concentrar poder foi barrada pelo Congresso e pelo Supremo. Você segue no cargo, mas desgastad'+o_a()+' e vigiad'+o_a()+' de perto.',B];
+}
+// ===== o regime por dentro =====
+const EF_DIT={...EF_GERAL,controle:v=>dS('controle',v),repr:v=>dS('repr',v),resist:v=>dS('resist',v),eco:v=>dS('eco',v),legit:v=>dS('legit',v),forcas:v=>dA('forcas',v),igreja:v=>dA('igreja',v),emp:v=>dA('emp',v),midia:v=>dA('midia',v),
+  presos:v=>{P.ditadura.presos+=v},desap:v=>{P.ditadura.desap+=v},fam:v=>relFamilia(v),trauma:v=>traumaS(v),
+  sancoes:()=>{P.ditadura.flags.sancoes=year()},propaganda:()=>{P.ditadura.flags.propaganda=year()},obras:()=>{P.ditadura.flags.obras=year()},
+  fortuna:v=>{M(v,'Vantagens do poder');P.ditadura.fortuna+=v}};
+const evD=(id,t,x,ops,ok=()=>true)=>({id:'d'+id,t,x,ok:()=>emDitadura()&&ok(),ch:compilarOpcoes(ops,EF_DIT,t,{plain:true})});
+const moldeDit=k=>()=>P.ditadura.molde===k;
+const EVENTOS_DIT=[
+  evD('panelaco','🥁 Panelaço','À noite, o barulho de panelas toma as janelas do país inteiro. Nas ruas, faixas e cartazes pedem o fim do regime.',[
+    ['Ignorar e esperar passar',{legit:-4,resist:3},'O barulho durou uma semana e foi crescendo. O silêncio do Palácio foi lido como fraqueza.'],
+    ['Ordenar que a polícia dispersasse as ruas',{repr:6,resist:-2,legit:-6,presos:[40,200]},'A repressão esvaziou as praças, mas não os rancores.'],
+    ['Fazer um pronunciamento prometendo reformas',{legit:3,controle:-3,resist:-2},'Você prometeu o que não pretende cumprir. Por ora, a rua acreditou.']
+  ]),
+  evD('estudantes','🎓 Estudantes na rua','Estudantes ocuparam as universidades pedindo liberdade e eleições. A polícia está a postos e o reitor espera ordens.',[
+    ['Mandar a tropa de choque desocupar os prédios',{repr:8,resist:-3,legit:-6,presos:[60,300],trauma:2},'A ocupação terminou em um dia, com muitos presos e uma geração que não vai esquecer.'],
+    ['Abrir uma mesa de negociação',{legit:4,controle:-4,resist:-2},'A negociação desmobilizou parte do movimento, e a outra parte pediu mais.'],
+    ['Cortar as verbas das universidades',{eco:-2,legit:-3,resist:3},'As aulas foram suspensas. Os estudantes foram para as praças.']
+  ]),
+  evD('greve','🏭 Greve geral','Metalúrgicos, motoristas e bancários cruzaram os braços ao mesmo tempo. O país parou por 72 horas.',[
+    ['Decretar a greve ilegal e prender os líderes',{repr:7,presos:[30,150],resist:2,eco:-3,legit:-5},'Os líderes foram presos, mas a greve virou símbolo.'],
+    ['Negociar um aumento salarial',{eco:-3,legit:5,resist:-3,emp:-6},'Os empresários gritaram, mas os trabalhadores voltaram ao serviço.'],
+    ['Ameaçar demitir quem não voltar',{repr:3,eco:-2,legit:-3,resist:2},'Metade voltou por medo e metade ficou por raiva.']
+  ]),
+  evD('jornalista','📰 O jornalista que sumiu','Um jornalista que criticava o regime desapareceu. Os colegas fazem manifestações na porta do jornal, e a imprensa estrangeira pergunta pelo paradeiro dele.',[
+    ['Negar qualquer envolvimento e abrir uma investigação de fachada',{repr:3,legit:-4,midia:-6,sancoes:1},'A investigação foi arquivada em dez dias. Ninguém acreditou.'],
+    ['Mandar a polícia investigar de verdade',{legit:3,repr:-2,controle:-2},'O jornalista foi achado detido num quartel e solto, ferido e intimidado. O caso virou escândalo, mas foi contido.'],
+    ['Fazer uma ameaça pública à imprensa',{controle:3,repr:6,midia:-10,legit:-6,desap:1},'O recado foi dado. O jornal fechou na semana seguinte.']
+  ]),
+  evD('filho','🧑 O seu filho na oposição','Um dos seus filhos adultos foi visto numa manifestação contra o regime. Os serviços de inteligência trouxeram o relatório para a sua mesa.',[
+    ['Pedir que ele pare, pelo bem da família',{fam:-8,fel:-3},'Ele ouviu calad@ e saiu. Passou dois anos sem falar com você.'],
+    ['Deixar que siga a própria consciência',{fam:6,legit:-2,fel:2},'Você admitiu que ele tem direito de pensar diferente. A família respirou, e o regime estranhou.'],
+    ['Mandar a polícia dar um susto, "para o bem dele"',{fam:-30,repr:4,fel:-10,trauma:4},'Ele voltou machucado e olhou para você como para um estranho. Aquilo não tem volta.']
+  ],()=>P.fil.some(f=>f.a>=17&&f.vivo!==false)),
+  evD('conjuge','💔 "Renuncie, por nós"','Seu par pede que você renuncie e salve a família do que vem pela frente. Diz que não reconhece mais a pessoa com quem casou.',[
+    ['Ouvir e prometer que vai pensar',{fam:3,fel:-2},'A conversa acabou em abraço. A promessa ficou sem resposta.'],
+    ['Dizer que o poder não é um favor, e sim um dever',{fam:-8,fel:-4},'O silêncio entre vocês durou meses.'],
+    ['Mandar o par para uma temporada no exterior',{fam:-4,fel:-3,eco:0},'A distância evitou a briga. A confiança, não.']
+  ],()=>!!P.par&&P.par.vivo!==false),
+  evD('amigo','🕯️ O velho amigo na lista','Um amigo de juventude aparece na lista de opositores a serem presos. Ele pede a sua ajuda, pelos velhos tempos.',[
+    ['Usar o poder para tirá-lo da lista',{legit:-2,controle:-2,fel:3,fam:2},'Ele agradeceu com os olhos cheios de lágrimas. Mas a lista era longa, e outros dois nomes entraram no lugar dele.'],
+    ['Deixar a lista seguir',{repr:3,fel:-6,trauma:3},'O amigo foi preso e nunca mais te procurou.'],
+    ['Mandar avisar para ele fugir do país',{fel:2,controle:-1},'Ele cruzou a fronteira numa madrugada. Vocês nunca mais se falaram, mas ele está vivo.']
+  ]),
+  evD('sancoes','🌐 Sanções internacionais','Governos estrangeiros anunciaram sanções por violações de direitos humanos: bens de dirigentes bloqueados, vistos cancelados e crédito cortado.',[
+    ['Acusar os estrangeiros de interferência',{legit:3,eco:-4,sancoes:1,controle:2},'O discurso de soberania deu certo com a sua base. O dinheiro, não.'],
+    ['Soltar uma parte dos presos políticos',{legit:3,repr:-6,resist:-2,sancoes:1},'A medida aliviou a pressão. Você ganhou tempo, mas perdeu autoridade.'],
+    ['Buscar um aliado poderoso e vender recursos baratos',{eco:2,emp:-4,sancoes:1,legit:-2},'O aliado cobrou caro, mas as portas se abriram.']
+  ]),
+  evD('general','🎖️ O general que conspira','Os serviços de inteligência trazem a notícia: um general respeitado está reunindo oficiais para tirar você do poder.',[
+    ['Prendê-lo antes que aja',{controle:5,repr:6,forcas:-8,presos:[5,20]},'O general foi preso, e o clima nos quartéis ficou pesado.'],
+    ['Promovê-lo e dar um cargo no gabinete',{controle:2,forcas:4,fortuna:30000},'O general virou aliado e ganhou uma sala ao lado da sua. Você passou a dormir pior.'],
+    ['Fingir que não sabe e reforçar a guarda',{controle:-3,forcas:-3,fel:-3},'A conspiração se dissolveu sozinha, ou se escondeu. Você nunca saberá.']
+  ],()=>P.ditadura.aliados.forcas<65),
+  evD('doenca','🏥 Os boatos sobre a sua saúde','Corre o boato de que você está doente. Os adversários se movimentam e os aliados observam de longe.',[
+    ['Aparecer em público e mostrar vitalidade',{legit:3,controle:3,sau:-3},'A foto saiu em todos os jornais. O boato esfriou.'],
+    ['Mandar processar quem espalhou o boato',{repr:4,legit:-3,midia:-5},'Dois blogueiros foram presos. O boato ficou maior.'],
+    ['Fazer um exame completo e descansar',{sau:5,controle:-2,fel:2},'O médico mandou reduzir o ritmo. Você obedeceu, e o governo hesitou.']
+  ]),
+  evD('artistas','🎨 Músicos e escritores censurados','Uma canção sua proibida virou hino clandestino. Artistas estão indo para o exílio e a cultura do país virou um assunto de segurança nacional.',[
+    ['Ampliar a censura',{repr:5,midia:-6,legit:-3,resist:2},'O silêncio virou regra. As canções, no entanto, passaram a circular em fitas cassete.'],
+    ['Convidar os artistas para uma conversa',{legit:3,controle:-2,resist:-2},'Eles foram, ouviram e saíram sem prometer nada. Mas a tensão baixou.'],
+    ['Patrocinar artistas "oficiais"',{legit:2,eco:-1,fortuna:-30000},'O regime ganhou os seus cantores, e o povo ganhou suas fitas escondidas.']
+  ]),
+  evD('inflacao','📈 A inflação dispara','Os preços do pão, do gás e do ônibus sobem toda semana. Filas se formam nos mercados.',[
+    ['Congelar os preços por decreto',{eco:-4,legit:3,emp:-6},'Os preços congelaram, e as prateleiras esvaziaram.'],
+    ['Cortar gastos e subir juros',{eco:3,legit:-4,emp:4,resist:2},'A inflação desacelerou, mas o desemprego subiu.'],
+    ['Culpar o inimigo externo',{legit:-1,controle:1,propaganda:1},'O discurso colou em parte do país, e a conta chegou do mesmo jeito.']
+  ]),
+  evD('colheita','🌾 Safra recorde','A safra bateu recorde, e os preços dos alimentos caíram. O regime pode colher os frutos, literalmente.',[
+    ['Fazer propaganda grandiosa em cima do resultado',{legit:6,eco:4,propaganda:1},'Faixas, desfiles e a imagem sua em cima de um trator. O povo, de barriga cheia, sorriu.'],
+    ['Distribuir parte dos lucros ao povo',{legit:8,eco:3,emp:-3},'As filas de benefícios nunca foram tão bem-vindas.'],
+    ['Ficar com a maior parte para o regime',{fortuna:200000,legit:-3,eco:2},'O dinheiro entrou em contas que ninguém vai auditar.']
+  ]),
+  evD('copa','⚽ A seleção na Copa','A seleção vai bem na Copa do Mundo. O país inteiro torce, e o regime precisa decidir como usar o futebol.',[
+    ['Aparecer ao lado dos jogadores e usar a vitória',{legit:6,propaganda:1},'A imagem do Líder levantando a taça saiu em todos os cartazes. O povo gritou, e o regime também.'],
+    ['Deixar o povo festejar em paz',{legit:3,resist:-2,fel:2},'Foi o fim de semana mais tranquilo do ano.'],
+    ['Aproveitar a distração para aprovar medidas impopulares',{legit:-2,controle:3,repr:2},'As medidas passaram enquanto o país olhava para a tela.']
+  ]),
+  evD('rebeldes','🔥 Guerrilha nas periferias','Grupos armados começaram a atacar delegacias e quartéis nas periferias, em nome da liberdade. A cidade vive tensa.',[
+    ['Lançar uma grande operação de repressão',{repr:10,resist:-6,legit:-6,presos:[100,400],desap:[2,12],trauma:3},'A operação desarticulou parte dos grupos, e deixou um rastro de ódio.'],
+    ['Oferecer anistia a quem largar as armas',{legit:5,controle:-3,resist:-4},'Metade dos guerrilheiros aceitou, a outra metade entrou mais fundo na clandestinidade.'],
+    ['Fortificar quartéis e esperar',{controle:-2,eco:-1,resist:3},'A espera deu tempo ao inimigo para se organizar.']
+  ],()=>P.ditadura.resist>=45),
+  evD('auditoria','🔍 O vazamento de contas','Um jornal estrangeiro divulgou documentos sobre desvios e contas secretas ligadas ao seu círculo próximo.',[
+    ['Negar tudo e processar o jornal',{legit:-4,sancoes:1,midia:-4},'O processo foi barulhento. O vazamento também.'],
+    ['Punir um bode expiatório',{legit:2,repr:2,emp:-3},'Um subsecretário assumiu a culpa em rede nacional, e você agradeceu em silêncio.'],
+    ['Devolver parte do dinheiro e pedir desculpas',{legit:3,fortuna:-100000},'A devolução foi simbólica, mas o gesto serviu para acalmar as ruas.']
+  ]),
+  // golpe militar
+  evD('golpeeleicao','🗓️ "E as eleições prometidas?"','A pressão por uma data de eleições cresce dentro e fora do país. A junta prometeu "retorno à normalidade" em um prazo que ninguém cumpre.',[
+    ['Marcar uma data distante e reforçar a censura',{legit:-3,repr:4,controle:2},'A data foi marcada, e o prazo foi esticado de novo na véspera.'],
+    ['Marcar eleições para o ano que vem',{legit:5,controle:-4,resist:-3,forcas:-4},'Os quartéis ficaram em dúvida. A promessa foi cumprida?'],
+    ['Declarar que o povo "ainda não está pronto"',{legit:-6,resist:4,controle:3},'A frase virou piada nas ruas e meme nas rodas.']
+  ],moldeDit('golpe')),
+  evD('linhadura','🪖 A ala "linha-dura"','Uma ala radical da junta exige mais prisões, mais censura e uma "limpeza geral" contra a subversão.',[
+    ['Ceder à linha-dura',{repr:10,presos:[100,500],desap:[3,15],controle:5,legit:-7,resist:3,forcas:5},'A linha-dura ficou satisfeita, e o país ficou com medo.'],
+    ['Enquadrar a linha-dura e manter o seu rumo',{controle:-3,repr:-4,forcas:-6,legit:3},'Você assumiu o risco de ficar sem apoio no quartel.'],
+    ['Dividir o poder com os dois lados',{controle:-1,forcas:-2},'O regime ficou equilibrado, para o bem e para o mal.']
+  ],moldeDit('golpe')),
+  // autoritarismo eleito
+  evD('cortecon','⚖️ A Corte e a reeleição','Um tribunal internacional e a imprensa denunciam que o seu novo mandato viola a Constituição. Os seus advogados dizem que há uma brecha.',[
+    ['Usar a brecha e se reeleger de novo',{controle:4,legit:-3,resist:3,repr:2},'A brecha era grande o bastante para passar um caminhão. A oposição ficou sem recursos.'],
+    ['Respeitar o limite e eleger um sucessor ("afilhado")',{legit:4,controle:-3,fam:2},'O sucessor ganhou, e o poder continuou entre amigos.'],
+    ['Convocar uma consulta popular para "legitimar" o novo mandato',{legit:3,controle:3,resist:-2},'A consulta aprovou com 78%, em eleições com urnas contadas por amigos.']
+  ],moldeDit('eleito')),
+  evD('urnas','🗳️ As urnas e a suspeita','Observadores internacionais dizem ter encontrado irregularidades nas urnas eletrônicas da última eleição.',[
+    ['Expulsar os observadores',{legit:-4,sancoes:1,controle:2},'Os observadores foram embora. A suspeita ficou.'],
+    ['Aceitar uma auditoria "técnica" combinada',{legit:2,controle:-1},'O relatório foi cheio de elogios e vírgulas.'],
+    ['Reconhecer parte dos erros e punir funcionários',{legit:3,repr:2},'Três técnicos pagaram pela suspeita.']
+  ],moldeDit('eleito')),
+  // partido único
+  evD('congressopartido','🚩 O Congresso do Partido','O partido convoca o seu congresso. A ala reformista quer abrir espaço para debate, e a ala ortodoxa quer purgar os "desviacionistas".',[
+    ['Apoiar a purga dos reformistas',{controle:6,repr:6,forcas:-4,legit:-3,presos:[20,80]},'Dezenas de dirigentes foram afastados e alguns presos. O partido ficou mais unido e mais medroso.'],
+    ['Apoiar uma abertura controlada',{legit:5,controle:-4,resist:-2},'A abertura foi limitada, mas já foi o suficiente para assustar a ala ortodoxa.'],
+    ['Segurar a balança e adiar a decisão',{controle:-1},'O congresso terminou em empate técnico e em reuniões fechadas.']
+  ],moldeDit('partido')),
+  evD('comites','🏘️ Os comitês de vigilância','O partido propõe criar comitês de vigilância em cada quarteirão para informar sobre "atividades suspeitas".',[
+    ['Criar os comitês em todo o país',{controle:6,repr:8,legit:-4,resist:-3,presos:[40,200]},'Em seis meses, todo mundo tinha medo do vizinho.'],
+    ['Criar só em áreas sensíveis',{controle:3,repr:3},'A medida foi mais discreta e menos eficaz.'],
+    ['Engavetar a proposta',{legit:2,controle:-2},'A ala ortodoxa reclamou de "frouxidão ideológica".']
+  ],moldeDit('partido')),
+  // teocracia
+  evD('costumes','🧕 A polícia dos costumes','O conselho religioso quer uma força especial para fiscalizar roupas, músicas e comportamentos em público.',[
+    ['Criar a polícia dos costumes',{repr:9,controle:5,legit:-5,resist:4,igreja:5,presos:[30,150]},'Em semanas, as ruas ficaram silenciosas. Em meses, a raiva também ficou.'],
+    ['Limitar a fiscalização a templos e escolas',{repr:3,igreja:-3,legit:1},'O conselho resmungou, mas aceitou.'],
+    ['Recusar e dizer que a fé é uma escolha pessoal',{legit:4,igreja:-12,controle:-4},'O clero ficou furioso. Parte do povo, aliviada.']
+  ],moldeDit('teocracia')),
+  evD('cisma','⛪ O cisma no clero','Uma ala mais moderada do clero critica abertamente os excessos do regime. A ala radical pede a prisão dos "falsos fiéis".',[
+    ['Apoiar os radicais',{repr:6,igreja:6,controle:4,legit:-5,presos:[10,60]},'A ala moderada foi calada. O povo, mais ainda.'],
+    ['Apoiar os moderados',{repr:-4,igreja:-6,legit:5,controle:-3},'Você criou um inimigo dentro do conselho e um aliado fora dele.'],
+    ['Promover um grande congresso religioso para unir os lados',{igreja:3,legit:2,controle:-1},'O congresso terminou com abraços e acusações escondidas.']
+  ],moldeDit('teocracia')),
+  // ditadura pessoal
+  evD('aniversario','🎂 O aniversário do Líder','O país inteiro prepara a festa do seu aniversário: desfiles, bolo gigante e retratos em cada praça. Há quem sussurre que é demais.',[
+    ['Aceitar a festa grandiosa',{legit:5,propaganda:1,eco:-2,midia:3},'A cidade parou. Um senhor na primeira fila chorou e outro, atrás dele, bocejou.'],
+    ['Pedir uma festa mais simples',{legit:3,fam:2},'A modéstia foi bem recebida por quem vive de salário.'],
+    ['Proibir a crítica ao culto e prender os "ingratos"',{repr:6,legit:-4,presos:[20,80]},'Alguém riu da sua faixa, e esse alguém foi preso.']
+  ],moldeDit('caudilho')),
+  evD('herdeiro','👨‍👧 O herdeiro','Os seus aliados começam a discutir quem seria o sucessor do Líder. Alguns sugerem um filho ou um parente; outros, um general leal.',[
+    ['Indicar um filho ou parente de confiança',{controle:3,forcas:-5,legit:-2,fam:4},'A família ficou orgulhosa. O quartel, nem tanto.'],
+    ['Indicar um general leal',{forcas:6,controle:2,fam:-2},'O general agradeceu de joelhos. Um parente ficou ressentido.'],
+    ['Declarar que não existe sucessor, só o Líder',{legit:1,controle:3,fel:-1},'Você cortou o debate. A tensão passou para o subsolo.']
+  ],moldeDit('caudilho'))
+];
+const ACOES_DIT=[
+  {k:'decreto',grp:'Controle',n:'🚧 Decretar estado de sítio e toque de recolher',d:'Controle +, repressão +, apoio −',fx:()=>{dS('controle',8);dS('repr',8);dS('legit',-4);dS('resist',-4);return 'As ruas esvaziaram às nove da noite, e as patrulhas passaram a ser o único movimento.'}},
+  {k:'censura',grp:'Controle',n:'📵 Censurar a imprensa',d:'Controle +, imprensa aliada −',ok:()=>!P.ditadura.censura,fx:()=>{const d=P.ditadura;d.censura=true;dS('controle',5);dS('repr',6);dS('legit',-3);dA('midia',-15);return 'Censores passaram a ler as matérias antes da impressão. Os jornais saíram com espaços em branco, e o público aprendeu a ler as entrelinhas.'}},
+  {k:'prender',grp:'Controle',n:'⛓️ Prender opositores',d:'Resistência −, repressão +, apoio −',fx:()=>{const n=rnd(60,500);P.ditadura.presos+=n;dS('resist',-10);dS('repr',10);dS('legit',-5);dA('midia',-3);if(chance(.35)){P.ditadura.flags.sancoes=year();return `${n} opositores foram presos numa só noite. Governos estrangeiros reagiram com notas duras.`}return `${n} opositores foram presos numa só noite. Os cárceres lotaram, e o medo se espalhou.`}},
+  {k:'inteligencia',grp:'Controle',n:'🕵️ Ampliar o serviço de inteligência',d:'Controle +, resistência −',fx:()=>{dS('controle',6);dS('repr',8);dS('resist',-6);P.ditadura.presos+=rnd(10,60);return 'O serviço de inteligência ganhou verba, grampos e uma rede de informantes por todo o país. Todo mundo passou a falar baixo.'}},
+  {k:'purga',grp:'Controle',n:'🧹 Purgar oficiais e dirigentes suspeitos',d:'Controle +, aliado militar −',fx:()=>{dS('controle',7);dA('forcas',-8);dS('repr',6);P.ditadura.presos+=rnd(5,30);return 'Dezenas de oficiais e dirigentes foram afastados por "falta de lealdade". Os que ficaram passaram a olhar mais para os lados do que para você.'}},
+  {k:'constituicao',grp:'Institucional',n:'📜 Reformar a Constituição',d:'Controle +, apoio −',fx:()=>{dS('controle',9);dS('legit',-4);const t={golpe:'Um novo Ato Institucional deu a você o poder de cassar mandatos e suspender direitos.',eleito:'Uma emenda "de emergência" alongou os mandatos e reduziu o poder do Supremo.',partido:'O novo estatuto do partido virou lei suprema e subordinou todos os poderes.',teocracia:'A Lei Sagrada foi proclamada: tribunais e escolas passaram a seguir o conselho religioso.',caudilho:'A nova Constituição, escrita sob medida, deu a você poderes ilimitados e mandato vitalício.'}[P.ditadura.molde];return t}},
+  {k:'propaganda',grp:'Popularidade',n:'📣 Campanha de propaganda',d:'Apoio popular +',fx:()=>{P.ditadura.flags.propaganda=year();dS('legit',7);dA('midia',3);return 'Cartazes, jingles e programas de TV encheram o país. Em pesquisas controladas, o regime nunca foi tão popular.'}},
+  {k:'obras',grp:'Popularidade',n:'🏗️ Plano de obras e "milagre econômico"',d:'Economia +, empresários +',fx:()=>{const d=P.ditadura;d.flags.obras=year();dS('eco',7);dS('legit',4);dA('emp',6);if(chance(.3)){const v=rnd(150000,600000);d.fortuna+=v;M(v,'Superfaturamento de obras');dS('legit',-2);return `As obras mudaram a paisagem: estradas, usinas e estádios. Parte do dinheiro sumiu no meio do caminho, e ${R$(v)} foi parar nas suas contas.`}return 'Estradas, usinas e estádios nasceram de uma só vez. A economia respirou, e o povo, com emprego, aplaudiu.'}},
+  {k:'comprar',grp:'Alianças',n:'💰 Comprar a lealdade dos quartéis',d:'Aliado militar ++, economia −',fx:()=>{dA('forcas',12);dS('eco',-4);return 'Os soldos subiram, e os generais ganharam apartamentos e carros. A lealdade dos quartéis, por enquanto, está garantida.'}},
+  {k:'igreja',grp:'Alianças',n:'⛪ Aproximar-se das igrejas e templos',d:'Aliado religioso +, apoio +',fx:()=>{dA('igreja',12);dS('legit',3);return 'Você inaugurou templos, deu isenção de impostos e foi abençoad'+o_a()+' em rede nacional. O púlpito passou a falar bem de você.'}},
+  {k:'empresarios',grp:'Alianças',n:'🏦 Agradar os empresários',d:'Aliado empresarial +, economia +, apoio −',fx:()=>{dA('emp',10);dS('eco',3);dS('legit',-2);return 'Os grandes empresários ganharam crédito barato e isenções. O mercado respirou, e o povo, não.'}},
+  {k:'viagem',grp:'Alianças',n:'🛫 Visita de Estado a um país aliado',d:'Economia +, sanções −',fx:()=>{const d=P.ditadura;dS('eco',2);dS('legit',3);if(d.flags.sancoes>=year()-2){d.flags.sancoes=0}return 'Apertos de mão, banquetes e um acordo comercial. Pelo menos um país ainda trata o regime como um parceiro.'}},
+  {k:'desvio',grp:'Poder pessoal',n:'🧳 Desviar verbas para o círculo do poder',d:'Fortuna pessoal +, apoio −',fx:()=>{const v=rnd(400000,2000000);P.ditadura.fortuna+=v;M(v,'Desvio de verbas do regime');dS('legit',-3);dS('eco',-3);dA('emp',2);return `Contratos inflados e empresas de fachada renderam ${R$(v)} em contas que ninguém vai auditar.`}},
+  {k:'familia',grp:'Poder pessoal',n:'🍽️ Jantar com a família no Palácio',d:'Relação com a família +, felicidade +',ok:()=>pessoasProximas().length>0,fx:()=>{relFamilia(8);S('fel',5);return ['O jantar foi curto e silencioso. Pelo menos por uma noite, ninguém falou de política.',G]}},
+  {k:'abertura',grp:'Saída',n:'🌿 Abertura política (distensão)',d:'Repressão −, apoio +, controle −',fx:()=>{dS('repr',-15);dS('resist',-6);dS('legit',8);dS('controle',-8);P.ditadura.presos=Math.max(0,P.ditadura.presos-rnd(30,200));return 'Presos políticos foram soltos, exilados foram anistiados e a censura afrouxou. O país respirou, e os radicais do regime ficaram furiosos.'}},
+  {k:'eleicoes',grp:'Saída',free:1,n:'🗳️ Convocar eleições livres e deixar o poder',d:'Encerra o regime em transição pacífica',fx:()=>{transicaoPacifica();return ''}}
+];
+function fimRegime(tipo,causa){
+  const d=P.ditadura,p=P.pol;if(!d.ativa)return;
+  d.ativa=false;d.fim={ano:year(),tipo,causa,anos:d.anos};d.legadoAnos=0;
+  registrarDit('Queda',causa);
+  if(p.cargo)encerrarMandato('Regime encerrado: '+tipo);
+  p.partido=p.partido&&tipo==='transicao'?p.partido:null;p.candidatura=null;
+}
+function transicaoPacifica(){
+  const d=P.ditadura;if(!d.ativa)return false;
+  ask('Regime · 🗳️ Eleições livres','Você decidiu convocar eleições livres e deixar o poder. A transição vai exigir negociação com o Congresso, os quartéis e a oposição.',[
+    ['Convocar as eleições e deixar o cargo',()=>{
+      if(!emDitadura())return '';
+      const julga=chance(Math.min(.8,d.repr/150+d.presos/3000));
+      fimRegime('transicao','Transição pacífica');P.pol.inelegivelAte=year()+8;
+      if(julga){recolherPrisao(rnd(3,9),'Crimes contra os direitos humanos durante o regime');return ['Eleições livres aconteceram, e a Justiça de transição chegou a você: condenação por violações cometidas durante o regime.',B]}
+      S('fel',6);return ['Eleições livres aconteceram. Você entregou a faixa ao sucessor e saiu pela porta da frente, com anistia negociada e a história para julgar.',G];
+    }],
+    ['Voltar atrás',()=>'Você preferiu esperar. O poder ainda é seu.']
+  ]);
+  return true;
+}
+function quedaRegime(causa){
+  const d=P.ditadura;if(!d.ativa)return;
+  ask('Regime · 💥 A queda',`${causa} O regime está caindo, e você tem poucas horas para decidir o que fazer.`,[
+    ['Negociar uma transição com anistia',()=>{
+      if(!emDitadura())return '';
+      if(chance(.35+(d.aliados.forcas-30)/150+d.legit/300)){fimRegime('anistia',causa);P.pol.inelegivelAte=year()+12;S('fel',-6);return ['A negociação funcionou: você entregou o poder em troca de anistia. Está livre, mas a sua carreira política acabou.',G]}
+      fimRegime('preso',causa);recolherPrisao(rnd(10,22),'Crimes contra a ordem democrática');return ['A negociação fracassou: o novo governo recusou a anistia, e você foi preso.',B];
+    },()=>d.aliados.forcas<35&&d.legit<30],
+    ['Fugir para o exílio com o que for possível',()=>{
+      if(!emDitadura())return '';
+      fimRegime('exilio',causa);P.pol.inelegivelAte=year()+60;
+      M(-Math.min(Math.max(0,P.m),Math.round(P.m*.35)),'Bens confiscados pelo novo governo');S('fel',-12);
+      return ['Você cruzou a fronteira de madrugada e vive no exílio, com uma parte da fortuna e todo o peso da história. O governo novo confiscou o resto.',B];
+    }],
+    ['Entregar-se e responder à Justiça',()=>{
+      if(!emDitadura())return '';
+      fimRegime('preso',causa);recolherPrisao(rnd(12,28),'Violações de direitos humanos e crimes contra a ordem democrática');return ['Você se entregou e vai responder pelos anos de regime. A história está no tribunal.',B];
+    }],
+    ['Resistir até o fim',()=>{
+      if(!emDitadura())return '';
+      if(chance(.5)){fimRegime('morte',causa);die('o colapso do regime, na resistência final');return ''}
+      fimRegime('preso',causa);recolherPrisao(rnd(18,30),'Resistência armada e violações de direitos humanos');return ['A resistência acabou, e você foi preso na última linha de defesa.',B];
+    }]
+  ]);
+}
+function ferirAtentadoRegime(g=1){
+  const dano=Math.round(rnd(15,40)*g);S('sau',-dano);traumaS(10);S('fel',-6);
+  if(P.s.sau<=0){die('um atentado contra o regime');return ''}
+  return [`O atentado feriu você: perdeu ${dano} de saúde e dormiu uma semana com guarda no quarto. O regime ficou mais fechado e a paranoia, mais funda.`,B];
+}
+function atentadoContraRegime(){
+  const d=P.ditadura;
+  ask('Regime · 🎯 Atentado contra o regime','Um grupo de opositores tentou matar você a caminho de uma cerimônia oficial. A guarda reagiu, mas a situação é grave.',[
+    ['Acionar a guarda pessoal e sair no carro blindado',()=>{if(!emDitadura())return '';if(chance(.82)){dS('controle',3);return ['A guarda pessoal funcionou. Você saiu ileso, e o atentado virou prova do "perigo do inimigo".',G]}return ferirAtentadoRegime()}],
+    ['Seguir a agenda para mostrar força',()=>{if(!emDitadura())return '';if(chance(.55)){dS('legit',4);dS('controle',4);return ['Você apareceu em público horas depois, de terno impecável. A imagem de força cresceu.',G]}return ferirAtentadoRegime(1.4)}],
+    ['Ordenar uma caçada aos responsáveis',()=>{if(!emDitadura())return '';dS('repr',10);d.presos+=rnd(80,400);dS('resist',-6);dS('legit',-5);return ['A caçada prendeu centenas e destruiu dois grupos. As rusgas do medo entraram em todas as casas.',B]}]
+  ]);
+}
+function eventoDitadura(){
+  const d=P.ditadura,pool=EVENTOS_DIT.filter(e=>(d.eventos[e.id]??-99)<year()-3&&e.ok());
+  if(!pool.length)return false;
+  const e=pick(pool);d.eventos[e.id]=year();
+  ask('Regime · '+e.t,e.x,e.ch);return true;
+}
+function anoDitadura(){
+  const d=P.ditadura;if(!d||!P.vivo)return;
+  if(!d.ativa){anoLegado();return}
+  if(estaPreso()){fimRegime('preso','O líder foi preso');return}
+  d.anos++;
+  const f=d.flags,al=d.aliados;
+  dS('eco',rnd(-6,5)-(f.sancoes>=year()-2?4:0)+(f.obras>=year()-2?3:0)-(d.resist>70?3:0));
+  dS('legit',(d.eco-50)/12-d.repr/45+(f.propaganda>=year()-1?3:0)+rnd(-3,2)-(d.anos>8?1:0));
+  dS('resist',(50-d.legit)/9+(d.eco<40?3:-1)-d.repr/35+d.presos/80+rnd(-2,3));
+  dS('controle',(al.forcas-50)/14-(d.resist-50)/12+d.repr/40+rnd(-3,3));
+  for(const k of Object.keys(al))dA(k,rnd(-3,2));
+  M(rnd(40000,160000),'Verbas de representação do regime');
+  S('fel',-rnd(0,3)-(d.resist>=60?2:0));S('sau',-rnd(0,2));
+  if(d.repr>=60)relFamilia(-3);
+  if((d.controle<=18&&chance(.7))||(d.resist>=90&&d.controle<45&&chance(.6))){quedaRegime('A revolta tomou as ruas e as forças de segurança se recusaram a reprimir.');return}
+  if(al.forcas<=22&&d.controle<40&&chance(.5)){quedaRegime('Os generais retiraram o apoio e deram um ultimato.');return}
+  if(d.resist>=60&&chance((d.resist-40)/300))atentadoContraRegime();
+  if(!P.vivo)return;
+  eventoDitadura();
+}
+// ===== depois da queda: o legado =====
+const EVENTOS_LEGADO=[
+  evL('comissao','⚖️ A Comissão da Verdade','Uma comissão da verdade quer ouvir você sobre os presos, os desaparecidos e a tortura nos porões do regime. Vítimas e familiares estarão na sala.',[
+    ['Depor e assumir parte da responsabilidade',{fel:-3,trauma:-2,fam:2},'Foram quatro horas de depoimento. Um senhor na plateia chorou e outro levantou para ir embora. Foi um passo penoso e necessário.'],
+    ['Depor e negar tudo',{fel:-2,fam:-3},'Você repetiu a versão oficial. A sala ficou em silêncio, e seus filhos viram.'],
+    ['Recusar o convite',{fel:-1,fam:-2},'A comissão registrou a ausência. O seu silêncio virou capítulo do relatório.']
+  ]),
+  evL('estatua','🗿 A estátua derrubada','Uma estátua sua, erguida no tempo do regime, foi derrubada por uma multidão. A cena virou imagem do dia.',[
+    ['Ver a notícia em silêncio',{fel:-3},'Você ficou sentad@, olhando a tela. Ninguém ligou nem bateu à porta.'],
+    ['Dar uma declaração defendendo o seu legado',{fel:-1,fam:-1},'A declaração foi ignorada pela imprensa e comentada com raiva nas redes.']
+  ]),
+  evL('neto','👧 A pergunta do neto','Um neto, de uns dez anos, pergunta direto: "Vovô(ó), o que você fez no governo? Na escola disseram que você era um ditador."',[
+    ['Contar a verdade com cuidado',{fel:-2,fam:4,trauma:-2},'Você explicou o que dava, sem enfeites. Ele ouviu em silêncio e te abraçou.'],
+    ['Mudar de assunto',{fel:-3,fam:-2},'Ele percebeu que era assunto proibido, e o silêncio entre vocês ficou grande.']
+  ],()=>(P.netos||[]).some(n=>n.vivo!==false&&n.a>=6)),
+  evL('memorial','🕯️ O memorial das vítimas','Um memorial com os nomes dos presos e desaparecidos foi inaugurado, e o seu nome aparece numa placa explicativa.',[
+    ['Ficar longe, em silêncio',{fel:-2},'Você viu pela TV. Os nomes passaram na tela por vinte minutos.'],
+    ['Mandar flores com uma nota anônima',{fel:1,fam:1},'As flores foram colocadas, mas a nota foi rasgada pelos organizadores.']
+  ])
+];
+function evL(id,t,x,ops,ok=()=>true){return {id:'l'+id,t,x,ok:()=>!!P.ditadura?.fim&&ok(),ch:compilarOpcoes(ops,EF_DIT,t,{plain:true})}}
+function anoLegado(){
+  const d=P.ditadura;if(!d.fim||d.legadoAnos>25)return;
+  d.legadoAnos++;
+  const pool=EVENTOS_LEGADO.filter(e=>e.ok()&&(d.eventos[e.id]??-99)<year()-6);
+  if(pool.length&&chance(.2)){const e=pick(pool);d.eventos[e.id]=year();ask('Regime · '+e.t,e.x,e.ch)}
+}
+// ===== tela do regime (aparece no fim da aba Política) =====
+function renderRegime(){
+  const d=P.ditadura,p=P.pol;let h='';
+  if(d.ativa){
+    const m=MOLDES_DIT[d.molde],al=d.aliados;
+    h+=`<div class="pol-hero" style="--pc:#111827"><div class="pol-ico">${m.ico}</div><div><b>${esc(tituloDit())}</b><small>${esc(m.n+' · '+m.regime+' · desde '+d.inicio)}</small></div></div>`;
+    h+=`<div class="pol-meters">${uiBarra('Controle',d.controle,'linear-gradient(90deg,#6366f1,#4338ca)','🏛️')}${uiBarra('Repressão',d.repr,'linear-gradient(90deg,#f87171,#b91c1c)','⛓️')}${uiBarra('Resistência',d.resist,'linear-gradient(90deg,#f59e0b,#ea580c)','✊')}${uiBarra('Economia',d.eco,'linear-gradient(90deg,#22c55e,#15803d)','📈')}${uiBarra('Apoio popular',d.legit,'linear-gradient(90deg,#0ea5e9,#6366f1)','👍')}</div>`;
+    h+=uiFatos([['Anos no poder',String(d.anos)],['Aliado militar',al.forcas+'%'],['Aliado religioso',al.igreja+'%'],['Aliado empresarial',al.emp+'%'],['Aliado na mídia',al.midia+'%'],['Presos políticos',String(d.presos)],['Desaparecidos',String(d.desap)],['Censura',d.censura?'Ativa':'Não'],['Fortuna do poder',R$(d.fortuna)],['Sanções',d.flags.sancoes>=year()-2?'Em vigor':'Não']]);
+    let g='';
+    for(const a of ACOES_DIT){
+      if(a.ok&&!a.ok())continue;
+      if(a.grp!==g){g=a.grp;h+=`<h5>${a.grp}</h5>`}
+      h+=uiBtn('reg:'+a.k,a.n,a.d+(a.free?'':' · 1 ponto'),a.free?'':bloqueioTempo('reg:'+a.k));
+    }
+    if(d.historico.length)h+='<h5>📜 História do regime</h5>'+uiFatos(d.historico.slice(-6).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
+    return h;
+  }
+  const podeVer=p.cargo?.k==='presidente'||(naFarda()&&['eb','mb','fab'].includes(P.farda.corp)&&['sup','gen'].includes(nivelFarda()));
+  if(d.fim)h+='<h5>👑 Legado do regime</h5>'+uiFatos([['Regime',MOLDES_DIT[d.molde].n],['Duração',d.anos+' ano(s)'],['Como terminou',({transicao:'Transição pacífica',anistia:'Transição com anistia',exilio:'Exílio',preso:'Prisão',morte:'Morte'}[d.fim.tipo])||d.fim.tipo],['Presos políticos',String(d.presos)]]);
+  else if(podeVer&&P.age>=35){
+    h+='<h5>👑 Poder absoluto</h5><p class="relmuted">Instaurar uma ditadura é um caminho sem volta fácil: economia, repressão e resistência passam a ser medidas todo ano, e a queda do regime pode terminar em exílio, prisão ou morte. Cada molde tem a sua história.</p>';
+    for(const [k,m] of Object.entries(MOLDES_DIT))h+=uiBtn('reg:instaurar:'+k,m.ico+' '+m.n,m.regime+' · '+m.d,requisitoDitadura(k));
+  }
+  return h;
+}
+function executarRegime(k){
+  const [,acao,arg]=k.split(':');
+  if(!P.vivo||estaPreso())return false;
+  if(acao==='instaurar')return iniciarDitadura(arg);
+  if(!emDitadura())return false;
+  const a=ACOES_DIT.find(x=>x.k===acao);if(!a||(a.ok&&!a.ok()))return false;
+  if(a.free){const r=a.fx();if(r){const[t,c]=Array.isArray(r)?r:[r,G];log(t,c);mostrarResultado(t,c)}render();save();return true}
+  if(bloqueioTempo('reg:'+acao))return false;
+  act('reg:'+acao,a.fx);return true;
+}
+
+// ===== atentados terroristas: eventos raros, sem cenas gráficas, em três papéis (testemunha, sobrevivente, vítima) e um raríssimo de perda de família =====
+function novoTerror(){return {ataques:[],vitima:0,testemunha:0,luto:null,ultimo:-99,flags:{},eventos:{}}}
+const ATAQUES=[
+  {id:'metro',ico:'🚇',onde:'uma estação de metrô lotada no horário de pico',nome:'Atentado no metrô'},
+  {id:'show',ico:'🎤',onde:'uma casa de shows durante uma apresentação',nome:'Atentado na casa de shows'},
+  {id:'shopping',ico:'🛍️',onde:'um shopping center num sábado de movimento',nome:'Atentado no shopping'},
+  {id:'estadio',ico:'🏟️',onde:'a entrada de um estádio antes de um clássico',nome:'Atentado no estádio'},
+  {id:'feira',ico:'🥬',onde:'uma feira livre numa manhã de domingo',nome:'Atentado na feira'},
+  {id:'trem',ico:'🚆',onde:'uma plataforma de trem na hora do rush',nome:'Atentado na estação de trem'}
+];
+const EF_TERR={...EF_GERAL,trauma:v=>traumaS(v),fam:v=>{for(const n of pessoasProximas())n.rel=ganho(n.rel,v)},
+  apoio:()=>{if(P.terror.luto)P.terror.luto.apoio=true},forca:v=>{if(P.terror.luto)P.terror.luto.forca=cl(P.terror.luto.forca+v)}};
+const evT=(id,t,x,ops,ok=()=>true)=>({id:'t'+id,t,x,ok,ch:compilarOpcoes(ops,EF_TERR,t,{plain:true})});
+function sortearAtaque(){return pick(ATAQUES)}
+function registrarAtaque(a,papel,extra={}){
+  const T=P.terror;T.ataques.push({ano:year(),id:a.id,papel,...extra});if(T.ataques.length>10)T.ataques.shift();T.ultimo=year();
+}
+// quem entra na tragédia: cônjuge e filhos vivos; sem eles, pais e irmãos
+function familiaDoAtentado(){
+  const nucleo=[P.par,...P.fil].filter(n=>n&&n.vivo!==false&&!n.ausente);
+  if(nucleo.length)return nucleo;
+  return [...P.pais,...(P.irmaos||[])].filter(n=>n&&n.vivo!==false&&!n.ausente);
+}
+function atentado(papel,opts={}){
+  const a=opts.ataque||sortearAtaque(),T=P.terror;
+  if(papel==='testemunha')return atentadoTestemunha(a);
+  if(papel==='sobrevivente')return atentadoSobrevivente(a);
+  if(papel==='vitima')return atentadoVitima(a);
+  if(papel==='familia')return atentadoFamilia(a);
+  return false;
+}
+function atentadoTestemunha(a){
+  const T=P.terror;T.testemunha++;registrarAtaque(a,'testemunha');
+  ask('Atentado · '+a.ico+' '+a.nome,`Você estava perto de ${a.onde} quando houve uma explosão. Você não foi atingid${o_a()}, mas viu a correria, ouviu os gritos e sentiu o chão tremer. O que você faz?`,[
+    ['Ajudar quem está ferido até a chegada do resgate',()=>{traumaS(18);S('fel',-6);S('sau',-2);return ['Você ficou ali até as ambulâncias chegarem, com as mãos tremendo e a camisa suja. Disseram depois que a sua ajuda fez diferença para pelo menos uma pessoa.',G]}],
+    ['Sair dali o mais rápido possível',()=>{traumaS(24);S('fel',-8);return ['Você correu até não aguentar mais. Nos dias seguintes, o barulho de uma porta batendo já faz o seu coração disparar.',B]}],
+    ['Ligar para a família e avisar que está bem',()=>{traumaS(20);S('fel',-5);for(const n of pessoasProximas())n.rel=ganho(n.rel,2);return ['A voz da sua família do outro lado da linha foi o que te segurou. Vocês ficaram juntos naquela noite.',G]}]
+  ]);
+  return true;
+}
+function atentadoSobrevivente(a){
+  const T=P.terror;T.vitima++;registrarAtaque(a,'sobrevivente');
+  const grave=chance(.4);
+  ask('Atentado · '+a.ico+' '+a.nome,`Você estava em ${a.onde} quando houve uma explosão. Quando acordou no hospital, os médicos disseram que você teve sorte, mas que ${grave?'o caminho de recuperação vai ser longo':'ficará em observação por alguns dias'}.`,[
+    ['Ficar internad@ e começar a recuperação',()=>{
+      const dano=grave?rnd(30,55):rnd(10,25);S('sau',-dano);traumaS(grave?32:24);S('fel',-8);
+      if(P.s.sau<=0){die('um atentado terrorista');return ''}
+      return [`A recuperação foi lenta: ${dano} pontos de saúde perdidos e muitas noites mal dormidas. Você sobreviveu, e isso conta.`,B];
+    }],
+    ['Pedir atendimento particular com acompanhamento psicológico',()=>{
+      if(!temSaldo(8000))return ['Faltou dinheiro para isso. Você acabou ficando com o atendimento do SUS.',B];
+      M(-8000,'Tratamento após atentado');S('sau',-(grave?25:8));traumaS(grave?20:12);S('fel',-4);
+      return ['O tratamento particular, com psicólogo, ajudou a atravessar os primeiros meses.',G];
+    },()=>!temSaldo(8000)],
+    ['Aceitar a indenização do Estado e seguir em frente',()=>{
+      const v=rnd(15000,40000);M(v,'Indenização do Estado às vítimas de atentado');S('sau',-(grave?30:12));traumaS(grave?30:22);S('fel',-6);
+      if(P.s.sau<=0){die('um atentado terrorista');return ''}
+      return [`O Estado pagou ${R$(v)} de indenização. O dinheiro ajuda; o que passou, não se apaga.`,B];
+    }]
+  ]);
+  return true;
+}
+function atentadoVitima(a){
+  const T=P.terror;T.vitima++;registrarAtaque(a,'vitima');
+  // 12% de chance de morte no local, mais alta se a saúde já estava fraca
+  const risco=.12+(P.s.sau<35?.12:0);
+  if(chance(risco)){die('um atentado terrorista');return true}
+  return atentadoSobrevivente(a);
+}
+function atentadoFamilia(a){
+  const T=P.terror,fam=familiaDoAtentado();
+  if(!fam.length)return atentadoTestemunha(a);
+  T.flags.familia=true;registrarAtaque(a,'familia');
+  const perdidos=[];
+  for(const n of fam){if(perdidos.length<(P.par||P.fil.length?4:3)&&(perdidos.length<2||chance(.5)))perdidos.push(n)}
+  const nomes=perdidos.map(n=>n.n||'alguém da sua família');
+  const quem=nomes.length===1?nomes[0]:nomes.slice(0,-1).join(', ')+' e '+nomes.slice(-1);
+  for(const n of perdidos)morrerNPC(n,'Morreu em um atentado terrorista');
+  ask('Atentado · '+a.ico+' A notícia mais terrível',`O telefone tocou no meio de uma tarde comum. Houve um atentado em ${a.onde}, e ${quem} estavam lá. Horas depois, você teve a confirmação: não sobreviveram. Quando o mundo para de fazer sentido, o que você faz?`,[
+    ['Ir ao local e esperar notícias com as outras famílias',()=>{aposPerda(a,perdidos,'local');return ['Você passou a noite num ginásio improvisado, ao lado de outras pessoas que esperavam como você. Dividir o peso fez diferença, ainda que pouca.',B]}],
+    ['Isolar-se e pedir para ficar sozinh@',()=>{aposPerda(a,perdidos,'isolado');return ['Você fechou a porta, desligou o telefone e ficou olhando para a parede. O luto veio sem pressa e sem piedade.',B]}],
+    ['Buscar apoio psicológico e religioso imediatamente',()=>{aposPerda(a,perdidos,'apoio');if(temSaldo(2500))M(-2500,'Acompanhamento psicológico');return ['Um psicólogo e uma pessoa de fé sentaram com você nos primeiros dias. Não curou, mas impediu que você se afundasse sozinh@.',B]}]
+  ]);
+  return true;
+}
+function aposPerda(a,perdidos,modo){
+  const T=P.terror;
+  S('fel',-60);traumaS(modo==='apoio'?34:40);S('sau',-rnd(5,15));
+  const ind=rnd(40000,120000);M(ind,'Indenização do Estado às famílias das vítimas');
+  T.luto={ano:year(),quem:perdidos.map(n=>n.n||'?').join(', '),forca:modo==='apoio'?70:modo==='isolado'?100:88,anos:0,apoio:modo==='apoio'};
+  for(const n of pessoasProximas())n.rel=ganho(n.rel,modo==='isolado'?-5:3);
+  if(P.s.sau<=0){die('um atentado terrorista');return}
+}
+// ===== sorte do ano e luto =====
+// sorteio com sequência própria: não consome a semente principal, para o acaso dos outros sistemas não mudar a cada virada
+function sorteioLateral(p){P.seedL=(Math.imul(P.seedL??((P.seed||1)*7+13),1103515245)+12345)>>>0;return P.seedL/4294967296<p}
+function anoTerror(){
+  const T=P.terror;if(!T||!P.vivo)return;
+  if(T.luto){anoLuto();if(!P.vivo)return}
+  if(P.age<10||emGuerra()||T.ultimo>=year()-8)return;
+  const base=.0025;
+  if(!sorteioLateral(base))return;
+  const fam=familiaDoAtentado();
+  const papel=fam.length&&chance(.06)?'familia':pick(['testemunha','testemunha','sobrevivente','vitima']);
+  atentado(papel);
+}
+const EVENTOS_LUTO=[
+  evT('luto1','🕯️ O primeiro aniversário da perda','Um ano se passou desde o atentado. A cidade fez uma homenagem, com velas e nomes lidos em voz alta. Você foi convidad@ a falar.',[
+    ['Falar e contar uma história sobre quem se foi',{fel:4,trauma:-6,forca:-12,fam:4},'Sua voz tremeu, mas você conseguiu. Pessoas que não conhecia vieram te abraçar.'],
+    ['Ir, mas ficar em silêncio',{fel:1,trauma:-2,forca:-5},'Você acendeu uma vela e voltou para casa sem dizer palavra.'],
+    ['Não ir',{fel:-3,trauma:2,forca:2,fam:-2},'Você passou o dia em casa. Ao entardecer, a campainha tocou duas vezes e você não atendeu.']
+  ],()=>P.terror.luto&&P.terror.luto.anos<=2),
+  evT('luto2','📮 A carta de um desconhecido','Chegou uma carta de alguém que estava no mesmo local e sobreviveu. Diz que lembra do rosto de quem você perdeu e queria contar como foram os últimos minutos.',[
+    ['Ler agora, com coragem',{fel:2,trauma:-5,forca:-8},'A carta era dura e bonita. Disse que a pessoa que você perdeu estava sorrindo. Você chorou até a manhã.'],
+    ['Guardar para ler no futuro',{trauma:-1,forca:-2},'A carta ficou na gaveta, esperando.'],
+    ['Responder com um agradecimento',{fel:3,trauma:-3,forca:-6},'Vocês passaram a trocar mensagens. Dois estranhos que carregam o mesmo peso.']
+  ],()=>!!P.terror.luto),
+  evT('luto3','🪑 A cadeira vazia','Uma data especial chegou: um aniversário, uma festa, um domingo à mesa. Há uma cadeira vazia que ninguém ousa ocupar.',[
+    ['Pôr um prato a mais e brindar à memória',{fel:2,trauma:-3,forca:-6,fam:3},'A mesa ficou pesada, depois leve. Alguém contou uma lembrança engraçada e todos riram junto das lágrimas.'],
+    ['Tirar a cadeira da mesa',{fel:-2,forca:2,fam:-2},'Ficou tudo mais organizado e mais vazio.'],
+    ['Sair da cidade naquele dia',{fel:-1,trauma:-1,forca:-1},'A viagem distraiu, mas a saudade foi junto na mala.']
+  ],()=>!!P.terror.luto),
+  evT('luto4','🧳 Arrumar as coisas','É hora de decidir o que fazer com os objetos de quem se foi: roupas, livros, a escova de dentes na pia.',[
+    ['Guardar tudo por enquanto',{fel:-2,forca:3},'Os objetos ficaram no mesmo lugar. A casa virou um museu pequeno.'],
+    ['Escolher poucas coisas e doar o resto',{fel:2,trauma:-3,forca:-8},'Cada sacola foi um adeus. No fim, você ficou com uma foto e um casaco.'],
+    ['Pedir ajuda a um familiar para fazer isso juntos',{fel:3,trauma:-4,forca:-8,fam:5},'Fazer juntos tornou o peso suportável.']
+  ],()=>!!P.terror.luto),
+  evT('luto5','🧠 Gatilhos','Uma queima de fogos, uma porta batendo, uma sirene: de repente, o corpo reage como se tudo estivesse acontecendo de novo.',[
+    ['Procurar terapia especializada em trauma',{$:-1500,fel:3,trauma:-12,forca:-6,apoio:1},'Em poucos meses, a terapia deu nome ao que você sentia e ferramentas para atravessar.'],
+    ['Evitar tudo o que lembra o atentado',{fel:-3,trauma:3,forca:3},'A lista de lugares evitados cresceu. O mundo ficou menor.'],
+    ['Entrar em um grupo de apoio de familiares de vítimas',{fel:4,trauma:-8,forca:-8,apoio:1},'No grupo, ninguém pergunta por que você ainda chora. Todos sabem.']
+  ],()=>!!P.terror.luto),
+  evT('luto6','⚖️ O julgamento','Os responsáveis pelo atentado foram julgados. A família das vítimas é convidada a assistir e a dar um depoimento.',[
+    ['Depor e olhar para os réus',{fel:-2,trauma:-5,forca:-10,fam:2},'Você disse o que precisava ser dito, em voz firme. Depois, sentou e chorou.'],
+    ['Assistir à distância, sem falar',{fel:-1,trauma:-2,forca:-4},'Você acompanhou o julgamento pela TV. A sentença não trouxe de volta o que se perdeu.'],
+    ['Recusar qualquer contato com o processo',{fel:-1,forca:2},'Você preferiu não reviver aquilo. Ninguém te cobrou.']
+  ],()=>!!P.terror.luto&&P.terror.luto.anos>=1),
+  evT('luto7','🌱 Uma causa nascendo','Associações de vítimas estão criando uma fundação para apoiar famílias atingidas e pedir segurança pública. Convidam você para participar.',[
+    ['Entrar e se dedicar à fundação',{fel:5,trauma:-8,forca:-12,fam:3,apoio:1},'Dar um sentido à perda foi o que mais pesou a seu favor. A fundação cresceu e você foi parar na reportagem de capa.'],
+    ['Doar dinheiro e manter distância',{$:-2000,fel:2,trauma:-2,forca:-4},'A doação foi bem-vinda. O afastamento também foi respeitado.'],
+    ['Recusar: não consegue olhar para isso',{fel:-1,forca:2},'A fundação seguiu sem você. As portas ficam abertas.']
+  ],()=>!!P.terror.luto&&P.terror.luto.anos>=2),
+  evT('luto8','💍 Quando o coração volta a se abrir','Anos depois, você percebe que sorriu de verdade. Alguém novo, ou uma velha amizade, trouxe um pouco de leveza de volta.',[
+    ['Permitir-se aproveitar',{fel:5,trauma:-5,forca:-10},'A culpa apareceu e foi embora. Você descobriu que lembrar e viver não se anulam.'],
+    ['Sentir culpa e se afastar',{fel:-3,forca:3},'Você preferiu se manter fiel à dor. Ela te serviu de abrigo e de prisão.']
+  ],()=>!!P.terror.luto&&P.terror.luto.anos>=4)
+];
+function anoLuto(){
+  const T=P.terror,L=T.luto;if(!L)return;
+  L.anos++;
+  S('fel',-Math.round(L.forca/18));
+  if(L.forca>=70&&chance(.1)){const n=pessoasProximas().find(x=>x.rel>0);if(n)n.rel=ganho(n.rel,-3)}
+  L.forca=cl(L.forca-(L.apoio?13:8)-rnd(0,3));
+  if(!temDoenca('depressao')&&DOENCAS.depressao&&L.forca>=45&&!L.apoio&&chance(.18)){adoecer('depressao')}
+  if(L.anos>=10||L.forca<=8){T.flags.luto_superado=year();T.luto=null;S('fel',4);log('O luto não acabou, mas aprendeu a caber dentro de você. Hoje a saudade vem com mais lembranças boas do que dor.',G);return}
+  const pool=EVENTOS_LUTO.filter(e=>e.ok()&&(T.eventos[e.id]??-99)<year()-2);
+  if(pool.length&&chance(.55)){const e=pick(pool);T.eventos[e.id]=year();ask('Atentado · '+e.t,e.x,e.ch)}
+}
+
+// ===== ganchos nos eventos já existentes da carreira militar e política =====
+EVENTOS_FARDA.push(
+  {id:'conspiracao',ok:()=>['eb','mb','fab'].includes(P.farda.corp)&&['cap','sup','gen'].includes(nivelFarda())&&P.farda.merito>=55&&!P.ditadura.ativa&&!P.ditadura.fim&&!P.ditadura.flags.conspirador&&!emGuerra(),t:'O jantar dos coronéis',x:'Um grupo de oficiais convida você para um jantar discreto. Entre um brinde e outro, falam em "restaurar a ordem" e "salvar o país da desordem". Querem saber se podem contar com você.',ch:[
+    ['Ouvir com atenção e demonstrar simpatia',()=>{P.ditadura.flags.conspirador=true;fS('merito',2);fS('integridade',-8);return ['Você saiu do jantar com um nome na agenda e uma curiosidade perigosa. Se um dia a oportunidade vier, os outros vão lembrar de você.',B]}],
+    ['Recusar e avisar que respeita a Constituição',()=>{fS('integridade',8);fS('merito',3);return ['Você deixou claro o seu limite. A conversa acabou educada e gelada.',G]}],
+    ['Denunciar a conversa ao comando',()=>{fS('integridade',12);fS('merito',5);fS('disciplina',2);return ['O comando agradeceu e abriu uma sindicância discreta. Alguns colegas deixaram de te cumprimentar.',G]}]
+  ]},
+  {id:'rumorguerra',ok:()=>['eb','mb','fab'].includes(P.farda.corp)&&!emGuerra()&&!P.guerra?.veterano&&nivelFarda()!=='gen',t:'Boatos de mobilização',x:'Circulam rumores de que o governo pode enviar tropas para um teatro de guerra no exterior. O comando pediu que os oficiais e sargentos mais preparados mantenham os documentos em dia.',ch:[
+    ['Manter-se pronto e se oferecer, se necessário',()=>{fS('merito',3);fS('disciplina',2);return ['Seu nome entrou na lista dos preparados. O que vem depois depende do mundo.',G]}],
+    ['Pedir transferência para uma unidade administrativa',()=>{fS('merito',-3);S('fel',2);return 'Você se afastou do alvo, mas ficou com a pecha de quem foge.'}],
+    ['Não comentar com ninguém',()=>{S('fel',-1);return 'Você guardou o assunto para si e esperou.'}]
+  ]}
+);
+EVENTOS_POL.push(
+  {id:'convitedit',c:['presidente'],t:'O convite autoritário',x:'Um grupo de aliados poderosos pede uma conversa reservada. Dizem que o país "não aguenta mais a desordem" e que você é o único com força para "pôr ordem na casa". Insinuam que bastam poucas mudanças, com apoio do quartel, para garantir a estabilidade do seu governo por muito tempo.',
+    ok:()=>!P.ditadura.ativa&&!P.ditadura.fim&&P.pol.pop>=45,
+    ch:[
+      ['Ouvir e sondar o caminho para concentrar poder',()=>{P.ditadura.flags.conspirador=true;polS('inf',4);polS('ace',-3);return ['Você saiu da reunião com planos nas mãos e uma pergunta na cabeça. A aba Política agora mostra as opções de concentração de poder.',B]}],
+      ['Recusar e reafirmar o compromisso com a Constituição',()=>{polS('ace',5);polS('pop',2);return ['Você deixou claro que governa dentro da lei. A imprensa elogiou, e os aliados ficaram frios.',G]}],
+      ['Denunciar a conspiração ao Congresso',()=>{polS('ace',8);polS('inf',-4);polS('pop',3);return ['A denúncia causou comoção. Você virou herói para uns e traidor para outros.',G]}]
+    ]},
+  {id:'atentadopol',c:['presidente','governador','prefeito'],t:'A resposta ao atentado',x:'Houve um atentado terrorista com vítimas civis em uma capital do país. A população exige respostas, e a imprensa pergunta o que o governo vai fazer.',
+    ok:()=>(P.terror?.ultimo||0)>=year()-1,
+    ch:[
+      ['Decretar luto oficial e prometer apoio às famílias',()=>{polS('pop',4);polS('ace',3);return ['O luto oficial foi respeitado. Famílias agradeceram a presença, e a oposição reconheceu a postura.',G]}],
+      ['Endurecer a segurança com novas leis de emergência',()=>{polS('pop',5);polS('ace',-4);return ['As medidas passaram rápido. Defensores de direitos humanos alertaram para os riscos de abuso.',B]}],
+      ['Pedir calma e cooperação internacional de inteligência',()=>{polS('ace',5);polS('inf',2);return ['Você preferiu a via cautelosa. Alguns acharam fraca, e outros, madura.',G]}]
+    ]}
+);
 
 // ---------- cotidiano ampliado ----------
 const CENAS_VIDA=[
@@ -6304,6 +7588,7 @@ function ageUp(){
   anoPolitica(anterior);
   anoCrime();
   anoFarda();
+  anoGuerra();anoDitadura();anoTerror();if(!P.vivo)return;
   anoArmas();
   anoDoencas();if(!P.vivo)return;
   anoIdentidade();
@@ -6316,7 +7601,7 @@ function ageUp(){
   if(P.age>=65&&P.job&&!P.job.pol&&!P.job.farda&&!P.apos&&P.wy>=15)ask('Aposentadoria',`Você tem ${P.age} anos e ${P.wy} anos de contribuição. Pode se aposentar pelo INSS.`,[['Me aposentar',()=>{P.apos=Math.round(Math.min(Math.max(P.job.sal*.8,1518),8157));sairEmprego('Aposentadoria');S('fel',10);return[`Aposentadoria aprovada: ${R$(P.apos)} por mês.`,G]}],['Continuar trabalhando',()=>'Ainda tem lenha para queimar.']]);
   if(presoNoAno)anoPrisao();
   else if(checarRecaptura())eventoPrisao();
-  else{processarEleicao();pickEvents();aproximacaoSocial();if(P.age===21)ofertaSairDeCasa()}
+  else{processarEleicao();if(!P.guerra?.ativa)pickEvents();aproximacaoSocial();if(P.age===21)ofertaSairDeCasa()}
 
   if(P.s.sau<=0)return die(causaSaude());
   if(P.age>=68&&chance((P.age-66)*.014))return die('causas naturais');
@@ -6456,8 +7741,11 @@ function explicarMorte(c){
   if(P.m<2000&&P.age>=18)fatores.push('a falta de dinheiro para cuidar da saúde');
   if(!temPlano()&&idade>=40)fatores.push('a ausência de plano de saúde e as longas filas do SUS');
   const lista=fatores.length?` Pesaram também ${fatores.slice(0,3).join(', ')}.`:'';
+  fatoresExtras(fatores);
   let porque;
-  if(/confronto|ferimento|tiro|baleado|atingid|disparo|facada|esfaque|opera[cç][aã]o|ocorr[eê]ncia|combat|luta/i.test(c)){
+  const esp=explicacaoEspecial(c);
+  if(esp)porque=esp;
+  else if(/confronto|ferimento|tiro|baleado|atingid|disparo|facada|esfaque|opera[cç][aã]o|ocorr[eê]ncia|combat|luta/i.test(c)){
     if(P.crime?.faccao&&!P.crime.saiu)porque=`A vida no crime cobrou o preço: ${P.crime.calor>=60?'o calor da polícia e dos rivais estava no limite':'a rotina de risco e as dívidas de guerra'} e, num momento de descuido, a violência chegou até você.`;
     else if(P.farda?.corp)porque=`Você morreu em serviço, cumprindo a missão que escolheu. O risco da farda é real, e dessa vez ele venceu.`;
     else porque=`Foi um episódio de violência: ${f.briga?'uma briga que saiu do controle':'você estava no lugar errado, na hora errada'}. A saúde não aguentou os ferimentos.`;
@@ -7240,6 +8528,9 @@ function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
   if(k.startsWith('carr:')){const a=k.slice(5);carreiraAba=['pol','crime','mil'].includes(a)?a:'trab';renderSheet(true);return true}
   if(estaPreso()&&!k.startsWith('prisao:')&&!['agenda','dia','rel-voltar'].includes(k))return false;
+  if(P.guerra?.ativa&&!permitidoNaGuerra(k)&&avisoGuerra())return false;
+  if(k.startsWith('guerra:'))return executarGuerra(k);
+  if(k.startsWith('reg:'))return executarRegime(k);
   if(k==='agenda'){
     ask('Planejar uma data',`Dia atual: ${P.tempo.dia}. Avance dentro deste ano sem aumentar a idade nem recuperar pontos anuais.`,[
       ...[7,30,100].map(n=>[`Avançar ${n} dias`,()=>{open=false;proximoDia(P.tempo.dia+n);return ''},P.tempo.dia+n>DIAS_ANO]),
@@ -7267,6 +8558,7 @@ function executarAcao(k){
 }
 function executarRelacao(id,j){
   if(!P?.vivo||open||P.episodio||estaPreso())return false;
+  if(P.guerra?.ativa&&avisoGuerra())return false;
   const r=RELS();
   const x=listaRelacoes(r).find(x=>String(x.i)===String(id)||x.p.id===id);
   if(!x?.b[j]||bloqueioRelacao(x,j))return false;
@@ -7324,7 +8616,7 @@ function migrate(p){
   if(!p.escola){p.escola=novaEscola();if(p.sch){p.escola.nivel=p.age>=15?'medio':'fund';p.escola.serie=p.age>=15?Math.max(1,p.age-14):Math.max(1,p.age-5)}else if(p.age>=4&&p.age<6)p.escola.nivel='pre'}
   if(p.fac&&p.fac.sem===undefined)Object.assign(p.fac,{sem:p.fac.y*2,periodo:p.fac.y*2,cr:Math.max(5,Math.min(9,(p.fac.resultado||60)/10)),notas:[],atrasos:0,estagio:false,ic:false});
   p.doencas??=[];p.historicoDoencas??=[];p.armas??={legal:0,ilegal:0,treino:0};p.carreiras??={};if(p.job&&!p.job.pol&&!p.job.farda)lembrarCarreira(p.job,p);
-  p.social??=novoSocial();for(const [k,v] of Object.entries({equipe:{},produtos:[],metas:[],hist:[],colabs:0,freq:{ano:0,n:0}}))p.social[k]??=v;p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.crime??=novoCrime();p.farda??=novaFarda();p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;p.sexual??=novaSexualidade();p.trans??=novaIdentidade();
+  p.social??=novoSocial();for(const [k,v] of Object.entries({equipe:{},produtos:[],metas:[],hist:[],colabs:0,freq:{ano:0,n:0}}))p.social[k]??=v;p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();p.crime??=novoCrime();p.farda??=novaFarda();p.guerra??=novaGuerra();p.ditadura??=novaDitadura();p.terror??=novoTerror();p.trauma??=0;p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;p.sexual??=novaSexualidade();p.trans??=novaIdentidade();
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
   p.ativos??={};
