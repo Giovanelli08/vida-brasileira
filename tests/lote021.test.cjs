@@ -20,7 +20,7 @@ function jogo({ age = 30, seed = 21, g = 'F', m = 50000, cls = 1, extra = {} } =
       FES,novaFe,converterFe,anoFe,eventoFe,eventoIntolerancia,marcosFe,menuMudarFe,religiosa,
       DROGAS,vic,experimentar,anoVicios,pararDeUsar,overdose,recaida,riscoRecaida,buscarAjuda,menuUsar,menuParar,ofertaVicio,emTratamento,
       RAMOS,fundarNegocio,anoNegocio,negocioAcoes,valorNegocio,corrigirCaixaNegocio,falencia,sortearCrise,CRISES_NEG,
-      ATIP,TERAPIAS,EVENTOS_ATIP,rolarAtipia,confirmarDx,suspeitaAutismo,anoAtipicos,pedirBpc,menuEscola,menuTerapias,menuCuidados,filhosAtip,cargaCuidado,atualizarCansaco,redeApoio,tetoAno,tetoDia,cansaco,rendaPerCapita,eventoAtip,
+      ATIP,TERAPIAS,EVENTOS_ATIP,rolarAtipia,confirmarDx,suspeitaAutismo,anoAtipicos,pedirBpc,menuEscola,menuTerapias,menuCuidados,filhosAtip,cargaCuidado,atualizarCansaco,redeApoio,cansaco,rendaPerCapita,eventoAtip,
       gravidezAdolescenteEu,gravidezAdolescenteEle,decisaoGravidezEu,nascerGestacoes,anoGravidezAdolescente,pausarEscola,retomarEscola,reacaoFamiliaGravidez,
       acoes021,ficha021,migrar021,anoLote021,executarAcao,renderSheet:()=>0,render,sheetAbrir:k=>{sheet=k}};`);
   const ctx = { document, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, scrollTo() {}, window: {}, Math };
@@ -148,7 +148,6 @@ test('parar de usar: a abstinência cobra um preço e o CAPS aumenta a chance', 
   j.pararDeUsar('alcool', 'sozinho');
   assert.ok(p.s.sau < sau, 'abstinência tira saúde');
   assert.ok(j.cansaco() >= 25, 'e deixa a pessoa esgotada');
-  assert.ok(j.tetoAno() < 12);
 });
 
 test('recaída é um ponto de decisão e pedir ajuda protege', () => {
@@ -341,19 +340,12 @@ test('síndrome de Down é identificada logo no primeiro ano e o texto acolhe', 
   assert.ok(j.EVENTOS_ATIP.find(e => e.id === 'cardio').ok(f, f.atip));
 });
 
-test('cuidar cansa: o cansaço tira pontos e a rede de apoio recupera o fôlego', () => {
+test('cuidar cansa: o cansaço pesa e a rede de apoio recupera o fôlego', () => {
   const j = jogo({ age: 34 }), p = j.personagem();
-  assert.equal(j.tetoAno(), 12);
-  assert.equal(j.tetoDia(), 3);
   p.fil.push(filho({ a: 6, atip: { t: 'autismo', nv: 3, dx: 2025, prog: 40, terap: {} } }), filho({ n: 'Lia Souza', g: 'F', a: 3, atip: { t: 'down', nv: 2, dx: 2025, prog: 40, terap: {} } }));
   p.pais[0].vivo = false;
   j.atualizarCansaco();
   assert.ok(j.cansaco() >= 60, `cansaço ${j.cansaco()}`);
-  assert.ok(j.tetoAno() <= 9);
-  assert.equal(j.tetoDia(), 2);
-  // o bloqueio de ponto usa o novo teto
-  p.tempo.gastoAno = j.tetoAno();
-  assert.match(j.bloqueioTempo('qualquer'), /Sem pontos neste ano/);
   // com rede de apoio (pai, avó e grupo) o cansaço diminui
   p.pais[0].vivo = true; p.par = { n: 'Caio Souza', g: 'M', a: 36, rel: 90, confianca: 80, romance: 70, historico: [], vivo: true, cas: true, id: 'npc-par' };
   p.cuid.grupo = true;
@@ -365,7 +357,7 @@ test('cuidar cansa: o cansaço tira pontos e a rede de apoio recupera o fôlego'
   const d = j.ACTS().find(x => x.k === 'cuid:descanso');
   if (j.cansaco() >= 20) { assert.ok(d.ok); const c = j.cansaco(); d.fn(); assert.ok(j.cansaco() < c); }
   // e a ação aparece na interface com o resumo
-  assert.match(j.ACTS().find(x => x.k === 'cuid:info').motivo, /pontos por ano/);
+  assert.match(j.ACTS().find(x => x.k === 'cuid:info').motivo, /rede de apoio/);
 });
 
 test('terapias: SUS tem fila, plano cobra coparticipação e particular custa caro', () => {

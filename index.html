@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.34.4</title>
+<title>Vida Brasileira — 0.35</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.34.4</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.35</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -663,7 +663,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.34.4</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.35</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -695,11 +695,6 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
   </main>
   <section class="rail-card attributes"><h2>⭐ Seus atributos</h2><div class="stats" id="bars"></div></section>
   <aside class="rail" aria-label="Agenda e patrimônio">
-    <section class="rail-card schedule"><div class="schedule-title"><h2>📅 Agenda</h2><b id="todayLabel"></b></div>
-      <div class="pt"><div class="pointrow"><span>Hoje</span><strong id="dailyLabel"></strong></div><div class="pointtrack"><span id="dailyTrack"></span></div></div>
-      <div class="pt year-points"><div class="pointrow"><span>No ano</span><strong id="annualLabel"></strong></div><div class="pointtrack"><span id="annualTrack"></span></div></div>
-      <div class="schedule-actions"><button id="dayButton">Próximo dia</button><button id="planButton">Planejar</button></div>
-    </section>
     <section class="rail-card fame-card" id="fameCard" hidden><h2>📣 Fama</h2><div class="finance-row"><span>Seguidores</span><b id="fameSeg"></b></div><div class="finance-row"><span>Nível</span><b id="fameLvl"></b></div><button class="quiet-btn" id="fameLink">Ver redes</button></section>
     <section class="rail-card finance-card"><h2>💰 Seu patrimônio</h2><div class="finance-row"><span>Líquido</span><b id="netLabel"></b></div><div class="finance-row"><span>Dívidas</span><b id="debtLabel"></b></div><button class="quiet-btn" id="financeLink">Ver patrimônio</button></section>
   </aside>
@@ -3491,10 +3486,10 @@ function renderRedes(){
     h+='<div class="net-grid">'+Object.entries(REDES).map(([k,r])=>{
       const mon=k==='curto'?(s.redes[k]>=10000?'Monetizado':'Monetiza com 10 mil'):k==='longo'?(s.redes[k]>=1000?'Monetizado':'Monetiza com 1 mil'):'Ganha com publis';
       return `<div class="net" style="--net:${r.cor}"><span>${esc(r.n)}</span><b>${fmtNum(s.redes[k])}</b><small>${esc(r.d)} · ${esc(mon)}</small></div>`}).join('')+'</div>';
-    h+='<h5>Postar · 1 ponto</h5>'+Object.entries(FORMATOS).map(([k,f])=>btn('soc:post:'+k,f.n,k==='treta'?'Alcance enorme, mas a reputação cai':k==='live'?'Recebe Pix do público':k==='colab'?'Cresce com o público de outro criador':REDES[f.rede].d,bloqueioPost(k))).join('');
+    h+='<h5>Postar</h5>'+Object.entries(FORMATOS).map(([k,f])=>btn('soc:post:'+k,f.n,k==='treta'?'Alcance enorme, mas a reputação cai':k==='live'?'Recebe Pix do público':k==='colab'?'Cresce com o público de outro criador':REDES[f.rede].d,bloqueioPost(k))).join('');
     h+='<h5>Patrocínios</h5>';
     if(!s.propostas.length&&!s.contratos.length)h+=`<p class="relmuted">${t<3000?'As marcas aparecem a partir de 3 mil seguidores.':'Nenhuma proposta agora. Elas chegam na virada do ano e quando um post viraliza.'}</p>`;
-    for(const p of s.propostas)h+=`<div class="deal"><div><b>${esc(p.marca)}</b><small>${esc(p.cat)} · ${p.tipo==='contrato'?`contrato de ${R$(p.valor)} por ano, por ${p.anos} ano(s)`:`publi única de ${R$(p.valor)}`}${p.risco?' · marca polêmica':''}</small></div><div class="deal-btns">${btn('soc:aceitar:'+p.id,'Aceitar',p.tipo==='contrato'?'Sem custo de pontos':'1 ponto',p.tipo==='publi'?bloqueioTempo('post:?'):'')}${btn('soc:recusar:'+p.id,'Recusar','Sem custo','')}</div></div>`;
+    for(const p of s.propostas)h+=`<div class="deal"><div><b>${esc(p.marca)}</b><small>${esc(p.cat)} · ${p.tipo==='contrato'?`contrato de ${R$(p.valor)} por ano, por ${p.anos} ano(s)`:`publi única de ${R$(p.valor)}`}${p.risco?' · marca polêmica':''}</small></div><div class="deal-btns">${btn('soc:aceitar:'+p.id,'Aceitar',p.tipo==='contrato'?'Contrato de patrocínio':'Publi única',p.tipo==='publi'?bloqueioTempo('post:?'):'')}${btn('soc:recusar:'+p.id,'Recusar','Sem custo','')}</div></div>`;
     for(const c of s.contratos)h+=`<div class="deal"><div><b>${esc(c.marca)} · contrato ativo</b><small>${R$(c.valor)} por ano · faltam ${c.anos} ano(s) · exige 3 posts no ano</small></div></div>`;
     const fr=freqAtual(),prox=fr>=48?null:fr>=24?48:fr>=12?24:12;
     h+=`<div class="facts"><div><span>Frequência neste ano</span><b>${fr} posts${bonusFrequencia()?' · +'+Math.round(bonusFrequencia()*100)+'% de alcance':''}</b></div>${prox?`<div><span>Próximo bônus</span><b>${prox} posts</b></div>`:''}${s.colabs?`<div><span>Collabs feitas</span><b>${s.colabs}</b></div>`:''}</div>`;
@@ -3508,7 +3503,7 @@ function renderRedes(){
     h+='<h5>Cuidar dos perfis</h5>';
     const proxEq=EQUIPAMENTOS[s.equipamento+1];
     h+=proxEq?btn('soc:equip','Comprar '+proxEq.n.toLowerCase(),R$(proxEq.preco)+' · melhora a qualidade dos posts',temSaldo(proxEq.preco)?'':'Saldo insuficiente: '+R$(proxEq.preco)):'';
-    h+=btn('soc:detox','Fazer um detox digital','Felicidade +8 · perde alguns seguidores · 1 ponto',bloqueioTempo('detox'));
+    h+=btn('soc:detox','Fazer um detox digital','Felicidade +8 · perde alguns seguidores',bloqueioTempo('detox'));
     h+=btn('soc:falsos','Comprar 10 mil seguidores falsos','R$ 200 · as plataformas podem descobrir',temSaldo(200)?'':'Saldo insuficiente: R$ 200');
   }
   h+='<h5>Realities</h5>';
@@ -4479,15 +4474,15 @@ function renderIntimo(){
   const diag=I.ists.filter(x=>x.diag).map(x=>ISTS[x.id].n+(x.id==='hiv'&&year()-x.tratada>=1?' (indetectável)':' (em tratamento)'));
   const fatos=[['Camisinhas em casa',String(I.camisinhas)],['Parceiros na vida',String(I.parceiros)],['Contatinhos',String(contatinhos)],['Contracepção',CONTRACEPCAO[I.contracepcao]||'Nenhuma'],['PrEP',I.prep?'Em uso':'Não usa'],['Vacina de HPV',I.vacinaHPV?'Tomada':'Não tomada'],['Última testagem',I.ultimaTestagem?String(I.ultimaTestagem):'Nunca fez'],...(diag.length?[['Acompanhamento',diag.join(', ')]]:[]),...I.pensoes.map(p=>['Pensão de '+p.nome.split(' ')[0],(p.tipo==='paga'?'Paga ':'Recebe ')+R$(p.valor)+' por ano'])];
   return '<h5>Vida íntima</h5>'+`<div class="facts">${fatos.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`+
-    btn('int:app','Abrir o Chamego','App de paquera · 1 ponto')+
-    btn('int:acomp','Contratar um profissional do sexo','Apenas adultos · de R$ 150 a R$ 2.000 · 1 ponto')+
-    btn('int:paquera','Sair para paquerar','R$ 120 · barzinho, forró ou balada · 1 ponto')+
-    btn('int:posto','Pegar camisinhas no posto','Grátis · 24 unidades · 1 ponto')+
+    btn('int:app','Abrir o Chamego','App de paquera')+
+    btn('int:acomp','Contratar um profissional do sexo','Apenas adultos · de R$ 150 a R$ 2.000')+
+    btn('int:paquera','Sair para paquerar','R$ 120 · barzinho, forró ou balada')+
+    btn('int:posto','Pegar camisinhas no posto','Grátis · 24 unidades')+
     btn('int:farmacia','Comprar camisinhas na farmácia','R$ 25 · caixa com 12')+
-    btn('int:teste','Fazer testagem rápida de ISTs','Grátis no posto · resultado em 30 minutos · 1 ponto')+
+    btn('int:teste','Fazer testagem rápida de ISTs','Grátis no posto · resultado em 30 minutos')+
     btn('int:prep',I.prep?'Parar a PrEP':'Começar a PrEP pelo SUS',I.prep?'Remédio que previne o HIV':'Grátis · remédio diário que previne o HIV')+
     btn('int:contracepcao','Escolher método contraceptivo','Pílula, DIU, laqueadura ou vasectomia')+
-    (I.vacinaHPV?'':btn('int:vacina','Tomar a vacina de HPV',P.age<=19?'Grátis no posto · 1 ponto':'R$ 900 na clínica particular · 1 ponto'));
+    (I.vacinaHPV?'':btn('int:vacina','Tomar a vacina de HPV',P.age<=19?'Grátis no posto':'R$ 900 na clínica particular'));
 }
 function executarIntimo(k){
   const I=P.intimo;if(!I||P.age<18||bloqueioIntimo(k))return false;
@@ -4634,7 +4629,7 @@ function PATLUXO(){
     const motivo=P.age<cat.idade?'Idade mínima: '+cat.idade:tem?'Você já tem um':!temSaldo(it.preco)?'Saldo insuficiente: '+R$(it.preco):'';
     add(cat.ico+' '+cat.n,'lux:comprar:'+it.id,it.n,`${R$(it.preco)} · ${it.d}`,!motivo,()=>comprarLuxo(it.id),motivo);
   }
-  for(const e of EXPERIENCIAS)add('🎉 Experiências','exp:'+e.id,e.n,`${R$(e.preco)} · ${e.d} · 1 ponto`,P.age>=18&&temSaldo(e.preco),()=>experiencia(e.id),P.age<18?'Idade mínima: 18':!temSaldo(e.preco)?'Saldo insuficiente: '+R$(e.preco):'');
+  for(const e of EXPERIENCIAS)add('🎉 Experiências','exp:'+e.id,e.n,`${R$(e.preco)} · ${e.d}`,P.age>=18&&temSaldo(e.preco),()=>experiencia(e.id),P.age<18?'Idade mínima: 18':!temSaldo(e.preco)?'Saldo insuficiente: '+R$(e.preco):'');
   return L;
 }
 
@@ -5286,7 +5281,7 @@ function renderPolitica(){
       h+=btn('pol:candidatar:'+k,c.ico+' Candidatar-se a '+nomeCargo(k),`Mandato de ${c.anos} anos · ${R$(c.sal)}/mês · eleição ${c.tipo}`,requisitoCargo(k));
     }
     if(p.candidatura){
-      h+='<h5>📢 Campanha · 1 ponto cada</h5>';
+      h+='<h5>📢 Campanha</h5>';
       for(const [k,a] of Object.entries(ACOES_CAMPANHA))h+=btn('pol:camp:'+k,a.n,a.d,(a.dis&&a.dis())||bloqueioTempo('pol:camp:'+k));
     }
   }
@@ -5295,7 +5290,7 @@ function renderPolitica(){
     if(!a.ok(p))continue;
     if(a.grp!==g){g=a.grp;h+=`<h5>${{'Começar de baixo':'🌱','Fama e imagem':'⭐','Mandato':'🏛️','Governar':'🏗️','Presidência':'🇧🇷','Polêmicas':'🌶️','Corrupção':'💰','Integridade':'🧼'}[g]||''} ${g}</h5>`}
     const motivo=(a.dis&&a.dis(p))||(a.free?'':bloqueioTempo('pol:'+a.k));
-    h+=btn('pol:'+a.k,a.n,a.d+(a.free?'':' · 1 ponto'),motivo);
+    h+=btn('pol:'+a.k,a.n,a.d,motivo);
   }
   if(p.historico.length)h+='<h5>📜 Carreira política</h5>'+`<div class="facts">${p.historico.slice(-10).reverse().map(x=>`<div><span>${x.ano} · ${esc(x.tipo)}</span><b>${esc(x.cargo+(x.fim?' · '+x.fim:''))}</b></div>`).join('')}</div>`;
   h+=renderRegime();
@@ -5437,7 +5432,7 @@ function escolherAlvoAssassinato(){
 function planejarAssassinato(n){
   const base=cl(.4+P.s.int/260+((P.condicionamento||50)-50)/260+(P.crime?.cargo>=3?.1:0)-(n.saude>85?.05:0)+(armado()?.12:0),.2,.85);
   ask('Assassinato',`Você está decidido a tirar a vida de ${n.n}. Como vai agir?`,[
-    ['Planejar com calma, sem pressa (1 ponto)',()=>{if(!gastarTempo('assassinato:'+n.id))return '';return executarAssassinato(n,base+.15,true)},()=>!!bloqueioTempo('assassinato:'+n.id)],
+    ['Planejar com calma, sem pressa',()=>{if(!gastarTempo('assassinato:'+n.id))return '';return executarAssassinato(n,base+.15,true)},()=>!!bloqueioTempo('assassinato:'+n.id)],
     ['Agir no impulso',()=>executarAssassinato(n,base,false)],
     ['Desistir',()=>{S('fel',1);return 'Você respirou fundo e desistiu.'}]
   ]);return '';
@@ -5952,7 +5947,7 @@ function renderCrime(){
     for(const a of ACOES_CRIME){
       if(!a.ok(c))continue;
       if(a.grp!==g){g=a.grp;h+=`<h5>${{'O corre':'💸','Território':'🏚️','Guerra':'🔥','Acertos':'🤝','Subir o morro':'⛰️'}[g]} ${g}</h5>`}
-      h+=btn('crime:'+a.k,a.n,a.d+(a.free?'':' · 1 ponto'),(a.dis&&a.dis())||(a.free?'':bloqueioTempo('crime:'+a.k)));
+      h+=btn('crime:'+a.k,a.n,a.d,(a.dis&&a.dis())||(a.free?'':bloqueioTempo('crime:'+a.k)));
     }
   }
   h+=renderSequestrador();
@@ -6918,7 +6913,7 @@ function renderFarda(){
   if(!naFarda()){
     h+=`<div class="pol-hero" style="--pc:#3f6212"><div class="pol-ico">🎖️</div><div><b>Sem farda</b><small>${esc(f.flags.ultima?'Última: '+f.flags.ultima.posto+' · '+CORPORACOES[f.flags.ultima.corp].s:'Segurança pública e Forças Armadas')}</small></div></div>`;
     h+=fatos([['Preparação para concurso',String(P.conc||0)],['Condicionamento físico',(P.condicionamento??50)+'%'],['Investigação social',fichaSuja()?'Reprova (passado na Justiça)':'Ficha limpa']]);
-    h+='<p class="relmuted">Cada concurso custa 1 ponto e só pode ser prestado uma vez por ano. Estudar para concurso (sub-aba Trabalho) e manter o condicionamento físico aumentam as chances.</p>';
+    h+='<p class="relmuted">Cada concurso só pode ser prestado uma vez por ano. Estudar para concurso (sub-aba Trabalho) e manter o condicionamento físico aumentam as chances.</p>';
     for(const [ck,c] of Object.entries(CORPORACOES)){
       h+=`<h5>${c.ico} ${c.n}</h5>`;
       for(const [tk,t] of Object.entries(c.trilhas))h+=btn(`farda:entrar:${ck}:${tk}`,'Concurso: '+t.n,`${t.ed>=3?'Ensino superior':t.ed?'Ensino médio':'Sem exigência de estudo'}${t.cur?' em '+t.cur:''} · ${t.idade[0]} a ${t.idade[1]} anos · ${R$(t.sal[0])}/mês`,requisitoFarda(ck,tk)||bloqueioTempo('farda:concurso'));
@@ -6933,7 +6928,7 @@ function renderFarda(){
     for(const a of ACOES_FARDA){
       if(!a.ok())continue;
       if(a.grp!==g){g=a.grp;h+=`<h5>${ICO[g]} ${g}</h5>`}
-      h+=btn('farda:'+a.k,a.k==='curso'?'Fazer o '+c.curso:a.n,a.d+(a.free?'':' · 1 ponto'),(a.dis&&a.dis())||(a.free?'':bloqueioTempo('farda:'+a.k)));
+      h+=btn('farda:'+a.k,a.k==='curso'?'Fazer o '+c.curso:a.n,a.d,(a.dis&&a.dis())||(a.free?'':bloqueioTempo('farda:'+a.k)));
     }
   }
   h+=fichaGuerra();
@@ -9254,8 +9249,7 @@ function anoSelecao(){
 function rodarMarcosAutoSel(){let g=0;while(g++<20){const m=proxMarcoSel();if(!m)break;executarMarcoTec(m,'auto',()=>{})}}
 
 // ---------- ações e tela do treinador ----------
-const PTS_TEC=8;
-function pontoTec(){const T=P.tec;return T.pts<PTS_TEC}
+function pontoTec(){return true}
 function gastaTec(n=1){P.tec.pts+=n}
 function actTec(fn){
   if(!P?.vivo||open||P.episodio)return;
@@ -9309,7 +9303,7 @@ function renderTec(){
     h+=uiBtn('tec:base','Garimpar jovens da base','Promova uma promessa para o elenco',pontoTec()?'':'Sem agenda neste ano');
   }
   // dia a dia
-  h+=`<h5>🏋️ Trabalho do dia a dia</h5><p class="relmuted">Agenda do ano: ${T.pts}/${PTS_TEC} atividades.</p>`;
+  h+=`<h5>🏋️ Trabalho do dia a dia</h5>`;
   const pt=pontoTec()?'':'Sem agenda neste ano';
   h+=uiBtn('tec:tatico','Treino tático','Sobe o conhecimento tático e o entrosamento',pt);
   h+=uiBtn('tec:fisico','Treino físico','Reduz as lesões e dá fôlego ao elenco',pt);
@@ -9521,7 +9515,6 @@ const CARGOS_COM=[
 ];
 const empDe=(nivel,exceto)=>{const l=CARGOS_COM[nivel].emps.filter(e=>e!==exceto);return pick(l.length?l:CARGOS_COM[nivel].emps)};
 const LIM_COM=[[0,0],[25,20],[40,35],[55,50],[68,62],[80,75]];
-const PTS_COM=10;
 const MATRIZ_ENT={
   Profissional:{leve:[1,1],tecnica:[2,1],dificil:[2,0],pessoal:[0,-1]},
   Vaidoso:{leve:[1,1],tecnica:[1,0],dificil:[1,-2],pessoal:[2,1]},
@@ -9552,7 +9545,7 @@ function trocarCargoCom(nivel){
   registrarCom('Cargo',`${c.n} · ${C.emp} · ${R$(sal)}/mês`);
 }
 function registrarCom(tipo,detalhe){const C=P.com;C.hist.push({ano:year(),tipo,detalhe});if(C.hist.length>80)C.hist.shift()}
-const pontoCom=()=>P.com.pts<PTS_COM;
+const pontoCom=()=>true;
 const gastaCom=(n=1)=>{P.com.pts+=n};
 function efCom(e){
   const C=P.com;if(!e)return;if(typeof e==='function')return e();
@@ -9800,7 +9793,7 @@ function renderCom(){
   h+=`<div class="pol-hero" style="--pc:#be123c"><div class="pol-ico">🎙️</div><div><b>${esc(cg.n)}</b><small>${esc(C.emp||cg.emp)} · ${R$(C.sal)}/mês</small></div></div>`;
   h+=`<div class="pol-meters">${uiBarra('Credibilidade',C.cred,'linear-gradient(90deg,#22c55e,#15803d)','🧠')}${uiBarra('Audiência',C.aud,'linear-gradient(90deg,#f59e0b,#ea580c)','📺')}${uiBarra('Carisma',C.car,'linear-gradient(90deg,#a78bfa,#6d28d9)','😄')}${uiBarra('Contatos e fontes',C.fontes,'linear-gradient(90deg,#38bdf8,#0369a1)','📇')}${uiBarra('Risco de polêmica',C.pol,'linear-gradient(90deg,#f59e0b,#b91c1c)','🔥')}</div>`;
   h+=uiFatos([['Cargo',cg.n],['Emissora',C.emp||cg.emp],['Salário',R$(C.sal)+'/mês'],['Anos de carreira',String(C.anos)],['Palpites certos',C.palpites?`${C.acertos} de ${C.palpites} (${pctPalpites()}%)`:'—'],['Entrevistas feitas',String(C.entrevistas)],['Furos de reportagem',String(C.furos)],...(C.bordao?[['Seu bordão','"'+C.bordao+'"']]:[]),...(C.programa?[['Programa próprio','Sim']]:[]),...(prox?[['Próximo cargo',`${prox.n} (pede ${LIM_COM[C.nivel+1][0]} de credibilidade e ${LIM_COM[C.nivel+1][1]} de audiência)`]]:[])]);
-  h+=`<h5>🎙️ No ar</h5><p class="relmuted">Agenda do ano: ${C.pts}/${PTS_COM} atividades.</p>`;
+  h+=`<h5>🎙️ No ar</h5>`;
   const pt=pontoCom()?'':'Sem agenda neste ano';
   h+=uiBtn('com:comentar','Comentar a rodada','Escolha o jogo, o ângulo e dê o palpite',pt);
   h+=uiBtn('com:entrevista','Entrevistar um jogador','Três perguntas, e cada jogador reage de um jeito',pt);
@@ -10370,12 +10363,12 @@ function renderFut(){
   }
   if(!f.ativo&&f.nivel==='nenhum')h+='<p class="relmuted">Você ainda não entrou para um clube. Peneiras de base vão dos 10 aos 19 anos, e a partir dos 16 dá para fazer testes profissionais. A maioria dos meninos que tentam não chega a profissional: depende do talento, do corpo e da sorte.</p>';
   h+='<h5>🏃 Carreira</h5>';
-  h+=btn('fut:peneira','Fazer peneira em um clube','Escolha o tamanho do clube · 1 ponto',bloqueioFut('peneira')||bloqueioTempo('fut:peneira'));
-  h+=btn('fut:teste','Fazer teste em um clube profissional','Contrato profissional se passar · 1 ponto',bloqueioFut('teste')||bloqueioTempo('fut:teste'));
-  h+=btn('fut:treino','Treino extra','Chance de subir o nível de jogo + físico · 1 ponto',bloqueioFut('treino')||bloqueioTempo('fut:treino'));
-  h+=btn('fut:faltas','Treinar cobrança de falta','Minijogo de mira e força · sobe a habilidade · 1 ponto',bloqueioFut('faltas')||bloqueioTempo('fut:faltas'));
-  h+=btn('fut:penaltis','Treinar pênaltis','Minijogo de mira e força · sobe a habilidade · 1 ponto',bloqueioFut('penaltis')||bloqueioTempo('fut:penaltis'));
-  h+=btn('fut:conversa','Conversar com o treinador','Pedir mais chances e orientação · 1 ponto',bloqueioFut('conversa')||bloqueioTempo('fut:conversa'));
+  h+=btn('fut:peneira','Fazer peneira em um clube','Escolha o tamanho do clube',bloqueioFut('peneira')||bloqueioTempo('fut:peneira'));
+  h+=btn('fut:teste','Fazer teste em um clube profissional','Contrato profissional se passar',bloqueioFut('teste')||bloqueioTempo('fut:teste'));
+  h+=btn('fut:treino','Treino extra','Chance de subir o nível de jogo + físico',bloqueioFut('treino')||bloqueioTempo('fut:treino'));
+  h+=btn('fut:faltas','Treinar cobrança de falta','Minijogo de mira e força · sobe a habilidade',bloqueioFut('faltas')||bloqueioTempo('fut:faltas'));
+  h+=btn('fut:penaltis','Treinar pênaltis','Minijogo de mira e força · sobe a habilidade',bloqueioFut('penaltis')||bloqueioTempo('fut:penaltis'));
+  h+=btn('fut:conversa','Conversar com o treinador','Pedir mais chances e orientação',bloqueioFut('conversa')||bloqueioTempo('fut:conversa'));
   h+='<h5>💼 Negócios</h5>';
   h+=btn('fut:empresario',f.empresario?'Dispensar o empresário':'Contratar um empresário','Melhores propostas, mas leva 8% das luvas',bloqueioFut('empresario'));
   h+=btn('fut:propostas','Ouvir propostas de outros clubes','Mostra clubes interessados agora',bloqueioFut('propostas'));
@@ -10839,7 +10832,7 @@ function renderGuerra(){
   for(const a of ACOES_GUERRA){
     if(a.ok&&!a.ok())continue;
     if(a.grp!==grp){grp=a.grp;h+=`<h5>${grp}</h5>`}
-    h+=uiBtn('guerra:'+a.k,a.n,a.d+(a.free?'':' · 1 ponto'),a.free?'':bloqueioTempo('guerra:'+a.k));
+    h+=uiBtn('guerra:'+a.k,a.n,a.d,a.free?'':bloqueioTempo('guerra:'+a.k));
   }
   if(g.historico.length)h+='<h5>📜 Diário de campanha</h5>'+uiFatos(g.historico.slice(-8).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
   return h;
@@ -11478,7 +11471,7 @@ function renderRegime(){
     for(const a of ACOES_DIT){
       if(a.ok&&!a.ok())continue;
       if(a.grp!==g){g=a.grp;h+=`<h5>${a.grp}</h5>`}
-      h+=uiBtn('reg:'+a.k,a.n,a.d+(a.free?'':' · 1 ponto'),a.free?'':bloqueioTempo('reg:'+a.k));
+      h+=uiBtn('reg:'+a.k,a.n,a.d,a.free?'':bloqueioTempo('reg:'+a.k));
     }
     if(d.historico.length)h+='<h5>📜 História do regime</h5>'+uiFatos(d.historico.slice(-6).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
     return h;
@@ -12205,31 +12198,21 @@ function grupoTempo(k){
   if(k.startsWith('post:'))return 'post';
   return GRUPOS[k]||(/^p(?:par|f\d+|\d+)\d$/.test(k)?k.slice(0,-1):k);
 }
+// 0.35: acabou o sistema de pontos de ação (por dia e por ano). Agir não custa mais nada.
+// O único limite que resta é o "feito este ano" das ações pontuais (prestar um concurso, fazer um curso intensivo...);
+// estudar, treinar e as ações de relacionamento podem ser repetidas à vontade.
 function bloqueioTempo(k){
-  const t=P.tempo,grupo=grupoTempo(k),repetivel=grupo==='estudo'||grupo==='treino'||(k.startsWith('rel:')&&['conviver','conversa','elogio','desculpa','presente','encontro','discussao','intimo','cama','motel'].includes(k.split(':').pop()))||k.startsWith('int:');
-  if(t.hoje.includes(grupo))return 'Atividade já feita hoje';
-  if((grupo==='estudo'||grupo==='treino')&&t.contagem[grupo]>=3)return 'Limite de 3 sessões neste ano';
+  const grupo=grupoTempo(k),repetivel=grupo==='estudo'||grupo==='treino'||(k.startsWith('rel:')&&['conviver','conversa','elogio','desculpa','presente','encontro','discussao','intimo','cama','motel'].includes(k.split(':').pop()))||k.startsWith('int:');
   if(!repetivel&&P.used.includes(k))return 'Feito este ano';
-  if(t.gastoAno+custoTempo(k)>tetoAno())return 'Sem pontos neste ano';
-  if(t.gastoDia+custoTempo(k)>tetoDia())return 'Sem pontos hoje';
   return '';
 }
 function gastarTempo(k){
   if(bloqueioTempo(k))return false;
-  const t=P.tempo,grupo=grupoTempo(k),custo=custoTempo(k);
-  t.gastoDia+=custo;
-  t.gastoAno+=custo;
-  t.hoje.push(grupo);
+  const t=P.tempo,grupo=grupoTempo(k);
+  t.gastoAno++; // só um contador de atividades do ano: não limita nada
   t.contagem[grupo]=(t.contagem[grupo]||0)+1;
   P.used.push(k);
   return true;
-}
-function proximoDia(destino=P.tempo.dia+1){
-  if(!P?.vivo||open||P.episodio||!Number.isInteger(destino)||destino<=P.tempo.dia||destino>DIAS_ANO)return;
-  P.tempo.dia=destino;
-  P.tempo.gastoDia=0;
-  P.tempo.hoje=[];
-  render();save();
 }
 function act(k,fn){
   if(!P?.vivo||open||P.episodio)return;
@@ -12250,7 +12233,7 @@ function ACTS(){
   if(estaPreso())return acoesPrisao();
   const a=P.age,r=culturaDe(P.reg,P.uf),L=[];
   const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok,fn});
-  add('Corpo e mente','est','Estudar um tema','Inteligência e habilidade · 1 ponto',a>=5,()=>{estudar();return ''});
+  add('Corpo e mente','est','Estudar um tema','Inteligência e habilidade',a>=5,()=>{estudar();return ''});
   add('Corpo e mente','acad','Academia',a>=18?'R$ 1.200 · saúde e aparência':'Saúde e aparência',a>=14&&(a<18||P.m>=1200),()=>{if(a>=18)M(-1200);S('sau',rnd(3,6));S('apa',rnd(1,3));P.condicionamento=ganho(P.condicionamento,3);return'Você saiu do treino com as pernas bambas.'});
   add('Corpo e mente','vis',P.g==='M'?'Ir à barbearia':'Ir ao salão',(a>=18?'R$ 80 · ':'')+'Mudar cabelo, cor'+(P.g==='M'&&a>=16?' e barba':''),a>=10&&(a<18||P.m>=80),()=>{if(a>=18)M(-80);visual();return''});
   add('Corpo e mente','pel','Bater uma pelada','Saúde e felicidade',a>=5&&a<75,()=>{S('sau',2);S('fel',4);P.condicionamento=ganho(P.condicionamento,3);if(chance(.08)){S('sau',-6);return['Torceu o tornozelo na pelada.',B]}return'Pelada no campinho, gol de canela.'});
@@ -12264,7 +12247,7 @@ function ACTS(){
   add(r.rotulo,'com','Comer comida típica',r.comida.join(', '),a>=2,()=>{const f=pick(r.comida);S('fel',3);return`Comeu ${f}. ${r.g}, que delícia!`});
   if(r.tipico)add(r.rotulo,'tipico',r.tipico[0],r.tipico[1],a>=5,r.tipico[2]);
   add(r.rotulo,'mus','Ouvir e dançar música da terra',r.mus.join(', '),a>=3,()=>{const f=pick(r.mus);S('fel',4);return`Ano embalado por ${f}.`});
-  add('Lazer','passeio','Passeio no fim de semana','R$ 80 · 2 pontos',a>=12&&temSaldo(80),()=>{M(-80,'Passeio');S('fel',6);return'Foi passear e a previsão de chuva acertou bem no meio do passeio.'});
+  add('Lazer','passeio','Passeio no fim de semana','R$ 80',a>=12&&temSaldo(80),()=>{M(-80,'Passeio');S('fel',6);return'Foi passear e a previsão de chuva acertou bem no meio do passeio.'});
   add('Lazer','via','Viajar para outra região','R$ 3.000',a>=18&&P.m>=3000,()=>{ask('Para onde?','Escolha a região da viagem.',Object.entries(REG).filter(([k])=>k!==P.reg).map(([k,x])=>[x.nome,()=>{M(-3000);S('fel',rnd(7,11));return[`Você viajou para o ${x.nome}: comeu ${pick(x.comida)}, curtiu ${pick(x.festa)} e voltou falando "${x.g}".`,G]}]));return''});
   add('Lazer','mudar','Mudar de estado',bloqueioMudanca()||'R$ 5.000 · recomeçar a vida em outro estado',!bloqueioMudanca(),()=>{escolherEstado();return ''});
   add('Lazer','bal','Sair para a balada','R$ 200',a>=18&&a<60&&P.m>=200,()=>{M(-200);S('fel',5);if(chance(.15)){S('sau',-3);return['Ressaca de dois dias.',B]}return'Noite boa, voltou de app às 5 da manhã.'});
@@ -12277,7 +12260,7 @@ const CURSOS_INTENSIVOS={
   software:{nome:'Lógica e programação',preco:450,idade:14,escolaridade:1}
 };
 function estudar(){
-  ask('O que estudar?','Cada sessão custa 1 ponto e conta para o limite de três estudos por ano.',[
+  ask('O que estudar?','Escolha o que estudar. Dá para repetir quantas vezes quiser.',[
     ...Object.entries(TRILHAS).map(([k,n])=>[n,()=>{
       if(P.age<5||!gastarTempo('est:'+k))return '';
       S('int',3);habilidade(k,2);
@@ -12295,7 +12278,7 @@ function bloqueioCurso(c){
   return bloqueioTempo('curso');
 }
 function cursoIntensivo(){
-  ask('Cursos intensivos','Cada curso ocupa 2 pontos. Um curso por ano.',[
+  ask('Cursos intensivos','Um curso intensivo por ano.',[
     ...Object.entries(CURSOS_INTENSIVOS).map(([k,c])=>[`${c.nome} · ${R$(c.preco)}${bloqueioCurso(c)?' · '+bloqueioCurso(c):''}`,()=>{
       if(bloqueioCurso(c)||!gastarTempo('curso'))return '';
       M(-c.preco,'Curso de '+c.nome);habilidade(k,18);S('int',4);
@@ -12315,7 +12298,7 @@ function trajetoriaFacts(){
 function CARR(){
   if(estaPreso())return [];
   const a=P.age,L=[];const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok,fn});
-  add('Estudos','curso','Catálogo de cursos intensivos','2 pontos por curso · um por ano',true,()=>{cursoIntensivo();return ''});
+  add('Estudos','curso','Catálogo de cursos intensivos','Um por ano',true,()=>{cursoIntensivo();return ''});
   if(P.sch&&P.age>=7&&P.escola?.nivel&&P.escola.nivel!=='pre'){
     const ea=P.escola.ano||(P.escola.ano={});
     add('Escola','reforco','Aulas de reforço','Média do boletim +0,6 neste ano'+(a>=16?' · R$ 200':''),!ea.reforco&&(a<16||temSaldo(200)),()=>{if(a>=16)M(-200,'Aulas de reforço');ea.reforco=1;S('int',1);return 'Reforço toda semana: a matéria começou a fazer sentido.'});
@@ -12391,7 +12374,7 @@ function entrevistar(j){
     S('fel',-3);return[j.conc?'Não passou no concurso desta vez.':'Recebeu a temida mensagem: vamos guardar seu currículo.',B];
   }
   P.candidaturas[j.id].status='Oferta';
-  ask('Oferta de emprego',`${j.n} · ${R$(j.sal)}/mês. Início no dia ${P.tempo.dia}. Aceita?`,[
+  ask('Oferta de emprego',`${j.n} · ${R$(j.sal)}/mês. Aceita?`,[
     ['Aceitar oferta',()=>{
       if(P.candidaturas[j.id].status!=='Oferta')return '';
       P.candidaturas[j.id].status='Aceita';assumirCargo(j);
@@ -12404,7 +12387,7 @@ function entrevistar(j){
 function candidatar(j){
   const motivo=requisitoVaga(j)||bloqueioTempo('vaga:'+j.id);
   if(motivo)return '';
-  ask('Candidatura',`${j.n} · ${TRILHAS[j.trilha]} · entrevista custa 1 ponto.`,[
+  ask('Candidatura',`${j.n} · ${TRILHAS[j.trilha]} · a entrevista é um passo a mais.`,[
     ['Enviar candidatura e fazer entrevista',()=>entrevistar(j)],
     ['Voltar',()=>'']
   ]);
@@ -12728,13 +12711,8 @@ function render(){
   $('sub').textContent=`${P.vivo?P.age+(P.age===1?' ano':' anos'):'Viveu '+P.age+' anos'} · ${localExibido()} · ${occ()}`;
   aplicarEstadoHud();$('sub').textContent=rotuloEstadoHud()+$('sub').textContent;
   $('mon').textContent=R$(P.m);$('mon').classList.toggle('neg',P.m<0);
-  $('headerYear').textContent=year()+' · dia '+P.tempo.dia;
+  $('headerYear').textContent=year();
   $('diarySubtitle').textContent=P.vivo?'Sua história em '+year():'Memórias de uma vida';
-  $('todayLabel').textContent='Dia '+P.tempo.dia;
-  const dia=Math.max(0,tetoDia()-P.tempo.gastoDia),ano=Math.max(0,tetoAno()-P.tempo.gastoAno);
-  $('dailyLabel').textContent=dia+'/'+tetoDia();$('annualLabel').textContent=ano+'/'+tetoAno();
-  $('dailyTrack').style.width=(dia/tetoDia()*100)+'%';$('annualTrack').style.width=(ano/tetoAno()*100)+'%';
-  $('dayButton').disabled=$('planButton').disabled=!P.vivo||P.tempo.dia>=DIAS_ANO||!!P.episodio;
   $('netLabel').textContent=R$(reais(patrimonio()));$('debtLabel').textContent=R$(reais(totalDividas()));
   const agora=Date.now(),mesmo=ANT_STATS.vida===P;
   for(const [k] of BARS){const v=P.s[k];if(mesmo&&ANT_STATS.v[k]!==undefined&&ANT_STATS.v[k]!==v)ANT_STATS.d[k]={n:v-ANT_STATS.v[k],ate:agora+1800};}
@@ -12794,8 +12772,6 @@ function openSheet(k){
 function closeSheet(){sheet=null;relPerfil=null;atualizarNavegacao();$('acts').innerHTML=''}
 $('shx').onclick=()=>{if(!open)closeSheet()};
 $('jumpLatest').onclick=()=>{$('log').scrollTop=0};
-$('dayButton').onclick=()=>executarAcao('dia');
-$('planButton').onclick=()=>executarAcao('agenda');
 $('financeLink').onclick=()=>openSheet('p');
 $('fameLink').onclick=$('fameTop').onclick=()=>openSheet('s');
 function aplicarTema(tema){
@@ -12846,7 +12822,7 @@ function renderRelacoes(){
     return `<button class="act relback" data-k="rel-voltar">← Todos os relacionamentos</button>
       <div class="relhero"><span class="av">${avatarNPC(n)}</span><div><h3>${esc(n.n)} <span class="idade">(${n.a} anos)</span></h3><p>${esc(titulo(x))} · ${esc(estado(n))}</p>${n.vivo?barra('Relacionamento',n.rel,'var(--ok)'):''}</div></div>
       <div class="relmetrics">${barra('Confiança',n.confianca,'var(--bl)')}${barra('Saúde',n.saude,'var(--g)')}${(x.grupo==='par'||n.romance>0)?barra('Romance',n.romance,'var(--or)'):''}</div>
-      ${x.b.length?'<h5>Atividades</h5><div class="relactions">'+x.b.map(([l],j)=>{const m=bloqueioRelacao(x,j);return `<button class="act" data-p="${esc(n.id)}" data-j="${j}" ${!m&&P.vivo?'':'disabled'}>${esc(l)}<small>${esc(m||'1 ponto ao confirmar')}</small></button>`}).join('')+'</div>':''}
+      ${x.b.length?'<h5>Atividades</h5><div class="relactions">'+x.b.map(([l],j)=>{const m=bloqueioRelacao(x,j);return `<button class="act" data-p="${esc(n.id)}" data-j="${j}" ${!m&&P.vivo?'':'disabled'}>${esc(l)}<small>${esc(m||'')}</small></button>`}).join('')+'</div>':''}
       <h5>Sobre a pessoa</h5><div class="facts">${[['Ocupação',n.prof||'Não informada'],['Origem',n.origem],['Personalidade',perfilDe(n)],['Interesses',n.interesses.join(' · ')],['Aparência',n.aparencia+'%'],...(n.a>=15?[['Situação amorosa',n.status]]:[]),['Convivência',n.conflito?'Em conflito':'Sem conflito registrado'],['Último contato',n.contato?n.contato.ano+' · dia '+n.contato.dia:'Sem registro']].map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
       <h5>Memórias</h5>${n.historico.length?`<div class="facts">${n.historico.slice(-12).reverse().map(e=>`<div><span>${e.ano} · dia ${e.dia}</span><b>${esc(e.tipo)}</b></div>`).join('')}</div>`:'<p class="relmuted">Ainda não há memórias registradas.</p>'}`;
   }
@@ -12930,14 +12906,6 @@ function executarAcao(k){
   if(P.guerra?.ativa&&!permitidoNaGuerra(k)&&avisoGuerra())return false;
   if(k.startsWith('guerra:'))return executarGuerra(k);
   if(k.startsWith('reg:'))return executarRegime(k);
-  if(k==='agenda'){
-    ask('Planejar uma data',`Dia atual: ${P.tempo.dia}. Avance dentro deste ano sem aumentar a idade nem recuperar pontos anuais.`,[
-      ...[7,30,100].map(n=>[`Avançar ${n} dias`,()=>{open=false;proximoDia(P.tempo.dia+n);return ''},P.tempo.dia+n>DIAS_ANO]),
-      ['Voltar',()=>'']
-    ]);
-    return true;
-  }
-  if(k==='dia'){proximoDia();return true}
   if(k.startsWith('soc:'))return executarSocial(k);
   if(k.startsWith('pol:'))return executarPolitica(k);
   if(k.startsWith('crime:'))return executarCrime(k);
@@ -12988,9 +12956,6 @@ const rnd21=(a,b)=>a+Math.floor(r21()*(b-a+1)),pick21=l=>l[Math.floor(r21()*l.le
 const nomeCurto=n=>String(n||'').split(' ')[0];
 const maiusc=s=>String(s).charAt(0).toUpperCase()+String(s).slice(1);
 const cansaco=()=>P?.cansaco||0;
-// O cansaço de quem cuida (ou de quem está em abstinência) tira pontos de ação do dia e do ano.
-const tetoDia=()=>TEMPO_DIA-(cansaco()>=60?1:0);
-const tetoAno=()=>TEMPO_ANO-Math.min(5,Math.floor(cansaco()/20));
 const livre021=k=>String(k).startsWith('m21:');
 const gastar021=k=>!bloqueioTempo(k)&&gastarTempo(k);
 const falhou021=k=>bloqueioTempo(k)||'';
@@ -13170,7 +13135,8 @@ function atualizarCansaco(){
   const alvo=carga*14-(carga>0?rede*8:0)+(P.s.sau<35?10:0);
   const antes=cansaco();
   P.cansaco=Math.max(0,Math.min(100,Math.round(alvo)));
-  if(P.cansaco>=40&&P.cansaco!==antes)log(`Você está exausto(a): cuidar de tudo cobra o preço. Neste ano você tem ${tetoAno()} pontos de ação e ${tetoDia()} por dia. Pedir ajuda à rede de apoio ajuda a recuperar o fôlego.`,B);
+  if(P.cansaco>=60&&antes<60){S('sau',-3);S('fel',-3)}
+  if(P.cansaco>=40&&P.cansaco!==antes)log(`Você está exausto(a): cuidar de tudo cobra o preço. Pedir ajuda à rede de apoio ajuda a recuperar o fôlego.`,B);
   return P.cansaco;
 }
 
@@ -13855,7 +13821,7 @@ function acoes021(){
     for(const k of atip)add(GF,'m21:cuid:'+k.id,`Cuidados de ${nomeCurto(k.n)}`,`${ATIP[k.atip.t].curto} · terapias, escola e BPC`,true,()=>{menuCuidados(k);return ''});
     add(GF,'cuid:descanso','Pedir ajuda e descansar de verdade','Reduz o cansaço de quem cuida · precisa de rede de apoio',cansaco()>=20&&redeApoio()>=1,()=>{P.cansaco=Math.max(0,cansaco()-25);S('fel',3);S('sau',2);return ['A família ficou com a criança e você descansou. Descansar também é cuidar.',G]});
     if(!P.cuid?.grupo)add(GF,'cuid:grupo','Entrar num grupo de pais e associação','Troca de informações e acolhimento',true,()=>{P.cuid={...P.cuid,grupo:true};S('fel',3);return ['O grupo trouxe informação, amizade e a sensação de não estar sozinho(a).',G]});
-    add(GF,'cuid:info','Seu cansaço','',false,()=>'',`${cansaco()}% · ${tetoAno()} pontos por ano e ${tetoDia()} por dia · rede de apoio: ${redeApoio()} pessoa(s) ou grupo(s)`);
+    add(GF,'cuid:info','Seu cansaço','',false,()=>'',`${cansaco()}% · rede de apoio: ${redeApoio()} pessoa(s) ou grupo(s)`);
   }
   return L;
 }
@@ -13868,7 +13834,7 @@ function ficha021(facts){
   for(const [k,d] of Object.entries(vic().d))rows.push([DROGAS[k].n,d.uso==='nao'?`sem usar há ${d.limpo} ano(s) · ${d.rec} recaída(s)`:`${d.uso} · dependência ${d.dep}%`]);
   if(P.biz&&RAMOS[P.biz.ramo])rows.push([RAMOS[P.biz.ramo].n,`${P.biz.n} · ${P.biz.func} funcionário(s) · valor estimado ${R$(valorNegocio())}`]);
   for(const k of filhosAtip())rows.push([nomeCurto(k.n),`${ATIP[k.atip.t].curto} (suporte ${k.atip.nv}) · desenvolvimento ${k.atip.prog}%${k.atip.bpc?' · recebe BPC':''}`]);
-  if(cansaco()>=20)rows.push(['Cansaço',`${cansaco()}% · ${tetoAno()} pontos por ano`]);
+  if(cansaco()>=20)rows.push(['Cansaço',`${cansaco()}%`]);
   return rows.length?'<h5>Fé, saúde, negócios e família</h5>'+facts(rows):'';
 }
 function migrar021(p){
@@ -14186,7 +14152,7 @@ function renderCativeiro(aba){
   for(const x of acoesCativeiro()){
     if(x.grp!==g){g=x.grp;h+=`<h5>${esc2(g)}</h5>`}
     const motivo=!x.ok?x.motivo:bloqueioTempo(x.k);
-    h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc2(x.t)}<small>${esc2(motivo||x.sub+' · 1 ponto')}</small></button>`;
+    h+=`<button class="act" data-k="${x.k}" ${x.ok&&!motivo&&P.vivo?'':'disabled'}>${esc2(x.t)}<small>${esc2(motivo||x.sub+'')}</small></button>`;
   }
   return h;
 }
@@ -14381,12 +14347,12 @@ function renderSequestrador(){
     const pl=s.plano,al=pl?ALVOS_SEQ[pl.alvo]:null;
     h+=`<div class="facts">${[['Nível',NIVEIS_SEQ[nivelSeq()]],['Calor da polícia',s.calor+'%'],['Sequestros concluídos',String(s.total)],['Ganhos',R$(s.ganho)],['Prisões',String(s.prisoes)],...(pl?[['Plano atual',al.n+' · '+pl.nome+', '+pl.idade+' anos'],['Preparo',`vigilância ${pl.prep}/${al.prep}`+(al.equipe?` · equipe ${pl.equipe}/${al.equipe}`:'')]]:[])].map(([a,b])=>`<div><span>${esc2(a)}</span><b>${esc2(b)}</b></div>`).join('')}</div>`;
     const bloq=bloqueioSequestrador();
-    if(!pl)h+=btn('crime:seq-planejar','Planejar um sequestro','Escolher um alvo adulto · custo de R$ 2.000 a R$ 60.000 · 1 ponto',bloq||bloqueioTempo('crime:seq-planejar'));
+    if(!pl)h+=btn('crime:seq-planejar','Planejar um sequestro','Escolher um alvo adulto · custo de R$ 2.000 a R$ 60.000',bloq||bloqueioTempo('crime:seq-planejar'));
     else{
-      h+=btn('crime:seq-vigiar','Estudar a rotina do alvo','Vigilância +, calor um pouco maior · 1 ponto',bloq||(pl.prep>=al.prep+1?'Já sabe tudo o que precisa':bloqueioTempo('crime:seq-vigiar')));
-      if(al.equipe)h+=btn('crime:seq-equipe','Montar a equipe e o esconderijo','Custa 40% do plano · risco de informante · 1 ponto',bloq||(pl.equipe>=al.equipe+1?'Equipe completa':bloqueioTempo('crime:seq-equipe')));
+      h+=btn('crime:seq-vigiar','Estudar a rotina do alvo','Vigilância +, calor um pouco maior',bloq||(pl.prep>=al.prep+1?'Já sabe tudo o que precisa':bloqueioTempo('crime:seq-vigiar')));
+      if(al.equipe)h+=btn('crime:seq-equipe','Montar a equipe e o esconderijo','Custa 40% do plano · risco de informante',bloq||(pl.equipe>=al.equipe+1?'Equipe completa':bloqueioTempo('crime:seq-equipe')));
       const falta=pl.prep<al.prep?'Falta estudar a rotina':pl.equipe<al.equipe?'Falta montar a equipe':'';
-      h+=btn('crime:seq-executar',al.falso?'Fazer a ligação do golpe':'Executar o sequestro','Depois vem a negociação do resgate · 1 ponto',bloq||falta||bloqueioTempo('crime:seq-executar'));
+      h+=btn('crime:seq-executar',al.falso?'Fazer a ligação do golpe':'Executar o sequestro','Depois vem a negociação do resgate',bloq||falta||bloqueioTempo('crime:seq-executar'));
       h+=btn('crime:seq-abortar','Abandonar o plano','Perde o dinheiro investido','');
     }
     h+=btn('crime:seq-sair','Largar essa vida','Calor esfria com o tempo','');

@@ -27,7 +27,7 @@ function jogo(saved) {
     setItem: (_, value) => { saved = value; }
   };
   const setup = script.replace('\nbuildStart();', '').replace(/\nhot\?\.ready\?[^\n]*\n}/, `
-    globalThis.api={act,gastarTempo,proximoDia,confirmarAno,boot,migrate,novoTempo,bloqueioTempo,Q,
+    globalThis.api={act,gastarTempo,confirmarAno,boot,migrate,novoTempo,bloqueioTempo,Q,
       personagem:()=>P, carregar:p=>{P=migrate(p)}, salvar:()=>save(), abrirEpisodio,
       executarAcao,executarRelacao,atualizarCaixa,assumirCargo,sairEmprego,remuneracaoCent,
       adquirirBem,venderBem,patrimonio,atualizarBens,criarDivida,M,ganho,ofertaPromocao,
@@ -139,28 +139,28 @@ test('não há novo romance entre faixas adulta e adolescente',()=>{
 test('namoro, noivado, celebração e divórcio preservam o mesmo NPC',()=>{
   const j=jogo(),p=j.personagem(),n=pessoa(j);p.conhecidos.push(n);j.M(10000);
   p.seed=1;assert.equal(interagir(j,n,'namoro'),true);assert.equal(p.par,n);assert.equal(p.conhecidos.length,0);
-  j.proximoDia();p.seed=1;assert.equal(interagir(j,n,'noivado'),true);
+  p.seed=1;assert.equal(interagir(j,n,'noivado'),true);
   const antes=p.tempo.gastoAno;j.responder(1);assert.equal(p.tempo.gastoAno,antes);assert.equal(n.noivo,false);
   assert.equal(interagir(j,n,'noivado'),true);j.responder(0);assert.equal(n.noivo,true);
-  j.proximoDia();assert.equal(interagir(j,n,'casamento'),true);j.responder(0);assert.equal(n.cas,1);assert.equal(p.m,9500);
-  j.proximoDia();assert.equal(interagir(j,n,'terminar'),true);j.responder(0);assert.equal(p.par,null);assert.equal(p.exRelacoes[0],n);assert.equal(p.m,4750);assert.equal(n.exCasado,true);
+  assert.equal(interagir(j,n,'casamento'),true);j.responder(0);assert.equal(n.cas,1);assert.equal(p.m,9500);
+  assert.equal(interagir(j,n,'terminar'),true);j.responder(0);assert.equal(p.par,null);assert.equal(p.exRelacoes[0],n);assert.equal(p.m,4750);assert.equal(n.exCasado,true);
   assert.ok(n.historico.some(e=>e.tipo==='Casamento'));assert.ok(n.historico.some(e=>e.tipo==='Divórcio'));
 });
-test('presentes cancelados não gastam nem dinheiro nem ponto',()=>{
+test('presentes cancelados não gastam dinheiro',()=>{
   const j=jogo(),p=j.personagem(),n=pessoa(j);p.amigos.push(n);j.M(100);
   assert.equal(interagir(j,n,'presente'),true);assert.equal(j.botoes()[2].disabled,true);j.responder(3);
   assert.equal(p.m,100);assert.equal(p.tempo.gastoAno,0);
-  interagir(j,n,'presente');j.responder(1);assert.equal(p.m,65);assert.equal(p.tempo.gastoAno,1);assert.equal(interagir(j,n,'conviver'),false);
+  interagir(j,n,'presente');j.responder(1);assert.equal(p.m,65);
 });
 test('conflitos e pedidos de desculpa têm efeito duradouro',()=>{
   const j=jogo(),p=j.personagem(),n=pessoa(j);p.amigos.push(n);
   interagir(j,n,'discussao');j.responder(1);assert.equal(n.conflito,true);assert.equal(n.rel,65);
-  j.proximoDia();p.seed=1;interagir(j,n,'desculpa');assert.equal(n.conflito,false);assert.ok(n.rel>65);
+  p.seed=1;interagir(j,n,'desculpa');assert.equal(n.conflito,false);assert.ok(n.rel>65);
 });
 test('planejamento familiar inicia agora e cria criança na virada seguinte',()=>{
   const j=jogo(),p=j.personagem(),n=pessoa(j);p.par=n;n.vinculo='Namoro';n.status='Em relacionamento';p.seed=1;
   interagir(j,n,'filho');j.responder(0);assert.equal(p.fil.length,0);assert.ok(p.planoFamilia);
-  j.proximoDia();assert.equal(interagir(j,n,'filho'),false);
+  assert.equal(interagir(j,n,'filho'),false);
   j.ageUp();assert.equal(p.fil.length,1);assert.equal(p.fil[0].a,0);assert.equal(p.fil[0].parentId,n.id);assert.equal(p.planoFamilia,null);
 });
 test('falecidos não recebem interações e cadastro mantém memória',()=>{
@@ -177,48 +177,30 @@ test('acontecimentos sociais têm resultados positivo, neutro e negativo',()=>{
 test('melhor amizade e reconciliação preservam o identificador',()=>{
   const j=jogo(),p=j.personagem(),n=pessoa(j);p.amigos.push(n);
   interagir(j,n,'melhorAmigo');assert.equal(n.melhorAmigo,true);
-  j.proximoDia();interagir(j,n,'afastar');j.responder(0);assert.equal(p.afastados[0],n);assert.equal(p.amigos.length,0);
-  j.proximoDia();interagir(j,n,'amizade');assert.equal(p.amigos[0],n);assert.equal(p.afastados.length,0);
+  interagir(j,n,'afastar');j.responder(0);assert.equal(p.afastados[0],n);assert.equal(p.amigos.length,0);
+  interagir(j,n,'amizade');assert.equal(p.amigos[0],n);assert.equal(p.afastados.length,0);
 });
 
-test('viagem e consulta esgotam o dia; virar o dia conserva o gasto anual', () => {
-  const j = jogo();
+test('sem pontos de ação: agir não tem teto por dia nem por ano, só o que é pontual fica por ano', () => {
+  const j = jogo(), p = j.personagem();
+  for (let i = 0; i < 40; i++) assert.equal(j.gastarTempo('est'), true, 'estudar à vontade');
+  for (let i = 0; i < 40; i++) assert.equal(j.gastarTempo('pel'), true, 'treinar à vontade');
+  assert.equal(j.bloqueioTempo('via'), '');
   assert.equal(j.gastarTempo('via'), true);
-  assert.equal(j.gastarTempo('sus'), true);
-  assert.equal(j.gastarTempo('est'), false);
-  j.proximoDia();
-  assert.equal(j.personagem().tempo.gastoAno, 3);
-  assert.equal(j.personagem().tempo.gastoDia, 0);
-  assert.equal(j.gastarTempo('est'), true);
+  assert.equal(j.bloqueioTempo('via'), 'Feito este ano');
+  assert.equal(j.gastarTempo('via'), false);
+  assert.equal(j.bloqueioTempo('qualquer'), '');
+  const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
+  assert.ok(!/id="dailyLabel"|id="annualLabel"|id="dayButton"|id="planButton"/.test(html), 'a agenda de pontos saiu da tela');
 });
 
-test('estudo e treino compartilham cotas por categoria', () => {
+test('virar o ano zera o registro de ações pontuais', () => {
   const j = jogo();
-  for (let i = 0; i < 3; i++) {
-    assert.equal(j.gastarTempo('est'), true);
-    assert.equal(j.gastarTempo('fura'), false);
-    assert.equal(j.gastarTempo('pel'), true);
-    assert.equal(j.gastarTempo('acad'), false);
-    j.proximoDia();
-  }
-  assert.equal(j.gastarTempo('fura'), false);
-  assert.equal(j.gastarTempo('acad'), false);
-});
-
-test('cota anual persiste após reload e passar do último dia não envelhece', () => {
-  const j = jogo();
-  for (let i = 0; i < 12; i++) {
-    assert.equal(j.gastarTempo('teste'+i), true);
-    j.proximoDia();
-  }
-  j.personagem().tempo.dia = 365;
-  j.salvar();
-  const recarregado = jogo(j.salvo());
-  recarregado.boot();
-  recarregado.proximoDia();
-  assert.equal(recarregado.personagem().tempo.dia, 365);
-  assert.equal(recarregado.personagem().age, 21);
-  assert.equal(recarregado.gastarTempo('est'), false);
+  j.gastarTempo('via');
+  j.confirmarAno();
+  j.Q.shift().ch[0][1]();
+  assert.equal(j.personagem().age, 22);
+  assert.equal(j.bloqueioTempo('via'), '');
 });
 
 test('migração guarda ações anteriores e preserva idade e saldo', () => {
@@ -263,26 +245,6 @@ test('episódio salvo reabre sem custo de tempo e a escolha só tem efeito uma v
   assert.equal(r.personagem().m, 50);
   assert.equal(r.personagem().tempo.gastoAno, 12);
   assert.equal(r.personagem().episodio, null);
-});
-
-test('curso de 2 pontos e entrevista de 1 ponto bloqueiam treino; catálogo permanece grátis', () => {
-  const j=jogo(),p=j.personagem();
-  j.atualizarCaixa(100000);
-  assert.equal(j.executarAcao('curso'),true);
-  assert.equal(p.tempo.gastoAno,0);
-  j.responder(0);
-  assert.equal(p.tempo.gastoAno,2);
-  assert.equal(p.habilidades.atendimento,28);
-  const vaga=j.vagasCatalogo().find(v=>v.n==='Assistente de atendimento');
-  assert.equal(j.requisitoVaga(vaga),'');
-  j.entrevistar(vaga);
-  if(j.Q.length)j.responder(1);
-  assert.equal(p.tempo.gastoAno,3);
-  const antes=JSON.stringify(p);
-  assert.equal(j.executarAcao('pel'),false);
-  assert.equal(JSON.stringify(p),antes);
-  assert.equal(j.executarAcao('emp'),true);
-  assert.equal(p.tempo.gastoAno,3);
 });
 
 test('catálogo e cancelamento de curso não consomem recursos; saldo insuficiente bloqueia compra', () => {
@@ -408,14 +370,12 @@ test('atributo 99 respeita teto; aos 50 sem treino reduz condicionamento, não i
   assert.equal(p.s.int,99);
 });
 
-test('amizades têm confiança, contato, limite diário e perda por falta de convivência',()=>{
+test('amizades têm confiança, contato e perda por falta de convivência',()=>{
   const j=jogo(),p=j.personagem();
   const amigo=j.prepararNPC({n:'Amigo A',a:21,rel:50,g:'M',cor:'Parda',vivo:true},'Amizade');
   const distante=j.prepararNPC({n:'Amigo B',a:21,rel:50,g:'M',cor:'Parda',vivo:true},'Amizade');
   p.amigos.push(amigo,distante);
   assert.equal(j.executarRelacao('a0',0),true);
-  assert.equal(j.executarRelacao('a0',0),false);
-  j.proximoDia();
   assert.equal(j.executarRelacao('a0',0),true);
   distante.disponivel=false;
   const antes=JSON.stringify(p);
@@ -438,17 +398,6 @@ test('matrícula não concede diploma instantâneo e histórico guarda início',
   j.ageUp();
   assert.equal(p.fac.y,1);
   assert.equal(p.ed,2);
-});
-
-test('agenda permite pular 100 dias sem envelhecer nem restaurar cota anual',()=>{
-  const j=jogo(),p=j.personagem();
-  j.gastarTempo('pel');
-  j.executarAcao('agenda');
-  j.responder(2);
-  assert.equal(p.tempo.dia,101);
-  assert.equal(p.tempo.gastoDia,0);
-  assert.equal(p.tempo.gastoAno,1);
-  assert.equal(p.age,21);
 });
 
 test('migração preserva saldo, família e bens sem inventar preço histórico',()=>{

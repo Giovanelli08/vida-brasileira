@@ -4,6 +4,13 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.35 — Sem pontos de ação
+
+- **Acabou o orçamento de pontos por dia e por ano.** Estudar, treinar, conviver, postar e o resto não custam mais nada: o card Agenda (pontos de hoje, pontos do ano, Próximo dia, Planejar) saiu da tela e o cabeçalho mostra só o ano.
+- **O que continua pontual:** ações que só fazem sentido uma vez por ano (um concurso, um curso intensivo, uma viagem) seguem como "Feito este ano" e liberam na virada do ano.
+- **Treinador e comentarista** também perderam a agenda anual de atividades.
+- **Cansaço de quem cuida** não tira mais pontos: ao passar de 60%, a saúde e a felicidade caem uma vez.
+
 ## Versão 0.34 — Temas de carreira
 
 - A tela muda de cor conforme o seu trabalho: ⚽ futebol (gramado), 🧢 treinador (prancheta), 🎙️ comentarista (estúdio), 🏛️ política (azul e dourado) e 🎖️ farda (verde-oliva).
@@ -223,7 +230,7 @@ Fica em **Carreira → Política**, uma sub-aba dentro de Carreira.
 
 ## Versão 0.8 — Luxo, HUD novo e mais calor
 
-- **Loja de luxo (aba Bens):** 31 itens com marcas e modelos fictícios: carros (do clássico restaurado ao superesportivo V12 e à limusine), motos, imóveis (casa de praia, cobertura, mansão, fazenda com renda, ilha particular), barcos e aeronaves (jet ski, lancha, helicóptero, iate, jatinho) e joias, arte e coleção. Comprar não gasta pontos da agenda. Cada bem tem manutenção, seguro e impostos anuais e valoriza ou desvaloriza. Imóveis podem ser alugados por temporada, e a fazenda dá renda. Mansão, cobertura e apartamento contam como casa própria. Na venda há comissão de 8%. Quem tem perfis nas redes ganha seguidores ao ostentar.
+- **Loja de luxo (aba Bens):** 31 itens com marcas e modelos fictícios: carros (do clássico restaurado ao superesportivo V12 e à limusine), motos, imóveis (casa de praia, cobertura, mansão, fazenda com renda, ilha particular), barcos e aeronaves (jet ski, lancha, helicóptero, iate, jatinho) e joias, arte e coleção. Cada bem tem manutenção, seguro e impostos anuais e valoriza ou desvaloriza. Imóveis podem ser alugados por temporada, e a fazenda dá renda. Mansão, cobertura e apartamento contam como casa própria. Na venda há comissão de 8%. Quem tem perfis nas redes ganha seguidores ao ostentar.
 - **10 experiências:** camarote no Carnaval, final de campeonato, cruzeiro, Paris, show particular de pagode, festa para 500 pessoas, harmonização facial, cirurgia plástica, doação e viagem espacial.
 - **HUD repaginado:** barra superior e cartão do personagem com gradiente, ícones coloridos no menu, botão "Avançar um ano" pulsando, atributos com emoji que muda conforme o nível, barras verde, amarela, laranja ou vermelha e um aviso "+3" ou "−5" quando um atributo muda.
 - **Mais calor na vida íntima:** mais de 30 cenas novas, sempre por metáfora, novos lugares (banho a dois e bancada da cozinha), "Mandar mensagem picante" e uma nota de 1 a 5 estrelas para cada noite.
@@ -252,7 +259,7 @@ Regras jurídicas e médicas são simplificadas para o jogo e não substituem or
 
 - **Rework do Sudeste:** 45 acontecimentos novos, com conteúdo próprio de São Paulo, Rio de Janeiro, Minas Gerais e Espírito Santo, mais cenas comuns à região. Cada ficha tem três escolhas (positiva, negativa e neutra), com filtros de idade, capital ou interior, estudo e trabalho. Usa a mesma estrutura do catálogo do Nordeste (`EVENTOS_SUDESTE`).
 - **Cultura por estado:** saudação, comida, música, festas e uma atividade típica de cada estado (Paulista aberta, dia de praia, café no fogão a lenha, Convento da Penha). Fica em `CULTURA_SUD` e `culturaDe()`.
-- **Fama e redes sociais (aba Fama):** perfis em três plataformas fictícias (Fotogram, Vibe e Tela), 9 nichos, 5 formatos de post (incluindo live com Pix e polêmica), viralização, flops, reputação, cancelamento, equipamento, compra de seguidores falsos e detox digital. Cada post gasta 1 ponto da agenda, no máximo um por dia.
+- **Fama e redes sociais (aba Fama):** perfis em três plataformas fictícias (Fotogram, Vibe e Tela), 9 nichos, 5 formatos de post (incluindo live com Pix e polêmica), viralização, flops, reputação, cancelamento, equipamento, compra de seguidores falsos e detox digital. Postar não tem limite diário.
 - **Dinheiro nas redes:** monetização do Vibe (10 mil seguidores) e do Tela (1 mil), publis e contratos anuais com marcas fictícias. Algumas marcas são polêmicas e podem gerar escândalo. Os contratos exigem 3 posts por ano e reputação mínima.
 - **Realities:** BBB (confinamento), MasterChef (culinária), The Voice (música) e Largados e Pelados (sobrevivência). Há inscrição, seleção, provas, berlinda e final, com 12 cenas novas por programa na 0.14. O programa ocupa o resto do ano e continua depois de recarregar a página. Não há limite de participações por vida: depois de participar, a pessoa pode voltar ao mesmo programa a cada 4 anos (e continua podendo se inscrever em outros programas normalmente). Saves antigos que guardaram os nomes fictícios anteriores (Casa Brasil, Panela de Pressão, Canta, Brasil! e Ilhados) continuam valendo para o intervalo.
 - **Mais eventos de carreira (0.14):** 21 eventos novos de trabalho corporativo, 20 por cargo do crime (os 8 degraus, de olheiro ao topo da facção), 20 por cargo político (vereador, deputados, prefeito, governador, senador, presidente, secretário, ministro e assessor) e 20 por patamar das carreiras de farda (soldado, cabo, sargento, subtenente, cadete, tenente, capitão, oficial superior e oficial-general, em todas as corporações).
@@ -366,4 +373,4 @@ Dentro de `RE`, na região desejada, adicione um item como este:
 | Filhos com autismo ou síndrome de Down, cansaço de quem cuida | `ATIP`, `TERAPIAS`, `EVENTOS_ATIP`, `anoAtipicos`, `tetoAno`, `tetoDia` |
 | Gravidez na adolescência (14 a 17 anos) | `anoGravidezAdolescente`, `gravidezAdolescenteEu`, `gravidezAdolescenteEle`, `nascerGestacoes` |
 
-Esse bloco tem sorteio próprio (`P.rng21`) e testes em `tests/lote021.test.cjs`. Ações de menu com chave `m21:` não gastam ponto.
+Esse bloco tem sorteio próprio (`P.rng21`) e testes em `tests/lote021.test.cjs`. 

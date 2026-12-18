@@ -20,7 +20,7 @@ function jogo({ saved, uf = 'Rio de Janeiro', cid = 'Rio de Janeiro', reg = 'SE'
   };
   const localStorage = { getItem: () => saved, setItem: (_, v) => { saved = v; } };
   const setup = script.replace('\nbuildStart();', '').replace(/\nhot\?\.ready\?[^\n]*\n}/, `
-    globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},salvar:()=>save(),boot,Q,ACTS,ageUp,confirmarAno,proximoDia,executarAcao,
+    globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},salvar:()=>save(),boot,Q,ACTS,ageUp,confirmarAno,executarAcao,
       EVENTOS_SUDESTE,elegivelSudeste,escolherSudeste,enfileirarSudeste,culturaDe,pickEvents,openSheet,render,
       totalSeg,nivelFama,ganharSeguidores,postar,gerarPropostas,anoRedes,checarCancelamento,iniciarReality,renderRedes,REALITIES,EVENTOS_FAMA,eventoFama,occ};
   }`);
@@ -95,7 +95,7 @@ test('cultura por estado aparece nas atividades e no nascimento', () => {
   assert.equal(j.culturaDe('NE', 'Bahia').rotulo, 'Cultura do Nordeste');
 });
 
-test('criar perfis, postar gasta 1 ponto e só um post por dia', () => {
+test('criar perfis e postar', () => {
   const j = jogo();
   const p = j.personagem();
   assert.equal(j.executarAcao('soc:criar'), true);
@@ -106,9 +106,6 @@ test('criar perfis, postar gasta 1 ponto e só um post por dia', () => {
   assert.equal(j.executarAcao('soc:post:curto'), true);
   j.responderTudo();
   assert.equal(p.social.posts.length, 1);
-  assert.equal(p.tempo.gastoAno, 1);
-  assert.equal(j.executarAcao('soc:post:foto'), false, 'segundo post no mesmo dia');
-  j.proximoDia();
   assert.equal(j.executarAcao('soc:post:foto'), true);
   assert.equal(j.executarAcao('soc:post:live'), false, 'live exige 1 mil seguidores no Tela');
 });
@@ -121,7 +118,7 @@ test('patrocínio: contrato paga na virada com 3 posts e é rescindido sem eles'
   p.social.propostas = [{ id: 'x1', marca: 'Café Serra Alta', cat: 'Café', risco: 0, tipo: 'contrato', valor: 20000, anos: 2 }];
   assert.equal(j.executarAcao('soc:aceitar:x1'), true);
   assert.equal(p.social.contratos.length, 1);
-  for (let d = 0; d < 3; d++) { j.executarAcao('soc:post:foto'); j.responderTudo(); j.proximoDia(); }
+  for (let d = 0; d < 3; d++) { j.executarAcao('soc:post:foto'); j.responderTudo();  }
   const caixa = p.caixaCent;
   p.age++; j.anoRedes();
   assert.ok(p.caixaCent - caixa >= 20000 * 100, 'recebeu o contrato');
@@ -170,7 +167,7 @@ test('virada do ano roda redes e eventos sem erro numa vida longa no Sudeste', (
     const p = j.personagem();
     j.executarAcao('soc:criar'); j.mc()[0].onclick();
     for (let ano = 0; ano < 40 && p.vivo; ano++) {
-      for (let d = 0; d < 4; d++) { j.executarAcao('soc:post:' + ['curto', 'foto', 'longo', 'treta'][d]); j.responderTudo(); j.proximoDia(); }
+      for (let d = 0; d < 4; d++) { j.executarAcao('soc:post:' + ['curto', 'foto', 'longo', 'treta'][d]); j.responderTudo();  }
       for (const pr of [...p.social.propostas]) { j.executarAcao('soc:aceitar:' + pr.id); j.responderTudo(); }
       j.Q.length = 0; j.ageUp(); j.responderTudo();
     }
