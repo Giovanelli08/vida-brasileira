@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.26 — Tocar de novo fecha a aba
+
+- No celular (até 999 px), tocar na aba que já está aberta fecha a aba e volta ao diário de vida, em vez de reabrir do início. O computador não mudou.
+
 ## Versão 0.25 — Criação de personagem no celular
 
 - Em telas de até 820 px a criação vira uma coluna só: a prévia deixou de cobrir o formulário e virou uma barra fixa embaixo, com mini retrato, nome e o botão Nascer.
