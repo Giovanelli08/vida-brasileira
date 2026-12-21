@@ -13,7 +13,7 @@ function jogo({ age = 40, g = 'M', seed = 777 } = {}) {
     addEventListener() {}, setAttribute() {}, append(c) { this.children.push(c); }, focus() {}, querySelector() {} });
   const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, querySelectorAll: () => [], createElement: element };
   const setup = script.replace('\nbuildStart();', '').replace(/\nhot\?\.ready\?[^\n]*\n}/, `
-    globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,novoCampoMinado,abrirCelula,bandeiraCelula,semearMinas,novaGuerra,novaDitadura,novoTerror,
+    globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,novoCampoMinado,desenharCampo,abrirCelula,bandeiraCelula,semearMinas,novaGuerra,novaDitadura,novoTerror,
       entrarFarda,naFarda,elegivelGuerra,convocar,iniciarGuerra,encerrarGuerra,emGuerra,requisitoDitadura,estabelecerRegime,executarAcao,fimRegime,anoDitadura,atentado,aposPerda,anoLuto,explicarMorte,infoEvento,renderRegime,renderPolitica,MOLDES_DIT,EVENTOS_DIT,EVENTOS_GUERRA,EVENTOS_LUTO,TEATROS,anoTerror,desertar,bifurcacao,CASOS_SOCORRO,anoTrauma,sorteioLateral,permitidoNaGuerra,desenvolverTept,temDoenca,traumaS,die};
   }`);
   const ctx = { document, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, scrollTo() {}, window: {}, Math };
@@ -121,4 +121,22 @@ test('ditadura: a aba de política mostra só o regime, sem candidaturas nem car
   assert.ok(!/pol:candidatar:|pol:partido|pol:desfiliar|Candidatar-se|Carreira política/.test(depois), 'nada de vida eleitoral numa ditadura');
   assert.equal(j.executarAcao('pol:partido'), false);
   assert.equal(j.executarAcao('pol:candidatar:prefeito'), false);
+});
+
+test('0.41.5 Campo Minado: os botões de controle ficam numa barra e o tabuleiro tem só as 49 casas, em linhas de 7', () => {
+  const j = jogo();
+  const campo = j.novoCampoMinado(7, 7, 8); campo.detector = 2;
+  const mc = { children: [], className: '', set innerHTML(v) { this.children = []; }, append(c) { this.children.push(c); } };
+  j.desenharCampo(mc, campo, { modo: 'abrir' }, () => {}, { aoFim: () => '' }, () => {});
+  const filhos = mc.children;
+  const casas = filhos.filter(b => /^cel/.test(b.className || ''));
+  assert.equal(casas.length, 49);
+  const barra = filhos.find(b => b.className === 'minado-barra');
+  assert.ok(barra, 'existe a barra de controles');
+  assert.deepEqual(barra.children.map(b => b.textContent.replace(/\s*\(\d+\)/, '')), ['⛏️ Abrir', '🚩 Marcar', '📡 Detector']);
+  // fora da barra, o único botão de controle é o "Recuar", que ocupa a linha inteira (grade de 7 colunas só com casas)
+  const soltos = filhos.filter(b => /ctl/.test(b.className || ''));
+  assert.deepEqual(soltos.map(b => b.className), ['ctl wide']);
+  // a barra vem antes de todas as casas
+  assert.ok(filhos.indexOf(barra) < filhos.indexOf(casas[0]));
 });

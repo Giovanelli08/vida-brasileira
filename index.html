@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.41.4</title>
+<title>Vida Brasileira — 0.41.5</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -586,8 +586,9 @@ body{background-color:var(--tela);background-image:repeating-linear-gradient(45d
 .ch.minado{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .ch.minado button.minado-info{grid-column:1/-1;margin:0 0 4px;font-size:14px;text-align:center;background:transparent;color:var(--ink);box-shadow:none;border:0;opacity:1;min-height:0}
 .ch.minado button{min-height:38px;padding:0;border-radius:6px;font:700 15px Inter,system-ui;background:var(--soft);color:var(--ink);box-shadow:inset 0 -3px 0 var(--ln);border:1px solid var(--ln)}
-.ch.minado button.cel.aberta{background:var(--card);box-shadow:none;border-color:transparent}
+.ch.minado button.cel.aberta{background:var(--card);box-shadow:inset 0 0 0 1px var(--ln);border-color:transparent;opacity:.85}
 .ch.minado button.cel.n1{color:#2563eb}.ch.minado button.cel.n2{color:#15803d}.ch.minado button.cel.n3{color:#b91c1c}.ch.minado button.cel.n4{color:#7c3aed}.ch.minado button.cel.n5{color:#b45309}
+.ch.minado .minado-barra{grid-column:1/-1;display:flex;gap:4px;margin-bottom:4px}.ch.minado .minado-barra button.ctl{flex:1;grid-column:auto}
 .ch.minado button.ctl{grid-column:span 2;background:var(--azul2);color:#fff;font-size:13px;min-height:40px;padding:4px;box-shadow:0 3px 0 var(--azulEsc);border:0}
 .ch.minado button.ctl.on{outline:3px solid #fde047}
 .ch.minado button.ctl.wide{grid-column:1/-1;font-size:15px;order:99}
@@ -640,7 +641,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.41.4</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.41.5</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -12469,10 +12470,14 @@ function desenharCampo(mc,campo,estado,fim,o,redesenhar){
   mc.append(info);
   // "Recuar" fica primeiro no DOM (e por último na tela, via CSS order): quem aperta o primeiro botão livre sempre consegue sair do campo
   if(!campo.fim)mk('Recuar do campo',()=>{campo.fim='recuou';fim(o.aoFim(campo))},'ctl wide');
+  // 0.41.5: os controles ficam numa barra própria. Antes eles dividiam a grade de 7 colunas com o tabuleiro e empurravam as casas, então os números não batiam com os vizinhos na tela.
   if(!campo.fim){
-    mk('⛏️ Abrir',()=>{estado.modo='abrir';redesenhar()},'ctl'+(estado.modo==='abrir'?' on':''));
-    mk('🚩 Marcar',()=>{estado.modo='marcar';redesenhar()},'ctl'+(estado.modo==='marcar'?' on':''));
-    if(campo.detector>0)mk(`📡 Detector (${campo.detector})`,()=>{detectorCelula(campo);redesenhar()},'ctl',campo.primeiro);
+    const barra=document.createElement('div');barra.className='minado-barra';
+    const mkb=(txt,fn,cls,dis)=>{const b=document.createElement('button');b.textContent=txt;b.className=cls;b.disabled=!!dis;b.onclick=fn;barra.append(b);return b};
+    mkb('⛏️ Abrir',()=>{estado.modo='abrir';redesenhar()},'ctl'+(estado.modo==='abrir'?' on':''));
+    mkb('🚩 Marcar',()=>{estado.modo='marcar';redesenhar()},'ctl'+(estado.modo==='marcar'?' on':''));
+    if(campo.detector>0)mkb(`📡 Detector (${campo.detector})`,()=>{detectorCelula(campo);redesenhar()},'ctl',campo.primeiro);
+    mc.append(barra);
   }
   campo.celulas.forEach((x,i)=>{
     const revelada=campo.fim&&x.mina&&!x.aberta;
