@@ -4,6 +4,12 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.41.1 — Mulher trans não engravida
+
+- Quem nasceu com corpo masculino e fez a transição para mulher **não engravida mais**, por nenhum caminho: nem nos encontros (mesmo com a camisinha estourada), nem no plano "Tentar ter um filho", nem pelo método contraceptivo (que deixa de oferecer pílula, DIU e laqueadura).
+- Quem é mulher cis continua podendo engravidar, e o homem trans continua podendo ter filhos com uma parceira que gesta.
+- Em saves antigos, uma gravidez ou plano de nascimento indevido de mulher trans é desfeito ao carregar o jogo.
+
 ## Versão 0.41 — Redes sociais do ator
 
 - Quem entra na carreira de ator ganha **perfis profissionais nas redes sozinho** (a partir dos 13 anos), no novo nicho **Atuação e bastidores**. Os seguidores iniciais dependem da fama, do prestígio, dos trabalhos feitos e de ter agência. Quem já tinha outro perfil mantém o nicho dele.

@@ -18,7 +18,7 @@ function jogo({ age = 30, seed = 11, g = 'F', extra = {} } = {}) {
   const setup = script.replace('\nbuildStart();', `
     globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,year,C,sortearNascimento,PARTIDOS,explicarMorte,die,vagas,listarVagas,vagasCatalogo,categoriaVaga,CAT_VAGA,JOBS,
       anoIdentidade,generoInteresse,pessoaCasual,assumirOrientacao,iniciarAssuncaoTrans,executarIdentidade,bloqueioIdentidade,renderIdentidade,orientacaoTexto,identidadeTexto,
-      contratarAcompanhante,menuAcompanhante,aplicarProc,PROC_TRANS,avatar,ICO_ACAO,REG,CLS,preview,executarIntimo,fertil};`);
+      contratarAcompanhante,menuAcompanhante,aplicarProc,PROC_TRANS,avatar,ICO_ACAO,REG,CLS,preview,executarIntimo,fertil,euGestante,podeTerFilhoBio,mulherDoEncontro,infoContracepcao,gravidez,acoesPessoa,riscosEncontro,ask:ask};`);
   const ctx = { document, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, scrollTo() {}, window: {}, Math };
   vm.runInNewContext(setup, ctx);
   const api = ctx.api;
@@ -180,4 +180,57 @@ test('a região de nascimento pode ser escolhida, mas estado e classe continuam 
   j.C.regEsc = null;
   const regs = new Set(); for (let i = 0; i < 300; i++) { j.sortearNascimento(); regs.add(j.C.reg); }
   assert.equal(regs.size, 5);
+});
+
+test('0.41.1 mulher trans nunca engravida: encontro, plano de filho e contracepção', () => {
+  const j = jogo({ age: 28, g: 'M' });
+  const p = j.personagem();
+  p.trans.id = true; p.trans.sexoBio = 'M'; p.trans.descoberta = 2020;
+  j.iniciarAssuncaoTrans();
+  assert.equal(p.g, 'F');
+  assert.equal(j.euGestante(), false);
+  const par = { n: 'Caio Souza', g: 'M', a: 30, vivo: true, rel: 90, confianca: 90, id: 77 };
+  assert.equal(j.fertil(par), 0);
+  assert.equal(j.podeTerFilhoBio(par), false, 'sem plano de filho biológico');
+  assert.match(j.infoContracepcao(par), /não existe risco de gravidez/);
+  // nem a camisinha estourada gera gravidez
+  let gravidas = 0;
+  for (let i = 0; i < 200; i++) if (j.riscosEncontro(par, false, true).some(r => r.tipo === 'grav')) gravidas++;
+  assert.equal(gravidas, 0);
+  // chamar a gravidez direto também não registra nada
+  j.gravidez(par);
+  assert.equal(p.intimo.gestacoes.length, 0);
+  assert.equal(j.mulherDoEncontro(par), null);
+});
+
+test('0.41.1 mulher cis e homem trans continuam podendo ter filhos', () => {
+  const m = jogo({ age: 28, g: 'F' });
+  const par = { n: 'Caio Souza', g: 'M', a: 30, vivo: true, rel: 90, confianca: 90, id: 77 };
+  assert.equal(m.euGestante(), true);
+  assert.equal(m.podeTerFilhoBio(par), true);
+  assert.ok(m.fertil(par) > 0);
+  const h = jogo({ age: 28, g: 'F' });
+  const p = h.personagem();
+  p.trans.id = true; p.trans.sexoBio = 'F'; p.trans.descoberta = 2020;
+  h.iniciarAssuncaoTrans();
+  assert.equal(p.g, 'M');
+  assert.equal(h.euGestante(), false);
+  const parceira = { n: 'Bia Lima', g: 'F', a: 27, vivo: true, rel: 90, confianca: 90, id: 78 };
+  assert.equal(h.podeTerFilhoBio(parceira), true, 'a parceira pode gestar');
+  assert.ok(h.fertil(parceira) > 0);
+});
+
+test('0.41.1 save antigo: mulher trans grávida perde a gravidez e o plano indevidos', () => {
+  const j = jogo({ age: 30, g: 'M' });
+  const p = j.personagem();
+  p.trans.id = true; p.trans.sexoBio = 'M'; p.trans.descoberta = 2020;
+  j.iniciarAssuncaoTrans();
+  p.intimo.gestacoes.push({ ano: j.year() + 1, parId: 1, parNome: 'Caio' });
+  p.planoFamilia = { tipo: 'Nascimento', ano: j.year() + 1, parId: 1 };
+  p.trans.sexoBio = null; // saves antigos podiam não ter o campo
+  j.carregar(JSON.parse(JSON.stringify(p)));
+  const q = j.personagem();
+  assert.equal(q.trans.sexoBio, 'M');
+  assert.equal(q.intimo.gestacoes.length, 0);
+  assert.equal(q.planoFamilia, null);
 });
