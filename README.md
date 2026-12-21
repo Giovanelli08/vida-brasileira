@@ -4,6 +4,13 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.43 — Herdar a vida do filho, mpox e limite de posts
+
+- **Continuar como o filho:** quando o personagem morre e deixa filhos vivos, a tela de fim de vida oferece "Continuar como ..." para cada um (também pelo botão Nova vida, enquanto não escolher). A família segue: quem morreu vira pai ou mãe falecidos, os outros filhos viram irmãos, os pais viram avós, os irmãos viram tios e os netos viram filhos do novo personagem. O calendário continua no mesmo ano (o personagem passa a ter o próprio ano de nascimento).
+- **Herança como na lei:** o patrimônio paga 4% de imposto e os custos do inventário, o cônjuge casado fica com metade e o resto é dividido igualmente entre os filhos. Quem é maior de idade recebe na hora; menor de 18 anos recebe quando completar 18. Patrimônio negativo não deixa herança, e as dívidas não passam para os filhos. A classe social do novo personagem sobe se a herança for grande.
+- **Mpox:** nova doença de contágio. Pode ser pega em sexo com homem (mais arriscado com parceiro casual; a camisinha reduz, mas não elimina) e em blocos de Carnaval, de forma mais forte ao beijar muito. A vacina do SUS (na vida íntima) e já ter tido a doença protegem. Há quatro formas de buscar atendimento; ignorar as feridas pode contagiar o parceiro, e quem tem HIV sem tratamento corre mais risco.
+- **Redes sociais:** no máximo **3 posts por ano em cada formato** (foto, vídeo curto, vídeo longo, live, polêmica e collab), e o mesmo vale para postar a rotina fardada. A tela mostra o contador (por exemplo 2/3 no ano). A frequência de postagem ficou em 6, 12 e 18 posts por ano (meta de 18).
+
 ## Versão 0.42 — Rework da carreira militar
 
 - **72 eventos novos** nas sete corporações: inspeção, boletim disciplinar, assédio, denúncia, câmera corporal, Operação Carro-Pipa, Operação Acolhida, garimpo ilegal, Pelotão de Fronteira, Antártica, navio-veleiro Cisne Branco, batismo da Linha do Equador, submarino, Esquadrilha da Fumaça, F-39 Gripen, KC-390, Lei do Abate, clássicos e manifestações da PM, Delegacia da Mulher, lavagem de dinheiro, resgates dos Bombeiros e outros.
