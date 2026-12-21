@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.41.1</title>
+<title>Vida Brasileira — 0.41.2</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.41.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.41.2</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -3807,7 +3807,19 @@ const NOITES_PAR=[
   "Um olhar por cima do ombro bastou. O resto da noite foi uma conversa sem palavras.",
   "Teve mordida no lábio, unha nas costas e um riso abafado no travesseiro.",
   "O quadril encontrou o ritmo antes da cabeça. Quando perceberam, já era madrugada.",
-  "Depois de tantos anos, ainda tem um jeito de tocar que faz o seu corpo inteiro acender como pisca-pisca de Natal."
+  "Depois de tantos anos, ainda tem um jeito de tocar que faz o seu corpo inteiro acender como pisca-pisca de Natal.",
+  "Ficaram horas no escuro, só com o som da chuva no telhado e a certeza de que não havia lugar melhor no mundo.",
+  "A pessoa que você ama conhece o seu ponto fraco e tratou de visitá-lo com toda a calma, até você perder o fio da conversa.",
+  "Foi daquelas noites em que ninguém olhou o celular. O mundo lá fora que se virasse sozinho.",
+  "Um beijo na testa, outro no ombro, outro um pouco mais abaixo. O resto da noite seguiu esse mapa.",
+  "A luz do abajur desenhava sombras na parede, e vocês foram descobrindo, de novo, o que cada gesto ainda consegue provocar.",
+  "Começou com cócegas e terminou em silêncio, dois corpos sem pressa e um coração batendo mais alto que o outro.",
+  "Vocês riram, se provocaram, se perderam e se acharam. Quando acabou, o sorriso demorou a sair do rosto.",
+  "A tarde de domingo virou noite sem ninguém ter saído da cama. Pizza fria e pele quente.",
+  "Teve olhar demorado, mão firme na cintura e um \"fica mais um pouquinho\" que ninguém precisou repetir.",
+  "O cheiro do cabelo, o peso do abraço, o jeito de respirar fundo: tudo ali tinha endereço certo.",
+  "Entre carinho e provocação, a noite foi passando devagar, no ritmo exato de quem não tem mais nada a provar.",
+  "Foi tão bom que, depois, vocês ficaram olhando o teto, de mãos dadas, sem dizer nada. Não precisava."
 ];
 const NOITES_CASUAL=[
   'Mal fecharam a porta e o resto foi pura faísca. Fogo de palha? Talvez. Mas que fogo.',
@@ -3824,7 +3836,19 @@ const NOITES_CASUAL=[
   "Os corpos conversaram numa língua que ninguém precisa estudar. Fluência total.",
   "Foi tão quente que o espelho do banheiro embaçou sem ninguém ter ligado o chuveiro.",
   "Quando a respiração voltou ao normal, vocês se olharam e caíram na gargalhada: \"de onde saiu isso?\"",
-  "Teve pele com pele, quadril com quadril e um vizinho que, com certeza, vai comentar no elevador."
+  "Teve pele com pele, quadril com quadril e um vizinho que, com certeza, vai comentar no elevador.",
+  "Nem souberam direito quem começou. Só sabem que o beijo no elevador durou mais do que o prédio tinha andares.",
+  "Foi urgente, desajeitado e delicioso, com uma risada no meio porque o abajur foi ao chão.",
+  "As mãos exploraram, as bocas se perderam e a noite virou aquele tipo de história que só se conta entre amigos de confiança.",
+  "A música alta do vizinho serviu de trilha, e vocês não fizeram a menor questão de baixar a voz.",
+  "Foi tudo rápido e intenso, daquele jeito que deixa a cabeça girando e as pernas bambas até o dia seguinte.",
+  "O taxista nem entendeu por que vocês estavam tão quietos. Só o olhar já dizia tudo.",
+  "Ficaram sem camisa, sem pudor e sem hora para acabar. O despertador que reclamasse.",
+  "Um cantinho escuro, um sussurro no ouvido e a certeza de que a noite não ia terminar ali.",
+  "Teve fôlego curto, pele arrepiada e um \"nossa\" sincero quando tudo acabou.",
+  "Começou cheio de timidez e acabou sem nenhuma. A madrugada fez o seu trabalho.",
+  "Os corpos se entenderam bem melhor do que as conversas do bar prometiam. Surpresa boa.",
+  "Foi suor, risada e lençol embolado. De manhã, só uma pergunta: \"café?\""
 ];
 const CENA_LUGAR={banho:' A água quente escorreu pelos dois corpos, e o vapor guardou o resto em segredo.',cozinha:' A bancada da cozinha nunca mais vai ser vista do mesmo jeito.',casa:' A cama, velha conhecida, rangeu em protesto a noite toda.',deles:' Lençol diferente, cheiro diferente, a mesma vontade.',motel:' O espelho no teto viu coisas que vai levar para o túmulo.',carro:' Os vidros embaçaram como em filme antigo.',praia:' As ondas fizeram a trilha sonora, e a lua, de testemunha, fingiu que não viu nada.',pousada:' O café da manhã esfriou na bandeja. Ninguém tinha pressa de levantar.'};
 const CONVITES=['{n} mordeu o lábio e respondeu só com o olhar.','{n} chegou mais perto e disse baixinho: "achei que você nunca ia pedir".','{n} sorriu de canto, daquele jeito que dispensa resposta.','O ar ficou mais quente de repente. {n} pegou a sua mão.',"{n} encostou a boca no seu ouvido e sussurrou: \"me leva daqui\".","{n} passou a mão devagar pela sua coxa e perguntou, sem pressa: \"e aí?\"","O beijo de {n} veio com gosto de caipirinha e vontade acumulada.","{n} tirou o seu cabelo do rosto e disse que não ia aguentar esperar muito."];

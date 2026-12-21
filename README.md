@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.41.2 — Mais textos nos encontros
+
+- 24 textos novos nas noites a dois (12 para o par fixo e 12 para encontros casuais), no mesmo tom sensual e sugestivo dos antigos, sem cenas explícitas.
+
 ## Versão 0.41.1 — Mulher trans não engravida
 
 - Quem nasceu com corpo masculino e fez a transição para mulher **não engravida mais**, por nenhum caminho: nem nos encontros (mesmo com a camisinha estourada), nem no plano "Tentar ter um filho", nem pelo método contraceptivo (que deixa de oferecer pílula, DIU e laqueadura).
