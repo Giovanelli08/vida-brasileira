@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.39.2</title>
+<title>Vida Brasileira — 0.40</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.39.2</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.40</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -668,7 +668,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.39.2</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.40</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -5565,6 +5565,33 @@ const AT_CANAIS=[
   ['filme','Filme de Hollywood (Warner Bros.)',5,16],['filme','Filme de Hollywood (Universal Pictures)',5,16],['filme','Filme de animação em live action (Disney)',5,8],['filme','Filme infantil (Imagem Filmes)',2,6,15],
   ['comercial','Comercial para a TV local',1,5],['comercial','Anúncio da loja do bairro',1,5],['comercial','Havaianas',2,5],['comercial','Natura',3,16],['comercial','O Boticário',3,16],['comercial','Magazine Luiza',3,5],['comercial','Casas Bahia',3,5],['comercial','Itaú',4,16],['comercial','Vivo',3,16],
   ['comercial','Coca-Cola',4,5],['comercial','Guaraná Antarctica',3,5],['comercial','Nestlé',3,5],['comercial','Bauducco',2,5,15],['comercial','Mercado Livre',3,16],['comercial','Nubank',4,16],['comercial','iFood',3,16],['comercial','Fiat',3,18],
+  ['comercial','Americanas',2,5],['comercial','Lojas Renner',3,5],['comercial','C&A',3,5],['comercial','Riachuelo',3,5],['comercial','Hering',2,5],['comercial','Pernambucanas',2,5],
+  ['comercial','Lojas Marisa',2,16],['comercial','Carrefour',3,5],['comercial','Pão de Açúcar',3,16],['comercial','Assaí Atacadista',2,16],['comercial','Atacadão',2,16],['comercial','Fast Shop',2,16],
+  ['comercial','Ponto (Casas Bahia)',2,16],['comercial','Leroy Merlin',3,16],['comercial','Shopee',3,16],['comercial','Shein',3,14],['comercial','Amazon',4,16],['comercial','Centauro',3,5],
+  ['comercial','Decathlon',3,5],['comercial','Netshoes',2,14],['comercial','Pepsi',4,5],['comercial','Fanta',3,5],['comercial','Sprite',3,5],['comercial','Schweppes',3,16],
+  ['comercial','Del Valle',2,5],['comercial','Tang',2,5],['comercial','Dolly',3,5],['comercial','Kuat',2,5],['comercial','Guaraná Jesus',2,5],['comercial','Brahma',4,18],
+  ['comercial','Skol',4,18],['comercial','Antarctica',3,18],['comercial','Heineken',4,18],['comercial','Ambev',3,18],['comercial','Itaipava',3,18],['comercial','Kibon',3,5],
+  ['comercial','Nestlé Ninho',2,5],['comercial','Danone',3,5],['comercial','Activia',3,16],['comercial','Vigor',2,5],['comercial','Itambé',2,5],['comercial','Piracanjuba',2,5],
+  ['comercial','Sadia',3,5],['comercial','Perdigão',3,5],['comercial','Seara',3,5],['comercial','Friboi',3,16],['comercial','Maggi',2,5],['comercial','Knorr',2,16],
+  ['comercial','Hellmann\'s',2,16],['comercial','Qualy',2,16],['comercial','Nescafé',3,16],['comercial','Café Pilão',2,16],['comercial','Café 3 Corações',2,16],['comercial','Trakinas',2,5],
+  ['comercial','Oreo',3,5],['comercial','Lacta',3,5],['comercial','Garoto',2,5],['comercial','Nescau',3,5],['comercial','Toddy',2,5],['comercial','Toddynho',2,5],
+  ['comercial','Kellogg\'s',2,5],['comercial','Quaker',2,5],['comercial','Fini',2,5],['comercial','Cheetos',2,5],['comercial','Doritos',2,5],['comercial','Fandangos',2,5],
+  ['comercial','Pringles',3,5],['comercial','Elma Chips',2,5],['comercial','Piraquê',2,5],['comercial','Marilan',2,5],['comercial','Danoninho',2,5],['comercial','McDonald\'s',4,5],
+  ['comercial','Burger King',4,5],['comercial','Subway',3,5],['comercial','Bob\'s',2,5],['comercial','Habib\'s',2,5],['comercial','Giraffas',2,5],['comercial','Spoleto',2,5],
+  ['comercial','Domino\'s',3,5],['comercial','Outback',3,16],['comercial','Madero',3,16],['comercial','KFC',3,5],['comercial','Dove',4,16],['comercial','Rexona',3,16],
+  ['comercial','Seda',3,16],['comercial','Pantene',3,16],['comercial','Colgate',3,5],['comercial','Oral-B',2,5],['comercial','Sensodyne',2,16],['comercial','Omo',2,16],
+  ['comercial','Downy',2,16],['comercial','Ypê',2,16],['comercial','Avon',3,16],['comercial','Eudora',3,16],['comercial','Granado',3,16],['comercial','Jequiti',2,16],
+  ['comercial','Sephora',3,16],['comercial','Drogasil',2,16],['comercial','Droga Raia',2,16],['comercial','Pague Menos',2,16],['comercial','Drogaria São Paulo',2,16],['comercial','Neutrogena',3,16],
+  ['comercial','Nivea',3,16],['comercial','Bradesco',4,16],['comercial','Santander',4,16],['comercial','Banco do Brasil',4,16],['comercial','Caixa Econômica Federal',4,16],['comercial','Banco Inter',3,16],
+  ['comercial','C6 Bank',3,16],['comercial','PicPay',3,16],['comercial','Mercado Pago',3,16],['comercial','Porto Seguro',3,16],['comercial','SulAmérica',3,16],['comercial','Claro',3,16],
+  ['comercial','TIM',3,16],['comercial','Oi',2,16],['comercial','Volkswagen',4,18],['comercial','Chevrolet',4,18],['comercial','Toyota',4,18],['comercial','Honda',4,18],
+  ['comercial','Hyundai',3,18],['comercial','Jeep',4,18],['comercial','Renault',3,18],['comercial','Nissan',3,18],['comercial','Localiza',3,18],['comercial','LATAM Airlines',4,16],
+  ['comercial','Gol Linhas Aéreas',3,16],['comercial','Azul Linhas Aéreas',3,16],['comercial','CVC Viagens',3,16],['comercial','Decolar',3,16],['comercial','Samsung',4,16],['comercial','Motorola',3,14],
+  ['comercial','LG',3,16],['comercial','Positivo',2,14],['comercial','Dell',3,16],['comercial','Spotify',3,14],['comercial','Duolingo',3,12],['comercial','Wizard Idiomas',2,10],
+  ['comercial','Fisk',2,10],['comercial','Estácio',2,16],['comercial','Descomplica',2,14],['comercial','Estrela (brinquedos)',2,5,12],['comercial','Lego',3,5,12],['comercial','Barbie (Mattel)',3,5,12],
+  ['comercial','Hot Wheels (Mattel)',3,5,12],['comercial','Nerf (Hasbro)',2,5,12],['comercial','Pampers',3,5,8],['comercial','Huggies',2,5,8],['comercial','Turma da Mônica',3,5,12],['comercial','Ministério da Saúde · campanha de vacinação',3,5],
+  ['comercial','Campanha de trânsito seguro',2,5],['comercial','Doação de sangue (campanha de hemocentro)',2,16],['comercial','Supermercado da cidade',1,5],['comercial','Concessionária da cidade',1,18],['comercial','Clínica popular',1,16],['comercial','Rede de óticas',1,16],
+  ['comercial','Loja de móveis',1,16],['comercial','Academia do bairro',1,16],['comercial','Rádio local',1,10],['comercial','Pizzaria do bairro',1,5],['comercial','Escola de inglês da cidade',1,5],
   ['teatro','Teatro de bairro (grupo amador)',1,6],['teatro','Casa de cultura (grupo da cidade)',1,6],['teatro','Teatro infantil de shopping',1,6,15],['teatro','Sesc · temporada de teatro',2,12],['teatro','Teatro Oficina (São Paulo)',3,16],['teatro','Teatro Casa Grande (Rio de Janeiro)',3,16],
   ['teatro','Teatro Sérgio Cardoso (São Paulo)',3,16],['teatro','Teatro Riachuelo',3,16],['teatro','Teatro Municipal (Rio de Janeiro)',4,16],['teatro','Teatro Castro Alves (Salvador)',3,16],['teatro','Theatro José de Alencar (Fortaleza)',3,16],
   ['teatro','Teatro Amazonas (Manaus)',3,16],['teatro','Musical da T4F (Time For Fun)',4,16],['teatro','Musical da Aventura Entretenimento',4,16],['teatro','Festival de Curitiba (mostra principal)',3,16],['teatro','Porto Alegre em Cena',3,16],
@@ -5947,6 +5974,253 @@ function atEncerrar(){
 }
 
 // ---------- virada de ano ----------
+// ---------- eventos da vida de ator (0.40) ----------
+// Cada evento: i=id, t=título, x=texto, min/max=idade, c=condição, o=opções.
+// Opção: [rótulo, efeitos, texto, chance?, efeitosSeDerErrado?, textoSeDerErrado?]
+// Efeitos: fama, rep, tec, car, prest, rede, tal (talento), fel, sau, int, apa, din (R$), dinN (R$ proporcional ao nível da carreira), seg (seguidores).
+const AT_EVENTOS=[
+  // ----- infância e juventude -----
+  {i:'peca-fim-ano',t:'Peça de fim de ano',min:6,max:17,x:'A professora vai distribuir os papéis da peça de fim de ano. Todo mundo quer o principal.',o:[
+    ['Pedir o papel principal',{tec:2,car:2,fel:4},'Você foi escolhid@ e brilhou na estreia, com a família chorando na plateia.',.55,{fel:-3,car:1},'O papel foi para outro colega e você ficou com um papel pequeno, mas aprendeu a lidar com a frustração.'],
+    ['Aceitar o que vier',{tec:1,fel:2},'Você ficou com um papel coadjuvante e se divertiu muito nos ensaios.']]},
+  {i:'pavor-palco',t:'Frio na barriga',min:6,max:20,x:'No dia da apresentação, as mãos suam e a voz some. O medo do palco bateu forte.',o:[
+    ['Respirar fundo e entrar em cena',{car:3,tec:1,fel:3},'Você entrou tremendo e saiu aplaudid@. O medo diminuiu um pouco.',.65,{fel:-4,car:-1},'Você travou no meio da cena. A turma foi gentil, mas ficou o gosto amargo.'],
+    ['Pedir para ficar nos bastidores',{fel:-2},'Você ajudou nos bastidores. Ficou aliviad@ e um pouco frustrad@.']]},
+  {i:'colega-ciume',t:'Colega com ciúmes',min:7,max:17,x:'Um colega da turma de teatro anda espalhando que você só ganha os papéis por ser favorit@ da professora.',o:[
+    ['Conversar com ele',{rep:2,fel:2},'A conversa limpou o ar e vocês acabaram virando amigos.',.7,{fel:-3},'Ele não quis papo e a tensão continuou nos ensaios.'],
+    ['Ignorar e ensaiar mais',{tec:2},'Você usou a raiva para estudar o texto e melhorou bastante.']]},
+  {i:'olheiro-shopping',t:'Olheiro no shopping',min:10,max:17,x:'Uma produtora de elenco viu você numa apresentação de teatro infantil no shopping e deixou um cartão com o seu responsável.',o:[
+    ['Fazer um teste para um comercial local',{fama:1,rede:2,dinN:1},'Você foi bem no teste e ganhou um pequeno cachê.',.5,{fel:-2},'Não passou desta vez, mas a produtora guardou o seu contato.'],
+    ['Preferir focar nas aulas',{tec:2},'Você preferiu seguir estudando antes de se arriscar.']]},
+  {i:'ensaio-prova',t:'Ensaio ou prova?',min:8,max:17,x:'O ensaio geral caiu no mesmo dia de uma prova importante da escola.',o:[
+    ['Estudar para a prova',{int:3,rep:-1},'Você foi bem na prova, mas o grupo sentiu a sua falta no ensaio.'],
+    ['Ir ao ensaio',{tec:2,car:1,int:-2},'O ensaio rendeu muito, mas a nota da prova caiu.']]},
+  {i:'festival-escolar',t:'Festival escolar de teatro',min:9,max:17,x:'A sua escola foi convidada para um festival estudantil de teatro da cidade.',o:[
+    ['Ir com a turma',{prest:1,rede:2,tec:2,fel:3},'Vocês levaram menção honrosa e voltaram para casa em festa.',.45,{fel:1,tec:1},'A peça não ganhou, mas a experiência de viajar com o grupo valeu cada minuto.']]},
+  {i:'fala-esquecida',t:'Branco na hora da fala',min:6,max:25,x:'Em plena cena, você esqueceu a fala. A plateia ficou em silêncio.',o:[
+    ['Improvisar',{tec:3,car:2},'Você improvisou uma frase que encaixou direitinho, e ninguém percebeu.',.6,{fel:-3},'A improvisação não colou e a cena perdeu o ritmo.'],
+    ['Esperar a deixa do colega',{rep:1},'O colega salvou a cena e você aprendeu a decorar com mais cuidado.']]},
+  {i:'impro-professor',t:'Aula de improviso',min:10,max:30,x:'O professor propõe um exercício de improviso muito difícil: uma cena sem texto, com tema sorteado.',o:[
+    ['Ser o primeiro a entrar',{tec:3,car:3},'A turma riu e aplaudiu. Você ganhou confiança.',.65,{car:-1,fel:-2},'A cena não funcionou, mas o professor elogiou a coragem.'],
+    ['Observar primeiro',{tec:2},'Você aprendeu observando os colegas e entrou melhor preparad@.']]},
+  {i:'pais-duvidam',t:'"Isso dá futuro?"',min:10,max:19,x:'Em casa, o assunto voltou: a família acha que teatro é só hobby e quer que você pense numa profissão "de verdade".',o:[
+    ['Mostrar o que já conquistou',{rep:2,fel:2},'A família se emocionou e passou a apoiar mais a sua escolha.',.55,{fel:-4},'A conversa virou discussão e o clima em casa ficou pesado por semanas.'],
+    ['Prometer manter as notas',{int:2,fel:1},'Combinado: o teatro continua, desde que as notas fiquem em dia.']]},
+  {i:'zoeira-teatro',t:'Zoeira na escola',min:11,max:17,x:'Alguns colegas começaram a zoar você por fazer teatro.',o:[
+    ['Responder com humor',{car:2,fel:2},'Você virou o jogo com uma piada e a turma passou a rir junto.',.6,{fel:-3},'A resposta não ajudou e a zoeira continuou por um tempo.'],
+    ['Convidar todo mundo para a próxima peça',{rede:2,fel:3},'Metade da turma apareceu e saiu elogiando a apresentação.']]},
+  {i:'oficina-ferias',t:'Oficina de férias',min:8,max:17,c:()=>P.cls>=1,x:'Abriu uma oficina de teatro intensiva nas férias de julho.',o:[
+    ['Fazer a oficina',{tec:4,car:2,rede:1},'Você aprendeu muito em duas semanas de aula todos os dias.'],
+    ['Aproveitar as férias para descansar',{fel:3,sau:1},'Você descansou, brincou e voltou com energia.']]},
+  {i:'esquete-youtube',t:'Esquete na internet',min:12,max:20,x:'Você e uns amigos tiveram a ideia de gravar esquetes engraçadas e postar na internet.',o:[
+    ['Gravar e postar',{rede:2,tec:1,seg:800,fel:3},'Um dos vídeos bombou entre os colegas e você ganhou seguidores.',.5,{fel:-1},'O vídeo teve poucas visualizações, mas foi divertido gravar.']]},
+  // ----- bastidores e set -----
+  {i:'briga-elenco',t:'Clima pesado no elenco',min:16,c:a=>a.cartaz.length>0,x:'Dois atores do seu projeto entraram em atrito e o clima nos bastidores azedou. Você ficou no meio.',o:[
+    ['Mediar a conversa',{rep:3,rede:2},'Você acalmou os ânimos e ganhou o respeito da equipe.',.6,{rep:-2},'Sobrou para você, que passou a ser visto como fofoqueiro.'],
+    ['Ficar fora disso',{fel:1},'Você manteve distância e seguiu trabalhando.']]},
+  {i:'roteiro-fraco',t:'Roteiro fraco, cachê alto',min:18,c:a=>a.drt,x:'Chegou uma proposta bem paga para um projeto com roteiro fraco e direção desconhecida.',o:[
+    ['Aceitar pelo cachê',{dinN:3,prest:-2,rep:-1},'O dinheiro entrou, mas o projeto passou batido e a crítica foi dura.'],
+    ['Recusar',{prest:2,rep:1},'Você recusou e a decisão foi elogiada no meio artístico.']]},
+  {i:'publi-instagram',t:'Convite para publi',min:16,c:a=>a.fama>=10,x:'Uma marca de roupas convidou você para divulgar uma coleção nas redes.',o:[
+    ['Fechar a parceria',{dinN:1.5,seg:3000,fama:1},'A campanha rendeu um bom cachê e novos seguidores.'],
+    ['Recusar para preservar a imagem',{rep:2},'Você preferiu não misturar a imagem de artista com publicidade.']]},
+  {i:'ccxp',t:'Painel na CCXP',min:16,c:a=>a.fama>=25,x:'Você foi convidad@ para um painel na CCXP, a maior feira de cultura pop do país, para falar de um projeto.',o:[
+    ['Ir ao evento',{fama:2,seg:8000,rede:3,fel:4},'O painel lotou, os fãs fizeram fila por foto e os vídeos viralizaram.'],
+    ['Mandar um recado em vídeo',{fama:.5,seg:1500},'O vídeo foi bem recebido, mas faltou o calor do encontro com o público.']]},
+  {i:'festival-gramado',t:'Convite para o Festival de Gramado',min:16,c:a=>a.fama>=20,x:'Um filme em que você trabalhou foi selecionado para o Festival de Cinema de Gramado, e a produção quer você no tapete vermelho.',o:[
+    ['Ir a Gramado',{prest:3,rede:4,fama:1,fel:4},'A sessão foi aplaudida e você fez contatos importantes.'],
+    ['Não conseguir ir',{fel:-2},'Você perdeu a viagem e ficou fora das fotos oficiais.']]},
+  {i:'mostra-sp',t:'Mostra de Cinema de São Paulo',min:16,c:a=>a.fama>=12,x:'Foi marcada uma sessão da Mostra Internacional de Cinema de São Paulo com debate depois do filme.',o:[
+    ['Participar do debate',{prest:2,rede:3,tec:1},'Você falou com segurança sobre o seu trabalho e impressionou os críticos.',.7,{prest:-1,fel:-2},'Você se atrapalhou nas respostas e saiu sem graça.']]},
+  {i:'assembleia-sated',t:'Assembleia do sindicato',min:18,c:a=>a.drt,x:'O sindicato dos artistas (SATED) convocou uma assembleia sobre piso salarial e condições de gravação.',o:[
+    ['Participar e se posicionar',{rep:2,rede:3,prest:1},'Você ganhou voz entre os colegas e fez bons contatos.'],
+    ['Não ir',{fel:1},'Você preferiu aproveitar a folga.']]},
+  {i:'paralisacao',t:'Produção parada',min:18,c:a=>a.drt&&a.agente>0,x:'Uma produtora entrou em crise e várias gravações foram adiadas, incluindo propostas que estavam no seu radar.',o:[
+    ['Aproveitar para estudar',{tec:3,prest:1},'Você usou o tempo livre para fazer oficinas e ler peças.'],
+    ['Procurar outros trabalhos',{dinN:.8,rede:1},'Você fez alguns trabalhos menores para manter as contas em dia.']]},
+  {i:'lesao-set',t:'Acidente de gravação',min:16,c:a=>a.cartaz.length>0,x:'Numa cena de ação, você levou um tombo feio e torceu o tornozelo.',o:[
+    ['Pausar e tratar',{sau:-4,fel:-2},'A produção parou a gravação por alguns dias, e você se recuperou bem.'],
+    ['Seguir gravando',{sau:-9,rep:2},'Você gravou com dor e a equipe elogiou o profissionalismo, mas a recuperação foi lenta.']]},
+  {i:'dubles',t:'Cena de risco',min:18,c:a=>a.cartaz.length>0,x:'A direção quer uma cena em que você pule de um muro. O coordenador de dublês oferece substituir você.',o:[
+    ['Usar o dublê',{rep:1},'A cena ficou ótima e ninguém se machucou.'],
+    ['Fazer a cena sozinh@',{car:2,fama:1},'A cena ficou incrível e virou assunto nos bastidores.',.7,{sau:-8,fel:-2},'Você errou o salto e saiu machucad@.']]},
+  {i:'fa-exagerado',t:'Fã exagerado',min:16,c:a=>a.fama>=30,x:'Um fã passou a esperar você na porta de casa todos os dias, querendo foto e autógrafo.',o:[
+    ['Conversar com educação',{rep:2,fel:1},'Ele entendeu e passou a respeitar o seu espaço.',.7,{fel:-3},'A conversa não resolveu e você precisou reforçar a segurança.'],
+    ['Pedir ajuda à produção',{dinN:-.4,fel:1},'A produção contratou um segurança, e o problema acabou.']]},
+  {i:'boato-redes',t:'Boato nas redes',min:16,c:a=>a.fama>=20,x:'Um perfil de fofoca espalhou um boato falso sobre você, e o assunto já está nos comentários.',o:[
+    ['Desmentir com firmeza',{rep:2,seg:1500},'O desmentido foi compartilhado e o boato morreu.',.65,{rep:-2,fel:-3},'O desmentido só deu mais ibope ao boato.'],
+    ['Ignorar',{fel:-1},'O assunto foi esquecido em alguns dias.']]},
+  {i:'entrevista-auditorio',t:'Programa de auditório',min:16,c:a=>a.fama>=30,x:'Um programa de auditório da TV aberta convidou você para uma entrevista no domingo.',o:[
+    ['Aceitar o convite',{fama:3,seg:6000,fel:3},'Você foi simpátic@ e o público adorou.',.7,{fama:1,fel:-3},'Você ficou nervos@ e disse uma gafe, que rendeu memes.']]},
+  {i:'podcast',t:'Convite para podcast',min:16,c:a=>a.fama>=15,x:'Um podcast de sucesso quer entrevistar você sobre a carreira.',o:[
+    ['Gravar o episódio',{fama:1.5,seg:2500,rede:2},'A conversa foi longa e sincera, e rendeu muitos elogios.',.75,{rep:-3,fel:-2},'Uma frase solta virou polêmica, e você precisou se explicar.']]},
+  {i:'preparador-elenco',t:'Preparador de elenco',min:18,x:'Um preparador de elenco conhecido ofereceu aulas particulares para você.',o:[
+    ['Fechar o pacote de aulas',{tec:5,car:2,dinN:-1.2},'As aulas deram resultado rápido e a sua atuação ganhou naturalidade.'],
+    ['Recusar',{dinN:0},'Você seguiu estudando por conta própria.']]},
+  {i:'mudanca-corpo',t:'O personagem pede outro corpo',min:18,c:a=>a.cartaz.length>0,x:'A direção quer que você mude o físico para o personagem, com dieta e treino especial por alguns meses.',o:[
+    ['Topar o desafio',{sau:2,apa:3,prest:2,dinN:-.5},'Você se dedicou, o resultado impressionou e o personagem ganhou verdade.',.75,{sau:-5,fel:-3},'A dieta pesou, e você terminou o processo exaust@.'],
+    ['Negociar um meio-termo',{prest:.5},'A produção aceitou usar maquiagem e figurino para ajudar.']]},
+  {i:'sotaque',t:'Aprender um sotaque',min:18,c:a=>a.cartaz.length>0||a.drt,x:'O novo papel exige um sotaque bem marcado, de uma região que você não conhece.',o:[
+    ['Passar uma semana no lugar',{tec:4,car:2,dinN:-.5,fel:2},'A imersão deu autenticidade ao personagem e a crítica elogiou o sotaque.'],
+    ['Estudar por vídeos',{tec:2},'O sotaque ficou razoável, mas nem todos se convenceram.']]},
+  {i:'vilao-odiado',t:'Odiad@ na rua',min:18,c:a=>a.fama>=35,x:'Você faz uma vilã ou um vilão tão convincente que desconhecidos reclamam com você na rua.',o:[
+    ['Levar na brincadeira',{fama:3,rep:1,fel:2},'Você virou assunto positivo e ganhou reconhecimento pelo papel.'],
+    ['Evitar sair de casa',{fel:-3,fama:1},'A fama do personagem cresceu, mas a sua rotina ficou mais difícil.']]},
+  {i:'novela-encurtada',t:'Audiência baixa',min:18,c:a=>a.cartaz.some(p=>p.tipo==='novela'),x:'A audiência da novela em que você está não decolou, e a emissora decidiu encurtar a trama.',o:[
+    ['Conversar com o autor sobre o seu papel',{prest:1,fama:.5},'O autor deu mais cenas ao seu personagem no final.',.5,{fel:-3},'Seu personagem foi resumido em poucas cenas.'],
+    ['Aceitar e seguir em frente',{fel:-1}]]},
+  {i:'substituicao',t:'Corte inesperado',min:18,c:a=>a.cartaz.length>0&&a.fama<40,x:'A produção cogitou substituir você por um nome mais conhecido, e o seu agente ficou sabendo antes de você.',o:[
+    ['Brigar pelo papel',{rep:-1,prest:1,fama:1},'Você mostrou o seu valor e manteve o papel.',.5,{fama:-2,fel:-4},'A produção não gostou da pressão, e você acabou com menos cenas.'],
+    ['Aceitar o que a produção decidir',{rep:2,fel:-2},'Você manteve a postura profissional e a produção ficou grata.']]},
+  {i:'teste-surpresa',t:'Teste de última hora',min:16,c:a=>a.drt||a.agente>0,x:'Ligaram à tarde: o teste para um papel é amanhã de manhã, sem o roteiro completo.',o:[
+    ['Ir sem preparo',{rede:2,tec:1},'Foi um teste caótico, mas a direção gostou da sua espontaneidade.',.4,{fel:-2},'O teste foi mal, e você saiu com a sensação de ter desperdiçado a chance.'],
+    ['Pedir mais tempo',{rep:-1},'A produção seguiu com outros candidatos.']]},
+  {i:'comissao-agencia',t:'Renegociar a agência',min:18,c:a=>a.agente>0,x:'A agência quer subir a comissão nos próximos contratos, dizendo que vai trabalhar mais pelo seu nome.',o:[
+    ['Aceitar',{rede:3,fama:1,dinN:-.3},'A agência passou a divulgar o seu nome em mais testes.'],
+    ['Negociar',{rep:1},'Você manteve a comissão atual, e a relação com a agência esfriou um pouco.',.5,{rede:-2},'A agência ficou ofendida e reduziu os convites por um tempo.']]},
+  {i:'campanha-saude',t:'Campanha de utilidade pública',min:18,c:a=>a.drt&&a.fama>=10,x:'Uma campanha institucional do governo, sobre vacinação, quer você como rosto.',o:[
+    ['Participar',{rep:4,prest:1,fama:1,dinN:.7,fel:3},'A campanha foi elogiada e a sua imagem ficou associada a uma boa causa.']]},
+  {i:'edital-cultura',t:'Edital de cultura',min:21,c:a=>a.prest>=8,x:'Saiu um edital de incentivo (Lei Rouanet, Lei Aldir Blanc ou Lei Paulo Gustavo) para montagens teatrais, e o prazo é curto.',o:[
+    ['Escrever o projeto',{dinN:2,prest:3,rede:2,fel:3},'O projeto foi aprovado e você captou recursos para a montagem.',.45,{fel:-3},'O projeto não foi aprovado, mas o processo ensinou muito.'],
+    ['Deixar passar',{}]]},
+  {i:'fringe-curitiba',t:'Mostra paralela de Curitiba',min:18,c:a=>a.foco==='teatro'||a.cia,x:'Um grupo convidou você para a mostra paralela do Festival de Curitiba, com ingresso baratinho e teatros cheios.',o:[
+    ['Entrar no espetáculo',{prest:3,rede:3,tec:2,dinN:.3},'A peça lotou todos os dias e a crítica local elogiou.'],
+    ['Assistir como espectador',{tec:1,fel:2},'Você assistiu a doze peças em uma semana e voltou cheio de ideias.']]},
+  {i:'turne-interior',t:'Turnê pelo interior',min:18,c:a=>a.foco==='teatro'||a.cia,x:'O Sesc convidou o grupo para uma turnê de teatro por cidades do interior.',o:[
+    ['Topar a turnê',{prest:2,tec:2,rede:2,dinN:.8,sau:-2,fel:3},'As viagens foram cansativas, mas as plateias foram calorosas e o grupo ficou muito unido.'],
+    ['Recusar',{fel:1}]]},
+  {i:'workshop-ny',t:'Workshop em Nova York',min:18,x:'Abriram vagas para um workshop de interpretação em Nova York, numa escola conhecida por formar grandes nomes.',o:[
+    ['Ir para o intensivo',{tec:6,car:3,prest:2,dinN:-4,fel:4},'Foi a experiência mais intensa da sua formação, e você voltou outr@ artista.',.99,{},''],
+    ['Deixar para outra hora',{}]]},
+  {i:'critica-dura',t:'Crítica dura',min:18,c:a=>a.prest>=10,x:'Um crítico de jornal escreveu que a sua atuação foi "morna" e que você precisa de mais ousadia.',o:[
+    ['Levar a sério e estudar',{tec:3,prest:.5},'Você transformou a crítica em combustível e a sua atuação evoluiu.'],
+    ['Responder publicamente',{seg:1200,rep:-3,fel:-2},'A resposta virou polêmica e você ganhou mais atenção do que queria.']]},
+  {i:'homenagem',t:'Homenagem no teatro',min:30,c:a=>a.prest>=25,x:'O teatro da sua cidade quer prestar uma homenagem à sua trajetória.',o:[
+    ['Aceitar a homenagem',{prest:2,fama:1,rep:2,fel:6},'Foi uma noite emocionante, com colegas e familiares na plateia.']]},
+  {i:'romance-set',t:'Romance nos bastidores',min:18,c:a=>a.cartaz.length>0,x:'A imprensa descobriu que você está de caso com um colega de elenco.',o:[
+    ['Assumir o relacionamento',{fama:2,seg:4000,fel:4},'O casal virou queridinho do público e rendeu capas de revista.',.65,{rep:-2,fel:-4},'O namoro acabou rápido, e os bastidores ficaram constrangedores.'],
+    ['Manter discrição',{rep:1}]]},
+  {i:'paparazzi',t:'Paparazzi no mercado',min:18,c:a=>a.fama>=30,x:'Um fotógrafo flagrou você no mercado, sem maquiagem, e a foto foi parar nos sites de fofoca.',o:[
+    ['Postar a foto você mesm@, com humor',{seg:5000,fama:1,fel:2},'A sua reação bem-humorada virou assunto positivo.'],
+    ['Pedir para retirarem a foto',{fel:-2,dinN:-.3},'A foto saiu do ar depois de um pedido formal, mas a intimidade ficou arranhada.']]},
+  {i:'reality',t:'Convite para reality show',min:18,c:a=>a.fama>=12,x:'Um reality show de grande audiência quer você no elenco, com cachê gordo e exposição enorme.',o:[
+    ['Aceitar',{fama:6,seg:25000,dinN:3,prest:-4,rep:-3},'Você virou assunto nacional, embora tenha perdido credibilidade no meio artístico.'],
+    ['Recusar',{prest:1,rep:2},'Você preferiu manter o foco na carreira de atuação.']]},
+  {i:'game-voz',t:'Voz de um jogo',min:14,x:'Um estúdio de games procura vozes brasileiras para dublar um personagem importante.',o:[
+    ['Fazer o teste de voz',{tec:2,fama:1,dinN:1.2},'Você conquistou o personagem e os fãs de games adoraram.',.45,{fel:-2},'Não foi dessa vez, mas o estúdio guardou o seu contato.']]},
+  {i:'audiolivro',t:'Narrar um audiolivro',min:18,c:a=>a.tec>=25,x:'Uma editora procura um narrador para um audiolivro de uma obra longa.',o:[
+    ['Gravar em estúdio por semanas',{tec:3,dinN:1.2,fel:-1,rede:1},'A narração agradou muito e rendeu um cachê fixo.']]},
+  {i:'dar-aulas',t:'Dar aulas de teatro',min:25,c:a=>a.tec>=45,x:'Uma escola de teatro convidou você para dar aulas de interpretação.',o:[
+    ['Aceitar o convite',{tec:2,rep:3,rede:3,dinN:.5,fel:3},'Ensinar fez você enxergar o ofício com outros olhos.'],
+    ['Recusar',{}]]},
+  {i:'mentoria',t:'Um veterano apareceu',min:16,max:35,c:a=>a.fama<35,x:'Um ator veterano, que viu você num espetáculo, se ofereceu para acompanhar a sua carreira.',o:[
+    ['Aceitar a mentoria',{tec:4,rede:4,rep:2,fel:3},'Cada conversa valeu uma aula, e ele abriu portas.'],
+    ['Seguir sozinh@',{car:1}]]},
+  {i:'vazio-pos',t:'Vazio depois do papel',min:20,c:a=>a.trabalhos>=2&&a.cartaz.length===0,x:'Depois de meses imerso num personagem, a gravação terminou. A rotina ficou silenciosa e você sente um vazio.',o:[
+    ['Procurar terapia',{fel:4,sau:2,dinN:-.3},'A terapia ajudou a processar a despedida do personagem.'],
+    ['Viajar para espairecer',{fel:3,dinN:-.8,sau:1},'Alguns dias fora recarregaram as suas baterias.'],
+    ['Aceitar o primeiro trabalho que aparecer',{fel:-2,dinN:.5},'Você se manteve ocupad@, mas sem tempo de se recuperar.']]},
+  {i:'aperto-financeiro',t:'Contas atrasadas',min:18,c:a=>a.fama<15,x:'Os trabalhos ficaram escassos e as contas se acumularam. A vida de artista tem dessas.',o:[
+    ['Fazer bicos',{din:900,fel:-2,tec:-1},'Você pagou as contas, mas sobrou pouco tempo para ensaios.'],
+    ['Pedir ajuda à família',{fel:-1,din:600},'A família ajudou, mas a conversa foi dura.'],
+    ['Apertar o cinto e seguir nos testes',{sau:-2,rede:2,fama:.5},'Foi um período difícil, mas você aproveitou para fazer mais testes.']]},
+  {i:'propaganda-eleitoral',t:'Propaganda política',min:18,c:a=>a.fama>=8,x:'Um candidato a vereador procura atores conhecidos para gravar propaganda eleitoral, pagando bem.',o:[
+    ['Gravar a propaganda',{dinN:1.5,rep:-3,fama:.5},'O cachê foi bom, mas parte do público torceu o nariz.'],
+    ['Recusar',{rep:2}]]},
+  {i:'filme-fracasso',t:'Filme sem plateia',min:18,c:a=>a.trabalhos>=2,x:'Um filme em que você participou estreou nos cinemas, mas quase ninguém foi assistir.',o:[
+    ['Divulgar nas redes e nas sessões',{fama:.5,rede:2,seg:2000},'A campanha trouxe um pouco mais de público, e o filme foi bem nas plataformas depois.'],
+    ['Seguir com a vida',{fel:-2},'Foi um golpe no ego, mas faz parte da carreira.']]},
+  {i:'cena-emocional',t:'Cena difícil de chorar',min:16,c:a=>a.tec>=20,x:'A direção pede uma cena de choro verdadeiro, e a equipe inteira espera.',o:[
+    ['Usar uma memória pessoal',{tec:3,car:2,fel:-3},'A cena saiu perfeita e a equipe aplaudiu, mas o peso emocional ficou no dia seguinte.'],
+    ['Usar a técnica sem lembranças pessoais',{tec:2},'A cena funcionou bem, e você se manteve inteir@.'],
+    ['Pedir para gravar depois',{rep:-1},'A direção concordou, mas o prazo apertou.']]},
+  {i:'direcao-muda-cena',t:'Direção muda a cena',min:16,c:a=>a.cartaz.length>0,x:'O diretor reescreveu a cena minutos antes de gravar.',o:[
+    ['Topar o improviso',{tec:2,rep:2},'A nova cena ficou melhor do que o roteiro original.',.7,{fel:-2},'A cena não rendeu e foi regravada.'],
+    ['Pedir tempo para estudar',{tec:1,rep:-1},'A cena melhorou, mas o atraso incomodou a produção.']]},
+  {i:'diretor-lendario',t:'Diretor exigente',min:20,c:a=>a.fama>=12,x:'Um diretor lendário, conhecido por ser exigente, quer testar você para o próximo filme.',o:[
+    ['Encarar o teste',{prest:3,tec:2,rede:3},'O diretor reparou em você e a conversa foi um divisor de águas.',.4,{fel:-3,tec:1},'O teste foi duro e você saiu humilhad@, mas aprendeu bastante.']]},
+  {i:'locacao',t:'Gravação em locação',min:18,c:a=>a.cartaz.length>0,x:'As gravações foram para uma locação distante, longe de casa e do conforto.',o:[
+    ['Curtir a experiência',{fel:3,rede:2,tec:1},'A equipe ficou unida, e a viagem rendeu amizades.'],
+    ['Sentir falta de casa',{fel:-3,tec:1},'A saudade pesou, mas o trabalho foi concluído com profissionalismo.']]},
+  {i:'maquiagem-longa',t:'Horas de maquiagem',min:18,c:a=>a.cartaz.length>0,x:'O personagem pede próteses e quatro horas de maquiagem antes de cada cena.',o:[
+    ['Ter paciência',{tec:2,prest:1,apa:-1},'O resultado ficou impressionante e o personagem virou marca registrada.'],
+    ['Pedir mudanças',{rep:-1},'A produção reduziu a maquiagem, mas o visual perdeu impacto.']]},
+  {i:'grito-set',t:'Direção abusiva',min:18,c:a=>a.cartaz.length>0,x:'Um diretor passou a gritar com o elenco nas gravações, e o clima ficou tenso.',o:[
+    ['Conversar com a produção',{rep:2,fel:2},'A produção tomou providências e o clima melhorou.',.6,{fel:-3,rep:-1},'A produção minimizou o problema e você sentiu que perdeu apoio.'],
+    ['Aguentar até o fim',{fel:-4,sau:-2},'Você terminou o trabalho, mas saiu esgotad@.']]},
+  {i:'casting-amigo',t:'Contato do elenco',min:18,c:a=>a.rede>=15,x:'Uma diretora de elenco que você conheceu em um coquetel ligou para avisar de um teste especial.',o:[
+    ['Fazer o teste',{fama:1,rede:2,dinN:.5},'Você foi bem e entrou para o elenco de apoio do projeto.',.55,{fel:-2},'Não passou, mas a diretora de elenco ficou de te chamar de novo.']]},
+  {i:'tapete-vermelho',t:'Look no tapete vermelho',min:18,c:a=>a.fama>=25,x:'Uma estilista famosa quer vestir você para a estreia de gala.',o:[
+    ['Usar a roupa dela',{fama:1.5,seg:6000,rep:1,apa:2},'As fotos viralizaram e o look ficou entre os mais comentados da noite.',.7,{fel:-3,seg:500},'A roupa não caiu bem e virou meme.'],
+    ['Usar um look próprio',{rep:1}]]},
+  {i:'fa-clube',t:'Fã-clube oficial',min:16,c:a=>a.fama>=25,x:'Um grupo de fãs criou um fã-clube em seu nome e quer organizar um encontro.',o:[
+    ['Aparecer no encontro',{fama:1.5,seg:4000,fel:5,rede:1},'Foi uma tarde emocionante, com cartazes e presentes feitos à mão.'],
+    ['Mandar uma mensagem',{seg:800,fel:1}]]},
+  {i:'trailer-vaza',t:'Cena vazada',min:18,c:a=>a.cartaz.length>0&&a.fama>=15,x:'Uma cena do seu projeto vazou na internet antes da estreia.',o:[
+    ['Aproveitar o burburinho',{fama:1,seg:3000,fel:1},'O vazamento aumentou a expectativa, e a estreia teve audiência acima da média.'],
+    ['Cobrar a produção',{rep:1,fel:-1}]]},
+  {i:'convite-casamento-fa',t:'Convite para um evento de fãs',min:18,c:a=>a.fama>=40,x:'Uma festa de formatura pediu que você fosse o convidado de honra, com cachê alto.',o:[
+    ['Ir à festa',{dinN:1.5,fama:1,fel:3,rede:1},'A festa foi animada, você tirou fotos com todo mundo e saiu aplaudid@.'],
+    ['Recusar',{}]]},
+  {i:'virar-meme',t:'Virou meme',min:16,c:a=>a.fama>=15,x:'Uma cena sua virou meme e está em todo lugar.',o:[
+    ['Entrar na brincadeira',{fama:2,seg:10000,fel:3},'Você postou um vídeo rindo da cena, e o meme virou carinho do público.',.75,{rep:-2,fel:-3},'A brincadeira foi mal interpretada e você ouviu críticas.'],
+    ['Deixar quieto',{fama:.5,seg:1000}]]},
+  {i:'dispensa-escola',t:'Escola de teatro cobra mais',min:18,c:a=>a.curso&&a.curso.anos>=1,x:'A escola pediu um valor extra para as aulas de caracterização e voz do semestre.',o:[
+    ['Pagar o extra',{tec:3,car:2,dinN:-.6},'As aulas de voz e caracterização trouxeram uma diferença que você sente em cena.'],
+    ['Pular essas aulas',{rep:-1}]]},
+  {i:'segunda-chance',t:'Segunda chance',min:18,c:a=>a.trabalhos>=1&&a.fama<20,x:'O diretor de um teste anterior, no qual você não passou, ligou: o ator escolhido desistiu e você é a segunda opção.',o:[
+    ['Aceitar na hora',{fama:1,rede:2,dinN:.6,fel:3},'Você agarrou a oportunidade e foi muito bem.',.8,{fel:-2},'O prazo era curto e o resultado ficou aquém do esperado.']]},
+  {i:'musical-convite',t:'Convite para musical',min:16,c:a=>a.tec>=30,x:'Uma produtora de musicais procura elenco, e o teste exige canto e dança.',o:[
+    ['Fazer aulas rápidas e tentar',{tec:2,car:2,dinN:-.3},'Você se arriscou e entrou no elenco de apoio.',.4,{fel:-2},'O canto não convenceu, mas as aulas ficaram.'],
+    ['Pular essa',{}]]},
+  {i:'palestra-escola',t:'Palestra em escola',min:22,c:a=>a.fama>=20,x:'Uma escola pública convidou você para contar sua trajetória aos alunos.',o:[
+    ['Ir com prazer',{rep:3,prest:.5,fel:5,seg:1000},'Os alunos fizeram mil perguntas, e alguns pediram para fazer teatro.'],
+    ['Declinar o convite',{}]]},
+  {i:'cabine-premio',t:'Votação do prêmio',min:20,c:a=>a.fama>=30&&a.prest>=15,x:'Você entrou na lista de indicados de uma premiação popular, e há uma campanha por votos nas redes.',o:[
+    ['Fazer campanha nas redes',{seg:3000,fama:1,rep:-1},'A campanha engajou os fãs, e você chegou à final da votação.',.5,{fel:-2},'A campanha pareceu forçada e rendeu críticas.'],
+    ['Esperar o resultado',{prest:.5}]]},
+];
+
+function atAplicar(ef,motivo){
+  const a=P.ator;if(!ef)return;
+  for(const k of ['fama','rep','tec','car','prest','rede'])if(ef[k])a[k]=cl(a[k]+ef[k]);
+  if(ef.tal)a.talento=cl(a.talento+ef.tal);
+  for(const k of ['fel','sau','int','apa'])if(ef[k])S(k,ef[k]);
+  let din=ef.din||0;if(ef.dinN)din+=Math.round(ef.dinN*AT_BASE[Math.min(5,Math.max(1,atNivel()))]/10/10)*10;
+  if(din)M(din,motivo||'Carreira de ator');
+  if(ef.seg)ganharSeguidores(ef.seg);
+}
+function atEhBom(ef){
+  if(!ef)return '';
+  const s=(ef.fama||0)+(ef.rep||0)+(ef.fel||0)+(ef.sau||0)+(ef.prest||0)+(ef.tec||0);
+  return s>0?G:s<0?B:'';
+}
+function atMostrarEvento(e){
+  const a=P.ator;
+  ask('🎭 '+e.t,typeof e.x==='function'?e.x():e.x,e.o.map(([rot,ef,txt,p,efRuim,txtRuim])=>{
+    const custo=(ef.din||0)+(ef.dinN?ef.dinN*AT_BASE[Math.min(5,Math.max(1,atNivel()))]/10:0);
+    return [rot,()=>{
+      let f=ef,t=txt;
+      if(p!==undefined&&!chance(p)){f=efRuim||{};t=txtRuim||'Não deu certo desta vez.'}
+      atAplicar(f,e.t);
+      atRegistrar('Evento',e.t+': '+rot);
+      return [t||'Você seguiu em frente.',atEhBom(f)];
+    },()=>custo<0&&!temSaldo(-custo)];
+  }));
+}
+function atEventoAno(){
+  const a=P.ator;if(!a||a.aposentado)return;
+  a.evv=a.evv||[];
+  const ok=AT_EVENTOS.filter(e=>P.age>=(e.min||6)&&P.age<=(e.max||99)&&(!e.c||e.c(a)));
+  let nov=ok.filter(e=>!a.evv.includes(e.i));
+  if(!nov.length){a.evv=a.evv.filter(id=>!ok.some(e=>e.i===id));nov=ok.slice()}
+  if(!nov.length)return;
+  const n=Math.min(nov.length,chance(.35)?2:1);
+  for(let i=0;i<n;i++){
+    const e=nov.splice(Math.floor(random()*nov.length),1)[0];
+    a.evv.push(e.i);atMostrarEvento(e);
+  }
+}
 function anoAtor(){
   const a=P.ator;if(!a)return;
   if(a.aposentado){
@@ -5984,6 +6258,7 @@ function anoAtor(){
   if(!a.contrato&&!P.job&&a.fama>=38&&atNivel()>=3&&chance(.35))atOfertaContrato();
   // aposentadoria sugerida
   if(P.age>=72&&!a.aposentado)log('Você segue nos palcos, mas o corpo já pede mais calma.','');
+  atEventoAno();
   a.talento=cl(a.talento);
   if(P.age>=15&&a.anos===1&&a.fama<1)log('Você começou a carreira de '+A('ator','atriz')+'. Cada teste é um aprendizado.','');
 }

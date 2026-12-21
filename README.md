@@ -4,6 +4,11 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.40 — Mais vida na carreira de ator
+
+- **69 eventos novos** na carreira de atuação, sorteados todo ano (às vezes dois) conforme a idade, a fama, o foco e o que você está fazendo. Vão de peça de fim de ano, pavor de palco e olheiro no shopping até briga de elenco, acidente de gravação, convite para a CCXP, Festival de Gramado, Mostra de Cinema de São Paulo, assembleia do sindicato (SATED), edital de cultura, reality show, fã-clube, boato nas redes e muito mais. Cada um tem escolhas com consequências (e algumas com risco). Um evento só se repete depois que você viu todos os que cabem na sua fase.
+- **Mais de 160 marcas novas para comerciais** (agora são mais de 170 no total): varejo, alimentos e bebidas, fast food, beleza, bancos, telecom, carros, companhias aéreas, tecnologia, brinquedos, campanhas públicas e anunciantes locais. Marcas de cerveja só para maiores de 18 anos, e há comerciais próprios para crianças.
+
 ## Versão 0.39.2 — Desempenho dos jogos simulados
 
 - Os gols e assistências dos jogos simulados passam a acompanhar a fase que você mostra nas partidas que joga na mão (antes dependiam só do seu nível em relação ao time, e um reserva quase nunca marcava). O nível do jogador pesa menos nessa conta.
