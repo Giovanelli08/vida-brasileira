@@ -4,6 +4,15 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.42 — Rework da carreira militar
+
+- **72 eventos novos** nas sete corporações: inspeção, boletim disciplinar, assédio, denúncia, câmera corporal, Operação Carro-Pipa, Operação Acolhida, garimpo ilegal, Pelotão de Fronteira, Antártica, navio-veleiro Cisne Branco, batismo da Linha do Equador, submarino, Esquadrilha da Fumaça, F-39 Gripen, KC-390, Lei do Abate, clássicos e manifestações da PM, Delegacia da Mulher, lavagem de dinheiro, resgates dos Bombeiros e outros.
+- **Funções de comando** (cerca de 75, de motorista de viatura a Comandante do Exército): gratificação no salário, mérito e duração de 3 a 5 anos. Quem quer chegar a coronel ou general precisa ter exercido funções de comando.
+- **Cursos de carreira obrigatórios** para subir: Formação e Aperfeiçoamento de Sargentos, Aperfeiçoamento de Oficiais, Comando e Estado-Maior, Curso Superior de Comando, Altos Estudos Militares e, nas polícias de delegados, Aperfeiçoamento e Curso Superior de Polícia. A tela avisa o que falta e abre a matrícula quando a promoção só depende do curso.
+- **13 especializações** (paraquedista, selva, mergulhador, negociação, perícia, helicóptero e outras).
+- **Cerca de 40 condecorações**: tempo de serviço, medalhas de mérito de cada corporação, Ordens do Mérito Militar, Naval e Aeronáutico, Medalha de Sangue, Cruz de Combate, Amazônico, Antártico, Heróis da Paz e mais, com a lista das próximas a conquistar.
+- **Guerra:** dois novos teatros (**Líbano**, com a força da ONU, e **leste do Congo**), duas novas funções (**Inteligência e comunicações** e **Forças Especiais**), **10 novas ações no front** (reconhecimento, defesa de posição, evacuação aeromédica, contra-drones, corredor humanitário, prisioneiros pelas Convenções de Genebra, ciber, água, treino da tropa local, rações) e **36 eventos novos**, com arcos como a trégua de Natal, o tradutor ameaçado e os meninos armados. Tudo sem cenas gráficas.
+
 ## Versão 0.41.5 — Campo Minado corrigido
 
 - Os botões **Abrir**, **Marcar** e **Detector** dividiam a grade de 7 colunas com o tabuleiro e empurravam as casas: a primeira linha tinha só 3 casas, e todas as outras ficavam deslocadas, então os números não batiam com os vizinhos na tela. Agora os controles ficam numa barra própria, e o tabuleiro tem 7 linhas de 7 casas.

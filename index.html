@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.41.5</title>
+<title>Vida Brasileira — 0.42</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -641,7 +641,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.41.5</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.42</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -8150,7 +8150,7 @@ const CORPORACOES={
     unidades:['Infantaria','Brigada de Infantaria de Selva','Fronteira','Brigada Paraquedista','Forças Especiais'],especial:'Forças Especiais',curso:'Curso de Forças Especiais'}
 };
 const RISCO_UNIDADE={'Força Tática':1.6,'Batalhão de Choque':1.5,'Operações Especiais':2.2,'BOPE':2.8,'Narcóticos':1.5,'Antissequestro':1.7,'Fronteira':1.5,'Grupo tático':1.9,'Combate a incêndio industrial':1.5,'Grupamento aéreo':1.4,'Fuzileiros Navais':1.3,'Esquadrão de caça':1.3,'Brigada Paraquedista':1.3,'Forças Especiais':1.8};
-function novaFarda(){return {corp:null,trilha:null,posto:0,unidade:null,merito:50,disciplina:70,integridade:100,anos:0,anosPosto:0,medalhas:[],cursos:[],missoes:0,ferimentos:0,punicoes:0,miliciano:false,alistado:false,historico:[],eventos:{},flags:{}}}
+function novaFarda(){return {corp:null,trilha:null,posto:0,unidade:null,merito:50,disciplina:70,integridade:100,anos:0,anosPosto:0,medalhas:[],cursos:[],cursosCarr:[],espec:[],cargo:null,cargosFeitos:[],cargoAnos:0,missoes:0,ferimentos:0,punicoes:0,miliciano:false,alistado:false,historico:[],eventos:{},flags:{}}}
 const naFarda=()=>!!P.farda?.corp;
 const corpAtual=()=>CORPORACOES[P.farda?.corp]||null;
 const trilhaAtual=()=>corpAtual()?.trilhas[P.farda.trilha]||null;
@@ -8190,7 +8190,7 @@ function prestarConcurso(ck,tk){
   });
   return true;
 }
-function salarioFarda(){const t=trilhaAtual();return t?Math.round(t.sal[Math.min(P.farda.posto,t.sal.length-1)]*(noBope()?1.25:1)):0}
+function salarioFarda(){const t=trilhaAtual();return t?Math.round(t.sal[Math.min(P.farda.posto,t.sal.length-1)]*(noBope()?1.25:1)*(1+(P.farda.cargo?.grat||0)/100)):0}
 function atualizarEmpregoFarda(){
   const c=corpAtual();if(!c)return;
   assumirCargo({n:nomePosto()+' · '+c.s,sal:salarioFarda(),conc:1,farda:1,trilha:'seguranca',nivel:3});
@@ -8198,7 +8198,7 @@ function atualizarEmpregoFarda(){
 function entrarFarda(ck,tk){
   const f=P.farda;
   if(P.job)sairEmprego('Aprovação em concurso');
-  Object.assign(f,{corp:ck,trilha:tk,posto:0,unidade:CORPORACOES[ck].unidades[0],merito:50,disciplina:70,anos:0,anosPosto:0});
+  Object.assign(f,{corp:ck,trilha:tk,posto:0,unidade:CORPORACOES[ck].unidades[0],merito:50,disciplina:70,anos:0,anosPosto:0,cargo:null,cargosFeitos:[],cursosCarr:[],espec:[],cargoAnos:0});
   registrarFarda('Ingresso',CORPORACOES[ck].n+' · '+CORPORACOES[ck].trilhas[tk].n);
   atualizarEmpregoFarda();
 }
@@ -8206,7 +8206,7 @@ function sairFarda(motivo){
   const f=P.farda;if(!f.corp)return;
   registrarFarda('Saída',motivo);
   f.flags.ultima={corp:f.corp,posto:nomePosto(),anos:f.anos};
-  f.corp=null;f.trilha=null;f.posto=0;f.unidade=null;f.miliciano=false;
+  f.corp=null;f.trilha=null;f.posto=0;f.unidade=null;f.miliciano=false;f.cargo=null;
   if(P.job?.farda)sairEmprego(motivo);
 }
 function promover(){
@@ -8225,6 +8225,10 @@ function exigenciaPromocao(){
   if(f.anosPosto<inter)return `Interstício: ${inter} ano(s) no posto (tem ${f.anosPosto})`;
   if(f.merito<merito)return `Mérito mínimo de ${merito}%`;
   if(f.disciplina<40)return 'Disciplina mínima de 40%';
+  const cr=cursoCarreiraExigido();
+  if(cr&&!(f.cursosCarr||[]).includes(cr))return 'Exige o '+cr;
+  const nec=cargosExigidosPromocao(),tem=(f.cargosFeitos||[]).length+(f.cargo?1:0);
+  if(nec>0&&tem<nec)return nec>1?`Exige ter exercido ${nec} funções de comando (tem ${tem})`:'Exige ter exercido uma função de comando';
   return '';
 }
 function baleadoFarda(causa,imediato=true){
@@ -8757,6 +8761,7 @@ function anoFarda(){
     ]);
     return;
   }
+  anoMilitarExtra();
   if(f.miliciano){M(rnd(30000,90000),'Milícia');fS('integridade',-8)}
   else fS('integridade',2);
   if(f.disciplina<70)fS('disciplina',3);
@@ -8790,7 +8795,8 @@ function renderFarda(){
     h+=`<div class="pol-hero" style="--pc:${c.cor}"><div class="pol-ico">${c.ico}</div><div><b>${esc(nomePosto())}</b><small>${esc(c.n+' · '+f.unidade+(f.miliciano?' · vida dupla':''))}</small></div></div>`;
     h+=`<div class="pol-meters">${barra('Mérito',f.merito,'linear-gradient(90deg,#f59e0b,#ea580c)','🏅')}${barra('Disciplina',f.disciplina,'linear-gradient(90deg,#22c55e,#15803d)','🫡')}${barra('Condicionamento',P.condicionamento??50,'linear-gradient(90deg,#0ea5e9,#6366f1)','💪')}${barra('Integridade',f.integridade,'linear-gradient(90deg,#94a3b8,#334155)','⚖️')}</div>`;
     h+=fatos([['Salário',R$(salarioFarda())+'/mês'],['Tempo de serviço',f.anos+' ano(s)'+(f.anos>=30?' · pode ir para a reserva':'')],['Próximo posto',t.postos[f.posto+1]?generoPosto(t.postos[f.posto+1])+' · '+(ex||'na próxima virada do ano'):'Topo da carreira'],['Unidade',f.unidade],['Cursos',f.cursos.join(', ')||'—'],['Medalhas',f.medalhas.length?f.medalhas.length+' · '+f.medalhas.slice(-2).join(', '):'—'],['Ocorrências e missões',String(f.missoes)],['Punições',String(f.punicoes)],['Ferimentos em serviço',String(f.ferimentos)]]);
-    const ICO={'BOPE':'💀','Rotina':'🫡','Na rua':'🚨','Missões':'🌎','Carreira':'📈','Comunidade':'🤝','Folga':'💸','Saída':'🚪'};
+    h+=renderMilitarExtra();
+    const ICO={'BOPE':'💀','Rotina':'🫡','Na rua':'🚨','Missões':'🌎','Carreira':'📈','Funções':'🎖️','Cursos':'📚','Comunidade':'🤝','Folga':'💸','Saída':'🚪'};
     let g='';
     for(const a of ACOES_FARDA){
       if(!a.ok())continue;
@@ -12598,7 +12604,7 @@ function convocar(teatro=pick(Object.keys(TEATROS)),voluntario=false){
   return true;
 }
 function escolherFuncao(teatro){
-  ask('Guerra · Sua função na campanha','Cada função tem os seus riscos, os seus dilemas e as suas ações no front.',Object.entries(FUNCOES_GUERRA).map(([k,fn])=>[`${fn.ico} ${fn.n}: ${fn.d}`,()=>iniciarGuerra(teatro,k)]));
+  ask('Guerra · Sua função na campanha','Cada função tem os seus riscos, os seus dilemas e as suas ações no front.',Object.entries(FUNCOES_GUERRA).filter(([,fn])=>!fn.ok||fn.ok()).map(([k,fn])=>[`${fn.ico} ${fn.n}: ${fn.d}`,()=>iniciarGuerra(teatro,k)]));
 }
 function iniciarGuerra(teatro,funcao){
   if(!naFarda()||emGuerra())return '';
@@ -12649,6 +12655,7 @@ function anoCampanha(){
     log(`${c.n}, o seu companheiro de turno, morreu em ação. Você carregou o capacete dele até o fim da campanha.`,B);
   }
   if(g.anos===2){const m=medalha('medalha de campanha — '+t.s);if(m)log(m.trim(),G)}
+  conferirCondecoracoes();
   if(!exigenciaPromocao()&&chance(.5))promover();
   if(P.age>=60){log('Pela idade, o comando dispensou você do serviço no front.');encerrarGuerra('Dispensa por idade');return}
   if(P.s.sau<=0){die('ferimentos de guerra, depois de anos de desgaste');return}
@@ -12664,6 +12671,7 @@ function encerrarGuerra(motivo){
   S('fel',rnd(6,12));
   if(naFarda()){fS('merito',Math.min(25,anos*4+Math.round(g.civis/12)));M(Math.round(salarioFarda()*rnd(4,8)),'Indenização de campanha')}
   if(g.civis>=60){const m=medalha('medalha de proteção a civis');if(m)log(m.trim(),G)}
+  conferirCondecoracoes();
   for(const n of pessoasProximas())efeitoRel(n,'Volta da guerra',10,5,0);
   if(g.flags.adotarPendente&&!g.flags.adotado)adotarCriancaGuerra();
   return `Você voltou para casa depois de ${anos} ano(s) em ${t.s}. O aeroporto, a família esperando e o silêncio estranho de uma cidade que não foi bombardeada. A guerra não acabou para você: ela agora mora na cabeça.`;
@@ -13030,6 +13038,885 @@ function anoPosGuerra(){
   const pool=EVENTOS_POS_GUERRA.filter(e=>(g.eventos[e.id]??-99)<year()-5&&e.ok());
   if(pool.length&&chance(tt>=25?.5:.22)){const e=pick(pool);g.eventos[e.id]=year();ask('Guerra · '+e.t,e.x,e.ch)}
 }
+
+// ===== 0.42: rework da carreira militar =====
+// Funções de comando (cargos), cursos de carreira exigidos nas promoções, especializações e um catálogo de condecorações.
+// Nomes inspirados em condecorações, cursos e funções reais das corporações brasileiras; critérios e números são adaptações do jogo.
+Object.assign(EF_FARDA,{flag:v=>{const f=P.farda;f.flags[v]=(f.flags[v]||0)+1}});
+Object.assign(EF_GUERRA,{flag:EF_FARDA.flag});
+const faX=()=>{const f=P.farda;f.cargo??=null;f.cargosFeitos??=[];f.cursosCarr??=[];f.espec??=[];f.cargoAnos??=0;return f};
+const patIdx=()=>PATAMARES_FARDA.indexOf(nivelFarda());
+const noTopo=()=>{const t=trilhaAtual();return !!t&&P.farda.posto>=t.postos.length-1};
+
+// ---------- funções de comando ----------
+// [patamar mínimo, nome, gratificação (% do salário), descrição, só no topo da carreira]
+const CARGOS_FARDA={
+  pm:[['cab','Motorista de viatura',3,'Leva a guarnição pelas ruas e conhece cada atalho do batalhão.'],['cab','Rádio-operador do batalhão',3,'Fica na central e coordena as viaturas pelo rádio.'],['sgt','Comandante de guarnição',6,'Chefia a viatura e responde por cada ocorrência.'],['sgt','Instrutor de tiro',5,'Forma a tropa no estande, turma por turma.'],['sub','Adjunto da companhia',8,'Braço direito do comandante e referência para os praças.'],['ten','Comandante de pelotão',8,'A primeira tropa que é sua de verdade.'],['ten','Oficial de relações públicas',6,'Cuida da imagem do batalhão na imprensa e nas redes.'],['cap','Comandante de companhia',12,'Responde por mais de cem policiais e por uma área inteira.'],['cap','Chefe da inteligência (P2)',10,'Cruza informações e antecipa o que vem da rua.'],['sup','Subcomandante de batalhão',15,'Toca a rotina do quartel enquanto o comandante olha para fora.'],['sup','Comandante de batalhão',20,'O batalhão inteiro responde ao seu nome.'],['sup','Comandante de policiamento regional',24,'Vários batalhões, uma região e muita pressão política.'],['sup','Comandante-Geral da Polícia Militar',32,'O topo da corporação, com a Secretaria de Segurança no seu celular.',1]],
+  pc:[['sol','Plantonista de delegacia',3,'Recebe as ocorrências na madrugada e abre os primeiros inquéritos.'],['cab','Chefe de plantão',4,'Comanda a equipe da noite na delegacia.'],['sgt','Chefe de equipe de investigação',6,'Distribui as diligências e cobra os relatórios.'],['sub','Chefe de cartório',8,'Guarda os autos e conhece o rito de cada processo.'],['ten','Delegado titular de distrito',8,'A delegacia é sua, do carimbo ao café.'],['cap','Delegado de Homicídios',12,'Casos que viram manchete e noites sem sono.'],['cap','Delegado da Corregedoria',10,'Investiga a própria polícia, e ninguém gosta de você por isso.'],['sup','Diretor de departamento',18,'Dirige várias delegacias e responde direto à cúpula.'],['sup','Delegado-Geral Adjunto',22,'A sombra do comando, esperando a sua vez.'],['gen','Delegado-Geral de Polícia',30,'O mais alto cargo da Polícia Civil do estado.',1]],
+  pf:[['sol','Agente de plantão no aeroporto',3,'Passaportes, malas e olhares desconfiados.'],['cab','Agente de fronteira',4,'Quilômetros de divisa e pouca gente para vigiá-los.'],['sgt','Chefe de equipe tática',6,'Comanda a equipe que bate na porta antes do amanhecer.'],['sub','Chefe de núcleo',8,'Comanda um núcleo especializado da superintendência.'],['ten','Delegado de delegacia regional',8,'Uma delegacia federal numa cidade do interior.'],['cap','Chefe de delegacia de crimes cibernéticos',12,'Rastreia golpistas por trás de uma tela.'],['sup','Adido policial no exterior',16,'Representa a corporação numa embaixada, em parceria com a Interpol.'],['sup','Diretor de combate ao crime organizado',20,'Coordena operações em vários estados ao mesmo tempo.'],['gen','Superintendente regional',26,'Comanda a Polícia Federal de um estado inteiro.'],['gen','Diretor-Geral da Polícia Federal',34,'O topo da Polícia Federal, nomeado pelo presidente.',1]],
+  bm:[['cab','Motorista de auto-bomba',3,'Leva o caminhão e a guarnição até o fogo.'],['sgt','Chefe de guarnição de salvamento',6,'Decide como entrar, como sair e quem fica por último.'],['sub','Adjunto do quartel',8,'O braço direito do comandante do quartel.'],['ten','Comandante de pelotão de busca e resgate',8,'Lidera a equipe que vai onde ninguém mais chega.'],['cap','Comandante de companhia de bombeiros',12,'Cuida de dezenas de bombeiros e de vários quartéis.'],['sup','Comandante de grupamento',16,'Responde pela cobertura de uma região inteira.'],['sup','Comandante-Geral do Corpo de Bombeiros',28,'O topo da corporação, com o telefone da Defesa Civil sempre ligado.',1]],
+  mb:[['cab','Encarregado de convés',3,'Mantém o convés limpo, firme e pronto para a faina.'],['sgt','Mestre de manobra',6,'Conduz as manobras de atracação e de fundeio.'],['sub','Suboficial de navio',9,'A voz dos praças perante o comandante.'],['cad','Oficial de quarto de serviço',5,'Segura a ponte de comando enquanto o navio dorme.'],['ten','Chefe de divisão a bordo',8,'Uma divisão inteira da tripulação sob as suas ordens.'],['cap','Imediato de navio-patrulha',12,'O segundo no comando, responsável pela rotina do navio.'],['cap','Comandante de navio-patrulha',14,'Pela primeira vez, a ponte de comando é sua.'],['sup','Comandante de fragata',20,'Uma fragata, trezentos homens e mulheres e um oceano pela frente.'],['sup','Comandante de submarino',22,'Meses debaixo d\'água, no silêncio mais caro da Marinha.'],['gen','Comandante do Corpo de Fuzileiros Navais',28,'Comanda a tropa anfíbia da Marinha.'],['gen','Comandante da Marinha',34,'O topo da Marinha do Brasil.',1]],
+  fab:[['sgt','Controlador de tráfego aéreo',6,'Guia centenas de aviões pelo céu com a voz e o radar.'],['sgt','Chefe de equipe de manutenção',6,'Garante que cada aeronave decole em perfeito estado.'],['sub','Suboficial de esquadrão',9,'A espinha dorsal do esquadrão, ouvida até pelos coronéis.'],['ten','Piloto de ala',8,'Voa ao lado do líder e aprende o ofício na prática.'],['cap','Líder de esquadrilha',12,'Comanda as aeronaves em voo e responde por elas no solo.'],['sup','Comandante de esquadrão',18,'Um esquadrão de aeronaves e de pilotos sob a sua palavra.'],['sup','Comandante de base aérea',22,'Pista, hangar e gente de todas as especialidades.'],['gen','Comandante de Operações Aéreas',28,'Coordena as missões aéreas do país inteiro.'],['gen','Comandante da Aeronáutica',34,'O topo da Força Aérea Brasileira.',1]],
+  eb:[['cab','Comandante de grupo de combate',3,'Nove soldados que seguem o seu comando.'],['sgt','Adjunto de pelotão',6,'Fiscaliza o pelotão e sustenta o tenente.'],['sgt','Instrutor do Tiro de Guerra',5,'Forma os jovens reservistas da sua cidade.'],['sub','Subtenente do batalhão',9,'Conhece cada praça pelo nome.'],['cad','Comandante de turma de cadetes',5,'Lidera a turma e dá o exemplo na formatura.'],['ten','Comandante de pelotão',8,'Trinta homens e mulheres sob a sua responsabilidade.'],['cap','Comandante de companhia',12,'Cento e poucos soldados e uma área de responsabilidade.'],['cap','Chefe da seção de operações (S3)',11,'Planeja exercícios e missões do batalhão.'],['sup','Subcomandante de batalhão',16,'Segundo no comando, primeiro nos problemas.'],['sup','Comandante de batalhão',20,'O batalhão inteiro no seu nome.'],['gen','Comandante de brigada',26,'Vários batalhões sob uma só ordem.'],['gen','Comandante Militar de Área',32,'Comanda o Exército numa grande região do país.'],['gen','Comandante do Exército',38,'O topo do Exército Brasileiro.',1]]
+};
+function cargosDisponiveis(){
+  const f=faX(),t=trilhaAtual();if(!t)return [];
+  const i=patIdx(),praca=f.trilha==='praca';
+  return (CARGOS_FARDA[f.corp]||[]).map(([pat,n,grat,d,topo])=>({pat,n,grat,d,topo,i:PATAMARES_FARDA.indexOf(pat)}))
+    .filter(c=>(praca?c.i<=3:c.i>=4)&&c.i<=i&&c.i>=i-1&&(!c.topo||noTopo())&&!f.cargosFeitos.includes(c.n)&&f.cargo?.n!==c.n);
+}
+function escolherCargo(){
+  const f=faX(),lista=cargosDisponiveis().slice(0,7);
+  if(!lista.length)return;
+  f.flags.cargoTent=year();
+  ask('🎖️ Funções de comando','O boletim do comando abriu candidaturas. Cada função tem gratificação no salário, e quem a exerce ganha mérito e peso para chegar às patentes mais altas. Só dá para tentar uma vez por ano.',[
+    ...lista.map(c=>[`${c.n} · +${c.grat}% no salário · ${c.d}`,()=>{
+      if(!naFarda()||faX().cargo)return '';
+      const p=cl(.32+f.merito/220+f.disciplina/400+(f.cursosCarr.length?.06:0)+(f.cursos.length?.05:0)+(f.integridade>=80?.04:0)-(c.topo?.12:0),.12,.88);
+      if(!chance(p)){fS('merito',-1);return [`O comando escolheu outro nome para ${c.n.toLowerCase()}. Faltou um pouco de currículo ou de sorte: tente de novo no ano que vem.`,B]}
+      f.cargo={n:c.n,desde:year(),grat:c.grat,fim:year()+rnd(3,5)};f.cargoAnos=0;
+      fS('merito',6);S('fel',5);registrarFarda('Função',c.n);atualizarEmpregoFarda();
+      return [`Nomead${o_a()} para ${c.n}. A portaria saiu no boletim, o salário subiu ${c.grat}% e a sua assinatura passou a valer mais.`,G];
+    }]),
+    ['Deixar para outro ano',()=>{f.flags.cargoTent=0;return ''}]
+  ]);
+}
+function encerrarCargo(motivo){
+  const f=faX();if(!f.cargo)return '';
+  const n=f.cargo.n,anos=f.cargoAnos;
+  f.cargosFeitos.push(n);f.cargo=null;f.cargoAnos=0;fS('merito',anos>=3?4:2);registrarFarda('Fim de função',n);atualizarEmpregoFarda();
+  return [`${motivo}: você passou ${n.toLowerCase()} depois de ${anos} ano(s). A cerimônia teve discurso, aperto de mão e a sensação de dever cumprido.`,G];
+}
+
+// ---------- cursos de carreira (exigidos nas promoções) ----------
+function cursoCarreiraExigido(){
+  const f=P.farda,t=trilhaAtual(),prox=t?.postos[f.posto+1];if(!prox)return null;
+  if(/^3º Sargento$/.test(prox))return 'Curso de Formação de Sargentos';
+  if(/^(Subtenente|Suboficial)$/.test(prox))return 'Curso de Aperfeiçoamento de Sargentos';
+  if(f.trilha!=='oficial')return null;
+  if(f.corp==='pc'||f.corp==='pf'){
+    if(/^Delegado( federal)? de 1ª classe$/.test(prox))return 'Curso de Aperfeiçoamento de Delegados';
+    if(/classe especial|Superintendente|Diretor-Geral|Delegado-Geral/.test(prox))return 'Curso Superior de Polícia';
+    return null;
+  }
+  if(/^(Capitão|Capitão-tenente)$/.test(prox))return 'Curso de Aperfeiçoamento de Oficiais';
+  if(/^(Tenente-Coronel|Capitão de fragata)$/.test(prox))return 'Curso de Comando e Estado-Maior';
+  if(/^(Coronel|Capitão de mar e guerra)$/.test(prox))return 'Curso Superior de Comando';
+  if(/^(General de Brigada|Brigadeiro|Contra-almirante)$/.test(prox))return 'Curso de Altos Estudos Militares';
+  return null;
+}
+function cursoCarreira(){
+  const f=faX(),nome=cursoCarreiraExigido();if(!nome)return '';
+  if(f.cursosCarr.includes(nome))return ['Você já fez este curso.',''];
+  const p=cl(.45+P.s.int/220+f.disciplina/300+f.merito/400,.3,.93);
+  if(chance(p)){f.cursosCarr.push(nome);fS('merito',8);S('int',2);registrarFarda('Curso',nome);
+    return [`Você concluiu o ${nome}, com aulas noturnas, trabalhos em grupo e uma prova final que reprovou parte da turma. O certificado vale ponto na sua ficha e abre a porta da próxima promoção.`,G]}
+  fS('merito',-2);S('fel',-3);
+  return [`Você não alcançou a nota mínima no ${nome}. A próxima turma abre no ano que vem, e a vaga vai depender de nova classificação.`,B];
+}
+
+// ---------- especializações ----------
+// {k, nome, corporações, dificuldade, mérito, flag que conta para condecorações, insígnia concedida}
+const ESPEC_FARDA=[
+  {k:'para',n:'Curso de Paraquedista',c:['eb','fab','mb'],dif:.55,m:8,ins:'Insígnia de Paraquedista (Brevê)',txt:'Saltou de um avião C-130 a mil pés, com o coração na garganta e o paraquedas abrindo como promessa cumprida.'},
+  {k:'selva',n:'Estágio de Guerra na Selva (CIGS, em Manaus)',c:['eb','mb','fab'],dif:.5,m:10,ins:'Insígnia de Guerra na Selva (Onça-Pintada)',flag:'amazonia',txt:'Nove semanas na floresta úmida, comendo o que a mata dava, dormindo em rede e aprendendo a ler o rastro de cada bicho.'},
+  {k:'mergulho',n:'Curso de Mergulhador de Combate',c:['mb','bm'],dif:.5,m:8,ins:'Insígnia de Mergulhador',txt:'Aprendeu a respirar no fundo e a trabalhar no escuro, com a pressão apertando os ouvidos.'},
+  {k:'idioma',n:'Curso de inglês e francês',c:['eb','mb','fab','pf','pc','pm','bm'],dif:.8,m:4,txt:'Cursos noturnos, vocabulário técnico e uma certificação que abre portas no exterior.'},
+  {k:'paz',n:'Curso de Operações de Paz (CCOPAB)',c:['eb','mb','fab'],dif:.7,m:7,flag:'paz',txt:'Legislação humanitária, regras de engajamento e simulações de missão da ONU no Centro Conjunto de Operações de Paz.'},
+  {k:'instrutor',n:'Curso de Instrutor',c:['eb','mb','fab','pf','pc','pm','bm'],dif:.75,m:5,flag:'ensino',txt:'Didática, plano de aula e a coragem de ficar em pé diante de uma turma que não perdoa erro.'},
+  {k:'negociador',n:'Curso de Negociação em Crises',c:['pm','pc','pf','bm'],dif:.6,m:7,txt:'Escuta ativa, gestão de refém e treinos em que você passa horas conversando com um ator que não quer se entregar.'},
+  {k:'pericia',n:'Curso de Perícia e Inteligência',c:['pc','pf','pm'],dif:.55,m:7,txt:'Cadeia de custódia, análise de vínculos e mapeamento de organizações criminosas.'},
+  {k:'tatico',n:'Curso Tático Policial',c:['pm','pf','pc'],dif:.5,m:8,ins:'Insígnia de Intervenção Tática',txt:'Entradas em ambiente fechado, tiro sob estresse e comunicação por gestos entre colegas.'},
+  {k:'altura',n:'Curso de Salvamento em Altura',c:['bm','pm'],dif:.55,m:7,flag:'resgate',txt:'Cordas, mosquetões e rapel de prédio de vinte andares, com o instrutor garantindo a segurança.'},
+  {k:'helicoptero',n:'Curso de Piloto de Helicóptero',c:['pm','bm','eb','fab'],dif:.4,m:10,ins:'Insígnia de Piloto de Asa Rotativa',txt:'Horas de simulador, voo de instrução e o primeiro pairado sozinho, com as mãos suando no manche.'},
+  {k:'ciber',n:'Curso de Defesa Cibernética',c:['eb','mb','fab','pf'],dif:.6,m:7,txt:'Redes, criptografia e simulações de ataque em que você alterna entre o lado do invasor e o do defensor.'},
+  {k:'tfd',n:'Curso de Primeiros Socorros Táticos',c:['eb','mb','fab','pf','pc','pm','bm'],dif:.8,m:4,flag:'resgate',txt:'Torniquete, via aérea e estabilização de ferido sob pressão, para quando cada minuto vale uma vida.'}
+];
+function especDisponiveis(){
+  const f=faX();
+  return ESPEC_FARDA.filter(e=>e.c.includes(f.corp)&&!f.espec.includes(e.k));
+}
+function fazerEspec(e){
+  const f=faX();
+  const p=cl(e.dif+P.s.int/500+(P.condicionamento??50)/400+f.disciplina/500,.3,.92);
+  if(!chance(p)){S('sau',-2);S('fel',-3);fS('merito',-1);return [`Você abandonou o ${e.n} antes do fim: o corpo e a cabeça cobraram o preço. Dá para tentar de novo em outro ano.`,B]}
+  f.espec.push(e.k);fS('merito',e.m);S('fel',4);registrarFarda('Especialização',e.n);
+  if(e.flag)f.flags[e.flag]=(f.flags[e.flag]||0)+1;
+  const ins=e.ins?medalha(e.ins):'';
+  return [`${e.txt} Você concluiu o ${e.n}.${ins}`,G];
+}
+function escolherEspec(){
+  const f=faX(),lista=especDisponiveis().slice(0,7);
+  if(!lista.length)return;
+  f.flags.especTent=year();
+  ask('📚 Cursos e especializações','Vagas abertas no boletim. Cada curso rende mérito, e alguns concedem insígnias e pesam nas condecorações. Só dá para fazer um por ano.',[
+    ...lista.map(e=>[`${e.n} · dificuldade ${Math.round((1-e.dif)*100)}%`,()=>{if(!naFarda())return '';return fazerEspec(e)}]),
+    ['Deixar para outro ano',()=>{f.flags.especTent=0;return ''}]
+  ]);
+}
+
+// ---------- condecorações ----------
+const ORDENS_MERITO={eb:'Ordem do Mérito Militar',mb:'Ordem do Mérito Naval',fab:'Ordem do Mérito Aeronáutico'};
+const GUERRA_TOT=(k)=>{const g=P.guerra;if(!g)return 0;return (g.campanhas||[]).reduce((a,c)=>a+(c[k]||0),0)+(g.ativa?(g[k]||0):0)};
+const CONDECORACOES=[
+  {n:'Medalha Militar de Prata',g:'Tempo de serviço',c:'20 anos de serviço',ok:f=>f.anos>=20},
+  {n:'Medalha Militar de Ouro',g:'Tempo de serviço',c:'30 anos de serviço',ok:f=>f.anos>=30},
+  {n:'Medalha Militar com Passador de Platina',g:'Tempo de serviço',c:'40 anos de serviço',ok:f=>f.anos>=40},
+  {n:'Medalha do Pacificador',g:'Serviço',corps:['eb'],c:'8 missões cumpridas',ok:f=>f.missoes>=8},
+  {n:'Medalha de Mérito Policial Militar',g:'Serviço',corps:['pm'],c:'12 ocorrências e operações',ok:f=>f.missoes>=12},
+  {n:'Medalha de Mérito Policial Civil',g:'Serviço',corps:['pc'],c:'10 inquéritos e operações',ok:f=>f.missoes>=10},
+  {n:'Medalha de Mérito da Polícia Federal',g:'Serviço',corps:['pf'],c:'10 inquéritos e operações',ok:f=>f.missoes>=10},
+  {n:'Medalha de Bravura do Bombeiro',g:'Serviço',corps:['bm'],c:'12 ocorrências atendidas',ok:f=>f.missoes>=12},
+  {n:'Medalha Mérito Tamandaré',g:'Serviço',corps:['mb'],c:'6 missões cumpridas',ok:f=>f.missoes>=6},
+  {n:'Medalha Mérito Santos-Dumont',g:'Serviço',corps:['fab'],c:'6 missões cumpridas',ok:f=>f.missoes>=6},
+  {n:'Medalha de Valor Policial',g:'Serviço',corps:['pm','pc','pf','bm'],c:'Ser ferido em serviço, com 3 anos de casa',ok:f=>f.ferimentos>=1&&f.anos>=3},
+  {n:'Medalha de Conduta Exemplar',g:'Conduta',c:'Integridade acima de 95% e nenhuma punição em 12 anos',ok:f=>f.integridade>=95&&f.punicoes===0&&f.anos>=12},
+  {n:'Medalha do Mérito de Comando',g:'Comando',c:'Exercer 3 funções de comando',ok:f=>(f.cargosFeitos||[]).length>=3},
+  {n:'Medalha do Mérito Escolar',g:'Formação',c:'Concluir 3 cursos de carreira',ok:f=>(f.cursosCarr||[]).length>=3},
+  {n:'Cruz do Mérito de Especialista',g:'Formação',c:'Concluir 3 especializações',ok:f=>(f.espec||[]).length>=3},
+  {n:'Medalha de Instrutor Emérito',g:'Formação',c:'Atuar 3 vezes como instrutor',ok:f=>(f.flags.ensino||0)>=3},
+  {n:'Medalha de Serviço Amazônico',g:'Serviço',corps:['eb','mb','fab'],c:'3 serviços na Amazônia',ok:f=>(f.flags.amazonia||0)>=3},
+  {n:'Medalha do Programa Antártico',g:'Serviço',corps:['mb','fab','eb'],c:'Uma temporada na Antártica',ok:f=>(f.flags.antartica||0)>=1},
+  {n:'Medalha de Busca e Salvamento',g:'Serviço',corps:['bm','fab','mb','eb','pm'],c:'3 resgates marcantes',ok:f=>(f.flags.resgate||0)>=3},
+  {n:'Medalha de Ação Humanitária',g:'Serviço',corps:['eb','mb','fab','bm'],c:'2 operações humanitárias',ok:f=>(f.flags.humanitaria||0)>=2},
+  {n:'Medalha do Mérito Desportivo Militar',g:'Esporte',c:'2 competições militares',ok:f=>(f.flags.esporte||0)>=2},
+  {n:'Medalha de Sangue',g:'Guerra',corps:['eb','mb','fab'],c:'Ser ferido numa campanha de guerra',ok:()=>GUERRA_TOT('feridos')>=1},
+  {n:'Cruz de Combate',g:'Guerra',corps:['eb','mb','fab'],c:'Honra acima de 85% depois de 2 anos de campanha',ok:()=>!!P.guerra&&(P.guerra.honra||0)>=85&&GUERRA_TOT('anos')>=2},
+  {n:'Medalha Heróis da Paz',g:'Guerra',corps:['eb','mb','fab'],c:'Proteger 20 crianças em campanha',ok:()=>GUERRA_TOT('criancas')>=20},
+  {n:'Medalha do Mérito Humanitário',g:'Guerra',corps:['eb','mb','fab'],c:'Levar 100 civis a salvo',ok:()=>GUERRA_TOT('civis')>=100},
+  {n:'Medalha Desminador',g:'Guerra',corps:['eb','mb','fab'],c:'Neutralizar 15 minas',ok:()=>GUERRA_TOT('minas')>=15},
+  {n:'Medalha de Veterano de Guerra',g:'Guerra',corps:['eb','mb','fab'],c:'Cumprir 2 campanhas',ok:()=>(P.guerra?.campanhas||[]).filter(c=>!c.deserto).length>=2},
+  ...['eb','mb','fab'].flatMap(c=>{const o=ORDENS_MERITO[c];return [
+    {n:`${o} (Cavaleiro)`,g:'Ordens',corps:[c],c:'Mérito acima de 85% com 8 anos de serviço',ok:f=>f.merito>=85&&f.anos>=8},
+    {n:`${o} (Oficial)`,g:'Ordens',corps:[c],c:'Chegar a oficial superior',ok:()=>patIdx()>=7},
+    {n:`${o} (Comendador)`,g:'Ordens',corps:[c],c:'Chegar a oficial-general',ok:()=>patIdx()>=8},
+    {n:`${o} (Grã-Cruz)`,g:'Ordens',corps:[c],c:'Chegar ao topo da carreira',ok:()=>noTopo()&&patIdx()>=8}
+  ]}),
+  {n:'Ordem do Mérito da Defesa',g:'Ordens',corps:['eb','mb','fab'],c:'Oficial-general com mérito acima de 95%',ok:f=>patIdx()>=8&&f.merito>=95},
+  {n:'Ordem do Mérito da Segurança Pública',g:'Ordens',corps:['pm','pc','pf','bm'],c:'Chegar ao topo da carreira com mérito acima de 90%',ok:f=>noTopo()&&f.merito>=90}
+];
+function conferirCondecoracoes(){
+  if(!naFarda())return;
+  const f=faX();
+  for(const m of CONDECORACOES){
+    if(m.corps&&!m.corps.includes(f.corp))continue;
+    if(f.medalhas.includes(m.n))continue;
+    let ok=false;try{ok=!!m.ok(f)}catch(e){ok=false}
+    if(ok){const t=medalha(m.n);if(t)log(t.trim(),G)}
+  }
+}
+function renderMilitarExtra(){
+  const f=faX(),t=trilhaAtual();
+  const fatos=l=>`<div class="facts">${l.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
+  const cr=cursoCarreiraExigido();
+  const falta=CONDECORACOES.filter(m=>(!m.corps||m.corps.includes(f.corp))&&!f.medalhas.includes(m.n));
+  let h='<h5>🎖️ Funções e formação</h5>'+fatos([
+    ['Função atual',f.cargo?`${f.cargo.n} · desde ${f.cargo.desde} · +${f.cargo.grat}%`:'Nenhuma (na linha)'],
+    ['Funções já exercidas',f.cargosFeitos.length?`${f.cargosFeitos.length} · ${f.cargosFeitos.slice(-2).join(', ')}`:'—'],
+    ['Cursos de carreira',f.cursosCarr.length?f.cursosCarr.join(', '):'—'],
+    ['Próximo curso exigido',cr?(f.cursosCarr.includes(cr)?cr+' (concluído)':cr):'Nenhum'],
+    ['Especializações',f.espec.length?f.espec.map(k=>ESPEC_FARDA.find(e=>e.k===k)?.n||k).join(', '):'—']
+  ]);
+  h+=`<h5>🏅 Condecorações (${f.medalhas.length})</h5>`;
+  h+=f.medalhas.length?fatos(f.medalhas.slice().reverse().slice(0,12).map(m=>['✔',m.charAt(0).toUpperCase()+m.slice(1)])):'<p class="relmuted">Nenhuma ainda. Cumpra missões, faça cursos e sirva bem.</p>';
+  if(falta.length)h+='<p class="relmuted"><b>Próximas:</b> '+falta.slice(0,4).map(m=>esc(m.n)+' ('+esc(m.c)+')').join(' · ')+'</p>';
+  return h;
+}
+function anoMilitarExtra(){
+  if(!naFarda())return;
+  const f=faX();
+  if(f.cargo){f.cargoAnos++;fS('merito',2);if(year()>=f.cargo.fim){const r=encerrarCargo('Fim do mandato na função');if(r)log(r[0],G)}}
+  conferirCondecoracoes();
+  const ex=exigenciaPromocao();
+  if(/^Exige o Curso/.test(ex)&&f.flags.convCurso!==year()){
+    f.flags.convCurso=year();
+    const nome=cursoCarreiraExigido();
+    ask('📚 Chamada para o curso',`Você já tem tempo, mérito e disciplina para a próxima promoção, mas falta o ${nome}. A matrícula está aberta neste ano.`,[
+      ['Matricular-se agora',()=>{if(!naFarda())return '';return cursoCarreira()}],
+      ['Deixar para depois',()=>'A matrícula pode esperar, mas a promoção também.']
+    ]);
+  }
+}
+ACOES_FARDA.push(
+  {k:'cargo',grp:'Funções',n:'Disputar uma função de comando',d:'Gratificação no salário e mérito · necessária para as patentes mais altas',ok:()=>!faX().cargo&&cargosDisponiveis().length>0,free:1,dis:()=>faX().flags.cargoTent===year()?'Uma tentativa por ano':'',fx:()=>{escolherCargo();return ''}},
+  {k:'cargo-sair',grp:'Funções',n:'Passar o cargo',d:'Voltar para a linha e abrir espaço para outro',ok:()=>!!faX().cargo,free:1,fx:()=>encerrarCargo('Passagem de comando a pedido')},
+  {k:'curso-carr',grp:'Cursos',get n(){return 'Fazer o '+(cursoCarreiraExigido()||'curso de carreira')},d:'Exigido para a próxima promoção · chance conforme inteligência, disciplina e mérito',ok:()=>{const c=cursoCarreiraExigido();return !!c&&!faX().cursosCarr.includes(c)},fx:()=>cursoCarreira()},
+  {k:'espec',grp:'Cursos',n:'Fazer um curso de especialização',d:'Paraquedista, selva, negociação, idiomas... · mérito e insígnias',ok:()=>especDisponiveis().length>0,free:1,dis:()=>faX().flags.especTent===year()?'Um curso por ano':'',fx:()=>{escolherEspec();return ''}}
+);
+
+// funções de comando exigidas para chegar às patentes mais altas dos oficiais
+function cargosExigidosPromocao(){
+  const f=P.farda,t=trilhaAtual(),prox=t?.postos[f.posto+1];if(!prox||f.trilha!=='oficial')return 0;
+  if(/^(Tenente-Coronel|Capitão de fragata)$/.test(prox))return 1;
+  if(/^(Coronel|Capitão de mar e guerra)$/.test(prox))return 2;
+  if(/^(General de Brigada|Brigadeiro|Contra-almirante)$/.test(prox))return 2;
+  if(/^(General de Divisão|Major-Brigadeiro|Vice-almirante)$/.test(prox))return 3;
+  if(/^(General de Exército|Tenente-Brigadeiro|Almirante de esquadra)$/.test(prox))return 3;
+  if(f.corp==='pc'||f.corp==='pf'){
+    if(/Delegado( federal)? de classe especial|Superintendente/.test(prox))return 1;
+    if(/Diretor-Geral|Delegado-Geral/.test(prox))return 2;
+  }
+  return 0;
+}
+
+// ===== 0.42: 72 eventos novos da carreira militar (gerais, por corporação e por função de comando) =====
+// Efeitos: merito, disc, integ, cond, sau, fel, int, $, med (condecoração) e flag (contador que alimenta as condecorações).
+const evM=(id,t,x,ops,ok=()=>true)=>({id:'m'+id,ok:()=>naFarda()&&ok(),t,x,ch:compilarOpcoes(ops,EF_FARDA,t,{tiro:baleadoFarda})});
+const MC=(...c)=>()=>c.includes(P.farda.corp);
+const MPAT=(a,b=99)=>()=>{const i=patIdx();return i>=a&&i<=b};
+const MCARGO=()=>!!faX().cargo;
+EVENTOS_FARDA.push(
+  // ===== Para todas as corporações =====
+  evM('inspecao','Inspeção surpresa do comando','O general-comandante resolveu visitar a sua unidade sem avisar. Os alojamentos, os livros e os uniformes vão ser vistos de perto.',[
+    ['Receber com tudo em ordem, como sempre esteve',{merito:6,disc:3},'O comandante passou o dedo na prateleira, não encontrou poeira e elogiou a unidade na frente da tropa.'],
+    ['Improvisar uma arrumação de última hora',{merito:1,disc:-1},'Deu para enganar quase tudo, menos o armário dos fundos, onde o comandante achou um prato de ontem.',.5,{merito:-3,disc:-4},'O comandante achou o armário dos fundos e a bronca foi pública.'],
+    ['Pedir a ajuda dos colegas e dividir o crédito',{merito:4,fel:3},'A tropa trabalhou junto, e o elogio foi coletivo. Na saída, todo mundo foi tomar uma cerveja.']
+  ]),
+  evM('boletim','Punição no boletim','O seu nome apareceu no boletim interno por uma falha de serviço: um atraso na apresentação. Você pode se defender por escrito.',[
+    ['Aceitar a punição e seguir em frente',{disc:-3,merito:-2},'A advertência foi anotada na sua ficha. Você baixou a cabeça e aprendeu a lição.'],
+    ['Apresentar defesa escrita, com documentos',{integ:2,merito:1},'A defesa foi aceita: o comandante reconheceu o erro do plantão anterior e arquivou o caso.',.6,{disc:-4,merito:-2},'A defesa foi negada e a punição ficou ainda mais pesada pelo tom da sua redação.'],
+    ['Pedir uma conversa reservada com o comandante',{merito:2},'O comandante ouviu, fez um sermão de dez minutos e rasgou o papel.',.5,{disc:-3},'O comandante não gostou de ver a hierarquia ser contornada.']
+  ]),
+  evM('diadacorp','Dia da corporação',()=>({eb:'Dia do Soldado: o quartel acorda cedo para a solenidade em homenagem ao Duque de Caxias, patrono do Exército.',mb:'Dia do Marinheiro: o navio e a esquadra se enfeitam de bandeirolas, e o almirante faz um discurso na ponte.',fab:'Dia do Aviador: o céu da base se enche de aeronaves em formação, e as famílias lotam a arquibancada.',pm:'Aniversário da corporação: formatura geral, entrega de medalhas e o desfile da banda de música.',pc:'Dia do Policial Civil: a delegacia se enfeita, e o secretário de segurança faz uma homenagem.',pf:'Aniversário da Polícia Federal: solenidade com o ministro, o diretor-geral e uma plateia cheia de autoridades.',bm:'Dia do Bombeiro: desfile de auto-bombas, demonstração de salvamento e as crianças subindo no caminhão.'}[P.farda.corp]),[
+    ['Desfilar com a farda de gala e participar da solenidade',{fel:4,merito:3},'Banda, bandeira e a família na plateia, orgulhosa. Foi um dia daqueles que ficam na memória.'],
+    ['Ajudar na organização dos bastidores',{merito:4,disc:2},'Você nem apareceu na foto, mas o comandante agradeceu pessoalmente no fim do dia.'],
+    ['Trocar a escala para ficar com a família',{fel:3,disc:-2},'A solenidade passou sem você, e a família ficou feliz de ter o seu domingo.']
+  ]),
+  evM('eleicao','Segurança das eleições','Eleição geral: tropa federal e polícia reforçam a segurança dos locais de votação, principalmente em municípios de difícil acesso.',[
+    ['Aceitar a missão no município mais distante',{merito:8,fel:-1,sau:-1},'Dois dias de barco e de estrada de terra, mas as urnas chegaram. A apuração saiu sem nenhum incidente.'],
+    ['Ficar no posto da cidade e coordenar de lá',{merito:4},'O trabalho foi de bastidor, mas a logística funcionou sem uma falha.'],
+    ['Pedir dispensa por motivo pessoal',{merito:-2,fel:1},'O comando aceitou, mas anotou a sua ausência.']
+  ],MC('eb','pm','pf','mb','fab')),
+  evM('familia','A farda e a família','O seu horário e as mudanças de cidade pesam em casa. Alguém próximo desabafou: "a gente nunca está junto nos finais de semana".',[
+    ['Reservar um fim de semana inteiro para a família',{fel:6,merito:-1},'Você desligou o celular do trabalho. Foi o fim de semana mais leve do ano.'],
+    ['Explicar que é a profissão que escolheu',{fel:-2,merito:2},'A conversa foi franca, mas deixou um gosto de despedida na boca.'],
+    ['Tentar uma lotação mais perto de casa',{fel:3,merito:-2},'O comando ouviu o pedido. A resposta virá no próximo boletim.']
+  ]),
+  evM('assedio','Assédio moral de um superior','Um superior vive ridicularizando você diante dos colegas e dando ordens contraditórias só para ver você errar.',[
+    ['Registrar a denúncia na ouvidoria',{integ:5,merito:2,fel:-2},'A ouvidoria abriu apuração. Alguns colegas se afastaram, mas o comportamento do superior mudou.',.6,{integ:3,fel:-4,merito:-2},'A apuração foi arquivada por falta de provas, e o clima na unidade ficou pesado.'],
+    ['Conversar com ele em particular',{disc:1,fel:1},'A conversa foi tensa, mas ele recuou um pouco, sem pedir desculpas.'],
+    ['Aguentar calad@',{disc:3,fel:-5,sau:-2},'A hierarquia pede silêncio, mas o corpo cobra o preço.']
+  ]),
+  evM('denuncia','Denúncia anônima','Um e-mail anônimo chegou à seção de corregedoria com acusações contra um colega que você respeita. Você foi chamad@ para depor.',[
+    ['Dizer tudo o que sabe, com imparcialidade',{integ:6,fel:-1},'O depoimento foi preciso e justo. Nem você nem a corregedoria saíram arranhados.'],
+    ['Dizer que não viu nada',{integ:-5,fel:-2},'O colega foi livrado, mas você passou a conviver com o segredo.'],
+    ['Pedir tempo para pensar',{merito:1},'A corregedoria concedeu mais uma semana. Com calma, você decidiu o que dizer.']
+  ]),
+  evM('inventario','Inventário da reserva de armas','No fechamento do ano, o inventário do armamento acusou a falta de um carregador. Toda a equipe do plantão virou suspeita.',[
+    ['Procurar com a equipe até achar',{merito:3,disc:2},'O carregador estava numa caixa mal etiquetada. A equipe passou a madrugada fazendo uma força-tarefa.'],
+    ['Assumir a responsabilidade pelo registro errado',{integ:4,disc:-2},'O erro era de papel, e a sua franqueza evitou uma sindicância ampla.'],
+    ['Deixar o colega do plantão anterior levar a culpa',{integ:-6,disc:-2,fel:-3},'O colega foi punido, e você passou a evitar o olhar dele nos corredores.']
+  ]),
+  evM('jogosmil','Seleção para os Jogos Militares','O comando abriu seleção de atletas para a equipe que vai disputar uma competição esportiva militar internacional.',[
+    ['Treinar três meses e disputar uma vaga',{cond:4,merito:6,flag:'esporte',sau:-1},'Você passou nas provas físicas e embarcou com a equipe. Ganhou uma medalha de bronze e muita história para contar.',.5,{cond:2,merito:2,fel:-2},'Faltaram décimos para entrar na equipe, mas o treino fez bem ao corpo.'],
+    ['Torcer pela equipe do quartel',{fel:2},'A torcida do quartel foi a mais animada da arquibancada.'],
+    ['Ficar de fora para cumprir a escala',{merito:2},'O comandante elogiou a sua disposição para cobrir os colegas.']
+  ]),
+  evM('mudanca','Movimentação para outra cidade','Saiu o boletim de movimentação do ano, e o seu nome está numa lista de transferência para uma cidade do interior.',[
+    ['Aceitar e mudar com a família',{fel:-2,merito:4,$:-1500},'A mudança foi cansativa, mas a nova unidade tem espaço para quem quer crescer.'],
+    ['Pedir permuta com um colega',{merito:-1,fel:2},'Um colega aceitou trocar de lugar com você. O comando assinou sem reclamar.',.5,{fel:-2},'O comando negou a permuta e manteve a ordem original.'],
+    ['Apelar por motivo de saúde familiar',{fel:2,merito:-2},'O apelo foi aceito, mas virou uma anotação na sua ficha.',.5,{fel:-3,merito:-3},'O apelo foi negado, e a ordem continuou de pé.']
+  ],MC('eb','mb','fab','pf')),
+  evM('paralisacao','Movimento por reajuste','Uma associação da categoria convoca uma paralisação por reajuste salarial, ainda que a Constituição proíba greve de militares. O clima na tropa está tenso.',[
+    ['Recusar e manter o serviço normal',{disc:4,merito:3,fel:-2},'Você cumpriu o serviço, mesmo ouvindo críticas de colegas. O comando anotou a sua lealdade.'],
+    ['Apoiar as reivindicações por vias legais',{integ:3,fel:1},'Você assinou um abaixo-assinado respeitoso, sem parar o serviço.'],
+    ['Aderir ao movimento',{disc:-10,merito:-5,fel:-2},'O comando abriu processo contra os participantes. Sua ficha ficou marcada.']
+  ],MC('pm','bm','pc')),
+  evM('mentoria','Mentoria de um jovem recruta','Um recruta recém-chegado, tímido e perdido, foi colocado sob a sua responsabilidade para aprender os primeiros passos.',[
+    ['Dedicar horas a ensiná-lo com paciência',{merito:5,fel:4,flag:'ensino'},'Meses depois, ele passou a ser um dos melhores da turma e mandou um bilhete agradecendo.'],
+    ['Passar o essencial e deixá-lo se virar',{merito:1},'Ele se virou, mas ficou com a impressão de que a farda é um lugar frio.'],
+    ['Delegar a tarefa a outro colega',{merito:-1,fel:-1},'O colega assumiu, mas o recruta ficou perguntando por você.']
+  ]),
+  evM('saudemental','Colega em sofrimento','Um colega de turma, que sempre foi o mais animado, anda calado, abatido e faltando aos treinos. Todo mundo percebe, mas ninguém fala nada.',[
+    ['Chamar para uma conversa sem pressa e sem julgar',{fel:3,integ:2},'Ele abriu o coração. Na semana seguinte, procurou o psicólogo da corporação. Você sabe que fez a diferença.'],
+    ['Avisar o comandante e o psicólogo',{integ:3,merito:1},'A corporação o encaminhou para acompanhamento, e ele se afastou por alguns meses para se tratar.'],
+    ['Deixar quieto: é assunto dele',{fel:-3,integ:-1},'Semanas depois, você ainda pensa nesse dia e se pergunta se poderia ter feito algo.']
+  ]),
+  evM('drones','Treinamento com drones','A corporação recebeu os primeiros drones de reconhecimento e abriu uma turma de operadores.',[
+    ['Pedir uma vaga e dominar a tecnologia',{merito:5,int:2},'Você aprendeu a pilotar e a interpretar imagens térmicas. O comando passou a pedir a sua ajuda em operações.'],
+    ['Aprender o básico e voltar para a rotina',{merito:2,int:1},'Você ganhou um certificado e a curiosidade de um novo equipamento.'],
+    ['Torcer o nariz: a tecnologia não substitui a rua',{merito:-1},'Os colegas riram. Um ano depois, você estava pedindo o curso.']
+  ]),
+  evM('imprensa','Reportagem na televisão','Uma equipe de TV pede uma entrevista com a sua unidade para uma matéria sobre a rotina da corporação.',[
+    ['Dar a entrevista com serenidade',{merito:4,fel:3},'Você falou do trabalho sem exageros. A matéria foi ao ar, a família assistiu e o comandante elogiou.'],
+    ['Passar a entrevista ao porta-voz',{merito:1},'O porta-voz fez o papel, e você seguiu no trabalho.'],
+    ['Falar mais do que devia sobre uma operação em andamento',{merito:-4,disc:-4,integ:-2},'A entrevista vazou detalhes táticos, e o comando abriu uma sindicância.']
+  ]),
+  // ===== Exército Brasileiro =====
+  evM('carropipa','Operação Carro-Pipa','A seca no semiárido deixou comunidades inteiras sem água, e o Exército escala uma tropa para levar água de caminhão-pipa aos povoados.',[
+    ['Liderar uma coluna de caminhões pelos sertões',{merito:8,fel:3,sau:-2,flag:'humanitaria'},'Seis semanas de estrada de terra, poeira e gente agradecendo com lágrimas. A água chegou a quatorze povoados.'],
+    ['Cuidar da logística no quartel',{merito:4,flag:'humanitaria'},'Planilha, abastecimento e escala: sem o seu trabalho, a coluna não saía do lugar.'],
+    ['Passar a missão a outra seção',{merito:-2},'A missão foi para outra seção, e você ficou de fora de uma das operações mais lembradas do ano.']
+  ],MC('eb')),
+  evM('acolhida','Operação Acolhida','Em Roraima, o fluxo de migrantes venezuelanos pede uma estrutura de acolhimento, com triagem, abrigo e interiorização, tocada pelas Forças Armadas.',[
+    ['Trabalhar na triagem e no atendimento às famílias',{merito:8,fel:4,sau:-2,flag:'humanitaria'},'Meses de turnos longos, crianças dormindo em colchonetes e agradecimentos em espanhol que você aprendeu a entender.'],
+    ['Coordenar a escolta de comboios de interiorização',{merito:6,flag:'humanitaria'},'Comboios saindo para o resto do país, com cada família levando um recomeço no bolso.'],
+    ['Pedir para ser dispensad@ da missão',{merito:-2,fel:-1},'O comando aceitou, mas notou a recusa.']
+  ],MC('eb','fab','mb')),
+  evM('garimpo','Operação contra o garimpo ilegal','O Exército, a Polícia Federal e o Ibama montaram uma operação conjunta numa terra indígena invadida por garimpeiros.',[
+    ['Participar da incursão por rios e picadas',{merito:9,sau:-3,flag:'amazonia'},'Balsas destruídas, equipamentos apreendidos e uma aldeia que pôde, enfim, voltar a pescar em paz.',.8,{merito:3,sau:-6,tiro:'durante a operação no garimpo',flag:'amazonia'},'A operação foi dura: você saiu ferid@ numa troca de tiros com seguranças armados do garimpo.'],
+    ['Apoiar com logística e comunicações',{merito:5,flag:'amazonia'},'A operação só avançou porque o rádio e o combustível chegaram a tempo.'],
+    ['Pedir para ficar de reserva',{merito:-1},'Você ficou na base, sentindo a pressão de quem não está na linha.']
+  ],MC('eb','pf','fab','mb')),
+  evM('pef','Pelotão Especial de Fronteira','Você foi escalad@ para um posto avançado na divisa com outro país, com acesso só por barco e avião e a vila mais próxima a dois dias de viagem.',[
+    ['Aceitar o posto e liderar a pequena tropa',{merito:8,fel:-2,sau:-1,flag:'amazonia'},'Meses de isolamento, pesca de sobrevivência e uma amizade profunda com os ribeirinhos. A fronteira ficou segura.'],
+    ['Aceitar, mas pedir rodízio mais curto',{merito:5,flag:'amazonia'},'O comando aprovou o rodízio. Você cumpriu o trecho e voltou com histórias para uma vida inteira.'],
+    ['Recusar o posto',{merito:-3},'O comando entendeu, mas a recusa ficou na sua ficha.']
+  ],MC('eb'),),
+  evM('bec','Batalhão de Engenharia de Construção','O batalhão de engenharia ficou responsável por abrir uma estrada de ligação entre duas comunidades isoladas.',[
+    ['Trabalhar no canteiro de obras',{merito:6,sau:-2,cond:2},'Meses debaixo de sol, uma ponte de aço erguida em doze dias e uma festa de inauguração com a cidade inteira.'],
+    ['Cuidar do planejamento e do orçamento',{merito:4,int:2},'Planilhas, cronograma e uma obra que terminou antes do prazo.'],
+    ['Desviar parte do material para uma obra particular',{integ:-8,merito:-3},'A fiscalização notou o desvio. A sindicância deixou marcas na sua ficha.',.4,{integ:-8,$:2000},'O desvio passou sem ser notado, mas você não consegue ficar tranquil@.']
+  ],MC('eb')),
+  evM('exercicio','Exercício combinado multinacional','O Exército recebe militares de países vizinhos para um exercício conjunto de grande porte, com simulação de operações de paz.',[
+    ['Atuar como oficial de ligação',{merito:6,int:2},'Entre idiomas misturados e rádios diferentes, você fez a ponte entre as tropas. O exercício foi elogiado pelos observadores.'],
+    ['Participar como instrutor da tropa local',{merito:5,flag:'ensino'},'Você mostrou técnicas e aprendeu outras. Fez amigos em quatro países.'],
+    ['Cumprir só a escala normal',{merito:1},'O exercício foi sucesso, mas passou ao lado da sua rotina.']
+  ],MC('eb','mb','fab')),
+  evM('pantanal','Incêndio no Pantanal','Uma queimada gigantesca avança sobre o Pantanal, e as Forças Armadas montam uma operação com aviões, caminhões e brigadistas.',[
+    ['Ir para a linha de fogo ao lado dos brigadistas',{merito:9,sau:-3,flag:'resgate'},'Semanas de fumaça, abafador na mão e animais resgatados. O fogo foi contido a dez quilômetros da sede de uma fazenda.',.85,{merito:4,sau:-8,tiro:'combatendo o incêndio no Pantanal'},'O fogo virou o vento e queimou parte da equipe: você foi evacuad@ com queimaduras.'],
+    ['Coordenar a logística de água e combustível',{merito:5,flag:'resgate'},'Sem a sua planilha de abastecimento, os aviões ficariam parados em solo.'],
+    ['Ficar no quartel de apoio',{merito:-1},'Você cuidou da cozinha de campanha e da comunicação.']
+  ],MC('eb','fab','bm','mb')),
+  evM('cobra','Picada de serpente na mata','Num estágio de selva, uma jararaca picou o tornozelo de um colega. O posto de saúde mais próximo está a seis horas de barco.',[
+    ['Fazer o garroteamento correto e acionar o resgate',{merito:7,fel:3},'Você manteve o colega calmo e imóvel até o resgate chegar. O soro foi dado a tempo.'],
+    ['Improvisar com o que lembrava de manuais',{merito:-2,integ:-1,sau:-1},'Foi aflitivo, mas o resgate chegou antes que as coisas piorassem.'],
+    ['Entrar em pânico e gritar por ajuda',{merito:-4,disc:-2,fel:-2},'O sargento assumiu a situação. Você aprendeu uma lição que vai levar a vida inteira.']
+  ],MC('eb','fab','mb')),
+  evM('tirodeguerra','Instrução no Tiro de Guerra','Você foi escalad@ para instruir a turma de jovens reservistas de uma cidade do interior, que aprendem o básico do serviço militar.',[
+    ['Montar um programa completo e dar o seu melhor',{merito:5,fel:3,flag:'ensino'},'Os jovens aprenderam disciplina e trabalho em equipe. Na formatura, as famílias lotaram a praça.'],
+    ['Cumprir a carga horária sem inovar',{merito:2},'Cumpriu a escala, sem deixar marca.'],
+    ['Tratar os jovens com dureza excessiva',{merito:-3,integ:-2,disc:-2},'Um pai fez uma reclamação formal, e o comandante teve de se explicar.']
+  ],MC('eb')),
+  evM('paraquedas','Salto noturno','Hoje é dia de salto livre noturno de treinamento, a três mil metros de altura, com vento forte e pouca lua.',[
+    ['Saltar com concentração total',{merito:7,cond:2},'O paraquedas abriu na hora certa e o pouso foi no alvo. O instrutor apertou a sua mão.',.88,{merito:3,sau:-3,tiro:'num salto noturno'},'O vento desviou o seu pouso, e você acabou com uma entorse feia e um colega rindo da cena.'],
+    ['Pedir para adiar por vento forte',{merito:1,disc:1},'O instrutor concordou: segurança em primeiro lugar. O salto ficou para a semana seguinte.'],
+    ['Recusar o salto por medo',{merito:-4,fel:-2},'Todo mundo tem medo, mas o comando vai lembrar da recusa na hora das indicações.']
+  ],MC('eb','fab','mb')),
+  // ===== Marinha do Brasil =====
+  evM('operantar','Verão na Antártica','O Programa Antártico Brasileiro abriu vagas para um verão na Estação Comandante Ferraz, com pesquisadores, equipamentos e um frio de congelar o pensamento.',[
+    ['Candidatar-se e passar três meses no gelo',{merito:10,fel:3,sau:-2,flag:'antartica'},'Pinguins, ventos de sessenta quilômetros por hora e um pôr do sol que dura horas. Você voltou mais forte e com uma história que ninguém esquece.'],
+    ['Apoiar a missão pelo escritório no continente',{merito:4},'A logística da missão passou pela sua mesa. Você ajudou, embora não tenha ido.'],
+    ['Deixar a vaga para outro colega',{fel:1},'O colega agradeceu e você ficou com a consciência tranquila.']
+  ],MC('mb','fab')),
+  evM('cisne','Cruzeiro de instrução no Cisne Branco','O navio-veleiro da Marinha vai fazer uma viagem de instrução por portos do Atlântico, com cadetes e oficiais a bordo.',[
+    ['Embarcar e treinar a faina de velas',{merito:6,cond:3,fel:3},'Marinheiro de primeira viagem ou veterano, você subiu nos mastros, aprendeu nós e cruzou o oceano sob um céu cheio de estrelas.'],
+    ['Cuidar da parte administrativa a bordo',{merito:3},'Cartas náuticas, mapas de provisão e muita burocracia, mas o navio chegou a cada porto.'],
+    ['Ficar em terra por motivo pessoal',{fel:1,merito:-2},'O comando liberou, mas você se arrependeu ao ver as fotos.']
+  ],MC('mb')),
+  evM('netuno','Cerimônia da Linha do Equador','O navio vai cruzar a Linha do Equador, e a tradição manda batizar quem nunca passou por ela: Netuno aparece, o rei dos mares dá as ordens e ninguém escapa.',[
+    ['Participar do batismo com bom humor',{fel:5,merito:2},'Molhado, pintado e coroado com um balde na cabeça, você ganhou o certificado e a gargalhada geral do convés.'],
+    ['Ajudar na organização e fantasiar-se de pirata',{fel:4,merito:3},'Você foi um dos pilares da festa, e o comandante riu mais do que todo mundo.'],
+    ['Pedir para ser dispensad@ do batismo',{fel:-2,merito:-1},'A tradição abriu mão por uma noite, mas a tripulação não esqueceu.']
+  ],MC('mb')),
+  evM('submarino','Estágio no submarino','Um estágio de dois meses a bordo de um submarino da classe Riachuelo, onde cada centímetro quadrado é disputado e o silêncio é regra.',[
+    ['Embarcar e mergulhar fundo na rotina',{merito:8,int:2,fel:-1},'Semanas sem sol, sem celular e sem ver o céu. Você voltou à superfície com respeito imenso por quem trabalha lá embaixo.'],
+    ['Acompanhar só o ciclo curto',{merito:4},'Uma semana a bordo foi suficiente para entender o ofício.'],
+    ['Desistir no meio do estágio por claustrofobia',{merito:-3,fel:-3},'Não é vergonha: muita gente descobre o próprio limite na primeira descida.']
+  ],MC('mb')),
+  evM('anfibio','Operação anfíbia dos Fuzileiros','Os Fuzileiros Navais fazem um exercício de desembarque numa praia deserta, com lanchas, blindados anfíbios e helicópteros.',[
+    ['Liderar o primeiro grupo a desembarcar',{merito:8,cond:3,sau:-2},'O mar estava agitado, mas o desembarque foi preciso. Você sentiu o sal na boca e o orgulho no peito.',.85,{merito:3,sau:-6,tiro:'no desembarque anfíbio'},'A lancha bateu num recife, e você foi arremessad@ à água com um braço machucado.'],
+    ['Cuidar do apoio logístico da praia',{merito:5},'Sem o seu trabalho, as lanchas não teriam combustível.'],
+    ['Pedir dispensa por enjoo',{merito:-2},'O mar não perdoa quem passa mal na hora errada.']
+  ],MC('mb')),
+  evM('pesca','Abordagem de barco pesqueiro','Durante uma patrulha na Amazônia Azul, o radar detectou um barco pesqueiro que pode estar em área proibida.',[
+    ['Aproximar-se e realizar a abordagem',{merito:7,flag:'mar'},'Documentos, vistoria do porão e uma multa pesada ao armador. A fiscalização salvou milhares de peixes.'],
+    ['Emitir alerta e aguardar reforço',{merito:3,disc:1},'O reforço chegou em duas horas, e a abordagem foi feita com segurança.'],
+    ['Ignorar o contato: a escala já terminou',{merito:-3,integ:-2},'O barco foi embora, e a pesca ilegal continuou no mesmo lugar.']
+  ],MC('mb')),
+  evM('resgatemar','Resgate no mar','Um pesqueiro afundou em plena tempestade e a tripulação, quatro pescadores, está à deriva num bote.',[
+    ['Lançar o bote de resgate e ir pessoalmente',{merito:10,fel:5,flag:'resgate',sau:-2},'Ondas de quatro metros, uma corda lançada duas vezes e quatro pescadores resgatados. A cidade fez festa quando o navio atracou.',.8,{merito:4,sau:-8,tiro:'num resgate no mar revolto'},'A onda derrubou você do bote. Os pescadores foram salvos, mas você saiu machucad@.'],
+    ['Coordenar o resgate da ponte de comando',{merito:6,flag:'resgate'},'Você guiou as equipes pelo rádio, e ninguém se perdeu.'],
+    ['Chamar outro navio e seguir a rota',{merito:-3,integ:-3},'O outro navio demorou, e os pescadores passaram horas na água.']
+  ],MC('mb')),
+  evM('navioshospital','Navio de assistência hospitalar','O navio-hospital sobe o rio Amazonas atendendo comunidades ribeirinhas sem acesso a médicos, com dentistas, cirurgiões e vacinas a bordo.',[
+    ['Trabalhar na triagem e no apoio às equipes de saúde',{merito:7,fel:5,flag:'humanitaria'},'Em cada comunidade, filas de gente esperando desde a madrugada. Você voltou com a certeza de que o trabalho vale cada milha.'],
+    ['Operar o barco auxiliar entre as aldeias',{merito:5,flag:'amazonia'},'Rios estreitos e corredeiras difíceis, mas as equipes chegaram a todos os povoados.'],
+    ['Pedir troca de função por cansaço',{merito:-1,sau:2},'O cansaço pesou, e a troca foi concedida.']
+  ],MC('mb')),
+  evM('unifil','Força-Tarefa Marítima da ONU','A Marinha convida você para integrar a Força-Tarefa Marítima da missão de paz da ONU no Líbano, a bordo de uma fragata brasileira.',[
+    ['Aceitar o convite e embarcar',{merito:10,fel:-2,int:2,flag:'humanitaria'},'Meses no Mediterrâneo, treinamentos conjuntos com marinhas de vários países e a certeza de estar numa missão que importa.'],
+    ['Aceitar, mas só para um período curto',{merito:6},'Um período menor, mas suficiente para entender a missão e voltar com a medalha da ONU.'],
+    ['Recusar por motivos pessoais',{merito:-2,fel:1},'O comando entendeu, mas a vaga foi para outro.']
+  ],MC('mb')),
+  // ===== Força Aérea Brasileira =====
+  evM('fumaca','Esquadrilha da Fumaça','O Esquadrão de Demonstração Aérea abriu vaga para um novo integrante, e você foi indicad@ por um colega.',[
+    ['Aceitar o teste e treinar com o esquadrão',{merito:9,fel:4,sau:-2},'Voos em formação a poucos metros de distância, rolagens e looping sob o olhar de multidões. Você voltou com um brevê raro.',.4,{merito:3,fel:-3},'Faltou pouco na seleção final, mas o treino deixou você mais firme na cabine.'],
+    ['Recusar: a pressão é grande demais',{merito:1},'O comando respeitou, e você seguiu na rotina.'],
+    ['Indicar um colega mais experiente',{merito:2,fel:2},'O colega foi aprovado e agradeceu por anos.']
+  ],MC('fab')),
+  evM('gripen','Primeiro voo no F-39 Gripen','O caça supersônico brasileiro-sueco chegou à sua base. Você foi escalad@ para a primeira turma de pilotos.',[
+    ['Aceitar e passar pelo simulador e pelo voo duplo',{merito:10,int:2,fel:5},'Quando o motor acelerou, você sentiu o corpo colado no assento. Pousou rindo, com o coração a mil.'],
+    ['Pedir mais horas de simulador antes',{merito:6,disc:2},'O instrutor aprovou a cautela, e o voo foi quase perfeito.'],
+    ['Passar a vaga a um colega mais antigo',{merito:2,fel:-1},'O colega assumiu, e você assistiu ao voo da pista.']
+  ],MC('fab'),),
+  evM('kc390','Missão humanitária internacional','Um terremoto devastou um país da América Central, e o KC-390 da FAB foi escalado para levar mantimentos, médicos e equipes de resgate.',[
+    ['Embarcar na missão como tripulante',{merito:9,fel:5,flag:'humanitaria'},'Horas de voo, toneladas de mantimentos e agradecimentos de gente que você nunca vai esquecer.'],
+    ['Cuidar da carga e da logística no solo',{merito:6,flag:'humanitaria'},'Cada palete saiu na hora certa, e o avião decolou sem atrasos.'],
+    ['Ceder a vaga a outro tripulante',{merito:-1,fel:1},'A vaga foi para outro colega, e você ficou torcendo da pista.']
+  ],MC('fab')),
+  evM('abate','Avião clandestino na fronteira','O radar detecta uma aeronave sem plano de voo atravessando a fronteira em baixa altitude. A Lei do Abate permite medidas coercitivas, mas só depois de uma sequência rigorosa de avisos.',[
+    ['Seguir o protocolo, passo a passo',{merito:8,disc:3},'Contato por rádio, sinais de luz e tiros de aviso. O piloto aterrissou numa pista de terra e foi preso com a carga.'],
+    ['Pedir orientação ao comando antes de tomar qualquer medida',{merito:4,disc:2},'O comando acompanhou a ação e confirmou a decisão a cada passo.'],
+    ['Agir por conta própria, ignorando parte do protocolo',{merito:-4,disc:-5,integ:-3},'A ação deu certo, mas a corregedoria viu a falha de procedimento e abriu apuração.']
+  ],MC('fab')),
+  evM('cruzex','Exercício Cruzex','A FAB recebe pilotos de vários países num grande exercício de combate aéreo, com caças, helicópteros e aviões de reabastecimento.',[
+    ['Pilotar uma das aeronaves e participar dos combates simulados',{merito:8,int:2},'O céu virou um tabuleiro de xadrez a quinhentos quilômetros por hora. Você saiu com mil lições novas.'],
+    ['Atuar no controle de operações',{merito:5,int:1},'Coordenar quarenta aeronaves em tempo real é um trabalho de nervos de aço.'],
+    ['Acompanhar como observador',{merito:2},'Você anotou, fotografou e aprendeu, mas sem pôr a mão na massa.']
+  ],MC('fab','eb','mb')),
+  evM('sar','Busca e salvamento aéreo','Um monomotor desapareceu depois de decolar num dia de névoa. O Esquadrão de Busca e Salvamento foi acionado.',[
+    ['Voar a busca no helicóptero até achar o avião',{merito:10,fel:5,flag:'resgate'},'Três dias de voo em círculos sobre a mata. No terceiro, você viu um brilho de metal entre as árvores: os dois sobreviventes estavam vivos.'],
+    ['Coordenar os voos do centro de operações',{merito:6,flag:'resgate'},'A grade de busca que você montou foi decisiva para achar o avião no segundo dia.'],
+    ['Passar o turno e deixar para a equipe seguinte',{merito:-3,integ:-1},'A busca terminou bem, mas você não faz parte da história.']
+  ],MC('fab')),
+  evM('checkride','Avaliação de voo','Hoje é dia de avaliação de proficiência: o instrutor vai observar cada manobra do começo ao fim da sua sessão de voo.',[
+    ['Seguir cada item do checklist com calma',{merito:6,disc:3},'Pouso limpo, comunicação clara e uma nota acima da média.',.88,{merito:1,disc:-1},'Você errou um item do checklist e perdeu pontos importantes.'],
+    ['Confiar no instinto e voar de forma livre',{merito:3},'A aeronave obedeceu, mas o instrutor reclamou da falta de método.',.5,{merito:-4,disc:-3},'O instrutor reprovou a avaliação por desrespeitar o procedimento.'],
+    ['Pedir adiamento da avaliação por cansaço',{merito:-1,sau:2},'O adiamento foi aceito, mas anotado.']
+  ],MC('fab')),
+  evM('alcantara','Lançamento em Alcântara','O Centro de Lançamento de Alcântara, no Maranhão, prepara um lançamento de foguete de pesquisa, e a Aeronáutica precisa de equipes de segurança e de apoio.',[
+    ['Atuar na equipe de segurança do lançamento',{merito:6,int:1},'O foguete subiu sem incidentes. A contagem regressiva ainda ecoa nos seus ouvidos.'],
+    ['Ajudar a equipe técnica de telemetria',{merito:5,int:2},'Linhas de dados, gráficos e a sensação de estar ligad@ ao espaço.'],
+    ['Acompanhar de longe, no alojamento',{merito:1},'A distância foi segura, mas você perdeu o momento histórico.']
+  ],MC('fab','eb','mb')),
+  // ===== Polícia Militar =====
+  evM('manifestacao','Manifestação na avenida','Uma grande manifestação ocupa a avenida principal. A maioria é pacífica, mas há um grupo mascarado e encapuzado perto da frente.',[
+    ['Seguir o protocolo gradual de uso da força',{merito:6,integ:3,disc:2},'Diálogo, cordão de isolamento e, só no limite, bombas de efeito moral. A manifestação terminou sem feridos graves.'],
+    ['Isolar o grupo violento com a tropa de choque',{merito:4},'O isolamento funcionou, mas algumas pessoas inocentes foram atingidas pelo gás.',.6,{merito:-3,integ:-3,fel:-2},'A ação saiu do controle e viralizou em vídeo. A corregedoria pediu explicações.'],
+    ['Usar força total desde o começo',{merito:-4,integ:-6,disc:-3},'Imagens de agressão se espalharam pela internet, e você foi chamad@ para depor.']
+  ],MC('pm')),
+  evM('torcida','Clássico de domingo','O estádio vai estar lotado para um clássico, com duas torcidas organizadas que não se suportam. A PM monta um esquema de segurança com mais de mil policiais.',[
+    ['Escoltar a torcida visitante até o estádio',{merito:6,sau:-1},'Tudo correu sem incidentes. Você ouviu cantos, fogos e um samba-enredo improvisado na escolta.',.85,{merito:2,sau:-4,tiro:'numa briga entre torcidas'},'Uma briga explodiu no caminho, e você foi atingid@ por uma garrafa.'],
+    ['Ficar no posto de comando monitorando câmeras',{merito:4,int:1},'Você identificou o início de uma confusão antes que ela crescesse.'],
+    ['Pedir folga: é aniversário de um parente',{fel:3,merito:-2},'O comando liberou, mas anotou o pedido.']
+  ],MC('pm')),
+  evM('carnaval','Carnaval na rua','O Carnaval toma as ruas, e a PM monta um esquema com policiais fantasiados de foliões e outros em pontos fixos.',[
+    ['Atuar no policiamento do bloco',{merito:5,fel:2},'Você evitou furtos, ajudou crianças perdidas e ainda dançou um pouco entre uma ocorrência e outra.'],
+    ['Atender as ocorrências de trânsito',{merito:3},'Noites longas, mas o trânsito do centro fluiu.'],
+    ['Passar o Carnaval em casa com a família',{fel:4,merito:-1},'A família agradeceu a presença, e o comando entendeu.']
+  ],MC('pm')),
+  evM('camera','Câmera corporal','A corporação distribuiu câmeras corporais à tropa. A câmera registra tudo, inclusive os erros.',[
+    ['Usar a câmera sempre e conferir as gravações',{integ:4,merito:2},'As imagens provaram a sua versão em uma ocorrência polêmica, evitando uma acusação injusta.'],
+    ['Desligar a câmera em abordagens delicadas',{integ:-6,disc:-3},'Uma ocorrência sem imagem virou sua palavra contra a de um morador. A corregedoria não gostou.'],
+    ['Reclamar do peso e do desconforto',{fel:-1},'Os colegas riram, e você se acostumou com a câmera.']
+  ],MC('pm','pf')),
+  evM('rural','Patrulha rural','A sua companhia cobre uma zona rural enorme, com roubos de gado, invasões e estradas de terra onde a viatura sofre.',[
+    ['Fazer ronda a cavalo e conversar com os fazendeiros',{merito:5,fel:3},'O policiamento comunitário diminuiu os roubos de gado pela metade.'],
+    ['Patrulhar só de viatura',{merito:2},'Dava para rodar mais quilômetros, mas a confiança dos moradores não crescia.'],
+    ['Aceitar um favor de um fazendeiro poderoso',{integ:-7,$:1500},'Um favor sempre custa mais caro do que parece. Agora você deve a ele.']
+  ],MC('pm')),
+  evM('folga','Assalto na folga','Você estava de folga, na fila de um mercado, quando dois homens anunciaram um assalto, e você está armad@.',[
+    ['Agir só se a vida de alguém estiver em risco',{merito:6,integ:3,sau:-1},'Você esperou o momento certo, o assaltante recuou e ninguém se feriu. Você preferiu evitar o confronto.'],
+    ['Reagir imediatamente',{merito:3,integ:-1},'A reação foi rápida, mas colocou clientes em risco.',.5,{merito:-3,integ:-4,sau:-6,tiro:'numa reação a um assalto na folga'},'A reação virou tiroteio, e você ficou ferid@.'],
+    ['Entregar o celular e a carteira, sem se identificar',{fel:-1},'O assaltante levou o que queria. Você ficou intact@, mas com a sensação de impotência.']
+  ],MC('pm','pc','pf','bm')),
+  evM('estrutura','Viaturas quebradas','O batalhão está com metade das viaturas paradas por falta de peça e a tropa improvisa para cobrir a escala.',[
+    ['Fazer uma vaquinha com a equipe para consertar',{merito:4,fel:2,$:-300},'Você e três colegas pagaram do próprio bolso o pneu e a bateria. A viatura voltou à rua.'],
+    ['Enviar um ofício formal ao comando',{merito:2,disc:2},'O ofício demorou três meses, mas foi atendido.'],
+    ['Reclamar nas redes sociais',{integ:-2,disc:-5,merito:-2},'O post viralizou, e o comando abriu sindicância por falta de disciplina.']
+  ],MC('pm','bm','pc')),
+  evM('escola','Ronda escolar','Os pais de uma escola de bairro pedem ronda na saída dos alunos, depois de assaltos ao redor.',[
+    ['Fazer ronda e conversar com os alunos',{merito:5,fel:3},'As crianças passaram a te cumprimentar pelo nome. Os assaltos pararam de ocorrer na região.'],
+    ['Mandar outra viatura e ficar na base',{merito:1},'A ronda foi feita por outros policiais.'],
+    ['Ignorar o pedido: não é prioridade',{merito:-2,integ:-1},'Os pais reclamaram na ouvidoria.']
+  ],MC('pm')),
+  // ===== Polícia Civil =====
+  evM('pericia','Laudo atrasado','Um laudo pericial essencial para o seu inquérito está atrasado há meses, e o prazo para a denúncia vence em duas semanas.',[
+    ['Ir pessoalmente ao instituto de criminalística pressionar',{merito:6,disc:1},'O perito se sensibilizou e liberou o laudo em dois dias. O inquérito foi enviado a tempo.'],
+    ['Pedir uma prorrogação formal ao juiz',{merito:2},'O juiz concedeu mais quinze dias, e o prazo se estendeu sem drama.'],
+    ['Seguir sem o laudo e confiar nas testemunhas',{merito:-3,integ:-1},'A denúncia foi rejeitada por falta de prova técnica.']
+  ],MC('pc','pf')),
+  evM('delmulher','Caso na Delegacia da Mulher','Uma mulher chega à delegacia, com o rosto machucado, pedindo medida protetiva contra o ex-companheiro.',[
+    ['Atender com acolhimento e pedir a medida protetiva na hora',{merito:8,integ:3,fel:3},'A medida saiu em poucas horas e o agressor foi afastado. A vítima te agradeceu com um aperto de mão firme.'],
+    ['Encaminhar para o setor responsável',{merito:3},'O encaminhamento foi feito, mas a demora deixou a vítima insegura.'],
+    ['Minimizar o caso e sugerir reconciliação',{integ:-8,merito:-4},'A fala foi denunciada na ouvidoria. O erro grave deixou marcas na sua ficha.']
+  ],MC('pc','pm')),
+  evM('fraude','Fraude bancária em série','Dezenas de vítimas caíram num golpe que usa o nome de uma instituição financeira e leva as economias de aposentados.',[
+    ['Rastrear as contas e fazer a operação de prisão',{merito:9,int:2},'Três semanas rastreando transações, e a quadrilha foi presa numa só manhã. O dinheiro de dezenas de famílias voltou.'],
+    ['Concentrar-se em orientar as vítimas',{merito:4,fel:3},'Você montou uma cartilha simples que passou a circular pelos bairros.'],
+    ['Arquivar o caso por falta de pessoal',{merito:-3,integ:-2},'A quadrilha continuou agindo, e as vítimas pararam de acreditar na delegacia.']
+  ],MC('pc','pf')),
+  evM('arquivado','Caso arquivado reaberto','Uma família procura você, dez anos depois, com uma nova informação sobre um desaparecimento que ficou sem solução.',[
+    ['Reabrir o inquérito e investigar de novo',{merito:10,fel:4,sau:-1},'Meses de trabalho, e uma ossada achada num terreno baldio fechou o caso. A família chorou, mas respirou aliviada.'],
+    ['Encaminhar a um colega mais experiente',{merito:3},'O colega assumiu, e a investigação seguiu com a sua ajuda.'],
+    ['Dizer que o caso está prescrito e não há o que fazer',{merito:-3,integ:-2},'A família saiu da delegacia em silêncio.']
+  ],MC('pc')),
+  evM('cpi','Intimação de uma CPI','Uma comissão parlamentar de inquérito intimou você para depor sobre uma operação polêmica. As câmeras estão ligadas.',[
+    ['Depor com tranquilidade e responder com clareza',{merito:6,integ:3},'Você respondeu a tudo com precisão, e a CPI não encontrou o que queria.'],
+    ['Pedir apoio de um advogado e responder só por escrito',{merito:3},'A cautela evitou frases soltas e armadilhas retóricas.'],
+    ['Perder a paciência e discutir com os parlamentares',{merito:-4,disc:-3,fel:-2},'O trecho virou meme, e o comando pediu uma conversa privada.']
+  ],MC('pc','pf','pm'),),
+  // ===== Polícia Federal =====
+  evM('lavagem','Operação contra a lavagem de dinheiro','Uma quadrilha movimentou bilhões por meio de empresas de fachada e criptomoedas. A PF montou uma operação com mandados em cinco estados.',[
+    ['Liderar a equipe de cumprimento dos mandados',{merito:10,int:2},'Cinco estados, trezentos agentes e dezenas de presos. Ao final, a imprensa acompanhou a coletiva na porta da superintendência.'],
+    ['Analisar os dados financeiros nos bastidores',{merito:7,int:3},'Seis meses de planilhas, e um pagamento escondido num paraíso fiscal revelou o esquema.'],
+    ['Vazar informações a um jornalista amigo',{integ:-10,merito:-5},'O vazamento comprometeu a operação. A corregedoria abriu processo.']
+  ],MC('pf')),
+  evM('porto','Contêiner suspeito no porto','O escâner do porto de Santos mostrou densidade estranha num contêiner de café que vai para a Europa.',[
+    ['Fazer a vistoria completa com o cão farejador',{merito:8,int:1},'Duas toneladas de cocaína escondidas no forro. Foi uma das maiores apreensões do ano.'],
+    ['Liberar o contêiner dentro do prazo normal',{merito:-3,integ:-2},'O contêiner partiu, e a carga foi apreendida pela polícia europeia semanas depois.'],
+    ['Aceitar propina para liberar a carga',{integ:-15,merito:-6,$:30000},'O dinheiro entrou na conta, e a investigação interna começou três meses depois.']
+  ],MC('pf')),
+  evM('extradicao','Extradição de foragido','Um traficante procurado internacionalmente foi preso no Brasil, e o país quer extraditá-lo. A PF cuida da escolta e do trâmite.',[
+    ['Cuidar pessoalmente da escolta até o aeroporto',{merito:7,sau:-1},'Comboio, helicóptero e jato. O foragido embarcou sem incidentes.'],
+    ['Cuidar da parte burocrática no escritório',{merito:4,int:1},'Papelada, tradução juramentada e ofícios que fizeram o trâmite andar.'],
+    ['Aceitar um suborno para atrasar o processo',{integ:-12,merito:-5,$:25000},'O dinheiro caiu na conta, e a Corregedoria já está de olho.']
+  ],MC('pf')),
+  evM('crimeeleitoral','Crime eleitoral','Em plena campanha eleitoral, chegam denúncias de compra de votos e de fake news com deepfake atacando candidatos.',[
+    ['Abrir inquérito e prender os operadores',{merito:8,int:2},'A prisão em flagrante de quem distribuía dinheiro mudou o clima da disputa na cidade.'],
+    ['Agir só quando houver ordem expressa',{merito:2,disc:2},'O processo foi correto, mas lento.'],
+    ['Atuar de forma partidária, protegendo um lado',{integ:-12,merito:-6},'A parcialidade foi denunciada e virou escândalo.']
+  ],MC('pf')),
+  evM('indigenas','Proteção a uma terra indígena','Um grupo de invasores ameaça uma aldeia isolada, e a PF precisa escoltar os servidores da Funai até o local.',[
+    ['Ir à frente da equipe de escolta',{merito:9,fel:3,flag:'amazonia',sau:-1},'Dois dias de barco e uma caminhada na mata. A presença da PF obrigou os invasores a recuar.'],
+    ['Montar o plano de segurança por rádio',{merito:5,flag:'amazonia'},'A comunicação em tempo real salvou a equipe de uma emboscada.'],
+    ['Passar o caso para a delegacia local',{merito:-2},'A delegacia demorou três semanas para chegar, e a aldeia ficou desprotegida.']
+  ],MC('pf')),
+  // ===== Corpo de Bombeiros =====
+  evM('resgatebebe','Resgate de um bebê preso no carro','Um carro foi trancado com um bebê dentro, em pleno sol de meio-dia. A mãe está em desespero e o calor sobe a cada minuto.',[
+    ['Quebrar o vidro com cuidado e retirar o bebê',{merito:9,fel:5},'O bebê saiu desidratado, mas bem. A mãe chorava e agradecia a cada passo.'],
+    ['Esperar a chegada do chaveiro',{merito:-5,fel:-3},'O chaveiro demorou mais do que devia. O bebê chegou ao hospital em estado grave, mas se recuperou.'],
+    ['Pedir ajuda ao comando',{merito:2},'O comando aprovou a ação imediata, e o bebê foi resgatado a tempo.']
+  ],MC('bm')),
+  evM('perigosos','Derramamento de produto químico','Um caminhão tombou numa rodovia e vaza um produto químico desconhecido. Uma nuvem se forma, e a rodovia fica interditada.',[
+    ['Isolar a área e usar o traje de proteção',{merito:8,sau:-1},'Você neutralizou o vazamento em duas horas, e a nuvem não chegou à cidade vizinha.'],
+    ['Evacuar o povoado mais próximo',{merito:6,fel:2},'A evacuação foi metódica, e ninguém ficou ferido.'],
+    ['Entrar sem proteção para agilizar',{merito:2,sau:-10,integ:-1},'Você agiu rápido, mas passou uma semana internad@ com intoxicação.']
+  ],MC('bm')),
+  evM('barragem','Rompimento de uma barragem','Uma barragem de rejeitos cedeu, e uma onda de lama cobriu um vale. Os bombeiros foram os primeiros a chegar.',[
+    ['Entrar no vale lamacento e buscar sobreviventes',{merito:12,sau:-4,fel:-2,flag:'resgate'},'Dias de busca na lama. A equipe resgatou dezenas de pessoas, mas o luto da cidade ficou com todo mundo.'],
+    ['Coordenar o posto de comando e as equipes de apoio',{merito:7,flag:'resgate'},'Um posto de comando bem montado reduziu o tempo de resposta e salvou vidas.'],
+    ['Afastar-se por abalo emocional',{sau:2,fel:-4,merito:-2},'O comando entendeu, e você passou semanas em acompanhamento psicológico.']
+  ],MC('bm')),
+  evM('altura','Resgate em altura','Um trabalhador ficou pendurado no andaime de um prédio de trinta andares, com um cabo de segurança prestes a ceder.',[
+    ['Descer de rapel e fixar o trabalhador',{merito:9,fel:4,flag:'resgate'},'Vento forte, corda tensa e um instante em que o coração parou. Você o prendeu e os dois subiram juntos.',.85,{merito:3,sau:-8,tiro:'num resgate em altura'},'Uma rajada de vento bateu você contra a parede, e você ficou com a costela machucada.'],
+    ['Preparar a plataforma de resgate no solo',{merito:5,flag:'resgate'},'A plataforma foi erguida em tempo recorde, e o trabalhador foi retirado em segurança.'],
+    ['Esperar o helicóptero',{merito:-3,fel:-2},'O helicóptero chegou tarde, e o trabalhador teve que ser retirado em estado de choque.']
+  ],MC('bm','eb','fab')),
+  evM('pronto','Incêndio num hospital','Um curto-circuito provocou um incêndio no andar da UTI de um hospital, com pacientes ligados a aparelhos.',[
+    ['Retirar os pacientes mais graves primeiro',{merito:10,fel:4,sau:-3,flag:'resgate'},'Com enfermeiros e maqueiros, você esvaziou a UTI em dezoito minutos. Todos sobreviveram.'],
+    ['Combater o fogo e deixar a evacuação para a equipe do hospital',{merito:4},'O fogo foi contido, mas a evacuação foi mais lenta do que devia.'],
+    ['Esperar mais reforço antes de entrar',{merito:-4,integ:-2},'A espera custou minutos preciosos. Dois pacientes tiveram complicações.']
+  ],MC('bm')),
+  // ===== Funções de comando =====
+  evM('passagem','Cerimônia de passagem de comando','Você vai passar a função para o seu sucessor. A tropa está em forma, e o comandante superior espera algumas palavras.',[
+    ['Falar com emoção sobre a tropa e os desafios que enfrentaram',{fel:5,merito:4},'Voz embargada, olhos úmidos e uma salva de palmas que durou mais do que a cerimônia.'],
+    ['Fazer um discurso curto e seco',{merito:1},'A cerimônia foi correta, mas fria.'],
+    ['Transferir em silêncio, sem discurso',{fel:-1,merito:-1},'A tropa estranhou, mas entendeu.']
+  ],MCARGO),
+  evM('subordinado','Um subordinado problemático','Um subordinado seu vive chegando atrasado, esquecendo ordens e deixando serviço pela metade.',[
+    ['Conversar e entender o que está acontecendo',{merito:5,fel:2},'Ele passava por um divórcio difícil. Com apoio, voltou a render, e a tropa viu em você um líder justo.'],
+    ['Punir conforme o regulamento',{disc:3,merito:2},'A punição foi aplicada, e a disciplina da unidade melhorou.',.7,{disc:-1,fel:-3},'A punição criou ressentimento, e a unidade ficou tensa.'],
+    ['Ignorar e deixar o problema crescer',{merito:-4,disc:-3},'O problema virou rotina, e a falha de comando apareceu na avaliação.']
+  ],MCARGO),
+  evM('orcamentounidade','Orçamento apertado da unidade','O orçamento da unidade foi cortado em vinte por cento, e é preciso escolher onde economizar.',[
+    ['Cortar gastos administrativos e preservar o treinamento',{merito:5,int:1},'A tropa continuou treinando, e você ganhou a reputação de gestor cuidadoso.'],
+    ['Cortar treinamento para preservar a manutenção',{merito:1,disc:-1},'A manutenção ficou em dia, mas a tropa perdeu preparo.'],
+    ['Pedir verba extra ao comando superior',{merito:3,disc:-1},'O pedido foi parcialmente atendido, e você ganhou fama de insistente.']
+  ],MCARGO),
+  evM('visitageneral','Visita do general ao quartel','Um general de alta patente vai visitar a sua unidade e quer conhecer pessoalmente a tropa e os resultados.',[
+    ['Apresentar os resultados com transparência',{merito:7,integ:2},'O general gostou da franqueza e levou o seu nome para o Estado-Maior.'],
+    ['Mascarar os problemas e mostrar só o que está bom',{merito:3,integ:-4},'A visita foi bem, mas as falhas escondidas voltaram a aparecer meses depois.'],
+    ['Delegar a apresentação a um subordinado',{merito:-1,fel:-1},'O subordinado fez bonito, e o crédito foi dele.']
+  ],MCARGO),
+  evM('promocaoinjusta','Promoção que passou na sua frente','Um colega bem menos qualificado foi promovido antes de você, por ter um padrinho influente no comando.',[
+    ['Aceitar e continuar trabalhando com dedicação',{disc:3,merito:3,fel:-2},'A paciência foi recompensada: um ano depois, a sua promoção saiu.'],
+    ['Pedir reconsideração formal ao comando',{integ:2,merito:-1},'O comando analisou o pedido, mas manteve a decisão.',.35,{integ:2,merito:4},'O comando reconheceu o erro e corrigiu a ordem das promoções.'],
+    ['Buscar um padrinho para jogar o mesmo jogo',{integ:-6,merito:3},'Deu certo, mas você passou a dever favores.']
+  ],MPAT(1,6)),
+  evM('estadomaior','Reunião do Estado-Maior','Uma reunião estratégica do Estado-Maior vai definir as prioridades de treinamento e de gastos do próximo ano.',[
+    ['Apresentar uma proposta bem fundamentada',{merito:7,int:2},'A proposta foi aprovada em boa parte. O seu nome ficou na lista de oficiais com visão estratégica.'],
+    ['Ouvir e só anotar',{merito:2,int:1},'Você aprendeu muito, mas não deixou marca na reunião.'],
+    ['Criticar duramente um colega de patente superior',{merito:-3,disc:-4,integ:1},'A crítica estava certa, mas o tom foi duro. O colega vai se lembrar disso.']
+  ],MPAT(6)),
+  evM('veteranonaunidade','Um veterano de guerra chega à unidade','Um colega que voltou de uma campanha no exterior foi lotado na sua unidade. Ele é calado, sempre olha as saídas e se assusta com barulho.',[
+    ['Acolher e dar tempo para ele se adaptar',{fel:4,merito:3},'Meses depois, ele começou a falar. Foi a melhor conversa que você já teve.'],
+    ['Tratar como qualquer outro, sem privilégios',{merito:1},'Ele agradeceu a normalidade, mas ficou distante.'],
+    ['Fazer piada sobre o jeito dele',{fel:-3,integ:-3,disc:-2},'A piada correu a unidade e machucou mais do que você imaginava. Você pediu desculpas.']
+  ],()=>!!P.guerra?.campanhas?.length||!!P.guerra?.veterano||MPAT(2)())
+);
+
+// ===== 0.42: mais guerra — novos teatros, funções, ações no front e 34 eventos de campanha =====
+// Violência sempre sem cenas gráficas: o foco são os dilemas, as consequências e o peso emocional.
+TEATROS.libano={n:'Líbano (missão de paz da ONU)',s:'Líbano',ico:'🌊',risco:.8,d:'No sul do Líbano, a missão da ONU patrulha a fronteira e o mar entre lançamentos de foguetes, bombardeios e cidades cheias de deslocados. O contingente brasileiro integra a força marítima e o apoio logístico.'};
+TEATROS.congo={n:'Leste da República Democrática do Congo',s:'Congo',ico:'🌳',risco:1.1,d:'Nas florestas e colinas do leste do Congo, milícias disputam minas e aldeias. A missão da ONU protege civis, escolta comboios e tenta abrir estradas para a ajuda humanitária.'};
+FUNCOES_GUERRA.inteli={n:'Inteligência e comunicações',ico:'📡',risco:.8,d:'Interpreta imagens de drones, intercepta rádios e protege as redes da tropa. Menos tiro, mais decisão.',ok:()=>P.farda.merito>=55&&P.farda.posto>=2};
+FUNCOES_GUERRA.cmdo={n:'Forças Especiais',ico:'🎯',risco:1.9,d:'Reconhecimento e resgate atrás das linhas. Exige o curso de elite da sua corporação.',ok:()=>P.farda.cursos.length>0};
+const GF=(k,d=1)=>{const g=P.guerra;g.flags[k]=(g.flags[k]||0)+d;return g.flags[k]};
+const naFuncao=(...f)=>()=>f.includes(P.guerra.funcao);
+ACOES_GUERRA.splice(ACOES_GUERRA.findIndex(a=>a.k==='criancas')+1,0,
+  {k:'recon',grp:'No front',n:'🔭 Missão de reconhecimento',d:'Observa posições e rotas · mérito +, informação para a tropa',ok:naFuncao('cmdo','inteli','linha'),fx:()=>{
+    const g=P.guerra,t=TEATROS[g.teatro],fn=FUNCOES_GUERRA[g.funcao];
+    const p=cl(.55+P.combate.treino/300+(P.condicionamento??50)/400-t.risco*.1,.3,.9);
+    fS('merito',rnd(5,9));traumaS(rnd(1,4));
+    if(chance(.06*t.risco*fn.risco))return feridoGuerra('durante um reconhecimento atrás das linhas');
+    if(chance(p)){GF('inteligencia');gS('moral',3);return [pick(['Dois dias de observação de uma colina, e você voltou com o mapa de uma posição inimiga e de um corredor seguro para os civis.','Você mapeou três pontes minadas e evitou que um comboio passasse por uma delas. A tropa soube, e ninguém falou: todos entenderam.','As imagens do seu drone mostraram uma emboscada montada. O comando mudou a rota a tempo.']),G]}
+    gS('moral',-3);return [pick(['O reconhecimento voltou sem informação útil: o inimigo tinha mudado de posição na noite anterior.','Você perdeu o contato com a equipe por duas horas e voltou com as mãos tremendo, sem nada de útil nos mapas.']),B];
+  }},
+  {k:'defesa',grp:'No front',n:'🛡️ Defender uma posição',d:'Trincheira ou ponto fortificado · mérito ++, risco alto',ok:naFuncao('linha','cmdo'),fx:()=>{
+    const g=P.guerra,t=TEATROS[g.teatro];
+    const p=cl(.5+g.moral/300+P.combate.treino/350+(GF('inteligencia',0)?.08:0)-t.risco*.08,.25,.9);
+    traumaS(rnd(3,7));
+    if(chance(p)){fS('merito',rnd(9,14));gS('moral',4);gS('honra',2);return [pick(['A posição segurou até o amanhecer. Quando os reforços chegaram, vocês ainda estavam de pé e com todos os homens e mulheres no lugar.','Doze horas de defesa, café frio e rádio no talo. Ao final, o inimigo recuou e a vila ficou do lado certo da linha.']),G]}
+    gS('moral',-6);
+    if(chance(.5))return feridoGuerra('na defesa de uma posição');
+    return ['A posição caiu e a tropa recuou em ordem. Ninguém foi deixado para trás, mas o recuo pesou na alma.',B];
+  }},
+  {k:'medevac',grp:'Sobrevivência',n:'🚁 Evacuar feridos de helicóptero',d:'Ponte aérea entre o front e o hospital · civis e mérito +',ok:naFuncao('saude','log'),fx:()=>{
+    const g=P.guerra,t=TEATROS[g.teatro],c=rnd(3,9);
+    fS('merito',rnd(6,10));traumaS(rnd(2,5));
+    if(chance(.05*t.risco))return feridoGuerra('numa evacuação aeromédica sob fogo');
+    g.civis+=c;EF_FARDA.flag('resgate');gS('moral',3);gS('honra',3);
+    return [`Três voos de madrugada, luzes apagadas e o piloto guiando pelo relevo. Você entregou ${c} feridos no hospital de campanha a tempo, e ninguém morreu durante o voo.`,G];
+  }},
+  {k:'contradrone',grp:'No front',n:'📡 Neutralizar drones inimigos',d:'Guerra eletrônica · protege a tropa e os civis',ok:()=>true,fx:()=>{
+    const g=P.guerra,t=TEATROS[g.teatro];
+    const p=cl(.5+P.s.int/260+(g.funcao==='inteli'?.15:0),.3,.9);
+    fS('merito',rnd(4,8));traumaS(rnd(1,3));
+    if(chance(p)){gS('moral',4);return [pick(['O seu bloqueador de sinais derrubou dois drones que sobrevoavam o acampamento. Pela primeira vez em semanas, a tropa dormiu sem medo do zumbido.','Você identificou a frequência do controle e desviou um enxame para longe da vila. Os moradores nunca vão saber do que escaparam.']),G]}
+    gS('moral',-4);if(chance(.15*t.risco))return feridoGuerra('num ataque de drones ao acampamento');
+    return ['Os drones cruzaram o perímetro e despejaram munição em cima do depósito. Ninguém se feriu, mas o susto foi grande.',B];
+  }},
+  {k:'corredor',grp:'Proteger civis',n:'🕊️ Negociar um corredor humanitário',d:'Conversa com os dois lados · honra ++, civis +',ok:()=>P.farda.merito>=55,fx:()=>{
+    const g=P.guerra;
+    const p=cl(.35+P.s.int/280+g.honra/400+P.farda.merito/500,.2,.85);
+    fS('merito',rnd(5,9));
+    if(chance(p)){const c=rnd(25,70);g.civis+=c;g.criancas+=Math.round(c*.25);gS('honra',5);gS('moral',4);traumaS(-2);return [`Depois de três reuniões e uma tradução tensa, os dois lados concordaram com seis horas de silêncio. Você escoltou ${c} pessoas por uma estrada que ninguém acreditava estar livre.`,G]}
+    gS('moral',-3);traumaS(2);return ['A negociação travou na terceira reunião. Os dois lados se acusaram de trapaça, e o corredor não abriu. Você voltou ao posto com o gosto amargo de quem tentou e não conseguiu.',B];
+  }},
+  {k:'prisioneiros',grp:'Proteger civis',n:'⛓️ Cuidar de prisioneiros de guerra',d:'Convenções de Genebra · dilema de honra',ok:()=>P.farda.posto>=1,fx:()=>{
+    ask('Guerra · ⛓️ Prisioneiros','Um grupo de soldados inimigos rendidos está sob a sua guarda. Estão feridos, com fome e com medo, e alguns colegas da tropa querem "dar uma lição" neles.',[
+      ['Seguir as Convenções de Genebra: tratamento digno, comida e médico',()=>{gS('honra',7);gS('moral',-1);fS('merito',6);fS('integridade',3);return ['Você garantiu comida, água e atendimento médico. Alguns colegas torceram o nariz, mas ninguém tocou nos prisioneiros. Dormiu em paz naquela noite.',G]}],
+      ['Entregar os prisioneiros ao comando e sair de perto',()=>{gS('honra',-2);fS('merito',2);return ['Você entregou os prisioneiros e fingiu não saber o que viria depois. A dúvida ficou.',B]}],
+      ['Fechar os olhos para o que a tropa quer fazer',()=>{gS('honra',-15);gS('moral',3);fS('integridade',-10);traumaS(6);return ['A noite foi longa e você não quis saber o que se passou do outro lado da lona. Agora você sabe o que isso custa.',B]}]
+    ]);return '';
+  }},
+  {k:'ciber',grp:'No front',n:'🛰️ Proteger a rede de comunicações',d:'Impede invasões e vazamentos · inteligência e mérito',ok:naFuncao('inteli'),fx:()=>{
+    const p=cl(.5+P.s.int/220,.3,.92);fS('merito',rnd(5,9));
+    if(chance(p)){GF('inteligencia');gS('moral',3);return [pick(['O seu firewall barrou uma invasão na madrugada. Sem ele, o inimigo teria lido as ordens do dia.','Você rastreou um vazamento e descobriu um celular pessoal conectado à rede da tropa. O problema foi resolvido antes do amanhecer.']),G]}
+    gS('moral',-4);return ['A rede caiu por doze horas, e a tropa operou sem comunicação. Ninguém se feriu, mas o susto foi grande.',B];
+  }},
+  {k:'agua',grp:'Proteger civis',n:'💧 Restaurar a água de uma vila',d:'Poço, bomba e tubulação · civis +, honra +',ok:naFuncao('eng','log'),fx:()=>{
+    const g=P.guerra,c=rnd(40,120);fS('merito',rnd(5,8));
+    g.civis+=c;gS('honra',3);gS('moral',3);traumaS(-2);S('fel',2);
+    return [`Com um poço recuperado e uma bomba improvisada, ${c} moradores voltaram a ter água limpa. Uma menina encheu o primeiro balde e foi correndo contar para a avó.`,G];
+  }},
+  {k:'treinar',grp:'Cuidar de si',n:'🎓 Treinar a tropa local',d:'Passa técnicas a soldados e a voluntários · moral + e mérito +',ok:()=>P.farda.posto>=1,fx:()=>{
+    const g=P.guerra;fS('merito',rnd(4,7));gS('moral',3);EF_FARDA.flag('ensino');
+    if(chance(.1))return [`Um dos alunos locais te contou, na despedida, que vai voltar à escola quando a guerra acabar. Você anotou o nome dele num papel e guardou na carteira.`,G];
+    return [pick(['Primeiros socorros, navegação e comunicação por rádio: você ensinou o que sabia a vinte voluntários, que aprendem rápido porque a vida ensina mais rápido ainda.','Durante duas semanas, você treinou uma equipe local de desminagem. Na última aula, eles desmontaram uma mina de treino em menos de um minuto.']),G];
+  }},
+  {k:'racao',grp:'Proteger civis',n:'🍚 Distribuir rações a famílias deslocadas',d:'Fila, cadastro e comida quente · honra +, civis +',ok:naFuncao('log','saude','eng'),fx:()=>{
+    const g=P.guerra,c=rnd(30,90);fS('merito',rnd(4,7));g.civis+=c;g.criancas+=Math.round(c*.3);gS('honra',3);gS('moral',2);S('fel',2);
+    return [`Num armazém improvisado, você organizou a fila e distribuiu comida para ${c} pessoas. Uma criança, com o prato na mão, te perguntou o seu nome.`,G];
+  }}
+);
+// mantém os grupos de ações juntos na tela (a ordenação é estável)
+const ORDEM_GRP_GUERRA=['Sobrevivência','No front','Proteger civis','Cuidar de si','Saída'];
+ACOES_GUERRA.sort((x,y)=>ORDEM_GRP_GUERRA.indexOf(x.grp)-ORDEM_GRP_GUERRA.indexOf(y.grp));
+const T2=(...ts)=>()=>ts.includes(P.guerra.teatro);
+EVENTOS_GUERRA.push(
+  // ===== Dilemas gerais =====
+  evG('tregua','🕊️ A trégua de Natal','Para o Natal, os dois lados concordam, de boca, com uma trégua de vinte e quatro horas. Do outro lado da linha, alguém acende uma fogueira e começa a cantar.',[
+    ['Ficar em alerta total e não confiar na trégua',{moral:-2,trauma:2,merito:2,arco:'tregua:alerta'},'A noite passou sem tiros, mas você não pregou o olho. De manhã, estava exaust@ e inteir@.'],
+    ['Cantar junto e aceitar um pouco de paz',{moral:6,trauma:-3,honra:3,arco:'tregua:canto'},'Dois soldados de cada lado atravessaram a linha para trocar um cigarro, uma foto de família e um abraço. Foi o melhor Natal da sua vida, e o pior.'],
+    ['Aproveitar para visitar a vila vizinha com doces e remédios',{civis:[6,14],crian:[3,8],honra:4,moral:4,arco:'tregua:vila'},'As crianças receberam balas e agasalhos. Os adultos serviram café fraco e ofereceram pão como se você fosse da família.']
+  ],()=>!P.guerra.arcos.tregua),
+  evG('tregua2','🎄 Depois do Natal','Uma semana depois da trégua, um dos soldados do outro lado, que você viu cantando, aparece numa lista de baixas da imprensa.',[
+    ['Guardar um minuto de silêncio sozinh@',{trauma:3,honra:2,arco:'tregua:fim'},'O silêncio foi mais longo do que você pretendia. Você nunca vai saber o nome dele.'],
+    ['Dizer a si mesm@ que é a guerra',{trauma:4,moral:-2,arco:'tregua:fim'},'A frase não convenceu nem a você.']
+  ],A_('tregua','canto'),{cont:true}),
+  evG('jornalistaposto','📷 O jornalista no posto','Um repórter de um canal internacional pede para circular pelo posto e filmar a rotina. A tropa está desconfiada, e o comando mandou "cooperar com bom senso".',[
+    ['Permitir a entrada e acompanhar de perto',{merito:5,honra:3,moral:2},'A reportagem mostrou a rotina com respeito e chegou a milhões de pessoas. A sua família assistiu emocionada.'],
+    ['Negar o acesso por segurança',{merito:1,disc:2},'O repórter foi embora, e a imagem do contingente ficou nas mãos de outros.'],
+    ['Falar mais do que devia diante da câmera',{merito:-4,integ:-2,moral:-3},'Uma frase mal medida virou manchete, e o comando pediu explicações.']
+  ]),
+  evG('ordemilegal','📋 Uma ordem que não parece certa','Um oficial superior manda você e a sua equipe tomarem uma casa de civis para usar como posto de observação, sem pagar nem avisar. A ordem vem por rádio, e o oficial insiste: "é guerra".',[
+    ['Recusar com respeito, citando as regras de engajamento',{honra:8,integ:5,moral:-2,merito:-2},'Você pediu a ordem por escrito. O oficial hesitou e mandou procurar outro lugar. A família da casa nunca soube o quanto você arriscou por ela.'],
+    ['Cumprir a ordem e ajudar a família a se mudar',{honra:-3,merito:3,civis:[2,5]},'Você tomou a casa e pagou do próprio bolso uma estadia aos moradores num abrigo seguro.'],
+    ['Cumprir e não olhar para trás',{honra:-10,integ:-5,trauma:4},'A família ficou na rua, e o seu nome ficou na memória de gente que nunca mais verá você.']
+  ]),
+  evG('fogoamigo','🔥 Fogo amigo','No meio do nevoeiro, uma coluna aliada confundiu a sua equipe com uma força inimiga e abriu fogo. Um colega ficou ferido, e todos estão gritando.',[
+    ['Sinalizar com fumaça colorida e proteger o ferido',{merito:7,honra:3,moral:3,comp:'ferido'},'A fumaça verde funcionou. O fogo cessou, o ferido foi evacuado e o comandante da coluna aliada pediu desculpas, com os olhos vermelhos.',.8,{merito:3,tiro:'no fogo amigo',trauma:5},'A fumaça não funcionou a tempo, e você foi atingid@ junto com o colega.'],
+    ['Responder ao fogo para proteger a equipe',{merito:-3,honra:-3,trauma:5,moral:-4},'O tiroteio piorou a confusão, e dois aliados ficaram feridos antes de a ordem de cessar-fogo chegar.'],
+    ['Gritar o código de reconhecimento pelo rádio',{merito:5,integ:1},'Alguém ouviu. O fogo parou em dez segundos, e todo mundo ficou ofegante e em silêncio.']
+  ]),
+  evG('tradutor','🗣️ O tradutor ameaçado','Seu tradutor local, que ajuda a tropa há meses, confessa que recebeu uma ameaça: se o contingente deixar a região, ele e a família serão tratados como colaboradores.',[
+    ['Acionar o comando para incluí-lo em um programa de asilo',{honra:7,moral:2,civis:[3,6],arco:'tradutor:asilo'},'A papelada demorou meses, mas a família foi levada em segurança para o Brasil. Ele mandou uma carta anos depois.'],
+    ['Esconder a família no acampamento por um tempo',{honra:4,moral:1,merito:-2,civis:[3,5]},'O esconderijo funcionou até a sua unidade ser transferida.'],
+    ['Dizer que a tropa não pode se envolver',{honra:-8,trauma:3,moral:-3},'Ele agradeceu com educação e voltou para casa. Você nunca soube o que aconteceu com ele.']
+  ],()=>!P.guerra.arcos.tradutor),
+  evG('tradutor2','✉️ Carta do tradutor','Chega uma carta com letra caprichada. É do tradutor e da família, agradecendo a ajuda. Anexa, uma foto dos três diante de uma casa com varanda.',[
+    ['Guardar a foto e responder',{fel:5,trauma:-3,moral:4,arco:'tradutor:fim'},'Você colou a foto na tampa do seu capacete. Toda vez que a viu, a guerra pesou um pouco menos.']
+  ],A_('tradutor','asilo'),{cont:true}),
+  evG('fome','🍲 Ração curta','Um problema na cadeia de suprimentos deixou a tropa com meia ração por duas semanas. Os soldados estão irritados, e os moradores locais, famintos, observam de longe.',[
+    ['Dividir a sua ração com as crianças da vila',{honra:5,moral:2,sau:-2,civis:[3,8],crian:[3,8]},'As crianças comeram até o último grão de arroz. Naquela noite, você tinha fome, e uma paz estranha no peito.'],
+    ['Manter a ração e pedir reforço ao comando',{merito:3,moral:-2},'O comboio de suprimentos chegou em seis dias, e ninguém passou mal.'],
+    ['Racionar duramente e punir quem desviar comida',{disc:3,merito:2,moral:-4,honra:-2},'A disciplina se manteve, mas o clima entre a tropa ficou pesado.']
+  ]),
+  evG('criancasoldado','👦 Meninos armados','Num posto de controle, aparece um grupo de adolescentes armados de fuzis grandes demais para eles. O mais novo parece ter doze anos e treme de medo.',[
+    ['Desarmar com calma e encaminhar às equipes de proteção',{honra:8,moral:3,civis:[4,8],crian:[4,8],trauma:3,arco:'meninos:salvou'},'Nenhum tiro foi disparado. Os meninos foram levados a um programa de reintegração. Um deles virou foto na parede do seu alojamento.'],
+    ['Pedir reforço e manter distância',{honra:1,merito:2,trauma:2},'O reforço chegou depois. O grupo se dispersou na mata, e você não sabe o que aconteceu com eles.'],
+    ['Abrir fogo de advertência para intimidá-los',{honra:-6,trauma:5,moral:-3,merito:-2},'Os meninos fugiram em pânico. Um deles caiu e se machucou. Você nunca vai se perdoar.']
+  ],()=>!P.guerra.arcos.meninos&&P.guerra.anos>=1),
+  evG('meninos2','🎒 O menino da mochila','Meses depois, um dos meninos do posto de controle aparece sozinho no acampamento, sem fuzil, com uma mochila e um papel dobrado. É uma carta de alguém do programa de reintegração: ele está estudando e pediu para te visitar.',[
+    ['Receber, dar um lanche e escutar',{honra:5,trauma:-5,moral:5,arco:'meninos:fim'},'Ele contou que quer ser mecânico. Antes de ir embora, te entregou um desenho: um caminhão e um boneco de farda ao lado.']
+  ],A_('meninos','salvou'),{cont:true}),
+  evG('saquepovoado','🧱 Saque no povoado','Durante uma evacuação, você flagra dois colegas do contingente saqueando uma loja abandonada: um rádio, um relógio e algumas joias.',[
+    ['Intervir, devolver o que foi levado e denunciar',{honra:6,integ:6,moral:-3,disc:2},'Os colegas ficaram furiosos, e a tropa te olhou torto por semanas. O comando registrou a ocorrência e puniu os dois.'],
+    ['Conversar em particular e mandar devolver tudo',{honra:3,integ:2,moral:-1},'Os colegas devolveram, de cara fechada. Ninguém mais falou no assunto.'],
+    ['Fingir que não viu',{honra:-6,integ:-6,trauma:2},'O silêncio é uma escolha, e esta pesa mais do que você imaginava.']
+  ]),
+  evG('falsarendicao','🏳️ A bandeira branca','Um grupo de soldados inimigos se aproxima do posto com uma bandeira branca, as mãos para cima e a arma no chão. A sua equipe está tensa: já houve casos de falsas rendições.',[
+    ['Aproximar-se com cautela, seguindo o procedimento',{honra:6,merito:5,moral:2},'Eram onze soldados exaustos, com fome e sem munição. Foram desarmados e levados ao comando, sem nenhum incidente.'],
+    ['Disparar um tiro de advertência e esperar',{merito:2,trauma:3},'O tiro assustou o grupo, mas eles continuaram com as mãos erguidas. Foi uma decisão difícil.'],
+    ['Abrir fogo por precaução',{honra:-20,integ:-10,trauma:8,moral:-6,merito:-6},'Eram mesmo soldados rendidos. A cena vai perseguir você pelo resto da vida, e a corregedoria abriu um inquérito.']
+  ]),
+  evG('hospitalbomba','🏥 O hospital bombardeado','Um bombardeio atinge a ala da maternidade de um hospital de campanha ao lado do seu posto. Há poeira, gritos, equipamentos caídos e médicos tentando organizar a evacuação.',[
+    ['Correr para dentro e ajudar na retirada das pacientes',{civis:[10,25],crian:[3,8],honra:7,moral:2,trauma:5,merito:7,sau:-2},'Você carregou uma mulher grávida nas costas até a ambulância. Duas horas depois, ela deu à luz no pronto-socorro, e o bebê ganhou o nome de um santo.',.8,{civis:[4,8],trauma:9,sau:-6,tiro:'no bombardeio ao hospital'},'Houve uma segunda explosão: você foi atingid@ enquanto carregava pacientes. Mesmo assim, algumas vidas foram salvas.'],
+    ['Montar o perímetro e controlar o fluxo de ambulâncias',{merito:5,honra:3,civis:[6,12]},'A sua ordem no caos evitou atropelamentos e salvou tempo precioso. Os médicos disseram que fez a diferença.'],
+    ['Esperar o comando decidir',{honra:-6,moral:-4,trauma:4},'A ordem demorou. Você nunca vai saber quantos poderiam ter sido salvos naquela espera.']
+  ]),
+  evG('tepttropa','🧠 Um colega que parou de falar','Um soldado da sua unidade, que era brincalhão, deixou de conversar, de comer e de dormir. Tem as mãos tremendo e o olhar fixo no horizonte.',[
+    ['Sentar ao lado dele e escutar, sem forçar',{honra:3,moral:3,trauma:-2,merito:3},'Depois de duas noites, ele começou a falar. Você o acompanhou até o psicólogo, e a tropa agradeceu em silêncio.'],
+    ['Encaminhar ao psicólogo da missão e avisar o comando',{merito:3,honra:2,moral:1},'Ele foi afastado do front e voltou para o Brasil para tratamento. Escreveu uma carta de agradecimento.'],
+    ['Mandar ele se recompor: é guerra',{honra:-4,moral:-4,trauma:3},'Ele guardou tudo. Semanas depois, houve uma crise grave, e você se perguntou se poderia ter feito diferente.']
+  ]),
+  evG('promocaofront','🎖️ Promoção por bravura','O comando reconheceu o seu desempenho no front e abriu uma promoção por bravura, uma das raras formas de sair do interstício normal.',[
+    ['Aceitar com humildade e dividir o mérito com a tropa',{merito:8,moral:5,honra:3,fel:5},'A tropa recebeu a notícia com palmas. Seu nome foi lido na formatura do dia seguinte.'],
+    ['Aceitar e pedir para ficar no front',{merito:6,moral:3,trauma:2},'O comando concordou: você seguiu no posto, agora com mais responsabilidade.'],
+    ['Recusar: não foi o único a merecer',{honra:4,moral:4,merito:2},'O gesto foi comentado por semanas, e a tropa passou a te ver com outros olhos.']
+  ],()=>P.farda.merito>=70&&P.guerra.anos>=1),
+  evG('ongmedica','🧑‍⚕️ Médicos sem fronteiras','Uma ONG médica pede escolta para levar uma equipe cirúrgica a uma vila isolada. O caminho passa por uma área disputada, e o comando só autoriza se houver voluntários.',[
+    ['Voluntariar-se para a escolta',{civis:[15,40],crian:[5,12],honra:6,moral:3,merito:6,sau:-2},'Quatro horas de estrada tensa e uma equipe de médicos agradecida. Mais de trinta cirurgias foram feitas naquela semana.',.85,{civis:[5,12],trauma:6,tiro:'na escolta à equipe médica'},'Uma emboscada pegou o comboio, e você foi atingid@ ao proteger os médicos.'],
+    ['Pedir mais efetivo e esperar',{merito:2,honra:-1},'A escolta saiu três dias depois, com o dobro da tropa.'],
+    ['Recusar',{honra:-4,moral:-2},'A equipe médica foi por conta própria. Voltou com um relatório duro sobre a falta de apoio.']
+  ]),
+  evG('sabotagem','🔧 Comboio sabotado','Os caminhões do comboio de abastecimento saem de manhã e, a dez quilômetros, três deles param, com os freios cortados. Alguém no acampamento ajudou o inimigo.',[
+    ['Investigar discretamente quem teve acesso à garagem',{merito:6,integ:2,int:1},'Dois dias de observação, um mecânico local sob suspeita e o vazamento de informação tapado. O comboio seguiu seguro.'],
+    ['Reforçar a segurança sem investigar a fundo',{merito:3},'A vigilância aumentou, mas a pergunta sobre quem foi o traidor continua sem resposta.'],
+    ['Punir todos os mecânicos locais',{honra:-6,integ:-4,moral:-4},'A medida criou revolta, e o apoio da vizinhança sumiu da noite para o dia.']
+  ]),
+  evG('radiointer','📻 Mensagem interceptada','O rádio captou uma transmissão em língua local: um chamado de socorro de uma aldeia, mas o tom parece ensaiado. Pode ser uma emboscada.',[
+    ['Enviar uma equipe leve, com apoio aéreo em espera',{civis:[10,25],honra:5,merito:6,moral:2,arco:'rádio:ajuda'},'Era uma aldeia real, cercada por uma milícia. A sua equipe e o apoio aéreo evitaram uma tragédia.',.7,{trauma:8,tiro:'numa emboscada ao responder a um chamado de socorro'},'Era uma armadilha. A equipe caiu numa emboscada, e você foi atingid@ ao tirar os colegas de lá.'],
+    ['Ignorar o chamado por suspeita',{merito:1,honra:-5,trauma:3},'Dias depois, soube que era real. A aldeia foi saqueada, e o remorso passou a morar com você.'],
+    ['Pedir confirmação ao comando e esperar',{merito:2,disc:2},'O comando mandou investigar por drone. Uma hora depois, a verdade apareceu: era uma armadilha. Você agradeceu à prudência.']
+  ]),
+  evG('rumorcessar','📰 Rumores de cessar-fogo','Corre pelo acampamento a notícia de que está em negociação um cessar-fogo. Metade da tropa comemora, a outra metade não confia.',[
+    ['Manter a calma e aguardar a ordem oficial',{moral:2,disc:2,trauma:-1},'O cessar-fogo foi confirmado por partes. O acampamento se transformou numa pequena festa contida.'],
+    ['Baixar a guarda e relaxar com a tropa',{moral:5,merito:-2},'A alegria durou duas noites. Na terceira, o cessar-fogo foi quebrado, e a tropa foi pega de surpresa.',.5,{moral:-6,trauma:5},'O cessar-fogo foi quebrado numa madrugada, e a surpresa custou caro.'],
+    ['Pedir dispensa para voltar enquanto há paz',{fim:'cessar',fel:4},'Você aproveitou a trégua para voltar para casa com a cabeça erguida.']
+  ],()=>P.guerra.anos>=2),
+  evG('cartamae','✉️ Carta de casa','Chega no malote uma carta de um familiar querido. Tem um desenho de uma criança, um recorte de jornal do bairro e uma notícia que muda alguma coisa.',[
+    ['Ler no seu canto, com calma',{moral:6,trauma:-3,fel:3},'A carta falava de uma formatura, de uma festa de aniversário e da saudade. Você chorou baixinho e dormiu melhor.'],
+    ['Ler em voz alta para a tropa',{moral:8,fel:2,trauma:-2},'A tropa riu e chorou junto. A carta virou, por uma noite, uma lembrança de casa de todo mundo.'],
+    ['Guardar sem ler: a emoção atrapalha',{moral:-2,trauma:2},'A carta ficou no bolso por três dias. Quando enfim você leu, chorou mais do que imaginava.']
+  ],()=>pessoasProximas().length>0),
+  evG('medalhaonu','🎖️ Cerimônia da ONU','O comando da missão organiza uma cerimônia para entregar as medalhas da ONU às equipes que completaram seis meses no front.',[
+    ['Receber a medalha com orgulho, ao lado da tropa',{merito:5,moral:6,fel:5},'A bandeira azul, o hino e o aperto de mão do general. Você mandou uma foto para casa.'],
+    ['Ceder o lugar ao colega mais antigo',{honra:3,moral:4,fel:2},'O gesto foi lembrado pela tropa por muito tempo.'],
+    ['Faltar à cerimônia por cansaço',{moral:-2,merito:-2},'O comando percebeu a ausência.']
+  ],()=>P.guerra.anos>=1),
+  evG('visitagen','🪖 Visita do general ao front','Um general brasileiro chega para visitar o contingente. Há discursos, fotos e uma reunião fechada com os oficiais.',[
+    ['Falar com franqueza sobre as dificuldades da tropa',{merito:5,integ:3,moral:3},'O general ouviu. Semanas depois, chegou um reforço de equipamentos e de pessoal.'],
+    ['Passar uma imagem otimista e confiante',{merito:3,integ:-2},'A visita foi um sucesso, mas os problemas reais ficaram nos bastidores.'],
+    ['Evitar a conversa e ficar na linha de frente',{merito:-1},'O general passou, e a sua voz não foi ouvida.']
+  ],()=>P.farda.posto>=2),
+  // ===== Líbano =====
+  evG('libfoguetes','🚀 Foguetes ao amanhecer','No sul do Líbano, um alarme soa antes do sol nascer. Foguetes cruzam o céu em direção à fronteira, e a sua base precisa se abrigar no bunker.',[
+    ['Organizar o abrigo e contar cada soldado',{merito:5,moral:2,trauma:3},'Em noventa segundos, todos estavam no bunker. Os foguetes caíram a dois quilômetros, e ninguém se feriu.'],
+    ['Ficar do lado de fora para observar a trajetória',{merito:2,trauma:4},'A trajetória foi anotada no relatório, mas a distância foi curta demais para o seu gosto.',.8,{trauma:6,tiro:'por estilhaços de um foguete'},'Um estilhaço de foguete te atingiu enquanto você observava.'],
+    ['Cuidar das famílias da vila mais próxima',{civis:[8,18],crian:[3,6],honra:5,moral:3},'Você levou doze famílias para o abrigo do posto. As crianças dormiram no chão, de mãos dadas.']
+  ],T2('libano')),
+  evG('libpescador','🚤 Barco de refugiados','No mar, a quatro milhas da costa, um barco lotado emite pedidos de socorro. O motor falhou, e há crianças a bordo.',[
+    ['Içar os refugiados com o bote de salvamento',{civis:[20,50],crian:[8,20],honra:7,moral:4,merito:7,sau:-2},'Foi a noite mais longa do seu mês. Você içou, um a um, quarenta e dois passageiros, e uma menina perguntou se aquele era o céu.'],
+    ['Chamar a guarda costeira e vigiar à distância',{merito:3,honra:1},'A guarda costeira chegou em três horas, e todos foram resgatados.'],
+    ['Seguir a rota: não é a sua missão',{honra:-10,trauma:6,moral:-5,integ:-4},'O barco virou antes de a ajuda chegar. A sua omissão foi registrada e se tornou um peso constante.']
+  ],T2('libano')),
+  evG('libOliveiras','🫒 As oliveiras da linha azul','Moradores de uma vila no sul do Líbano querem colher azeitonas num terreno que fica colado à linha de separação. Só a presença da tropa da ONU lhes dá segurança.',[
+    ['Escoltar a colheita durante três dias',{civis:[15,30],honra:5,moral:4,merito:5},'A colheita rendeu azeite para um inverno inteiro. Um velho te presenteou com uma garrafa e a bênção da família.'],
+    ['Autorizar uma escolta parcial',{merito:3,honra:1},'Metade da colheita foi feita, e a outra metade ficou para o ano seguinte.'],
+    ['Recusar: o risco é alto',{honra:-3,merito:-1,moral:-2},'Os moradores agradeceram em voz baixa e foram sozinhos. Por sorte, nada aconteceu.']
+  ],T2('libano')),
+  evG('libnavio','🛳️ Navio suspeito','O radar da fragata mostra um navio mercante com o transponder desligado, rumando para a costa do Líbano. A missão de paz tem a tarefa de impedir o tráfico de armas.',[
+    ['Abordar o navio com a equipe de inspeção',{merito:8,honra:2,moral:3,flag:'mar'},'Armas leves escondidas nos porões. A carga foi apreendida, e o capitão foi entregue às autoridades.',.75,{merito:2,sau:-4,tiro:'na abordagem de um navio suspeito'},'Houve resistência na abordagem, e você acabou ferid@ de leve.'],
+    ['Chamar o comando e aguardar instruções',{merito:3,disc:2},'A inspeção foi feita dois dias depois por uma força maior.'],
+    ['Deixar passar: o navio parece comum',{merito:-3,integ:-2},'Dias depois, soube que levava armas. A omissão pesou.']
+  ],T2('libano')),
+  // ===== Congo =====
+  evG('congomina','⛏️ A mina de coltan','Uma milícia controla uma mina de coltan, mineral usado em celulares, e extorque trabalhadores, entre eles crianças. A sua unidade recebeu ordem de reconhecer o local.',[
+    ['Documentar o local e entregar o relatório à ONU',{merito:7,honra:4,moral:2,int:1},'As fotos e depoimentos que você colheu viraram um relatório que chegou ao Conselho de Segurança.'],
+    ['Entrar em contato com os trabalhadores para ajudar na fuga',{civis:[10,25],crian:[5,12],honra:7,trauma:3,moral:3},'Oito famílias foram levadas à noite para um abrigo seguro. A mina funcionou normalmente no dia seguinte, mas oito famílias estavam longe dela.',.75,{trauma:8,tiro:'na operação de resgate dos trabalhadores da mina'},'A milícia percebeu a fuga e abriu fogo contra o grupo. Você foi atingid@ ao proteger as famílias.'],
+    ['Afastar-se: fora do mandato',{honra:-5,moral:-2},'Você cumpriu a ordem, mas a imagem das crianças na mina te acompanhou por meses.']
+  ],T2('congo')),
+  evG('congocomboio','🚛 O comboio bloqueado','Um comboio de ajuda humanitária está parado na estrada há três dias: um grupo local cobra pedágio, e os caminhoneiros pensam em desistir.',[
+    ['Negociar com o chefe local',{merito:6,honra:3,moral:3,civis:[15,40]},'Depois de longas conversas e uma troca de presentes simbólicos, o chefe liberou o comboio sem violência. A comida chegou a duas vilas.'],
+    ['Escoltar o comboio com tropa pesada',{merito:4,moral:-1},'O comboio passou, mas o clima de hostilidade com a vizinhança aumentou.',.7,{trauma:6,tiro:'na escolta de um comboio bloqueado'},'Houve um confronto na barreira, e você foi atingid@.'],
+    ['Aceitar o pedágio para fechar o acordo',{merito:2,honra:-4,integ:-3},'A comida chegou, mas a prática se espalhou: agora todos os grupos cobram pedágio.']
+  ],T2('congo')),
+  evG('congoaldeia','🏘️ A aldeia que pediu proteção','Os anciãos de uma aldeia isolada, no alto das colinas, pedem uma base temporária da ONU: milicianos têm ameaçado voltar na época da colheita.',[
+    ['Montar uma base avançada por duas semanas',{civis:[25,60],crian:[8,20],honra:7,moral:3,merito:7,sau:-2},'Duas semanas de vigília, cozinha comunitária e noites de histórias contadas ao redor da fogueira. A colheita foi feita sem sustos.'],
+    ['Fazer rondas esporádicas na região',{merito:3,honra:1,civis:[5,10]},'A sua ronda afastou parte dos milicianos, mas não todos.'],
+    ['Negar: sem efetivo suficiente',{honra:-4,moral:-2},'A aldeia ficou sozinha. Semanas depois, você soube que foi atacada.']
+  ],T2('congo')),
+  evG('congovacina','💉 Campanha de vacinação','Equipes da ONU e da OMS vão vacinar crianças de aldeias isoladas contra sarampo e cólera, e precisam de escolta.',[
+    ['Acompanhar as equipes de vacinação durante a campanha',{civis:[30,80],crian:[20,50],honra:5,moral:4,merito:6,flag:'humanitaria'},'Seiscentas crianças vacinadas em uma semana. Você acabou ensinando algumas a lavar as mãos, e elas riram da sua pronúncia.'],
+    ['Cuidar da segurança dos depósitos de vacina',{merito:4,honra:2,civis:[10,20]},'As vacinas ficaram refrigeradas e protegidas, sem perder nenhuma dose.'],
+    ['Priorizar a segurança do contingente',{merito:1,honra:-3},'A campanha foi adiada em quinze dias.']
+  ],T2('congo','sudao','haiti')),
+  // ===== Outros teatros =====
+  evG('haitiescola','🏫 Escola no bairro da gangue','Uma professora quer reabrir a escola num bairro controlado por uma gangue armada. Ela pede que a tropa esteja por perto nas primeiras semanas.',[
+    ['Montar um posto fixo ao lado da escola',{civis:[20,50],crian:[15,35],honra:6,moral:4,merito:6},'A escola reabriu com quarenta alunos. Na primeira manhã, uma menina te entregou uma flor de papel.'],
+    ['Fazer rondas frequentes sem posto fixo',{merito:3,honra:1,crian:[5,10]},'A escola funcionou com medo, mas funcionou.'],
+    ['Aconselhar a professora a esperar',{honra:-3,moral:-2},'A professora respeitou a decisão, mas a escola ficou fechada.']
+  ],T2('haiti')),
+  evG('sudaopoco','💧 O poço disputado','No Sudão, dois grupos de pastores disputam um poço, e a sua equipe precisa evitar um confronto.',[
+    ['Mediar com os anciãos dos dois grupos',{merito:7,honra:5,moral:3,civis:[15,40]},'Depois de um dia inteiro de conversas e chá, os anciãos acordaram horários alternados para o uso do poço.'],
+    ['Posicionar a tropa entre os grupos',{merito:3,moral:-1},'O confronto foi evitado, mas a tensão cresceu.'],
+    ['Abrir um novo poço mais afastado',{merito:6,honra:4,civis:[20,50],crian:[5,12]},'Com a engenharia da tropa, o poço novo secou a disputa antes que ela ganhasse força.']
+  ],T2('sudao')),
+  evG('lestetrincheira','🧊 A trincheira alagada','O degelo encheu a trincheira de água lamacenta até os joelhos. A tropa está com os pés encharcados, e o frio ameaça causar doenças.',[
+    ['Organizar mutirão para drenar e secar',{merito:5,moral:3,sau:-1},'Doze horas depois, a trincheira estava seca. A tropa dormiu com meias limpas pela primeira vez em uma semana.'],
+    ['Alternar turnos de descanso e vigília',{merito:3,moral:1},'Os turnos longos cansaram, mas ninguém adoeceu.'],
+    ['Aceitar o desconforto como parte da guerra',{moral:-3,sau:-4},'Três soldados ficaram doentes, e o comando criticou a falta de cuidado.']
+  ],T2('leste')),
+  evG('orientebunker','🏚️ Abrigo no subsolo','Alertas de míssil soam várias vezes ao dia numa cidade do Oriente Médio, e os civis passam noites inteiras num abrigo subterrâneo lotado e abafado.',[
+    ['Levar cobertores, água e remédios ao abrigo',{civis:[15,40],crian:[8,20],honra:5,moral:3,merito:4},'Você passou uma noite entre estranhos, e ouviu histórias de gente que perdeu casa, trabalho e esperança, mas não a vontade de seguir.'],
+    ['Organizar a ventilação e a distribuição de água',{merito:5,honra:2,civis:[10,20]},'A engenharia da tropa deixou o abrigo respirável.'],
+    ['Visitar só quando houver tempo',{merito:1},'Você apareceu duas vezes no mês. Os moradores entenderam a falta de tempo, mas não a ausência.']
+  ],T2('oriente')),
+  evG('cholera','🦠 Surto de cólera','Um surto de cólera atinge um campo de refugiados perto do posto. A água está contaminada, e o hospital de campanha está lotado.',[
+    ['Montar uma estação de purificação de água',{civis:[30,80],crian:[10,25],honra:5,moral:3,merito:7,flag:'humanitaria'},'Em dois dias, a água estava tratada. O número de casos caiu aos poucos, e o hospital voltou a respirar.'],
+    ['Ajudar no hospital de campanha',{merito:5,honra:4,civis:[10,25],trauma:4},'Dias de plantão, mãos lavadas até ferir e um respeito enorme pela equipe médica.'],
+    ['Isolar o campo e evitar contato',{honra:-5,merito:-2,moral:-3},'Evitou o contágio da tropa, mas a decisão foi muito criticada.']
+  ],T2('sudao','haiti','congo','oriente')),
+  evG('calorareia','🌪️ Tempestade de areia','Uma tempestade de areia cobre o céu e deixa o acampamento às cegas. Os motores entopem, e a comunicação cai.',[
+    ['Acionar o procedimento de abrigo e contar a tropa',{merito:5,disc:2,moral:1},'Quando a tempestade passou, todos estavam no lugar. A areia estava em tudo, até no café.'],
+    ['Sair para checar as posições',{merito:3,sau:-2},'Você voltou com os olhos ardendo, mas todas as posições foram confirmadas.',.8,{sau:-8,trauma:2},'Você se perdeu na tempestade por duas horas e foi resgatad@ por um colega, com desidratação.'],
+    ['Esperar passar dentro da barraca',{merito:1},'Você sobreviveu à tempestade, com o café mais ralo da missão.']
+  ],T2('oriente','sudao')),
+  evG('espelhonoite','🌙 A noite sem sono','Uma sequência de alarmes falsos deixa a tropa em claro por três dias. O cansaço aparece em decisões ruins, brigas e pequenos erros.',[
+    ['Reorganizar a escala para garantir descanso a todos',{moral:5,merito:4,trauma:-1},'Quatro horas de sono por turno fizeram milagre. A tropa voltou a rir das mesmas piadas.'],
+    ['Aguentar mais um pouco',{moral:-3,disc:-2,sau:-2},'Um soldado cochilou na guarita, e o comando abriu uma sindicância.'],
+    ['Pedir que o comando reveja as ordens de alerta',{merito:4,disc:1},'O comando reduziu os alertas falsos pela metade, e a tropa respirou.']
+  ]),
+  evG('feridocivil','👶 O menino da estrada','Na estrada, um menino de seis anos aparece sozinho, com a perna ferida, e diz o nome da mãe sem parar. O comboio precisa seguir, e o tempo é curto.',[
+    ['Parar, atender o menino e procurar a mãe',{civis:[2,4],crian:[2,3],honra:6,moral:3,trauma:-1,merito:3},'Meia hora de busca e a mãe apareceu, correndo, com o rosto coberto de poeira. O abraço dos dois vale por todas as medalhas.'],
+    ['Levar o menino ao posto médico do comboio',{honra:3,moral:2,merito:2,crian:[1,2]},'O médico tratou a perna, e uma ONG se comprometeu a achar a família.'],
+    ['Passar adiante e avisar a ONG',{honra:-4,moral:-3,trauma:2},'Você avisou por rádio, mas a estrada seguia, e o menino ficou para trás. A cena não sai da cabeça.']
+  ]),
+  evG('bandeira','🏳️ A bandeira rasgada','Depois de uma noite de bombardeio, a bandeira do contingente brasileiro amanhece rasgada no mastro. A tropa olha para você.',[
+    ['Remendar a bandeira e hasteá-la em cerimônia',{moral:8,honra:2,fel:3},'A tropa cantou o hino sem uma nota afinada e sem um olho seco. A bandeira remendada virou símbolo da campanha.'],
+    ['Substituir por uma nova em silêncio',{moral:2},'A bandeira nova foi içada de manhã, e ninguém comentou.'],
+    ['Deixar a bandeira rasgada como lembrança',{moral:4,trauma:1,honra:2},'A tropa gostou da ideia: a bandeira rasgada ficou no mastro até o fim da missão.']
+  ]),
+  evG('oficiallibera','🧑‍✈️ O comandante dormindo','Numa noite, você vê o seu comandante na guarita, exausto, dormindo em pé com o fuzil nas costas. É o terceiro turno seguido que ele assume.',[
+    ['Assumir o turno dele sem avisar',{honra:3,moral:3,merito:3,sau:-1},'De manhã, ele agradeceu sem falar nada. Nunca mais te deu uma ordem sem um "por favor".'],
+    ['Acordar com cuidado e sugerir um descanso',{merito:2,moral:2},'Ele protestou, mas foi dormir. A tropa passou a respeitar mais a sua preocupação.'],
+    ['Reportar ao comando superior',{integ:2,merito:1,moral:-1},'O comando mandou um substituto. O seu comandante nunca descobriu quem foi.']
+  ],()=>P.farda.posto>=1&&P.farda.posto<=5)
+);
 
 // ===== ditaduras: cinco moldes de storyline a partir da carreira política ou militar =====
 const MOLDES_DIT={
