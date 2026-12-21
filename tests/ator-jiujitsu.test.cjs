@@ -16,7 +16,7 @@ function jogo({ age = 10, g = 'M', seed = 4242, m = 100000, extra = {} } = {}) {
   });
   const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, querySelectorAll: () => [], createElement: element };
   const setup = script.replace('\nbuildStart();', `
-    globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,year,ageUp,executarAcao,ask,dlg,next,migrate,occ,M,atualizarCaixa,anoAtor,anoJJ,renderAtor,renderJJ,AT_EVENTOS,atMostrarEvento,atEventoAno,AT_CANAIS,AT_ESCOLAS,AT_PREMIOS,atBloqueioTeste,atBloqueioEscola,atBloqueioDRT,jjPode,jjPromover,jjProxima,jjFaixaNome,jjCompetir,jjBloqueioAcad,jjBloqueioComp,jjLesionar,jjOfertaPatro,jjDivisao,jjCatPeso,JJ_FAIXAS,JJ_ACADEMIAS,JJ_EVENTOS,JJ_GOLPES,JJ_MARCAS_PATRO,MARCAS,MARCAS_FUT,gerarPropostas};`);
+    globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,year,ageUp,executarAcao,ask,dlg,next,migrate,occ,M,atualizarCaixa,anoAtor,anoJJ,renderAtor,renderJJ,AT_EVENTOS,atMostrarEvento,atEventoAno,atCriarRedes,ctxCarreira,totalSeg,tituloPost,NICHOS,AT_CANAIS,AT_ESCOLAS,AT_PREMIOS,atBloqueioTeste,atBloqueioEscola,atBloqueioDRT,jjPode,jjPromover,jjProxima,jjFaixaNome,jjCompetir,jjBloqueioAcad,jjBloqueioComp,jjLesionar,jjOfertaPatro,jjDivisao,jjCatPeso,JJ_FAIXAS,JJ_ACADEMIAS,JJ_EVENTOS,JJ_GOLPES,JJ_MARCAS_PATRO,MARCAS,MARCAS_FUT,gerarPropostas};`);
   const ctx = { document, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, scrollTo() {}, window: {}, Math };
   vm.runInNewContext(setup, ctx);
   const api = ctx.api;
@@ -451,4 +451,52 @@ test('0.40 ator: muito mais marcas reais para gravar comerciais, com restrição
   assert.ok(marcas.filter(c => /^(Brahma|Skol|Heineken|Antarctica|Itaipava|Ambev)$/.test(c.n)).every(c => c.min >= 18), 'cerveja só para maiores');
   assert.ok(marcas.some(c => c.min <= 8 && c.max >= 8), 'há comerciais para crianças');
   assert.equal(new Set(marcas.map(c => c.n)).size, marcas.length, 'sem marcas repetidas');
+});
+
+test('0.41 ator: as redes sociais nascem sozinhas com a carreira, no nicho de atuação', () => {
+  const j = jogo({ age: 15, seed: 8, m: 5000 });
+  const p = j.personagem();
+  assert.ok(!p.social.ativo);
+  j.executarAcao('ator:matricula:cultura'); livre(j);
+  assert.equal(p.social.ativo, true);
+  assert.equal(p.social.nicho, 'atuacao');
+  assert.ok(j.totalSeg() > 100, 'seguidores iniciais: ' + j.totalSeg());
+  assert.match(j.diario(), /perfis profissionais/);
+  assert.equal(j.ctxCarreira(), 'ator');
+  const titulos = new Set(); for (let i = 0; i < 40; i++) titulos.add(j.tituloPost());
+  assert.ok([...titulos].some(x => /gravação|camarim|teste de elenco|texto|teatro|roteiro|preparação|pré-estreia|ator|atriz/i.test(x)), [...titulos].join(' | '));
+});
+
+test('0.41 ator: criança só ganha as redes aos 13 anos, e a fama de ator vira seguidores', () => {
+  const j = jogo({ age: 10, seed: 2, m: 5000 });
+  const p = j.personagem();
+  j.executarAcao('ator:matricula:escola'); livre(j);
+  assert.ok(!p.social.ativo, 'aos 10 anos não tem rede');
+  p.age = 13; j.anoAtor(); livre(j);
+  assert.equal(p.social.ativo, true);
+  assert.equal(p.social.nicho, 'atuacao');
+  // quanto mais famos@, mais seguidores a cada ano
+  p.ator.fama = 50; const antes = j.totalSeg();
+  j.anoAtor(); livre(j);
+  assert.ok(j.totalSeg() > antes, 'a fama rende seguidores: ' + antes + ' → ' + j.totalSeg());
+  // seguidores iniciais maiores com agência, trabalhos e fama
+  const rico = jogo({ age: 25, seed: 6, m: 5000 });
+  Object.assign(rico.personagem(), {});
+  rico.personagem().ator = rico.personagem().ator || null;
+  rico.executarAcao('ator:matricula:cultura'); livre(rico);
+  const q = rico.personagem(); q.social.ativo = false; Object.keys(q.social.redes).forEach(k => q.social.redes[k] = 0);
+  Object.assign(q.ator, { fama: 60, prest: 40, trabalhos: 8, agente: 3 });
+  rico.atCriarRedes();
+  assert.ok(rico.totalSeg() > 15000, 'perfil de gente famosa: ' + rico.totalSeg());
+});
+
+test('0.41 ator: quem já tem outro perfil não perde o nicho, e os posts passam a falar do trabalho de ator', () => {
+  const j = jogo({ age: 20, seed: 14, m: 5000 });
+  const p = j.personagem();
+  p.social.ativo = true; p.social.nicho = 'humor'; Object.keys(p.social.redes).forEach(k => p.social.redes[k] = 500);
+  j.executarAcao('ator:matricula:cultura'); livre(j);
+  assert.equal(p.social.nicho, 'humor');
+  assert.equal(j.ctxCarreira(), 'ator');
+  p.ator.aposentado = true;
+  assert.notEqual(j.ctxCarreira(), 'ator');
 });

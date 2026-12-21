@@ -4,6 +4,11 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.41 — Redes sociais do ator
+
+- Quem entra na carreira de ator ganha **perfis profissionais nas redes sozinho** (a partir dos 13 anos), no novo nicho **Atuação e bastidores**. Os seguidores iniciais dependem da fama, do prestígio, dos trabalhos feitos e de ter agência. Quem já tinha outro perfil mantém o nicho dele.
+- Os posts passam a falar do trabalho de ator (bastidores de gravação, camarim, testes de elenco, estreias) e a fama de ator rende seguidores a cada ano, além dos que vêm de cada novela, série, filme ou evento.
+
 ## Versão 0.40 — Mais vida na carreira de ator
 
 - **69 eventos novos** na carreira de atuação, sorteados todo ano (às vezes dois) conforme a idade, a fama, o foco e o que você está fazendo. Vão de peça de fim de ano, pavor de palco e olheiro no shopping até briga de elenco, acidente de gravação, convite para a CCXP, Festival de Gramado, Mostra de Cinema de São Paulo, assembleia do sindicato (SATED), edital de cultura, reality show, fã-clube, boato nas redes e muito mais. Cada um tem escolhas com consequências (e algumas com risco). Um evento só se repete depois que você viu todos os que cabem na sua fase.
