@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.41.2</title>
+<title>Vida Brasileira — 0.41.3</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.41.2</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.41.3</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -3927,6 +3927,7 @@ function infoContracepcao(n){
   return n.contracepcao?`${nome} toma ${CONTRACEPCAO[n.contracepcao].split(' (')[0].toLowerCase()}. Mesmo assim, a pílula não protege de ISTs.`:`${nome} disse que não toma anticoncepcional. Sem camisinha, existe risco de gravidez.`;
 }
 function momentoIntimo(n,titulo,depois,lugarFixo){
+  if(P.age<18||n.a<18){log(`${nomeCurto(n.n)} ainda não tem 18 anos. Vocês ficam só no carinho e na conversa.`);return}
   const escolherProtecao=lugar=>ask(titulo+' · '+lugar.n.toLowerCase(),'Camisinha ou não? '+infoContracepcao(n),opcoesProtecao(n,depois,lugar));
   if(lugarFixo)return escolherProtecao(lugarFixo);
   ask(titulo,pick(CONVITES).replace('{n}',n.n.split(' ')[0])+' Onde vai ser?',[
@@ -14442,7 +14443,7 @@ function escolherContato(tipo){
     P.oportunidades[chave]=Array.from({length:3},()=>{
       const g=tipo==='amor'?generoInteresse():pick(['M','F']);
       let min=Math.max(5,P.age-3),max=Math.min(110,P.age+5);
-      if(tipo==='amor'){min=P.age<18?15:Math.max(18,P.age-8);max=P.age<18?17:Math.min(110,P.age+8)}
+      if(tipo==='amor'){min=P.age<18?15:(P.age===18?17:Math.max(18,P.age-8));max=P.age<18?(P.age===17?18:17):Math.min(110,P.age+8)}
       else if(P.age<18)max=Math.min(17,max);else min=Math.max(18,min);
       const cor=pick(COR),p=prepararNPC({...person(g,rnd(min,max),rnd(0,3),cor),rel:rnd(35,60)},'Conhecido(a)');
       p.origem=origem;p.confianca=40;p.romance=tipo==='amor'?rnd(18,35):0;p.potencialRomance=tipo==='amor';
@@ -14469,7 +14470,8 @@ function escolherContato(tipo){
 }
 function novaAmizade(){return escolherContato('amizade')}
 function encontroRomantico(){return escolherContato('amor')}
-function idadeRomantica(n){return P.age>=15&&n.a>=15&&((P.age<18&&n.a<18)||(P.age>=18&&n.a>=18))}
+// 0.41.3: namoro e flerte só entre a mesma faixa (15–17 ou 18+), com uma exceção para quem tem 17 e 18 anos. Cenas íntimas continuam exigindo 18+ dos dois.
+function idadeRomantica(n){const a=P.age,b=n.a;if(a<15||b<15)return false;return (a<18&&b<18)||(a>=18&&b>=18)||(Math.min(a,b)===17&&Math.max(a,b)===18)}
 function podeNamorar(n){return idadeRomantica(n)&&n.status==='Solteiro(a)'&&n.vivo&&n.disponivel&&n.rel>=55&&n.confianca>=45&&n.romance>=35&&!P.par&&!n.conflito}
 function comecarNamoro(n){
   if(!podeNamorar(n))return '';

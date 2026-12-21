@@ -32,7 +32,7 @@ function jogo(saved) {
       executarAcao,executarRelacao,atualizarCaixa,assumirCargo,sairEmprego,remuneracaoCent,
       adquirirBem,venderBem,patrimonio,atualizarBens,criarDivida,M,ganho,ofertaPromocao,
       oferecerPromocao,vagasCatalogo,requisitoVaga,entrevistar,prepararNPC,matricular,ageUp,PAT,previsao,
-      born,configurar:c=>Object.assign(C,c),openSheet,closeSheet,RELS,renderRelacoes,anoSocial,idadeRomantica,escolherContato,listaRelacoes,eventoSocialAnual,EVENTOS_NORDESTE,elegivelNordeste,escolherNordeste,enfileirarNordeste,processarEleicao,modificadorFesta,pesoEventoNordeste,multiplicarEfeitoNordeste,aplicarDesfechoNordeste,alvoNordeste,
+      born,configurar:c=>Object.assign(C,c),openSheet,closeSheet,RELS,renderRelacoes,anoSocial,idadeRomantica,momentoIntimo,escolherContato,listaRelacoes,eventoSocialAnual,EVENTOS_NORDESTE,elegivelNordeste,escolherNordeste,enfileirarNordeste,processarEleicao,modificadorFesta,pesoEventoNordeste,multiplicarEfeitoNordeste,aplicarDesfechoNordeste,alvoNordeste,
       CENAS_VIDA,RELATOS_VIDA,pickEvents,disponivelVida,render,renderDiary,
       MOV_COMBATE,statsMov,ACTS,iniciarCombate,estaPreso,recolherPrisao,anoPrisao};
   }`);
@@ -129,12 +129,26 @@ test('perfil individual e contato selecionado sem custo ao cancelar',()=>{
   if(idx>=0){j.responder(idx);assert.equal(p.conhecidos.length,1);assert.equal(p.par,null);assert.equal(p.tempo.gastoAno,1)}
   else j.responder(3);
 });
-test('não há novo romance entre faixas adulta e adolescente',()=>{
+test('não há novo romance entre faixas adulta e adolescente, salvo 17 com 18 anos',()=>{
   const j=jogo(),p=j.personagem();p.age=16;
   assert.equal(j.idadeRomantica(pessoa(j,{a:18})),false);
   assert.equal(j.idadeRomantica(pessoa(j,{a:15})),true);
   j.executarAcao('amor');assert.ok(p.oportunidades.amor.every(n=>n.a>=15&&n.a<=17));j.responder(3);
-  p.age=18;assert.equal(j.idadeRomantica(pessoa(j,{a:17})),false);
+  p.age=18;assert.equal(j.idadeRomantica(pessoa(j,{a:17})),true,'18 com 17 pode');
+  assert.equal(j.idadeRomantica(pessoa(j,{a:16})),false);
+  p.age=17;assert.equal(j.idadeRomantica(pessoa(j,{a:18})),true,'17 com 18 pode');
+  assert.equal(j.idadeRomantica(pessoa(j,{a:19})),false);
+  p.age=19;assert.equal(j.idadeRomantica(pessoa(j,{a:17})),false);
+});
+test('17 com 18 anos podem namorar, mas a cena íntima fica travada até os dois terem 18',()=>{
+  const j=jogo(),p=j.personagem();
+  p.age=19;
+  const n=pessoa(j,{a:17});
+  j.Q.length=0;j.momentoIntimo(n,'Noite a dois');
+  assert.equal(j.Q.length,0,'não abre a escolha de proteção com menor de 18');
+  p.age=17;
+  j.momentoIntimo(pessoa(j,{a:18}),'Noite a dois');
+  assert.equal(j.Q.length,0,'quem tem 17 não tem cena íntima');
 });
 test('namoro, noivado, celebração e divórcio preservam o mesmo NPC',()=>{
   const j=jogo(),p=j.personagem(),n=pessoa(j);p.conhecidos.push(n);j.M(10000);

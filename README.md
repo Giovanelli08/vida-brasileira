@@ -4,6 +4,11 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.41.3 — Flerte entre 17 e 18 anos
+
+- Quem tem 17 anos agora pode flertar e namorar com quem tem 18, e vice-versa. Fora essa exceção, o romance continua dentro da mesma faixa (15–17 ou 18+).
+- As cenas íntimas seguem exigindo 18 anos ou mais dos dois lados: com alguém de 17, o casal fica só no carinho e na conversa.
+
 ## Versão 0.41.2 — Mais textos nos encontros
 
 - 24 textos novos nas noites a dois (12 para o par fixo e 12 para encontros casuais), no mesmo tom sensual e sugestivo dos antigos, sem cenas explícitas.
