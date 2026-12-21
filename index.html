@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.41</title>
+<title>Vida Brasileira — 0.41.1</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,7 +640,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.41</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.41.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -1455,6 +1455,7 @@ function anoSocial(anterior){
       marcoVida(`Você ganhou ${g==='F'?'uma neta':'um neto'}!`,`${f.n} teve ${n.n}. A família cresceu e você virou ${g==='F'?'avó/avô de uma menina':'avó/avô de um menino'}.`,[['Visitar o bebê e levar presente',()=>{S('fel',3);return ['O colo de avó ou avô é o melhor do mundo.',G]}],['Mandar os parabéns por mensagem',()=>'Os parabéns chegaram, e a visita fica para depois.']]);
     }
   }
+  if(P.planoFamilia&&P.planoFamilia.tipo==='Nascimento'&&P.g==='F'&&!euGestante())P.planoFamilia=null;
   if(P.planoFamilia&&P.planoFamilia.ano<=year()){
     const plano=P.planoFamilia;P.planoFamilia=null;
     const g=pick(['M','F']),f=npcFamilia(g,plano.tipo==='Adoção'?rnd(0,5):0,g==='F'?'Filha':'Filho',pick(NM[g])+' '+P.nome.split(' ').pop());
@@ -3838,10 +3839,13 @@ function sortearIstNpc(n,risco){
   const tot=Object.values(ISTS).reduce((t,x)=>t+x.peso,0);let r=random()*tot;
   for(const [k,x] of Object.entries(ISTS)){r-=x.peso;if(r<=0){n.ist=k;return}}
 }
-function mulherDoEncontro(n){return P.g==='F'?{eu:true,idade:P.age}:n.g==='F'?{eu:false,idade:n.a}:null}
+// 0.41.1: só quem nasceu com corpo gestante engravida. Mulher trans (sexo biológico M) nunca engravida.
+function sexoBiologico(){const t=P.trans;if(t?.sexoBio)return t.sexoBio;return t?.assumida?(P.g==='F'?'M':'F'):P.g}
+function euGestante(){return P.g==='F'&&sexoBiologico()==='F'}
+function mulherDoEncontro(n){return euGestante()?{eu:true,idade:P.age}:n.g==='F'&&P.g!=='F'?{eu:false,idade:n.a}:null}
+function podeTerFilhoBio(n){if(n.g===P.g)return false;const m=mulherDoEncontro(n);return !!m&&m.idade<=45}
 function fertil(n){
   if(n.g===P.g)return 0;
-  if(P.trans?.assumida&&P.g==='F'&&P.trans.sexoBio==='M')return 0;
   const m=mulherDoEncontro(n);if(!m||m.idade>45)return 0;
   if(P.intimo.contracepcao==='vasectomia'&&P.g==='M')return 0;
   const metodo=m.eu?P.intimo.contracepcao:(n.contracepcao??=chance(.45)?'pilula':null);
@@ -3890,6 +3894,7 @@ const LUGARES_INTIMOS=[
 function infoContracepcao(n){
   if(n.g===P.g)return 'Entre vocês não existe risco de gravidez, mas as ISTs continuam valendo.';
   const m=mulherDoEncontro(n);
+  if(!m)return 'Pelo corpo de vocês, não existe risco de gravidez. As ISTs continuam valendo.';
   if(P.intimo.contracepcao==='vasectomia')return 'Você fez vasectomia: sem risco de gravidez. As ISTs continuam valendo.';
   if(m.idade>45)return 'Sem risco relevante de gravidez pela idade. As ISTs continuam valendo.';
   if(m.eu)return P.intimo.contracepcao?`Você usa ${CONTRACEPCAO[P.intimo.contracepcao].toLowerCase()}.`:'Você não usa nenhum método anticoncepcional. Sem camisinha, existe risco de gravidez.';
@@ -4291,7 +4296,8 @@ function menuAcompanhante(g){
 
 // Gravidez
 function gravidez(n){
-  const I=P.intimo,eu=P.g==='F',par=n===P.par,nome=n.n;
+  if(P.g==='F'&&!euGestante())return;
+  const I=P.intimo,eu=euGestante(),par=n===P.par,nome=n.n;
   const registrar=(extra={})=>I.gestacoes.push({ano:year()+1,parId:n.id,parNome:nome,...extra});
   if(par)return ask(eu?'Teste positivo!':`${nome} está grávida!`,'Vocês vão ter um bebê. A chegada está prevista para o próximo ano.',[
     ['Comemorar e se preparar',()=>{registrar({mora:true});efeitoRel(n,'Gravidez',6,6,8,6);return ['Começou a contagem regressiva para o bebê.',G]}],
@@ -4712,7 +4718,8 @@ function executarIntimo(k){
   if(k==='int:vacina'){act(k,()=>{if(P.age>19)M(-900,'Vacina de HPV');I.vacinaHPV=true;return ['Vacina de HPV tomada. Protege contra os tipos que mais causam câncer.',G]});return true}
   if(k==='int:prep'){I.prep=!I.prep;log(I.prep?'Você começou a PrEP pelo SUS: um comprimido por dia e consulta a cada três meses.':'Você parou a PrEP.',I.prep?G:'');render();save();return true}
   if(k==='int:contracepcao'){
-    const ops=P.g==='F'?['pilula','diu','laqueadura']:['vasectomia'];
+    const ops=euGestante()?['pilula','diu','laqueadura']:P.g==='M'&&sexoBiologico()==='M'?['vasectomia']:[];
+    if(!ops.length){log('Pelo seu corpo, não existe risco de gravidez: você não precisa de método contraceptivo. A camisinha continua protegendo das ISTs.');render();save();return true}
     ask('Método contraceptivo','A camisinha é o único método que também protege contra ISTs. Os outros evitam só a gravidez.',[
       ...ops.map(m=>[CONTRACEPCAO[m]+((m==='laqueadura'||m==='vasectomia')?' · definitivo, a partir de 21 anos':''),()=>{I.contracepcao=m;return `Método escolhido: ${CONTRACEPCAO[m].toLowerCase()}.`},()=>I.contracepcao===m||((m==='laqueadura'||m==='vasectomia')&&P.age<21)||((I.contracepcao==='laqueadura'||I.contracepcao==='vasectomia'))]),
       ['Nenhum',()=>{I.contracepcao=null;return 'Sem método contraceptivo.'},()=>!I.contracepcao||I.contracepcao==='laqueadura'||I.contracepcao==='vasectomia'],
@@ -14519,7 +14526,7 @@ function casamentoRel(n){
   ]);
 }
 function familiaPlanejada(n,tipo){
-  const bloqueio=()=>P.age<18||!n.vivo||P.par!==n||n.a<18||!!P.planoFamilia||n.rel<55||n.confianca<50||(tipo==='Nascimento'&&(n.g===P.g||(P.g==='F'?P.age:n.a)>45));
+  const bloqueio=()=>P.age<18||!n.vivo||P.par!==n||n.a<18||!!P.planoFamilia||n.rel<55||n.confianca<50||(tipo==='Nascimento'&&!podeTerFilhoBio(n));
   return confirmarRel(n,'filho','Aumentar a família',tipo==='Nascimento'?'Vocês querem conversar sobre ter uma criança?':'Iniciar uma adoção na simulação? A chegada não é imediata.',[
     [tipo==='Nascimento'?'Tentar ter uma criança':'Iniciar processo',()=>{
       if(!chance(.72)){efeitoRel(n,'Plano de família adiado',0,0,-2);return 'Vocês resolveram esperar mais um pouco.'}
@@ -14577,7 +14584,7 @@ function acoesPessoa(n,grupo){
     if(P.age>=18&&n.a>=18&&!n.cas&&!n.noivo)b.push(['Pedir em casamento',()=>noivar(n),'noivado',true]);
     if(n.noivo&&!n.cas)b.push(['Organizar casamento',()=>casamentoRel(n),'casamento',true]);
     if(P.age>=18&&n.a>=18){
-      if(n.g!==P.g&&(P.g==='F'?P.age:n.a)<=45)b.push(['Tentar ter um filho',()=>familiaPlanejada(n,'Nascimento'),'filho',true]);
+      if(podeTerFilhoBio(n))b.push(['Tentar ter um filho',()=>familiaPlanejada(n,'Nascimento'),'filho',true]);
       b.push(['Planejar adoção',()=>familiaPlanejada(n,'Adoção'),'filho',true]);
     }
     b.push([n.cas?'Pedir divórcio':'Terminar relacionamento',()=>confirmarRel(n,'terminar','Encerrar relacionamento','Esta decisão muda a relação de vocês. Se casados, haverá divisão simulada de caixa.',[
@@ -15644,7 +15651,7 @@ const ele=f=>f.g==='F'?'ela':'ele',oa=f=>f.g==='F'?'a':'o';
 function rolarAtipia(f){
   if(f.atip!==undefined)return;
   if(f.a>6){f.atip=null;return}
-  const idadeMae=P.g==='F'?P.age:(P.par?.g==='F'?P.par.a:30);
+  const idadeMae=euGestante()?P.age:(P.par?.g==='F'?P.par.a:30);
   const down=.003*(idadeMae>=35?4:1),tea=.025,x=r21();
   if(x<down)f.atip={t:'down',nv:rnd21(1,2),dx:null,dxIdade:0,prog:40,terap:{},cardio:ch21(.4)};
   else if(x<down+tea)f.atip={t:'autismo',nv:pick21([1,1,2,2,3]),dx:null,dxIdade:rnd21(2,4),prog:40,terap:{}};
@@ -15922,7 +15929,7 @@ function migrate(p){
   if(!p.escola){p.escola=novaEscola();if(p.sch){p.escola.nivel=p.age>=15?'medio':'fund';p.escola.serie=p.age>=15?Math.max(1,p.age-14):Math.max(1,p.age-5)}else if(p.age>=4&&p.age<6)p.escola.nivel='pre'}
   if(p.fac&&p.fac.sem===undefined)Object.assign(p.fac,{sem:p.fac.y*2,periodo:p.fac.y*2,cr:Math.max(5,Math.min(9,(p.fac.resultado||60)/10)),notas:[],atrasos:0,estagio:false,ic:false});
   p.doencas??=[];p.historicoDoencas??=[];p.armas??={legal:0,ilegal:0,treino:0};p.carreiras??={};if(p.job&&!p.job.pol&&!p.job.farda)lembrarCarreira(p.job,p);
-  p.social??=novoSocial();for(const [k,v] of Object.entries({equipe:{},produtos:[],metas:[],hist:[],colabs:0,freq:{ano:0,n:0}}))p.social[k]??=v;p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();if(p.pol.partido&&PARTIDOS_ANTIGOS[p.pol.partido])p.pol.partido=PARTIDOS_ANTIGOS[p.pol.partido];p.crime??=novoCrime();p.farda??=novaFarda();p.fut??=novoFut();p.guerra??=novaGuerra();p.ditadura??=novaDitadura();p.terror??=novoTerror();p.trauma??=0;p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;p.sexual??=novaSexualidade();if(p.prisao)p.prisao.nivel??=0;p.trans??=novaIdentidade();
+  p.social??=novoSocial();for(const [k,v] of Object.entries({equipe:{},produtos:[],metas:[],hist:[],colabs:0,freq:{ano:0,n:0}}))p.social[k]??=v;p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();if(p.pol.partido&&PARTIDOS_ANTIGOS[p.pol.partido])p.pol.partido=PARTIDOS_ANTIGOS[p.pol.partido];p.crime??=novoCrime();p.farda??=novaFarda();p.fut??=novoFut();p.guerra??=novaGuerra();p.ditadura??=novaDitadura();p.terror??=novoTerror();p.trauma??=0;p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;p.sexual??=novaSexualidade();if(p.prisao)p.prisao.nivel??=0;p.trans??=novaIdentidade();if(p.trans.assumida&&!p.trans.sexoBio)p.trans.sexoBio=p.g==='F'?'M':'F';if(p.trans.assumida&&p.g==='F'&&p.trans.sexoBio==='M'){p.intimo.gestacoes=[];if(p.planoFamilia?.tipo==='Nascimento')p.planoFamilia=null;p.intimo.contracepcao=null}
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};p.cativeiro??=null;p.sequestros??=[];p.sequestrador??=novoSequestrador();p.traumaCativeiro??=0;
   p.baph??=null;p.sociedade??=null;if(p.baph){p.baph.feitos??=[];p.baph.ali??={pol:0,imp:0}}if(p.sociedade)p.sociedade.feitos??=[];
   p.familia??=[];p.netos??=[];p.colegas??=[];p.conhecidos??=[];p.afastados??=[];p.oportunidades??={};p.planoFamilia??=null;
