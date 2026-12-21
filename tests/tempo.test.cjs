@@ -133,7 +133,10 @@ test('não há novo romance entre faixas adulta e adolescente, salvo 17 com 18 a
   const j=jogo(),p=j.personagem();p.age=16;
   assert.equal(j.idadeRomantica(pessoa(j,{a:18})),false);
   assert.equal(j.idadeRomantica(pessoa(j,{a:15})),true);
-  j.executarAcao('amor');assert.ok(p.oportunidades.amor.every(n=>n.a>=15&&n.a<=17));j.responder(3);
+  assert.equal(j.idadeRomantica(pessoa(j,{a:14})),true,'14 anos já pode, como a lei');
+  assert.equal(j.idadeRomantica(pessoa(j,{a:13})),false);
+  p.age=14;assert.equal(j.idadeRomantica(pessoa(j,{a:15})),true);for(const idade of [16,17])assert.equal(j.idadeRomantica(pessoa(j,{a:idade})),true);for(const idade of [18,19,25,40])assert.equal(j.idadeRomantica(pessoa(j,{a:idade})),false,'14 anos nunca com maior de 18');assert.equal(j.idadeRomantica(pessoa(j,{a:13})),false);p.age=13;assert.equal(j.idadeRomantica(pessoa(j,{a:14})),false);p.age=16;
+  j.executarAcao('amor');assert.ok(p.oportunidades.amor.every(n=>n.a>=14&&n.a<=17));j.responder(3);
   p.age=18;assert.equal(j.idadeRomantica(pessoa(j,{a:17})),true,'18 com 17 pode');
   assert.equal(j.idadeRomantica(pessoa(j,{a:16})),false);
   p.age=17;assert.equal(j.idadeRomantica(pessoa(j,{a:18})),true,'17 com 18 pode');
