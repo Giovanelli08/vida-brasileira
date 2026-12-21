@@ -16,7 +16,7 @@ function jogo({ age = 10, g = 'M', seed = 4242, m = 100000, extra = {} } = {}) {
   });
   const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, querySelectorAll: () => [], createElement: element };
   const setup = script.replace('\nbuildStart();', `
-    globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,year,ageUp,executarAcao,ask,dlg,next,migrate,occ,M,atualizarCaixa,anoAtor,anoJJ,renderAtor,renderJJ,AT_CANAIS,AT_ESCOLAS,AT_PREMIOS,atBloqueioTeste,atBloqueioEscola,atBloqueioDRT,jjPode,jjPromover,jjProxima,jjFaixaNome,jjCompetir,jjBloqueioAcad,jjBloqueioComp,jjLesionar,jjOfertaPatro,jjDivisao,jjCatPeso,JJ_FAIXAS,JJ_ACADEMIAS,JJ_EVENTOS,JJ_GOLPES,JJ_MARCAS_PATRO,MARCAS,MARCAS_FUT,gerarPropostas};`);
+    globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,year,ageUp,executarAcao,ask,dlg,next,migrate,occ,M,atualizarCaixa,anoAtor,anoJJ,renderAtor,renderJJ,AT_EVENTOS,atMostrarEvento,atEventoAno,AT_CANAIS,AT_ESCOLAS,AT_PREMIOS,atBloqueioTeste,atBloqueioEscola,atBloqueioDRT,jjPode,jjPromover,jjProxima,jjFaixaNome,jjCompetir,jjBloqueioAcad,jjBloqueioComp,jjLesionar,jjOfertaPatro,jjDivisao,jjCatPeso,JJ_FAIXAS,JJ_ACADEMIAS,JJ_EVENTOS,JJ_GOLPES,JJ_MARCAS_PATRO,MARCAS,MARCAS_FUT,gerarPropostas};`);
   const ctx = { document, localStorage: { getItem: () => null, setItem() {} }, addEventListener() {}, scrollTo() {}, window: {}, Math };
   vm.runInNewContext(setup, ctx);
   const api = ctx.api;
@@ -402,4 +402,53 @@ test('0.39 patrocínio das redes usa marcas reais e menores não recebem propost
   for (const real of ['Coca-Cola', 'Nubank', 'Havaianas', 'Magazine Luiza', 'iFood', 'Natura', 'Smart Fit', 'Samsung']) assert.ok(nomes.includes(real), real);
   assert.ok(j.MARCAS_FUT.some(m => m.n === 'Nike'));
   assert.ok(!/Banco Roxão|Guaraná Cachoeira|Chinelo Pé na Areia/.test(nomes));
+});
+
+test('0.40 ator: há mais de 50 eventos e todas as opções de todos eles funcionam', () => {
+  const j = jogo({ age: 30, seed: 4, m: 2000000 });
+  const p = j.personagem();
+  j.executarAcao('ator:matricula:cultura'); livre(j);
+  Object.assign(p.ator, { tec: 60, talento: 80, car: 70, drt: true, fama: 40, prest: 30, agente: 2, rede: 30 });
+  assert.ok(j.AT_EVENTOS.length >= 50, 'eventos: ' + j.AT_EVENTOS.length);
+  assert.equal(new Set(j.AT_EVENTOS.map(e => e.i)).size, j.AT_EVENTOS.length, 'ids únicos');
+  for (const e of j.AT_EVENTOS) {
+    assert.ok(e.t && e.x && e.o.length >= 1, e.i);
+    for (let k = 0; k < e.o.length; k++) {
+      p.m = Math.max(p.m, 2000000);
+      assert.doesNotThrow(() => { j.atMostrarEvento(e); const bt = j.mc()[k]; assert.ok(bt, 'botão ' + k); if (!bt.disabled) bt.onclick(); livre(j); }, e.i + ' opção ' + k);
+      for (const f of ['fama', 'prest', 'tec', 'car', 'rede', 'rep']) assert.ok(p.ator[f] >= 0 && p.ator[f] <= 100, e.i + ' ' + f);
+    }
+  }
+});
+
+test('0.40 ator: os eventos mudam de ano para ano e só se repetem depois de esgotar os possíveis', () => {
+  const j = jogo({ age: 32, seed: 12, m: 2000000 });
+  const p = j.personagem();
+  j.executarAcao('ator:matricula:cultura'); livre(j);
+  Object.assign(p.ator, { tec: 60, talento: 80, car: 70, drt: true, fama: 40, prest: 30, agente: 2, rede: 30 });
+  const vistos = [];
+  for (let i = 0; i < 24; i++) {
+    p.ator.usos = {}; p.ator.evv = p.ator.evv || [];
+    const antes = p.ator.evv.length;
+    j.atEventoAno(); livre(j);
+    vistos.push(...p.ator.evv.slice(antes));
+    p.m = Math.max(p.m, 2000000);
+  }
+  assert.ok(new Set(vistos).size >= 24, 'sem repetir nos primeiros anos: ' + new Set(vistos).size + '/' + vistos.length);
+  // criança só vê eventos de criança
+  const k = jogo({ age: 9, seed: 3 }); k.executarAcao('ator:matricula:escola'); livre(k);
+  for (let i = 0; i < 6; i++) { k.atEventoAno(); livre(k); }
+  const ids = new Set(k.personagem().ator.evv);
+  for (const id of ids) assert.ok(j.AT_EVENTOS.find(e => e.i === id).min <= 9, id);
+});
+
+test('0.40 ator: muito mais marcas reais para gravar comerciais, com restrição de idade para bebidas alcoólicas', () => {
+  const j = jogo({ age: 30 });
+  const marcas = j.AT_CANAIS.filter(c => c.tipo === 'comercial');
+  assert.ok(marcas.length >= 120, 'marcas: ' + marcas.length);
+  const nomes = marcas.map(c => c.n).join('|');
+  for (const m of ['Bradesco', 'Brahma', 'Lojas Renner', 'Pepsi', "McDonald's", 'Volkswagen', 'Samsung', 'Dove', 'Kibon', 'Lego', 'LATAM Airlines', 'Turma da Mônica']) assert.ok(nomes.includes(m), m);
+  assert.ok(marcas.filter(c => /^(Brahma|Skol|Heineken|Antarctica|Itaipava|Ambev)$/.test(c.n)).every(c => c.min >= 18), 'cerveja só para maiores');
+  assert.ok(marcas.some(c => c.min <= 8 && c.max >= 8), 'há comerciais para crianças');
+  assert.equal(new Set(marcas.map(c => c.n)).size, marcas.length, 'sem marcas repetidas');
 });
