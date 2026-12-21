@@ -4,6 +4,11 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.41.5 — Campo Minado corrigido
+
+- Os botões **Abrir**, **Marcar** e **Detector** dividiam a grade de 7 colunas com o tabuleiro e empurravam as casas: a primeira linha tinha só 3 casas, e todas as outras ficavam deslocadas, então os números não batiam com os vizinhos na tela. Agora os controles ficam numa barra própria, e o tabuleiro tem 7 linhas de 7 casas.
+- As casas abertas e vazias ganharam um contorno fino, para não parecerem buracos no fundo.
+
 ## Versão 0.41.4 — Romance a partir dos 14 anos
 
 - O flerte e o namoro (sem nada sexual) começam aos **14 anos**, a idade de consentimento do Brasil, dentro da faixa de 14 a 17 anos. As cenas íntimas continuam exigindo 18 anos ou mais dos dois lados.
