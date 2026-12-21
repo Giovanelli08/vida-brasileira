@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.41.4 — Romance a partir dos 14 anos
+
+- O flerte e o namoro (sem nada sexual) começam aos **14 anos**, a idade de consentimento do Brasil, dentro da faixa de 14 a 17 anos. As cenas íntimas continuam exigindo 18 anos ou mais dos dois lados.
+
 ## Versão 0.41.3 — Flerte entre 17 e 18 anos
 
 - Quem tem 17 anos agora pode flertar e namorar com quem tem 18, e vice-versa. Fora essa exceção, o romance continua dentro da mesma faixa (15–17 ou 18+).
