@@ -4,6 +4,12 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.45.3 — Ainda menos lesões
+
+- As chances de lesão no treino, no sparring, nos campeonatos e nas lutas caíram pela metade de novo.
+- Lesões de dois anos (joelho, ombro) ficaram mais raras.
+- Depois de se recuperar, você ganha **um ano de folga** sem novas lesões nas artes marciais e no MMA.
+
 ## Versão 0.45.2 — Lesão que nunca curava e proteção entre mulheres
 
 - **Corrigido:** a lesão das artes marciais só diminuía a cada ano para quem tinha carreira de MMA ativa. Quem treinava só uma arte (como o Kickboxing) ficava lesionado para sempre. Agora ela cura com os anos para todo mundo, e o diário avisa quando você está liberado para treinar. Quem já estava com uma lesão presa se cura na próxima virada de ano.

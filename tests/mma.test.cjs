@@ -476,3 +476,14 @@ test('0.45.2 a lesão cura com os anos mesmo treinando só uma arte, sem carreir
   j.anoLesaoMMA();
   assert.equal(p.mmaLes, null);
 });
+
+test('0.45.3 depois de curar há um ano de folga sem novas lesões', () => {
+  const j = jogo();
+  const p = j.personagem();
+  p.mmaLes = { nome: 'Mão quebrada', anos: 1 };
+  j.anoLesaoMMA();
+  assert.equal(p.mmaLes, null);
+  assert.equal(p.mmaImune, 1);
+  j.anoLesaoMMA();
+  assert.equal(p.mmaImune, 0);
+});
