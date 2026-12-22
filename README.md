@@ -4,6 +4,22 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.52 — carreira musical e estúdio
+
+- **Nova aba Carreira › Música**, a partir dos 8 anos: nome artístico, um de 20 estilos (sertanejo, samba, funk, trap, rock, forró, gospel, bregafunk…) e a formação: solo, dupla ou banda, com integrantes que têm técnica e relação próprias.
+- **O estúdio.** Ao compor, escolha entre **Fazer automático** e **Criar no estúdio**. No estúdio, a música é sua do primeiro bumbo ao último botão, e tudo toca na hora:
+  - 🥁 **Beat**: sequenciador de 16 passos, 13 peças, 5 kits, acentos, balanço, viradas e levadas prontas.
+  - 🎹 **Instrumental**: acordes por compasso (com sétimas), instrumentos e levadas, linha de baixo e melodia desenhada em grade.
+  - 🎤 **Vocal**: você escreve a letra, e uma voz sintetizada canta as sílabas (com som de robô), ou a voz do aparelho fala a letra no tempo, para rap e funk. Toda sílaba escrita é usada, e a melodia se refaz quando a letra muda. Dá para desenhar a melodia nota por nota, ver as rimas, ajustar afinação, vibrato e rasgado, ou gravar a própria voz no microfone. A gravação fica só no aparelho.
+  - 🧱 **Arranjo**: monte a ordem das partes e escolha quem toca em cada uma.
+  - 🎚️ **Mixer**: volume, lado, três faixas de equalização, reverb e eco por canal, mudo, solo, medidores e master.
+  - 💿 **Final**: notas do produtor, dicas e download em WAV.
+- **Todas as músicas tocam de verdade**, até as automáticas, com capa própria e a letra andando junto.
+- **Shows em jogo de ritmo**: as notas que caem são as da sua música. Também há o modo automático.
+- **Gravadoras e distribuidoras**: 12 nomes, quatro tipos de contrato (distribuição, licenciamento, tradicional e 360°), adiantamento, royalties, metas, multa, negociação e recompra das gravações.
+- Singles, EPs e álbuns, divulgação, feats, estilos em alta, parada nacional, discos de ouro a diamante, prêmios, festivais, turnês, 18 eventos e conflitos no grupo.
+- Gravadoras, festivais e prêmios têm nomes reais; propostas, valores e acontecimentos são ficção do jogo.
+
 ## Versão 0.51 — colégio militar e concursos reais
 
 - **Pedir aos pais um colégio militar**, a partir do 6º ano: na ficha da mãe ou do pai, em Carreira › Trabalho (Escola) ou na aba Militar. Você escolhe como defender a ideia, e eles podem recusar.
