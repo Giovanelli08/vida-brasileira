@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.47.1</title>
+<title>Vida Brasileira — 0.48</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -672,10 +672,10 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.47.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.48</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
-    <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
+    <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div><div class="sub2">Estatura</div><div class="chips" id="qnan"></div></div>
     <div class="q"><h2><b>3</b>Gênero e nome</h2><div class="row"><div class="chips" id="qgen" style="flex:0 1 auto"></div><div class="row" style="flex:2 1 280px"><input id="qname" aria-label="Nome" placeholder="Nome e sobrenome"><button id="qrand" style="flex:0 0 auto">Sortear nome</button></div></div></div>
     <div class="q"><h2><b>4</b>Aparência</h2><p>Dá para mudar depois, no salão ou na barbearia.</p><div class="row" style="margin-bottom:6px"><button id="qsortear" style="flex:0 0 auto">🎲 Sortear aparência</button></div>
       <div class="sub2" style="margin-top:0">Formato do rosto</div><div class="optgrid" id="qfs"></div>
@@ -700,7 +700,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.47.1</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.48</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -1796,7 +1796,7 @@ function npcLook(g){
   return{h,hc,b:bd,t,sh,c:pm(g==='F'?['camiseta','gola_v','regata','polo','vestido','moletom','jeans','social']:['camiseta','gola_v','polo','social','xadrez','moletom','jeans','regata']),fs:pm(['oval','redondo','quadrado','longo']),n:pm(['fino','medio','largo']),e:pm(OLHOS)[0],acc:cm(.2)?[pm(['oculos','oculosq','pinta','sardas'])]:[],hat:cm(.08)?pm(['bone','gorro','panama']):'nenhum'};
 }
 // ---------- criação ----------
-const C={regEsc:null,reg:'NE',uf:0,cap:1,cls:1,cor:'Parda',g:'F',nome:'',look:{h:'cacheado',hc:'#1d1410',b:'nenhuma',t:1,sh:'#0f8a4f',acc:[],c:'camiseta',fs:'oval',n:'medio',e:'#33200f',hat:'nenhum'}};
+const C={regEsc:null,nanismo:'',reg:'NE',uf:0,cap:1,cls:1,cor:'Parda',g:'F',nome:'',look:{h:'cacheado',hc:'#1d1410',b:'nenhuma',t:1,sh:'#0f8a4f',acc:[],c:'camiseta',fs:'oval',n:'medio',e:'#33200f',hat:'nenhum'}};
 // Lugar e família de nascimento são sorteados (pesos aproximados da população e da renda no país). Quem muda de estado depois é a própria vida.
 const PESO_REG={SE:42,NE:27,S:14,N:8,CO:9},PESO_CLS=[30,44,21,5];
 function sorteio(pesos){const t=pesos.reduce((s,[,p])=>s+p,0);let x=Math.random()*t;for(const [k,p] of pesos){if((x-=p)<0)return k}return pesos[0][0]}
@@ -1809,6 +1809,7 @@ function randName(g,reg){return pick(NM[g])+' '+pick(chance(.4)?REG[reg].sob:SOB
 function buildStart(){
   sortearNascimento();
   $('qreg').innerHTML=[['','🎲 Sortear'],...Object.entries(REG).map(([k,v])=>[k,v.nome])].map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
+  $('qnan').innerHTML=[['','🎲 Sortear'],['sim','Nascer com nanismo'],['nao','Sem nanismo']].map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
   $('qacc').innerHTML=ACESSORIOS.map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
   $('qgen').innerHTML=`<button class="chip" data-k="F" style="padding:0 18px">Mulher</button><button class="chip" data-k="M" style="padding:0 18px">Homem</button>`;
   $('qhc').innerHTML=HC.map(([c,n])=>`<button class="dot" data-k="${c}" title="${n}" aria-label="${n}" style="background:${c}"></button>`).join('');
@@ -1817,6 +1818,7 @@ function buildStart(){
   $('qn').innerHTML=NARIZES.map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
   const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!=null){fn(b.dataset.k);preview()}});
   on('qreg',k=>{C.regEsc=k||null;sortearNascimento();C.nome=''});
+  on('qnan',k=>C.nanismo=k);
   on('qacc',k=>{const a=C.look.acc||(C.look.acc=[]);const i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k)});
   $('qsortear').onclick=()=>{Object.assign(C.look,{h:pick(hairPara(C.g))[0],hc:pick(HC)[0],sh:pick(SH),t:rnd(0,2),b:C.g==='M'&&chance(.4)?pick(BEARD)[0]:'nenhuma',c:pick(ROUPAS)[0],fs:pick(ROSTOS)[0],n:pick(NARIZES)[0],e:pick(OLHOS)[0],hat:chance(.15)?pick(CHAPEUS.slice(1))[0]:'nenhum',acc:ACESSORIOS.filter(()=>chance(.12)).map(([k])=>k)});preview()};
   on('qcor',k=>C.cor=k);
@@ -1843,6 +1845,7 @@ function preview(typing){
   $('qbw').hidden=C.g!=='M';
   $('qbeard').innerHTML=BEARD.map(([k,n])=>`<button class="opt" data-k="${k}" aria-pressed="${L.b===k}"><span class="av">${av({...L,b:k})}</span>${n}</button>`).join('');
   for(const[id,v]of[['qgen',C.g],['qhc',L.hc],['qsh',L.sh],['qe',L.e||'#33200f'],['qn',L.n||'medio']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==String(v)));
+  $('qnan').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(C.nanismo||'')));
   $('qreg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(C.regEsc||'')));
   $('qacc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(L.acc||[]).includes(b.dataset.k)));
   $('pav').innerHTML=avatar(L,C.g,28,C.cor,80,'#ffe9a8');$('pname').textContent=C.nome||'Sem nome';
@@ -1863,10 +1866,12 @@ function born(){
   P.pais[0].n=P.pais[0].n.split(' ')[0]+' '+sobMae;P.pais[1].n=P.pais[1].n.split(' ')[0]+' '+sobPai;P.sobMae=sobMae;P.sobPai=sobPai;
   if(C.cls===0&&chance(.35)){P.pais[1].vivo=false;P.pais[1].ausente=1}
   if(!P.pais[1].ausente)P.pais.forEach(p=>p.status='Em relacionamento');
+  if(C.nanismo==='sim'||C.nanismo!=='nao'&&Math.random()<CHANCE_NANISMO)P.nanismo=true;
   migrate(P);iniciarFamilia();newYear();const cu=culturaDe(C.reg,u[0]);
   log(`${cu.g}! Você nasceu ${C.cap?'em '+u[1]:'no interior de '+u[0]}, ${r.nome}, em ${ANO0}.`);
   log(`Sua mãe, ${P.pais[0].n}, trabalha como ${P.pais[0].prof}.`+(P.pais[1].ausente?' Seu pai não assumiu a paternidade.':` Seu pai, ${P.pais[1].n}, trabalha como ${P.pais[1].prof}.`));
   log(`Família de classe ${CLS[C.cls].n.toLowerCase()}. Em casa toca ${pick(cu.mus)} e o cheiro é de ${pick(cu.comida)}.`);
+  if(P.nanismo)avisoNascimentoNanismo();
   show('game');render();save();
 }
 function show(w){$('start').hidden=w!=='start';$('game').hidden=w!=='game';scrollTo(0,0)}
@@ -7386,6 +7391,7 @@ function renderJJ(){
   return h;
 }
 function executarJJ(k){
+  if(temNanismo())return false;
   const [,a,arg]=k.split(':'),j=P.jj;
   if(!P.vivo||estaPreso()||emCativeiro())return false;
   if(a==='comecar')return jjComecar(arg);
@@ -8795,6 +8801,7 @@ function mmaNav(){
   return `<div class="subtabs mmanav" role="tablist">${itens.map(([k,t])=>`<button data-k="mma:aba:${k}" aria-pressed="${mmaAba===k}">${esc(t)}</button>`).join('')}</div>`;
 }
 function renderMMA(){
+  if(temNanismo())return AVISO_NANISMO.luta;
   if(mmaAba!=='mma'&&mmaAba!=='bjj'&&!ARTE_ID[mmaAba])mmaAba='mma';
   let h=mmaNav();
   if(mmaAba==='mma')return h+renderMMAHome();
@@ -8926,6 +8933,7 @@ function renderArte(id){
   return h;
 }
 function executarMMA(k){
+  if(temNanismo())return false;
   const [pre,a,id,arg]=k.split(':');
   if(!P.vivo||estaPreso()||emCativeiro())return false;
   const tec=f=>{const r=f();if(!r)return false;actTec(()=>r);return true};
@@ -9954,6 +9962,7 @@ function fichaSuja(){return !!(P.prisao?.historico?.some(h=>h.tipo==='Entrada na
 function requisitoFarda(ck,tk){
   const c=CORPORACOES[ck],t=c.trilhas[tk];
   if(naFarda())return 'Você já está na '+corpAtual().s;
+  if(temNanismo()&&CORPS_ALTURA.includes(ck))return AVISO_NANISMO.farda;
   if(P.age<t.idade[0])return 'Idade mínima: '+t.idade[0]+' anos';
   if(P.age>t.idade[1])return 'Idade máxima: '+t.idade[1]+' anos';
   if(estaPreso())return 'Na prisão';
@@ -10525,6 +10534,7 @@ function eventoFarda(){
 }
 function alistamento(){
   P.farda.alistado=true;
+  if(temNanismo()){if(P.g==='M')log('No alistamento, a junta militar dispensou você por causa da altura mínima. O Certificado de Isenção chegou pelo correio.');return}
   if(P.g==='M')ask('🪖 Alistamento militar','Você fez 18 anos e se alistou no Exército, como manda a lei. Chegou a hora de saber se vai servir.',[
     ['Querer servir',()=>{if(naFarda())return '';entrarFarda('eb','praca');return ['Você foi incorporado como recruta: cabelo máquina zero, farda verde-oliva e um sargento gritando o seu número.',G]}],
     ['Torcer para ser dispensado',()=>{if(naFarda())return '';if(chance(.85))return ['Excesso de contingente: dispensado. Certificado de reservista na mão.',G];entrarFarda('eb','praca');return ['Não deu: você foi incorporado como recruta.',B]}]
@@ -14044,6 +14054,7 @@ function eventoFut(){
 
 // ---------- virada do ano ----------
 function anoFutebol(){
+  if(temNanismo()&&!P.fut?.ativo&&!P.tec?.ativo&&!P.com?.ativo)return;
   const f=P.fut;if(!f||f.anoFeito===year())return;
   f.anoFeito=year();
   if(P.age===10&&!f.ativo&&!f.flags.oferta10){
@@ -14064,6 +14075,7 @@ function anoFutebol(){
 
 // ---------- tela e ações ----------
 function bloqueioFut(k){
+  if(temNanismo()&&['peneira','teste'].includes(k))return 'Fechado para pessoas com nanismo';
   const f=P.fut,a=P.age;
   switch(k){
     case'peneira':return a<10?'A partir dos 10 anos':a>19?'Peneira de base vai até os 19 anos':f.nivel==='base'||f.nivel==='pro'?'Você já está em um clube':f.flags.desistiu?'Você desistiu do futebol':f.nivel==='aposentado'?'Carreira encerrada':'';
@@ -14086,6 +14098,7 @@ function renderFut(){
   const fatos=l=>`<div class="facts">${l.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
   const c=clubeFut();
   let h='';
+  if(temNanismo()&&!P.fut.ativo)return AVISO_NANISMO.fut;
   if(P.age<10)return '<p class="relmuted">O futebol de base começa aos 10 anos, com as peneiras e as escolinhas dos clubes.</p>';
   const titulo=f.nivel==='pro'&&c?`${posNome()} · ${c.n}`:f.nivel==='base'&&c?`Base do ${c.n} · ${f.cat}`:f.nivel==='aposentado'?'Jogador'+(P.g==='F'?'a':'')+' aposentad'+o_a():f.nivel==='pro'?'Sem clube':'Fora dos clubes';
   const sub=f.nivel==='pro'&&c?`${c.s0==='X'?c.pais:'Série '+serieDe(c.id)} · contrato até ${f.contrato?.fim}`:f.nivel==='base'?`${f.anosClube} ano(s) no clube`:f.pos?posNome():'Sonho de ser jogador'+(P.g==='F'?'a':'');
@@ -14159,6 +14172,201 @@ function executarFut(k){
     case'aposentar':aposentarFut('Decisão pessoal');return true;
   }
   return false;
+}
+
+// ---------- 0.48: nanismo ----------
+// O tom é de respeito: "pessoa com nanismo" é o termo usado. O preconceito aparece como problema de quem o pratica, e há leis e apoio do outro lado.
+const CHANCE_NANISMO=.015;
+const temNanismo=()=>!!P?.nanismo;
+const CORPS_ALTURA=['eb','mb','fab','pm','bm'];
+const AVISO_NANISMO={
+  farda:'A altura mínima do edital impede o ingresso de pessoas com nanismo',
+  fut:'<p class="relmuted">Os clubes de futebol profissional não abrem a base para pessoas com nanismo. Dá para torcer, estudar e trabalhar no futebol de outras formas.</p>',
+  luta:'<p class="relmuted">As academias e federações de luta não liberam competidores com nanismo nas categorias existentes, por segurança. As lutas e as artes marciais ficam fechadas nesta vida.</p>'
+};
+const alturaNanismo=()=>{const a=P.age,max=P.g==='F'?122:130;return (a>=17?max:Math.round(48+(max-48)*Math.pow(a/17,.7)))/100};
+function avisoNascimentoNanismo(){
+  log('A pediatra explicou que você nasceu com nanismo (acondroplasia): uma condição genética que muda a estatura, e não a inteligência nem o futuro. A família foi orientada sobre o acompanhamento no SUS.');
+}
+const CASOS_NANISMO=[
+  {id:'apelido',ok:()=>P.sch&&P.age>=6&&P.age<=18,x:'Um grupo da escola inventou um apelido sobre a sua altura e repete no corredor, no recreio e no grupo da turma.'},
+  {id:'foto',ok:()=>P.age>=10,x:'No ônibus, você percebeu que uma pessoa estava filmando você escondido e rindo com quem estava do lado.'},
+  {id:'colo',ok:()=>P.age>=13,x:'Uma pessoa que você nunca viu tentou pegar você no colo "de brincadeira" no meio de uma festa.'},
+  {id:'vaga',ok:()=>P.age>=16&&!P.job,x:'Na entrevista de emprego, o recrutador elogiou o seu currículo e depois disse que a vaga "não combina com o seu perfil físico".'},
+  {id:'balcao',ok:()=>P.age>=12,x:'No banco, o balcão fica acima da sua cabeça e o atendente só falava com a pessoa que estava atrás de você.'},
+  {id:'colega',ok:()=>!!P.job,x:'No trabalho, um colega faz piada sobre a sua altura em toda reunião, e a chefia ri junto.'},
+  {id:'infantil',ok:()=>P.age>=18,x:'A garçonete entregou o cardápio infantil para você e perguntou à pessoa ao lado o que você ia querer.'},
+  {id:'festa',ok:()=>P.age>=18,x:'Um produtor de festas ofereceu dinheiro para você ficar no palco "para o povo rir". Ele não entendeu por que você se ofendeu.'},
+  {id:'casal',ok:()=>!!P.par&&P.age>=16,x:()=>`Na rua, um grupo fez comentários maldosos sobre você e ${P.par.n.split(' ')[0]} como casal.`}
+];
+function preconceitoNanismo(forcar){
+  const st=P.flags.nan||(P.flags.nan={});
+  const pool=CASOS_NANISMO.filter(c=>c.ok()&&(forcar||(st[c.id]??-99)<year()-3));if(!pool.length)return false;
+  const c=pick(pool);st[c.id]=year();
+  ask('Preconceito',typeof c.x==='function'?c.x():c.x,[
+    ['Denunciar: discriminar pessoa com deficiência é crime (Lei Brasileira de Inclusão)',()=>{S('fel',-1);
+      if(chance(.55)){if(P.age>=18&&chance(.35)){const v=rnd(3000,12000);M(v,'Indenização por discriminação');S('fel',5);return [`A Justiça reconheceu a discriminação e você recebeu ${R$(v)} de indenização.`,G]}S('fel',3);return ['A denúncia foi levada a sério e a pessoa teve que responder por isso.',G]}
+      return ['A denúncia foi registrada, mas ficou parada. Mesmo assim, você não se calou.',B]}],
+    ['Explicar com calma por que aquilo machuca',()=>{if(chance(.6)){S('fel',3);S('int',1);return ['A pessoa ficou sem graça, pediu desculpas e ouviu você de verdade.',G]}S('fel',-3);return ['A pessoa disse que era "só brincadeira" e saiu rindo.',B]}],
+    ['Buscar apoio em quem gosta de você',()=>{const l=pessoasProximas();S('fel',l.length?3:-1);if(l.length){const n=pick(l);efeitoRel(n,'Apoio contra o preconceito',4,5,1);return [`${n.n.split(' ')[0]} ficou do seu lado e não deixou você carregar isso sem companhia.`,G]}return 'Você procurou alguém para conversar e não encontrou ninguém disponível.'}],
+    ['Responder à altura',()=>{if(chance(.65)){S('fel',4);return ['Uma frase só, certeira. Quem riu depois foi a plateia, e não de você.',G]}S('fel',-4);return ['A resposta virou discussão, e você foi para casa tremendo de raiva.',B]}],
+    ['Engolir e seguir',()=>{S('fel',-6);S('sau',-1);return ['Você fingiu que não ouviu. O corpo guardou.',B]}]
+  ]);
+  return true;
+}
+function anoNanismo(){
+  if(!temNanismo()||!P.vivo||estaPreso()||P.age<5)return;
+  const st=P.flags.nan||(P.flags.nan={});
+  if(P.age>=35&&chance(.25)){S('sau',-1);log('A coluna e os joelhos reclamaram este ano. O ortopedista ajustou os exercícios e o acompanhamento.')}
+  if(P.age>=14&&!st.assoc&&chance(.12)){
+    st.assoc=year();
+    ask('🤝 Uma associação de pessoas com nanismo','Você foi convidad'+o_a()+' para um encontro nacional: famílias, crianças, gente trabalhando, namorando e rindo das mesmas situações que você vive.',[
+      ['Participar',()=>{S('fel',10);const g=pick(['M','F']),n=prepararNPC({...person(g,Math.max(14,P.age+(P.age>=20?rnd(-4,6):0)),rnd(0,3),pick(COR)),rel:rnd(60,75)},'Amizade');n.nanismo=true;n.origem='Associação';P.amigos.push(n);return [`Você saiu de lá com a sensação de não precisar explicar nada. ${n.n} virou uma amizade para a vida.`,G]}],
+      ['Agora não',()=>'Você guardou o contato. O convite continua de pé.']
+    ]);return;
+  }
+  if(P.age>=18&&P.age<=55&&!P.job&&!P.apos&&!st.cota&&!P.fac&&!P.ps?.ativo&&!P.guerra?.ativa&&chance(.3)){
+    st.cota=year();const sal=P.ed>=3?5200:P.ed===2?2600:1700;
+    ask('Vaga pela Lei de Cotas',`Uma empresa grande está contratando pessoas com deficiência, como manda a lei, e o posto de trabalho é adaptado. O salário é de ${R$(sal)} por mês.`,[
+      ['Aceitar a vaga',()=>{if(P.job)return '';assumirCargo({n:P.ed>=3?'Analista administrativo':'Assistente administrativo',sal,trilha:'atendimento',nivel:1});S('fel',6);return ['Mesa na altura certa, crachá no peito e salário na conta. Você foi contratad'+o_a()+' pelo que sabe fazer.',G]}],
+      ['Recusar',()=>'Você preferiu esperar outra oportunidade.']
+    ]);return;
+  }
+  if(chance(P.age<=18?.3:.2))preconceitoNanismo();
+}
+
+// ---------- 0.48: profissional do sexo ----------
+// Só para maiores de 18 anos, sem nenhuma cena explícita. No Brasil a ocupação é reconhecida (CBO 5198-05); explorar o trabalho de outra pessoa é que é crime.
+const PS_MODOS={
+  rua:{n:'Ponto na rua',ico:'🌃',base:30000,seg:-18,risco:1.6,min:0,d:'Começa na hora, sem gastar nada · é o jeito menos seguro'},
+  casa:{n:'Boate ou casa noturna',ico:'🎶',base:46000,seg:0,risco:1.1,min:0,d:'Tem segurança na porta, mas a casa fica com uma parte'},
+  site:{n:'Por conta própria, com anúncio em site',ico:'📱',base:72000,seg:6,risco:.9,min:25,custo:800,d:'Você escolhe clientes, preço e horário · R$ 800 para começar'},
+  luxo:{n:'Acompanhante de luxo',ico:'🥂',base:190000,seg:14,risco:.6,min:65,custo:6000,apa:65,d:'Eventos, viagens e poucos clientes · pede aparência 65%, reputação 65% e R$ 6.000'},
+  online:{n:'Conteúdo adulto pela internet',ico:'💻',base:52000,seg:25,risco:0,min:0,custo:1500,d:'Sem encontro presencial · risco de vazamento · R$ 1.500 de equipamento'}
+};
+const novoPS=()=>({ativo:false,modo:null,anos:0,inicio:0,rep:30,seg:40,inss:false,familia:false,parceiro:false,coletivo:false,total:0,ev:{},exame:0});
+const psS=(k,d)=>{P.ps[k]=cl(P.ps[k]+d);return d};
+const psNome=()=>'Profissional do sexo';
+function psMotivo(k){const m=PS_MODOS[k];if(m.apa&&P.s.apa<m.apa)return `Exige aparência de ${m.apa}%`;if(m.min&&P.ps.rep<m.min)return `Exige reputação de ${m.min}%`;if(m.custo&&!temSaldo(m.custo))return 'Saldo insuficiente: '+R$(m.custo);return ''}
+function psPodeEntrar(){
+  if(P.age<18)return 'Só a partir dos 18 anos';
+  if(estaPreso())return 'Na prisão';
+  if(P.job?.farda)return 'O regulamento da corporação não permite';
+  if(P.job?.pol)return 'Você tem um cargo político';
+  if(P.guerra?.ativa)return 'Você está em campanha';
+  return '';
+}
+function psEscolherModo(trocar){
+  P.ps??=novoPS();
+  if(psPodeEntrar())return '';
+  ask(trocar?'Mudar a forma de trabalhar':'Trabalhar como profissional do sexo',trocar?'Cada forma de trabalho tem o seu ganho, o seu risco e as suas exigências.':'É um trabalho entre adultos, por escolha própria e reconhecido como ocupação no Brasil. Paga mais do que muita vaga, e cobra em segurança, saúde e preconceito. Você pode parar quando quiser. Como prefere trabalhar?',[
+    ...Object.entries(PS_MODOS).filter(([k])=>!trocar||k!==P.ps.modo).map(([k,m])=>{const mot=psMotivo(k);return [`${m.ico} ${m.n} · ${mot||m.d}`,()=>psComecar(k),()=>!!psMotivo(k)]}),
+    [trocar?'Continuar como está':'Desistir',()=>'']
+  ]);return '';
+}
+function psComecar(k){
+  const m=PS_MODOS[k],p=P.ps,novo=!p.ativo;if(!m||psPodeEntrar()||psMotivo(k))return '';
+  if(m.custo)M(-m.custo,'Início: '+m.n);
+  p.modo=k;p.seg=cl(p.seg+m.seg);
+  if(novo){p.ativo=true;p.inicio=year();P.historicoCarreira.push({ano:year(),dia:P.tempo.dia,cargo:psNome(),tipo:'Entrada'})}
+  return [novo?`Você começou a trabalhar como profissional do sexo (${m.n.toLowerCase()}). Preço combinado antes, camisinha sempre e o endereço salvo com alguém de confiança.`:`Agora você trabalha assim: ${m.n.toLowerCase()}.`,G];
+}
+function psSair(motivo='Saída'){
+  const p=P.ps;if(!p?.ativo)return '';
+  p.ativo=false;P.historicoCarreira.push({ano:year(),dia:P.tempo.dia,cargo:psNome(),tipo:motivo});
+  return [`Você deixou o trabalho sexual depois de ${p.anos} ano${p.anos===1?'':'s'}. O dinheiro guardado e as amizades que fez ficam. O resto é só história, contada para quem você quiser.`,G];
+}
+function psRenda(){
+  const p=P.ps,m=PS_MODOS[p.modo];
+  const idade=P.age<=32?1:Math.max(.4,1-(P.age-32)*.022),apa=.55+P.s.apa/110;
+  const fama=p.modo==='online'?1+Math.min(2.5,(P.social?.ativo?totalSeg():0)/400000):1;
+  return Math.round(m.base*idade*apa*(.6+p.rep/125)*fama*(P.job?.6:1));
+}
+function psIst(risco){
+  const n={};sortearIstNpc(n,1);if(!n.ist||P.intimo.ists.some(x=>x.id===n.ist))return;
+  const x=ISTS[n.ist];let p=risco;if(x.vacina&&P.intimo[x.vacina])p*=.05;if(n.ist==='hiv'&&P.intimo.prep)p*=.01;
+  if(chance(p))P.intimo.ists.push({id:n.ist,ano:year(),diag:false,tratada:false,de:null});
+}
+const EVENTOS_PS=[
+  {id:'calote',pres:1,t:'Cliente que não quer pagar',x:'O tempo combinado acabou e o cliente diz que "não tem o dinheiro agora".',ch:[
+    ['Avisar que vai chamar a polícia',()=>{if(chance(.6)){psS('rep',2);return ['Ele pagou na hora. Calote também é golpe, e você sabe os seus direitos.',G]}S('fel',-3);return ['Ele foi embora assim mesmo. Você registrou o boletim de ocorrência.',B]}],
+    ['Mandar o nome dele para o grupo de alerta das colegas',()=>{psS('seg',5);S('fel',-1);return ['O dinheiro não voltou, mas ninguém do grupo vai cair no mesmo golpe.',G]}],
+    ['Deixar para lá',()=>{S('fel',-4);return ['Um dia de trabalho perdido.',B]}]]},
+  {id:'camisinha',pres:1,t:'"Pago o dobro sem camisinha"',x:'O cliente insiste e coloca mais dinheiro na mesa. A sua regra sempre foi outra.',ch:[
+    ['Recusar: sem camisinha, sem conversa',()=>{psS('rep',2);S('fel',2);return ['Ele reclamou, e depois aceitou a sua regra. Quem manda no seu trabalho é você.',G]}],
+    ['Encerrar o atendimento e ir embora',()=>{psS('seg',3);return ['Você perdeu o cliente e ganhou uma noite tranquila.',G]}],
+    ['Aceitar o dinheiro',()=>{M(1200,'Atendimento');psIst(.35);S('fel',-3);return ['O dinheiro entrou. A preocupação com os exames também.',B]}]]},
+  {id:'explorador',pres:1,t:'Um "protetor" apareceu',x:'Um homem ofereceu proteção em troca de metade de tudo o que você ganha. Ele falou como quem não aceita não como resposta.',ch:[
+    ['Denunciar: viver do trabalho sexual de outra pessoa é crime',()=>{psS('seg',8);if(chance(.7))return ['A polícia já tinha outras denúncias contra ele. Ele sumiu da região.',G];S('fel',-4);return ['A denúncia demorou a andar, e você passou uns meses trocando de caminho para casa.',B]}],
+    ['Procurar o coletivo de profissionais do sexo',()=>{P.ps.coletivo=true;psS('seg',12);return ['As colegas se juntaram, e o homem entendeu que não ia lidar com uma pessoa sozinha.',G]}],
+    ['Mudar de lugar',()=>{psS('rep',-8);psS('seg',5);return 'Você recomeçou em outra parte da cidade. Parte dos clientes ficou para trás.'}]]},
+  {id:'perigo',pres:1,t:'Algo não está certo',x:'O endereço não é o combinado e o cliente está agressivo. O seu instinto mandou sair dali.',ch:[
+    ['Sair na hora',()=>{psS('seg',3);S('fel',-2);return ['Você desceu pela escada sem olhar para trás. Confiar no instinto também é técnica de trabalho.',G]}],
+    ['Acionar o contato de emergência',()=>{if(P.ps.seg>=50){S('fel',1);return ['A sua colega ligou, falou alto e disse que já estava na portaria. Ele abriu a porta.',G]}S('sau',-rnd(4,10));traumaS(5);S('fel',-6);return ['A ajuda demorou. Você saiu dali com hematomas e registrou a ocorrência na delegacia.',B]}],
+    ['Ficar e tentar acalmar',()=>{if(chance(.45))return 'A conversa baixou a tensão, e você foi embora mais cedo.';S('sau',-rnd(6,14));traumaS(8);S('fel',-8);return ['Ele agrediu você. Hospital, boletim de ocorrência e semanas para voltar a dormir direito.',B]}]]},
+  {id:'fixo',pres:1,t:'Um cliente antigo se apaixonou',x:'Ele, que sempre foi gentil, apareceu com flores e pediu para você largar tudo e morar na casa dele.',ch:[
+    ['Agradecer e manter tudo profissional',()=>{psS('rep',3);return ['Ele entendeu. Continua sendo um bom cliente, sem flores.',G]}],
+    ['Parar de atender essa pessoa',()=>{psS('seg',3);return 'Melhor assim. Limite claro evita problema.'}],
+    ['Aceitar um jantar fora do trabalho',()=>{S('fel',3);return 'Foi uma noite simples e boa. Vocês combinaram de não misturar as coisas.'}]]},
+  {id:'saude',t:'O carro da saúde',x:'A equipe do SUS montou uma tenda com testagem rápida, vacina, PrEP e uma psicóloga que não faz cara de julgamento.',ch:[
+    ['Fazer os exames e conversar',()=>{P.ps.exame=year();S('sau',3);S('fel',3);for(const e of P.intimo.ists)e.diag=true;P.intimo.camisinhas+=48;return [P.intimo.ists.some(e=>!e.tratada)?'Um exame deu alteração. O tratamento é gratuito e está em Vida íntima.':'Tudo em dia, e você ainda saiu com 48 camisinhas.',G]}],
+    ['Deixar para outro dia',()=>'Você pegou um panfleto e seguiu o caminho.']]},
+  {id:'julgamento',t:'Olhares no prédio',x:'Uma vizinha descobriu o seu trabalho e fez um abaixo-assinado para você sair do condomínio.',ch:[
+    ['Levar o caso ao síndico e à Justiça',()=>{if(chance(.65)){S('fel',4);return ['O condomínio foi avisado de que ninguém pode ser expulso pela profissão. O papel foi para o lixo.',G]}S('fel',-4);return ['O processo é lento, e o elevador ficou mais silencioso.',B]}],
+    ['Conversar com ela',()=>{if(chance(.4)){S('fel',4);return ['Foi uma conversa difícil, e terminou com um café.',G]}S('fel',-4);return ['Ela não quis ouvir.',B]}],
+    ['Ignorar',()=>{S('fel',-3);return 'Você paga as suas contas em dia, e isso basta.'}]]},
+  {id:'vazou',ok:()=>P.ps.modo==='online',t:'Vazaram o seu conteúdo',x:'Alguém copiou o que era só para assinantes e espalhou em grupos sem a sua autorização.',ch:[
+    ['Registrar ocorrência: divulgar sem consentimento é crime',()=>{if(chance(.6)){const v=rnd(5000,20000);M(v,'Indenização');return [`As páginas saíram do ar e a Justiça mandou pagar ${R$(v)} a você.`,G]}S('fel',-4);return ['Parte das páginas saiu do ar. Outras voltaram com outro nome.',B]}],
+    ['Pedir a remoção às plataformas',()=>{S('fel',-2);return 'Foram dias preenchendo formulário, e a maior parte foi removida.'}]]},
+  {id:'viagem',ok:()=>P.ps.modo==='luxo',t:'Convite para uma viagem',x:'Uma cliente quer companhia para um congresso de cinco dias em outra capital, com contrato e adiantamento.',ch:[
+    ['Aceitar com contrato assinado',()=>{const v=rnd(15000,35000);M(v,'Viagem a trabalho');psS('rep',4);return [`Jantares, conversa boa e ${R$(v)} na conta.`,G]}],
+    ['Recusar',()=>'Você preferiu ficar perto de casa.']]}
+];
+function psContar(quem){
+  const p=P.ps;
+  if(quem==='familia'){p.familia=true;const r=reacaoFamilia('o seu trabalho');S('fel',3);return [`Você contou para a família. ${r} O segredo parou de pesar.`,r.includes('não aceitou')?B:G]}
+  if(!P.par)return '';
+  p.parceiro=P.par.id;const n=P.par;
+  if(chance(cl(n.rel/115+(n.confianca||0)/400,.15,.85))){efeitoRel(n,'Contou sobre o trabalho',4,12,2);return [`${n.n} ouviu até o fim, fez perguntas e disse que confia em você.`,G]}
+  efeitoRel(n,'Contou sobre o trabalho',-25,-12,-6);return [`${n.n} não soube lidar com a notícia e pediu um tempo para pensar.`,B];
+}
+function anoPS(){
+  const p=P.ps;if(!p?.ativo||!P.vivo)return;
+  if(P.age<18){p.ativo=false;return}
+  if(estaPreso()){psSair('Prisão');return}
+  if(P.job?.farda||P.job?.pol){const r=psSair('Outra carreira');log(r[0]);return}
+  if(P.guerra?.ativa)return;
+  p.anos++;
+  const m=PS_MODOS[p.modo],v=psRenda();p.total+=v;M(v,'Trabalho sexual');
+  log(`O ano como profissional do sexo rendeu ${R$(v)} (${m.n.toLowerCase()}).`,G);
+  psS('rep',rnd(2,6));psS('seg',p.coletivo?1:-1);
+  if(p.modo==='rua')S('sau',-rnd(1,3));if(!p.coletivo)S('fel',-rnd(1,3));
+  if(m.risco){psIst(.05*m.risco)}
+  if(p.inss){if(temSaldo(2000)){M(-2000,'INSS autônomo');if(!P.job)P.diasContribuicao+=365;P.wy=Math.floor(P.diasContribuicao/365)}else{p.inss=false;log('Faltou dinheiro para o INSS, e a contribuição como autônom'+o_a()+' parou.',B)}}
+  if(P.par&&p.parceiro!==P.par.id&&chance(.18)){
+    const n=P.par;
+    ask(`${n.n.split(' ')[0]} descobriu`,'Alguém reconheceu você e contou. A pergunta veio direta, na cozinha, antes do café.',[
+      ['Contar a verdade',()=>psContar('par')],
+      ['Negar tudo',()=>{efeitoRel(n,'Mentira',-12,-25,-3);return ['Não convenceu. Agora o problema virou a mentira.',B]}]
+    ]);return;
+  }
+  const pool=EVENTOS_PS.filter(e=>(!e.pres||m.risco>0)&&(!e.ok||e.ok())&&(p.ev[e.id]??-99)<year()-3&&(e.id!=='perigo'||chance(cl(m.risco*(1.1-p.seg/100),.05,1))));
+  if(pool.length&&chance(.7)){const e=pick(pool);p.ev[e.id]=year();ask(e.t,e.x,e.ch)}
+}
+function acoesPS(add){
+  if(P.age<18)return;
+  const p=P.ps||novoPS(),GR='Trabalho sexual (18+)';
+  if(!p.ativo){const mot=psPodeEntrar();add(GR,'m21:ps-entrar',P.g==='F'?'Trabalhar como prostituta':'Trabalhar como prostituto',mot||'Trabalho autônomo entre adultos · dá para conciliar com um emprego',!mot,()=>psEscolherModo(false));return}
+  const m=PS_MODOS[p.modo];
+  add(GR,'ps-atender','Aceitar atendimentos extras',`Dinheiro na hora · ${m.n} · reputação ${p.rep}% · segurança ${p.seg}%`,true,()=>{const v=Math.round(psRenda()*rnd(8,14)/100);M(v,'Atendimentos extras');p.total+=v;psS('rep',2);S('sau',-1);if(m.risco)psIst(.02*m.risco);return [`Uma temporada puxada, com agenda cheia. Entraram ${R$(v)}.`,G]});
+  add(GR,'ps-seguranca','Reforçar a segurança','Rede de contatos, lista de alerta e endereço compartilhado · segurança +',true,()=>{psS('seg',12);return ['Você combinou senha, horário de ligação e localização em tempo real com duas colegas.',G]});
+  add(GR,'ps-exames','Fazer os exames de rotina','Grátis no SUS · acha problemas cedo',true,()=>{p.exame=year();for(const e of P.intimo.ists)e.diag=true;S('sau',1);return P.intimo.ists.some(e=>!e.tratada)?['Um dos exames deu alteração. Comece o tratamento gratuito em Vida íntima.',B]:['Tudo certo com os exames. Cuidar de si também faz parte do trabalho.',G]});
+  add(GR,'ps-coletivo',p.coletivo?'Participar da reunião do coletivo':'Entrar num coletivo de profissionais do sexo','Direitos, amizade e proteção · felicidade + e segurança +',true,()=>{const n=!p.coletivo;p.coletivo=true;psS('seg',6);S('fel',5);return [n?'Café, orientação jurídica e gente que não faz cara feia. Você entrou para o coletivo.':'A reunião terminou em risada e num plano para a próxima campanha de saúde.',G]});
+  add(GR,'m21:ps-modo','Mudar a forma de trabalhar','Hoje: '+m.n,true,()=>psEscolherModo(true));
+  add(GR,'m21:ps-inss',p.inss?'Parar de contribuir para o INSS':'Contribuir para o INSS como autônom'+o_a(),p.inss?'Você deixa de contar tempo para a aposentadoria':'R$ 2.000 por ano · conta para a aposentadoria',true,()=>{p.inss=!p.inss;return p.inss?['A ocupação existe na lista oficial do governo, e agora o seu tempo de trabalho conta para a aposentadoria.',G]:'Você parou de contribuir.'});
+  if(!p.familia&&P.pais.some(x=>x.vivo))add(GR,'ps-familia','Contar para a família','Cada pessoa reage do seu jeito',true,()=>psContar('familia'));
+  if(P.par&&p.parceiro!==P.par.id)add(GR,'ps-par','Contar para '+P.par.n.split(' ')[0],'Melhor por você do que por outra pessoa',true,()=>psContar('par'));
+  add(GR,'m21:ps-sair','Parar com esse trabalho','Você decide quando',true,()=>psSair());
 }
 
 // ---------- 0.16: guerra, ditaduras e atentados ----------
@@ -16589,6 +16797,7 @@ function ageUp(){
   anoLuxo();
   anoRedes();
   if(!estaPreso())anoIntimo();
+  anoNanismo();anoPS();if(!P.vivo)return;
   anoJustica();
   anoPolitica(anterior);
   anoCrime();
@@ -16826,6 +17035,7 @@ function assumirFilho(id){
     sobMae,sobPai,sequencia:v.sequencia||0,geracao:(v.geracao||1)+1,fideicomisso:0,
     linhagem:[...(v.linhagem||[]),{n:v.nome,nasc:v.ano0??ANO0,morte:ano,causa:v.morte?.causa||''}]};
   if(idade>=18)novo.flags.pres18=1;
+  if(f.nanismo)novo.nanismo=true;
   if(novo.sch==='particular')novo.flags.part=1;
   // pais: o que morreu e o outro responsável (ou um pai/mãe ausente, como no nascimento)
   const falecido={n:v.nome,g:v.g,a:v.age,vivo:false,prof:v.apos?'aposentad'+(v.g==='F'?'a':'o'):(v.job?.n||'sem ocupação'),cor:v.cor,look:{...v.look},rel:85,falecidoEm:ano};
@@ -16989,7 +17199,7 @@ function ACTS(){
   add('Corpo e mente','vis',P.g==='M'?'Ir à barbearia':'Ir ao salão',(a>=18?'R$ 80 · ':'')+'Mudar cabelo, cor'+(P.g==='M'&&a>=16?' e barba':''),a>=10&&(a<18||P.m>=80),()=>{if(a>=18)M(-80);visual();return''});
   add('Corpo e mente','rou','Comprar roupas e acessórios',(a>=18?'R$ 150 · ':'')+'Roupa, chapéu e acessórios',a>=6&&(a<18||P.m>=150),()=>{if(a>=18)M(-150,'Roupas');lojaDeRoupas();return''});
   add('Corpo e mente','pel','Bater uma pelada','Saúde e felicidade · '+rotuloLimite('pel'),a>=5&&a<75,()=>{S('sau',2);S('fel',4);P.condicionamento=ganho(P.condicionamento,3);if(chance(.08)){S('sau',-6);return['Torceu o tornozelo na pelada.',B]}return'Pelada no campinho, gol de canela.'});
-  if(a>=18)add('Esporte','combate-treino','Treino de combate esportivo','Treino simulado: '+P.combate.treino+'%',true,combateTreino);
+  if(a>=18&&!temNanismo())add('Esporte','combate-treino','Treino de combate esportivo','Treino simulado: '+P.combate.treino+'%',true,combateTreino);
   add('Corpo e mente','des','Descansar e maratonar séries','Felicidade',a>=6,()=>{S('fel',5);return'Um dia de sofá merecido.'});
   add('Saúde','checkup','Check-up médico','Encontra problemas cedo · SUS grátis ou particular R$ 400',true,()=>checkup());
   add('Saúde','sus','Consulta no SUS','Grátis · espera longa',true,()=>{const antes=P.s.sau;if(chance(.7))S('sau',rnd(2,7));return `Depois de ${rnd(2,6)} meses de espera, foi atendid${o_a()}. ${P.s.sau>antes?'O tratamento ajudou.':'Exames em análise; sem melhora imediata.'}`});
@@ -17074,6 +17284,7 @@ function CARR(){
   }
   if(P.fac)add('Estudos','tr','Trancar a faculdade','Você para de estudar',true,()=>{const c=P.fac.c;registrarEducacao(c,'Trancamento');P.fac=null;S('fel',-4);return[`Você trancou ${c}.`,B]});
   add('Trabalho','emp','Procurar emprego','Ver vagas sem gastar pontos',a>=16&&!P.apos&&!P.job?.pol&&!P.job?.farda&&!P.job?.fut,()=>{vagas();return''});
+  acoesPS(add);
   if(P.job?.pol)add('Trabalho','polinfo','Você tem um cargo político','Gerencie o mandato na sub-aba Política, aqui em Carreira',false,()=>'');
   if(P.job?.fut){const jb=P.job;add('Trabalho','futinfo',jb.ator?'Você é '+(P.g==='F'?'atriz':'ator')+' contratad'+o_a():jb.jj?'Você dá aulas de jiu-jitsu':jb.tec?'Você é treinador'+(P.g==='F'?'a':'')+' de futebol':jb.com?'Você é comentarista esportivo':'Você é jogador'+(P.g==='F'?'a':'')+' de futebol',jb.ator?'Gerencie a carreira na sub-aba Ator, aqui em Carreira':jb.jj?'Gerencie na sub-aba Jiu-Jitsu, aqui em Carreira':'Gerencie a carreira na sub-aba correspondente, aqui em Carreira',false,()=>'')}
   if(P.job?.farda)add('Trabalho','fardainfo','Você está na '+corpAtual().n,'Gerencie a carreira na sub-aba Militar, aqui em Carreira',false,()=>'');
@@ -17458,7 +17669,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(P.ps?.ativo)return psNome();if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -17667,7 +17878,7 @@ function renderSheet(reset=false){
     list([...PAT(),...PATLUXO()]);
     if(P.livro.length){h+='<h5>Livro-caixa (últimos lançamentos)</h5>'+facts(P.livro.slice(-10).reverse().map(x=>[esc(x.motivo)+' · '+x.ano+'/'+x.dia,R$(reais(x.valorCent))]))}
   }
-  if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':P.par.noivo?'Noiv'+o_a()+' de ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],...(P.justica?.condenacoes||P.justica?.absolvicoes?[['Processos',`${P.justica.condenacoes} condenação(ões) · ${P.justica.absolvicoes} absolvição(ões)`]]:[]),...(P.social?.ativo?[['Fama',nivelFama()+' · '+fmtNum(totalSeg())+' seguidores']]:[]),['Dinheiro',R$(P.m)],['Condicionamento',P.condicionamento+'%'],['Patrimônio líquido',R$(reais(patrimonio()))],...(P.migracao?[['Nota de migração',P.migracao]]:[]),...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
+  if(sheet==='f')h+=`<div class="av" style="width:150px;height:150px;align-self:center">${meAv('#ffe9a8')}</div>`+facts([['Nome',P.nome],['Idade',P.age+' anos'],...(P.nanismo?[['Estatura',alturaNanismo().toFixed(2).replace('.',',')+' m · nanismo']]:[]),['Nascimento',`${P.cid}, ${P.uf}`],['Região',R().nome],['Classe de origem',CLS[P.cls].n],['Cor ou raça',P.cor],['Ocupação',occ()],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],['Relacionamento',P.par?(P.par.cas?'Casad'+o_a()+' com ':P.par.noivo?'Noiv'+o_a()+' de ':'Namorando ')+P.par.n:'Solteir'+o_a()],['Filhos',P.fil.length],...(P.justica?.condenacoes||P.justica?.absolvicoes?[['Processos',`${P.justica.condenacoes} condenação(ões) · ${P.justica.absolvicoes} absolvição(ões)`]]:[]),...(P.social?.ativo?[['Fama',nivelFama()+' · '+fmtNum(totalSeg())+' seguidores']]:[]),['Dinheiro',R$(P.m)],['Condicionamento',P.condicionamento+'%'],['Patrimônio líquido',R$(reais(patrimonio()))],...(P.migracao?[['Nota de migração',P.migracao]]:[]),...(P.flags.boi?[['Boi do coração',P.flags.boi]]:[]),...(P.flags.pet?[['Cachorro',P.flags.pet]]:[])]);
   if(sheet==='s')h+=estaPreso()?'<p class="relmuted">Na prisão não há acesso às redes.</p>':renderRedes();
   if(sheet==='r')h+=estaPreso()?'<p class="relmuted">As visitas estão disponíveis nas atividades da prisão.</p>':renderRelacoes();
   if(sheet==='f'&&P.age>=18){
@@ -18327,6 +18538,7 @@ function nascerGestacoes(){
   for(const g of I.gestacoes.filter(g=>g.ano<=year())){
     const sexo=pick(['M','F']),f=npcFamilia(sexo,0,sexo==='F'?'Filha':'Filho',pick(NM[sexo])+' '+P.nome.split(' ').pop());
     f.parentId=g.parId;f.mora=g.mora;if(g.ausente){f.rel=5;f.confianca=5}
+    if((P.nanismo||P.par?.nanismo&&P.par.id===g.parId)&&chance(.5))f.nanismo=true;
     P.fil.push(f);S('fel',g.ausente?-2:10);
     log(g.ausente?`Nasceu ${f.n}, filh${sexo==='F'?'a':'o'} seu com ${g.parNome}. Você não estava lá.`:`Nasceu ${f.n}, filh${sexo==='F'?'a':'o'} seu com ${g.parNome}!`,g.ausente?B:G);
     marcoVida(`Nasceu ${sexo==='F'?'sua filha':'seu filho'}!`,g.ausente?`${g.parNome} deu à luz ${f.n}, ${sexo==='F'?'filha':'filho'} seu. Você não estava lá, mas agora existe uma criança com o seu sangue.`:`É ${sexo==='F'?'uma menina':'um menino'}! ${g.parNome} e o bebê estão bem. Que nome vocês vão dar?`,nomesBebe(sexo,f.n).map(nm=>[`Chamar de ${nm.split(' ')[0]}`,()=>{f.n=nm;if(!g.ausente){confete(22);tocar('conquista')}return [`${nm} nasceu${g.ausente?'':'. Bem-vind'+(sexo==='F'?'a':'o')+' ao mundo!'}`,g.ausente?'':G]}]));
