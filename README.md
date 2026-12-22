@@ -4,6 +4,16 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.48 — Nascer com nanismo e profissional do sexo
+
+- **Nascer com nanismo:** pode acontecer no sorteio, ou você escolhe em Estatura, na criação. A condição passa para os filhos com 50% de chance.
+  - **Preconceito:** apelidos na escola, gente filmando no ônibus, vaga negada, cardápio infantil e outras situações. Dá para denunciar (discriminação é crime pela Lei Brasileira de Inclusão), conversar, buscar apoio, responder ou engolir.
+  - **Portas fechadas:** Exército, Marinha, Aeronáutica, PM e Bombeiros (altura mínima do edital), clubes de futebol, artes marciais e MMA.
+  - **O outro lado:** associação, amizades e vaga pela Lei de Cotas.
+- **Trabalhar como profissional do sexo (só a partir dos 18 anos, sem cenas explícitas):** em Carreira > Trabalho, com cinco formas de trabalho (rua, casa noturna, por conta própria, luxo e conteúdo pela internet), cada uma com ganho, risco e exigências.
+  - Segurança, exames de rotina, coletivo de profissionais, INSS como autônomo e a conversa com a família ou com quem você namora.
+  - Eventos de calote, exploração, saúde, preconceito e vazamento de conteúdo. Dá para conciliar com um emprego e parar quando quiser.
+
 ## Versão 0.47.1 — Personagens em estilo de desenho animado
 
 - **Novo desenho para todo mundo**, no lugar do estilo de cordel da 0.47: rosto de frente, pele em degradê com luz e sombra, olhos grandes e brilhantes, sorriso aberto e cabelo pintado mecha a mecha, cacho a cacho.
