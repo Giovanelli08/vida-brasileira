@@ -60,6 +60,21 @@ test('0.45 depois de avançar, a ficha oferece voltar e a idade e o ano voltam',
   assert.equal(j.voltaDisponivel(), false, 'só volta um ano por vez');
 });
 
+test('0.45.1 guarda até 5 anos e dá para voltar vários, um de cada vez', () => {
+  const j = jogo();
+  const idade0 = j.personagem().age;
+  for (let i = 0; i < 7; i++) { j.ageUp(); j.fechar(); }
+  assert.equal(j.personagem().age, idade0 + 7);
+  j.abrirFicha();
+  assert.match(j.fichaHtml(), /5 anos guardados/);
+  for (let i = 1; i <= 5; i++) {
+    assert.ok(j.voltaAplicar(), 'volta ' + i);
+    assert.equal(j.personagem().age, idade0 + 7 - i);
+  }
+  assert.equal(j.voltaDisponivel(), false, 'acabaram as cópias');
+  assert.equal(j.voltaAplicar(), false);
+});
+
 test('0.45 o ano refeito usa outro sorteio e dá para avançar de novo', () => {
   const j = jogo();
   const seed0 = j.personagem().seed;

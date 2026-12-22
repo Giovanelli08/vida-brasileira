@@ -4,6 +4,11 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.45.1 — Voltar vários anos
+
+- O jogo agora guarda os **últimos 5 anos**, e o botão de voltar no tempo pode ser usado várias vezes seguidas (a ficha mostra quantos anos estão guardados).
+- O botão deixou de ser transparente. Jogos começados antes da 0.45 não têm cópia do passado: o botão fica desativado até o próximo "Avançar um ano".
+
 ## Versão 0.45 — Voltar no tempo
 
 - **Botão escondido na ficha:** clique na foto do personagem e role até o fim da ficha. Lá, bem discreto, fica o botão **"⏳ Voltar um ano no tempo"**.
