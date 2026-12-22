@@ -4,6 +4,13 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.47 — Personagens com cara própria
+
+- **Novo desenho para todo mundo:** os retratos do jogo agora seguem a xilogravura de cordel. Rosto em três quartos, contorno de tinta grosso, cores chapadas, sombra e brilho "talhados" na madeira e raios de sol no fundo. Vale para o seu personagem, a família, os amigos, os amores e todos os outros.
+- **Tudo redesenhado:** 28 cabelos, 9 barbas, 12 roupas, 7 chapéus e 16 acessórios, com as mesmas opções de antes. Nenhuma vida salva perde a aparência.
+- **Rostos diferentes entre si:** o formato do rosto, o nariz e os olhos mudam de verdade o retrato, e cada pessoa tem uma cor de fundo que a acompanha a vida toda.
+- **A idade aparece:** bebê, criança, adolescente, adulto e idoso têm proporções próprias, com sulcos e cabelo grisalho a partir da meia-idade. Idosos só usam óculos se você escolher.
+
 ## Versão 0.46.1 — Nomes reais das redes sociais
 
 - As plataformas agora usam os nomes reais: **Instagram** (fotos e stories), **TikTok** (vídeos curtos) e **YouTube** (vídeos longos e lives). A rede das lutas, que se chamava Ringue, passou a ser o **X**, onde o mundo da luta se reúne. Valem para os textos, os formatos de post, os eventos e os avisos.
