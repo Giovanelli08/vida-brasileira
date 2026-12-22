@@ -119,6 +119,7 @@ test('0.43 herança: o ano do calendário depende do nascimento do novo personag
   const { j } = comFilhos();
   const antes = j.year();
   j.die('teste'); j.clicar(/Continuar como Marta/);
+  j.personagem().seed = 1; // sem isto, o herdeiro morria num acidente em 0,2% das execuções
   j.ageUp(); while (j.Q.length) { const b = j.mc().find(b => !b.disabled); if (!b) break; b.onclick(); }
   assert.equal(j.year(), antes + 1);
 });
