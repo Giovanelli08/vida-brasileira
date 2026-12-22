@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.44.1 — Menos lesões no MMA
+
+- As chances de lesão no treino, no sparring, nos campeonatos das artes e nas lutas de MMA caíram para cerca de um terço do que eram. Lutar em rounds mais longos e perder ainda aumentam o risco, mas bem menos.
+
 ## Versão 0.44 — MMA completo: do amador ao UFC, com nove artes marciais
 
 - **Nova aba MMA** no lugar do Jiu-Jitsu. Dentro dela ficam o painel do MMA e uma sub-aba para cada arte marcial: Jiu-Jitsu (o sistema que já existia), Muay Thai, Boxe, Kickboxing, Wrestling, Judô, Karatê, Taekwondo, Capoeira e Luta Livre.
