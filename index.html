@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.44.1</title>
+<title>Vida Brasileira — 0.45</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -638,12 +638,42 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 @media(max-width:999px){
   #game:has(#sheet:not([hidden])) .attributes{display:none}
 }
+
+/* 0.45: voltar no tempo */
+.voltatempo{margin:28px 0 8px;text-align:center}
+.voltatempo button{background:none;border:1px dashed currentColor;color:inherit;opacity:.32;font:inherit;font-size:12px;padding:8px 14px;border-radius:999px;cursor:pointer;transition:opacity .2s}
+.voltatempo button:hover:not(:disabled),.voltatempo button:focus-visible{opacity:.95}
+.voltatempo button:disabled{opacity:.16;cursor:default}
+#voltaFx{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,#2b1a73 0%,#0b0626 62%,#02010a 100%);opacity:0;animation:vfIn .28s ease-out forwards;color:#fff;text-align:center}
+#voltaFx.sai{animation:vfOut .7s ease-in forwards}
+#voltaFx .raios{position:absolute;inset:0;width:100%;height:100%}
+#voltaFx .raio{fill:none;stroke:#eef6ff;stroke-width:.55;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 2px #9bd6ff) drop-shadow(0 0 7px #7a5cff);opacity:0;animation:vfRaio .7s steps(1) infinite}
+#voltaFx .raio.fino{stroke-width:.25}
+#voltaFx .relogio{position:relative;width:min(56vw,230px);height:min(56vw,230px);border-radius:50%;border:6px solid #d8c9ff;box-shadow:0 0 46px #7a5cff,inset 0 0 36px #7a5cff;animation:vfPulso .9s ease-in-out infinite alternate}
+#voltaFx .relogio i{position:absolute;left:50%;bottom:50%;width:5px;margin-left:-2.5px;background:#fff;border-radius:3px;transform-origin:50% 100%;box-shadow:0 0 8px #fff}
+#voltaFx .relogio .longo{height:42%;animation:vfGiraLongo 1.5s cubic-bezier(.5,0,.3,1) forwards}
+#voltaFx .relogio .curto{height:28%;width:7px;margin-left:-3.5px;animation:vfGiraCurto 1.5s cubic-bezier(.5,0,.3,1) forwards}
+#voltaFx .relogio b{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff}
+#voltaFx .texto{position:absolute;left:0;right:0;bottom:15%;padding:0 16px}
+#voltaFx .texto strong{display:block;font-size:clamp(40px,12vw,76px);line-height:1;letter-spacing:.04em;text-shadow:0 0 18px #8f7bff,0 0 40px #5b3df5}
+#voltaFx .texto span{display:block;margin-top:10px;font-size:14px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+#voltaFx .clarao{position:absolute;inset:0;background:#fff;opacity:0;animation:vfClarao 2.4s linear forwards}
+#game.treme,body.treme{animation:vfTreme .12s linear 10}
+@keyframes vfIn{to{opacity:1}}
+@keyframes vfOut{from{opacity:1}to{opacity:0}}
+@keyframes vfRaio{0%{opacity:0}6%{opacity:1}14%{opacity:.15}22%{opacity:1}34%{opacity:0}100%{opacity:0}}
+@keyframes vfPulso{from{transform:scale(.96)}to{transform:scale(1.04)}}
+@keyframes vfGiraLongo{from{transform:rotate(0)}to{transform:rotate(-1080deg)}}
+@keyframes vfGiraCurto{from{transform:rotate(0)}to{transform:rotate(-90deg)}}
+@keyframes vfClarao{0%,40%{opacity:0}46%{opacity:1}52%{opacity:.9}64%{opacity:.1}70%{opacity:.7}82%,100%{opacity:0}}
+@keyframes vfTreme{0%{transform:translate(0,0)}25%{transform:translate(-5px,3px)}50%{transform:translate(4px,-4px)}75%{transform:translate(-3px,-2px)}100%{transform:translate(0,0)}}
+@media(prefers-reduced-motion:reduce){#voltaFx .raios,#voltaFx .clarao{display:none}#voltaFx .relogio,#voltaFx .relogio i{animation:none}#game.treme,body.treme{animation:none}}
 </style>
 </head>
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.44.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.45</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -671,7 +701,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.44.1</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.45</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -766,6 +796,7 @@ const SONS={
   dim(){tom(330,0,.16,{vol:.1,slide:-90})},
   dado(){for(let i=0;i<6;i++)tom(400+Math.random()*700,i*.045,.05,{tipo:'square',vol:.06});tom(1047,.3,.2,{tipo:'triangle',vol:.13})},
   ano(){ruido(0,.3,{vol:.06,de:300,ate:3500});[392,523,659].forEach((f,i)=>tom(f,.12+i*.08,.15,{tipo:'triangle',vol:.15}));tom(1047,.4,.35,{vol:.12})},
+  volta(){ruido(0,.9,{vol:.11,de:6000,ate:300});tom(1000,0,1.25,{tipo:'sawtooth',vol:.05,slide:-800,filtro:1800});ruido(1.2,.5,{vol:.18,de:3200,ate:90});tom(70,1.2,.7,{tipo:'sine',vol:.22,slide:-30})},
   conquista(){[523,659,784,1047,1319].forEach((f,i)=>tom(f,i*.07,.22,{tipo:'triangle',vol:.19}));tom(2093,.4,.45,{vol:.08});tom(1568,.46,.45,{vol:.08});ruido(.35,.3,{vol:.04,de:2000,ate:7000})}
 };
 function tocar(nome){
@@ -16365,6 +16396,7 @@ function ofertaSairDeCasa(){
 }
 function ageUp(){
   if(!P?.vivo||Q.length||P.episodio)return;
+  voltaGuardar();
   tocar('ano');SOM.calar=true;if(typeof setTimeout==='function')setTimeout(()=>{SOM.calar=false},0);else SOM.calar=false;
   open=false;
   closeSheet();
@@ -16665,7 +16697,7 @@ function assumirFilho(id){
     for(const g of ['F','M'])P.familia.push(npcFamilia(g,segundo.a+rnd(19,36),(g==='F'?'Avó':'Avô')+' '+lado2,pick(NM[g])+' '+(g==='M'?ultimoSobrenome(segundo.n):sobrenomeOutro(sobMae,sobPai))));
   }
   newYear();
-  Q.length=0;aplicarEstadoHud();ultimaVista=null;ultimoLog='';closeSheet();
+  Q.length=0;voltaLimpar();aplicarEstadoHud();ultimaVista=null;ultimoLog='';closeSheet();
   const o=P.g==='F'?'a':'o',mae=v.g==='F';
   log(`Você agora é ${P.nome}, ${f.adotado?'adotad':'filh'}${o} de ${v.nome}, que faleceu em ${ano}. A vida continua na mesma família, ${P.age===0?'e você acabou de chegar ao mundo':'aos '+P.age+' ano'+(P.age===1?'':'s')}.`,G);
   if(h.cada>0){
@@ -17492,6 +17524,7 @@ function renderSheet(reset=false){
     const r=P.ultimoRelatorio;
     h+='<h5>Último fechamento anual</h5>'+facts([['Ano',r.ano],['Salário',R$(reais(r.salarioCent))],['Receitas',R$(reais(r.receitaCent))],['Despesas',R$(reais(r.despesasCent))],['Caixa ao encerrar',R$(reais(r.caixaDepoisCent??P.caixaCent))],['Patrimônio líquido',R$(reais(r.patrimonioCent??patrimonio()))]]);
   }
+  if(sheet==='f'){const vp=voltaCopia();h+=`<div class="voltatempo"><button type="button" data-volta="1"${vp?'':' disabled'} title="Volta para o momento em que você avançou o último ano">⏳ ${vp?'Voltar um ano no tempo':'Nenhum ano para voltar ainda'}</button></div>`}
   box.innerHTML=decorarAcoes(h,sheet);box.scrollTop=reset?0:scroll;
 }
 function executarAcao(k){
@@ -17568,6 +17601,7 @@ $('acts').addEventListener('click',e=>{
   if(!b||b.disabled||!P||open||!sheet)return;
   if(b.dataset.relId!=null){relPerfil=b.dataset.relId;renderSheet(true);return}
   if(b.dataset.k==='rel-voltar'){relPerfil=null;renderSheet(true);return}
+  if(b.dataset.volta!=null){voltarNoTempo();return}
   if(!P.vivo)return;
   if(b.dataset.p!=null){executarRelacao(b.dataset.p,+b.dataset.j);return}
   executarAcao(b.dataset.k);
@@ -18489,9 +18523,72 @@ function anoLote021(){
   if(orc>0&&eventoAtip())orc--;
 }
 
+// ---------- voltar no tempo (0.45) ----------
+// A cada virada de ano o jogo guarda uma cópia do estado de antes de avançar. O botão escondido da ficha
+// restaura essa cópia (com outro sorteio, para o ano não se repetir igualzinho).
+let VOLTA=null;
+function voltaGuardar(){try{VOLTA=JSON.stringify(P);localStorage.setItem('vida-br-volta',VOLTA)}catch(e){}}
+function voltaLimpar(){VOLTA=null;try{localStorage.removeItem('vida-br-volta')}catch(e){}}
+function voltaCopia(){
+  if(!P)return null;
+  let t=VOLTA;if(!t){try{t=localStorage.getItem('vida-br-volta')}catch(e){}}
+  if(!t)return null;
+  try{
+    const p=JSON.parse(t);
+    if(p&&p.nome===P.nome&&p.ano0===P.ano0&&(p.geracao||1)===(P.geracao||1)&&p.age<=P.age)return p;
+  }catch(e){}
+  return null;
+}
+function voltaDisponivel(){return !!voltaCopia()}
+function voltaAplicar(){
+  const p=voltaCopia();if(!p)return false;
+  p.seed=(Math.random()*4294967296)>>>0||1;
+  Q.length=0;open=false;
+  P=migrate(p);voltaLimpar();
+  aplicarEstadoHud();ultimaVista=null;ultimoLog='';closeSheet();show('game');
+  log('⏳ Você voltou no tempo para '+year()+', aos '+P.age+(P.age===1?' ano':' anos')+'. O futuro vai ser outro.',G);
+  save();render();
+  if(P.vivo&&EPISODIOS[P.episodio])abrirEpisodio();else if(P.vivo&&P.reality)etapaReality();
+  return true;
+}
+function voltaRaio(x0,y0,x1,y1,ramo){
+  const n=9,pts=[[x0,y0]];
+  for(let i=1;i<n;i++){const t=i/n;pts.push([x0+(x1-x0)*t+(Math.random()-.5)*14,y0+(y1-y0)*t+(Math.random()-.5)*5])}
+  pts.push([x1,y1]);
+  let d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
+  if(ramo){const k=pts[3+Math.floor(Math.random()*3)];d+=' M'+k[0].toFixed(1)+','+k[1].toFixed(1)+' L'+(k[0]+(Math.random()-.5)*28).toFixed(1)+','+(k[1]+14+Math.random()*14).toFixed(1)}
+  return d;
+}
+function voltaEfeito(anoDe,anoPara,aoMeio){
+  if(typeof document==='undefined'||!document.body||!document.createElement){aoMeio();return}
+  const fx=document.createElement('div');fx.id='voltaFx';fx.setAttribute('aria-hidden','true');
+  let raios='';
+  for(let i=0;i<9;i++){
+    const x=6+Math.random()*88,fino=i%3===2;
+    raios+='<path class="raio'+(fino?' fino':'')+'" d="'+voltaRaio(x,-2,x+(Math.random()-.5)*30,102,!fino)+'" style="animation-delay:'+Math.round(Math.random()*650)+'ms;animation-duration:'+(520+Math.round(Math.random()*500))+'ms"/>';
+  }
+  fx.innerHTML='<svg class="raios" viewBox="0 0 100 100" preserveAspectRatio="none">'+raios+'</svg><div class="relogio"><i class="longo"></i><i class="curto"></i><b></b></div><div class="texto"><strong id="voltaAno">'+anoDe+'</strong><span>Voltando no tempo</span></div><div class="clarao"></div>';
+  document.body.append(fx);
+  tocar('volta');vibrar([60,40,120,40,200]);
+  const alvo=document.body;alvo.classList?.add('treme');
+  setTimeout(()=>{const a=document.getElementById('voltaAno');if(a)a.textContent=anoPara},1050);
+  setTimeout(()=>{alvo.classList?.remove('treme');aoMeio()},1250);
+  setTimeout(()=>fx.classList?.add('sai'),1900);
+  setTimeout(()=>fx.remove?.(),2650);
+}
+function voltarNoTempo(){
+  if(!P||open||!voltaDisponivel())return false;
+  const p=voltaCopia(),de=year(),para=(p.ano0??ANO0)+p.age;
+  ask('⏳ Voltar um ano no tempo',`Você vai voltar para ${para}, aos ${p.age} ${p.age===1?'ano':'anos'}, exatamente como estava antes de avançar. Tudo o que aconteceu depois disso será desfeito, mas os sorteios do ano serão outros.`,[
+    ['Voltar no tempo',()=>{setTimeout(()=>voltaEfeito(de,para,voltaAplicar),0);return''}],
+    ['Ficar no presente',()=>'']
+  ]);
+  return true;
+}
+
 // ---------- salvar ----------
 function save(){try{if(P)localStorage.setItem('vida-br',JSON.stringify(P))}catch(e){}}
-function toStart(){P=null;aplicarEstadoHud();ultimaVista=null;ultimoLog='';closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');sortearNascimento();preview()}
+function toStart(){P=null;voltaLimpar();aplicarEstadoHud();ultimaVista=null;ultimoLog='';closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');sortearNascimento();preview()}
 $('newb').onclick=()=>{if(open||!P)return;if(!P.vivo&&herdeirosVivos().length){escolhaFimDeVida('Quem continua a história da família?');return}ask('Começar uma nova vida','A vida atual será substituída. Quer continuar?',[
   ['Continuar jogando',()=>''],['Começar nova vida',()=>{Q.length=0;toStart();return''}]
 ])};
