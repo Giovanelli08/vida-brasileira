@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.50.1</title>
+<title>Vida Brasileira — 0.51</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -264,6 +264,7 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 .pol-hero{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;color:#fff;background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 55%,#0f172a));box-shadow:0 10px 26px color-mix(in srgb,var(--pc) 35%,transparent);margin-bottom:12px}
 .pol-hero b{display:block;font:800 19px Rubik,system-ui}.pol-hero small{opacity:.9}
 .pol-ico{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:rgba(255,255,255,.2);box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.letra-prova{display:inline-block;min-width:1.5em;margin-right:.45em;font-weight:800}
 .pol-meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:4px 0 12px}
 .pol-meter{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:13px}.pol-meter b{font:800 13px Rubik,system-ui}
 .pol-meter i{grid-column:1/-1;height:9px;border-radius:99px;background:light-dark(#e8eef0,#22302b);overflow:hidden}.pol-meter em{display:block;height:100%;border-radius:99px}
@@ -758,7 +759,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.50.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.51</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -786,7 +787,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.50.1</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.51</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -1045,7 +1046,7 @@ function anoEscola(t){
   if(!P.sch||!e||!e.nivel||e.nivel==='pre')return;
   if(!Object.keys(e.afin).length)for(const m of MATERIAS)e.afin[m]=rnd(-8,8)/10;
   const a=e.ano||{},estudo=Math.min(3,t?.contagem?.estudo||0);
-  const base=3.9+P.s.int/24+(P.sch==='particular'?.5:0)+estudo*.55+(a.reforco?.6:0)+(a.colar?.5:0)-(a.matar?.5:0)-(a.suspenso?.4:0)-(P.s.fel<35?.5:0);
+  const base=3.9+P.s.int/24+(P.sch==='particular'?.5:P.sch==='militar'?.6:0)+estudo*.55+(a.reforco?.6:0)+(a.colar?.5:0)-(a.matar?.5:0)-(a.suspenso?.4:0)-(P.s.fel<35?.5:0);
   const notas=MATERIAS.map(m=>[m,Math.round(cl(base+(e.afin[m]||0)+rnd(-12,12)/10,0,10)*10)/10]);
   const media=Math.round(notas.reduce((x,[,v])=>x+v,0)/notas.length*10)/10;
   let aprovado=media>=5,conselho=false;
@@ -1073,20 +1074,28 @@ function anoEscola(t){
   }else if(nivel==='medio'&&e.serie>3)concluirMedio();
 }
 function escolherCaminhoMedio(){
+  if(noCM()){
+    P.mil.cm.turma='oficiais';
+    ask('Ensino médio no colégio militar','A boina ganhou uma listra nova. Agora dá para tentar uma escola militar de ensino médio, em internato, ou seguir no seu colégio, na turma que combina com o seu concurso.',[
+      ['Continuar e escolher a turma',()=>escolherTurmaCM()],['Prestar EPCAR ou Colégio Naval',()=>menuFundamental()]],0,{});
+    return;
+  }
   const tec=(n,trilha)=>()=>{P.escola.tecnico=n;habilidade(trilha,20);S('int',3);return [`Você vai fazer o ensino médio técnico em ${n.toLowerCase()}: aulas de manhã e de tarde, mas com uma profissão na mão.`,G]};
   ask('Ensino médio: qual caminho?','O ensino médio regular prepara para o ENEM. O técnico junta o médio com uma profissão, mas toma mais tempo.',[
     ['Ensino médio regular',()=>'Você vai focar no ENEM e na vida de estudante.'],
     ['Técnico em Informática',tec('Informática','software')],
     ['Técnico em Enfermagem',tec('Enfermagem','tecnica')],
-    ['Técnico em Administração',tec('Administração','atendimento')]
+    ['Técnico em Administração',tec('Administração','atendimento')],
+    ...(temNanismo()?[]:[['Prestar um concurso militar: EPCAR ou Colégio Naval',()=>menuFundamental()]])
   ]);
 }
 function concluirMedio(){
-  const e=P.escola;P.ed=2;P.sch=null;e.nivel='';
+  const e=P.escola,cm=noCM()?P.mil.cm:null;P.ed=2;P.sch=null;e.nivel='';
   registrarEducacao('Ensino médio','Conclusão');
   log(`Você terminou o ensino médio${e.mediaMedio?` com média ${fmtNota(e.mediaMedio)}`:''}${e.tecnico?` e diploma de técnico em ${e.tecnico.toLowerCase()}`:''}. Formatura!`,G);
   tocar('conquista');confete(26);
-  ask('Fim do ensino médio','Você terminou o ensino médio. E agora?',[['Fazer o ENEM e tentar a faculdade',()=>{enem();return''}],['Começar a trabalhar',()=>'Hora de procurar emprego. Abra a Carreira.'],['Tirar um ano sabático',()=>{S('fel',5);return'Um ano para descobrir o que quer da vida.'}]]);
+  if(cm){formaturaCM(cm);return}
+  ask('Fim do ensino médio','Você terminou o ensino médio. E agora?',[['Fazer o ENEM e tentar a faculdade',()=>{enem();return''}],...(P.age<=24?[['Prestar um concurso militar ou o ITA',()=>menuProvas()]]:[]),['Começar a trabalhar',()=>'Hora de procurar emprego. Abra a Carreira.'],['Tirar um ano sabático',()=>{S('fel',5);return'Um ano para descobrir o que quer da vida.'}]]);
 }
 function anoFaculdade(t){
   const f=P.fac;if(!f)return;
@@ -1130,6 +1139,7 @@ function defenderTcc(p){
 }
 function formarFaculdade(){
   const f=P.fac,c=f.c;
+  if(f.inst)P.mil=MIL();
   P.ed=3;P.cur=c;registrarEducacao(c,'Conclusão · CR '+fmtNota(f.cr));habilidade(trilhaCurso(c),30);
   P.fac=null;S('fel',10);tocar('conquista');confete(34);
   log(`Você se formou em ${c}! CR final ${fmtNota(f.cr)}${f.cr>=8.5?' · com louvor':''}. Diploma na parede da sala.`,G);
@@ -1137,17 +1147,18 @@ function formarFaculdade(){
     ['Festa de formatura (R$ 3.000)',()=>{M(-3000,'Festa de formatura');S('fel',10);return ['A turma inteira foi, teve discurso, lágrima e muita foto.',G]},()=>!temSaldo(3000)],
     ['Só pegar o diploma',()=>{S('fel',2);return 'Cerimônia rápida e almoço em casa.'}]
   ]);
+  if(f.inst)formaturaElite(f.inst);
 }
 function estudosFacts(){
   const r=[];
   if(P.sch&&P.escola?.nivel){const e=P.escola,u=e.boletins.at(-1);
-    r.push(['Escola',`${serieTxt(e)} · ${P.sch}`]);
+    r.push(['Escola',`${serieTxt(e)} · ${noCM()?P.mil.cm.n:P.sch}`]);
     if(e.tecnico)r.push(['Caminho',`Técnico em ${e.tecnico.toLowerCase()}`]);
     if(u)r.push(['Último boletim',`média ${fmtNota(u.media)} · ${u.aprovado?'aprovação':'reprovação'}`]);
     if(e.reprov)r.push(['Reprovações',String(e.reprov)]);
   }
   if(P.fac){const f=P.fac,total=CURSOS[f.c][2]*2,limite=total+Math.ceil(total/2);
-    r.push(['Curso',`${f.c} · ${{fed:'federal',prouni:'ProUni',fam:'particular (família paga)',pago:'particular',fies:'particular com FIES'}[f.pay]||f.pay}`]);
+    if(f.inst)r.push(['Instituto',PROVAS_MIL[f.inst.toLowerCase()].esc]);r.push(['Curso',`${f.c} · ${{fed:'federal',prouni:'ProUni',fam:'particular (família paga)',pago:'particular',fies:'particular com FIES'}[f.pay]||f.pay}`]);
     r.push(['Semestres',`${Math.min(f.sem,total)} de ${total} concluídos · cursando o ${f.periodo+1}º`]);
     r.push(['CR (nota média)',f.cr?fmtNota(f.cr):'—']);
     if(f.atrasos)r.push(['Reprovações em semestres',String(f.atrasos)]);
@@ -1221,6 +1232,7 @@ const EVENTOS_ESTUDOS=[
 ];
 function eventoEstudos(){
   if(!P.vivo||!chance(.65))return false;
+  if(noCM()&&eventoCM())return true;
   const doEscola=!!(P.sch&&P.escola?.nivel&&P.escola.nivel!=='pre'),daFac=!!P.fac;
   const pool=EVENTOS_ESTUDOS.filter(e=>((e.esc&&doEscola&&P.age>=e.a[0]&&P.age<=e.a[1])||(e.fac&&daFac&&(!e.ok||e.ok())))&&!(P.eventosVida['est:'+e.id]!=null&&year()-P.eventosVida['est:'+e.id]<3));
   if(!pool.length)return false;
@@ -10089,7 +10101,7 @@ const CORPORACOES={
     unidades:['Infantaria','Brigada de Infantaria de Selva','Fronteira','Brigada Paraquedista','Forças Especiais'],especial:'Forças Especiais',curso:'Curso de Forças Especiais'}
 };
 const RISCO_UNIDADE={'Força Tática':1.6,'Batalhão de Choque':1.5,'Operações Especiais':2.2,'BOPE':2.8,'Narcóticos':1.5,'Antissequestro':1.7,'Fronteira':1.5,'Grupo tático':1.9,'Combate a incêndio industrial':1.5,'Grupamento aéreo':1.4,'Fuzileiros Navais':1.3,'Esquadrão de caça':1.3,'Brigada Paraquedista':1.3,'Forças Especiais':1.8};
-function novaFarda(){return {corp:null,trilha:null,posto:0,unidade:null,merito:50,disciplina:70,integridade:100,anos:0,anosPosto:0,medalhas:[],cursos:[],cursosCarr:[],espec:[],cargo:null,cargosFeitos:[],cargoAnos:0,missoes:0,ferimentos:0,punicoes:0,miliciano:false,alistado:false,historico:[],eventos:{},flags:{}}}
+function novaFarda(){return {corp:null,trilha:null,posto:0,unidade:null,merito:50,disciplina:70,integridade:100,anos:0,anosPosto:0,medalhas:[],cursos:[],cursosCarr:[],espec:[],cargo:null,cargosFeitos:[],cargoAnos:0,academia:null,formacao:null,missoes:0,ferimentos:0,punicoes:0,miliciano:false,alistado:false,historico:[],eventos:{},flags:{}}}
 const naFarda=()=>!!P.farda?.corp;
 const corpAtual=()=>CORPORACOES[P.farda?.corp]||null;
 const trilhaAtual=()=>corpAtual()?.trilhas[P.farda.trilha]||null;
@@ -10098,7 +10110,7 @@ function generoPosto(t){
   if(P.g!=='F')return t;
   return t.replace(/^Investigador/,'Investigadora').replace(/^Delegado/,'Delegada').replace(/Diretor-Geral/,'Diretora-Geral').replace(/^Aprendiz-marinheiro/,'Aprendiz-marinheira').replace(/^Marinheiro$/,'Marinheira').replace(/^Aluno/,'Aluna');
 }
-function nomePosto(i=P.farda.posto){const t=trilhaAtual();return t?generoPosto(t.postos[Math.min(i,t.postos.length-1)]):''}
+function nomePosto(i){const t=trilhaAtual(),ac=i==null&&P.farda.academia;if(t&&ac){const l=PROVAS_MIL[ac.k].aluno;return nomeAlunoMil(l[Math.min(ac.ano,l.length-1)])}i??=P.farda.posto;return t?generoPosto(t.postos[Math.min(i,t.postos.length-1)]):''}
 function registrarFarda(tipo,detalhe=''){P.farda.historico.push({ano:year(),tipo,detalhe});if(P.farda.historico.length>40)P.farda.historico.shift()}
 function fichaSuja(){return !!(P.prisao?.historico?.some(h=>h.tipo==='Entrada na prisão')||P.crime?.prisoes||naCrime?.()||P.crime?.saiu)}
 function requisitoFarda(ck,tk){
@@ -10122,7 +10134,7 @@ function prestarConcurso(ck,tk){
   act('farda:concurso',()=>{
     const cond=P.condicionamento??50;
     if(cond<30||P.s.sau<45)return ['Você foi reprovad'+o_a()+' no teste físico (TAF). Corrida, barra e abdominal ficaram devendo.',B];
-    const nota=.08+(P.conc||0)*.07+P.s.int/260+cond/500-t.df*.6+(ck==='eb'&&tk==='praca'?.5:0);
+    const nota=.08+(P.conc||0)*.07+P.s.int/260+cond/500-t.df*.6+pesoPrep({por:3,mat:2,hum:2})/600+(ck==='eb'&&tk==='praca'?.5:0);
     if(!chance(Math.max(.03,Math.min(.92,nota))))return [`Você não passou no concurso para ${c.n}. ${P.conc<3?'Estudar para concurso (aba Trabalho) ajuda muito.':'Faltaram poucos pontos.'}`,B];
     if(fichaSuja())return ['Você passou na prova e no TAF, mas foi cortad'+o_a()+' na investigação social: o seu passado na Justiça pesou.',B];
     entrarFarda(ck,tk);
@@ -10138,7 +10150,7 @@ function atualizarEmpregoFarda(){
 function entrarFarda(ck,tk){
   const f=P.farda;
   if(P.job)sairEmprego('Aprovação em concurso');
-  Object.assign(f,{corp:ck,trilha:tk,posto:0,unidade:CORPORACOES[ck].unidades[0],merito:50,disciplina:70,anos:0,anosPosto:0,cargo:null,cargosFeitos:[],cursosCarr:[],espec:[],cargoAnos:0});
+  Object.assign(f,{corp:ck,trilha:tk,posto:0,unidade:CORPORACOES[ck].unidades[0],merito:50,disciplina:70,anos:0,anosPosto:0,cargo:null,cargosFeitos:[],cursosCarr:[],espec:[],cargoAnos:0,academia:null,formacao:null});
   registrarFarda('Ingresso',CORPORACOES[ck].n+' · '+CORPORACOES[ck].trilhas[tk].n);
   atualizarEmpregoFarda();
 }
@@ -10146,11 +10158,11 @@ function sairFarda(motivo){
   const f=P.farda;if(!f.corp)return;
   registrarFarda('Saída',motivo);
   f.flags.ultima={corp:f.corp,posto:nomePosto(),anos:f.anos};
-  f.corp=null;f.trilha=null;f.posto=0;f.unidade=null;f.miliciano=false;f.cargo=null;
+  f.corp=null;f.trilha=null;f.posto=0;f.unidade=null;f.miliciano=false;f.cargo=null;f.academia=null;
   if(P.job?.farda)sairEmprego(motivo);
 }
 function promover(){
-  const f=P.farda,t=trilhaAtual();if(!t||f.posto>=t.postos.length-1)return false;
+  const f=P.farda,t=trilhaAtual();if(!t||f.academia||f.posto>=t.postos.length-1)return false;
   const antigo=nomePosto();f.posto++;f.anosPosto=0;
   const novo=nomePosto();registrarFarda('Promoção',novo);atualizarEmpregoFarda();S('fel',8);
   const topo=f.posto===t.postos.length-1&&f.trilha==='oficial';
@@ -10159,6 +10171,7 @@ function promover(){
 }
 function exigenciaPromocao(){
   const f=P.farda,t=trilhaAtual();if(!t)return null;
+  if(f.academia)return 'Em formação: a promoção vem com a formatura';
   if(f.posto>=t.postos.length-1)return 'Você está no topo da carreira';
   const inter=f.posto===0?1:f.trilha==='oficial'&&f.posto>=7?4:3;
   const merito=45+f.posto*5;
@@ -10676,13 +10689,15 @@ function eventoFarda(){
 }
 function alistamento(){
   P.farda.alistado=true;
+  if((noCM()||P.fac?.inst)&&P.g==='M'){log(noCM()?`Você fez 18 anos, e a junta militar adiou a incorporação até a formatura no ${P.mil.cm.n}.`:`Você fez 18 anos, e a junta militar adiou a incorporação por causa da matrícula no ${P.fac.inst}.`);return}
+  if(noCM()||P.fac?.inst)return;
   if(temNanismo()){if(P.g==='M')log('No alistamento, a junta militar dispensou você por causa da altura mínima. O Certificado de Isenção chegou pelo correio.');return}
   if(P.g==='M')ask('🪖 Alistamento militar','Você fez 18 anos e se alistou no Exército, como manda a lei. Chegou a hora de saber se vai servir.',[
-    ['Querer servir',()=>{if(naFarda())return '';entrarFarda('eb','praca');return ['Você foi incorporado como recruta: cabelo máquina zero, farda verde-oliva e um sargento gritando o seu número.',G]}],
-    ['Torcer para ser dispensado',()=>{if(naFarda())return '';if(chance(.85))return ['Excesso de contingente: dispensado. Certificado de reservista na mão.',G];entrarFarda('eb','praca');return ['Não deu: você foi incorporado como recruta.',B]}]
+    ['Querer servir',()=>{if(naFarda()||P.fac?.inst)return '';entrarFarda('eb','praca');return ['Você foi incorporado como recruta: cabelo máquina zero, farda verde-oliva e um sargento gritando o seu número.',G]}],
+    ['Torcer para ser dispensado',()=>{if(naFarda()||P.fac?.inst)return '';if(chance(.85))return ['Excesso de contingente: dispensado. Certificado de reservista na mão.',G];entrarFarda('eb','praca');return ['Não deu: você foi incorporado como recruta.',B]}]
   ]);
   else ask('🪖 Serviço militar voluntário','Você fez 18 anos e o serviço militar feminino voluntário está com inscrições abertas no Exército.',[
-    ['Me alistar como voluntária',()=>{if(naFarda())return '';entrarFarda('eb','praca');return ['Você foi incorporada como recruta. Uma das primeiras mulheres da turma do seu quartel.',G]}],
+    ['Me alistar como voluntária',()=>{if(naFarda()||P.fac?.inst)return '';entrarFarda('eb','praca');return ['Você foi incorporada como recruta. Uma das primeiras mulheres da turma do seu quartel.',G]}],
     ['Não tenho interesse',()=>'Você seguiu outro caminho.']
   ]);
 }
@@ -10694,6 +10709,7 @@ function anoFarda(){
   if(estaPreso()){expulsarFarda('Exclusão por condenação');log('Você foi excluíd'+o_a()+' da corporação depois da condenação.',B);return}
   if(P.guerra?.ativa||invFront()){f.anos++;f.anosPosto++;return}
   f.anos++;f.anosPosto++;
+  if(f.academia){anoAcademia();return}
   if(f.corp==='eb'&&f.trilha==='praca'&&f.posto<=1&&!f.flags.engajou){
     f.flags.engajou=year();
     ask('Fim do serviço militar','Seu ano de serviço obrigatório acabou. O comandante quer saber: você engaja ou dá baixa?',[
@@ -10728,20 +10744,25 @@ function renderFarda(){
     h+=`<div class="pol-hero" style="--pc:#3f6212"><div class="pol-ico">🎖️</div><div><b>Sem farda</b><small>${esc(f.flags.ultima?'Última: '+f.flags.ultima.posto+' · '+CORPORACOES[f.flags.ultima.corp].s:'Segurança pública e Forças Armadas')}</small></div></div>`;
     h+=fatos([['Preparação para concurso',String(P.conc||0)],['Condicionamento físico',(P.condicionamento??50)+'%'],['Investigação social',fichaSuja()?'Reprova (passado na Justiça)':'Ficha limpa']]);
     h+='<p class="relmuted">Cada concurso só pode ser prestado uma vez por ano. Estudar para concurso (sub-aba Trabalho) e manter o condicionamento físico aumentam as chances.</p>';
+    h+=renderEscolaMilitar(btn,barra,fatos);
     for(const [ck,c] of Object.entries(CORPORACOES)){
+      if(ck==='mb'||ck==='fab')continue; // entram pelos concursos reais, acima
       h+=`<h5>${c.ico} ${c.n}</h5>`;
-      for(const [tk,t] of Object.entries(c.trilhas))h+=btn(`farda:entrar:${ck}:${tk}`,'Concurso: '+t.n,`${t.ed>=3?'Ensino superior':t.ed?'Ensino médio':'Sem exigência de estudo'}${t.cur?' em '+t.cur:''} · ${t.idade[0]} a ${t.idade[1]} anos · ${R$(t.sal[0])}/mês`,requisitoFarda(ck,tk)||bloqueioTempo('farda:concurso'));
+      for(const [tk,t] of Object.entries(c.trilhas))if(ck!=='eb'||tk==='praca')h+=btn(`farda:entrar:${ck}:${tk}`,ck==='eb'?'Serviço militar: soldado':'Concurso: '+t.n+(ck==='pm'&&tk==='oficial'&&P.uf==='São Paulo'?' · Barro Branco':''),`${t.ed>=3?'Ensino superior':t.ed?'Ensino médio':'Sem exigência de estudo'}${t.cur?' em '+t.cur:''} · ${t.idade[0]} a ${t.idade[1]} anos · ${R$(t.sal[0])}/mês`,requisitoFarda(ck,tk)||bloqueioTempo('farda:concurso'));
     }
   }else{
     const c=corpAtual(),t=trilhaAtual(),ex=exigenciaPromocao();
     h+=`<div class="pol-hero" style="--pc:${c.cor}"><div class="pol-ico">${c.ico}</div><div><b>${esc(nomePosto())}</b><small>${esc(c.n+' · '+f.unidade+(f.miliciano?' · vida dupla':''))}</small></div></div>`;
     h+=`<div class="pol-meters">${barra('Mérito',f.merito,'linear-gradient(90deg,#f59e0b,#ea580c)','🏅')}${barra('Disciplina',f.disciplina,'linear-gradient(90deg,#22c55e,#15803d)','🫡')}${barra('Condicionamento',P.condicionamento??50,'linear-gradient(90deg,#0ea5e9,#6366f1)','💪')}${barra('Integridade',f.integridade,'linear-gradient(90deg,#94a3b8,#334155)','⚖️')}</div>`;
     h+=fatos([['Salário',R$(salarioFarda())+'/mês'],['Tempo de serviço',f.anos+' ano(s)'+(f.anos>=30?' · pode ir para a reserva':'')],['Próximo posto',t.postos[f.posto+1]?generoPosto(t.postos[f.posto+1])+' · '+(ex||'na próxima virada do ano'):'Topo da carreira'],['Unidade',f.unidade],['Cursos',f.cursos.join(', ')||'—'],['Medalhas',f.medalhas.length?f.medalhas.length+' · '+f.medalhas.slice(-2).join(', '):'—'],['Ocorrências e missões',String(f.missoes)],['Punições',String(f.punicoes)],['Ferimentos em serviço',String(f.ferimentos)]]);
-    h+=renderMilitarExtra();
+    if(f.academia){const a=f.academia,e=PROVAS_MIL[a.k];h+=`<h5>${e.ico} ${esc(e.esc)}</h5><div class="pol-meters">${barra('Classificação na turma',a.classe,'linear-gradient(90deg,#a855f7,#6d28d9)','📋')}</div>`+fatos([['Ano de formação',`${a.ano+1}º de ${a.total}`],['Sede',a.k==='espcex'&&a.ano>0?'Resende (RJ)':e.cid],['Reprovações',a.reprov+' (a segunda desliga)']])+btn('cm:estudo','📚 Estudar para as provas da academia','Preparo + · ajuda a média do ano',bloqueioTempo('est:mil'))}
+    else h+=renderMilitarExtra();
+    if(!f.academia&&f.trilha==='praca')h+=renderEscolaMilitar(btn,barra,fatos);
+    if(f.formacao)h+=`<p class="relmuted">🎓 Formação: ${esc(PROVAS_MIL[f.formacao.k].esc)}, turma de ${f.formacao.ano}${f.formacao.pos?`, ${f.formacao.pos}º lugar`:''}.</p>`;
     const ICO={'BOPE':'💀','Rotina':'🫡','Na rua':'🚨','Missões':'🌎','Carreira':'📈','Funções':'🎖️','Cursos':'📚','Comunidade':'🤝','Folga':'💸','Saída':'🚪'};
     let g='';
     for(const a of ACOES_FARDA){
-      if(!a.ok())continue;
+      if(f.academia&&!ACOES_ACAD.includes(a.k)||!a.ok())continue;
       if(a.grp!==g){g=a.grp;h+=`<h5>${ICO[g]} ${g}</h5>`}
       h+=btn('farda:'+a.k,a.k==='curso'?'Fazer o '+c.curso:a.n,a.d,(a.dis&&a.dis())||(a.free?'':bloqueioTempo('farda:'+a.k)));
     }
@@ -10756,11 +10777,464 @@ function executarFarda(k){
   if(acao==='entrar')return prestarConcurso(a1,a2);
   if(!naFarda())return false;
   const a=ACOES_FARDA.find(x=>x.k===acao);
-  if(!a||!a.ok())return false;
+  if(!a||!a.ok()||P.farda.academia&&!ACOES_ACAD.includes(acao))return false;
   if(a.dis&&a.dis())return false;
   if(a.free){const r=a.fx();if(r){const[t,c]=Array.isArray(r)?r:[r,G];log(t,c);mostrarResultado(t,c)}render();save();return true}
   if(bloqueioTempo('farda:'+acao))return false;
   act('farda:'+acao,a.fx);return true;
+}
+
+// ---------- 0.51: colégio militar, concursos militares reais e a formação nas academias ----------
+// Escolas, cidades, idades e matérias seguem os editais de forma simplificada. Notas de corte e prazos são números do jogo.
+const MAT_MIL={mat:['Matemática','📐'],fis:['Física','⚙️'],qui:['Química','🧪'],por:['Português','📖'],ing:['Inglês','🗽'],hum:['História e Geografia','🗺️']};
+const PROVAS_MIL={
+  epcar:{n:'EPCAR',esc:'Escola Preparatória de Cadetes do Ar',ico:'🛩️',cid:'Barbacena (MG)',corp:'fab',grp:'Depois do 9º ano',fund:1,idade:[14,18],corte:58,lv:[1,2],w:{mat:3,por:3,ing:2},taf:40,d:'Ensino médio em internato, com caminho direto para a AFA'},
+  cn:{n:'Colégio Naval',esc:'Colégio Naval',ico:'⚓',cid:'Angra dos Reis (RJ)',corp:'mb',grp:'Depois do 9º ano',fund:1,idade:[14,17],corte:60,lv:[1,2],w:{mat:3,por:2,ing:2,hum:1,fis:1},taf:40,d:'Ensino médio em internato, com caminho direto para a Escola Naval'},
+  espcex:{n:'EsPCEx',esc:'Escola Preparatória de Cadetes do Exército',ico:'🪖',cid:'Campinas (SP)',corp:'eb',trilha:'oficial',grp:'Oficiais das Forças Armadas',idade:[17,22],corte:68,lv:[2],w:{mat:3,por:3,fis:2,qui:2,hum:2,ing:1},taf:45,anos:5,posto:1,aluno:['Aluno da EsPCEx','Cadete da AMAN'],d:'Um ano em Campinas e quatro na AMAN, em Resende (RJ)'},
+  afa:{n:'AFA',esc:'Academia da Força Aérea',ico:'✈️',cid:'Pirassununga (SP)',corp:'fab',trilha:'oficial',grp:'Oficiais das Forças Armadas',idade:[17,22],corte:72,lv:[2],w:{mat:3,fis:3,por:2,ing:2},taf:50,anos:4,posto:1,aluno:['Cadete da AFA'],visao:1,d:'Forma aviadores, intendentes e infantes da Aeronáutica em quatro anos'},
+  en:{n:'Escola Naval',esc:'Escola Naval',ico:'🚢',cid:'Rio de Janeiro (RJ)',corp:'mb',trilha:'oficial',grp:'Oficiais das Forças Armadas',idade:[18,22],corte:70,lv:[2],w:{mat:3,fis:3,por:2,ing:2},taf:45,anos:4,posto:1,aluno:['Aspirante da Escola Naval'],d:'Quatro anos na Ilha de Villegagnon para virar oficial da Marinha'},
+  ita:{n:'ITA',esc:'Instituto Tecnológico de Aeronáutica',ico:'🚀',cid:'São José dos Campos (SP)',eng:'fab',grp:'Engenharia de elite',idade:[16,23],corte:82,lv:[3,3,2],w:{mat:3,fis:3,qui:3,por:1,ing:1},d:'O vestibular mais temido do país · engenharia gratuita, com carreira civil ou militar'},
+  ime:{n:'IME',esc:'Instituto Militar de Engenharia',ico:'🏗️',cid:'Rio de Janeiro (RJ)',eng:'eb',grp:'Engenharia de elite',idade:[16,22],corte:80,lv:[3,3,2],w:{mat:3,fis:3,qui:3,por:1,ing:1},taf:35,d:'Engenharia do Exército, na Praia Vermelha · provas discursivas famosas pela dificuldade'},
+  essa:{n:'EsSA',esc:'Escola de Sargentos das Armas',ico:'🎖️',cid:'Três Corações (MG)',corp:'eb',trilha:'praca',grp:'Sargentos e marinheiros',idade:[17,24],corte:55,lv:[1,2],w:{mat:3,por:3,hum:2,ing:1},taf:45,anos:2,posto:3,aluno:['Aluno da EsSA'],d:'Dois anos de curso e a formatura como 3º sargento do Exército'},
+  eear:{n:'EEAR',esc:'Escola de Especialistas de Aeronáutica',ico:'🛫',cid:'Guaratinguetá (SP)',corp:'fab',trilha:'praca',grp:'Sargentos e marinheiros',idade:[17,24],corte:57,lv:[1,2],w:{mat:2,fis:2,por:3,ing:2},taf:40,anos:2,posto:1,aluno:['Aluno da EEAR'],d:'Dois anos de curso e a formatura como 3º sargento especialista'},
+  eam:{n:'EAM',esc:'Escola de Aprendizes-Marinheiros',ico:'🌊',cid:'Fortaleza, Olinda, Vila Velha ou Florianópolis',corp:'mb',trilha:'praca',grp:'Sargentos e marinheiros',idade:[18,21],corte:46,lv:[1,2],w:{mat:3,por:3,fis:2,ing:1},taf:40,anos:1,posto:1,aluno:['Aprendiz-marinheiro'],d:'Um ano de curso em internato e a formatura como marinheiro'}
+};
+const TURMAS_CM={
+  fund:{n:'Turma EPCAR e Colégio Naval',d:'Para quem quer entrar numa escola das Forças Armadas depois do 9º ano',w:{mat:3,por:3,ing:2,hum:1,fis:1}},
+  oficiais:{n:'Turma EsPCEx, AFA e Escola Naval',d:'Para ser oficial do Exército, da Aeronáutica ou da Marinha',w:{mat:3,fis:3,por:3,ing:2,qui:2,hum:2}},
+  ita:{n:'Turma ITA e IME',d:'A mais pesada: exatas de manhã, de tarde e de noite',w:{mat:3,fis:3,qui:3,por:1,ing:1}},
+  pracas:{n:'Turma EsSA, EEAR e EAM',d:'Para se formar sargento ou marinheiro mais cedo',w:{mat:3,por:3,fis:2,ing:2,hum:2}}
+};
+const GRAD_CM=['Aluno','Cabo-aluno','Sargento-aluno','Tenente-aluno','Capitão-aluno','Coronel-aluno'];
+// Cidades com Colégio Militar do Exército; quem mora em outro estado estuda no mais próximo e fica com parentes.
+const CM_UF={'Rio de Janeiro':'do Rio de Janeiro','São Paulo':'de São Paulo','Rio Grande do Sul':'de Porto Alegre','Minas Gerais':'de Belo Horizonte','Distrito Federal':'de Brasília','Bahia':'de Salvador','Pernambuco':'do Recife','Ceará':'de Fortaleza','Paraná':'de Curitiba','Amazonas':'de Manaus','Mato Grosso do Sul':'de Campo Grande','Pará':'de Belém'};
+const CM_REG={N:'de Manaus',NE:'do Recife',CO:'de Brasília',SE:'de Belo Horizonte',S:'de Curitiba'};
+const novoMil=()=>({prep:{mat:0,fis:0,qui:0,por:0,ing:0,hum:0},cm:null,formado:null,hist:[],ev:{}});
+const MIL=()=>P.mil??=novoMil();
+const noCM=()=>!!(P?.mil?.cm&&P.sch==='militar');
+const nomeCM=()=>{const u=CM_UF[P.uf];return {n:'Colégio Militar '+(u||CM_REG[P.reg]||'de Brasília'),longe:!u}};
+const gradCM=(i=P.mil.cm.grad)=>{const g=GRAD_CM[i];return P.g==='F'?g.replace('Aluno','Aluna').replace(/-aluno$/,'-aluna').replace('Capitão','Capitã'):g};
+const nomeAlunoMil=t=>P.g==='F'?t.replace(/^Aluno/,'Aluna').replace('Aprendiz-marinheiro','Aprendiz-marinheira'):t;
+const pesoPrep=w=>{const m=MIL().prep;let s=0,t=0;for(const [k,v] of Object.entries(w)){s+=v*(m[k]||0);t+=v}return s/t};
+const icoMat=i=>`<span class="letra-prova">${i}</span>`;
+const subirPrep=(k,d)=>{const m=MIL().prep;m[k]=ganho(m[k]||0,Math.round(d))};
+const cmS=d=>{const c=P.mil?.cm;if(c)c.conduta=cl(c.conduta+d)};
+const registrarMil=(tipo,detalhe)=>{const h=MIL().hist;h.push({ano:year(),tipo,detalhe});if(h.length>30)h.shift()};
+const dlgMil=(t,x,ch)=>dialogoPrioritario(t,x,ch,{});
+
+// ----- questões: matemática e física saem com números novos a cada prova -----
+const opNum=(c,ds,suf='')=>{const v=[c];for(const d of [...ds,c+1,c+2,c+3,c+5,c+7]){if(v.length>3)break;if(d>=0&&!v.includes(d))v.push(d)}return v.map(x=>String(x).replace('.',',')+suf)};
+const TRIPLOS=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15]];
+const QUEST_NUM={
+  mat:{1:[
+    ()=>{const p=pick([10,20,25,30,40]),b=rnd(2,12)*20;return [`Quanto é ${p}% de ${b}?`,opNum(p*b/100,[p*b/100+10,b-p,p])]},
+    ()=>{const a=rnd(2,7),x=rnd(3,12),b=rnd(1,15);return [`Se ${a}x + ${b} = ${a*x+b}, quanto vale x?`,opNum(x,[x+2,x-1,a+b])]},
+    ()=>{const a=rnd(4,12),b=a+rnd(1,6);return [`Um pátio retangular mede ${a} m por ${b} m. Qual é a área?`,opNum(a*b,[2*(a+b),a+b,a*b+a],' m²')]},
+    ()=>{const h=rnd(2,5),v=rnd(8,14);return [`Uma turma de ${v} alunos gasta ${v*h} cadernos. Quantos cadernos gastam ${v+4} alunos, no mesmo ritmo?`,opNum((v+4)*h,[v*h+4,(v+4)*h-h,(v+2)*h])]}],
+   2:[
+    ()=>{const a=rnd(2,9),b=rnd(a+1,12);return [`Qual é o produto das raízes de x² − ${a+b}x + ${a*b} = 0?`,opNum(a*b,[a+b,a*b-a,b-a])]},
+    ()=>{const a=rnd(2,9),r=rnd(3,7),n=pick([10,15,20]);return [`Numa PA de primeiro termo ${a} e razão ${r}, qual é o ${n}º termo?`,opNum(a+(n-1)*r,[a+n*r,n*r,a+(n-2)*r])]},
+    ()=>{const m=rnd(2,5),n=rnd(2,5);return [`Quanto vale log₂(${2**m} · ${2**n})?`,opNum(m+n,[m*n,2**m,m+n+1])]},
+    ()=>{const n=rnd(6,12);return [`De ${n} candidatos, quantas duplas diferentes dá para formar?`,opNum(n*(n-1)/2,[n*(n-1),n*2,n*n])]},
+    ()=>{const [a,b,c]=pick(TRIPLOS);return [`Um triângulo retângulo tem catetos ${a} e ${b}. Quanto mede a hipotenusa?`,opNum(c,[a+b,c+2,b+1])]},
+    ()=>[ 'Qual é o valor de sen 30° + cos 60°?',['1','√3','1/2','√3/2']]],
+   3:[
+    ()=>{const [a,b,c]=pick(TRIPLOS);return [`Qual é o módulo do número complexo ${a} + ${b}i?`,opNum(c,[a+b,a*b,c-1])]},
+    ()=>{const c=rnd(2,3),a=rnd(1,5),b=rnd(1,9);return [`Qual é o resto da divisão de x³ + ${a}x + ${b} por x − ${c}?`,opNum(c**3+a*c+b,[c**3+b,a*c+b,c**3+a+b])]},
+    ()=>{const n=rnd(5,9);return [`Qual é a soma dos coeficientes do desenvolvimento de (x + 1)^${n}?`,opNum(2**n,[n*n,2*n,2**(n-1)])]},
+    ()=>{const r=rnd(2,5),k=rnd(2,6),a=k*(r-1);return [`Quanto vale a soma infinita ${a} + ${a}/${r} + ${a}/${r*r} + …?`,opNum(k*r,[a*r+1,k*r+a,a+r+1])]},
+    ()=>{const a=rnd(3,8),b=rnd(1,4),c=rnd(1,4),d=rnd(3,8);return [`Qual é o determinante da matriz de linhas (${a}, ${b}) e (${c}, ${d})?`,opNum(a*d-b*c,[a*d+b*c,a*d,a+d+b+c])]}]},
+  fis:{1:[
+    ()=>{const v=pick([60,80,90,100]),t=rnd(2,5);return [`Um caminhão anda a ${v} km/h por ${t} horas. Que distância ele percorre?`,opNum(v*t,[v+t,v*t+v,v*(t-1)],' km')]},
+    ()=>{const m=rnd(5,80);return [`Qual é o peso de um corpo de ${m} kg, com g = 10 m/s²?`,opNum(m*10,[m,m*100,m+10],' N')]}],
+   2:[
+    ()=>{const m=rnd(2,12),a=rnd(2,9);return [`Que força resultante dá a um corpo de ${m} kg uma aceleração de ${a} m/s²?`,opNum(m*a,[m+a,m*a*2,m*a+m],' N')]},
+    ()=>{const r=rnd(2,12),i=rnd(2,9);return [`Um resistor de ${r} Ω é percorrido por ${i} A. Qual é a tensão?`,opNum(r*i,[r+i,r*i*i,r*i+r],' V')]},
+    ()=>{const t=rnd(2,6);return [`Um objeto cai do repouso por ${t} s. Com g = 10 m/s² e sem ar, quanto ele desce?`,opNum(5*t*t,[10*t,10*t*t,5*t],' m')]},
+    ()=>{const m=rnd(1,6)*2,v=rnd(3,10);return [`Qual é a energia cinética de um corpo de ${m} kg a ${v} m/s?`,opNum(m*v*v/2,[m*v,m*v*v,m*v/2],' J')]},
+    ()=>{const k=pick([36,54,72,90,108]);return [`Quanto é ${k} km/h em m/s?`,opNum(k/3.6===Math.round(k/3.6)?k/3.6:Math.round(k/3.6),[k/2,k*3,k/3+3],' m/s')]}],
+   3:[
+    ()=>{const f=rnd(3,6)*100,q=pick([25,40,50,60,75]);return [`Uma máquina de Carnot trabalha entre ${f} K e ${f*(100-q)/100} K. Qual é o rendimento?`,opNum(q,[100-q===q?q+20:100-q,q+10,q-15],'%')]},
+    ()=>{const v=rnd(2,6)*10;return [`Um projétil sai do chão com velocidade vertical de ${v} m/s. Com g = 10 m/s², quanto tempo ele fica no ar?`,opNum(v/5,[v/10,v,v/2],' s')]},
+    ()=>{const n=rnd(2,5),r=rnd(2,8);return [`Qual é a resistência equivalente de ${n} resistores de ${n*r} Ω em paralelo?`,opNum(r,[n*n*r,n*r,n+r],' Ω')]},
+    ()=>{const m=rnd(1,4),v=rnd(2,5)*2;return [`Um corpo de ${m} kg a ${v} m/s bate e gruda em outro igual, parado. Qual é a velocidade final?`,opNum(v/2,[v,v*2,v/2+3],' m/s')]}]}
+};
+const QUEST_FIXAS={
+  por:[['Assinale a frase em que a crase está correta.','Cheguei à escola cedo.','Fui à pé para a prova.','Começou à chover forte.','Escrevi à ele ontem.'],
+    ['Qual frase segue a norma-padrão?','Havia muitos candidatos na sala.','Haviam muitos candidatos na sala.','Fazem dez anos que ele serve.','Existe muitos candidatos na sala.'],
+    ['Qual é o plural de "cidadão"?','cidadãos','cidadões','cidadães','cidadãoses'],
+    ['Que figura de linguagem há em "Seus olhos são duas estrelas"?','Metáfora','Metonímia','Hipérbole','Eufemismo'],
+    ['Qual é a grafia correta?','exceção','excessão','esceção','excesão'],
+    ['Em "Embora estivesse cansado, correu", a palavra "embora" indica:','concessão','causa','condição','finalidade'],
+    ['Como se classifica o sujeito de "Choveu muito ontem"?','Oração sem sujeito','Sujeito oculto','Sujeito indeterminado','Sujeito simples'],
+    ['Em qual frase a regência está correta?','Obedeça ao comandante.','Obedeça o comandante.','Prefiro mais estudar do que dormir.','Assisti o desfile ontem, de perto.'],
+    ['Quem escreveu "Memórias Póstumas de Brás Cubas"?','Machado de Assis','José de Alencar','Aluísio Azevedo','Lima Barreto'],
+    ['Quem escreveu "Os Sertões"?','Euclides da Cunha','Graciliano Ramos','Guimarães Rosa','Jorge Amado'],
+    ['Qual frase está correta?','Ele se sentiu mal durante a prova.','Ele se sentiu mau durante a prova.','O mal aluno faltou à formatura.','Acordou de mal humor.']],
+  ing:[['She ___ to school every day.','goes','go','going','gone'],['Qual é o passado simples de "fly"?','flew','flied','flown','flyed'],['If I ___ you, I would study more.','were','am','be','will be'],
+    ['O que significa "aircraft"?','aeronave','aeroporto','artilharia','porta-aviões'],['The exam ___ by 300 students last year.','was taken','took','is taking','has take'],['Qual é o oposto de "brave"?','cowardly','bold','fearless','strong'],
+    ['O que significa "although"?','embora','portanto','além disso','por exemplo'],['There isn\'t ___ water left.','any','many','no','a'],['He has been a pilot ___ 2010.','since','for','ago','during'],['O que significa "actually"?','na verdade','atualmente','ativamente','anualmente']],
+  hum:[['Quem é o patrono do Exército Brasileiro?','Duque de Caxias','Almirante Tamandaré','Santos Dumont','Marechal Deodoro'],['Quem é o patrono da Marinha do Brasil?','Almirante Tamandaré','Almirante Barroso','Duque de Caxias','Almirante Saldanha da Gama'],
+    ['Em que cidade Santos Dumont voou com o 14-Bis, em 1906?','Paris','Londres','Rio de Janeiro','Nova York'],['Em que país a Força Expedicionária Brasileira lutou na Segunda Guerra?','Itália','França','Alemanha','Egito'],
+    ['Em que ano foi proclamada a República no Brasil?','1889','1822','1888','1891'],['Em que ano foi assinada a Lei Áurea?','1888','1871','1850','1889'],['A Batalha Naval do Riachuelo aconteceu em qual conflito?','Guerra do Paraguai','Guerra da Cisplatina','Guerra de Canudos','Segunda Guerra Mundial'],
+    ['Qual bioma existe só no Brasil?','Caatinga','Amazônia','Pampa','Pantanal'],['O Tratado de Tordesilhas dividiu terras entre quais países?','Portugal e Espanha','Portugal e França','Espanha e Inglaterra','Portugal e Holanda'],['Qual é o maior estado do Brasil em área?','Amazonas','Pará','Mato Grosso','Minas Gerais']],
+  qui:[['Qual é o símbolo químico do sódio?','Na','So','Sd','S'],['Uma solução com pH 3 é:','ácida','básica','neutra','isotônica'],['O número atômico de um elemento indica a quantidade de:','prótons','nêutrons','moléculas','ligações'],
+    ['Que tipo de ligação une os átomos na molécula de água?','covalente polar','iônica','metálica','covalente apolar'],['Qual destes é um gás nobre?','argônio','nitrogênio','cloro','hidrogênio'],['Quantas partículas há em um mol, aproximadamente?','6,02 × 10²³','6,02 × 10²²','3,01 × 10²³','6,02 × 10²⁵'],
+    ['Qual é a massa molar do CO₂? (C = 12, O = 16)','44 g/mol','28 g/mol','32 g/mol','40 g/mol'],['A passagem direta do sólido para o gás se chama:','sublimação','fusão','condensação','solidificação']]
+};
+// devolve {m,q,ops:[[texto,certa]…]} com as alternativas embaralhadas
+function questaoMil(m,lv,vistas=[]){
+  let q,ops;
+  for(let i=0;i<12;i++){
+    if(QUEST_NUM[m]){const n=QUEST_NUM[m][lv]||QUEST_NUM[m][2];[q,ops]=pick(n)()}
+    else{const f=pick(QUEST_FIXAS[m]);q=f[0];ops=f.slice(1)}
+    if(!vistas.includes(q))break;
+  }
+  const l=ops.map((t,i)=>[t,i===0]);
+  for(let i=l.length-1;i>0;i--){const k=rnd(0,i);[l[i],l[k]]=[l[k],l[i]]}
+  return {m,q,ops:l};
+}
+// aplica n questões e chama fim(acertos)
+function aplicarProva(titulo,w,lv,n,fim){
+  const saco=Object.entries(w).flatMap(([k,v])=>Array(v).fill(k)),vistas=[];let certas=0,i=0,antes='',ult='';
+  const passo=()=>{
+    if(i>=n)return fim(certas,antes);
+    let m=pick(saco);if(m===ult)m=pick(saco);ult=m;
+    const q=questaoMil(m,pick(lv),vistas);vistas.push(q.q);i++;
+    dlgMil(`📝 ${titulo} · questão ${i} de ${n}`,`${antes?antes+'\n\n':''}${MAT_MIL[m][0]}\n${q.q}`,q.ops.map(([t,ok],j)=>[t,()=>{
+      if(ok)certas++;antes=ok?'✅ Resposta anterior certa.':`❌ Na anterior, o certo era: ${q.ops.find(o=>o[1])[0]}.`;return passo()||'';
+    },0,`<b class="letra-prova">${'ABCD'[j]}</b>`]));
+    return '';
+  };
+  return passo();
+}
+
+// ----- os concursos -----
+const notaMil=(e,certas)=>Math.round(cl(pesoPrep(e.w)*.5+P.s.int*.28+Math.min(5,P.conc||0)*1.5+certas/5*22));
+function bloqueioProva(k){
+  const e=PROVAS_MIL[k];if(!e)return 'Concurso inexistente';
+  if(!P.vivo||estaPreso())return 'Na prisão';
+  if(emGuerra()||invFront())return 'Você está na linha de frente';
+  if(e.corp&&temNanismo())return AVISO_NANISMO.farda;
+  if(P.farda?.flags?.expulso&&e.corp)return 'Expuls'+o_a()+' de uma corporação: não pode voltar';
+  if(P.farda?.academia)return 'Você já está em formação';
+  if(naFarda()&&P.farda.trilha!=='praca')return 'Você já está na '+corpAtual().s;
+  if(P.pol?.cargo)return 'Você tem mandato político';
+  if(P.fac?.inst)return 'Você já estuda no '+P.fac.inst;
+  if(e.fund){
+    if(noCM()&&['epcar','cn'].includes(P.mil.cm.tipo))return 'Você já estuda numa escola das Forças Armadas';
+    if(P.age<e.idade[0]||P.escola?.nivel==='fund'||P.escola?.nivel==='pre')return 'Abre depois do 9º ano';
+    if(P.age>e.idade[1])return 'Idade máxima: '+e.idade[1]+' anos';
+    if(!P.sch||P.escola?.nivel!=='medio')return 'Só para quem está no ensino médio';
+  }else{
+    if(P.age<e.idade[0])return 'Idade mínima: '+e.idade[0]+' anos';
+    if(P.age>e.idade[1])return 'Idade máxima: '+e.idade[1]+' anos';
+    if(P.ed<2)return 'Exige ensino médio completo';
+    if(k==='essa'&&naFarda()&&P.farda.corp==='eb'&&P.farda.posto>=3)return 'Você já é sargento';
+  }
+  return bloqueioTempo('prova:'+k);
+}
+function iniciarProva(k){
+  const e=PROVAS_MIL[k];if(bloqueioProva(k)||!gastarTempo('prova:'+k))return false;
+  aplicarProva(e.n,e.w,e.lv,5,(certas,ult)=>resultadoProva(k,certas,ult));
+  return true;
+}
+function resultadoProva(k,certas,ult=''){
+  const e=PROVAS_MIL[k],nota=cl(notaMil(e,certas)+rnd(-5,5)),dif=nota-e.corte,cab=`${ult}\nVocê acertou ${certas} das 5 questões que decidiram a prova. Nota final: ${nota}. Corte: ${e.corte}.`;
+  const nao=(tipo,t)=>{registrarMil(e.n,`${tipo} · nota ${nota}`);S('fel',-4);log(t,B);dlgMil(`${e.ico} Resultado: ${e.n}`,cab+'\n\n'+t,[['Seguir em frente',()=>'']]);return ''};
+  if(dif<0)return nao('Não aprovado na prova',dif>-6?`Você ficou a ${-dif} ponto${dif===-1?'':'s'} da vaga no concurso ${deConcurso(k)}. Mais um ano de estudo resolve.`:`Você não passou na prova ${deConcurso(k)}. ${pesoPrep(e.w)<45?'O preparo nas matérias ainda está baixo: colégio militar, cursinho e estudo dirigido ajudam muito.':'A concorrência foi pesada.'}`);
+  const cond=P.condicionamento??50;
+  if(e.taf&&(cond<e.taf||P.s.sau<45))return nao('Reprovado no teste físico',`Você passou na prova ${deConcurso(k)}, mas foi reprovad${o_a()} no teste físico: é preciso ter pelo menos ${e.taf}% de condicionamento e boa saúde.`);
+  if(e.corp&&P.age>=18&&fichaSuja())return nao('Eliminado na investigação social','Você passou na prova e no teste físico, mas foi cortad'+o_a()+' na investigação social por causa do passado na Justiça.');
+  const cego=e.visao&&chance(.18);
+  registrarMil(e.n,'Aprovação · nota '+nota);tocar('conquista');confete(30);S('fel',10);
+  log(`Aprovad${o_a()} no concurso ${deConcurso(k)}, com nota ${nota}!`,G);
+  const depois=e.fund?`Você vai fazer o ensino médio em ${e.cid}, em regime de internato.`:e.eng?`São cinco anos de engenharia, de graça, em ${e.cid}.`:`A formação dura ${e.anos} ano${e.anos>1?'s':''}, em ${e.cid}.`;
+  dlgMil(`${e.ico} Aprovad${o_a()}: ${e.n}!`,`${cab}\n\nA família leu o seu nome na lista três vezes para acreditar. ${depois}${cego?' Na inspeção de saúde, a vista não atingiu o exigido para pilotar: a sua vaga é na Intendência ou na Infantaria da Aeronáutica.':''}${P.job&&!naFarda()?' Para entrar, você precisa deixar o emprego.':''}${P.fac?' A faculdade atual fica para trás.':''}`,[
+    [`Entrar ${e.fund?'na escola':'para o'+(k==='afa'||k==='espcex'||k==='en'||k==='essa'||k==='eear'||k==='eam'?' quartel':' instituto')}`,()=>entrarConcurso(k,{cego,nota})],
+    ['Abrir mão da vaga',()=>{S('fel',-3);return ['Você devolveu a vaga. O próximo da lista chorou de alegria.',B]}]
+  ]);
+  return '';
+}
+const deConcurso=k=>({cn:'do Colégio Naval',ita:'do ITA',ime:'do IME'}[k]||'da '+PROVAS_MIL[k].n);
+function entrarConcurso(k,{cego=false,nota=70}={}){
+  const e=PROVAS_MIL[k],eraFarda=naFarda();
+  if(e.fund){
+    P.sch='militar';P.flags.part=0;P.escola.nivel='medio';P.escola.serie=1;P.escola.tecnico='';P.escola.ano={};
+    const c=MIL().cm;MIL().cm={tipo:k,n:e.esc,ini:year(),anos:0,turma:'oficiais',conduta:80,grad:c?.grad?1:0,pos:0,interno:true,longe:true};
+    registrarEducacao(e.esc,'Matrícula');
+    return [`Mala pronta, abraço demorado na rodoviária e o portão ${k==='cn'?'do Colégio Naval':'da EPCAR'} se abrindo. Você agora faz o ensino médio em internato.`,G];
+  }
+  P.fac=null;
+  if(e.eng){
+    if(P.job)sairEmprego('Aprovação no '+e.n);if(eraFarda)sairFarda('Aprovação no '+e.n);
+    matricular('Engenharia','fed');P.fac.inst=e.n;
+    return [`Você entrou no ${e.n}. No alojamento, todo mundo era o melhor aluno da própria escola. Agora começa de verdade.`,G];
+  }
+  if(eraFarda)sairFarda('Aprovação no concurso '+deConcurso(k));
+  entrarFarda(e.corp,e.trilha);
+  const f=P.farda;f.academia={k,ano:0,total:e.anos,classe:cl(Math.round(40+(nota-e.corte)*1.5)),reprov:0};f.flags.engajou=year();f.flags.naoPiloto=cego?1:0;
+  registrarFarda('Formação',e.esc);atualizarEmpregoFarda();
+  return [`Você se apresentou em ${e.cid}. ${P.g==='F'?'Coque preso':'Cabelo raspado'}, enxoval marcado com o seu número e uma cama que precisa ficar sem uma dobra. Agora você é ${nomePosto()}.`,G];
+}
+function menuProvas(){
+  const l=Object.entries(PROVAS_MIL).filter(([k,e])=>!e.fund&&!bloqueioProva(k));
+  if(!l.length)return ['Nenhum concurso militar está aberto para você neste ano. Dá para conferir os requisitos em Carreira, na aba Militar.',''];
+  dlgMil('📝 Qual concurso?','Cada prova pode ser feita uma vez por ano. A estimativa conta três acertos em cinco.',[
+    ...l.map(([k,e])=>[`${e.n} · corte ${e.corte} · sua estimativa ${notaMil(e,3)}`,()=>{iniciarProva(k);return ''}]),
+    ['Decidir depois',()=>'']]);
+  return '';
+}
+
+// ----- pedir aos pais -----
+const responsaveisCM=()=>{const p=P.pais.filter(x=>x.vivo&&!x.ausente);return p.length?p:P.familia.filter(x=>x.vivo&&x.a>=25&&/Av[óô]|Ti[oa]|Irm|Madrasta|Padrasto/.test(x.papel||'')).slice(0,1)};
+function bloqueioPedirCM(){
+  if(!P.vivo||estaPreso())return 'Indisponível agora';
+  if(noCM())return 'Você já está num colégio militar';
+  if(!P.sch||!P.escola?.nivel)return 'Só para quem está na escola';
+  const e=P.escola;
+  if(e.nivel==='pre'||e.nivel==='fund'&&e.serie<6)return 'A partir do 6º ano do fundamental';
+  if(e.nivel==='medio'&&e.serie>2)return 'Tarde demais: você está no último ano';
+  if(!responsaveisCM().length)return 'Não há um responsável que possa fazer a matrícula';
+  return bloqueioTempo('cm:pedir');
+}
+function pedirColegioMilitar(){
+  if(bloqueioPedirCM()||!gastarTempo('cm:pedir'))return false;
+  const rs=responsaveisCM(),rel=rs.reduce((s,x)=>s+x.rel,0)/rs.length,media=P.escola.boletins.at(-1)?.media??6,quem=rs.length>1?'seus pais':(rs[0].papel==='Mãe'?'sua mãe':rs[0].papel==='Pai'?'seu pai':rs[0].n);
+  const tentar=(p,sim,nao,dRel)=>()=>{
+    for(const r of rs)efeitoRel(r,'Colégio militar',dRel,2,0);
+    if(!chance(cl(p,.1,.96))){S('fel',-4);log('Você pediu para estudar num colégio militar, mas a família não topou.',B);dlgMil('🏠 A resposta',nao,[['Aceitar e tentar no ano que vem',()=>'']]);return ''}
+    log('A família topou: você vai para um colégio militar.',G);escolherColegioCM(sim);return '';
+  };
+  dlgMil('🏠 Colégio militar',`Você esperou ${quem} ${rs.length>1?'terminarem':'terminar'} o jantar para falar: quer estudar num colégio militar e se preparar para os concursos das Forças Armadas. Como você defende a ideia?`,[
+    [`Mostrar o boletim (média ${fmtNota(media)}) e um plano de estudos`,tentar(.35+(media-5)*.14+rel/400,'O boletim foi parar na porta da geladeira. "Se é isso que você quer, a gente vai atrás."','"Primeiro melhore essas notas, depois a gente conversa." O plano voltou para a gaveta.',2)],
+    ['Falar do sonho de vestir a farda',tentar(.3+rel/150,`${rs[0].n.split(' ')[0]} ficou em silêncio, enxugou os olhos e disse: "Então vamos fazer direito".`,`"É muito novo para sair desse jeito", disse ${rs[0].n.split(' ')[0]}. O medo falou mais alto que o orgulho.`,3)],
+    ['Prometer cuidar da casa e tirar nota alta',tentar(.55+rel/500,'Assinaram um contrato de brincadeira em papel de pão. A louça da semana já é sua.','Eles riram da promessa, porque já conheciam as anteriores.',1)],
+    ['Insistir todo dia até alguém ceder',tentar(.62,'Venceu pelo cansaço. "Tá bom, tá bom! Mas depois não quero reclamação."','A insistência virou briga, e o assunto ficou proibido na mesa.',-6)]
+  ]);
+  return true;
+}
+function escolherColegioCM(sim){
+  const cm=nomeCM(),media=P.escola.boletins.at(-1)?.media??6,paga=P.cls>=2,bolsa=!paga&&media>=8,uf=SIGLA_UF[P.uf]||'';
+  dlgMil('🎒 Qual colégio militar?',`${sim}\n\nFalta escolher. Os três são preparatórios: a rotina inteira gira em torno dos concursos militares.`,[
+    [`${cm.n} (Exército) · exige prova de admissão · quase de graça${cm.longe?' · longe de casa':''}`,()=>{aplicarProva('Admissão',{mat:3,por:2},[1],3,c=>{
+      const nota=Math.round(P.s.int*.45+c*11+media*2.5+rnd(-5,5));
+      if(nota>=48){matricularCM('cm',cm.n,cm.longe);return [`Você acertou ${c} de 3 e foi aprovad${o_a()} no concurso de admissão. Boina, uniforme e matrícula no ${cm.n}!`,G]}
+      dlgMil('📄 Lista de aprovados',`Você acertou ${c} de 3, e o seu nome não saiu na lista do ${cm.n}. A família procurou outra porta.`,[
+        ['Tentar o colégio da Polícia Militar',()=>entrarCPM(uf)],['Ficar na escola atual este ano',()=>{S('fel',-3);return 'Você volta a tentar no ano que vem.'}]]);return ''});return ''}],
+    [`Colégio da Polícia Militar${uf?' · '+uf:''} · sorteio de vagas · gratuito`,()=>entrarCPM(uf)],
+    [`Colégio preparatório militar particular · ${paga?'a família paga':bolsa?'bolsa pelas notas':'mensalidade alta demais'} · entrada garantida`,()=>{matricularCM('part','Colégio preparatório militar',false);return ['Matrícula feita no mesmo dia. No primeiro tempo, um tenente aposentado escreveu no quadro: "Quem passa é quem fica".',G]},!paga&&!bolsa]
+  ]);
+}
+function entrarCPM(uf){
+  if(!chance(.85)){S('fel',-3);return ['O sorteio de vagas não ajudou desta vez. Dá para pedir de novo no ano que vem.',B]}
+  matricularCM('pm','Colégio da Polícia Militar'+(uf?' ('+uf+')':''),false);
+  return ['O seu número saiu no sorteio! Uniforme passado, sapato engraxado e fila por ordem de altura no primeiro dia.',G];
+}
+function matricularCM(tipo,n,longe){
+  const e=P.escola;
+  if(tipo==='part')P.flags.part=1;else if(e.nivel==='fund'||e.serie===1)P.flags.part=0;
+  P.sch='militar';e.tecnico='';e.ano={};
+  MIL().cm={tipo,n,ini:year(),anos:0,turma:e.nivel==='fund'?'fund':'oficiais',conduta:75,grad:0,pos:0,interno:false,longe:!!longe};
+  registrarEducacao(n,'Matrícula');registrarMil(n,'Matrícula');S('fel',4);
+  if(e.nivel==='medio')escolherTurmaCM();
+}
+function menuFundamental(){
+  const l=['epcar','cn'].filter(k=>!bloqueioProva(k));
+  if(!l.length){if(noCM())return escolherTurmaCM();return ['Nenhuma das duas escolas está aberta para você neste ano.','']}
+  dlgMil('📝 EPCAR ou Colégio Naval?','As duas são internatos de ensino médio. Quem se forma nelas tem caminho direto para a AFA ou para a Escola Naval.',[
+    ...l.map(k=>{const e=PROVAS_MIL[k];return [`${e.n} · ${e.cid} · corte ${e.corte} · sua estimativa ${notaMil(e,3)}`,()=>{iniciarProva(k);return ''}]}),
+    ['Deixar para depois',()=>noCM()?escolherTurmaCM():'']]);
+  return '';
+}
+function escolherTurmaCM(){
+  const fund=P.escola?.nivel==='fund';
+  dlgMil('🎯 Qual turma?','A turma define o que você mais estuda e para quais concursos o colégio te prepara.',Object.entries(TURMAS_CM).filter(([k])=>(k==='fund')===fund||k!=='fund').map(([k,t])=>[`${t.n} · ${t.d}`,()=>{if(!noCM())return '';P.mil.cm.turma=k;return [`Você entrou na ${t.n}.`,G]}]));
+  return '';
+}
+
+// ----- a rotina do colégio -----
+function efeitoCM(o){
+  for(const [k,v] of Object.entries(o)){
+    if(k==='con')cmS(v);else if(MAT_MIL[k])subirPrep(k,v);else if(k==='tudo')for(const m of Object.keys(MAT_MIL))subirPrep(m,v);
+    else if(k==='cond')P.condicionamento=ganho(P.condicionamento??50,v);else if(k==='grad'){const c=P.mil.cm;if(c)c.grad=cl(c.grad+v,0,5)}
+    else if(k==='pais')P.pais.filter(x=>x.vivo&&!x.ausente).forEach(p=>efeitoRel(p,'Colégio militar',v,1,0));else S(k,v);
+  }
+}
+const ACOES_CM=[
+  {k:'estudo',n:'📚 Fazer o estudo obrigatório',d:'Escolha a matéria · preparo +',tempo:'est:mil',fx:()=>estudarMil()},
+  {k:'simulado',n:'📝 Fazer o simulado geral',d:'Cinco questões de concurso · mostra a sua nota de hoje',fx:()=>simuladoMil()},
+  {k:'taf',n:'🏃 Treinar com o pelotão',d:'Corrida, barra e natação · condicionamento +',fx:()=>{efeitoCM({cond:8,sau:2,con:2});return ['Seis da manhã, grama molhada e a turma cantando para não perder o passo. No fim, você já não era o último.',G]}},
+  {k:'ordem',n:'🫡 Caprichar na ordem unida',d:'Comportamento +',fx:()=>{efeitoCM({con:8,fel:-1});return ['Meia-volta, passo ordinário, fora de forma. O sargento monitor passou a revista e não achou um fio solto.',G]}},
+  {k:'monitoria',n:'🤝 Ajudar os mais novos',d:'Comportamento + e preparo + · ensinar fixa a matéria',fx:()=>{efeitoCM({con:4,tudo:1,fel:3});return ['Você explicou fração com barra de chocolate para o 6º ano. Eles aprenderam, e você também.',G]}},
+  {k:'muro',n:'🧱 Pular o muro com a turma',d:'Felicidade + · risco no comportamento',fx:()=>{S('fel',6);if(chance(.45)){cmS(-18);return ['O inspetor estava do outro lado, de braços cruzados. Três dias de detenção e uma ligação para casa.',B]}cmS(-3);return ['Pastel, caldo de cana e volta antes da chamada. Ninguém viu, e a história vai render anos.',G]}},
+  {k:'turma',n:'🎯 Mudar de turma',d:'Trocar o foco dos concursos',ok:()=>!P.mil.cm.interno,fx:()=>escolherTurmaCM()},
+  {k:'sair',n:'🚪 Pedir para sair do colégio militar',d:'Voltar para uma escola comum',fx:()=>{dlgMil('🚪 Sair do colégio?','O preparo que você já tem continua com você, mas a rotina de concurso acaba.',[['Sair mesmo',()=>{sairCM('Transferência a pedido');return ['Você entregou o uniforme e voltou para a escola comum.','']}],['Ficar',()=>['Você respirou fundo e voltou para a formação.',G]]]);return ''}}
+];
+function sairCM(motivo){
+  const c=P.mil?.cm;if(!c)return;
+  registrarMil(c.n,motivo);registrarEducacao(c.n,motivo);P.mil.cm=null;
+  if(P.sch==='militar')P.sch=P.cls>=2?'particular':'pública';
+  if(P.escolaPausada?.sch==='militar')P.escolaPausada.sch=P.cls>=2?'particular':'pública';
+}
+function estudarMil(){
+  dlgMil('📚 O que estudar?','O preparo de cada matéria pesa nas provas dos concursos militares.',[...Object.entries(MAT_MIL).map(([k,[n,i]])=>[`${n} · ${MIL().prep[k]}%`,()=>{const d=noCM()?6:5;subirPrep(k,d);S('int',1);S('fel',-1);return [`${n}: preparo em ${MIL().prep[k]}%. ${pick(['A apostila já está sem capa.','Trinta exercícios, vinte e seis certos.','O café esfriou de novo do lado do caderno.','Você explicou a matéria em voz alta para a parede. Funcionou.'])}`,G]},0,icoMat(i)])]);
+  return '';
+}
+const provaAlvo=()=>{const t=noCM()?P.mil.cm.turma:null;return t==='fund'?'epcar':t==='ita'?'ita':t==='pracas'?'essa':'afa'};
+function simuladoMil(){
+  const k=provaAlvo(),e=PROVAS_MIL[k];
+  aplicarProva('Simulado '+e.n,e.w,e.lv,5,c=>{const n=notaMil(e,c);for(const m of Object.keys(e.w))subirPrep(m,c>=4?3:2);return [`Simulado: ${c} de 5. Hoje você tiraria ${n} no concurso ${deConcurso(k)}, que tem corte ${e.corte}. ${n>=e.corte?'Dá para sonhar alto.':'Faltam '+(e.corte-n)+' pontos.'}`,n>=e.corte?G:'']});
+  return '';
+}
+const EVENTOS_CM=[
+  {id:'inspecao',x:'O sargento monitor parou na sua frente durante a inspeção de uniforme. O seu sapato tem uma marca de barro.',c:[['Assumir na hora',{con:3},'"Aluno que assume não repete." Ele mandou limpar e seguiu a fila.'],['Dizer que alguém pisou',{con:-6},'Ele olhou para trás, viu que ninguém estava perto e anotou o seu número.'],['Limpar na barra da calça sem ele ver',{con:2,fel:2},'Deu tempo. A calça pagou o preço.',.5,{con:-8},'Ele viu. Sapato limpo, calça suja e uma anotação na ficha.']]},
+  {id:'setembro',x:'O colégio vai desfilar no 7 de Setembro, e estão escolhendo quem carrega a bandeira.',c:[['Se oferecer para a guarda-bandeira',{con:6,fel:6,pais:4},'A avenida inteira aplaudiu. Em casa, o vídeo foi mandado para todos os grupos da família.'],['Desfilar no meio do pelotão',{con:3,fel:3},'Passo certo do começo ao fim, com o sol das dez na cara.'],['Pedir dispensa para estudar',{mat:4,con:-3},'Você rendeu três capítulos enquanto ouvia a banda de longe.']]},
+  {id:'cola',x:'No simulado, o colega da frente deixou o gabarito bem à vista. É o seu melhor amigo do colégio.',c:[['Virar o rosto e fazer a sua prova',{con:4,int:1},'A nota veio menor e inteira sua.'],['Copiar só as que faltam',{fel:2},'Ninguém percebeu. Você ficou sem saber o que sabe de verdade.',.6,{con:-22,fel:-6},'Os dois foram pegos. No código de honra do colégio, isso pesa mais que nota baixa.'],['Conversar com ele depois',{con:3,fel:2},'Ele estava desesperado com física. Vocês passaram a estudar juntos.']]},
+  {id:'saudade',x:'Domingo à noite, a mala está pronta para mais uma semana, e bateu uma vontade enorme de não voltar.',c:[['Falar com a família',{fel:5,pais:4},'Você ouviu que pode desistir quando quiser. Por isso mesmo, voltou.'],['Voltar calad@ e engolir',{fel:-4,con:2},'Na segunda, ninguém reparou nos seus olhos inchados.'],['Fazer uma lista de por que começou',{fel:3,tudo:1},'O primeiro item da lista foi um desenho de avião feito aos seis anos.']]},
+  {id:'olimpiada',x:'O professor de matemática montou uma equipe para a olimpíada e quer você nela.',c:[['Entrar e treinar aos sábados',{mat:8,fel:-2},'Contagem, geometria e muito biscoito. Você voltou com uma menção honrosa.',.5,{mat:6,fel:6,con:4},'Medalha de prata! O comandante leu o seu nome na formatura geral.'],['Indicar um colega melhor',{con:3},'Ele ganhou medalha e agradeceu a você no palco.'],['Recusar: já tem coisa demais',{fel:2},'Sábado livre, coisa rara.']]},
+  {id:'acampamento',x:'Exercício de campo: três dias de barraca, orientação com bússola e ração fria.',c:[['Liderar a patrulha',{con:6,cond:5,fel:3},'Vocês chegaram primeiro ao ponto final, com bolhas e uma piada interna nova.',.7,{con:-2,cond:4,fel:-2},'Você leu o mapa ao contrário. A patrulha andou quatro quilômetros a mais e não vai deixar você esquecer.'],['Cuidar da comida e das barracas',{con:3,fel:4},'Ninguém passou frio nem fome. O instrutor notou.'],['Ficar por último e reclamar',{con:-6,cond:2},'O cabo-aluno também reclamou, só que de você.']]},
+  {id:'desistiu',x:'O seu melhor amigo do colégio pediu transferência. Disse que não aguenta mais a pressão.',c:[['Ouvir sem tentar convencer',{fel:-1,con:2},'Ele saiu aliviado. Vocês continuam se falando todo dia.'],['Pedir que ele fique até o fim do ano',{fel:2},'Ele ficou, e passou de ano ao seu lado.',.5,{fel:-3},'Ele saiu na mesma semana. A carteira ao lado ficou vazia.'],['Focar no seu e seguir',{tudo:1,fel:-3},'O preparo andou. O recreio ficou mais comprido.']]},
+  {id:'veterano',x:'Alunos mais velhos querem que os novatos façam flexões no corredor, "por tradição".',c:[['Avisar o oficial de dia',{con:6,fel:1},'A tradição acabou ali. Alguns veteranos viraram a cara por um mês.'],['Fazer as flexões e rir junto',{cond:3,fel:-1},'Vinte flexões depois, deixaram você em paz.'],['Ficar na frente dos mais novos',{con:4,fel:3},'"Então faz comigo primeiro." O corredor esvaziou rapidinho.']]},
+  {id:'banda',x:'A banda do colégio abriu vaga para a caixa de guerra e o trompete.',c:[['Entrar na banda',{con:4,fel:6},'Você descobriu que marchar e tocar ao mesmo tempo é quase uma prova de física.'],['Ficar só no estudo',{tudo:1},'O preparo agradece. O ouvido também.']]},
+  {id:'visita',x:'Uma cadete da AFA, que se formou neste colégio, veio dar uma palestra. No fim, abriu para perguntas.',c:[['Perguntar como ela estudava',{tudo:2,fel:3},'"Errando em casa para acertar na prova." Você anotou na capa do fichário.'],['Perguntar se ela pensou em desistir',{fel:6},'"Toda semana, no primeiro ano." O auditório riu. Você respirou aliviad@.'],['Só ouvir',{fel:2},'O uniforme dela não tinha uma dobra.']]},
+  {id:'namoro',min:14,x:'Um bilhete dobrado em oito apareceu no seu caderno. No colégio, namoro fardado dá anotação.',c:[['Responder com outro bilhete',{fel:6},'Vocês trocaram bilhetes o bimestre inteiro sem ninguém desconfiar.',.7,{fel:3,con:-6},'O bilhete caiu no pátio durante a formatura. O monitor leu em silêncio e devolveu com uma anotação.'],['Marcar um cinema no fim de semana',{fel:5,con:1},'Sem farda e sem regulamento. O filme era ruim, e ninguém ligou.'],['Guardar o bilhete e estudar',{tudo:1,fel:-1},'Ele continua na capa do livro de física.']]},
+  {id:'nota',x:'Saiu o ranking do simulado, com o nome de todo mundo no mural. O seu caiu vinte posições.',c:[['Refazer cada questão errada',{tudo:3,fel:-2},'Metade dos erros era pressa. Isso tem conserto.'],['Pedir ajuda ao professor',{fis:4,mat:4},'Ele ficou uma hora a mais com você, de pé, com giz na manga.'],['Arrancar a folha do mural',{con:-14,fel:3},'O alívio durou até a câmera do corredor ser vista.']]},
+  {id:'comando',grad:3,x:'O comandante vai escolher o próximo coronel-aluno, o posto mais alto entre os estudantes.',c:[['Se candidatar',{grad:1,con:6,fel:8,pais:5},'O alamar foi colocado no seu ombro com a tropa em forma. A sua família chorou na arquibancada.',.55,{fel:-3,con:2},'A escolha foi para outra pessoa. Você foi o primeiro a prestar continência.'],['Apoiar um colega',{con:4},'Ele levou o alamar e fez questão de citar você.']]},
+  {id:'horta',x:'Punição coletiva: alguém riscou a parede do alojamento e ninguém se acusa. A turma inteira vai capinar.',c:[['Capinar sem reclamar',{con:3,cond:2},'No fim da tarde, quem riscou se entregou por vergonha.'],['Convencer o culpado a falar',{con:5,fel:2},'Ele confessou, e a turma foi capinar junto com ele mesmo assim.'],['Contar quem foi',{con:2,fel:-5},'A punição acabou. O silêncio no refeitório, não.']]}
+];
+function eventoCM(){
+  const m=MIL(),c=m.cm,l=EVENTOS_CM.filter(e=>!(m.ev[e.id]!=null&&year()-m.ev[e.id]<4)&&P.age>=(e.min||0)&&c.grad>=(e.grad||0)&&(!e.grad||c.grad<5));
+  if(!l.length)return false;
+  const e=pick(l);m.ev[e.id]=year();
+  ask(`Aos ${P.age} anos — Colégio militar`,e.x,e.c.map(([t,o,r,p,o2,r2])=>[t,()=>{const mal=p!=null&&!chance(p);efeitoCM(mal?o2:o);const q=mal?o2:o,bom=(q.con||0)+(q.fel||0)+Object.keys(q).filter(k=>MAT_MIL[k]||k==='tudo').length*2>=0;return [(mal?r2:r).replaceAll('@',o_a()),bom?G:B]}]));
+  return true;
+}
+function anoColegio(){
+  if(!noCM())return;
+  const c=P.mil.cm,t=TURMAS_CM[c.turma]||TURMAS_CM.oficiais,q=(c.conduta>=60?1:.75)*(c.interno?1.15:1);
+  if((P.escola.reprovNivel||0)>=2){sairCM('Jubilamento por reprovação');S('fel',-8);log('Duas reprovações seguidas: o regulamento do colégio militar encerrou a sua matrícula. Você volta para uma escola comum.',B);return}
+  c.anos++;
+  for(const k of Object.keys(MAT_MIL))subirPrep(k,([2,5,8,11][t.w[k]||0]+P.s.int/40+rnd(-1,2))*q);
+  efeitoCM({cond:6,fel:c.longe?-3:-1,con:c.conduta<70?4:1});
+  const esperado=8+c.anos*9+P.s.int*.1,pos=cl(Math.round(60-(pesoPrep(t.w)+P.s.int*.3-esperado-12)*2.2+rnd(-14,14)),1,120);
+  c.pos=pos;let extra='';
+  if(c.conduta<20){sairCM('Transferência compulsória por comportamento');S('fel',-10);log('O conselho do colégio militar decidiu pela sua transferência por mau comportamento. Você volta para uma escola comum.',B);return}
+  if(pos<=35&&c.conduta>=60&&c.grad<5&&(c.grad<4||pos<=5)){c.grad++;extra=` Você foi promovid${o_a()} a ${gradCM().toLowerCase()}.`;S('fel',4)}
+  if(pos<=10){c.destaque=(c.destaque||0)+1;extra+=' O alamar de honra foi para o seu ombro.'}
+  log(`${c.n}: ${pos}º lugar entre 120 no simulado do ano, preparo médio de ${Math.round(pesoPrep(t.w))}%.${extra}`,pos<=40?G:pos>90?B:'');
+  if(c.conduta<40)log('O seu comportamento está em observação. Se cair mais, o colégio pede a sua transferência.',B);
+}
+function formaturaCM(c){
+  P.mil.formado={n:c.n,ano:year(),tipo:c.tipo,grad:c.grad};P.mil.cm=null;registrarMil(c.n,'Formatura');S('fel',6);
+  const alvo={epcar:'afa',cn:'en'}[c.tipo],fim=[['Fazer o ENEM e tentar a faculdade',()=>{enem();return ''}],['Decidir depois',()=>'Os concursos ficam em Carreira, na aba Militar.']];
+  if(alvo){
+    const e=PROVAS_MIL[alvo],ok=c.conduta>=50&&(P.escola.mediaMedio||0)>=5.5&&(P.condicionamento??50)>=e.taf-5&&!temNanismo();
+    ask('🎓 Formatura',`Boinas para o alto! Três anos de internato terminam aqui. ${ok?`Pelas suas notas e pela sua conduta, a vaga ${alvo==='afa'?'na AFA':'na Escola Naval'} é sua, sem novo concurso.`:`A conduta, as notas ou o teste físico não garantiram a passagem direta para ${alvo==='afa'?'a AFA':'a Escola Naval'}, mas o concurso continua aberto.`}`,[
+      ...(ok?[[`Seguir para ${alvo==='afa'?'a AFA':'a Escola Naval'}`,()=>entrarConcurso(alvo,{cego:alvo==='afa'&&chance(.12),nota:80})]]:[]),
+      ['Prestar outro concurso militar',()=>menuProvas()],...fim],0,{});
+  }else ask('🎓 Formatura do colégio militar',`Boinas para o alto! Você se formou no ${c.n} como ${gradCM2(c.grad).toLowerCase()}. O preparo está no ponto, e a temporada de concursos militares está aberta.`,[['Prestar um concurso militar agora',()=>menuProvas()],...fim],0,{});
+}
+const gradCM2=i=>{const g=GRAD_CM[i]||GRAD_CM[0];return P.g==='F'?g.replace('Aluno','Aluna').replace(/-aluno$/,'-aluna').replace('Capitão','Capitã'):g};
+
+// ----- a formação na academia -----
+const ACOES_ACAD=['escala','treino','estande','redes','baixa'];
+const FASES_ACAD={
+  espcex:['O ano em Campinas acabou, e você recebeu o Espadim na AMAN, diante das Agulhas Negras.','Agulhas Negras, primeiro ano: marcha de trinta quilômetros com mochila e chuva.','Você escolheu a sua arma. A turma se dividiu, e a rivalidade começou.','Manobra escolar: dias no campo, pouco sono e o comando de um pelotão de cadetes.','Último ano na AMAN. A espada já está encomendada.'],
+  afa:['Primeiro ano em Pirassununga: aula de cálculo de manhã, ordem unida de tarde.','Você recebeu o Espadim e subiu pela primeira vez num avião de instrução.','A turma passou a madrugada na linha de voo e aprendeu a ler o céu.','Último ano: o voo em formação ficou bonito, visto do chão e de dentro.'],
+  en:['Primeiro ano em Villegagnon: remo antes do sol e prova de física depois.','Você aprendeu a navegar pelas estrelas e a dormir em beliche que balança.','Viagem de instrução pela costa: enjoo, faina e o pôr do sol mais bonito da vida.','Último ano: a viagem de ouro no navio-escola já tem data.'],
+  essa:['Primeiro ano: ordem unida, tiro e muita ladeira em Minas.','Três Corações, segundo ano: você comandou o primeiro grupo de combate.'],
+  eear:['Primeiro ano em Guaratinguetá: especialidade escolhida e prova toda semana.','Segundo ano: estágio de verdade, com avião de verdade.'],
+  eam:['Um ano de nós, sinais e faina. O mar ainda assusta, mas agora você sabe o nome de tudo a bordo.']
+};
+const EVENTOS_ACAD=[
+  {x:'Cadete da sua turma dormiu no serviço de guarda. Você viu, e o oficial de dia vai perguntar.',c:[['Contar a verdade',{merito:3,disciplina:6},'Ele levou a punição e, um mês depois, agradeceu.'],['Dizer que não viu',{disciplina:-8},'O código de honra da academia ficou pesado no bolso.'],['Pedir que ele mesmo conte',{merito:5,disciplina:4},'Ele se apresentou sozinho. A punição foi menor.']]},
+  {x:'Faltam duas provas e a manobra de campo na mesma semana.',c:[['Estudar na barraca, com lanterna',{classe:8,sau:-3},'A letra saiu torta. A nota, não.'],['Priorizar o exercício de campo',{merito:6,classe:-3},'O instrutor anotou a sua liderança. O professor anotou o seu cinco.'],['Dividir o resumo com a turma',{classe:5,disciplina:3},'Cada um fez um capítulo. Todo mundo passou.']]},
+  {x:'Corrida de dezoito quilômetros com equipamento. No quilômetro doze, um colega para.',c:[['Carregar a mochila dele',{merito:8,sau:-2,disciplina:3},'Vocês chegaram por último, juntos. A turma inteira esperava de pé.'],['Correr até o fim e avisar o socorro',{merito:3,classe:3},'Bom tempo, e ele foi atendido rápido.']]},
+  {x:'Um professor civil convidou você para um projeto de pesquisa da academia.',c:[['Aceitar',{classe:7,int:2,fel:-1},'O artigo saiu com o seu nome em terceiro lugar.'],['Agradecer e recusar',{fel:2},'Você ganhou algumas noites de sono.']]},
+  {x:'Licença de fim de semana, a primeira em dois meses.',c:[['Viajar para ver a família',{fel:8},'Doze horas de ônibus para vinte horas em casa. Valeu cada quilômetro.'],['Ficar e estudar',{classe:7,fel:-4},'O alojamento vazio rende mais que biblioteca.'],['Sair com a turma',{fel:6,disciplina:-2},'Voltaram faltando dois minutos para o toque de silêncio.']]},
+  {x:'Você acordou sem vontade nenhuma. A frase "vou pedir baixa" ficou o dia todo na cabeça.',c:[['Conversar com a psicóloga da academia',{fel:6,sau:2},'Ela disse que metade da turma já sentou naquela cadeira.'],['Ligar para casa',{fel:5},'"Se quiser voltar, a gente busca." Você ficou.'],['Fingir que está tudo bem',{fel:-5},'Passou. Demorou, mas passou.']]},
+  {x:'Os cadetes mais antigos aplicam um trote que passou do limite num calouro.',c:[['Interromper e comunicar',{disciplina:8,merito:4},'O comando abriu sindicância. O calouro nunca esqueceu o seu nome.'],['Tirar o calouro dali',{merito:3,fel:2},'Você inventou uma ordem do oficial de dia, e funcionou.'],['Seguir andando',{fel:-4,disciplina:-4},'Você ouviu o resto do corredor.']]}
+];
+function eventoAcademia(){
+  const e=pick(EVENTOS_ACAD),f=P.farda,sigla=PROVAS_MIL[f.academia.k].n;
+  ask(`Aos ${P.age} anos — ${sigla}`,e.x,e.c.map(([t,o,r])=>[t,()=>{if(!naFarda())return '';for(const [k,v] of Object.entries(o)){if(k==='classe'){if(f.academia)f.academia.classe=cl(f.academia.classe+v)}else if(k==='merito'||k==='disciplina')fS(k,v);else S(k,v)}return [r,Object.values(o).reduce((a,b)=>a+b,0)>=0?G:B]}]),0,{});
+}
+function anoAcademia(){
+  const f=P.farda,a=f.academia,e=PROVAS_MIL[a.k];
+  const nota=cl(3.6+P.s.int/26+pesoPrep(e.w)/60+a.classe/70+rnd(-10,10)/10-(P.s.fel<25?.6:0),0,10);
+  P.condicionamento=ganho(P.condicionamento??50,5);S('fel',-1);
+  if(nota<5||f.disciplina<20){
+    a.reprov++;S('fel',-7);
+    if(a.reprov>=2||f.disciplina<20){log(`Você foi desligad${o_a()} ${deConcurso(a.k)==='da AFA'?'da AFA':deConcurso(a.k)} ${f.disciplina<20?'por indisciplina':'depois de repetir de novo'}. Entregou o uniforme no almoxarifado e saiu pelo portão da frente.`,B);f.academia=null;sairFarda('Desligamento da formação');return}
+    log(`${e.n}: média ${fmtNota(nota)}. Você vai repetir o ano de formação. Mais uma reprovação significa desligamento.`,B);return;
+  }
+  a.classe=cl(Math.round(a.classe*.6+nota*4+rnd(-3,3)));fS('merito',nota>=8?4:2);
+  log(`${FASES_ACAD[a.k][a.ano]||'Mais um ano de formação.'} Média ${fmtNota(nota)}.`,nota>=7?G:'');
+  a.ano++;
+  if(a.ano<a.total){atualizarEmpregoFarda();if(chance(.8))eventoAcademia();return}
+  // formatura
+  const pos=cl(Math.round((100-a.classe)*1.6)+rnd(-6,6),1,160);
+  f.academia=null;f.posto=e.posto;f.anosPosto=0;f.formacao={k:a.k,ano:year(),pos};
+  if(e.trilha==='praca'&&a.k!=='eam')f.cursosCarr=[...new Set([...(f.cursosCarr||[]),'Curso de Formação de Sargentos'])];
+  if(e.trilha==='oficial'){P.ed=3;P.cur=P.cur||{espcex:'Ciências Militares',afa:'Ciências Aeronáuticas',en:'Ciências Navais'}[a.k];registrarEducacao({espcex:'Ciências Militares (AMAN)',afa:'Academia da Força Aérea',en:'Ciências Navais (Escola Naval)'}[a.k],'Conclusão')}
+  registrarFarda('Formatura',`${e.esc} · ${pos}º da turma`);atualizarEmpregoFarda();S('fel',12);fS('merito',pos<=10?15:pos<=40?8:4);tocar('conquista');confete(34);
+  const med=pos===1?medalha('medalha de primeiro lugar da turma'):'',us=corpAtual().unidades.filter(u=>u!==corpAtual().especial&&u!=='BOPE'),l=pos<=20?us:us.slice(0,pos<=70?3:2);
+  log(`Você se formou ${deConcurso(a.k)} em ${pos}º lugar e agora é ${nomePosto()}.${med}`,G);
+  ask('🎖️ Formatura!',`Tropa em forma, banda no palanque e a família na primeira fila. Você se formou em ${pos}º lugar da turma e saiu como ${nomePosto()}. A escolha do primeiro posto segue a classificação.`,l.map(u=>[`Servir em: ${u}`,()=>{if(!naFarda())return '';f.unidade=u;registrarFarda('Primeira unidade',u);return [`Mala no ombro e apresentação marcada: ${u}.`,G]}]),0,{});
+}
+// ITA e IME: a escolha entre a vida civil e a farda vem com o diploma
+function formaturaElite(inst){
+  const e=inst==='IME'?PROVAS_MIL.ime:PROVAS_MIL.ita,podeFarda=!temNanismo()&&!P.farda?.flags?.expulso&&!fichaSuja();
+  P.mil=MIL();P.mil.elite=inst;registrarMil(e.n,'Formatura');
+  ask(`🎓 Engenharia pelo ${inst}`,`Empresas ligam antes mesmo da formatura, e ${inst==='IME'?'o Exército':'a Força Aérea'} oferece uma vaga de oficial engenheiro.`,[
+    ['Aceitar a proposta de uma empresa (R$ 21.000/mês)',()=>{assumirCargo({n:'Engenheiro(a) aeroespacial',ed:3,cur:'Engenharia',sal:21000,trilha:'tecnica',nivel:2});return ['Crachá novo, salário alto e um chefe que também estudou lá.',G]}],
+    [`Virar oficial engenheiro ${inst==='IME'?'do Exército':'da FAB'}`,()=>{entrarFarda(e.eng,'oficial');P.farda.posto=3;P.farda.flags.naoPiloto=1;P.farda.flags.engajou=year();P.farda.formacao={k:inst.toLowerCase(),ano:year()};registrarFarda('Formatura','Oficial engenheiro · '+inst);atualizarEmpregoFarda();return [`Diploma numa mão, espada na outra. Você começa como ${nomePosto()} engenheir${o_a()}.`,G]},()=>!podeFarda],
+    ['Decidir com calma',()=>'O diploma abre portas por muitos anos.']],0,{});
+}
+
+// ----- tela -----
+function renderEscolaMilitar(btn,barra,fatos){
+  const m=P.mil||novoMil(),c=noCM()?m.cm:null,jovem=P.age<=25,f=P.farda;let h='';
+  const barrasPrep=()=>`<div class="pol-meters">${Object.entries(MAT_MIL).map(([k,[n,i]])=>barra(n,m.prep[k]||0,'linear-gradient(90deg,#84cc16,#15803d)',i)).join('')}</div>`;
+  if(c){
+    const t=TURMAS_CM[c.turma];
+    h+=`<div class="pol-hero" style="--pc:#3f6212"><div class="pol-ico">🎒</div><div><b>${esc(gradCM())}</b><small>${esc(c.n+(c.interno?' · internato':c.longe?' · longe de casa':''))}</small></div></div>`;
+    h+=`<div class="pol-meters">${barra('Comportamento',c.conduta,'linear-gradient(90deg,#22c55e,#15803d)','🫡')}${barra('Condicionamento',P.condicionamento??50,'linear-gradient(90deg,#0ea5e9,#6366f1)','💪')}</div>`;
+    h+=fatos([['Série',serieTxt(P.escola)],['Turma',c.interno?'Preparação para '+({epcar:'a AFA',cn:'a Escola Naval'}[c.tipo]):t.n],['Último simulado do ano',c.pos?c.pos+'º de 120':'—'],['Anos no colégio',String(c.anos)]]);
+    h+='<h5>📚 Preparo por matéria</h5>'+barrasPrep()+'<h5>🫡 Rotina do colégio</h5>';
+    for(const a of ACOES_CM)if(!a.ok||a.ok())h+=btn('cm:'+a.k,a.n,a.d,['turma','sair'].includes(a.k)?'':bloqueioTempo(a.tempo||'cm:'+a.k));
+  }else if(P.sch&&P.age>=9&&P.age<=17){
+    h+='<h5>🎒 Colégio militar</h5>'+btn('cm:pedir','🏠 Pedir aos pais um colégio militar','Um preparatório voltado só para os concursos militares',bloqueioPedirCM());
+  }
+  if(P.age<11||!jovem&&!Object.values(m.prep).some(v=>v))return h;
+  if(naFarda()&&(f.trilha!=='praca'||f.academia||P.age>24))return h;
+  if(!c&&jovem&&P.age>=12){
+    h+='<h5>📚 Preparo para concursos militares</h5>'+barrasPrep();
+    h+=btn('cm:estudo','📚 Estudar para concursos militares','Escolha a matéria · preparo +',bloqueioTempo('est:mil'));
+    h+=btn('cm:simulado','📝 Fazer um simulado','Cinco questões de concurso · mostra a sua nota de hoje',bloqueioTempo('cm:simulado'));
+    h+=btn('cm:cursinho','🏫 Cursinho preparatório militar (R$ 6.000)','Preparo + em todas as matérias',P.age<16?'A partir dos 16 anos':!temSaldo(6000)?'Saldo insuficiente':bloqueioTempo('cm:cursinho'));
+  }
+  if(!jovem)return h;
+  let g='';
+  for(const [k,e] of Object.entries(PROVAS_MIL)){
+    if(e.fund&&P.ed>=2)continue;
+    if(e.grp!==g){g=e.grp;h+=`<h5>${{'Depois do 9º ano':'🎒','Oficiais das Forças Armadas':'🎖️','Engenharia de elite':'🚀','Sargentos e marinheiros':'🪖'}[g]} ${g}</h5>`}
+    h+=btn('cm:prova:'+k,`${e.ico} ${e.n}${e.n===e.esc?'':' · '+e.esc}`,`${e.d} · ${e.cid} · até ${e.idade[1]} anos · corte ${e.corte}, sua estimativa ${notaMil(e,3)}`,bloqueioProva(k));
+  }
+  return h;
+}
+function executarMil(k){
+  const [,acao,a1]=k.split(':');
+  if(!P.vivo||open||P.episodio||estaPreso()||emCativeiro())return false;
+  if(acao==='pedir'){const r=pedirColegioMilitar();render();save();return r}
+  if(acao==='prova'){const r=iniciarProva(a1);render();save();return r}
+  if(acao==='cursinho'){if(P.age<16||P.age>25||noCM()||!temSaldo(6000)||bloqueioTempo(k))return false;act(k,()=>{M(-6000,'Cursinho preparatório militar');for(const m of Object.keys(MAT_MIL))subirPrep(m,10);S('int',2);S('fel',-3);P.condicionamento=ganho(P.condicionamento??50,4);return ['Aula até as dez da noite, simulado no sábado e corrida no domingo. O preparo subiu em todas as matérias.',G]});return true}
+  const a=ACOES_CM.find(x=>x.k===acao);
+  if(!a||a.ok&&noCM()&&!a.ok()||!noCM()&&!(['estudo','simulado'].includes(acao)&&P.age>=12&&(P.age<=25||P.farda?.academia)))return false;
+  if(['turma','sair'].includes(acao)){a.fx();render();save();return true}
+  const chave=a.tempo||k;if(bloqueioTempo(chave))return false;
+  act(chave,a.fx);return true;
 }
 
 // ---------- Futebol (0.17): base, clubes, minijogos, partidas decisivas, transferências e seleção ----------
@@ -15625,7 +16099,7 @@ function cargosDisponiveis(){
   const f=faX(),t=trilhaAtual();if(!t)return [];
   const i=patIdx(),praca=f.trilha==='praca';
   return (CARGOS_FARDA[f.corp]||[]).map(([pat,n,grat,d,topo])=>({pat,n,grat,d,topo,i:PATAMARES_FARDA.indexOf(pat)}))
-    .filter(c=>(praca?c.i<=3:c.i>=4)&&c.i<=i&&c.i>=i-1&&(!c.topo||noTopo())&&!f.cargosFeitos.includes(c.n)&&f.cargo?.n!==c.n);
+    .filter(c=>(praca?c.i<=3:c.i>=4)&&c.i<=i&&c.i>=i-1&&(!c.topo||noTopo())&&!f.cargosFeitos.includes(c.n)&&f.cargo?.n!==c.n&&!(f.corp==='fab'&&f.flags.naoPiloto&&/Piloto|esquadrilha/i.test(c.n)));
 }
 function escolherCargo(){
   const f=faX(),lista=cargosDisponiveis().slice(0,7);
@@ -17350,7 +17824,8 @@ function ageUp(){
   anoSocial(anterior);
   if(P.age===4){P.escola=novaEscola();P.escola.nivel='pre';registrarEducacao('Pré-escola','Matrícula');log('Você entrou na pré-escola.');}
   if(P.age===6){P.sch=P.cls>=2?'particular':'pública';registrarEducacao('Ensino fundamental','Matrícula');if(P.sch==='particular')P.flags.part=1;P.escola={...novaEscola(),nivel:'fund',serie:1};log(`Você entrou no ensino fundamental, numa escola ${P.sch}.`)}
-  if(P.age>=6&&P.age<=19&&P.sch)S('int',rnd(0,P.sch==='particular'?3:2));
+  if(P.age>=6&&P.age<=19&&P.sch)S('int',rnd(0,P.sch==='particular'||P.sch==='militar'?3:2));
+  anoColegio();
   if(idadeAnterior>=6)anoEscola(tempoAnterior);
   if(P.fideicomisso&&P.age>=18){const hv=P.fideicomisso;P.fideicomisso=0;M(hv,'Herança liberada na maioridade');log(`Você completou 18 anos e recebeu a herança guardada: ${R$(hv)}.`,G)}
   if(P.age===18&&!P.flags.pres18){P.flags.pres18=1;const pr=CLS[P.cls].pres;if(pr){M(pr);log(`Presente de 18 anos da família: ${R$(pr)}.`,G)}}
@@ -18480,7 +18955,7 @@ function gastarTempo(k){
 }
 function act(k,fn){
   if(!P?.vivo||open||P.episodio)return;
-  if(!['emp','curso','est','amigo','promocao','amor'].includes(k)&&!k.startsWith('lux:')&&!k.startsWith('vf:')&&!livre021(k)&&!gastarTempo(k))return;
+  if(!['emp','curso','est','amigo','promocao','amor','cmaba','cmpedir'].includes(k)&&!k.startsWith('lux:')&&!k.startsWith('vf:')&&!livre021(k)&&!gastarTempo(k))return;
   const r=fn();
   if(r){const[t,c]=Array.isArray(r)?r:[r];log(t,c);mostrarResultado(t,c)}
   if(P.job&&['conc','fura'].includes(k))P.desempenho=cl(P.desempenho+2);
@@ -18583,8 +19058,10 @@ function CARR(){
     add('Escola','reforco','Aulas de reforço','Média do boletim +0,6 neste ano'+(a>=16?' · R$ 200':''),!ea.reforco&&(a<16||temSaldo(200)),()=>{if(a>=16)M(-200,'Aulas de reforço');ea.reforco=1;S('int',1);return 'Reforço toda semana: a matéria começou a fazer sentido.'});
     add('Escola','gremio','Participar do grêmio estudantil','Liderança, amizades e felicidade · a partir de 11 anos',a>=11,()=>{ea.gremio=1;S('fel',3);S('int',1);return ['Você ajudou a organizar a gincana e ganhou novos amigos.',G]});
     add('Escola','olimpiada','Olimpíada de conhecimento','Chance de medalha · a partir de 10 anos',a>=10,()=>{if(chance(cl(.08+P.s.int/300+(ea.reforco?.05:0),0,.5))){S('fel',10);S('int',3);return ['Você ganhou medalha na olimpíada de conhecimento!',G]}S('int',1);return 'Participou e aprendeu muito, mas ficou sem medalha.'});
-    add('Escola','colar','Colar na prova','Média +0,5 neste ano, com risco de ser pego · a partir de 10 anos',a>=10,()=>{ea.colar=1;if(chance(.3)){ea.colar=0;ea.suspenso=1;S('fel',-6);return ['Pegaram você colando: zero na prova e bronca da direção.',B]}return 'Colou e ninguém viu. A consciência pesou um pouco.'});
-    add('Escola','matar','Matar aula','Felicidade +4, mas a média cai · a partir de 12 anos',a>=12,()=>{ea.matar=1;S('fel',4);if(chance(.25)){S('fel',-4);return ['Ligaram para os seus pais e você ficou de castigo.',B]}return 'Passou a tarde na rua com os amigos.'});
+    if(noCM())add('Escola','cmaba','🎒 Rotina do '+P.mil.cm.n,'Estudo, simulado, treino e concursos na aba Militar',true,()=>{carreiraAba='mil';return ''});
+    else add('Escola','cmpedir','🏠 Pedir aos pais um colégio militar',bloqueioPedirCM()||'Preparatório voltado só para os concursos militares',!bloqueioPedirCM(),()=>{pedirColegioMilitar();return ''});
+    if(!noCM())add('Escola','colar','Colar na prova','Média +0,5 neste ano, com risco de ser pego · a partir de 10 anos',a>=10,()=>{ea.colar=1;if(chance(.3)){ea.colar=0;ea.suspenso=1;S('fel',-6);return ['Pegaram você colando: zero na prova e bronca da direção.',B]}return 'Colou e ninguém viu. A consciência pesou um pouco.'});
+    if(!noCM())add('Escola','matar','Matar aula','Felicidade +4, mas a média cai · a partir de 12 anos',a>=12,()=>{ea.matar=1;S('fel',4);if(chance(.25)){S('fel',-4);return ['Ligaram para os seus pais e você ficou de castigo.',B]}return 'Passou a tarde na rua com os amigos.'});
   }
   if(P.fac){
     const f=P.fac;
@@ -18860,6 +19337,7 @@ function acoesPessoa(n,grupo){
       ['Perder a paciência',()=>{n.conflito=true;efeitoRel(n,'Discussão',-15,-12,-5,-6);return ['A discussão saiu do controle.',B]}]
     ]),'discussao',true]
   ];
+  if(grupo==='fam'&&P.sch&&/^(Mãe|Pai)$/.test(n.papel||'')&&!bloqueioPedirCM())b.push(['🎒 Pedir para estudar num colégio militar',()=>{pedirColegioMilitar();render();save()},'colegiomilitar',true]);
   if(alvoCombate(n,grupo))b.push([P.age<18?'Brigar':'Confrontar',()=>tentarConfronto(n),'combate']);
   if(n.conflito||n.rel<50)b.push(['Pedir desculpas',()=>respostaSocial(n,'Pedido de desculpas',[8,7,3,0,'O pedido foi ouvido.'],[-2,-2,-2,0,'Ainda precisa de tempo.']),'desculpa']);
   if((grupo==='fam'&&n.a>=18&&P.age<30)||(grupo==='fil'&&n.a>=18))b.push(['Pedir dinheiro',()=>pedirDinheiro(n,grupo),'dinheiro',true]);
@@ -18986,7 +19464,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(invFront())return'Na linha de frente contra os invasores';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(P.ps?.ativo)return psNome();if(P.porno?.ativo)return pnAtor();if(P.of?.ativo)return A('Criador de conteúdo (OnlyFans)','Criadora de conteúdo (OnlyFans)');if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(invFront())return'Na linha de frente contra os invasores';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(P.ps?.ativo)return psNome();if(P.porno?.ativo)return pnAtor();if(P.of?.ativo)return A('Criador de conteúdo (OnlyFans)','Criadora de conteúdo (OnlyFans)');if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(noCM())return gradCM()+' · '+P.mil.cm.n;if(P.fac?.inst)return'Engenharia no '+P.fac.inst;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -19059,6 +19537,9 @@ const ICO_ACAO=[
 const ICO_ABA={c:'💼',p:'🏠',a:'✨',r:'💬',s:'📱',f:'🙂'};
 function decorarAcoes(h,aba){
   return h.replace(/<button class="act"([^>]*)>([^<]*)/g,(m,at,txt)=>{
+    // título que já começa com emoji: ele vira o ícone do cartão
+    const em=txt.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200d\p{Extended_Pictographic}\uFE0F?)*)\s+/u);
+    if(em)return `<button class="act"${at}><i class="ico" aria-hidden="true">${em[1]}</i>${txt.slice(em[0].length)}`;
     const t=txt.replace(/&[a-z#0-9]+;/g,' '),i=ICO_ACAO.find(e=>e[0].test(t));
     return `<button class="act"${at}><i class="ico" aria-hidden="true">${i?i[1]:ICO_ABA[aba]||'•'}</i>${txt}`;
   });
@@ -19232,6 +19713,7 @@ function executarAcao(k){
   if(k.startsWith('pol:'))return executarPolitica(k);
   if(k.startsWith('crime:'))return executarCrime(k);
   if(k.startsWith('farda:'))return executarFarda(k);
+  if(k.startsWith('cm:'))return executarMil(k);
   if(k.startsWith('fut:'))return executarFut(k);
   if(k.startsWith('tec:'))return executarTec(k);
   if(k.startsWith('com:'))return executarCom(k);
@@ -20318,7 +20800,7 @@ const ESPECIES_INV={
 const FASES_INV={1:['Choque','As defesas caíram em horas. O mundo ainda tenta entender o que aconteceu.'],2:['Resistência','Os países se juntaram e a luta é por cada cidade.'],3:['Contraofensiva','Com armas feitas de tecnologia capturada, a Terra começou a revidar.']};
 const FUNCOES_INV={
   linha:{n:'Infantaria antialienígena',ico:'🪖',risco:1.5,d:'Segura as cidades no chão. O lugar mais perigoso da guerra.',ok:()=>P.farda?.corp!=='fab'},
-  caca:{n:'Piloto de caça interceptador',ico:'✈️',risco:1.6,d:'Combate as naves no ar. Só oficiais da Força Aérea.',ok:()=>P.farda?.corp==='fab'&&P.farda.trilha==='oficial'},
+  caca:{n:'Piloto de caça interceptador',ico:'✈️',risco:1.6,d:'Combate as naves no ar. Só oficiais da Força Aérea.',ok:()=>P.farda?.corp==='fab'&&P.farda.trilha==='oficial'&&!P.farda.flags?.naoPiloto},
   antiaerea:{n:'Defesa antiaérea',ico:'📡',risco:1.1,d:'Opera os radares e as baterias. Tem tiros extras no Radar.',ok:()=>true},
   cidade:{n:'Defesa das cidades',ico:'🛡️',risco:1.2,d:'Protege bairros, abrigos e filas de comida.',ok:()=>['pm','pc','pf','bm'].includes(P.farda?.corp)},
   tecnica:{n:'Equipe de tecnologia capturada',ico:'🔧',risco:.9,d:'Desmonta naves abatidas para descobrir como funcionam.',ok:()=>P.s.int>=55},

@@ -63,7 +63,7 @@ test('fim do fundamental abre a escolha do caminho no ensino médio', () => {
   assert.equal(p.escola.serie, 1);
   assert.equal(p.ed, 1);
   assert.match(j.Q[0].t, /Ensino médio: qual caminho/);
-  assert.equal(j.Q[0].ch.length, 4);
+  assert.equal(j.Q[0].ch.length, 5);
   j.Q[0].ch[1][1]();
   assert.equal(p.escola.tecnico, 'Informática');
   assert.ok(p.habilidades.software >= 20);
