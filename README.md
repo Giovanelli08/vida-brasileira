@@ -4,6 +4,16 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.51 — colégio militar e concursos reais
+
+- **Pedir aos pais um colégio militar**, a partir do 6º ano: na ficha da mãe ou do pai, em Carreira › Trabalho (Escola) ou na aba Militar. Você escolhe como defender a ideia, e eles podem recusar.
+  - Três caminhos: Colégio Militar do Exército (com prova de admissão), Colégio da Polícia Militar (sorteio) e colégio preparatório particular.
+  - É um preparatório para concursos militares: turma por concurso (EPCAR/Colégio Naval, EsPCEx/AFA/Escola Naval, ITA/IME ou EsSA/EEAR/EAM), preparo por matéria, simulados, comportamento, postos de aluno até coronel-aluno, 14 eventos próprios, jubilamento e transferência por mau comportamento.
+- **Concursos reais, com prova de verdade**: AFA, EsPCEx (e AMAN), Escola Naval, ITA, IME, EsSA, EEAR, EAM, EPCAR e Colégio Naval. São cinco questões por prova, com números novos a cada vez, e depois vêm o teste físico, a inspeção e a investigação social.
+- **Formação nas academias**: ano a ano, com título de cadete, aluno ou aspirante, classificação na turma, reprovação, desligamento e escolha da primeira unidade na formatura.
+- **EPCAR e Colégio Naval** são internatos de ensino médio com passagem direta para a AFA e a Escola Naval. **ITA e IME** terminam na escolha entre uma empresa e a farda de oficial engenheiro.
+- Cidades, idades e matérias seguem os editais de forma simplificada. Notas de corte são números do jogo.
+
 ## Versão 0.50.1 — sempre no sorteio
 
 - **Estatura e invasão alienígena** saíram da criação do personagem. As duas coisas são sempre sorteadas.
