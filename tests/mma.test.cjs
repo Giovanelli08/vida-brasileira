@@ -19,7 +19,7 @@ function jogo({ age = 24, g = 'M', m = 500000, seed = 777 } = {}) {
     globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,M,year,ageUp,confirmarAno,
       ARTES,ARTE_ID,ARTE_BJJ,MMA_ORGS,MMA_ORG,MMA_GYMS,MMA_CLASSES_M,MMA_CLASSES_F,JJ_RITMOS,
       artS,artNovo,artComecar,artTreinar,artSpar,artSeminario,artAprender,artEscolherGolpe,artPode,artPromover,artRank,artProxima,artBloqueioComp,artCompetir,artOpcoes,artFase,artFechar,artAuto,artCarga,artDilui,
-      anoArtes,anoMMA,artTecEf,artMastery,artMelhorGolpe,artBloqueioAcad,artTrocar,artAulas,
+      anoArtes,anoMMA,anoLesaoMMA,artTecEf,artMastery,artMelhorGolpe,artBloqueioAcad,artTrocar,artAulas,
       mmaForca,mmaDom,mmaTec,mmaNovo,mmaComecar,mmaTreinar,mmaSpar,mmaBloqueioLuta,mmaIniciar,mmaMontarLuta,mmaOpcoes,mmaFase,mmaAuto,mmaFimLuta,mmaAdversario,mmaTituloLiberado,mmaTitulo,mmaAposentar,mmaOfertaUFC,
       renderMMA,renderArte,renderMMAHome,executarMMA,mmaNav,mmaReg,
       setAba:a=>{mmaAba=a}};
@@ -460,4 +460,19 @@ test('0.44 telas: ações do MMA e das artes funcionam pelo despacho de cliques'
   assert.equal(j.executarMMA('mma:cardio'), true);
   assert.equal(j.executarMMA('art:desconhecida:karate'), false);
   assert.equal(j.executarMMA('art:treinar:inexistente'), false);
+});
+
+test('0.45.2 a lesão cura com os anos mesmo treinando só uma arte, sem carreira de MMA', () => {
+  const j = jogo();
+  const p = j.personagem();
+  treina(j, 'kickboxing', 30);
+  assert.ok(!p.mma, 'sem carreira de MMA');
+  p.mmaLes = { nome: 'Mão quebrada', anos: 1 };
+  j.anoLesaoMMA();
+  assert.equal(p.mmaLes, null);
+  p.mmaLes = { nome: 'Lesão no joelho (menisco)', anos: 2 };
+  j.anoLesaoMMA();
+  assert.equal(p.mmaLes.anos, 1);
+  j.anoLesaoMMA();
+  assert.equal(p.mmaLes, null);
 });
