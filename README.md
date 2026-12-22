@@ -4,6 +4,25 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.49 — Invasão alienígena, subaba de prostituição e carreira pornô
+
+- **Invasão alienígena:** a Terra inteira contra uma de três espécies (Kharun, Velari e Colmeia), cada uma com o seu objetivo e o seu ponto fraco. Pode ser sorteada, ou você escolhe na criação se vai acontecer.
+  - **Militares, policiais e bombeiros** vão direto para a linha de frente, com seis funções possíveis.
+  - **Reservistas** podem ser convocados todo ano: dá para se apresentar, pedir dispensa, pedir serviço sem armas ou fugir.
+  - **Civis** reforçam o abrigo, trabalham na fábrica ou no laboratório, entram na resistência ou se alistam. Crianças vivem a guerra do abrigo, sem combate.
+  - **Mapa do mundo** com o domínio em seis regiões, força dos invasores, tecnologia e união da Terra. O que você faz muda a guerra.
+  - **Minigame Radar:** ache três naves escondidas usando a distância de cada disparo.
+  - **Batalha final** com vitória, acordo de paz ou ocupação, que pode terminar em libertação. Depois vêm a reconstrução, a pensão de veterano e o memorial. Se um filho assumir a vida, a guerra continua.
+- **Subaba Prostituição em Carreira (só a partir dos 18 anos):** saiu da lista de Trabalho e ganhou painel próprio, com reputação, segurança, ganhos e saúde.
+- **Ator e atriz pornô, na mesma subaba (só a partir dos 18 anos, sem cenas explícitas):**
+  - Teste de elenco, nome artístico, quatro estúdios fictícios, propostas de gravação, contratos com luvas e multa, exames exigidos e limites por escrito.
+  - Fama, atuação, profissionalismo, limites e desgaste. Até 4 gravações por ano, com nota, filmografia, direitos anuais e o Prêmio Vênus.
+  - Dirigir, abrir a própria produtora, processar sites piratas e pedir a retirada dos vídeos. Depois de parar, o passado ainda aparece no trabalho e em casa.
+- **OnlyFans, também nessa subaba (só a partir dos 18 anos, sem conteúdo explícito):** escolha o estilo, se mostra o rosto e o preço. A plataforma fica com 20%.
+  - Até 3 publicações por ano de cada formato (fotos, vídeo e live), mensagens, promoções, parcerias, agência e imposto.
+  - Privacidade, vazamentos, fidelidade e desgaste pesam no resultado. Seguidores nas redes trazem assinantes.
+- **Caixas de decisão mais legíveis no tema escuro:** título e opções agora aparecem em cor clara.
+
 ## Versão 0.48 — Nascer com nanismo e profissional do sexo
 
 - **Nascer com nanismo:** pode acontecer no sorteio, ou você escolhe em Estatura, na criação. A condição passa para os filhos com 50% de chance.

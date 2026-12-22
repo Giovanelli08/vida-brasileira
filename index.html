@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.48</title>
+<title>Vida Brasileira — 0.49</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -584,7 +584,27 @@ body{background-color:var(--tela);background-image:repeating-linear-gradient(45d
 #game .db.age{margin-top:-24px}
 .attributes{padding-bottom:26px}
 @media(max-height:620px){#game .db.age{margin-top:-14px}.attributes{padding-bottom:16px}}
-#modal[data-cat=guerra]{--ev:#7f1d1d}#modal[data-cat=atentado]{--ev:#374151}
+#modal[data-cat=guerra]{--ev:#7f1d1d}#modal[data-cat=atentado]{--ev:#374151}#modal[data-cat=invasao]{--ev:#5b21b6}
+.subtabs.dentro{margin:14px 0 12px;padding-top:14px;border-top:2px solid var(--linha)}.subtabs.dentro button{border-radius:999px}
+.invmapa{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 4px}
+.invmapa>div{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--soft);font:700 13px Inter,system-ui;color:var(--ink)}
+.invmapa>div::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--d);background:linear-gradient(90deg,#7c3aed,#c026d3);opacity:.38}
+.invmapa>div>*{position:relative}
+.ch.minado.radar{grid-template-columns:repeat(6,1fr)}
+.ch.minado.radar button.cel{min-height:44px;font-size:17px}
+.ch.minado.radar button.cel.d0{background:#5b21b6}.ch.minado.radar button.cel.d1{color:#dc2626}.ch.minado.radar button.cel.d2{color:#d97706}.ch.minado.radar button.cel.d3{color:var(--mu)}
+#invFx{position:fixed;inset:0;z-index:99999;overflow:hidden;background:#0b0420;text-align:center;color:#fff;animation:invIn .5s ease-out}
+#invFx.sai{opacity:0;transition:opacity .65s}
+#invFx svg{position:absolute;inset:0;width:100%;height:100%}
+#invFx .nave{animation:invNave 1.5s cubic-bezier(.2,.8,.3,1) both}
+#invFx .feixe{fill:#bef264;opacity:0;animation:invFeixe 1.5s ease-in-out both}
+#invFx .texto{position:absolute;left:0;right:0;top:12%;padding:0 16px;animation:invIn 1.2s .9s both}
+#invFx .texto strong{display:block;font:900 clamp(30px,9vw,64px)/1.05 Rubik,Inter,system-ui;text-shadow:0 0 26px #a3e635}
+#invFx .texto span{display:block;margin-top:10px;font:700 15px Inter,system-ui;opacity:.9}
+@keyframes invIn{from{opacity:0}to{opacity:1}}
+@keyframes invNave{from{transform:translateY(-190px)}to{transform:none}}
+@keyframes invFeixe{0%{opacity:0}40%{opacity:.5}60%{opacity:.25}100%{opacity:.42}}
+@media(prefers-reduced-motion:reduce){#invFx,#invFx .nave,#invFx .feixe,#invFx .texto{animation:none}#invFx .feixe{opacity:.35}}
 .ch.minado{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .ch.minado button.minado-info{grid-column:1/-1;margin:0 0 4px;font-size:14px;text-align:center;background:transparent;color:var(--ink);box-shadow:none;border:0;opacity:1;min-height:0}
 .ch.minado button{min-height:38px;padding:0;border-radius:6px;font:700 15px Inter,system-ui;background:var(--soft);color:var(--ink);box-shadow:inset 0 -3px 0 var(--ln);border:1px solid var(--ln)}
@@ -610,7 +630,7 @@ body[data-estado] .profile-card .who h2{color:var(--azulTxt)}
 body[data-estado] .yr.current h4 b{background:var(--ouro)}
 body[data-estado] .subtabs button[aria-pressed=true]{background:linear-gradient(135deg,var(--verde),var(--verdeEsc))}
 /* 0.34.3: no modo escuro, o texto que usava o verde-escuro (some no fundo escuro) passa a um verde claro */
-body .st .stat-name,body .schedule-title b,body .relname strong,body .relname strong em,body .relhero h3,body .relstat,body #acts .act,body .profile-card .who h2,body .dock .db,body .dock .db:hover,body #game .db.age strong{color:light-dark(var(--verdeEsc),#cfeadb)}
+body .st .stat-name,body .dlg h3,body #mt,body #modal h3,body .ch:not(.minado) button:not(:disabled),body .result-pop:not(.bom):not(.ruim) h4,body .schedule-title b,body .relname strong,body .relname strong em,body .relhero h3,body .relstat,body #acts .act,body .profile-card .who h2,body .dock .db,body .dock .db:hover,body #game .db.age strong{color:light-dark(var(--verdeEsc),#cfeadb)}
 /* ===== 0.34: temas de carreira (futebol, treinador, comentarista, política e farda): cores + arte nas laterais ===== */
 @media(min-width:1000px){body[data-tema]::before,body[data-tema]::after{content:'';position:fixed;top:0;bottom:0;width:max(0px,calc((100vw - 880px)/2));z-index:-1;pointer-events:none;background-size:var(--ladoTam,120px 120px,auto);background-repeat:repeat,no-repeat;box-shadow:inset -10px 0 14px -8px rgba(0,0,0,.35)}body[data-tema]::before{left:0;background-image:var(--lado),var(--ladoFundo)}body[data-tema]::after{right:0;transform:scaleX(-1);background-image:var(--lado),var(--ladoFundo)}}
 body[data-estado=futebol]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20140%20140'%3E%3CclipPath%20id%3D'a'%3E%3Ccircle%20cx%3D'42.0'%20cy%3D'44.0'%20r%3D'20.0'%2F%3E%3C%2FclipPath%3E%3Ccircle%20cx%3D'42.0'%20cy%3D'44.0'%20r%3D'20.0'%20fill%3D'white'%20fill-opacity%3D'.88'%2F%3E%3Cg%20clip-path%3D'url(%23a)'%20fill%3D'%23111827'%20fill-opacity%3D'.8'%20stroke%3D'%23111827'%20stroke-opacity%3D'.75'%20stroke-width%3D'1.3'%20stroke-linejoin%3D'round'%3E%3Cpolygon%20points%3D'42.0%2C37.2%2048.5%2C41.9%2046.0%2C49.5%2038.0%2C49.5%2035.5%2C41.9'%2F%3E%3Cpolygon%20points%3D'42.0%2C30.4%2035.5%2C25.7%2038.0%2C18.1%2046.0%2C18.1%2048.5%2C25.7'%2F%3E%3Cpolygon%20points%3D'54.9%2C39.8%2057.4%2C32.2%2065.4%2C32.2%2067.9%2C39.8%2061.4%2C44.5'%2F%3E%3Cpolygon%20points%3D'50.0%2C55.0%2058.0%2C55.0%2060.5%2C62.6%2054.0%2C67.3%2047.5%2C62.6'%2F%3E%3Cpolygon%20points%3D'34.0%2C55.0%2036.5%2C62.6%2030.0%2C67.3%2023.5%2C62.6%2026.0%2C55.0'%2F%3E%3Cpolygon%20points%3D'29.1%2C39.8%2022.6%2C44.5%2016.1%2C39.8%2018.6%2C32.2%2026.6%2C32.2'%2F%3E%3Cpath%20d%3D'M42.0%2037.2L42.0%2030.4M48.5%2025.7L57.4%2032.2M48.5%2041.9L54.9%2039.8M61.4%2044.5L58.0%2055.0M46.0%2049.5L50.0%2055.0M47.5%2062.6L36.5%2062.6M38.0%2049.5L34.0%2055.0M26.0%2055.0L22.6%2044.5M35.5%2041.9L29.1%2039.8M26.6%2032.2L35.5%2025.7'%20fill%3D'none'%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D'42.0'%20cy%3D'44.0'%20r%3D'20.0'%20fill%3D'none'%20stroke%3D'%23111827'%20stroke-opacity%3D'.6'%20stroke-width%3D'1.4'%2F%3E%3CclipPath%20id%3D'b'%3E%3Ccircle%20cx%3D'104.0'%20cy%3D'108.0'%20r%3D'15.0'%2F%3E%3C%2FclipPath%3E%3Ccircle%20cx%3D'104.0'%20cy%3D'108.0'%20r%3D'15.0'%20fill%3D'white'%20fill-opacity%3D'.88'%2F%3E%3Cg%20clip-path%3D'url(%23b)'%20fill%3D'%23111827'%20fill-opacity%3D'.8'%20stroke%3D'%23111827'%20stroke-opacity%3D'.75'%20stroke-width%3D'1.3'%20stroke-linejoin%3D'round'%3E%3Cpolygon%20points%3D'104.0%2C102.9%20108.9%2C106.4%20107.0%2C112.1%20101.0%2C112.1%2099.1%2C106.4'%2F%3E%3Cpolygon%20points%3D'104.0%2C97.8%2099.1%2C94.3%20101.0%2C88.6%20107.0%2C88.6%20108.9%2C94.3'%2F%3E%3Cpolygon%20points%3D'113.7%2C104.8%20115.6%2C99.1%20121.5%2C99.1%20123.4%2C104.8%20118.6%2C108.4'%2F%3E%3Cpolygon%20points%3D'110.0%2C116.3%20116.0%2C116.3%20117.8%2C122.0%20113.0%2C125.5%20108.1%2C122.0'%2F%3E%3Cpolygon%20points%3D'98.0%2C116.3%2099.9%2C122.0%2095.0%2C125.5%2090.2%2C122.0%2092.0%2C116.3'%2F%3E%3Cpolygon%20points%3D'94.3%2C104.8%2089.4%2C108.4%2084.6%2C104.8%2086.5%2C99.1%2092.4%2C99.1'%2F%3E%3Cpath%20d%3D'M104.0%20102.9L104.0%2097.8M108.9%2094.3L115.6%2099.1M108.9%20106.4L113.7%20104.8M118.6%20108.4L116.0%20116.3M107.0%20112.1L110.0%20116.3M108.1%20122.0L99.9%20122.0M101.0%20112.1L98.0%20116.3M92.0%20116.3L89.4%20108.4M99.1%20106.4L94.3%20104.8M92.4%2099.1L99.1%2094.3'%20fill%3D'none'%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D'104.0'%20cy%3D'108.0'%20r%3D'15.0'%20fill%3D'none'%20stroke%3D'%23111827'%20stroke-opacity%3D'.6'%20stroke-width%3D'1.4'%2F%3E%3Cellipse%20cx%3D'42'%20cy%3D'68'%20rx%3D'14'%20ry%3D'3'%20fill%3D'black'%20fill-opacity%3D'.18'%2F%3E%3Cellipse%20cx%3D'104'%20cy%3D'127'%20rx%3D'11'%20ry%3D'2.5'%20fill%3D'black'%20fill-opacity%3D'.18'%2F%3E%3C%2Fsvg%3E");--ladoFundo:repeating-linear-gradient(0deg,rgba(21,128,61,.55) 0 60px,rgba(22,101,52,.55) 60px 120px);--ladoTam:140px 140px,auto}
@@ -672,10 +692,10 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.48</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.49</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
-    <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div><div class="sub2">Estatura</div><div class="chips" id="qnan"></div></div>
+    <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div><div class="sub2">Estatura</div><div class="chips" id="qnan"></div><div class="sub2">Invasão alienígena</div><div class="chips" id="qinv"></div></div>
     <div class="q"><h2><b>3</b>Gênero e nome</h2><div class="row"><div class="chips" id="qgen" style="flex:0 1 auto"></div><div class="row" style="flex:2 1 280px"><input id="qname" aria-label="Nome" placeholder="Nome e sobrenome"><button id="qrand" style="flex:0 0 auto">Sortear nome</button></div></div></div>
     <div class="q"><h2><b>4</b>Aparência</h2><p>Dá para mudar depois, no salão ou na barbearia.</p><div class="row" style="margin-bottom:6px"><button id="qsortear" style="flex:0 0 auto">🎲 Sortear aparência</button></div>
       <div class="sub2" style="margin-top:0">Formato do rosto</div><div class="optgrid" id="qfs"></div>
@@ -700,7 +720,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.48</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.49</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -796,6 +816,7 @@ const SONS={
   dado(){for(let i=0;i<6;i++)tom(400+Math.random()*700,i*.045,.05,{tipo:'square',vol:.06});tom(1047,.3,.2,{tipo:'triangle',vol:.13})},
   ano(){ruido(0,.3,{vol:.06,de:300,ate:3500});[392,523,659].forEach((f,i)=>tom(f,.12+i*.08,.15,{tipo:'triangle',vol:.15}));tom(1047,.4,.35,{vol:.12})},
   volta(){ruido(0,.9,{vol:.11,de:6000,ate:300});tom(1000,0,1.25,{tipo:'sawtooth',vol:.05,slide:-800,filtro:1800});ruido(1.2,.5,{vol:.18,de:3200,ate:90});tom(70,1.2,.7,{tipo:'sine',vol:.22,slide:-30})},
+  invasao(){tom(55,0,2.6,{tipo:'sawtooth',vol:.16,slide:-18,filtro:420});tom(110,.3,2.2,{tipo:'sine',vol:.14,slide:45});[0,.9,1.8].forEach(t=>tom(330,t,.75,{tipo:'triangle',vol:.1,slide:-170}));ruido(.1,2.4,{vol:.07,de:200,ate:1400})},
   conquista(){[523,659,784,1047,1319].forEach((f,i)=>tom(f,i*.07,.22,{tipo:'triangle',vol:.19}));tom(2093,.4,.45,{vol:.08});tom(1568,.46,.45,{vol:.08});ruido(.35,.3,{vol:.04,de:2000,ate:7000})}
 };
 function tocar(nome){
@@ -1809,6 +1830,7 @@ function randName(g,reg){return pick(NM[g])+' '+pick(chance(.4)?REG[reg].sob:SOB
 function buildStart(){
   sortearNascimento();
   $('qreg').innerHTML=[['','🎲 Sortear'],...Object.entries(REG).map(([k,v])=>[k,v.nome])].map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
+  $('qinv').innerHTML=[['','🎲 Sortear'],['sim','👽 Vai acontecer nesta vida'],['nao','Nunca']].map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
   $('qnan').innerHTML=[['','🎲 Sortear'],['sim','Nascer com nanismo'],['nao','Sem nanismo']].map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
   $('qacc').innerHTML=ACESSORIOS.map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
   $('qgen').innerHTML=`<button class="chip" data-k="F" style="padding:0 18px">Mulher</button><button class="chip" data-k="M" style="padding:0 18px">Homem</button>`;
@@ -1819,6 +1841,7 @@ function buildStart(){
   const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!=null){fn(b.dataset.k);preview()}});
   on('qreg',k=>{C.regEsc=k||null;sortearNascimento();C.nome=''});
   on('qnan',k=>C.nanismo=k);
+  on('qinv',k=>C.invasao=k);
   on('qacc',k=>{const a=C.look.acc||(C.look.acc=[]);const i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k)});
   $('qsortear').onclick=()=>{Object.assign(C.look,{h:pick(hairPara(C.g))[0],hc:pick(HC)[0],sh:pick(SH),t:rnd(0,2),b:C.g==='M'&&chance(.4)?pick(BEARD)[0]:'nenhuma',c:pick(ROUPAS)[0],fs:pick(ROSTOS)[0],n:pick(NARIZES)[0],e:pick(OLHOS)[0],hat:chance(.15)?pick(CHAPEUS.slice(1))[0]:'nenhum',acc:ACESSORIOS.filter(()=>chance(.12)).map(([k])=>k)});preview()};
   on('qcor',k=>C.cor=k);
@@ -1845,6 +1868,7 @@ function preview(typing){
   $('qbw').hidden=C.g!=='M';
   $('qbeard').innerHTML=BEARD.map(([k,n])=>`<button class="opt" data-k="${k}" aria-pressed="${L.b===k}"><span class="av">${av({...L,b:k})}</span>${n}</button>`).join('');
   for(const[id,v]of[['qgen',C.g],['qhc',L.hc],['qsh',L.sh],['qe',L.e||'#33200f'],['qn',L.n||'medio']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==String(v)));
+  $('qinv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(C.invasao||'')));
   $('qnan').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(C.nanismo||'')));
   $('qreg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(C.regEsc||'')));
   $('qacc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(L.acc||[]).includes(b.dataset.k)));
@@ -1866,6 +1890,7 @@ function born(){
   P.pais[0].n=P.pais[0].n.split(' ')[0]+' '+sobMae;P.pais[1].n=P.pais[1].n.split(' ')[0]+' '+sobPai;P.sobMae=sobMae;P.sobPai=sobPai;
   if(C.cls===0&&chance(.35)){P.pais[1].vivo=false;P.pais[1].ausente=1}
   if(!P.pais[1].ausente)P.pais.forEach(p=>p.status='Em relacionamento');
+  P.inv=novaInvasao();if(C.invasao==='sim')P.inv.prev=year()+16+Math.floor(Math.random()*20);else if(C.invasao==='nao')P.inv.nunca=true;
   if(C.nanismo==='sim'||C.nanismo!=='nao'&&Math.random()<CHANCE_NANISMO)P.nanismo=true;
   migrate(P);iniciarFamilia();newYear();const cu=culturaDe(C.reg,u[0]);
   log(`${cu.g}! Você nasceu ${C.cap?'em '+u[1]:'no interior de '+u[0]}, ${r.nome}, em ${ANO0}.`);
@@ -1959,10 +1984,10 @@ const CAT_EV=[
 function infoEvento(t,x){
   let tag='',titulo=String(t),m;
   if((m=titulo.match(/^Aos (\d+) anos?\s+[—-]\s+(.*)$/))){tag='Aos '+m[1]+(m[1]==='1'?' ano':' anos');titulo=m[2]}
-  else if((m=titulo.match(/^(Prisão|Internação|Eleição|Campanha|Guerra|Regime|Atentado)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
+  else if((m=titulo.match(/^(Prisão|Internação|Eleição|Campanha|Guerra|Regime|Atentado|Invasão|Carreira)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
   let emoji='';const em=titulo.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200d\p{Extended_Pictographic})*)\s*/u);
   if(em){emoji=em[1];titulo=titulo.slice(em[0].length)}
-  const esp={Guerra:['guerra','🪖'],Regime:['politica','👑'],Atentado:['atentado','🕯️']}[tag];
+  const esp={Guerra:['guerra','🪖'],Regime:['politica','👑'],Atentado:['atentado','🕯️'],Invasão:['invasao','👽'],Carreira:['carreira','💼']}[tag];
   if(esp)return{tag,titulo,ico:emoji||esp[1],cat:esp[0]};
   const c=CAT_EV.find(e=>e[0].test(titulo))||CAT_EV.find(e=>e[0].test(String(x||'')));
   return{tag:c?c[1]:(tag||'Decisão'),titulo,ico:emoji||(c?c[2]:'✨'),cat:c?c[3]:'vida'};
@@ -10550,7 +10575,7 @@ function anoFarda(){
   if(P.age===18&&!f.alistado&&!naFarda()&&!estaPreso()){alistamento();return}
   if(!naFarda())return;
   if(estaPreso()){expulsarFarda('Exclusão por condenação');log('Você foi excluíd'+o_a()+' da corporação depois da condenação.',B);return}
-  if(P.guerra?.ativa){f.anos++;f.anosPosto++;return}
+  if(P.guerra?.ativa||invFront()){f.anos++;f.anosPosto++;return}
   f.anos++;f.anosPosto++;
   if(f.corp==='eb'&&f.trilha==='praca'&&f.posto<=1&&!f.flags.engajou){
     f.flags.engajou=year();
@@ -10580,6 +10605,7 @@ function renderFarda(){
   const barra=(n,v,cor,ico)=>`<div class="pol-meter"><span>${ico} ${n}</span><b>${v}%</b><i><em style="width:${v}%;background:${cor}"></em></i></div>`;
   const fatos=l=>`<div class="facts">${l.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
   if(P.guerra?.ativa&&naFarda())return renderGuerra();
+  if(invFront()&&naFarda())return renderInvasao();
   let h='';
   if(!naFarda()){
     h+=`<div class="pol-hero" style="--pc:#3f6212"><div class="pol-ico">🎖️</div><div><b>Sem farda</b><small>${esc(f.flags.ultima?'Última: '+f.flags.ultima.posto+' · '+CORPORACOES[f.flags.ultima.corp].s:'Segurança pública e Forças Armadas')}</small></div></div>`;
@@ -14225,7 +14251,7 @@ function anoNanismo(){
       ['Agora não',()=>'Você guardou o contato. O convite continua de pé.']
     ]);return;
   }
-  if(P.age>=18&&P.age<=55&&!P.job&&!P.apos&&!st.cota&&!P.fac&&!P.ps?.ativo&&!P.guerra?.ativa&&chance(.3)){
+  if(P.age>=18&&P.age<=55&&!P.job&&!P.apos&&!st.cota&&!P.fac&&!P.ps?.ativo&&!P.porno?.ativo&&!P.of?.ativo&&!P.guerra?.ativa&&!invFront()&&chance(.3)){
     st.cota=year();const sal=P.ed>=3?5200:P.ed===2?2600:1700;
     ask('Vaga pela Lei de Cotas',`Uma empresa grande está contratando pessoas com deficiência, como manda a lei, e o posto de trabalho é adaptado. O salário é de ${R$(sal)} por mês.`,[
       ['Aceitar a vaga',()=>{if(P.job)return '';assumirCargo({n:P.ed>=3?'Analista administrativo':'Assistente administrativo',sal,trilha:'atendimento',nivel:1});S('fel',6);return ['Mesa na altura certa, crachá no peito e salário na conta. Você foi contratad'+o_a()+' pelo que sabe fazer.',G]}],
@@ -14254,13 +14280,14 @@ function psPodeEntrar(){
   if(P.job?.farda)return 'O regulamento da corporação não permite';
   if(P.job?.pol)return 'Você tem um cargo político';
   if(P.guerra?.ativa)return 'Você está em campanha';
+  if(invFront())return 'Você está na linha de frente';
   return '';
 }
 function psEscolherModo(trocar){
   P.ps??=novoPS();
   if(psPodeEntrar())return '';
   ask(trocar?'Mudar a forma de trabalhar':'Trabalhar como profissional do sexo',trocar?'Cada forma de trabalho tem o seu ganho, o seu risco e as suas exigências.':'É um trabalho entre adultos, por escolha própria e reconhecido como ocupação no Brasil. Paga mais do que muita vaga, e cobra em segurança, saúde e preconceito. Você pode parar quando quiser. Como prefere trabalhar?',[
-    ...Object.entries(PS_MODOS).filter(([k])=>!trocar||k!==P.ps.modo).map(([k,m])=>{const mot=psMotivo(k);return [`${m.ico} ${m.n} · ${mot||m.d}`,()=>psComecar(k),()=>!!psMotivo(k)]}),
+    ...Object.entries(PS_MODOS).filter(([k])=>k!=='online'&&(!trocar||k!==P.ps.modo)).map(([k,m])=>{const mot=psMotivo(k);return [`${m.ico} ${m.n} · ${mot||m.d}`,()=>psComecar(k),()=>!!psMotivo(k)]}),
     [trocar?'Continuar como está':'Desistir',()=>'']
   ]);return '';
 }
@@ -14279,7 +14306,7 @@ function psSair(motivo='Saída'){
 function psRenda(){
   const p=P.ps,m=PS_MODOS[p.modo];
   const idade=P.age<=32?1:Math.max(.4,1-(P.age-32)*.022),apa=.55+P.s.apa/110;
-  const fama=p.modo==='online'?1+Math.min(2.5,(P.social?.ativo?totalSeg():0)/400000):1;
+  const fama=p.modo==='online'?1+Math.min(2.5,(P.social?.ativo?totalSeg():0)/400000)+(P.porno?.fama||0)/100:1;
   return Math.round(m.base*idade*apa*(.6+p.rep/125)*fama*(P.job?.6:1));
 }
 function psIst(risco){
@@ -14335,7 +14362,7 @@ function anoPS(){
   if(P.age<18){p.ativo=false;return}
   if(estaPreso()){psSair('Prisão');return}
   if(P.job?.farda||P.job?.pol){const r=psSair('Outra carreira');log(r[0]);return}
-  if(P.guerra?.ativa)return;
+  if(P.guerra?.ativa||invFront())return;
   p.anos++;
   const m=PS_MODOS[p.modo],v=psRenda();p.total+=v;M(v,'Trabalho sexual');
   log(`O ano como profissional do sexo rendeu ${R$(v)} (${m.n.toLowerCase()}).`,G);
@@ -14369,6 +14396,426 @@ function acoesPS(add){
   add(GR,'m21:ps-sair','Parar com esse trabalho','Você decide quando',true,()=>psSair());
 }
 
+// 0.49: subaba própria em Carreira, só para maiores de 18 anos
+let psAba='pro';
+function renderPS(){
+  if(P.age<18)return '';
+  const abas=`<div class="subtabs dentro" role="tablist"><button data-k="carr:ps" aria-pressed="${psAba==='pro'}">🌹 Prostituição</button><button data-k="carr:porno" aria-pressed="${psAba==='porno'}">🎬 ${pnAtor()}</button><button data-k="carr:of" aria-pressed="${psAba==='of'}">💙 OnlyFans</button></div>`;
+  return abas+(psAba==='porno'?renderPorno():psAba==='of'?renderOF():renderPro());
+}
+function renderPro(){
+  const p=P.ps||novoPS(),m=PS_MODOS[p.modo],L=[];let h='';
+  h+=`<div class="pol-hero" style="--pc:#9d174d"><div class="pol-ico">${p.ativo?m.ico:'🌹'}</div><div><b>${p.ativo?psNome():'Prostituição'}</b><small>${p.ativo?esc(m.n)+' · '+p.anos+' ano'+(p.anos===1?'':'s')+' de trabalho':p.anos?'Você já trabalhou com isso por '+p.anos+' ano'+(p.anos===1?'':'s'):'Trabalho autônomo entre adultos'}</small></div></div>`;
+  if(p.ativo){
+    h+=`<div class="pol-meters">${uiBarra('Reputação',p.rep,'linear-gradient(90deg,#f472b6,#be185d)','⭐')}${uiBarra('Segurança',p.seg,'linear-gradient(90deg,#22c55e,#15803d)','🛡️')}${uiBarra('Saúde',P.s.sau,'linear-gradient(90deg,#f87171,#b91c1c)','❤️')}</div>`;
+    h+=uiFatos([['Ganho previsto no ano',R$(psRenda())],['Total já ganho',R$(p.total)],['Último exame',p.exame?String(p.exame):'Nenhum ainda'],['INSS',p.inss?'Contribuindo':'Sem contribuição'],['Coletivo',p.coletivo?'Participa':'Não participa'],['Família',p.familia?'Já sabe':'Não sabe']]);
+  }else h+='<p class="relmuted">No Brasil, a prostituição é uma ocupação reconhecida para adultos. O que é crime é explorar quem trabalha com isso. Você escolhe como trabalhar e pode parar quando quiser.</p>';
+  acoesPS((grp,k,t,sub,ok,fn)=>L.push({grp:'Ações',k,t,sub,ok,fn}));
+  h+='<h5>Ações</h5>'+L.map(x=>uiBtn(x.k,x.t,x.sub,!x.ok?x.sub:livre021(x.k)?'':bloqueioTempo(x.k))).join('');
+  if(!p.ativo&&!psPodeEntrar())h+='<h5>Formas de trabalho</h5>'+uiFatos(Object.entries(PS_MODOS).filter(([k])=>k!=='online').map(([,m])=>[m.ico+' '+m.n,m.d]));
+  return h;
+}
+
+// ---------- 0.49: ator e atriz pornô (só a partir dos 18 anos; o jogo mostra a carreira, nunca as cenas) ----------
+// Estúdios e prêmio são fictícios de propósito.
+const PN_ESTUDIOS={
+  quintal:{n:'Quintal Filmes',ico:'🏚️',min:0,etica:35,cache:1800,d:'Aceita iniciantes · paga pouco e às vezes atrasa'},
+  tropical:{n:'Tropical Noite',ico:'🌴',min:15,etica:62,cache:4500,d:'Estúdio médio, com equipe fixa e contrato simples'},
+  veludo:{n:'Veludo Vermelho',ico:'🎞️',min:35,etica:92,cache:9000,d:'Coordenação de intimidade, exames em dia e respeito no set'},
+  noir:{n:'Noir Internacional',ico:'✈️',min:60,etica:80,cache:22000,d:'Superproduções gravadas na Europa'}
+};
+const PN_TIPOS={
+  parodia:{n:'Paródia',ico:'🎭',peso:'tec',fama:1.1,t:['O Síndico Perfeito','A Grande Reforma','Escritório de Portas Fechadas','O Encanador Chegou Cedo','Novela das Onze']},
+  romance:{n:'Romance com história',ico:'🌹',peso:'tec',fama:.9,t:['Verão em Búzios','Cartas de Amor e Sal','A Última Noite do Hotel','Depois do Baile','Chuva em Paraty']},
+  ensaio:{n:'Ensaio sensual em vídeo',ico:'📸',peso:'apa',fama:.75,t:['Luz de Domingo','Preto e Branco','Varanda','Espelho','Meia-Luz']},
+  aventura:{n:'Filme de época',ico:'🏰',peso:'rep',fama:1.25,t:['O Segredo da Marquesa','Piratas de Itaparica','A Corte Proibida','O Barão do Café','Noites de Vila Rica']}
+};
+const PN_NOMES={F:['Valentina Rubi','Lola Tropical','Scarlet Amaral','Jade Veneno','Bella Noir','Pérola Rios'],M:['Max Trovão','Dante Rubro','Rocco Bahia','Apolo Sampa','Hugo Bronze','Léo Vulcano']};
+const PN_NIVEIS=[[80,'Lenda da indústria'],[55,'Estrela'],[25,'Rosto conhecido'],[0,'Iniciante']];
+const novoPorno=()=>({ativo:false,nomeArt:'',proprio:false,inicio:0,anos:0,fama:0,rep:50,tec:20,lim:50,des:0,exame:0,contrato:null,filmes:[],premios:[],total:0,roy:0,grav:{ano:0,n:0},dirigidos:0,produtora:null,familia:false,parceiro:null,retirado:false,ev:{},hist:[]});
+const pnS=(k,d)=>{const p=P.porno;p[k]=cl(Math.round(p[k]+d));return d};
+const pnNivel=(f=P.porno.fama)=>PN_NIVEIS.find(n=>f>=n[0])[1];
+const pnAtor=()=>A('Ator pornô','Atriz pornô');
+const pnHist=(t,d='')=>{const h=P.porno.hist;h.push({ano:year(),tipo:t,detalhe:d});if(h.length>25)h.shift()};
+const pnRestam=()=>4-(P.porno.grav.ano===year()?P.porno.grav.n:0);
+const pnExameOk=()=>P.porno.exame>=year()-1&&P.porno.exame>0;
+function pnMotivo(){return psPodeEntrar()}
+function pnComecar(){
+  if(pnMotivo())return '';
+  P.porno??=novoPorno();
+  const volta=P.porno.anos>0;
+  ask('Carreira · '+(volta?'De volta ao set':'O teste de elenco'),volta?'Os estúdios ainda lembram de você. Quer mesmo voltar a gravar?':'O teste é uma conversa: documento com foto para provar a idade, exames, o que você aceita e o que não aceita fazer. Os vídeos ficam na internet por muito tempo, e nem todo mundo vai entender. Com que nome você quer aparecer?',[
+    ...(volta?[[`Voltar como ${P.porno.nomeArt}`,()=>pnEntrar(P.porno.nomeArt,P.porno.proprio)]]:[...embaralhar([...PN_NOMES[P.g==='F'?'F':'M']]).slice(0,3).map(n=>[`Nome artístico: ${n}`,()=>pnEntrar(n,false)]),['Usar o meu nome verdadeiro',()=>pnEntrar(P.nome,true)]]),
+    ['Desistir',()=>'']
+  ]);return '';
+}
+function pnEntrar(nome,proprio){
+  const p=P.porno;if(pnMotivo())return '';
+  Object.assign(p,{ativo:true,nomeArt:nome,proprio,inicio:year(),retirado:false});if(p.anos)p.fama=Math.max(p.fama,8);
+  P.historicoCarreira.push({ano:year(),dia:P.tempo.dia,cargo:pnAtor(),tipo:'Entrada'});pnHist('Estreia',nome);
+  return [`A partir de hoje, no set, você é ${nome}. Faça os exames, escreva os seus limites e leia cada contrato até o fim.`,G];
+}
+function pnSair(motivo='Saída'){
+  const p=P.porno;if(!p?.ativo)return '';
+  p.ativo=false;let m='';
+  if(p.contrato){const v=Math.round(PN_ESTUDIOS[p.contrato.est].cache*1.5);if(motivo==='Saída'){M(-v,'Multa de contrato');m=` A quebra do contrato custou ${R$(v)}.`}p.contrato=null}
+  P.historicoCarreira.push({ano:year(),dia:P.tempo.dia,cargo:pnAtor(),tipo:motivo});pnHist('Aposentadoria do set',motivo);
+  return [`Você parou de gravar depois de ${p.anos} ano${p.anos===1?'':'s'} e ${p.filmes.length} produç${p.filmes.length===1?'ão':'ões'}. Os direitos dos filmes ainda rendem algum dinheiro, e os vídeos continuam por aí.${m}`,G];
+}
+// ----- gravações -----
+function pnPropostas(){
+  const p=P.porno,ab=Object.keys(PN_ESTUDIOS).filter(k=>p.fama>=PN_ESTUDIOS[k].min&&(!p.contrato||p.contrato.est===k)),l=[];
+  for(const tipo of embaralhar(Object.keys(PN_TIPOS)).slice(0,3)){
+    const est=pick(ab.slice(-3)),e=PN_ESTUDIOS[est],alerta=chance((100-e.etica)/140);
+    l.push({est,tipo,alerta,cache:Math.round(e.cache*(.7+p.fama/90)*rnd(85,125)/100*(p.contrato?1.25:1)*(alerta?1.35:1)/100)*100,titulo:pick(PN_TIPOS[tipo].t)});
+  }
+  return l;
+}
+function pnGravar(){
+  const p=P.porno;
+  ask('Carreira · 🎬 Propostas de gravação',`Você pode gravar mais ${pnRestam()} vez(es) neste ano. ${pnExameOk()?'Os seus exames estão em dia.':'Atenção: os seus exames venceram, e estúdio sério não grava sem eles.'}`,[
+    ...pnPropostas().map(o=>{const e=PN_ESTUDIOS[o.est],t=PN_TIPOS[o.tipo];return [`${t.ico} "${o.titulo}" · ${t.n} · ${e.n} · ${R$(o.cache)}${o.alerta?' · ⚠️ contrato vago':''}`,()=>pnAceitar(o),()=>!pnExameOk()&&e.etica>=60]}),
+    ['Recusar todas por enquanto',()=>'']
+  ]);return '';
+}
+function pnAceitar(o){
+  if(!o.alerta)return pnFilmar(o);
+  ask('Carreira · ⚠️ O contrato vago','O papel não diz quem assiste à gravação, onde o vídeo vai ser vendido, nem o que acontece se você quiser parar no meio.',[
+    ['Exigir que escrevam tudo antes de gravar',()=>{pnS('lim',5);if(chance(.35+P.porno.rep/200)){o.cache=Math.round(o.cache*.85);return pnFilmar(o)}return ['Eles não quiseram escrever nada, e você foi embora. Foi a melhor decisão do dia.',G]}],
+    ['Assinar assim mesmo',()=>{if(chance(.55-P.porno.lim/250)){pnS('lim',-12);pnS('des',14);S('fel',-10);traumaS(8);const v=Math.round(o.cache*.5);M(v,'Cachê parcial');P.porno.total+=v;pnUsar();return [`No set, mudaram o combinado. Você parou a gravação e saiu, com só metade do cachê (${R$(v)}). Você tinha todo o direito de parar.`,B]}return pnFilmar(o)}],
+    ['Recusar',()=>'Você guardou a caneta e foi embora.']
+  ]);return '';
+}
+function pnUsar(){const g=P.porno.grav;if(g.ano!==year()){g.ano=year();g.n=0}g.n++}
+function pnNota(o){
+  const p=P.porno,t=PN_TIPOS[o.tipo],e=PN_ESTUDIOS[o.est],v=t.peso==='apa'?P.s.apa:p[t.peso];
+  return cl(Math.round(v*.4+p.tec*.2+P.s.apa*.15+e.etica*.15+rnd(0,22)-p.des*.22));
+}
+function pnFilmar(o){
+  const p=P.porno,t=PN_TIPOS[o.tipo],e=PN_ESTUDIOS[o.est];if(!p.ativo||pnRestam()<=0)return '';
+  pnUsar();const nota=pnNota(o),idade=P.age<=45?1:.85;
+  const v=Math.round(o.cache*idade);M(v,'Cachê: '+o.titulo);p.total+=v;
+  const f=Math.max(1,Math.round((nota-25)/8*t.fama*(1+e.min/100)));pnS('fama',f);pnS('tec',rnd(2,5));pnS('rep',nota>=50?2:0);pnS('des',rnd(6,11)-(e.etica>=80?3:0));
+  p.filmes.push({n:o.titulo,ano:year(),est:o.est,nota,dir:false});if(p.filmes.length>40)p.filmes.shift();
+  p.roy+=Math.round(v*(nota/100)*.35);if(p.contrato)p.contrato.feitos++;
+  if(!pnExameOk())psIst(.12);
+  if(P.social?.ativo)ganharSeguidores(rnd(200,1500)*(1+Math.round(p.fama/12)));
+  return [`"${o.titulo}" foi gravado em ${rnd(1,4)} dia(s) pela ${e.n}. ${nota>=80?'A crítica especializada adorou, e o elenco aplaudiu no fim.':nota>=55?'Saiu um trabalho bem-feito e sem sustos.':'Ficou morno: a luz era ruim e o roteiro, pior.'} Nota ${nota}. Cachê de ${R$(v)}.`,nota>=55?G:B];
+}
+function pnContrato(){
+  const p=P.porno,ab=Object.entries(PN_ESTUDIOS).filter(([k,e])=>p.fama>=e.min&&k!=='quintal');
+  ask('Carreira · ✍️ Contrato de exclusividade','São dois anos com um só estúdio: luvas na assinatura e cachê 25% maior. Em troca, são pelo menos 2 gravações por ano, e sair antes tem multa.',[
+    ...ab.map(([k,e])=>{const luvas=Math.round(e.cache*(1.5+p.fama/50)/100)*100;return [`${e.ico} ${e.n} · luvas de ${R$(luvas)} · ${e.d}`,()=>{p.contrato={est:k,ate:year()+2,feitos:0};M(luvas,'Luvas: '+e.n);p.total+=luvas;pnHist('Contrato',e.n);return [`Contrato assinado com a ${e.n}, depois de lido por uma advogada.`,G]}]}),
+    ['Continuar sem contrato',()=>'']
+  ]);return '';
+}
+function pnProduzir(dono){
+  const p=P.porno,custo=dono?60000:0,t=pick(Object.keys(PN_TIPOS)),titulo=pick(PN_TIPOS[t].t);
+  if(custo)M(-custo,'Produção: '+titulo);
+  const nota=cl(Math.round(p.rep*.4+p.tec*.35+(dono?p.produtora.etica*.15:8)+rnd(0,25)));
+  const v=Math.round((dono?custo*(.45+nota/55):9000+p.fama*220)*rnd(85,120)/100);M(v,(dono?'Vendas: ':'Direção: ')+titulo);p.total+=v-custo;p.dirigidos++;
+  p.filmes.push({n:titulo,ano:year(),est:dono?'propria':'direcao',nota,dir:true});pnS('rep',nota>=60?5:1);pnS('fama',nota>=70?5:1);p.roy+=Math.round(v*.12);
+  if(dono){p.produtora.filmes++;p.produtora.nome2=titulo}
+  return [`Você ${dono?'produziu':'dirigiu'} "${titulo}". Nota ${nota}. ${dono?(v>=custo?`Lucro de ${R$(v-custo)}.`:`Prejuízo de ${R$(custo-v)}.`):`Você recebeu ${R$(v)} pela direção.`}`,!dono||v>=custo?G:B];
+}
+const pnVida=()=>P.porno?.ativo;
+const ACOES_PORNO=[
+  {k:'gravar',grp:'No set',n:'🎬 Ver propostas de gravação',d:()=>`Restam ${pnRestam()} neste ano`,ok:pnVida,free:1,dis:()=>pnRestam()<=0?'Limite de 4 gravações por ano':P.porno.des>=85?'Desgaste alto demais: descanse antes':'',fx:()=>pnGravar()},
+  {k:'exame',grp:'No set',n:'🩺 Fazer os exames do setor',d:()=>pnExameOk()?'Em dia':'Vencidos ou nunca feitos · exigidos pelos bons estúdios',ok:pnVida,fx:()=>{P.porno.exame=year();for(const e of P.intimo.ists)e.diag=true;S('sau',1);pnS('rep',2);return P.intimo.ists.some(e=>!e.tratada)?['Um exame deu alteração. As gravações param até o tratamento terminar: veja em Relações, na Vida íntima.',B]:['Tudo certo, com laudo e data. O estúdio guardou uma cópia.',G]}},
+  {k:'limites',grp:'No set',n:'📝 Escrever os meus limites',d:'Limites respeitados + · evita abuso no set',ok:pnVida,fx:()=>{pnS('lim',18);pnS('des',-4);return ['Uma página com o que você faz, o que não faz e a palavra que para tudo. Quem não assinar embaixo não grava com você.',G]}},
+  {k:'curso',grp:'Carreira',n:'🎭 Fazer oficina de atuação',d:'R$ 2.500 · atuação ++',ok:pnVida,dis:()=>temSaldo(2500)?'':'Saldo insuficiente: '+R$(2500),fx:()=>{M(-2500,'Oficina de atuação');pnS('tec',12);return ['Voz, corpo, improviso e presença. A professora disse que você tem tempo de comédia.',G]}},
+  {k:'contrato',grp:'Carreira',n:'✍️ Assinar com um estúdio',d:'Fama de 15% ou mais · luvas e cachê maior',ok:()=>pnVida()&&!P.porno.contrato,dis:()=>P.porno.fama<15?'Exige fama de 15%':'',fx:()=>pnContrato()},
+  {k:'divulgar',grp:'Carreira',n:'📣 Divulgar o trabalho nas redes',d:'Seguidores e fama · sem conteúdo explícito, para não perder a conta',ok:()=>pnVida()&&!!P.social?.ativo,fx:()=>{const g=ganharSeguidores(rnd(1500,9000)*(1+Math.round(P.porno.fama/20)));pnS('fama',3);if(chance(.12)){S('fel',-3);return ['O post caiu por denúncia, e a conta ficou uma semana suspensa.',B]}return [`Bastidores, bom humor e nada explícito: ${fmtNum(g)} seguidores novos.`,G]}},
+  {k:'feira',grp:'Carreira',n:'🎪 Ir à feira do setor',d:'R$ 1.800 · contatos, fãs e fama',ok:pnVida,dis:()=>temSaldo(1800)?'':'Saldo insuficiente: '+R$(1800),fx:()=>{M(-1800,'Feira do setor');pnS('fama',rnd(3,7));pnS('rep',4);const v=rnd(1500,3000)+P.porno.fama*90;M(v,'Autógrafos e presença');P.porno.total+=v;return [`Fila de autógrafos, palestra sobre direitos no set e ${R$(v)} em vendas.`,G]}},
+  {k:'dirigir',grp:'Atrás das câmeras',n:'🎥 Dirigir um filme',d:'Profissionalismo de 60% e 2 anos de carreira',ok:()=>pnVida()||P.porno?.dirigidos>0,dis:()=>P.porno.rep<60?'Exige profissionalismo de 60%':P.porno.anos<2?'Exige 2 anos de carreira':'',fx:()=>pnProduzir(false)},
+  {k:'abrir',grp:'Atrás das câmeras',n:'🏢 Abrir a minha produtora',d:'R$ 150.000 · fama de 45%',ok:()=>(pnVida()||P.porno?.dirigidos>0)&&!P.porno.produtora,dis:()=>P.porno.fama<45?'Exige fama de 45%':!temSaldo(150000)?'Saldo insuficiente: '+R$(150000):'',fx:()=>{
+    ask('Carreira · 🏢 A sua produtora','Que tipo de lugar você quer construir?',[
+      ['Um set seguro: contrato claro, exames e coordenação de intimidade',()=>pnAbrir(90)],['Um negócio enxuto: gastar pouco e gravar muito',()=>pnAbrir(50)],['Ainda não',()=>'']]);return ''}},
+  {k:'produzir',grp:'Atrás das câmeras',n:'🎞️ Produzir um filme meu',d:'R$ 60.000 · o lucro depende da qualidade',ok:()=>!!P.porno?.produtora,dis:()=>temSaldo(60000)?'':'Saldo insuficiente: '+R$(60000),fx:()=>pnProduzir(true)},
+  {k:'vender',grp:'Atrás das câmeras',n:'🤝 Vender a produtora',d:'Recebe pelo tamanho do catálogo',ok:()=>!!P.porno?.produtora,free:1,fx:()=>{const q=P.porno.produtora,v=70000+q.filmes*25000;M(v,'Venda da produtora');pnHist('Venda da produtora',q.n);P.porno.produtora=null;return [`A ${q.n} foi vendida por ${R$(v)}.`,G]}},
+  {k:'descanso',grp:'Cuidar de si',n:'🏖️ Tirar um mês longe das câmeras',d:'Desgaste −− · felicidade +',ok:pnVida,fx:()=>{pnS('des',-28);S('fel',6);S('sau',2);return ['Praia, sono e celular desligado. Ninguém chamou você pelo nome artístico.',G]}},
+  {k:'terapia',grp:'Cuidar de si',n:'🧠 Fazer terapia',d:'R$ 1.200 · desgaste e trauma −',ok:()=>!!P.porno,dis:()=>temSaldo(1200)?'':'Saldo insuficiente: '+R$(1200),fx:()=>{M(-1200,'Terapia');pnS('des',-16);traumaS(-8);S('fel',4);return ['Uma hora por semana sem personagem nenhum. Só você.',G]}},
+  {k:'pirata',grp:'Direitos',n:'⚖️ Processar sites piratas',d:'R$ 3.000 · recupera direitos dos filmes',ok:()=>P.porno?.filmes.length>=2,dis:()=>temSaldo(3000)?'':'Saldo insuficiente: '+R$(3000),fx:()=>{M(-3000,'Advogado');if(chance(.6)){const v=rnd(5000,15000)+P.porno.fama*200;M(v,'Indenização por pirataria');P.porno.total+=v;return [`A Justiça mandou tirar os vídeos do ar e pagar ${R$(v)}.`,G]}return ['O site fica num país que não responde às cartas. O processo parou.',B]}},
+  {k:'retirar',grp:'Direitos',n:'🧹 Pedir a retirada dos meus vídeos',d:'R$ 8.000 · fama −− e fim dos direitos',ok:()=>!!P.porno&&!P.porno.ativo&&P.porno.filmes.length>0&&!P.porno.retirado,free:1,dis:()=>temSaldo(8000)?'':'Saldo insuficiente: '+R$(8000),fx:()=>{M(-8000,'Retirada dos vídeos');P.porno.retirado=true;P.porno.roy=0;pnS('fama',-50);S('fel',6);return ['A advogada conseguiu tirar quase tudo dos sites grandes. O passado ficou mais difícil de achar.',G]}},
+  {k:'familia',grp:'Vida pessoal',n:'👪 Contar para a família',d:'Cada pessoa reage do seu jeito',ok:()=>pnVida()&&!P.porno.familia&&P.pais.some(x=>x.vivo),fx:()=>{P.porno.familia=true;const r=reacaoFamilia('a sua carreira');S('fel',3);return [`Você contou antes que alguém contasse por você. ${r}`,r.includes('não aceitou')?B:G]}},
+  {k:'par',grp:'Vida pessoal',n:'💞 Conversar com quem eu namoro',d:'Combinar o que cada um aceita',ok:()=>pnVida()&&!!P.par&&P.porno.parceiro!==P.par.id,fx:()=>pnContarPar()},
+  {k:'sair',grp:'Vida pessoal',n:'🚪 Parar de gravar',d:'Você decide quando · contrato em vigor tem multa',ok:pnVida,free:1,fx:()=>pnSair()}
+];
+function pnAbrir(etica){const n=pick(['Lua Cheia Filmes','Pimenta Rosa Produções','Casa Amarela Filmes','Maré Alta Produções']);M(-150000,'Abertura da produtora');P.porno.produtora={n,etica,filmes:0,ano:year()};pnHist('Produtora própria',n);S('fel',8);return [`A ${n} abriu as portas. Agora o seu nome também está na placa.`,G]}
+function pnContarPar(){
+  const p=P.porno,n=P.par;if(!n)return '';p.parceiro=n.id;
+  if(chance(cl(n.rel/125+(n.confianca||0)/400,.12,.8))){efeitoRel(n,'Conversa sobre a carreira',4,12,2);return [`${n.n} fez perguntas difíceis e ouviu as respostas. Vocês combinaram regras que servem para os dois.`,G]}
+  efeitoRel(n,'Conversa sobre a carreira',-28,-12,-8);return [`${n.n} disse que não consegue conviver com isso e foi dormir na casa da irmã.`,B];
+}
+// ----- eventos -----
+const EF_PN=ef=>{for(const [k,v0] of Object.entries(ef||{})){const v=Array.isArray(v0)?rnd(...v0):v0;
+  if(['fama','rep','tec','lim','des'].includes(k))pnS(k,v);else if(k==='grana'){M(v,'Carreira artística');P.porno.total+=v}else if(k==='trauma')traumaS(v);else if(k==='seg'){if(P.social?.ativo)ganharSeguidores(v)}else if(k==='rel')pessoasProximas().forEach(n=>efeitoRel(n,'Conversa sobre a carreira',v,v,0));else S(k,v)}};
+const evPn=(id,ok,t,x,ops)=>({id,ok,t:'Carreira · '+t,x,ch:ops.map(o=>[o[0],()=>{const bom=o[3]===undefined||chance(o[3]);EF_PN(bom?o[1]:o[4]);return [bom?o[2]:o[5],bom?G:B]}])});
+const pnA=(f=()=>true)=>()=>P.porno.ativo&&f(P.porno),pnP=(f=()=>true)=>()=>!P.porno.ativo&&!P.porno.retirado&&f(P.porno);
+const EVENTOS_PORNO=[
+  evPn('pressao',pnA(),'✋ "É só mais uma cena"','No meio da gravação, o diretor pede algo que não estava no combinado e diz que todo mundo aceita.',[
+    ['Dizer não e parar a gravação',{lim:10,rep:3,fel:2},'O set ficou em silêncio. A equipe apoiou você, e o diretor pediu desculpas.',.7,{lim:8,rep:-4,fel:-3},'Chamaram você de difícil. Mas o seu limite continuou de pé.'],
+    ['Chamar a coordenação e reler o contrato',{lim:8,rep:5},'O contrato era claro. A gravação continuou exatamente como combinado.'],
+    ['Aceitar, para não criar problema',{lim:-14,des:18,fel:-10,trauma:8,grana:[800,2000]},'Você voltou para casa em silêncio. Sim dito por pressão não é um sim de verdade.']]),
+  evPn('fa',pnA(p=>p.fama>=20),'🙋 Reconhecimento na padaria','O rapaz do caixa olha para você, olha de novo e fica vermelho. "Você não é...?"',[
+    ['Sorrir e pedir dois pães na chapa',{fama:1,fel:4},'Ele acertou o troco na terceira tentativa.'],
+    ['Dizer que é engano',{fel:-1},'Ninguém acreditou, mas todo mundo foi educado.']]),
+  evPn('perseguidor',pnA(p=>p.fama>=35),'🚨 Um fã que passou do limite','Um homem descobriu o seu endereço e manda flores todos os dias, com bilhetes cada vez mais estranhos.',[
+    ['Registrar ocorrência e pedir medida protetiva',{fel:-2,lim:5},'Perseguição é crime. A Justiça proibiu que ele chegasse perto de você.'],
+    ['Mudar de endereço em segredo',{grana:-6000,fel:-4},'Casa nova, e só cinco pessoas sabem onde fica.'],
+    ['Ignorar e esperar passar',{trauma:8,fel:-6},'Não passou tão cedo. Você trocou todas as fechaduras.']]),
+  evPn('colega',pnA(),'🤝 Quem está começando pede ajuda','Uma pessoa de vinte e poucos anos, no primeiro dia de set, pergunta a você se é assim mesmo.',[
+    ['Explicar os direitos dela, um por um',{rep:8,fel:5},'Ela leu o contrato inteiro antes de assinar. Anos depois, ainda agradece.'],
+    ['Apresentar a coordenadora do sindicato',{rep:5,lim:4},'O grupo de apoio ganhou mais uma pessoa.'],
+    ['Dizer que cada um se vira',{rep:-5,fel:-2},'Você lembrou que ninguém tinha avisado você também.']]),
+  evPn('jornal',pnA(p=>p.fama>=30),'📺 Convite para uma entrevista','Um programa de TV quer falar da sua carreira, ao vivo, às onze da noite.',[
+    ['Falar com franqueza sobre direitos e preconceito',{fama:9,rep:7,seg:[5000,40000]},'A entrevista foi elogiada até por quem ligou a TV para criticar.',.75,{fama:6,fel:-5},'O apresentador só fez piada. Os cortes viralizaram do pior jeito.'],
+    ['Recusar',{fel:1},'Você viu outra pessoa na sua cadeira e não se arrependeu.']]),
+  evPn('atraso',pnA(),'💸 O cachê que não cai','Faz três meses que o estúdio promete pagar "na sexta".',[
+    ['Cobrar com notificação de advogado',{grana:[2000,6000],rep:2},'O dinheiro caiu na quinta.',.7,{fel:-4},'O estúdio fechou as portas e sumiu.'],
+    ['Contar o caso no grupo de profissionais',{rep:4,lim:4},'O estúdio ficou sem elenco e pagou todo mundo.']]),
+  evPn('novela',pnA(p=>p.tec>=60&&p.fama>=40),'🎭 Um papel fora do pornô','Um diretor de cinema viu a sua atuação numa paródia e oferece um papel pequeno num filme comum.',[
+    ['Aceitar o papel',{fama:8,rep:10,fel:10,grana:[8000,20000]},'Três falas, uma cena na chuva e o seu nome verdadeiro nos créditos.'],
+    ['Pedir um papel maior',{fama:14,rep:12,fel:14,grana:[20000,45000]},'Ele riu, pensou e aumentou o papel.',.4,{fel:-4},'Ele agradeceu e chamou outra pessoa.']]),
+  evPn('desgaste',pnA(p=>p.des>=60),'🪫 Sem vontade de levantar','O despertador toca às cinco. O corpo pesa, e a cabeça mais ainda.',[
+    ['Cancelar e descansar',{des:-22,rep:-3,fel:4},'O estúdio reclamou por um dia. Você dormiu por dois.'],
+    ['Ir assim mesmo',{des:12,sau:-5,fel:-6,grana:[1500,4000]},'Você cumpriu a agenda, no automático.'],
+    ['Procurar um grupo de apoio do setor',{des:-15,fel:5,trauma:-4},'Todo mundo ali já tinha sentido o mesmo.']]),
+  evPn('igreja',pnA(p=>!p.proprio),'📱 Descobriram o seu nome verdadeiro','Um perfil anônimo ligou o seu nome artístico ao seu nome de verdade, e o grupo da família não para de apitar.',[
+    ['Assumir e responder com calma',{fel:2,rep:4,rel:-2},'"É o meu trabalho, é legal e paga as minhas contas." O grupo ficou mudo por três dias.'],
+    ['Pedir na Justiça a retirada do post',{grana:-2500,fel:-1},'O post caiu. Alguns prints ficaram.'],
+    ['Sair do grupo da família',{fel:-3,rel:-5},'Só a sua avó mandou mensagem no privado: "Está comendo direito?"']]),
+  evPn('luta',pnA(p=>p.rep>=55),'✊ O sindicato chama','A categoria quer regras para o setor: exames pagos pelos estúdios e contrato padrão. Falta alguém para dar a cara.',[
+    ['Liderar a campanha',{rep:12,lim:12,fama:4,des:6},'Os quatro maiores estúdios assinaram o acordo. O set ficou melhor para todo mundo.',.65,{rep:6,fama:-3},'O acordo não saiu desta vez, mas a conversa começou.'],
+    ['Apoiar com o nome e com dinheiro',{grana:-1500,rep:6},'O seu nome no alto da lista puxou outros trinta.']]),
+  evPn('emprego',pnP(()=>!!P.job),'💼 O passado no escritório','Um colega de trabalho achou um dos seus vídeos antigos e mostrou para o setor inteiro.',[
+    ['Levar o caso ao RH',{fel:2,trauma:-2},'Expor alguém assim é assédio. O colega foi demitido, não você.',.7,{fel:-8},'O RH pediu "discrição". A você.'],
+    ['Falar com todos de cabeça erguida',{fel:4},'"Foi um trabalho. Alguma dúvida sobre a planilha?" Ninguém teve.'],
+    ['Fingir que não é comigo',{fel:-5},'Os cochichos duraram um mês.']]),
+  evPn('filho',pnP(()=>P.fil.some(f=>f.vivo!==false&&f.a>=12)),'👧 Uma pergunta em casa','Alguém na escola comentou sobre o seu passado, e veio a pergunta, no meio do jantar.',[
+    ['Responder a verdade, com cuidado',{fel:4,rel:4},'Houve um silêncio, e depois: "Tá. Me passa o arroz?"'],
+    ['Pedir um tempo e procurar orientação para essa conversa',{fel:1,rel:2},'A psicóloga ajudou a achar as palavras. A conversa foi boa.'],
+    ['Negar',{fel:-6,rel:-5},'A mentira durou até a primeira busca na internet.']]),
+  evPn('retro',pnP(p=>p.fama>=30),'📼 Uma homenagem','Um festival quer exibir um documentário sobre a sua geração e convida você para o debate.',[
+    ['Aceitar o convite',{fel:7,rep:5,grana:[3000,9000]},'A plateia era de estudantes de cinema. Fizeram perguntas ótimas.'],
+    ['Agradecer e recusar',{fel:2},'Essa página já estava virada.']])
+];
+function anoPorno(){
+  const p=P.porno;if(!p||!P.vivo)return;
+  if(P.age<18){p.ativo=false;return}
+  if(p.roy>=100&&!p.retirado){M(p.roy,'Direitos dos filmes');p.total+=p.roy}p.roy=Math.round(p.roy*.62);
+  if(p.ativo&&(estaPreso()||P.job?.farda||P.job?.pol)){const r=pnSair(estaPreso()?'Prisão':'Outra carreira');if(!estaPreso())log(r[0]);return}
+  if(estaPreso()||P.guerra?.ativa||invFront())return;
+  const ant=year()-1,feitos=p.filmes.filter(f=>f.ano===ant);
+  if(p.ativo){
+    p.anos++;pnS('des',-8);pnS('fama',feitos.length>=2?-1:-rnd(4,9));pnS('lim',-2);S('fel',p.des>=70?-6:0);
+    if(p.contrato){
+      const e=PN_ESTUDIOS[p.contrato.est];
+      if(p.contrato.feitos<2){const v=Math.round(e.cache*.6);M(-v,'Multa: gravações abaixo do contrato');pnS('rep',-5);log(`A ${e.n} cobrou ${R$(v)}, porque você gravou menos do que o contrato pedia.`,B)}
+      p.contrato.feitos=0;if(year()>=p.contrato.ate){p.contrato=null;log(`O seu contrato com a ${e.n} terminou.`)}
+    }
+    if(p.anos===1||p.anos%5===0)log(`${p.anos} ano${p.anos===1?'':'s'} de carreira como ${p.nomeArt}: ${pnNivel().toLowerCase()}, com ${p.filmes.length} produções.`);
+  }else pnS('fama',-3);
+  if(p.produtora){const v=Math.round(p.produtora.filmes*3500*(p.produtora.etica>=80?1.15:1)-9000);if(v>0||temSaldo(-v))M(v,'Catálogo da '+p.produtora.n);if(p.produtora.etica<60&&chance(.15)){pnS('rep',-10);log(`Uma denúncia sobre as condições de trabalho na ${p.produtora.n} virou notícia.`,B)}}
+  const melhor=feitos.sort((a,b)=>b.nota-a.nota)[0];
+  if(melhor&&melhor.nota>=72&&chance((melhor.nota-60)/55)){
+    const cat=melhor.dir?'Melhor direção':P.g==='F'?'Melhor atriz':'Melhor ator',pr=`Prêmio Vênus de ${cat.toLowerCase()} (${ant})`;p.premios.push(pr);pnS('fama',9);pnS('rep',7);S('fel',10);pnHist('Prêmio Vênus',`${cat}, por "${melhor.n}"`);
+    ask('Carreira · 🏆 Prêmio Vênus',`${cat}, por "${melhor.n}". O salão inteiro olha para você. O que dizer em trinta segundos?`,[
+      ['Agradecer à equipe toda, pelo nome',()=>{pnS('rep',5);return ['Do câmera à moça do café: ninguém ficou de fora.',G]}],
+      ['Dedicar a quem já sofreu preconceito por esse trabalho',()=>{pnS('fama',5);S('fel',4);return ['O salão levantou para aplaudir.',G]}]]);return;
+  }
+  if(p.ativo&&P.par&&p.parceiro!==P.par.id&&chance(.1+p.fama/200)){const n=P.par;ask(`${n.n.split(' ')[0]} viu um vídeo seu`,'O celular ficou virado para baixo em cima da mesa. "Quando você ia me contar?"',[
+    ['Agora. E contar tudo',()=>pnContarPar()],['Dizer que é alguém parecido comigo',()=>{efeitoRel(n,'Mentira',-14,-28,-4);return ['Havia até a sua cicatriz do joelho no vídeo. Não convenceu.',B]}]]);return}
+  const pool=EVENTOS_PORNO.filter(e=>e.ok()&&(p.ev[e.id]??-99)<year()-4);
+  if(pool.length&&chance(p.ativo?.75:.22)){const e=pick(pool);p.ev[e.id]=year();ask(e.t,e.x,e.ch)}
+}
+function renderPorno(){
+  if(P.age<18)return '';
+  const p=P.porno,mot=pnMotivo();let h='';
+  h+=`<div class="pol-hero" style="--pc:#86198f"><div class="pol-ico">🎬</div><div><b>${p?.nomeArt?esc(p.nomeArt):pnAtor()}</b><small>${p?.ativo?pnNivel()+' · '+p.anos+' ano'+(p.anos===1?'':'s')+' de carreira':p?.anos?'Fora do set · '+p.filmes.length+' produções':'Só para maiores de 18 anos'}</small></div></div>`;
+  if(!p?.ativo){
+    h+=`<p class="relmuted">${p?.anos?'Você parou de gravar. Os filmes ainda pagam direitos, e o passado às vezes aparece.':'Um trabalho com teste de elenco, exames, contrato e fama. Os bons estúdios respeitam limites. Os ruins, nem sempre. E o que vai para a internet demora a sair.'}</p>`;
+    h+=uiBtn('porno:entrar',p?.anos?'🎬 Voltar a gravar':'🎬 Fazer o teste de elenco','Escolher o nome artístico e começar',mot);
+    if(!p?.anos)h+='<h5>Estúdios</h5>'+uiFatos(Object.values(PN_ESTUDIOS).map(e=>[e.ico+' '+e.n+(e.min?` · fama ${e.min}%`:''),e.d]));
+  }
+  if(!p)return h;
+  if(p.ativo)h+=`<div class="pol-meters">${uiBarra('Fama no setor',p.fama,'linear-gradient(90deg,#f0abfc,#a21caf)','🌟')}${uiBarra('Atuação',p.tec,'linear-gradient(90deg,#38bdf8,#0369a1)','🎭')}${uiBarra('Profissionalismo',p.rep,'linear-gradient(90deg,#22c55e,#15803d)','🤝')}${uiBarra('Limites respeitados',p.lim,'linear-gradient(90deg,#facc15,#ca8a04)','✋')}${uiBarra('Desgaste',p.des,'linear-gradient(90deg,#f87171,#b91c1c)','🪫')}</div>`;
+  if(p.ativo||p.anos){
+    const L=ACOES_PORNO.filter(a=>a.ok());for(const g of [...new Set(L.map(a=>a.grp))]){h+=`<h5>${g}</h5>`;for(const a of L.filter(a=>a.grp===g))h+=uiBtn('porno:'+a.k,a.n,typeof a.d==='function'?a.d():a.d,mot||a.dis?.()||(a.free?'':bloqueioTempo('porno:'+a.k)))}
+    h+='<h5>Números da carreira</h5>'+uiFatos([['Contrato',p.contrato?PN_ESTUDIOS[p.contrato.est].n+' até '+p.contrato.ate:'Sem exclusividade'],['Exames',p.exame?(pnExameOk()?'Em dia':'Vencidos')+' ('+p.exame+')':'Nunca feitos'],['Total ganho',R$(p.total)],['Direitos previstos no ano',R$(p.retirado?0:p.roy)],['Prêmios',p.premios.length?p.premios.join(', '):'Nenhum ainda'],...(p.produtora?[['Produtora',p.produtora.n+' · '+p.produtora.filmes+' filme(s)']]:[])]);
+  }
+  if(p.filmes.length)h+='<h5>Filmografia</h5>'+uiFatos(p.filmes.slice(-8).reverse().map(f=>[`${f.ano} · ${f.n}${f.dir?' (direção)':''}`,`${PN_ESTUDIOS[f.est]?.n||p.produtora?.n||'Produção'} · nota ${f.nota}`]));
+  return h;
+}
+function executarPorno(k){
+  if(!P.vivo||P.age<18||estaPreso()||pnMotivo())return false;
+  if(k==='porno:entrar'){if(P.porno?.ativo)return false;pnComecar();return true}
+  if(!P.porno)return false;
+  const a=ACOES_PORNO.find(x=>'porno:'+x.k===k);if(!a||!a.ok()||a.dis?.())return false;
+  if(a.free){const r=a.fx();if(r){const[t,c]=Array.isArray(r)?r:[r,G];log(t,c);mostrarResultado(t,c)}render();save();return true}
+  if(bloqueioTempo(k))return false;
+  act(k,a.fx);return true;
+}
+
+// ---------- 0.49: OnlyFans (só a partir dos 18 anos; o jogo mostra o negócio, nunca o conteúdo) ----------
+const OF_ESTILOS={
+  fitness:{n:'Treino e rotina',ico:'🏋️',teto:.65,risco:.4,d:'Bastidores, treino e biquíni · cresce devagar e assusta menos'},
+  sensual:{n:'Ensaios sensuais',ico:'📸',teto:.85,risco:.75,d:'Fotos produzidas, sem nada explícito'},
+  adulto:{n:'Conteúdo adulto',ico:'🔞',teto:1.15,risco:1,d:'Ganha mais · mais vazamento e mais preconceito'}
+};
+const OF_PRECOS={barato:[25,1.35,'R$ 25 por mês · mais assinantes'],medio:[50,1,'R$ 50 por mês · equilíbrio'],caro:[110,.55,'R$ 110 por mês · poucos e fiéis']};
+const OF_TAXA=.2;
+const novoOF=()=>({ativo:false,estilo:'sensual',rosto:true,preco:'medio',assin:0,qual:25,eng:40,priv:40,des:0,anos:0,inicio:0,total:0,pico:0,posts:{},equip:0,agencia:false,imposto:false,familia:false,parceiro:null,vazou:0,suspenso:0,ev:{},hist:[]});
+const ofS=(k,d)=>{const o=P.of;o[k]=cl(Math.round(o[k]+d));return d};
+const ofHist=(t,d='')=>{const h=P.of.hist;h.push({ano:year(),tipo:t,detalhe:d});if(h.length>25)h.shift()};
+const ofAtivo=()=>!!P.of?.ativo;
+const ofRende=()=>ofAtivo()&&P.of.suspenso!==year();
+function ofGanhar(n){const o=P.of;o.assin=Math.max(0,Math.round(o.assin+n));o.pico=Math.max(o.pico,o.assin);return Math.round(n)}
+// quantas pessoas a sua página atrai: alcance fora dela, aparência, qualidade e estilo
+function ofPublico(){
+  const o=P.of,alc=30+Math.min(2500,(P.social?.ativo?totalSeg():0)*.0011)+(P.porno?.fama||0)*9;
+  return alc*(.45+P.s.apa/110)*(.5+o.qual/90)*OF_ESTILOS[o.estilo].teto*(o.rosto?1.2:.75)*OF_PRECOS[o.preco][1];
+}
+const ofBruto=()=>Math.round(P.of.assin*OF_PRECOS[P.of.preco][0]*12*(.75+P.of.eng/200));
+const ofLiquido=()=>Math.round(ofBruto()*(1-OF_TAXA)*(P.of.agencia?.7:1)*(P.of.imposto?.82:1));
+function ofAbrir(){
+  if(psPodeEntrar())return '';
+  P.of??=novoOF();const o=P.of,volta=o.anos>0;let estilo=o.estilo,rosto=o.rosto;
+  const preco=()=>ask('Carreira · 💙 Quanto cobrar?','A plataforma fica com 20% de tudo. Dá para mudar o preço depois.',[...Object.entries(OF_PRECOS).map(([k,v])=>[v[2],()=>ofComecar(estilo,rosto,k)]),['Desistir',()=>'']]);
+  const cara=()=>ask('Carreira · 💙 Mostrar o rosto?','Mostrar o rosto atrai mais gente. Sem ele, é mais difícil alguém reconhecer você.',[['Mostrar o rosto',()=>{rosto=true;preco();return ''}],['Não mostrar o rosto nem tatuagens',()=>{rosto=false;preco();return ''}]]);
+  ask('Carreira · 💙 '+(volta?'Reabrir o OnlyFans':'Abrir um OnlyFans'),'A plataforma pede documento e selfie para provar que você tem 18 anos ou mais. O que é publicado pode ser copiado, mesmo sendo proibido. Que tipo de página você quer ter?',[
+    ...Object.entries(OF_ESTILOS).map(([k,e])=>[`${e.ico} ${e.n}: ${e.d}`,()=>{estilo=k;cara();return ''}]),['Desistir',()=>'']]);
+  return '';
+}
+function ofComecar(estilo,rosto,preco){
+  const o=P.of;if(!o||psPodeEntrar()||o.ativo)return '';
+  Object.assign(o,{ativo:true,estilo,rosto,preco,inicio:year(),priv:cl((rosto?30:70)),suspenso:0});
+  ofGanhar(Math.max(4,ofPublico()*.25));P.historicoCarreira.push({ano:year(),dia:P.tempo.dia,cargo:'OnlyFans',tipo:'Entrada'});ofHist('Página no ar',OF_ESTILOS[estilo].n);
+  return [`A sua página no OnlyFans está no ar, com ${o.assin} assinantes na primeira semana. Agora é publicar com constância e cuidar da sua privacidade.`,G];
+}
+function ofFechar(motivo='Saída'){
+  const o=P.of;if(!o?.ativo)return '';
+  o.ativo=false;o.assin=0;o.agencia=false;P.historicoCarreira.push({ano:year(),dia:P.tempo.dia,cargo:'OnlyFans',tipo:motivo});ofHist('Página encerrada',motivo);
+  return [`Você fechou a página depois de ${o.anos} ano${o.anos===1?'':'s'}. No auge, foram ${fmtNum(o.pico)} assinantes.`,G];
+}
+const OF_FORMATOS={
+  fotos:{n:'📷 Publicar um ensaio de fotos',v:.16,des:5,q:3,t:['Luz natural, lençol branco e três horas de edição.','Um ensaio na laje, com o pôr do sol fazendo metade do trabalho.','Fotos simples, feitas em casa, e os comentários mais carinhosos do ano.']},
+  video:{n:'🎥 Publicar um vídeo',v:.24,des:8,q:4,t:['Um dia inteiro de gravação para sete minutos de vídeo.','O vídeo de bastidores, com erros e risadas, agradou mais do que o ensaio pronto.','Roteiro, luz e câmera feitos só por você.']},
+  live:{n:'🔴 Fazer uma live para assinantes',v:.12,des:9,q:1,eng:12,t:['Duas horas de conversa, música e gorjetas.','Metade da live foi você tentando consertar o microfone. Adoraram.','Perguntas, respostas e um limite claro: grosseria sai da sala.']}
+};
+const ofRestam=f=>MAX_POSTS_FORMATO-postsAnoDe(P.of.posts,f);
+function ofPostar(f){
+  const o=P.of,F=OF_FORMATOS[f];if(!ofRende()||ofRestam(f)<=0)return '';
+  contarPostAno(o.posts,f);const novos=ofGanhar(Math.max(1,ofPublico()*F.v*rnd(70,130)/100*(1-o.des/220)));
+  const gorj=Math.round(o.assin*(f==='live'?rnd(6,14):rnd(2,6))*(1-OF_TAXA));M(gorj,'OnlyFans: vendas e gorjetas');o.total+=gorj;
+  ofS('des',F.des);ofS('qual',F.q);ofS('eng',F.eng||5);
+  return [`${pick(F.t)} Entraram ${fmtNum(novos)} assinantes, e as vendas avulsas renderam ${R$(gorj)}.`,G];
+}
+const saldoOF=v=>temSaldo(v)?'':'Saldo insuficiente: '+R$(v);
+const ACOES_OF=[
+  ...Object.entries(OF_FORMATOS).map(([k,F])=>({k,grp:'Publicar',n:F.n,d:()=>`Assinantes + · restam ${ofRestam(k)} de ${MAX_POSTS_FORMATO} neste ano`,ok:ofAtivo,free:1,dis:()=>P.of.suspenso===year()?'Página suspensa até o ano que vem':ofRestam(k)<=0?`Limite de ${MAX_POSTS_FORMATO} por ano`:P.of.des>=90?'Desgaste alto demais: descanse antes':'',fx:()=>ofPostar(k)})),
+  {k:'chat',grp:'Assinantes',n:'💬 Responder mensagens e pedidos',d:'Dinheiro e fidelidade + · desgaste ++',ok:ofRende,dis:()=>P.of.des>=90?'Desgaste alto demais: descanse antes':'',fx:()=>{const o=P.of,v=Math.round(o.assin*rnd(10,22)*(1-OF_TAXA));M(v,'OnlyFans: mensagens');o.total+=v;ofS('eng',14);ofS('des',14);return [`Mensagens personalizadas, bom-dia por nome e muito "não faço isso, obrigad${o_a()}". Rendeu ${R$(v)}.`,G]}},
+  {k:'promo',grp:'Assinantes',n:'🏷️ Fazer uma promoção',d:'Muitos assinantes novos · parte sai no ano seguinte',ok:ofRende,fx:()=>{const n=ofGanhar(ofPublico()*.45);ofS('eng',-6);return [`Primeiro mês pela metade do preço: ${fmtNum(n)} assinantes novos.`,G]}},
+  {k:'divulgar',grp:'Assinantes',n:'📣 Divulgar no Instagram, TikTok e X',d:'Traz assinantes · as redes podem punir a conta',ok:()=>ofRende()&&!!P.social?.ativo,fx:()=>{const n=ofGanhar(ofPublico()*.3+totalSeg()*.0004);ofS('priv',-6);if(chance(.12)){S('fel',-3);return [`O link trouxe ${fmtNum(n)} assinantes, mas o TikTok tirou o vídeo do ar.`,B]}return [`Uma prévia bem-humorada e o link na bio trouxeram ${fmtNum(n)} assinantes.`,G]}},
+  {k:'parceria',grp:'Assinantes',n:'🤝 Fazer parceria com outra página',d:'Troca de público · criadores verificados e maiores de idade',ok:ofRende,fx:()=>{const n=ofGanhar(ofPublico()*.28);ofS('qual',4);S('fel',3);return [`Você e ${randName(pick(['M','F']),P.reg)} divulgaram um a página do outro: ${fmtNum(n)} assinantes novos e uma amizade.`,G]}},
+  {k:'equip',grp:'Negócio',n:'💡 Comprar câmera e luz melhores',d:'R$ 5.000 · qualidade ++',ok:()=>ofAtivo()&&P.of.equip<3,dis:()=>saldoOF(5000),fx:()=>{M(-5000,'Equipamento');P.of.equip++;ofS('qual',14);return ['A diferença apareceu na primeira foto. O quarto virou estúdio.',G]}},
+  {k:'preco',grp:'Negócio',n:'💲 Mudar o preço da assinatura',d:()=>'Hoje: '+OF_PRECOS[P.of.preco][2],ok:ofAtivo,fx:()=>{ask('Carreira · 💙 Novo preço','Preço maior afasta uma parte dos assinantes. Preço menor atrai mais gente.',[...Object.entries(OF_PRECOS).filter(([k])=>k!==P.of.preco).map(([k,v])=>[v[2],()=>{const o=P.of,r=v[1]/OF_PRECOS[o.preco][1];o.assin=Math.round(o.assin*(r>1?1+(r-1)*.5:r));o.preco=k;return [`Preço novo no ar. Você ficou com ${fmtNum(o.assin)} assinantes.`,G]}]),['Deixar como está',()=>'']]);return ''}},
+  {k:'agencia',grp:'Negócio',n:'🏢 Contratar ou dispensar uma agência',d:()=>P.of.agencia?'Hoje a agência cuida do chat e fica com 30%':'Cuida do chat e da divulgação · fica com 30%',ok:ofAtivo,free:1,fx:()=>{const o=P.of;o.agencia=!o.agencia;return o.agencia?['Contrato assinado: a agência responde mensagens e divulga, e você só cria. A senha principal continua com você.',G]:'Você dispensou a agência e trocou todas as senhas.'}},
+  {k:'imposto',grp:'Negócio',n:'🧾 Declarar os ganhos à Receita',d:()=>P.of.imposto?'Em dia · clique para parar de declarar':'Paga imposto todo ano · evita multa',ok:ofAtivo,free:1,fx:()=>{P.of.imposto=!P.of.imposto;return P.of.imposto?['Uma contadora organizou tudo no carnê-leão. Dormir sem medo da Receita também vale dinheiro.',G]:['Você parou de declarar. A Receita cruza os dados do cartão, então o risco é seu.',B]}},
+  {k:'marca',grp:'Privacidade',n:'🛡️ Proteger o conteúdo e os dados',d:'R$ 600 · marca-d\'água, bloqueio por região e telefone separado',ok:ofAtivo,dis:()=>saldoOF(600),fx:()=>{M(-600,'Proteção de conteúdo');ofS('priv',24);return ['Marca-d\'água em tudo, a sua cidade bloqueada e nenhum documento à vista nas fotos.',G]}},
+  {k:'derrubar',grp:'Privacidade',n:'⚖️ Derrubar vazamentos',d:'R$ 1.500 · divulgar conteúdo íntimo sem autorização é crime',ok:()=>P.of?.vazou>0,dis:()=>saldoOF(1500),fx:()=>{M(-1500,'Advogado');const o=P.of;if(chance(.75)){o.vazou=0;S('fel',4);const v=rnd(3000,12000);M(v,'Indenização por vazamento');return [`Os links caíram, e quem espalhou vai pagar ${R$(v)}.`,G]}o.vazou=Math.max(0,o.vazou-1);return ['Uma parte dos links caiu, mas outros apareceram. A advogada continua no caso.',B]}},
+  {k:'descanso',grp:'Cuidar de si',n:'📴 Tirar férias da página',d:'Desgaste −− · alguns assinantes saem',ok:ofAtivo,fx:()=>{ofS('des',-34);S('fel',6);ofGanhar(-P.of.assin*.08);return ['Duas semanas sem notificação. O mundo continuou girando.',G]}},
+  {k:'familia',grp:'Cuidar de si',n:'👪 Contar para a família',d:'Melhor por você do que por um print',ok:()=>ofAtivo()&&!P.of.familia&&P.pais.some(x=>x.vivo),fx:()=>{P.of.familia=true;const r=reacaoFamilia('a sua página');S('fel',2);return [`Você contou na mesa do almoço. ${r}`,r.includes('não aceitou')?B:G]}},
+  {k:'par',grp:'Cuidar de si',n:'💞 Combinar com quem eu namoro',d:'O que cada um aceita',ok:()=>ofAtivo()&&!!P.par&&P.of.parceiro!==P.par.id,fx:()=>ofContarPar()},
+  {k:'fechar',grp:'Cuidar de si',n:'🚪 Fechar a página',d:'Você pode reabrir depois',ok:ofAtivo,free:1,fx:()=>ofFechar()}
+];
+function ofContarPar(){
+  const o=P.of,n=P.par;if(!n)return '';o.parceiro=n.id;
+  if(chance(cl(n.rel/110+(n.confianca||0)/400+(o.estilo==='fitness'?.2:0),.15,.9))){efeitoRel(n,'Conversa sobre o OnlyFans',4,10,1);return [`${n.n} agradeceu a sinceridade e até se ofereceu para segurar a luz.`,G]}
+  efeitoRel(n,'Conversa sobre o OnlyFans',-20,-10,-6);return [`${n.n} não gostou e pediu para você escolher. Você respondeu que a escolha é sua.`,B];
+}
+const EF_OF=ef=>{for(const [k,v0] of Object.entries(ef||{})){const v=Array.isArray(v0)?rnd(...v0):v0;
+  if(['qual','eng','priv','des'].includes(k))ofS(k,v);else if(k==='assin')ofGanhar(ofPublico()*v);else if(k==='perde')ofGanhar(-P.of.assin*v);else if(k==='grana'){M(v,'OnlyFans');P.of.total+=v}else if(k==='trauma')traumaS(v);else if(k==='vazou')P.of.vazou+=v;else if(k==='suspenso')P.of.suspenso=year();else if(k==='rel')pessoasProximas().forEach(n=>efeitoRel(n,'Conversa sobre o OnlyFans',v,v,0));else S(k,v)}};
+const evOf=(id,ok,t,x,ops)=>({id,ok,t:'Carreira · '+t,x,ch:ops.map(o=>[o[0],()=>{const bom=o[3]===undefined||chance(o[3]);EF_OF(bom?o[1]:o[4]);return [bom?o[2]:o[5],bom?G:B]}])});
+const EVENTOS_OF=[
+  evOf('vazou',()=>chance(1.1-P.of.priv/100),'🔓 O seu conteúdo vazou','Um assinante copiou as suas publicações e espalhou num grupo de mensagens da sua cidade.',[
+    ['Registrar ocorrência e pedir a remoção',{grana:-1200,fel:-4,priv:8},'É crime, e a polícia identificou quem começou. Os grupos apagaram quase tudo.',.7,{vazou:1,fel:-9,trauma:5},'O inquérito anda devagar, e os links continuam aparecendo.'],
+    ['Contar aos assinantes e pedir que denunciem',{eng:12,fel:-2},'Centenas de pessoas denunciaram ao mesmo tempo. O grupo caiu em uma hora.'],
+    ['Não fazer nada',{vazou:1,fel:-8,trauma:6},'Você tentou não pensar nisso. O telefone tocou mais do que o normal naquela semana.']]),
+  evOf('chefe',()=>!!P.job&&P.of.rosto,'💼 O chefe descobriu','O seu chefe chamou você para uma conversa e virou a tela do celular na sua direção.',[
+    ['Lembrar que a vida fora do trabalho é minha',{fel:3},'Ele concordou, sem graça. Ninguém perguntou como ele achou a página.',.7,{fel:-6,trauma:3},'Ele falou em "imagem da empresa". Você guardou os e-mails, por garantia.'],
+    ['Perguntar há quanto tempo ele assina',{fel:7,assin:.02},'O silêncio durou onze segundos. O assunto nunca mais voltou.']]),
+  evOf('limite',()=>true,'✋ Um pedido que eu não faço','Um assinante oferece muito dinheiro por algo que está fora dos seus limites.',[
+    ['Recusar e fixar as regras no topo da página',{eng:4,priv:4,fel:3},'"Não" é uma frase completa. Os outros assinantes aplaudiram.'],
+    ['Bloquear na hora',{fel:2},'Um clique, e a paz voltou.'],
+    ['Aceitar pelo dinheiro',{grana:[2000,5000],des:20,fel:-10,trauma:6},'O dinheiro caiu na conta. O mal-estar também ficou.']]),
+  evOf('apego',()=>P.of.assin>=60,'💌 O assinante que confunde as coisas','Ele escreve todos os dias, diz que ama você e perguntou em que rua você mora.',[
+    ['Explicar os limites e bloquear, se precisar',{priv:6,des:-2},'Ele insistiu uma vez e foi bloqueado.'],
+    ['Registrar tudo e avisar a plataforma',{priv:10},'A conta dele foi banida, e você guardou os prints.'],
+    ['Continuar respondendo, porque ele paga bem',{grana:[800,2500],priv:-15,des:12,trauma:3},'As gorjetas subiram, e as perguntas ficaram mais estranhas.']]),
+  evOf('estorno',()=>P.of.assin>=30,'💳 Golpe do estorno','Dez assinantes compraram tudo e pediram o dinheiro de volta no cartão no mesmo dia.',[
+    ['Contestar com os registros da plataforma',{grana:[-300,600]},'A plataforma devolveu quase tudo.',.6,{grana:-1500,fel:-3},'O prejuízo ficou com você.'],
+    ['Aceitar a perda e limitar as compras de contas novas',{grana:-900,priv:5},'Doeu uma vez. Não aconteceu de novo.']]),
+  evOf('marca',()=>P.of.assin>=200&&P.of.estilo!=='adulto','👙 Uma marca de biquíni escreveu','A marca quer você na campanha de verão e sabe da página.',[
+    ['Aceitar com contrato assinado',{grana:[4000,15000],fel:6,assin:.15},'O seu rosto foi parar num outdoor da avenida da praia.'],
+    ['Pedir o dobro',{grana:[9000,28000],fel:9,assin:.15},'Eles nem negociaram. Você devia ter pedido o triplo.',.45,{fel:-3},'A marca agradeceu e sumiu.']]),
+  evOf('suspensa',()=>P.of.estilo==='adulto','⛔ Página suspensa','O sistema automático marcou uma publicação por engano e congelou a sua conta.',[
+    ['Mandar os documentos e recorrer',{fel:-2},'Em três dias, a página voltou, com um pedido de desculpas automático.',.75,{suspenso:1,perde:.4,fel:-8},'A análise vai levar meses. Neste ano, nada de publicar.'],
+    ['Reclamar em público',{assin:.1,fel:-1},'O caso repercutiu, e a conta voltou no mesmo dia.',.5,{suspenso:1,perde:.35,fel:-6},'A plataforma não gostou e manteve a suspensão.']]),
+  evOf('cansaco',()=>P.of.des>=55,'🪫 A página não dorme','São três da manhã e você ainda responde mensagens. Se parar, os números caem.',[
+    ['Definir horário e desligar o celular à noite',{des:-24,eng:-4,fel:5},'Alguns reclamaram. A maioria desejou bom descanso.'],
+    ['Seguir até bater a meta',{grana:[1500,5000],des:16,sau:-5,fel:-5},'A meta veio. O sono, não.']]),
+  evOf('conhecido',()=>P.of.rosto,'👀 Um nome conhecido na lista','Entre os assinantes novos está um primo distante, com foto e nome completo.',[
+    ['Bloquear e nunca tocar no assunto',{priv:5,fel:-1},'No Natal, ele olhou para o peru a noite inteira.'],
+    ['Mandar mensagem: "Avisa a tia que eu mandei um beijo"',{fel:6},'A conta dele sumiu em quatro segundos.']]),
+  evOf('conselho',()=>P.of.anos>=2,'🎓 Alguém pede conselho','Uma pessoa amiga, já adulta, quer abrir uma página porque está com as contas atrasadas.',[
+    ['Contar o lado bom e o lado difícil',{fel:4},'Ela pensou por um mês e decidiu com calma. Era o que importava.'],
+    ['Ajudar a procurar outras saídas primeiro',{fel:5,rel:1},'Apareceu um trabalho, e a pressa passou.'],
+    ['Dizer que é dinheiro fácil',{fel:-3},'Não é, e você sabe. Ela descobriu sozinha.']])
+];
+function anoOF(){
+  const o=P.of;if(!o||!P.vivo||!o.ativo)return;
+  if(P.age<18){o.ativo=false;o.assin=0;return}
+  if(estaPreso()||P.job?.farda||P.job?.pol){const r=ofFechar(estaPreso()?'Prisão':'Outra carreira');if(!estaPreso())log(r[0]);return}
+  if(P.guerra?.ativa||invFront()){ofGanhar(-o.assin*.5);return}
+  o.anos++;const ant=year()-1,susp=o.suspenso===ant,posts=Object.values(o.posts).reduce((a,p)=>a+(p.ano===ant?p.n:0),0);
+  const v=Math.round(ofLiquido()*(susp?.35:1));M(v,'OnlyFans');o.total+=v;
+  log(`O OnlyFans rendeu ${R$(v)} no ano, com ${fmtNum(o.assin)} assinantes, já sem a taxa da plataforma${o.agencia?' e da agência':''}.`,v>0?G:undefined);
+  // sem publicação os assinantes vão embora; com constância, a página cresce até o tamanho do seu público
+  ofGanhar(-o.assin*cl((posts>=4?.22:posts?.4:.65)-o.eng/500,.08,.8));
+  if(posts||o.agencia)ofGanhar(ofPublico()*(o.agencia?.4:.15));
+  ofS('eng',posts>=4?-6:-18);ofS('qual',-3);ofS('priv',-5);ofS('des',o.agencia?-16:-9);
+  if(o.des>=70)S('fel',-5);if(o.vazou)S('fel',-2*Math.min(3,o.vazou));
+  if(!o.imposto&&v>=30000&&chance(.18)){const mu=Math.round(v*.45);M(-mu,'Receita Federal: imposto e multa');log(`A Receita Federal cruzou os dados e cobrou ${R$(mu)} de imposto e multa pelos ganhos do OnlyFans.`,B)}
+  if(P.par&&o.parceiro!==P.par.id&&chance(o.rosto?.22:.07)){const n=P.par;ask(`${n.n.split(' ')[0]} achou a sua página`,'"Eu precisava descobrir por um print no grupo do futebol?"',[
+    ['Pedir desculpas e contar tudo',()=>ofContarPar()],['Dizer que é um perfil falso',()=>{efeitoRel(n,'Mentira',-13,-26,-3);return ['O sofá da foto era o sofá em que vocês estavam sentados.',B]}]]);return}
+  const pool=EVENTOS_OF.filter(e=>(o.ev[e.id]??-99)<year()-3&&e.ok());
+  if(pool.length&&chance(.75)){const e=pick(pool);o.ev[e.id]=year();ask(e.t,e.x,e.ch)}
+}
+function renderOF(){
+  if(P.age<18)return '';
+  const o=P.of,mot=psPodeEntrar(),e=OF_ESTILOS[o?.estilo];let h='';
+  h+=`<div class="pol-hero" style="--pc:#0369a1"><div class="pol-ico">💙</div><div><b>OnlyFans</b><small>${o?.ativo?`${e.n} · ${fmtNum(o.assin)} assinantes · ${o.rosto?'com rosto':'sem mostrar o rosto'}`:o?.anos?'Página fechada':'Só para maiores de 18 anos'}</small></div></div>`;
+  if(!o?.ativo){
+    h+=`<p class="relmuted">Você cria, define o preço e responde aos assinantes. A plataforma fica com 20%. O sucesso depende do seu alcance nas redes, da qualidade e da constância, e o risco maior é o vazamento.</p>`;
+    h+=uiBtn('of:abrir',o?.anos?'💙 Reabrir a página':'💙 Abrir um OnlyFans','Escolher o estilo, a privacidade e o preço',mot);
+    if(!o?.anos)h+='<h5>Estilos de página</h5>'+uiFatos(Object.values(OF_ESTILOS).map(x=>[x.ico+' '+x.n,x.d]));
+  }else h+=`<div class="pol-meters">${uiBarra('Qualidade',o.qual,'linear-gradient(90deg,#38bdf8,#0369a1)','📸')}${uiBarra('Fidelidade dos assinantes',o.eng,'linear-gradient(90deg,#f472b6,#be185d)','💬')}${uiBarra('Privacidade',o.priv,'linear-gradient(90deg,#22c55e,#15803d)','🛡️')}${uiBarra('Desgaste',o.des,'linear-gradient(90deg,#f87171,#b91c1c)','🪫')}</div>`;
+  if(!o)return h;
+  const L=ACOES_OF.filter(a=>a.ok());for(const g of [...new Set(L.map(a=>a.grp))]){h+=`<h5>${g}</h5>`;for(const a of L.filter(a=>a.grp===g))h+=uiBtn('of:'+a.k,a.n,typeof a.d==='function'?a.d():a.d,mot||a.dis?.()||(a.free?'':bloqueioTempo('of:'+a.k)))}
+  if(o.anos||o.ativo)h+='<h5>Números da página</h5>'+uiFatos([...(o.ativo?[['Assinatura',R$(OF_PRECOS[o.preco][0])+' por mês'],['Ganho bruto previsto',R$(ofBruto())+' por ano'],['Você recebe',R$(ofLiquido())+' por ano'],['Imposto',o.imposto?'Declarado':'Não declarado']]:[]),['Maior número de assinantes',fmtNum(o.pico)],['Total já recebido',R$(o.total)],['Vazamentos no ar',String(o.vazou)]]);
+  return h;
+}
+function executarOF(k){
+  if(!P.vivo||P.age<18||psPodeEntrar())return false;
+  if(k==='of:abrir'){if(P.of?.ativo)return false;ofAbrir();return true}
+  if(!P.of)return false;
+  const a=ACOES_OF.find(x=>'of:'+x.k===k);if(!a||!a.ok()||a.dis?.())return false;
+  if(a.free){const r=a.fx();if(r){const[t,c]=Array.isArray(r)?r:[r,G];log(t,c);mostrarResultado(t,c)}render();save();return true}
+  if(bloqueioTempo(k))return false;
+  act(k,a.fx);return true;
+}
+
 // ---------- 0.16: guerra, ditaduras e atentados ----------
 // ---------- 0.16: guerras do mundo atual, ditaduras e atentados ----------
 // Tom sério e sem violência gráfica: o foco está nas escolhas, nas consequências e no luto. Os conflitos e os regimes
@@ -14398,6 +14845,7 @@ function anoTrauma(){
 }
 // ===== a morte explicada para guerra, regime e atentado =====
 function explicacaoEspecial(c){
+  if(/invas[aã]o alien/i.test(c)){const e=P.inv.eu;return `Você morreu na guerra da Terra contra os ${espInv().n}. ${e.civis?`Antes disso, ajudou a salvar ${e.civis} pessoas. `:''}${e.heroi?'O seu nome ficou gravado no memorial, entre os que foram quando ninguém queria ir.':'O seu nome ficou gravado no memorial da cidade.'}`}
   const g=P.guerra,d=P.ditadura,T=P.terror;
   if(d?.molde&&/regime|ditadura|golpe|junta|conspira[cç][aã]o|derrubad/i.test(c)){
     const m=MOLDES_DIT[d.molde];
@@ -14574,7 +15022,7 @@ function avisoGuerra(){mostrarResultado('Você está em campanha: a guerra ocupa
 const permitidoNaGuerra=k=>/^(guerra:|carr:)/.test(k)||['agenda','dia','rel-voltar','checkup','sus','part','des'].includes(k);
 function elegivelGuerra(){
   const f=P.farda;
-  return !!(f?.corp&&['eb','mb','fab'].includes(f.corp)&&!emGuerra()&&!estaPreso()&&P.age>=18&&P.age<=55&&P.s.sau>=40&&f.posto>=1&&!f.flags.expulso);
+  return !!(f?.corp&&['eb','mb','fab'].includes(f.corp)&&!emGuerra()&&!invEmCurso()&&!estaPreso()&&P.age>=18&&P.age<=55&&P.s.sau>=40&&f.posto>=1&&!f.flags.expulso);
 }
 function chanceConvocacao(){
   const f=P.farda,g=P.guerra;
@@ -16431,7 +16879,7 @@ function sorteioLateral(p){P.seedL=(Math.imul(P.seedL??((P.seed||1)*7+13),110351
 function anoTerror(){
   const T=P.terror;if(!T||!P.vivo)return;
   if(T.luto){anoLuto();if(!P.vivo)return}
-  if(P.age<10||emGuerra()||T.ultimo>=year()-8)return;
+  if(P.age<10||emGuerra()||invEmCurso()||T.ultimo>=year()-8)return;
   const base=.0025;
   if(!sorteioLateral(base))return;
   const fam=familiaDoAtentado();
@@ -16793,11 +17241,12 @@ function ageUp(){
   if(P.fac)anoFaculdade(tempoAnterior);
   finance(salarioCent,mensalidades);
   atualizarBens();
+  anoInvasao();if(!P.vivo)return;
   if(emCativeiro())return anoCativeiro(anterior);
   anoLuxo();
   anoRedes();
   if(!estaPreso())anoIntimo();
-  anoNanismo();anoPS();if(!P.vivo)return;
+  anoNanismo();anoPS();anoPorno();anoOF();if(!P.vivo)return;
   anoJustica();
   anoPolitica(anterior);
   anoCrime();
@@ -16818,7 +17267,7 @@ function ageUp(){
   if(P.age>=65&&P.job&&!P.job.pol&&!P.job.farda&&!P.job.fut&&!P.apos&&P.wy>=15)ask('Aposentadoria',`Você tem ${P.age} anos e ${P.wy} anos de contribuição. Pode se aposentar pelo INSS.`,[['Me aposentar',()=>{P.apos=Math.round(Math.min(Math.max(P.job.sal*.8,1518),8157));sairEmprego('Aposentadoria');S('fel',10);return[`Aposentadoria aprovada: ${R$(P.apos)} por mês.`,G]}],['Continuar trabalhando',()=>'Ainda tem lenha para queimar.']]);
   if(presoNoAno)anoPrisao();
   else if(checarRecaptura())eventoPrisao();
-  else{processarEleicao();if(!P.guerra?.ativa)pickEvents();aproximacaoSocial();if(P.age===21)ofertaSairDeCasa()}
+  else{processarEleicao();if(!P.guerra?.ativa&&!invFront())pickEvents();aproximacaoSocial();if(P.age===21)ofertaSairDeCasa()}
 
   if(P.s.sau<=0)return die(causaSaude());
   if(P.age>=68&&chance((P.age-66)*.014))return die('causas naturais');
@@ -17036,6 +17485,7 @@ function assumirFilho(id){
     linhagem:[...(v.linhagem||[]),{n:v.nome,nasc:v.ano0??ANO0,morte:ano,causa:v.morte?.causa||''}]};
   if(idade>=18)novo.flags.pres18=1;
   if(f.nanismo)novo.nanismo=true;
+  novo.inv=herdarInvasao(v.inv);
   if(novo.sch==='particular')novo.flags.part=1;
   // pais: o que morreu e o outro responsável (ou um pai/mãe ausente, como no nascimento)
   const falecido={n:v.nome,g:v.g,a:v.age,vivo:false,prof:v.apos?'aposentad'+(v.g==='F'?'a':'o'):(v.job?.n||'sem ocupação'),cor:v.cor,look:{...v.look},rel:85,falecidoEm:ano};
@@ -17194,6 +17644,7 @@ function ACTS(){
   if(estaPreso())return acoesPrisao();
   const a=P.age,r=culturaDe(P.reg,P.uf),L=[];
   const add=(grp,k,t,sub,ok,fn)=>L.push({grp,k,t,sub,ok,fn});
+  if(invEmCurso())add('👽 Invasão alienígena','m21:inv-abrir',P.inv.ocupada?'A Terra ocupada':'Guerra contra os '+espInv().n,'Ver o mapa da guerra e agir · '+nomePapelInv(),true,()=>'');
   add('Corpo e mente','est','Estudar um tema','Inteligência e habilidade · '+rotuloLimite('est'),a>=5,()=>{estudar();return ''});
   add('Corpo e mente','acad','Academia',(a>=18?'R$ 1.200 · saúde e aparência':'Saúde e aparência')+' · '+rotuloLimite('acad'),a>=14&&(a<18||P.m>=1200),()=>{if(a>=18)M(-1200);S('sau',rnd(3,6));S('apa',rnd(1,3));P.condicionamento=ganho(P.condicionamento,3);return'Você saiu do treino com as pernas bambas.'});
   add('Corpo e mente','vis',P.g==='M'?'Ir à barbearia':'Ir ao salão',(a>=18?'R$ 80 · ':'')+'Mudar cabelo, cor'+(P.g==='M'&&a>=16?' e barba':''),a>=10&&(a<18||P.m>=80),()=>{if(a>=18)M(-80);visual();return''});
@@ -17669,7 +18120,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(P.ps?.ativo)return psNome();if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(invFront())return'Na linha de frente contra os invasores';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(P.ps?.ativo)return psNome();if(P.porno?.ativo)return pnAtor();if(P.of?.ativo)return A('Criador de conteúdo (OnlyFans)','Criadora de conteúdo (OnlyFans)');if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -17857,7 +18308,10 @@ function renderSheet(reset=false){
     if(estaPreso())h+=facts([[P.prisao.internado?'Medida restante':'Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
     list(ACTS());
   }
-  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}${P.age>=6||P.ator?`<button data-k="carr:ator" aria-pressed="${carreiraAba==='ator'}">🎭 Ator</button>`:''}${P.age>=4||P.jj||P.mma||P.artes?`<button data-k="carr:mma" aria-pressed="${carreiraAba==='mma'}">🥊 MMA</button>`:''}</div>`;
+  if(carreiraAba==='ps'&&P.age<18||carreiraAba==='inv'&&!invEmCurso()&&!P.inv?.desfecho)carreiraAba='trab';
+  if(sheet==='c')h+=`<div class="subtabs" role="tablist">${invEmCurso()||P.inv?.desfecho?`<button data-k="carr:inv" aria-pressed="${carreiraAba==='inv'}">👽 Invasão</button>`:''}<button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}${P.age>=6||P.ator?`<button data-k="carr:ator" aria-pressed="${carreiraAba==='ator'}">🎭 Ator</button>`:''}${P.age>=4||P.jj||P.mma||P.artes?`<button data-k="carr:mma" aria-pressed="${carreiraAba==='mma'}">🥊 MMA</button>`:''}${P.age>=18?`<button data-k="carr:ps" aria-pressed="${carreiraAba==='ps'}">🌹 Prostituição</button>`:''}</div>`;
+  if(sheet==='c'&&carreiraAba==='inv')h+=renderInvasao();
+  if(sheet==='c'&&carreiraAba==='ps')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para trabalhar com isso.</p>':renderPS();
   if(sheet==='c'&&carreiraAba==='tec')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para dirigir um clube.</p>':renderTec();
   if(sheet==='c'&&carreiraAba==='com')h+=estaPreso()?'<p class="relmuted">Na prisão não há microfone.</p>':renderCom();
   if(sheet==='c'&&carreiraAba==='ator')h+=estaPreso()?'<p class="relmuted">Na prisão não há palco nem câmeras.</p>':renderAtor();
@@ -17868,7 +18322,7 @@ function renderSheet(reset=false){
   if(sheet==='c'&&carreiraAba==='pol')h+=estaPreso()?'<p class="relmuted">Na prisão não há vida política. Se houve condenação, a Ficha Limpa vai pesar depois.</p>':renderPolitica();
   if(sheet==='c'&&carreiraAba==='trab'){
     h+=facts([['Ocupação',occ()],...trajetoriaFacts(),['Salário',P.job?R$(P.job.sal)+'/mês':P.apos?R$(P.apos)+'/mês (INSS)':'—'],['Salário previsto na virada',R$(reais(remuneracaoCent()))],['Escolaridade',ED[P.ed]+(P.cur?' · '+P.cur:'')],...(P.cur?[['Profissões da sua formação',profissoesDoCurso(P.cur).join(', ')||'—']]:[]),...estudosFacts(),['Anos de contribuição',P.wy],['Desempenho',P.desempenho+'%'],...Object.entries(TRILHAS).map(([k,n])=>[n,P.habilidades[k]+'% · '+(P.experiencia[k]/365).toFixed(1)+' anos de experiência']),...(P.fac?[['Progresso acadêmico',P.fac.y+'/'+CURSOS[P.fac.c][2]+' anos · resultado '+P.fac.resultado+'%']]:[])]);
-    list(CARR());
+    list(CARR().filter(x=>!/(^|:)ps-/.test(x.k)));
     if(P.escola?.boletins?.length){h+='<h5>Boletins</h5>'+facts(P.escola.boletins.slice(-6).reverse().map(b=>[`${b.ano} · ${b.serie}º ano (${b.nivel==='fund'?'fund.':'médio'})`,`média ${fmtNota(b.media)} · ${b.aprovado?'aprovado':'reprovado'}`]))}
     if(P.educacao.length){h+='<h5>Histórico escolar</h5>'+facts(P.educacao.slice(-8).map(e=>[e.ano+' · '+esc(e.tipo),e.curso]))}
     if(P.historicoCarreira.length){h+='<h5>Histórico profissional</h5>'+facts(P.historicoCarreira.slice(-8).map(e=>[e.ano+' · '+esc(e.tipo),e.cargo]))}
@@ -17896,11 +18350,16 @@ function renderSheet(reset=false){
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
-  if(k.startsWith('carr:')){const a=k.slice(5);if(a==='jj'){mmaAba='bjj';carreiraAba='mma'}else carreiraAba=['pol','crime','mil','fut','tec','com','ator','mma'].includes(a)?a:'trab';renderSheet(true);return true}
+  if(k.startsWith('carr:')){const a=k.slice(5);if(a==='jj'){mmaAba='bjj';carreiraAba='mma'}else if(a==='porno'){psAba='porno';carreiraAba='ps'}else if(a==='of'){psAba='of';carreiraAba='ps'}else if(a==='ps'){psAba='pro';carreiraAba='ps'}else carreiraAba=['pol','crime','mil','fut','tec','com','ator','mma','ps','inv'].includes(a)?a:'trab';renderSheet(true);return true}
   if(emCativeiro()&&k.startsWith('cat:'))return executarCativeiro(k);
   if(emCativeiro()&&!['agenda','dia','rel-voltar'].includes(k))return false;
   if(estaPreso()&&!k.startsWith('prisao:')&&!['agenda','dia','rel-voltar'].includes(k))return false;
+  if(k==='m21:inv-abrir')return invEmCurso()?abrirInvasao():false;
   if(P.guerra?.ativa&&!permitidoNaGuerra(k)&&avisoGuerra())return false;
+  if(invFront()&&!permitidoNaInvasao(k)&&avisoInv())return false;
+  if(k.startsWith('inv:'))return executarInv(k);
+  if(k.startsWith('porno:'))return executarPorno(k);
+  if(k.startsWith('of:'))return executarOF(k);
   if(k.startsWith('guerra:'))return executarGuerra(k);
   if(k.startsWith('reg:'))return executarRegime(k);
   if(k.startsWith('soc:'))return executarSocial(k);
@@ -17957,6 +18416,7 @@ function passarTempoComTodos(){
 function executarRelacao(id,j){
   if(!P?.vivo||open||P.episodio||estaPreso()||emCativeiro())return false;
   if(P.guerra?.ativa&&avisoGuerra())return false;
+  if(invFront()&&avisoInv())return false;
   const r=RELS();
   const x=listaRelacoes(r).find(x=>String(x.i)===String(id)||x.p.id===id);
   if(!x?.b[j]||bloqueioRelacao(x,j))return false;
@@ -17989,6 +18449,7 @@ const livre021=k=>String(k).startsWith('m21:');
 const gastar021=k=>!bloqueioTempo(k)&&gastarTempo(k);
 const falhou021=k=>bloqueioTempo(k)||'';
 ICO_ACAO.unshift(
+  [/invasores|invas[aã]o|terra ocupada|guerra contra os/i,'👽'],
   [/gravid|pr[eé]-natal|planejamento reprodutivo/i,'🤰'],
   [/droga|[aá]lcool|bebida|cigarro|vape|maconha|crack|coca[ií]na|v[ií]cio|reabilita|\bcaps\b|abstin|reca[ií]da|parar de usar/i,'🚭'],
   [/religi|\bf[eé]\b|igreja|missa|culto|terreiro|templo|mesquita|sinagoga|centro esp[ií]rita|comunidade de f|dízimo|converter/i,'🙏'],
@@ -18979,6 +19440,444 @@ function voltarNoTempo(){
   return true;
 }
 
+()=>''
+// ---------- 0.49: invasão alienígena, a guerra da Terra inteira contra os extraterrestres ----------
+// O estado do mundo (P.inv) é separado do que você faz nele (P.inv.eu): quando um filho assume a vida, a guerra continua de onde estava.
+const MUNDO_INV={brasil:['Brasil','🇧🇷'],amsul:['América do Sul','🌎'],amnorte:['América do Norte','🗽'],europa:['Europa','🏰'],africa:['África','🌍'],asia:['Ásia e Oceania','🏯']};
+const ESPECIES_INV={
+  kharun:{n:'Kharun',ico:'🦂',d:'Gigantes de couraça escura, disciplinados, que marcham sem pressa atrás de naves em forma de lança.',quer:'a água doce do planeta',fraq:'o som grave: caixas de som potentes desmancham as couraças',arma:'paredões de som'},
+  velari:{n:'Velari',ico:'👁️',d:'Seres altos e translúcidos que falam direto dentro da cabeça das pessoas e derrubam tropas sem dar um tiro.',quer:'as mentes humanas, para alimentar as suas máquinas',fraq:'pulsos eletromagnéticos, que cortam a ligação entre eles',arma:'antenas de pulso'},
+  colmeia:{n:'Colmeia',ico:'🪲',d:'Um enxame de milhões de criaturas do tamanho de um cachorro, todas guiadas por uma única vontade.',quer:'o solo e as florestas, para os seus ninhos',fraq:'a nave-rainha: sem ela, o enxame inteiro para',arma:'iscas de sinal'}
+};
+const FASES_INV={1:['Choque','As defesas caíram em horas. O mundo ainda tenta entender o que aconteceu.'],2:['Resistência','Os países se juntaram e a luta é por cada cidade.'],3:['Contraofensiva','Com armas feitas de tecnologia capturada, a Terra começou a revidar.']};
+const FUNCOES_INV={
+  linha:{n:'Infantaria antialienígena',ico:'🪖',risco:1.5,d:'Segura as cidades no chão. O lugar mais perigoso da guerra.',ok:()=>P.farda?.corp!=='fab'},
+  caca:{n:'Piloto de caça interceptador',ico:'✈️',risco:1.6,d:'Combate as naves no ar. Só oficiais da Força Aérea.',ok:()=>P.farda?.corp==='fab'&&P.farda.trilha==='oficial'},
+  antiaerea:{n:'Defesa antiaérea',ico:'📡',risco:1.1,d:'Opera os radares e as baterias. Tem tiros extras no Radar.',ok:()=>true},
+  cidade:{n:'Defesa das cidades',ico:'🛡️',risco:1.2,d:'Protege bairros, abrigos e filas de comida.',ok:()=>['pm','pc','pf','bm'].includes(P.farda?.corp)},
+  tecnica:{n:'Equipe de tecnologia capturada',ico:'🔧',risco:.9,d:'Desmonta naves abatidas para descobrir como funcionam.',ok:()=>P.s.int>=55},
+  saude:{n:'Saúde de campanha',ico:'⚕️',risco:.8,d:'Socorre soldados e civis perto do front.',ok:()=>true}
+};
+const novoEuInv=()=>({papel:null,funcao:null,moral:60,abates:0,civis:0,missoes:0,feridos:0,abrigo:0,anosFront:0,convocado:false,recusas:0,medalhas:[],parceiro:null,insubmisso:false});
+function novaInvasao(){return {prev:0,nunca:false,sinais:false,ativa:false,ocupada:false,desfecho:null,especie:null,inicio:0,fim:0,anos:0,fase:0,forca:0,tec:0,uniao:0,intel:0,contato:0,proxFinal:3,limite:7,segunda:false,mundo:{},hist:[],ev:{},eu:novoEuInv()}}
+const invAtiva=()=>!!P.inv?.ativa;
+const invEmCurso=()=>!!(P.inv?.ativa||P.inv?.ocupada);
+const invFront=()=>!!(P.inv?.ativa&&P.inv.eu.papel==='front');
+const espInv=()=>ESPECIES_INV[P.inv?.especie]||ESPECIES_INV.kharun;
+const iS=(k,d)=>{const I=P.inv;I[k]=cl(Math.round(I[k]+d));return d};
+const iE=(k,d)=>{const e=P.inv.eu;e[k]=cl(Math.round(e[k]+d));return d};
+const brInv=d=>{P.inv.mundo.brasil=cl(Math.round(P.inv.mundo.brasil+d))};
+const domInv=()=>{const v=Object.values(P.inv.mundo);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0};
+function registrarInv(tipo,detalhe=''){const h=P.inv.hist;h.push({ano:year(),tipo,detalhe});if(h.length>40)h.shift()}
+const temFraqueza=()=>P.inv.intel>=60;
+// sorteio que não mexe na sequência aleatória do resto do jogo
+const sorteioInv=p=>((Math.imul((P.seed^Math.imul(year(),2654435761))>>>0,1597334677)>>>0)/4294967296)<p;
+// quem deu baixa das Forças Armadas ou foi dispensado no alistamento com certificado de reservista
+function ehReservista(){
+  const f=P.farda;if(!f||naFarda()||temNanismo()||f.flags?.expulso)return false;
+  return ['eb','mb','fab'].includes(f.flags?.ultima?.corp)||P.g==='M'&&!!f.alistado;
+}
+const serviuInv=()=>['eb','mb','fab'].includes(P.farda?.flags?.ultima?.corp);
+function chanceReserva(){
+  const I=P.inv,e=I?.eu;
+  if(!I?.ativa||e.papel==='front'||e.dispensa||e.insubmisso||!ehReservista()||P.age<18||P.age>50||P.s.sau<40||estaPreso()||emCativeiro()||P.pol?.cargo)return 0;
+  return Math.min(.8,.25+I.anos*.08+(serviuInv()?.2:0)+(P.age<=35?.1:0)+(I.mundo.brasil>=50?.1:0));
+}
+function invMedalha(n){const e=P.inv.eu;if(e.medalhas.includes(n))return '';e.medalhas.push(n);S('fel',4);registrarInv('Condecoração',n);if(naFarda())return medalha(n);return ` Você recebeu a ${n}.`}
+const avisoInv=()=>{mostrarResultado('Você está na linha de frente contra os invasores, e isso ocupa todo o seu tempo. Em Carreira > Invasão dá para cumprir missões, escrever para casa e descansar.',B);return true};
+const permitidoNaInvasao=k=>/^(inv:|carr:|m21:inv)/.test(k)||['agenda','dia','rel-voltar','checkup','sus','part','des'].includes(k);
+function feridoInv(causa,grave=1){
+  const e=P.inv.eu,fn=FUNCOES_INV[e.funcao],d=Math.max(4,Math.round(rnd(8,22)*grave*(invFront()?(fn?.risco||1):.8)*(1.15-(P.condicionamento??50)/250)));
+  S('sau',-d);S('fel',-4);traumaS(6);e.feridos++;if(naFarda())P.farda.ferimentos++;registrarInv('Ferimento',causa);
+  if(P.s.sau<=0){die('ferimentos da invasão alienígena, '+causa);return ''}
+  return [`Você se feriu ${causa}. Foram semanas num hospital improvisado, com ${d} pontos de saúde a menos.`,B];
+}
+
+// ===== começo: os sinais, a chegada e o seu lugar na guerra =====
+function anoInvasao(){
+  const I=P.inv;if(!I||!P.vivo)return;
+  if(I.ativa){anoGuerraInv();return}
+  if(I.ocupada){anoOcupacao();return}
+  if(I.desfecho){anoPosInv();return}
+  if(I.sinais){chegadaInvasao();return}
+  if(I.nunca)return;
+  if(I.prev?year()>=I.prev:year()>=2028&&P.age>=5&&sorteioInv(.007))sinaisInvasao();
+}
+function sinaisInvasao(){
+  const I=P.inv;I.sinais=true;registrarInv('Sinais no céu','Observatórios do mundo inteiro captam a mesma mensagem');
+  ask('Invasão · 📡 Um sinal vindo do espaço','Radiotelescópios do mundo inteiro captaram o mesmo pulso, repetido a cada onze minutos. Os governos pedem calma. Pescadores do litoral falam de luzes paradas sobre o mar, e nas redes só se fala disso.',[
+    ['Estocar água, comida e pilhas, por via das dúvidas',()=>{I.eu.abrigo=25;if(temSaldo(600))M(-600,'Estoque de emergência');return ['Os vizinhos riram das caixas empilhadas na área de serviço. Você deixou que rissem.',G]}],
+    ['Acompanhar tudo e aprender sobre o sinal',()=>{I.intel=10;S('int',2);return ['Você passou noites lendo o que os astrônomos publicavam. O pulso não era natural, e estava ficando mais forte.',G]}],
+    ['Achar que é exagero e tocar a vida',()=>{S('fel',2);return 'Você desligou a televisão e foi dormir. No céu, uma estrela nova não piscava.'}]
+  ]);
+}
+function chegadaInvasao(especie=pick(Object.keys(ESPECIES_INV))){
+  const I=P.inv,s=ESPECIES_INV[especie];
+  Object.assign(I,{sinais:false,ativa:true,ocupada:false,especie,inicio:year(),anos:0,fase:1,forca:90,tec:5,uniao:35,contato:0,proxFinal:3,limite:7,segunda:false,ev:{},mundo:{}});
+  for(const k in MUNDO_INV)I.mundo[k]=rnd(12,30);
+  if(emGuerra())encerrarGuerra('Todas as tropas voltaram para defender a Terra');
+  registrarInv('A chegada',`Os ${s.n} atacam ao mesmo tempo em todos os continentes`);
+  log(`👽 ${year()}: a Terra foi invadida. Naves dos ${s.n} apareceram sobre as grandes cidades do mundo inteiro.`,B);
+  S('fel',-10);efeitoInvasao();
+  ask('Invasão · 🛸 Eles chegaram',`Às 9h14, o céu escureceu sobre São Paulo, Nova York, Lagos, Paris e Xangai. São os ${s.n}. ${s.d} A energia caiu, os celulares emudeceram, e um único aviso tomou os rádios: todos os países estão em guerra, do mesmo lado.`,[
+    ['Correr para perto de quem eu amo',()=>{pessoasProximas().forEach(n=>efeitoRel(n,'A chegada dos invasores',6,5,0));return ['Vocês passaram a noite juntos, com as luzes apagadas, ouvindo o rádio de pilha.',G]}],
+    ['Ajudar os vizinhos a chegar num lugar seguro',()=>{const n=rnd(6,20);I.eu.civis+=n;iS('uniao',2);S('fel',3);return [`Você levou ${n} pessoas para a estação do metrô e para os porões dos prédios antigos.`,G]}],
+    ['Filmar tudo, para o mundo saber',()=>{iS('intel',8);if(P.social?.ativo)ganharSeguidores(rnd(2000,20000));traumaS(3);return 'As suas imagens mostraram como as naves se organizam. Os militares pediram uma cópia.'}]
+  ]);
+  definirPapelInv();
+}
+function definirPapelInv(){
+  const e=P.inv.eu;
+  if(estaPreso()||emCativeiro()){e.papel=null;return}
+  if(naFarda()&&P.age<=62){convocarFrente();return}
+  e.papel='civil';
+  if(chance(chanceReserva()))convocarReservista();
+}
+function escolherFuncaoInv(){
+  const e=P.inv.eu;
+  ask('Invasão · Sua função na linha de frente','Cada função muda os seus riscos e o que você consegue fazer.',Object.entries(FUNCOES_INV).filter(([,f])=>f.ok()).map(([k,f])=>[`${f.ico} ${f.n}: ${f.d}`,()=>{e.funcao=k;return [`Você agora serve em ${f.n.toLowerCase()}.`,G]}]));
+}
+function entrarFrente(convocado){
+  const I=P.inv,e=I.eu,g=pick(['M','F']);
+  Object.assign(e,{papel:'front',convocado,funcao:'antiaerea',moral:Math.max(50,e.moral),parceiro:{n:randName(g,P.reg),g,vivo:true}});
+  registrarInv('Linha de frente',convocado?'Convocação da reserva':naFarda()?corpAtual().n:'Voluntariado');
+  if(naFarda())registrarFarda('Defesa da Terra','Linha de frente contra os invasores');
+  escolherFuncaoInv();
+}
+function convocarFrente(){
+  ask('Invasão · 🪖 Toda a tropa na linha de frente',`A ordem chegou antes do amanhecer: ninguém fica no ${corpAtual().quartel}. Como ${nomePosto().toLowerCase()} da ${corpAtual().s}, você está na primeira linha de defesa do Brasil. Não há prazo, nem substituto.`,[
+    ['Apresentar armas e partir',()=>{entrarFrente(false);iE('moral',6);return ''}],
+    ['Pedir uma hora para me despedir da família',()=>{pessoasProximas().forEach(n=>efeitoRel(n,'Despedida antes da batalha',8,6,0));entrarFrente(false);return ''}],
+    ['Abandonar o posto',()=>{const e=P.inv.eu;e.recusas++;e.papel='civil';e.insubmisso=true;S('fel',-6);const r=expulsarFarda('Abandono de posto na invasão');registrarInv('Abandono de posto');if(chance(.4)){recolherPrisao(rnd(2,6),'Abandono de posto');return ['Você foi alcançad'+o_a()+' ainda na estrada. O tribunal militar funciona até no fim do mundo.',B]}return [r[0]+' No caos dos primeiros dias, ninguém foi atrás de você.',B]}]
+  ]);
+}
+function convocarReservista(){
+  const e=P.inv.eu;
+  ask('Invasão · 📨 Convocação da reserva',`O governo decretou mobilização nacional. O seu nome está na lista: ${serviuInv()?'você já serviu, sabe marchar e atirar, e a Terra precisa disso agora':'o certificado de reservista, esquecido na gaveta, virou ordem de apresentação'}. O ônibus sai em 48 horas. O seu emprego fica guardado por lei.`,[
+    ['Me apresentar e ir para a guerra',()=>{entrarFrente(true);return ''}],
+    ['Pedir dispensa por saúde ou por filhos pequenos',()=>{
+      const filhos=P.fil.some(f=>f.vivo!==false&&f.a<12);
+      if(chance(P.s.sau<60?.7:filhos?.55:.2)){e.dispensa=true;return ['A junta aceitou o pedido. Você fica, e vai ajudar por aqui.',G]}
+      entrarFrente(true);return ['Pedido negado: faltam braços em toda parte.',B]}],
+    ['Pedir serviço sem armas, por convicção',()=>{e.dispensa=true;e.papel='civil';iE('abrigo',5);iS('uniao',1);S('fel',2);return ['O pedido foi aceito. Você foi designad'+o_a()+' para os abrigos e hospitais da sua cidade.',G]}],
+    ['Fugir da convocação',()=>{e.recusas++;e.insubmisso=true;S('fel',-4);traumaS(3);registrarInv('Insubmissão','Não se apresentou à convocação');return ['Você não apareceu. O seu nome entrou na lista de insubmissos, e cada barreira na estrada virou um susto.',B]}]
+  ]);
+}
+
+// ===== a guerra ano a ano =====
+function passoMundo(){
+  const I=P.inv;
+  for(const k in I.mundo){
+    const av=I.forca/100*rnd(8,20)*(I.fase===1?1.35:I.fase===3?.75:1),de=I.tec*.17+I.uniao*.1+(temFraqueza()?3:0);
+    I.mundo[k]=cl(Math.round(I.mundo[k]+av-de));
+  }
+  const antes=temFraqueza();
+  iS('forca',-(I.tec*.1+I.uniao*.04)+rnd(0,2));iS('tec',rnd(4,8));iS('intel',rnd(3,8));iS('uniao',rnd(-3,5)+(domInv()>=50?3:0));
+  if(!antes&&temFraqueza())revelarFraqueza();
+}
+function revelarFraqueza(){const s=espInv();registrarInv('Ponto fraco descoberto',s.fraq);log(`🔬 Cientistas descobriram o ponto fraco dos ${s.n}: ${s.fraq}.`,G)}
+function ganharIntel(d){const a=temFraqueza();iS('intel',d);if(!a&&temFraqueza())revelarFraqueza()}
+function anoGuerraInv(){
+  const I=P.inv,e=I.eu;I.anos++;passoMundo();
+  if(estaPreso()||emCativeiro())e.papel=null;else e.papel??='civil';
+  if(I.fase===1){I.fase=2;registrarInv('Resistência mundial','Os exércitos da Terra se unem num só comando');log('🌍 Pela primeira vez na história, todos os países lutam sob um único comando.',G)}
+  else if(I.fase===2&&(I.tec>=35&&I.uniao>=45||I.anos>=4)){I.fase=3;registrarInv('Contraofensiva','A Terra começa a retomar cidades');log('⚔️ Começou a contraofensiva: a Terra retoma as primeiras cidades.',G)}
+  if(e.papel==='front'){if(!anoFrente())return}
+  else if(e.papel){if(!anoCivilInv())return}
+  if(domInv()>=88){perderTerra();return}
+  if(I.anos>=I.proxFinal&&I.fase===3&&(I.tec>=60||I.forca<=48)||I.anos>=I.limite){batalhaFinal();return}
+  if(e.papel)eventoInv();
+}
+function perdaInv(p){
+  const alvos=pessoasProximas();if(!alvos.length||!chance(p))return;
+  const n=pick(alvos);morrerNPC(n,'Morreu num ataque dos invasores');S('fel',-25);traumaS(14);
+  registrarInv('Luto',n.n);log(`${n.n} morreu num ataque dos invasores. Não houve tempo para despedida.`,B);
+}
+function anoFrente(){
+  const I=P.inv,e=I.eu,fn=FUNCOES_INV[e.funcao]||FUNCOES_INV.linha;
+  e.anosFront++;
+  M(naFarda()?Math.round(salarioFarda()*3):36000,naFarda()?'Adicional de guerra':'Soldo de convocado');
+  S('sau',-rnd(1,4));S('fel',-rnd(1,3));traumaS(rnd(3,7));iE('moral',-rnd(1,5));
+  if(naFarda()){fS('merito',Math.round(6*(fn.risco>=1.4?1.3:1)));if(!exigenciaPromocao()&&chance(.5))promover()}
+  for(const n of pessoasProximas())n.rel=cl(n.rel-3);
+  perdaInv(.015+I.mundo.brasil/2500);
+  if(chance(.07*fn.risco*(1.25-(P.condicionamento??50)/150)*(I.forca/80))){const r=feridoInv(pick(['quando uma nave atacou a posição','numa emboscada dos invasores','no desabamento de um prédio atingido','durante uma retirada sob fogo']));if(!r)return false;log(r[0],B)}
+  if(e.parceiro?.vivo&&chance(.08)){e.parceiro.vivo=false;iE('moral',-10);traumaS(8);log(`${e.parceiro.n}, que dividia a trincheira com você, morreu em combate. Você ficou com o rádio e com a promessa de avisar a família.`,B)}
+  if(e.anosFront===2){const m=invMedalha('medalha Defensor da Terra');if(m)log(m.trim(),G)}
+  if(P.s.sau<=18||P.age>62){log(P.age>62?'Pela idade, você foi dispensad'+o_a()+' da linha de frente.':'Os médicos deram baixa a você: o corpo não aguenta mais o front.');sairFrente(true)}
+  return true;
+}
+function sairFrente(dispensa){const e=P.inv.eu;e.papel='civil';e.funcao=null;e.dispensa=!!dispensa||e.dispensa;registrarInv('Saída da linha de frente');S('fel',5);pessoasProximas().forEach(n=>efeitoRel(n,'Volta do front',8,5,0))}
+function anoCivilInv(){
+  const I=P.inv,e=I.eu,br=I.mundo.brasil,prot=1-e.abrigo/140;
+  S('fel',-rnd(1,4));traumaS(rnd(0,3));iE('abrigo',-rnd(3,8));
+  perdaInv((.012+br/2200)*prot);
+  if(temSaldo(2000))M(-rnd(500,2000),'Racionamento e consertos');
+  if(e.papel==='resist'){iS('uniao',1);if(chance(.05)){const r=feridoInv('numa ação da resistência',.8);if(!r)return false;log(r[0],B)}}
+  else if(chance((.02+br/1600)*prot)){const r=feridoInv(pick(['num ataque à sua cidade','ao fugir de um prédio atingido','quando uma nave passou baixo demais']),.8);if(!r)return false;log(r[0],B)}
+  if(e.insubmisso&&chance(.2)){e.insubmisso=false;e.dispensa=true;if(P.age>=18){recolherPrisao(rnd(1,2),'Insubmissão em tempo de guerra');e.papel=null;log('Uma patrulha encontrou você numa barreira. A fuga da convocação terminou em prisão.',B);return true}}
+  if(naFarda()&&P.age<=62&&!e.dispensa)convocarFrente();
+  else if(chance(chanceReserva()))convocarReservista();
+  return true;
+}
+
+// ===== a batalha final e os desfechos =====
+function chanceVitoria(){const I=P.inv;return Math.max(.1,Math.min(.95,.25+I.tec/250+I.uniao/400+(temFraqueza()?.15:0)-(I.forca-50)/250))}
+function batalhaFinal(){
+  const I=P.inv,e=I.eu,s=espInv(),ops=[],fim=(bonus,risco,causa)=>{const v=chance(Math.min(.97,chanceVitoria()+bonus)),m=risco&&chance(risco);return resolverFinal(v,m?causa:'')};
+  if(e.papel==='front'){
+    ops.push(['Embarcar na missão até a nave-mãe',()=>{e.heroi=true;return fim(.14,.16,'na missão contra a nave-mãe')}]);
+    ops.push(['Segurar a última linha de defesa da cidade',()=>{e.civis+=rnd(80,300);return fim(.05,.05,'defendendo a cidade na batalha final')}]);
+    ops.push(['Ficar no posto de comando, coordenando as equipes',()=>fim(.03,0)]);
+  }else if(e.papel&&P.age>=16){
+    ops.push([`Sair às ruas para ligar os equipamentos: ${s.arma}`,()=>{e.heroi=true;return fim(.08,.06,'na batalha final')}]);
+    ops.push(['Levar todo mundo que der para os abrigos',()=>{e.civis+=rnd(40,160);return fim(.02,.01,'na batalha final')}]);
+    ops.push(['Ficar com a minha família até acabar',()=>{pessoasProximas().forEach(n=>efeitoRel(n,'A noite da batalha final',8,8,0));return fim(0,0)}]);
+  }else ops.push([e.papel?'Segurar a mão de quem está comigo':'Esperar, ouvindo o rádio',()=>fim(0,0)]);
+  if(I.contato>=60)ops.push(['Transmitir a proposta de paz que aprendemos a escrever',()=>chance(.35+I.contato/200)?desfechoInv('acordo'):fim(-.05,0)]);
+  registrarInv('A batalha final','Todos os exércitos da Terra atacam na mesma hora');
+  ask('Invasão · ☄️ A batalha final',`Depois de ${I.anos} anos, todos os exércitos da Terra vão atacar no mesmo minuto. ${temFraqueza()?`O plano usa o ponto fraco dos ${s.n}: ${s.fraq}.`:`Ninguém descobriu ainda o ponto fraco dos ${s.n}: vai ser na força e na coragem.`} O comando calcula ${Math.round(chanceVitoria()*100)}% de chance de vitória. Onde você vai estar?`,ops);
+}
+function resolverFinal(venceu,morte){
+  const I=P.inv;let r;
+  if(venceu)r=desfechoInv('vitoria');
+  else if(!I.segunda){I.segunda=true;I.proxFinal=I.limite=I.anos+2;iS('forca',-14);iS('tec',6);iS('uniao',-8);for(const k in I.mundo)I.mundo[k]=cl(I.mundo[k]+6);registrarInv('Ataque fracassado','A guerra continua');S('fel',-8);r=['O ataque falhou, mas feriu os invasores. A Terra recuou, contou os seus mortos e jurou tentar de novo.',B]}
+  else r=desfechoInv('ocupacao');
+  if(morte&&P.vivo){die('ferimentos da invasão alienígena, '+morte);return ''}
+  return r;
+}
+function perderTerra(){const r=desfechoInv('ocupacao');log(r[0],B);ask('Invasão · 🌑 A Terra caiu',r[0],[['Sobreviver',()=>'']])}
+function desfechoInv(tipo){
+  const I=P.inv,e=I.eu,s=espInv(),front=e.papel==='front',conv=e.convocado;
+  I.ativa=false;I.fim=year();
+  if(tipo==='ocupacao'){
+    I.ocupada=true;for(const k in I.mundo)I.mundo[k]=Math.max(75,I.mundo[k]);S('fel',-25);traumaS(12);
+    if(front)sairFrente(true);registrarInv('Ocupação',`A Terra vive sob o domínio dos ${s.n}`);
+    return [`Os exércitos da Terra se renderam. Os ${s.n} tomaram ${s.quer} e impuseram toque de recolher ao planeta. Mas em cada porão alguém ainda cochicha a palavra liberdade.`,B];
+  }
+  I.ocupada=false;I.desfecho=tipo;for(const k in I.mundo)I.mundo[k]=0;
+  registrarInv(tipo==='vitoria'?'Vitória da Terra':'Acordo de paz',`Fim da guerra contra os ${s.n}`);
+  S('fel',tipo==='vitoria'?30:22);pessoasProximas().forEach(n=>efeitoRel(n,'O fim da guerra',8,6,0));
+  let m='';
+  if(front){
+    M(naFarda()?Math.round(salarioFarda()*10):60000,'Indenização de guerra');if(naFarda())fS('merito',20);
+    e.papel=null;e.funcao=null;m=conv?' Você foi dispensad'+o_a()+' com honras e voltou para casa.':' A sua tropa desfilou pela avenida principal, debaixo de papel picado.';
+  }
+  e.papel=null;
+  if(e.heroi)m+=invMedalha('Grã-Cruz da Humanidade');
+  confete(26);
+  return tipo==='vitoria'
+    ?[`A nave-mãe caiu no oceano às 4h32 da manhã, e as outras se apagaram no céu, uma a uma. A Terra venceu os ${s.n}. Gente que nunca tinha se visto se abraçou na rua, em todas as línguas.${m}`,G]
+    :[`A resposta veio em onze minutos: eles aceitaram. Os ${s.n} recolheram as tropas e assinaram o primeiro tratado entre dois mundos. Nem todo mundo perdoou, mas ninguém mais precisa se esconder.${m}`,G];
+}
+function anoOcupacao(){
+  const I=P.inv,e=I.eu;I.anos++;
+  if(estaPreso()||emCativeiro())e.papel=null;else if(!e.papel||e.papel==='front')e.papel='civil';
+  S('fel',-rnd(2,5));if(temSaldo(3000))M(-rnd(1000,3000),'Tributo aos invasores');
+  iS('tec',rnd(2,5));iS('uniao',rnd(0,5));iS('forca',-rnd(2,5));
+  if(e.papel){perdaInv(.012);if(e.papel==='resist'&&chance(.06)){const r=feridoInv('numa ação da resistência',.8);if(!r)return;log(r[0],B)}}
+  if(chance(.06+I.tec/450+I.uniao/600+(temFraqueza()?.08:0))){const r=desfechoInv('vitoria');registrarInv('Libertação','A resistência derrubou a ocupação');ask('Invasão · 🌅 O dia da libertação','A resistência de todos os países se levantou na mesma noite. '+r[0],[['Sair para a rua e gritar',()=>['Você gritou até perder a voz, e o bairro inteiro gritou junto.',G]]]);return}
+  if(e.papel)eventoInv();
+}
+function anoPosInv(){
+  const I=P.inv,e=I.eu,d=year()-I.fim;
+  if(e.anosFront>0&&P.age>=18)M(12000,'Pensão de veterano da Guerra da Terra');
+  if(d===1)log('🏗️ O mundo começou a reconstrução. Nas escolas, as crianças desenham naves caindo.',G);
+  if(d===3&&!estaPreso()){S('sau',8);log('🔬 Um remédio criado com a tecnologia dos invasores chegou aos postos de saúde. A sua saúde melhorou.',G)}
+  if(d===5&&P.age>=5&&!estaPreso()&&!emCativeiro()){
+    if(I.desfecho==='acordo')ask('Invasão · 🤝 Os novos vizinhos',`Pelo tratado, algumas famílias dos ${espInv().n} vieram morar na Terra. Uma delas se mudou para a sua rua.`,[
+      ['Levar um bolo de boas-vindas',()=>{S('fel',5);traumaS(-4);return ['Eles não sabiam o que fazer com o bolo. No fim, dividiram com a rua inteira.',G]}],
+      ['Observar de longe',()=>'Você ainda sonha com as naves. Vai levar um tempo.'],
+      ['Reclamar com a prefeitura',()=>{S('fel',-2);return ['A prefeitura respondeu com uma cópia do tratado.',B]}]]);
+    else ask('Invasão · 🕯️ O memorial','Cinco anos depois da vitória, a cidade inaugurou um memorial com o nome de quem não voltou.',[
+      ['Ir à cerimônia',()=>{traumaS(-5);S('fel',3);return [e.anosFront?'Chamaram os veteranos à frente. Você foi, e o aplauso não terminava.':'Você leu os nomes em voz baixa, um por um.',G]}],
+      ['Ficar em casa, em silêncio',()=>{traumaS(-1);return 'Cada pessoa lembra do seu jeito.'}]]);
+  }
+}
+function herdarInvasao(I){const n={...novaInvasao(),...JSON.parse(JSON.stringify(I||{}))};n.eu=novoEuInv();if(n.ativa||n.ocupada)n.eu.papel='civil';return n}
+
+// ===== minigame Radar: ache as naves escondidas pela distância =====
+function novoRadar(naves=3,tiros=11,rng=random){const c=[...Array(36).keys()],p=[];while(p.length<naves)p.push(c.splice(Math.floor(rng()*c.length),1)[0]);return {naves:p,abatidas:[],tiros,vistos:{},fim:null}}
+const distRadar=(a,b)=>Math.max(Math.abs(a%6-b%6),Math.abs(Math.floor(a/6)-Math.floor(b/6)));
+function tiroRadar(r,i){
+  if(r.fim||r.vistos[i]!==undefined||r.tiros<=0)return null;
+  r.tiros--;let x;
+  if(r.naves.includes(i)){r.abatidas.push(i);x='nave'}
+  else{const vivas=r.naves.filter(n=>!r.abatidas.includes(n));x=Math.min(...vivas.map(n=>distRadar(n,i)))}
+  r.vistos[i]=x;
+  if(r.abatidas.length===r.naves.length)r.fim='limpo';else if(!r.tiros)r.fim='acabou';
+  return x;
+}
+function desenharRadar(mc,r,fim,o){
+  const mk=(txt,fn,cls,dis)=>{const b=document.createElement('button');b.textContent=txt;b.className=cls;b.disabled=!!dis;b.onclick=fn;mc.append(b);return b};
+  mc.className='ch minado radar';mc.innerHTML='';
+  mk(r.fim==='limpo'?'Céu limpo! Todas as naves caíram.':r.fim?'Acabaram os disparos.':`🛸 ${r.naves.length-r.abatidas.length} nave(s) · 🚀 ${r.tiros} disparo(s)`,()=>{},'minado-info',true);
+  if(!r.fim)mk('Abandonar a bateria',()=>{r.fim='recuou';fim(o.aoFim(r))},'ctl wide');
+  for(let i=0;i<36;i++){const v=r.vistos[i],b=mk(v==='nave'?'💥':v!==undefined?String(v):r.fim&&r.naves.includes(i)?'🛸':'',()=>{tiroRadar(r,i);desenharRadar(mc,r,fim,o)},'cel'+(v!==undefined?' aberta d'+Math.min(3,v==='nave'?0:v):''),!!r.fim||v!==undefined);b.setAttribute?.('aria-label',`Linha ${Math.floor(i/6)+1}, coluna ${i%6+1}${v==='nave'?': nave abatida':v!==undefined?': nave mais próxima a '+v:''}`)}
+  if(r.fim)mk('Continuar',()=>fim(o.aoFim(r)),'ctl wide');
+}
+function jogarRadar(){
+  const f=P.inv.eu.funcao,r=novoRadar(3,11+(['antiaerea','caca'].includes(f)?2:0));
+  Q.push({t:'Invasão · 📡 Radar',x:'Há três naves camufladas no quadrado. Cada disparo que erra mostra a quantas casas está a nave mais próxima, contando também na diagonal. Derrube todas antes de acabar a munição.',ch:[],jogo:(mc,fim)=>desenharRadar(mc,r,fim,{aoFim:resultadoRadar})});
+  if(!open)next();return r;
+}
+function resultadoRadar(r){
+  const e=P.inv.eu,n=r.abatidas.length;e.missoes++;e.abates+=n;iS('forca',-n*1.5);brInv(-n*2);
+  if(naFarda())fS('merito',n*3);
+  if(n===r.naves.length){iE('moral',6);const m=e.abates>=12?invMedalha('medalha Céu Limpo'):'';return [`As ${n} naves caíram no mar, uma depois da outra. O bairro inteiro comemorou das janelas.${m}`,G]}
+  if(n)return [`Você derrubou ${n} de ${r.naves.length} naves. As outras sumiram atrás das nuvens.`,G];
+  iE('moral',-4);return ['Nenhuma nave caiu. Elas atravessaram a defesa e a cidade pagou o preço.',B];
+}
+
+// ===== ações de cada papel =====
+const papelInv=(...p)=>()=>p.includes(P.inv.eu.papel);
+const civAdulto=()=>P.inv.eu.papel==='civil'&&P.age>=18;
+const risco=(p,causa,ok)=>{if(chance(p)){const r=feridoInv(causa,.9);return r||''}return ok()};
+const ACOES_INV=[
+  {k:'radar',grp:'Missões de combate',n:'📡 Defender o céu',d:'Minigame Radar · enfraquece os invasores',ok:papelInv('front'),fx:()=>{jogarRadar();return ''}},
+  {k:'assalto',grp:'Missões de combate',n:'⚔️ Retomar um bairro ocupado',d:'Recupera o Brasil · risco de ferimento',ok:papelInv('front'),fx:()=>{const fn=FUNCOES_INV[P.inv.eu.funcao]||{risco:1};P.inv.eu.missoes++;return risco(.13*fn.risco,'na retomada de um bairro',()=>{brInv(-rnd(5,10));iS('forca',-2);iE('moral',4);P.inv.eu.abates+=rnd(0,2);if(naFarda())fS('merito',rnd(4,8));return ['Rua por rua, a tropa empurrou os invasores para fora. No fim da tarde, alguém hasteou uma bandeira no alto do prédio mais alto.',G]})}},
+  {k:'resgate',grp:'Missões de combate',n:'🚚 Escoltar civis para longe',d:'Minigame: escolha a rota segura',ok:papelInv('front'),fx:()=>{jogarRota({aoFim:a=>{const e=P.inv.eu,n=[rnd(5,20),rnd(20,50),rnd(50,110),rnd(110,220)][a];e.civis+=n;e.missoes++;iS('uniao',a);if(a>=2)return [`O comboio chegou ao abrigo com ${n} pessoas a salvo.`,G];return feridoInv('num ataque ao comboio')}});return ''}},
+  {k:'socorro',grp:'Missões de combate',n:'⚕️ Trabalhar no hospital de campanha',d:'Minigame de primeiros socorros',ok:()=>P.inv.eu.papel==='front'||P.inv.eu.papel&&P.age>=16,fx:()=>{jogarSocorro({aoFim:(p,t)=>{const e=P.inv.eu,n=p*rnd(3,8);e.civis+=n;e.missoes++;iE('moral',p===t?5:0);iS('uniao',1);if(p<t-1)traumaS(6);else S('fel',3);return p?[`Você ajudou a salvar ${n} pessoas neste ano.`,p===t?G:B]:['Foi um plantão terrível. Os erros vão ficar na sua cabeça por muito tempo.',B]}});return ''}},
+  {k:'destrocos',grp:'Ciência e informação',n:'🔧 Recuperar uma nave abatida',d:'Tecnologia da Terra + · risco',ok:papelInv('front','resist'),fx:()=>{P.inv.eu.missoes++;return risco(.1,'quando os destroços explodiram',()=>{iS('tec',P.inv.eu.funcao==='tecnica'?9:5);ganharIntel(5);return ['Você trouxe um pedaço de motor que não faz barulho nenhum. Os engenheiros não dormiram naquela semana.',G]})}},
+  {k:'interrogar',grp:'Ciência e informação',n:'👁️ Capturar e estudar um invasor',d:'Revela o ponto fraco · abre contato',ok:papelInv('front'),fx:()=>{P.inv.eu.missoes++;return risco(.13,'na tentativa de captura',()=>{ganharIntel(rnd(10,18));iS('contato',12);return ['O prisioneiro não falou, mas desenhou. Os linguistas passaram a noite olhando para aqueles símbolos.',G]})}},
+  {k:'linguagem',grp:'Ciência e informação',n:'🗣️ Estudar a língua dos invasores',d:'Abre a chance de um acordo de paz',ok:()=>!!P.inv.eu.papel&&P.age>=12,fx:()=>{iS('contato',rnd(8,14)+(P.s.int>=75?6:0));S('int',2);return [P.inv.contato>=60?'Você ajudou a montar uma frase completa. Se chegar a hora, talvez dê para propor a paz.':'Você comparou sinais, sons e luzes. Aos poucos, um padrão aparece.',G]}},
+  {k:'ciencia',grp:'Ciência e informação',n:'🔬 Trabalhar no laboratório da resistência',d:'Exige inteligência de 70% · tecnologia ++',ok:()=>['civil','resist'].includes(P.inv.eu.papel)&&P.age>=18,dis:()=>P.s.int<70?'Exige inteligência de 70%':'',fx:()=>{iS('tec',7);ganharIntel(8);S('int',1);return ['O laboratório funciona no subsolo de uma universidade, com gerador a diesel e café ruim. A sua ideia entrou no projeto das novas armas.',G]}},
+  {k:'comando',grp:'Governo',n:'🏛️ Comandar a defesa do Brasil',d:'União da Terra e defesa do país',ok:()=>!!P.inv.eu.papel&&(P.pol?.cargo?.k==='presidente'||!!P.ditadura?.ativa),fx:()=>{iS('uniao',8);brInv(-8);iS('tec',3);return ['Você falou à nação do fundo de um abrigo, com a voz firme. Fábricas de geladeira passaram a fazer peças de radar.',G]}},
+  {k:'sabotagem',grp:'Resistência',n:'💣 Sabotar uma base dos invasores',d:'Enfraquece os invasores · arriscado',ok:papelInv('resist'),fx:()=>{P.inv.eu.missoes++;return risco(.15,'na fuga depois de uma sabotagem',()=>{iS('forca',-5);brInv(-4);P.inv.eu.abates+=rnd(0,1);S('fel',4);return ['O gerador da base parou às três da manhã. Vocês já estavam longe quando as luzes se apagaram.',G]})}},
+  {k:'radio',grp:'Resistência',n:'📻 Transmitir a rádio clandestina',d:'União da Terra +',ok:papelInv('resist'),fx:()=>{iS('uniao',6);S('fel',3);return ['Vinte minutos por noite, sempre de um lugar diferente: notícias, recados para as famílias e um samba no final.',G]}},
+  {k:'entrar',grp:'Escolher um lado da luta',n:'✊ Entrar na resistência',d:'Ações clandestinas na sua cidade',ok:civAdulto,free:1,fx:()=>{P.inv.eu.papel='resist';registrarInv('Entrada na resistência');return ['Uma senha, uma porta de ferro e uma mesa cheia de mapas. Agora você faz parte da resistência.',G]}},
+  {k:'alistar',grp:'Escolher um lado da luta',n:'🪖 Ir como voluntári@ para a linha de frente',d:'De 18 a 50 anos, com saúde de 45% ou mais',ok:()=>P.inv.ativa&&civAdulto(),free:1,dis:()=>temNanismo()?'As Forças Armadas mantêm a altura mínima. A resistência aceita você':P.farda?.flags?.expulso?'Quem foi expulso não pode voltar':P.age>50?'Idade máxima: 50 anos':P.s.sau<45?'Exige saúde de 45%':'',fx:()=>{entrarFrente(true);return ''}},
+  {k:'deixar',grp:'Escolher um lado da luta',n:'🏠 Sair da resistência',d:'Voltar a cuidar só dos seus',ok:papelInv('resist'),free:1,fx:()=>{P.inv.eu.papel='civil';return 'Você devolveu o rádio e a senha. Ninguém cobrou explicação.'}},
+  {k:'abrigo',grp:'Sobreviver',n:'🧱 Reforçar o abrigo',d:'R$ 1.500 · protege você e a família',ok:papelInv('civil','resist'),dis:()=>P.age>=18&&!temSaldo(1500)?'Saldo insuficiente: '+R$(1500):'',fx:()=>{if(P.age>=18)M(-1500,'Reforço do abrigo');iE('abrigo',28);return ['Sacos de areia, água, lanternas e colchões. O abrigo ficou mais seguro, e quase confortável.',G]}},
+  {k:'fabrica',grp:'Sobreviver',n:'🏭 Fazer turno na fábrica de guerra',d:'Dinheiro e tecnologia +',ok:civAdulto,fx:()=>{const v=rnd(4000,9000);M(v,'Turno na fábrica de guerra');iS('tec',2);S('sau',-2);return [`Doze horas por dia montando peças de radar. Você recebeu ${R$(v)}.`,G]}},
+  {k:'vizinhos',grp:'Sobreviver',n:'🍲 Organizar a cozinha do abrigo',d:'Felicidade e união +',ok:()=>P.inv.eu.papel&&P.inv.eu.papel!=='front'&&P.age>=10,fx:()=>{const n=rnd(10,40);P.inv.eu.civis+=n;iS('uniao',2);S('fel',5);return [`Feijão, arroz e o que cada família trouxe. ${n} pessoas comeram quente naquela noite.`,G]}},
+  {k:'brincar',grp:'Sobreviver',n:'🎨 Inventar brincadeiras no abrigo',d:'Felicidade + · trauma −',ok:()=>P.inv.eu.papel&&P.age<14&&P.age>=3,fx:()=>{S('fel',7);traumaS(-4);return ['A lanterna virou lua, o cobertor virou nave, e por uma tarde ninguém ouviu as sirenes.',G]}},
+  {k:'carta',grp:'Cuidar de si',n:'✉️ Escrever para casa',d:'Vínculos e moral + · trauma −',ok:papelInv('front'),fx:()=>{pessoasProximas().forEach(n=>efeitoRel(n,'Carta do front',5,4,0));iE('moral',6);traumaS(-3);return ['Você contou só as partes boas. Quem leu entendeu o resto.',G]}},
+  {k:'descanso',grp:'Cuidar de si',n:'😴 Descansar e tratar os ferimentos',d:'Saúde e moral +',ok:papelInv('front','resist'),fx:()=>{S('sau',rnd(5,10));iE('moral',4);return ['Banho quente, curativo limpo e dez horas de sono. Parecia feriado.',G]}},
+  {k:'conversar',grp:'Cuidar de si',n:'🧠 Conversar com alguém do apoio psicológico',d:'Trauma −−',ok:()=>!!P.inv.eu.papel&&P.age>=6,fx:()=>{traumaS(-rnd(8,14));S('fel',2);return ['Falar do que se viu não apaga nada, mas deixa mais leve.',G]}},
+  {k:'baixa',grp:'Saída',n:'🏠 Pedir dispensa do front',d:'Mais fácil para quem já serviu 2 anos ou se feriu',ok:papelInv('front'),fx:()=>{const e=P.inv.eu;if(chance(Math.min(.85,.1+e.anosFront*.18+e.feridos*.15))){sairFrente(true);return ['O pedido foi aceito. Você voltou para casa e vai ajudar por aqui.',G]}iE('moral',-4);return ['Pedido negado. O comando não tem quem colocar no seu lugar.',B]}}
+];
+const EF_INV=ef=>{for(const [k,v0] of Object.entries(ef||{})){const v=Array.isArray(v0)?rnd(...v0):v0;
+  if(k==='intel')ganharIntel(v);else if(['uniao','tec','forca','contato'].includes(k))iS(k,v);else if(['moral','abrigo'].includes(k))iE(k,v);else if(k==='br')brInv(v);
+  else if(k==='civis'||k==='abates')P.inv.eu[k]+=v;else if(k==='trauma')traumaS(v);else if(k==='grana')M(v,'Guerra da Terra');else if(k==='rel')pessoasProximas().forEach(n=>efeitoRel(n,'Tempos de guerra',v,v,0));else if(k==='merito'){if(naFarda())fS('merito',v)}else if(k!=='ferir')S(k,v)}
+  return ef?.ferir?feridoInv(ef.ferir):null};
+// opção: [texto, efeito, resultado] ou [texto, efeito, resultado, chance de dar certo, efeito ruim, resultado ruim]
+const evI=(id,ok,t,x,ops)=>({id,ok,t:'Invasão · '+t,x,ch:ops.map(o=>[o[0],()=>{const bom=o[3]===undefined||chance(o[3]),r=EF_INV(bom?o[1]:o[4]);if(r==='')return '';const tx=bom?o[2]:o[5];return [r?tx+' '+r[0]:tx,bom&&!r?G:B]}])});
+const cI=(p,f=()=>true)=>()=>[].concat(p).includes(P.inv.eu.papel)&&f();
+const EVENTOS_INV=[
+  evI('ponte',cI('front'),'🌉 A ponte','A tropa precisa segurar uma ponte por seis horas, até o último ônibus de famílias passar. As naves já aparecem no horizonte.',[
+    ['Ficar até o último ônibus',{civis:[80,200],moral:6,merito:6,uniao:2},'O último ônibus passou às 5h40. As crianças acenaram pela janela de trás.',.7,{civis:[40,90],trauma:5,ferir:'na defesa da ponte'},'Quase todos passaram.'],
+    ['Derrubar a ponte assim que as naves chegarem',{br:-3,trauma:6,civis:[30,60]},'A ponte caiu e o avanço parou. Dois ônibus tiveram que dar a volta pela serra.'],
+    ['Pedir apoio aéreo e improvisar uma isca',{abates:[1,3],forca:-2,moral:4},'Os faróis de carros abandonados enganaram as naves tempo suficiente.',.55,{moral:-5,br:3},'A isca não funcionou, e a tropa recuou.']]),
+  evI('rendido',cI('front'),'🏳️ Um invasor se rende','Uma criatura ferida larga a arma e estende algo parecido com uma mão. Os seus colegas olham para você.',[
+    ['Levar como prisioneiro e cuidar do ferimento',{contato:18,intel:10,moral:2},'O gesto correu a frota inimiga, ninguém sabe como. Os linguistas pediram para falar com você.'],
+    ['Entregar aos cientistas, sem conversa',{intel:16,tec:3},'O laboratório aprendeu mais em um mês do que no ano inteiro.'],
+    ['Deixar que vá embora',{contato:10,moral:-3},'A criatura sumiu na mata. Na noite seguinte, a sua posição foi a única que não sofreu ataque.']]),
+  evI('exausta',cI('front',()=>P.inv.eu.moral<60),'🌙 Uma tropa sem dormir','São nove dias sem descanso. Um soldado de dezenove anos chora baixinho, sentado no capacete.',[
+    ['Sentar ao lado e ouvir',{moral:8,trauma:-2},'Vocês falaram de futebol, de mãe e de medo. De manhã, ele estava de pé.'],
+    ['Organizar um rodízio e uma roda de samba',{moral:12,fel:4},'Balde virou surdo e marmita virou tamborim. Por uma hora, ninguém olhou para o céu.'],
+    ['Mandar todo mundo aguentar firme',{moral:-8,merito:2},'Aguentaram. Mas alguma coisa quebrou ali.']]),
+  evI('aliados',cI('front'),'🌐 Tropas do mundo inteiro','Chegaram soldados de nove países para lutar ao lado da sua unidade. Ninguém fala a mesma língua.',[
+    ['Montar um dicionário de gestos e apelidos',{uniao:8,moral:5},'Em uma semana, todos gritavam "bora" na hora certa.'],
+    ['Aprender com eles as táticas que deram certo lá fora',{tec:5,intel:6,merito:3},'O truque de um sargento queniano salvou a semana inteira.']]),
+  evI('drone',cI('front'),'🔭 Uma nave parada','Uma nave pequena está pousada num campo de futebol, com a porta aberta e sem ninguém por perto.',[
+    ['Entrar para procurar tecnologia',{tec:10,intel:8,merito:5},'Dentro havia mapas da Terra inteira e um cristal que os cientistas chamaram de "a chave".',.6,{ferir:'numa armadilha dentro da nave',trauma:4},'Era uma armadilha.'],
+    ['Cercar e chamar a equipe técnica',{tec:5},'A equipe levou dois dias, mas trouxe o motor inteiro.']]),
+  evI('capitao',cI('front',()=>P.inv.eu.anosFront>=1),'🎖️ Uma ordem difícil','O comando manda atacar uma base inimiga no centro de uma cidade. Você sabe que ainda há moradores nos porões.',[
+    ['Pedir doze horas para tirar os moradores',{civis:[60,150],uniao:3,moral:4},'O comando deu oito. Bastaram.',.65,{merito:-6,moral:-2,civis:[10,30]},'O pedido foi negado, e você tirou quem conseguiu.'],
+    ['Cumprir a ordem',{forca:-5,br:-6,trauma:14,moral:-6},'A base caiu. Você não quis saber dos números, mas eles chegaram.'],
+    ['Propor um ataque menor, pelos túneis',{forca:-3,br:-4,merito:5},'Os túneis do metrô levaram vocês até o coração da base.',.6,{ferir:'no ataque pelos túneis'},'Eles esperavam por isso.']]),
+  evI('delator',cI('resist'),'🕵️ Alguém está entregando a resistência','Três esconderijos caíram em um mês. O grupo desconfia de um rapaz que voltou bem alimentado demais.',[
+    ['Dar uma informação falsa e ver o que acontece',{intel:8,forca:-2},'As naves apareceram exatamente no lugar inventado. Agora vocês sabem, e podem usar isso.'],
+    ['Conversar com ele a sós',{uniao:3,contato:6},'A irmã dele está presa com os invasores. Ele aceitou trabalhar para os dois lados, e para o seu primeiro.'],
+    ['Mudar todos os esconderijos',{abrigo:10,fel:-2},'Deu trabalho, mas ninguém mais foi pego.']]),
+  evI('trem',cI('resist'),'🚆 O trem de suprimentos','Os invasores usam a linha de trem para levar o que tomam. Há comida e remédio para um bairro inteiro naqueles vagões.',[
+    ['Desviar o trem e distribuir tudo',{civis:[60,160],uniao:5,fel:6},'Naquela semana, ninguém do bairro dormiu com fome.',.65,{ferir:'no ataque ao trem',civis:[10,30]},'Só deu para salvar dois vagões.'],
+    ['Descarrilar o trem vazio, na volta',{forca:-4,br:-3},'A linha ficou parada por três meses.']]),
+  evI('aula',cI('resist'),'📚 A escola proibida','Professores querem dar aula escondido no porão de uma igreja e pedem proteção.',[
+    ['Fazer a guarda todas as noites',{uniao:5,fel:5,civis:[15,40]},'Quarenta crianças aprenderam a tabuada à luz de vela.'],
+    ['Ensinar também o que se sabe sobre os invasores',{intel:6,uniao:3},'Um menino de doze anos percebeu um padrão que ninguém tinha notado.']]),
+  evI('familia',cI('civil',()=>P.age>=18),'🚪 Batem à porta do abrigo','Do lado de fora, uma família com um bebê pede para entrar. A comida já é pouca.',[
+    ['Abrir a porta e dividir tudo',{civis:[3,6],uniao:2,fel:4,sau:-2},'O pai era eletricista e consertou o gerador. O bebê deu a primeira risada ali.'],
+    ['Dar comida e indicar outro abrigo',{civis:[3,5],fel:-1},'Eles agradeceram. Você ficou olhando até sumirem na esquina.'],
+    ['Não responder',{abrigo:4,fel:-8,trauma:6},'Os passos foram embora. O silêncio ficou.']]),
+  evI('saque',cI('civil',()=>P.age>=16),'🛒 O mercado sem dono','O mercado do bairro está aberto e sem ninguém no caixa. As pessoas começam a levar tudo.',[
+    ['Organizar uma fila e dividir por família',{uniao:4,civis:[20,60],fel:4},'Funcionou melhor do que o mercado funcionava antes.',.75,{fel:-3,sau:-3},'Tentaram, mas virou empurra-empurra.'],
+    ['Pegar só o que a minha casa precisa e anotar para pagar depois',{abrigo:10},'O caderno com as contas está guardado até hoje.'],
+    ['Encher o carro',{abrigo:18,uniao:-3,fel:-3},'O abrigo ficou cheio, e os vizinhos viram.']]),
+  evI('roca',cI(['civil','resist'],()=>P.age>=14),'🌄 Fugir para o interior?','Uma caminhonete vai sair de madrugada para um sítio longe das naves. Ainda há lugar.',[
+    ['Ir com a família',{abrigo:30,rel:4,fel:3},'No sítio, o céu à noite voltou a ter só estrelas.'],
+    ['Ficar e ceder o lugar',{uniao:3,civis:[2,5]},'Uma senhora de oitenta anos foi no seu lugar e deixou com você a chave de casa.']]),
+  evI('medo',cI('civil',()=>P.age>=16),'📺 A mensagem dos invasores','Todas as telas ligaram sozinhas. Eles prometem comida e paz para quem entregar os esconderijos da resistência.',[
+    ['Desligar a tela e avisar a resistência',{intel:6,uniao:4},'O aviso chegou a tempo, e três esconderijos foram esvaziados.'],
+    ['Responder com um cartaz enorme na laje',{uniao:6,fel:5},'"AQUI NÃO", em letras de dois metros. No dia seguinte, havia cartazes no bairro inteiro.'],
+    ['Pensar na proposta',{fel:-6,trauma:4,uniao:-2},'Você pensou uma noite inteira. De manhã, sentiu vergonha e não contou a ninguém.']]),
+  evI('crianca',cI('civil',()=>P.age>=3&&P.age<14),'🧸 O barulho lá em cima','As sirenes tocaram, e no abrigo está escuro. Uma criança menor do que você está tremendo.',[
+    ['Emprestar o meu brinquedo preferido',{fel:4,trauma:-3,uniao:1},'Vocês dormiram encostados, dividindo o mesmo cobertor.'],
+    ['Cantar baixinho até acabar',{fel:3,trauma:-2},'Aos poucos, o abrigo inteiro cantou junto.'],
+    ['Fechar os olhos e contar até mil',{trauma:2},'Você chegou a 742 quando veio o silêncio.']]),
+  evI('luz',cI('civil',()=>P.age>=8&&P.age<18),'✨ Um pequeno visitante','Atrás da escola fechada, você encontra um filhote dos invasores, sozinho e com medo.',[
+    ['Dividir o meu lanche com ele',{contato:16,fel:5},'Ele comeu o biscoito e fez um som parecido com uma risada. Depois, uma luz veio buscá-lo com cuidado.'],
+    ['Chamar um adulto',{intel:8},'Os soldados chegaram depressa e prometeram tratá-lo bem.'],
+    ['Correr',{trauma:3},'Você correu sem olhar para trás, e às vezes ainda pensa nele.']]),
+  evI('inimigo',cI(['front','civil','resist'],()=>P.age>=16&&P.inv.anos>=2),'🤲 Um velho desafeto','Na fila da água, você dá de cara com alguém com quem tinha brigado feio antes da guerra.',[
+    ['Estender a mão',{fel:6,trauma:-3,uniao:1},'Nenhum dos dois lembrava direito o motivo da briga.'],
+    ['Fingir que não vi',{fel:-1},'Ele também fingiu.']]),
+  evI('festa',cI(['front','civil','resist'],()=>P.age>=5),'🎆 São João no fim do mundo','Alguém achou bandeirinhas, um saco de milho e uma sanfona sem duas teclas.',[
+    ['Fazer a festa, com as janelas tapadas',{fel:9,moral:6,uniao:2,rel:2},'Dançaram quadrilha de meias, para não fazer barulho.'],
+    ['Fazer a festa na rua mesmo',{fel:12,uniao:4,moral:6},'Por algum motivo, naquela noite nenhuma nave passou.',.75,{fel:3,trauma:4,sau:-3},'As sirenes tocaram na metade da quadrilha, e todo mundo correu rindo e chorando.']])
+];
+function eventoInv(){
+  const I=P.inv,pool=EVENTOS_INV.filter(v=>v.ok()&&(I.ev[v.id]??-99)<year()-4);
+  if(!pool.length)return;
+  const v=pick(pool);I.ev[v.id]=year();ask(v.t,v.x,v.ch);
+}
+
+// ===== tela =====
+const nomePapelInv=()=>{const e=P.inv.eu;return e.papel==='front'?'Linha de frente'+(FUNCOES_INV[e.funcao]?' · '+FUNCOES_INV[e.funcao].n:''):e.papel==='resist'?'Resistência':e.papel==='civil'?'Civil':'Sem participação'};
+function renderInvasao(){
+  const I=P.inv,e=I.eu,s=espInv();let h='';
+  if(!invEmCurso()){
+    if(!I.desfecho)return '<p class="relmuted">Por enquanto, o céu está calmo.</p>';
+    h+=`<div class="pol-hero" style="--pc:#0f766e"><div class="pol-ico">🌎</div><div><b>${I.desfecho==='acordo'?'Paz entre dois mundos':'A Terra venceu'}</b><small>Guerra contra os ${s.n} · ${I.inicio} a ${I.fim}</small></div></div>`;
+  }else{
+    const f=FASES_INV[I.fase]||FASES_INV[1];
+    h+=`<div class="pol-hero" style="--pc:#5b21b6"><div class="pol-ico">${s.ico}</div><div><b>${I.ocupada?'A Terra ocupada':'A Terra contra os '+s.n}</b><small>${I.ocupada?'Domínio dos '+s.n+' · a resistência continua':f[0]+' · ano '+(I.anos+1)+' da guerra'}</small></div></div>`;
+    h+=`<p class="relmuted">${esc(I.ocupada?'Toque de recolher, tributos e patrulhas. Quanto mais forte a resistência, mais perto a libertação.':f[1])} Eles querem ${esc(s.quer)}.</p>`;
+    h+=`<div class="invmapa" role="list" aria-label="Domínio dos invasores por região">${Object.entries(MUNDO_INV).map(([k,[n,i]])=>`<div role="listitem" style="--d:${I.mundo[k]}%"><span>${i} ${n}</span><b>${I.mundo[k]}%</b></div>`).join('')}</div><p class="relmuted">Parte de cada região dominada pelos invasores.</p>`;
+    h+=`<div class="pol-meters">${uiBarra('Força dos invasores',I.forca,'linear-gradient(90deg,#a855f7,#6d28d9)','🛸')}${uiBarra('Tecnologia da Terra',I.tec,'linear-gradient(90deg,#38bdf8,#0369a1)','🔬')}${uiBarra('União da Terra',I.uniao,'linear-gradient(90deg,#22c55e,#15803d)','🤝')}${uiBarra('Ponto fraco dos invasores',temFraqueza()?100:Math.round(I.intel/.6),'linear-gradient(90deg,#facc15,#ca8a04)','🎯')}${uiBarra('Contato com eles',I.contato,'linear-gradient(90deg,#f472b6,#be185d)','🗣️')}${e.papel==='front'?uiBarra('Moral da tropa',e.moral,'linear-gradient(90deg,#f59e0b,#ea580c)','🔥'):uiBarra('Seu abrigo',e.abrigo,'linear-gradient(90deg,#94a3b8,#475569)','🧱')}</div>`;
+    if(temFraqueza())h+=`<p class="relmuted">Ponto fraco: ${esc(s.fraq)}.</p>`;
+  }
+  const fatos=[];
+  if(invEmCurso())fatos.push(['Seu papel',nomePapelInv()],['Situação militar',naFarda()?nomePosto()+' · '+corpAtual().s:e.convocado?'Convocad'+o_a()+' da reserva':ehReservista()?'Reservista'+(e.dispensa?' (com dispensa)':': pode haver convocação'):'Fora da reserva']);
+  if(e.parceiro)fatos.push(['Companhia de trincheira',e.parceiro.n+(e.parceiro.vivo?'':' · morreu em combate')]);
+  fatos.push(['Anos na linha de frente',String(e.anosFront)],['Naves e bases derrubadas',String(e.abates)],['Pessoas que você salvou',String(e.civis)]);
+  if(e.medalhas.length)fatos.push(['Condecorações',e.medalhas.join(', ')]);
+  h+=uiFatos(fatos);
+  if(invEmCurso()&&e.papel&&!estaPreso()){
+    const L=ACOES_INV.filter(a=>a.ok()),g=[...new Set(L.map(a=>a.grp))];
+    for(const x of g){h+=`<h5>${x}</h5>`;for(const a of L.filter(a=>a.grp===x))h+=uiBtn('inv:'+a.k,a.n.replace('@',o_a()),a.d,a.dis?.()||(a.free?'':bloqueioTempo('inv:'+a.k)))}
+  }
+  if(I.hist.length)h+='<h5>📜 Diário da guerra</h5>'+uiFatos(I.hist.slice(-10).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe||'—']));
+  return h;
+}
+function executarInv(k){
+  if(!P.vivo||estaPreso()||emCativeiro()||!invEmCurso())return false;
+  const a=ACOES_INV.find(x=>'inv:'+x.k===k);if(!a||!a.ok()||a.dis?.())return false;
+  if(a.free){const r=a.fx();if(r){const[t,c]=Array.isArray(r)?r:[r,G];log(t,c);mostrarResultado(t,c)}render();save();return true}
+  if(bloqueioTempo(k))return false;
+  act(k,a.fx);return true;
+}
+function abrirInvasao(){carreiraAba='inv';openSheet('c');return true}
+function efeitoInvasao(){
+  if(typeof document==='undefined'||!document.body||!document.createElement||typeof setTimeout!=='function')return;
+  const fx=document.createElement('div');fx.id='invFx';fx.setAttribute('aria-hidden','true');
+  const nave=(x,y,s,d)=>`<g class="nave" style="animation-delay:${d}ms"><g transform="translate(${x} ${y}) scale(${s})"><path class="feixe" d="M-7 4L-20 90H20L7 4Z" style="animation-delay:${d+900}ms"/><ellipse rx="26" ry="7" fill="#3b2a63"/><ellipse cy="-1.500" rx="26" ry="5.500" fill="#6b4fb0"/><path d="M-11-4C-10-14 10-14 11-4Z" fill="#a7f3d0"/><g fill="#d9f99d"><circle cx="-17" cy="1.500" r="1.500"/><circle cx="-6" cy="3.500" r="1.500"/><circle cx="6" cy="3.500" r="1.500"/><circle cx="17" cy="1.500" r="1.500"/></g></g></g>`;
+  fx.innerHTML=`<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="invCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0420"/><stop offset=".6" stop-color="#3b1466"/><stop offset="1" stop-color="#a0405f"/></linearGradient></defs><rect width="200" height="300" fill="url(#invCeu)"/><g fill="#fff" opacity=".7"><circle cx="24" cy="30" r=".8"/><circle cx="70" cy="18" r=".6"/><circle cx="150" cy="24" r=".9"/><circle cx="184" cy="66" r=".6"/><circle cx="110" cy="52" r=".7"/><circle cx="12" cy="92" r=".7"/></g>${nave(44,96,.7,250)}${nave(158,80,.8,450)}${nave(100,140,1.6,0)}<path d="M0 300V262H14V244H30V258H40V228H56V250H66V236H74V216H78V236H90V256H104V240H120V252H130V224H148V246H160V234H176V256H188V242H200V300Z" fill="#0d0618"/><path d="M18 250h3M24 250h3M45 236h3M45 243h3M136 232h3M142 232h3M136 240h3M165 242h3M110 247h3" stroke="#fde68a" stroke-width="2"/></svg><div class="texto"><strong>ELES CHEGARAM</strong><span>${year()} · invasão alienígena</span></div>`;
+  document.body.append(fx);tocar('invasao');vibrar([200,80,200,80,400]);
+  setTimeout(()=>fx.classList?.add('sai'),3000);setTimeout(()=>fx.remove?.(),3700);
+}
+
 // ---------- salvar ----------
 function save(){try{if(P)localStorage.setItem('vida-br',JSON.stringify(P))}catch(e){}}
 function toStart(){P=null;voltaLimpar();aplicarEstadoHud();ultimaVista=null;ultimoLog='';closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');sortearNascimento();preview()}
@@ -19016,6 +19915,7 @@ function migrate(p){
   if(!p.escola){p.escola=novaEscola();if(p.sch){p.escola.nivel=p.age>=15?'medio':'fund';p.escola.serie=p.age>=15?Math.max(1,p.age-14):Math.max(1,p.age-5)}else if(p.age>=4&&p.age<6)p.escola.nivel='pre'}
   if(p.fac&&p.fac.sem===undefined)Object.assign(p.fac,{sem:p.fac.y*2,periodo:p.fac.y*2,cr:Math.max(5,Math.min(9,(p.fac.resultado||60)/10)),notas:[],atrasos:0,estagio:false,ic:false});
   p.doencas??=[];p.historicoDoencas??=[];p.armas??={legal:0,ilegal:0,treino:0};p.carreiras??={};if(p.job&&!p.job.pol&&!p.job.farda)lembrarCarreira(p.job,p);
+  p.inv={...novaInvasao(),...p.inv};p.inv.eu={...novoEuInv(),...p.inv.eu};
   p.social??=novoSocial();for(const [k,v] of Object.entries({equipe:{},produtos:[],metas:[],hist:[],colabs:0,freq:{ano:0,n:0}}))p.social[k]??=v;p.intimo??=novoIntimo(p.seed||1);p.luxo??=[];p.pol??=novaPolitica();if(p.pol.partido&&PARTIDOS_ANTIGOS[p.pol.partido])p.pol.partido=PARTIDOS_ANTIGOS[p.pol.partido];p.crime??=novoCrime();p.farda??=novaFarda();p.fut??=novoFut();p.guerra??=novaGuerra();p.ditadura??=novaDitadura();p.terror??=novoTerror();p.trauma??=0;p.justica??=novaJustica();p.eventosSudeste??={};p.reality??=null;p.sexual??=novaSexualidade();if(p.prisao)p.prisao.nivel??=0;p.trans??=novaIdentidade();if(p.trans.assumida&&!p.trans.sexoBio)p.trans.sexoBio=p.g==='F'?'M':'F';if(p.trans.assumida&&p.g==='F'&&p.trans.sexoBio==='M'){p.intimo.gestacoes=[];if(p.planoFamilia?.tipo==='Nascimento')p.planoFamilia=null;p.intimo.contracepcao=null}
   p.eventosNordeste??={};p.eleicoes??={};p.eventosVida??={};p.cativeiro??=null;p.sequestros??=[];p.sequestrador??=novoSequestrador();p.traumaCativeiro??=0;
   p.baph??=null;p.sociedade??=null;if(p.baph){p.baph.feitos??=[];p.baph.ali??={pol:0,imp:0}}if(p.sociedade)p.sociedade.feitos??=[];
@@ -19117,6 +20017,8 @@ registrarEstadoHud({id:'preso',pri:90,nome:'Preso(a)',ico:'🔒',ok:()=>estaPres
   cores:paleta(['#cfd3d8','#0b0d10'],['#dfe3e8','#1a1e24'],['#f4f5f7','#15181d'],['#b8bec7','#2e343d'],'#4b5563','#2b323c','#e0b72b','#a98a12',['#2b323c','#cbd2dc'],'rgba(60,70,85,.12)')});
 registrarEstadoHud({id:'guerra',pri:80,nome:'Em guerra',ico:'💥',ok:()=>!!P.emGuerra||!!P.guerra?.ativa||!!(P.crime?.guerra&&naCrime()),
   cores:paleta(['#ead6d3','#120706'],['#f0dcd9','#2a100e'],['#fcf3f1','#1d0d0b'],['#d4aaa5','#512623'],'#7f1d1d','#450a0a','#f59e0b','#b45309',['#450a0a','#fecaca'],'rgba(127,29,29,.12)')});
+registrarEstadoHud({id:'invasao',pri:78,nome:'Terra invadida',ico:'👽',ok:()=>invEmCurso(),
+  cores:paleta(['#e2daf2','#0a0514'],['#eadffa','#1c0f33'],['#faf7ff','#130a24'],['#c6b3e6','#3d2468'],'#5b21b6','#2e1065','#a3e635','#4d7c0f',['#2e1065','#ddd6fe'],'rgba(91,33,182,.12)')});
 registrarEstadoHud({id:'internado',pri:70,nome:'Internado(a)',ico:'🏥',ok:()=>!!P.internado||P.s.sau<=12,
   cores:paleta(['#dff1f4','#06141a'],['#e8f6f8','#0f2229'],['#f7fcfd','#0d1c22'],['#b5dbe2','#24454f'],'#0e7490','#155e75','#67e8f9','#0891b2',['#155e75','#a5f3fc'],'rgba(14,116,144,.10)')});
 registrarEstadoHud({id:'foragido',pri:60,nome:'Foragido(a)',ico:'🚨',ok:()=>!!(P.prisao?.foragido&&P.prisao.restantes>0),
