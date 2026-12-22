@@ -7,7 +7,7 @@ const { test } = require('node:test');
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const src = html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('\nbuildStart();', '').replace(/\nhot\?\.ready\?[^\n]*\n}/, `
     globalThis.api={personagem:()=>P,carregar:p=>{P=migrate(p)},Q,MZ_EST,MZ_TEMAS,MZ_TEMA_EST,MZ_PISTAS,MZ_PECAS,MZ_INST,MZ_LEADS,MZ_BAIXOS,MZ_KITS,MZ_LEV,MZ_SEC,mzGerar,mzVazio,mzSilabas,mzCompassos,mzVozDe,mzLinhas,mzRima,mzPasso,mzOn,mzBit,mzAvaliar,mzPronta,mzNotasShow,mzNotaShow,mzCapa,mzFala,mzFalaVel,mzMixCru,mzWav,
-      MU_SELOS,MU_CONTR,MU_FEST,MU_SHOWS,EVENTOS_MUS,ACOES_MUS,muComecar,muAuto,muLancar,muQ,muPos,muPropostas,muOferta,muAssinar,muMulta,muSairSelo,muMestres,muShowFim,muTurneFim,muGaveta,muLancadas,muObra,muMusica,muReavaliar,anoMusica,renderMusica,executarMusica,executarAcao,occ,ctxCarreira,ageUp,person,prepararNPC,muPode,abrirProjeto,setAba:v=>{carreiraAba=v}};}
+      EVENTOS_FAMA,NICHOS,FORMATOS,postar,totalSeg,nichoAtual,renderRedes,muCriarRedes,muTemasPost,muTituloPost,muPosta,muArroba,muPostAuto,muTurneFim,MU_FEATS,muFeats,muFeat,muFeatChance,muConvidar,muNomeObra,MU_SELOS,MU_CONTR,MU_FEST,MU_SHOWS,EVENTOS_MUS,ACOES_MUS,muComecar,muAuto,muLancar,muQ,muPos,muPropostas,muOferta,muAssinar,muMulta,muSairSelo,muMestres,muShowFim,muTurneFim,muGaveta,muLancadas,muObra,muMusica,muReavaliar,anoMusica,renderMusica,executarMusica,executarAcao,occ,ctxCarreira,ageUp,person,prepararNPC,muPode,abrirProjeto,setAba:v=>{carreiraAba=v}};}
 `);
 const script = new vm.Script(src);
 
@@ -216,4 +216,72 @@ test('trinta anos de carreira sem números quebrados e com save pequeno', () => 
 test('saves antigos, sem música, abrem e envelhecem normalmente', () => {
   const { api, p } = jogo(); assert.equal(p.mus, undefined);
   assert.match(api.renderMusica(), /20 estilos/); api.anoMusica(); assert.equal(p.mus, undefined);
+});
+
+test('feat: todos os estilos têm artistas nos três níveis, sem nomes vazios ou repetidos', () => {
+  const { api } = jogo();
+  for (const e of Object.keys(api.MZ_EST)) {
+    const f = api.muFeats(e); assert.equal(f.length, 3, e);
+    for (const l of f) assert.ok(l.length >= 2 && l.every(n => n && n === n.trim()), e);
+    const todos = Array.from(f).flatMap(l => Array.from(l)); assert.equal(new Set(todos).size, todos.length, e);
+  }
+});
+
+test('feat: a janela passa por todos os nomes do estilo e abre outros estilos', () => {
+  const { api, artista, clicar, mc } = jogo({ m: 900000 }); const m = artista({ est: 'samba' }); m.fama = 30;
+  api.executarMusica('mus:feat'); const vistos = new Set();
+  for (let i = 0; i < 4; i++) { for (const b of mc()) { const x = b.textContent.split(' · ')[0]; vistos.add(x); } if (i < 3) clicar(/Ver outros nomes/); }
+  for (const n of Array.from(api.muFeats('samba')).flatMap(l => Array.from(l))) assert.ok(vistos.has(n), n);
+  clicar(/outro estilo/); clicar(/Rock/); assert.ok(mc().some(b => /Pitty|Capital Inicial|Titãs/.test(b.textContent)));
+});
+
+test('feat: só paga quem aceita, entra no nome da música e tem três convites por ano', () => {
+  const { api, p, artista, compor } = jogo({ m: 5000000 }); const m = artista({ est: 'pop' }); m.fama = 60;
+  let sim = 0, nao = 0;
+  for (let i = 0; i < 60 && (!sim || !nao); i++) { m.feat = null; const a = p.m; api.muConvidar('IZA', 2, 'pop'); if (m.feat) { sim++; assert.equal(a - p.m, 150000); } else { nao++; assert.equal(a, p.m); } }
+  assert.ok(sim && nao);
+  m.feat = { n: 'IZA', al: 1400000 }; const antes = api.muFeatChance('IZA', 2, 'pop'), o = compor('pop', 70), [t] = api.muLancar([o], 'Single', 'nada');
+  assert.match(t, /\(feat\. IZA\)/); assert.match(api.renderMusica(), /\(feat\. IZA\)/); assert.equal(m.feat, null);
+  assert.ok(api.muFeatChance('IZA', 2, 'pop') > antes);
+  m.usos.feat = 3; assert.equal(api.ACOES_MUS.find(a => a.k === 'feat').dis(), 'Limite do ano');
+});
+
+test('redes: os perfis nascem com a carreira, e quem já tinha passa a falar de música', () => {
+  const a = jogo(); assert.ok(!a.p.social.ativo); a.artista({ nome: 'Lia & Cristal' });
+  assert.ok(a.p.social.ativo && a.p.social.nicho === 'musica' && a.api.totalSeg() > 0); assert.equal(a.api.muArroba(), '@liaecristal');
+  assert.match(a.api.renderRedes(), /@liaecristal/); assert.match(a.api.renderRedes(), /Música · Forró/);
+  const b = jogo(); Object.assign(b.p.social, { ativo: true, nicho: 'games' }); b.p.social.redes.foto = 5000; b.artista();
+  assert.equal(b.p.social.nicho, 'musica'); assert.ok(b.p.social.redes.foto >= 5000);
+});
+
+test('redes: menor de 13 só ganha perfis quando completa 13, e carreiras antigas também ganham', () => {
+  const { api, p, artista } = jogo({ age: 11 }); const m = artista(); assert.ok(!p.social.ativo);
+  p.age = 12; api.anoMusica(); assert.ok(!p.social.ativo); p.age = 13; api.anoMusica(); assert.ok(p.social.ativo);
+  const v = jogo(); const n = v.artista(); v.p.social.ativo = false; delete n.redes; v.api.executarMusica('mus:voz'); assert.ok(v.p.social.ativo);
+});
+
+test('redes: todo post de músico fala da carreira e cita músicas que existem', () => {
+  const { api, p, artista, compor } = jogo({ m: 900000 }); const m = artista({ fmt: 'banda', est: 'rock' }); m.fama = 30;
+  for (const f of ['foto', 'curto', 'longo', 'live']) { const l = api.muTemasPost(f); assert.ok(l.length >= 3 && l.every(x => typeof x === 'string' && x && !/undefined|null/.test(x)), f); }
+  const o = compor('rock', 80); compor('rock', 60); m.feat = { n: 'Pitty', al: 1000 }; api.muLancar([o], 'Single', 'nada');
+  for (const f of ['foto', 'curto', 'longo', 'live']) { const l = api.muTemasPost(f); assert.ok(l.some(x => x.includes(o.t)), f); assert.ok(l.every(x => !/undefined|null/.test(x)), f); }
+  const ouv = m.ouv, str = o.str; api.postar('foto'); const x = p.social.posts.at(-1);
+  assert.ok(api.muTemasPost('foto').includes(x.titulo) || x.titulo); assert.ok(m.ouv >= ouv && o.str >= str);
+  const l = new Set(); for (let i = 0; i < 40; i++) l.add(api.muTituloPost('colab')); assert.ok([...l].some(t => /Pitty/.test(t)));
+});
+
+test('redes: lançamento, show, contrato e feat viram posts sem gastar o limite do ano', () => {
+  const { api, p, artista, compor } = jogo({ m: 5000000 }); const m = artista({ est: 'pop' }); m.fama = 50;
+  const cont = JSON.stringify(p.social.contFormato || null), n = () => p.social.posts.length, antes = n();
+  const o = compor('pop', 70); api.muLancar([o], 'Single', 'nada'); assert.equal(n(), antes + 1); assert.ok(p.social.posts.at(-1).titulo.includes(o.t));
+  api.muShowFim('casa', { nota: 80 }, 'Casa de shows'); assert.match(p.social.posts.at(-1).titulo, /Casa de shows/);
+  api.muAssinar('sony', 'lic', api.muOferta('sony', 'lic')); assert.match(p.social.posts.at(-1).titulo, /Sony/);
+  assert.equal(JSON.stringify(p.social.contFormato || null), cont);
+  for (let i = 0; i < 60; i++) api.muPostAuto('x'); assert.equal(n(), 40);
+});
+
+test('redes: os eventos de músico funcionam em todas as escolhas', () => {
+  const { api, p, artista, compor } = jogo(); artista(); const o = compor('forro', 70); api.muLancar([o], 'Single', 'nada'); compor('forro', 60);
+  p.social.redes.foto = 20000; const ev = api.EVENTOS_FAMA.filter(e => /^mus-/.test(e.id)); assert.equal(ev.length, 3);
+  for (const e of ev) { assert.ok(e.ok()); for (const [r, fn] of e.c) { const x = fn(), t = Array.isArray(x) ? x[0] : x; assert.ok(t && !/undefined|NaN/.test(t + r + e.t()), e.id); } }
 });

@@ -4,6 +4,16 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.52.1 — feats com artistas reais e redes da carreira
+
+- **Convidar para um feat** agora mostra artistas brasileiros reais dos 20 estilos, de nomes em ascensão a grandes nomes, com cachê, alcance e chance de aceitar.
+- Dá para ver outros nomes, procurar em outro estilo e fazer até três convites por ano. Você só paga se a resposta for sim, e quem já gravou com você aceita com mais facilidade.
+- O convidado aparece no nome da música: "Título (feat. Artista)".
+- **Redes sociais da carreira**: ao começar, o jogo cria sozinho os perfis do artista no Instagram, no TikTok e no YouTube (a partir dos 13 anos). Quem já tinha perfis passa a falar de música neles.
+  - Os posts citam as suas músicas, álbuns, ensaios, shows e parceiros. Lançamentos, shows, turnês, contratos, feats e prêmios viram posts sozinhos.
+  - Postar traz ouvintes para a música mais recente, e há três eventos novos de redes para músicos.
+- Os nomes são reais; convites, respostas, cachês e alcance são ficção do jogo.
+
 ## Versão 0.52 — carreira musical e estúdio
 
 - **Nova aba Carreira › Música**, a partir dos 8 anos: nome artístico, um de 20 estilos (sertanejo, samba, funk, trap, rock, forró, gospel, bregafunk…) e a formação: solo, dupla ou banda, com integrantes que têm técnica e relação próprias.
