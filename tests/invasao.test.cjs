@@ -98,10 +98,10 @@ test('invasão: Radar mostra a distância certa e acaba', () => {
   const r = j.novoRadar(3, 2); const livres = [...Array(36).keys()].filter(i => !r.naves.includes(i)); j.tiroRadar(r, livres[0]); j.tiroRadar(r, livres[1]); assert.equal(r.fim, 'acabou');
 });
 
-test('invasão: escolha na criação, saves antigos, filho e causa da morte', () => {
+test('invasão: sempre sorteada na criação, saves antigos, filho e causa da morte', () => {
   const j = jogo({ age: 40 });
-  j.C.invasao = 'nao'; j.born(); assert.ok(j.personagem().inv.nunca);
-  j.C.invasao = 'sim'; j.born(); assert.ok(j.personagem().inv.prev > 0); j.C.invasao = '';
+  for (const v of ['sim', 'nao', '']) { j.C.invasao = v; j.born(); assert.equal(j.personagem().inv.nunca, false); assert.equal(j.personagem().inv.prev, 0); }
+  assert.ok(!/id="qinv"|id="qnan"/.test(html));
   const k = jogo({ age: 60 }), p = k.personagem(), f = k.npcFamilia('F', 20, 'Filha', 'Bia Souza'); p.fil.push(f);
   k.chegadaInvasao(); limpa(k); p.inv.eu.civis = 50; k.die('ferimentos da invasão alienígena, na batalha final');
   assert.match(p.morte.porque, /guerra da Terra/); limpa(k); k.assumirFilho(f.id);

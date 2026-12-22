@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.50.1 — sempre no sorteio
+
+- **Estatura e invasão alienígena** saíram da criação do personagem. As duas coisas são sempre sorteadas.
+
 ## Versão 0.50 — a cena final
 - **Cada morte tem a sua mini cutscene.** São 120 cenas ilustradas e animadas, uma para cada causa: doenças, velhice, trânsito, drogas, violência, serviço militar e policial, guerra, atentados, invasão alienígena, cativeiro e seita.
   - Cada cena tem três planos próprios, com câmera, som e legenda, e usa o rosto, a roupa e a família do personagem. Depois vêm as lembranças em fotos e a lápide com uma frase tirada da vida dele.
@@ -13,7 +17,7 @@ No ar em: https://vida-brasileira-alpha.vercel.app
 
 ## Versão 0.49 — Invasão alienígena, subaba de prostituição e carreira pornô
 
-- **Invasão alienígena:** a Terra inteira contra uma de três espécies (Kharun, Velari e Colmeia), cada uma com o seu objetivo e o seu ponto fraco. Pode ser sorteada, ou você escolhe na criação se vai acontecer.
+- **Invasão alienígena:** a Terra inteira contra uma de três espécies (Kharun, Velari e Colmeia), cada uma com o seu objetivo e o seu ponto fraco. É sempre sorteada.
   - **Militares, policiais e bombeiros** vão direto para a linha de frente, com seis funções possíveis.
   - **Reservistas** podem ser convocados todo ano: dá para se apresentar, pedir dispensa, pedir serviço sem armas ou fugir.
   - **Civis** reforçam o abrigo, trabalham na fábrica ou no laboratório, entram na resistência ou se alistam. Crianças vivem a guerra do abrigo, sem combate.
@@ -32,7 +36,7 @@ No ar em: https://vida-brasileira-alpha.vercel.app
 
 ## Versão 0.48 — Nascer com nanismo e profissional do sexo
 
-- **Nascer com nanismo:** pode acontecer no sorteio, ou você escolhe em Estatura, na criação. A condição passa para os filhos com 50% de chance.
+- **Nascer com nanismo:** pode acontecer no sorteio. A condição passa para os filhos com 50% de chance.
   - **Preconceito:** apelidos na escola, gente filmando no ônibus, vaga negada, cardápio infantil e outras situações. Dá para denunciar (discriminação é crime pela Lei Brasileira de Inclusão), conversar, buscar apoio, responder ou engolir.
   - **Portas fechadas:** Exército, Marinha, Aeronáutica, PM e Bombeiros (altura mínima do edital), clubes de futebol, artes marciais e MMA.
   - **O outro lado:** associação, amizades e vaga pela Lei de Cotas.
