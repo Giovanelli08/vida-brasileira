@@ -4,6 +4,10 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.46.1 — Nomes reais das redes sociais
+
+- As plataformas agora usam os nomes reais: **Instagram** (fotos e stories), **TikTok** (vídeos curtos) e **YouTube** (vídeos longos e lives). A rede das lutas, que se chamava Ringue, passou a ser o **X**, onde o mundo da luta se reúne. Valem para os textos, os formatos de post, os eventos e os avisos.
+
 ## Versão 0.46 — Ringue, a rede social das lutas
 
 - **Nasce com a fama:** quando a sua fama no mundo da luta passa de um limite (em qualquer arte marcial, no MMA ou no Jiu-Jitsu), fãs e outros lutadores criam o seu perfil no **Ringue**, a rede social dos lutadores. Aparece um aviso e a rede entra em Fama e redes sociais. Quem ainda não tinha redes ganha os perfis com o nicho "Lutas e artes marciais". Quem já tinha mantém o nicho e ganha o Ringue.
@@ -440,8 +444,8 @@ Regras jurídicas e médicas são simplificadas para o jogo e não substituem or
 
 - **Rework do Sudeste:** 45 acontecimentos novos, com conteúdo próprio de São Paulo, Rio de Janeiro, Minas Gerais e Espírito Santo, mais cenas comuns à região. Cada ficha tem três escolhas (positiva, negativa e neutra), com filtros de idade, capital ou interior, estudo e trabalho. Usa a mesma estrutura do catálogo do Nordeste (`EVENTOS_SUDESTE`).
 - **Cultura por estado:** saudação, comida, música, festas e uma atividade típica de cada estado (Paulista aberta, dia de praia, café no fogão a lenha, Convento da Penha). Fica em `CULTURA_SUD` e `culturaDe()`.
-- **Fama e redes sociais (aba Fama):** perfis em três plataformas fictícias (Fotogram, Vibe e Tela), 9 nichos, 5 formatos de post (incluindo live com Pix e polêmica), viralização, flops, reputação, cancelamento, equipamento, compra de seguidores falsos e detox digital. Postar não tem limite diário.
-- **Dinheiro nas redes:** monetização do Vibe (10 mil seguidores) e do Tela (1 mil), publis e contratos anuais com marcas fictícias. Algumas marcas são polêmicas e podem gerar escândalo. Os contratos exigem 3 posts por ano e reputação mínima.
+- **Fama e redes sociais (aba Fama):** perfis em três plataformas (Instagram, TikTok e YouTube), 9 nichos, 5 formatos de post (incluindo live com Pix e polêmica), viralização, flops, reputação, cancelamento, equipamento, compra de seguidores falsos e detox digital. Postar não tem limite diário.
+- **Dinheiro nas redes:** monetização do TikTok (10 mil seguidores) e do YouTube (1 mil), publis e contratos anuais com marcas fictícias. Algumas marcas são polêmicas e podem gerar escândalo. Os contratos exigem 3 posts por ano e reputação mínima.
 - **Realities:** BBB (confinamento), MasterChef (culinária), The Voice (música) e Largados e Pelados (sobrevivência). Há inscrição, seleção, provas, berlinda e final, com 12 cenas novas por programa na 0.14. O programa ocupa o resto do ano e continua depois de recarregar a página. Não há limite de participações por vida: depois de participar, a pessoa pode voltar ao mesmo programa a cada 4 anos (e continua podendo se inscrever em outros programas normalmente). Saves antigos que guardaram os nomes fictícios anteriores (Casa Brasil, Panela de Pressão, Canta, Brasil! e Ilhados) continuam valendo para o intervalo.
 - **Mais eventos de carreira (0.14):** 21 eventos novos de trabalho corporativo, 20 por cargo do crime (os 8 degraus, de olheiro ao topo da facção), 20 por cargo político (vereador, deputados, prefeito, governador, senador, presidente, secretário, ministro e assessor) e 20 por patamar das carreiras de farda (soldado, cabo, sargento, subtenente, cadete, tenente, capitão, oficial superior e oficial-general, em todas as corporações).
 - 12 acontecimentos da fama: haters, fãs, collabs, golpe da conta hackeada, fake news, paparazzi, cansaço, post antigo, sotaque e família.
