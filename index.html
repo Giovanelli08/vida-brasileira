@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.43</title>
+<title>Vida Brasileira — 0.44</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -288,6 +288,8 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 .mini-msg{margin:0;min-height:38px;font-size:14px}.mini-msg.ok{color:#15803d;font-weight:800}.mini-msg.no{color:#c2410c;font-weight:700}
 .mini-bt{border:0;border-radius:12px;background:#15803d;color:#fff;padding:13px;font:800 16px Rubik,system-ui;cursor:pointer}.mini-bt:disabled{opacity:.6}
 .subtabs{display:flex;gap:8px;margin:0 0 14px}.subtabs:has(button:nth-child(5)){display:grid;grid-template-columns:repeat(12,1fr)}.subtabs:has(button:nth-child(5)) button{grid-column:span 3;min-width:0;white-space:nowrap;font-size:13px;padding:11px 2px}.subtabs:has(button:nth-child(5)) button:nth-child(n+5){grid-column:span 4}.subtabs button{flex:1;padding:11px 8px;border-radius:14px;border:0;font:800 14px Rubik,system-ui;background:light-dark(#eef2f7,#1f2b27);color:var(--ink);cursor:pointer}.subtabs button[aria-pressed=true]{background:linear-gradient(135deg,#3b82f6,#0ea5e9);color:#fff;box-shadow:0 6px 16px rgba(14,165,233,.3)}
+/* 0.44: navegação do MMA e das artes marciais */
+.subtabs.mmanav:has(button:nth-child(5)){grid-template-columns:repeat(3,1fr)}.subtabs.mmanav:has(button:nth-child(5)) button,.subtabs.mmanav:has(button:nth-child(5)) button:nth-child(n+5){grid-column:span 1;font-size:12.5px;padding:10px 2px;overflow:hidden;text-overflow:ellipsis}
 /* ===== interface 0.12: coluna única, abas embaixo e listas em linhas ===== */
 :root{--azul:#1f63c2;--azul2:#2a73e0;--azulEsc:#17498f;--verde2:#1d9a63;--faixa:light-dark(#707680,#2f3b36);--linha:light-dark(#d8dfe5,#2c3b33);--tela:light-dark(#d9e0dc,#070d0a);--topo:light-dark(#e8eef6,#16221d);--azulTxt:light-dark(#1f63c2,#7fb2ff)}
 body{background:var(--tela)}
@@ -641,7 +643,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.43</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.44</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -669,7 +671,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.43</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.44</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -1844,6 +1846,7 @@ function iconeOpcao(l,cat){
 // Etiqueta, emoji e cor da janela de evento, deduzidos do título e do texto.
 const CAT_EV=[
   [/cativeiro|sequestr|escravo|escraviz|trabalho for[cç]ado|resgate|ref[eé]m|fiscais do trabalho/i,'Cativeiro','⛓️','crime'],
+  [/^(R\d+ de \d+|Próxima luta|Disputa de cinturão|Defesa de cinturão|Categoria de peso|(Vitória|Derrota|Empate) · |(Final|Semifinal|Quartas de final|Oitavas de final|Primeira fase)( contra|:))|octógono|\bUFC\b|\bMMA\b|cinturão/i,'Luta','🥊','conflito'],
   [/crime|furto|assalto|pris[aã]o|pol[ií]cia|tr[aá]fic|fac[cç][aã]o|ladr/i,'Crime','😈','crime'],
   [/briga|discuss|confront|conflito|ofens|bullying|agress|luta\b|provoc/i,'Conflito','👊','conflito'],
   [/m[eé]dic|sa[uú]de|doen[cç]|hospital|\bsus\b|febre|gripe|acidente|remédio|dor\b/i,'Saúde','🩺','saude'],
@@ -7132,7 +7135,7 @@ function anoJJ(){
   if(!j.bolsa&&P.age<18&&(j.medalhas.ouro>=2||j.tec>=45)&&chance(.4)){
     const alvo=pick(JJ_ACADEMIAS.filter(x=>x.tipo==='rede'&&x.id!==j.acad));
     j.bolsa=alvo.id;
-    log('A '+alvo.n+' ofereceu uma bolsa de atleta para você treinar lá. Dá para trocar de equipe pela aba de Jiu-Jitsu.','');
+    log('A '+alvo.n+' ofereceu uma bolsa de atleta para você treinar lá. Dá para trocar de equipe pela aba de MMA, em Jiu-Jitsu.','');
   }
   j.fama=cl(j.fama-.8);
 }
@@ -7221,6 +7224,1557 @@ function executarJJ(k){
     case'aulas':return jjAulas();
     case'parar':return jjParaAulas();
     case'abrir':return jjAbrir();
+  }
+  return false;
+}
+
+// ====================== MMA E ARTES MARCIAIS ======================
+// Carreira de MMA do amador ao UFC. Cada arte marcial (menos o jiu-jitsu, que tem módulo próprio) tem graduações,
+// golpes com nome, academias, sistema de luta e campeonatos próprios. As artes alimentam as três bases do MMA:
+// trocação, quedas e chão. Violência sempre sem descrição gráfica.
+const MMA_MAX_TREINO=6,MMA_MAX_APRENDER=5,MMA_MAX_SPAR=3,MMA_MAX_SEMINARIO=1,MMA_MAX_COMP=3,MMA_CARGA=17;
+// graduações: [nome, cores, anos mínimos na anterior, técnica mínima, ouros mínimos]
+function mkRanks(lista,tecIni,tecFim,anosFn){
+  const n=lista.length;
+  return lista.map((x,i)=>({n:x[0],c:x[1]||['#e5e7eb'],anos:anosFn?anosFn(i):1,tec:i===0?0:Math.round(tecIni+(tecFim-tecIni)*(i-1)/Math.max(1,n-2)),med:x[2]||0}));
+}
+const MC_B=['#f8fafc'],MC_AM=['#facc15'],MC_LA=['#fb923c'],MC_VE=['#22c55e'],MC_AZ=['#1d4ed8'],MC_RX=['#7e22ce'],MC_MA=['#7c4a21'],MC_PR=['#111827'],MC_VM=['#dc2626'],MC_CZ=['#9ca3af'];
+const MMA_REG=[
+  {id:'estadual',n:'Estadual',t:1},{id:'nacional',n:'Brasileiro',t:2},{id:'continental',n:'Pan-Americano',t:3},{id:'mundial',n:'Mundial',t:4}
+];
+// categorias de golpe -> domínio no MMA
+// soco, chute, clinch (joelhos, cotovelos e pegadas), queda, ctrl (controle e passagem), rasp (raspagem e levantada), sub (finalização), def (defesa e esquiva)
+const ARTES=[
+{id:'muaythai',n:'Muay Thai',ico:'🇹🇭',cor:'#dc2626',minAge:8,dom:{str:1,wr:.18,gr:0},
+ d:'A arte das oito armas: socos, chutes, joelhos e cotoveladas, nascida na Tailândia. Base de trocação de quase todo lutador de MMA.',
+ sis:{nome:'Luta de cinco rounds com pontos e nocaute',passos:6,unid:'cartões',fins:['nocaute','nocaute técnico']},
+ ranks:mkRanks([['Nak Muay iniciante (prajioud branco)',MC_B],['Khan 1 · prajioud amarelo',MC_AM],['Khan 2 · prajioud laranja',MC_LA],['Khan 3 · prajioud verde',MC_VE],['Khan 4 · prajioud azul',MC_AZ],['Khan 5 · prajioud marrom',MC_MA],['Khan 6 · prajioud vermelho',MC_VM],['Khan 7 · prajioud preto',MC_PR],['Kru (instrutor)',MC_PR,1],['Kru sênior (Khan 12)',MC_PR,2],['Ajarn (mestre)',MC_VM,4]],12,86,i=>i<4?1:2),
+ cats:{socos:['Socos','soco'],chutes:['Chutes','chute'],joelhos:['Joelhadas','clinch'],cotovelos:['Cotoveladas','clinch'],clinch:['Clinch (plum)','clinch'],defesa:['Defesas','def']},
+ golpes:[
+  ['mt_jab','Jab (soco de esquerda)','socos',1],['mt_direto','Direto de direita (cross)','socos',1],['mt_gancho','Gancho curto de esquerda','socos',2],['mt_giro','Soco giratório (spinning back fist)','socos',3],['mt_superman','Soco do superman (flying cross)','socos',3],
+  ['mt_teep','Teep (chute frontal empurrando)','chutes',1],['mt_baixo','Chute circular baixo (low kick)','chutes',1],['mt_medio','Chute circular no corpo (body kick)','chutes',2],['mt_alto','Chute alto (head kick)','chutes',3],['mt_obliquo','Chute oblíquo no joelho (oblique kick)','chutes',2],['mt_switch','Chute com troca de base (switch kick)','chutes',2],['mt_giratorio','Chute giratório (spinning heel kick)','chutes',3],['mt_cut','Cut kick (chute cortado na coxa)','chutes',2],
+  ['mt_khaotrong','Khao Trong (joelhada reta)','joelhos',1],['mt_khaoloi','Khao Loi (joelhada voadora)','joelhos',3],['mt_khaokhong','Khao Khong (joelhada curva)','joelhos',2],['mt_khaonoi','Khao Noi (joelhada curta no clinch)','joelhos',2],
+  ['mt_soktat','Sok Tat (cotovelada horizontal)','cotovelos',1],['mt_sokngat','Sok Ngat (cotovelada ascendente)','cotovelos',2],['mt_sokti','Sok Ti (cotovelada diagonal descendente)','cotovelos',3],['mt_sokklab','Sok Klab (cotovelada giratória)','cotovelos',3],
+  ['mt_plum','Plum (pegada de pescoço)','clinch',1],['mt_plumjoelho','Plum com sequência de joelhadas','clinch',2],['mt_raspaplum','Raspagem do clinch (queda tailandesa)','clinch',2],['mt_quebra','Quebra de clinch com cotovelo','clinch',3],
+  ['mt_check','Bloqueio de canela (shin check)','defesa',1],['mt_pegateep','Defesa de teep com pegada da perna','defesa',2],['mt_esquiva','Esquiva de cabeça e contra-ataque','defesa',2],['mt_pegachute','Pegar o chute e raspar','defesa',3]
+ ],
+ acoes:[
+  {id:'jab',n:'Medir distância e pontuar: {g}',cat:'socos',p:.55,pts:1,cp:1},
+  {id:'chute',n:'Chutar baixo e no corpo: {g}',cat:'chutes',p:.5,pts:2,cp:1,fin:['nocaute técnico',.035]},
+  {id:'joelho',n:'Entrar no clinch e usar o joelho: {g}',cat:'joelhos',p:.42,pts:3,cp:2,fin:['nocaute',.06]},
+  {id:'cotovelo',n:'Atacar de cotovelo na curta distância: {g}',cat:'cotovelos',p:.38,pts:3,cp:2,fin:['nocaute técnico',.07]},
+  {id:'plum',n:'Dominar o plum e jogar o adversário: {g}',cat:'clinch',p:.46,pts:2,cp:1},
+  {id:'defesa',n:'Fechar o jogo com a defesa: {g}',cat:'defesa',p:.62,pts:0,cp:0,def:1}
+ ],
+ acad:[
+  {id:'mt_projeto',n:'Projeto Social Nak Muay',sede:'ginásio do bairro',mens:0,q:.85,rig:.2,prest:0,min:8,cls:1,d:'Aulas gratuitas num ginásio comunitário, com saco de pancada remendado.'},
+  {id:'mt_bairro',n:'CT Tailandês do Bairro',sede:'sua cidade',mens:130,q:.92,rig:.35,prest:1,min:8,d:'Academia pequena de muay thai com um kru que lutou nos anos 2000.'},
+  {id:'mt_chute',n:'Chute Boxe Academy',sede:'Curitiba, com unidades pelo país',mens:420,q:1.2,rig:.8,prest:7,min:12,real:1,d:'Lendária academia curitibana de muay thai e MMA, berço de campeões do Pride e do UFC.'},
+  {id:'mt_fairtex',n:'Fairtex Training Center',sede:'Pattaya, Tailândia',mens:900,q:1.3,rig:.85,prest:9,min:16,real:1,elite:1,d:'Um dos campos de treino mais famosos da Tailândia, com lutadores profissionais de elite.'},
+  {id:'mt_tiger',n:'Tiger Muay Thai',sede:'Phuket, Tailândia',mens:800,q:1.25,rig:.8,prest:8,min:16,real:1,elite:1,d:'Camp internacional de muay thai e MMA na ilha de Phuket.'},
+  {id:'mt_evolve',n:'Evolve MMA',sede:'Singapura',mens:1100,q:1.32,rig:.85,prest:9,min:18,real:1,elite:1,d:'Academia de artes marciais de alto nível de Singapura, ligada ao circuito ONE.'}
+ ],
+ eventos:[
+  {id:'mt_est',n:'Campeonato Estadual de Muay Thai',t:1,mes:'março',taxa:150,viagem:0,lutas:3,idade:[10,99],premio:[0,0,0],pts:1,d:'Torneio da federação estadual, com chaveamento por peso e nível.'},
+  {id:'mt_copa',n:'Copa Brasil de Muay Thai',t:2,mes:'junho',taxa:260,viagem:900,lutas:3,idade:[12,99],premio:[0,0,0],pts:2,d:'Os melhores nak muay do país se enfrentam em chaveamento nacional.'},
+  {id:'mt_br',n:'Campeonato Brasileiro de Muay Thai (CBMT)',t:2,mes:'setembro',taxa:300,viagem:1100,lutas:4,idade:[14,99],premio:[0,0,0],pts:3,d:'O campeonato nacional da confederação, valendo vaga na seleção brasileira.',ri:2},
+  {id:'mt_pan',n:'Pan-Americano de Muay Thai (IFMA)',t:3,mes:'outubro',taxa:500,viagem:6000,lutas:4,idade:[16,99],premio:[0,0,0],pts:5,d:'Disputa continental com seleções de todas as Américas.',ri:4},
+  {id:'mt_mundial',n:'Mundial de Muay Thai (IFMA)',t:4,mes:'agosto',taxa:900,viagem:16000,lutas:5,idade:[16,99],premio:[0,0,0],pts:9,d:'O mundial amador, reunindo mais de cem países.',ri:5},
+  {id:'mt_lumpinee',n:'Lumpinee Stadium (Bangkok)',t:4,mes:'janeiro',taxa:0,viagem:14000,lutas:3,idade:[18,99],premio:[3000,1200,0],pts:8,pro:1,d:'Luta profissional num dos estádios mais tradicionais da Tailândia. Cinco rounds, pontos e muita música de pi e tambor.',ri:6,fama:25},
+  {id:'mt_rajadamnern',n:'Rajadamnern Stadium (Bangkok)',t:5,mes:'novembro',taxa:0,viagem:14000,lutas:3,idade:[18,99],premio:[12000,4000,0],pts:12,pro:1,d:'O templo do muay thai: o cinturão do estádio é um dos mais respeitados do esporte.',ri:7,fama:40}
+ ]},
+{id:'boxe',n:'Boxe',ico:'🥊',cor:'#b91c1c',minAge:8,dom:{str:.9,wr:0,gr:0},
+ d:'A nobre arte: jab, direto, gancho, esquiva e muita disciplina. Dá ao lutador de MMA as mãos e o movimento de cabeça.',
+ sis:{nome:'Luta de rounds em cartões de pontos, com knockdown e nocaute',passos:6,unid:'cartões',fins:['nocaute','nocaute técnico']},
+ ranks:mkRanks([['Iniciante',MC_B],['Aprendiz',MC_CZ],['Amador novato (classe C)',MC_AM],['Amador (classe B)',MC_LA],['Amador experiente (classe A)',MC_VE],['Amador de elite',MC_AZ],['Atleta de seleção estadual',MC_RX],['Profissional estreante',MC_MA],['Profissional regional',MC_VM,1],['Profissional ranqueado',MC_PR,2],['Campeão nacional',MC_PR,3],['Campeão mundial',MC_VM,5]],12,88,i=>i<5?1:2),
+ cats:{diretos:['Diretos','soco'],ganchos:['Ganchos e uppercuts','soco'],corpo:['Golpes ao corpo','soco'],defesa:['Defesas e esquivas','def'],combos:['Combinações','soco']},
+ golpes:[
+  ['bx_jab','Jab (direto de esquerda)','diretos',1],['bx_direto','Direto de direita (cross)','diretos',1],['bx_jabduplo','Jab duplo','diretos',1],['bx_jabcorpo','Jab ao corpo','diretos',2],['bx_jabpotente','Jab de potência (stiff jab)','diretos',2],
+  ['bx_gancho','Gancho de esquerda (hook)','ganchos',1],['bx_gancho2','Gancho de direita','ganchos',2],['bx_overhand','Cruzado de direita (overhand)','ganchos',2],['bx_upper','Uppercut de direita','ganchos',2],['bx_upper2','Uppercut de esquerda','ganchos',3],['bx_checkhook','Gancho de contra-ataque (check hook)','ganchos',3],['bx_diagonal','Cruzado de esquerda em diagonal','ganchos',2],
+  ['bx_figado','Gancho no fígado','corpo',2],['bx_plexo','Gancho no plexo solar','corpo',2],['bx_diretocorpo','Direto de direita ao corpo','corpo',1],['bx_uppercorpo','Uppercut no estômago','corpo',3],
+  ['bx_slip','Esquiva de cintura (slip)','defesa',1],['bx_bob','Pêndulo (bob and weave)','defesa',2],['bx_roll','Rolamento de ombro (shoulder roll)','defesa',3],['bx_guarda','Bloqueio com a guarda alta (peek-a-boo)','defesa',2],['bx_pull','Passo atrás com contra-ataque (pull counter)','defesa',2],['bx_pivo','Giro de pé de apoio (pivô)','defesa',2],
+  ['bx_12','Um-dois (jab e direto)','combos',1],['bx_123','Um-dois-três (jab, direto e gancho)','combos',2],['bx_corpocabeca','Gancho ao corpo e gancho na cabeça','combos',2],['bx_seis','Combinação de seis golpes','combos',3],['bx_contra','Contra-ataque de direto sobre o jab','combos',3]
+ ],
+ acoes:[
+  {id:'jab',n:'Controlar a distância: {g}',cat:'diretos',p:.58,pts:1,cp:1},
+  {id:'gancho',n:'Trocar na meia distância: {g}',cat:'ganchos',p:.45,pts:2,cp:2,fin:['nocaute',.07]},
+  {id:'corpo',n:'Trabalhar o corpo: {g}',cat:'corpo',p:.47,pts:2,cp:1,fin:['nocaute técnico',.05]},
+  {id:'combo',n:'Soltar a combinação: {g}',cat:'combos',p:.4,pts:3,cp:2,fin:['nocaute',.08]},
+  {id:'defesa',n:'Fechar a guarda e esquivar: {g}',cat:'defesa',p:.62,pts:0,cp:0,def:1}
+ ],
+ acad:[
+  {id:'bx_projeto',n:'Projeto Social Luvas do Futuro',sede:'quadra coberta do bairro',mens:0,q:.85,rig:.25,prest:0,min:8,cls:1,d:'Aulas gratuitas de boxe com ringue improvisado e luvas doadas.'},
+  {id:'bx_bairro',n:'Academia de Boxe Soco Certo',sede:'sua cidade',mens:100,q:.92,rig:.4,prest:1,min:8,d:'Academia tradicional do bairro, com um treinador que foi campeão estadual.'},
+  {id:'bx_clube',n:'Associação Pugilística Estadual',sede:'capital do seu estado',mens:200,q:1.05,rig:.6,prest:3,min:10,d:'Sede da federação, com ringue oficial e olheiros da seleção estadual.'},
+  {id:'bx_ct',n:'Centro de Treinamento da Seleção Brasileira de Boxe',sede:'CT de alto rendimento',mens:0,q:1.25,rig:.9,prest:8,min:16,elite:1,exige:{ri:6,tec:60},d:'Concentração da seleção. Só entra quem já é atleta de seleção estadual.'},
+  {id:'bx_pro',n:'Gym Profissional de Boxe',sede:'capital do seu estado',mens:450,q:1.15,rig:.75,prest:5,min:18,d:'Academia que prepara boxeadores para o cartel profissional, com sparring de alto nível.'}
+ ],
+ eventos:[
+  {id:'bx_est',n:'Campeonato Estadual de Boxe Amador',t:1,mes:'abril',taxa:90,viagem:0,lutas:3,idade:[10,99],premio:[0,0,0],pts:1,d:'Torneio da federação estadual de boxe, em ringue com juízes oficiais.'},
+  {id:'bx_ouro',n:'Torneio Luvas de Ouro',t:2,mes:'agosto',taxa:120,viagem:500,lutas:3,idade:[12,99],premio:[0,0,0],pts:2,d:'Torneio clássico, que revelou grandes campeões.'},
+  {id:'bx_br',n:'Campeonato Brasileiro de Boxe Amador',t:2,mes:'outubro',taxa:200,viagem:1300,lutas:4,idade:[14,99],premio:[0,0,0],pts:3,d:'O nacional da confederação, com vaga na seleção brasileira.',ri:3},
+  {id:'bx_pan',n:'Jogos Pan-Americanos de Boxe',t:3,mes:'julho',taxa:0,viagem:5000,lutas:4,idade:[17,40],premio:[0,0,0],pts:6,ano:[4,3],d:'Disputa a cada quatro anos com a seleção nacional.',ri:6},
+  {id:'bx_mundial',n:'Campeonato Mundial de Boxe Amador',t:4,mes:'novembro',taxa:0,viagem:12000,lutas:5,idade:[17,40],premio:[0,0,0],pts:9,d:'Os melhores amadores do mundo no mesmo ringue.',ri:6},
+  {id:'bx_oly',n:'Jogos Olímpicos (Boxe)',t:5,mes:'agosto',taxa:0,viagem:15000,lutas:5,idade:[18,40],premio:[0,0,0],pts:14,ano:[4,0],d:'O sonho de todo boxeador amador. Acontece a cada quatro anos.',ri:6,fama:20},
+  {id:'bx_pro1',n:'Cartel profissional de boxe (4 a 8 rounds)',t:2,mes:'março',taxa:0,viagem:400,lutas:1,idade:[18,99],premio:[1500,600,0],pts:2,pro:1,d:'Luta de cartel profissional. Bolsa maior, mais risco e mais rounds.',ri:7},
+  {id:'bx_brpro',n:'Cinturão Brasileiro de Boxe Profissional',t:3,mes:'junho',taxa:0,viagem:800,lutas:1,idade:[18,99],premio:[18000,6000,0],pts:5,pro:1,d:'Disputa de cinturão nacional pela federação.',ri:8,fama:12},
+  {id:'bx_wbc',n:'Cinturão Mundial profissional (WBC, WBA, IBF ou WBO)',t:5,mes:'dezembro',taxa:0,viagem:18000,lutas:1,idade:[18,99],premio:[600000,150000,0],pts:16,pro:1,d:'A disputa de um dos quatro grandes cinturões mundiais do boxe, em 12 rounds.',ri:9,fama:45}
+ ]},
+{id:'kickboxing',n:'Kickboxing',ico:'🦵',cor:'#ea580c',minAge:10,dom:{str:.95,wr:0,gr:0},
+ d:'Socos e chutes em ringue ou tatame, sem joelhos no clinch prolongado. Ritmo alto e muita velocidade, estilo K-1.',
+ sis:{nome:'Luta de rounds com pontos, knockdowns e nocaute',passos:6,unid:'cartões',fins:['nocaute','nocaute técnico']},
+ ranks:mkRanks([['Aprendiz (faixa branca)',MC_B],['Faixa amarela',MC_AM],['Faixa laranja',MC_LA],['Faixa verde',MC_VE],['Faixa azul',MC_AZ],['Faixa roxa',MC_RX],['Faixa marrom',MC_MA],['Faixa preta, 1º grau',MC_PR],['Faixa preta, 2º grau',MC_PR,1],['Faixa preta, 3º grau',MC_PR,3],['Mestre',MC_VM,5]],10,86,i=>i<4?1:2),
+ cats:{socos:['Socos','soco'],chutes:['Chutes','chute'],combos:['Combinações K-1','soco'],joelhos:['Joelhadas','clinch'],defesa:['Defesas','def']},
+ golpes:[
+  ['kb_jab','Jab no K-1','socos',1],['kb_direto','Direto de direita','socos',1],['kb_gancho','Gancho de esquerda','socos',2],['kb_overhand','Cruzado de direita (overhand)','socos',2],['kb_giro','Soco giratório (back fist)','socos',3],
+  ['kb_lowkick','Low kick (chute baixo)','chutes',1],['kb_middle','Middle kick (chute no corpo)','chutes',2],['kb_high','High kick (chute alto)','chutes',3],['kb_front','Chute frontal (front kick)','chutes',1],['kb_lateral','Chute lateral (side kick)','chutes',2],['kb_axe','Chute machado (axe kick)','chutes',3],['kb_roundhouse','Chute circular de perna de trás','chutes',2],['kb_spin','Chute giratório (spinning back kick)','chutes',3],
+  ['kb_12low','Jab, direto e low kick','combos',1],['kb_hookhigh','Gancho e high kick','combos',3],['kb_bodyhead','Chute no corpo e direto na cabeça','combos',2],['kb_k1','Combinação estilo K-1 de cinco golpes','combos',3],
+  ['kb_joelho','Joelhada reta no meio da luta','joelhos',1],['kb_flying','Joelhada voadora (flying knee)','joelhos',3],['kb_joelhocorpo','Joelhada ao corpo na saída da pegada','joelhos',2],['kb_switchknee','Joelhada com troca de base (switch knee)','joelhos',2],
+  ['kb_block','Bloqueio de chute com a canela','defesa',1],['kb_slip','Esquiva e contra-ataque','defesa',2],['kb_catch','Pegar o chute e contra-atacar','defesa',3]
+ ],
+ acoes:[
+  {id:'jab',n:'Ganhar a distância com socos: {g}',cat:'socos',p:.55,pts:1,cp:1},
+  {id:'chute',n:'Chutar a perna e o corpo: {g}',cat:'chutes',p:.5,pts:2,cp:1,fin:['nocaute técnico',.04]},
+  {id:'combo',n:'Soltar a combinação: {g}',cat:'combos',p:.42,pts:3,cp:2,fin:['nocaute',.07]},
+  {id:'joelho',n:'Buscar a joelhada: {g}',cat:'joelhos',p:.4,pts:2,cp:2,fin:['nocaute',.06]},
+  {id:'defesa',n:'Esperar o erro e defender: {g}',cat:'defesa',p:.6,pts:0,cp:0,def:1}
+ ],
+ acad:[
+  {id:'kb_projeto',n:'Projeto Social Pernas de Aço',sede:'quadra do bairro',mens:0,q:.85,rig:.2,prest:0,min:10,cls:1,d:'Aulas gratuitas de kickboxing, com sacos de areia feitos pela própria turma.'},
+  {id:'kb_bairro',n:'Academia Kick Total',sede:'sua cidade',mens:110,q:.92,rig:.35,prest:1,min:10,d:'Academia do bairro de kickboxing e funcional.'},
+  {id:'kb_team',n:'Team Nogueira',sede:'Rio de Janeiro, com unidades pelo país',mens:380,q:1.15,rig:.7,prest:6,min:12,real:1,d:'Equipe dos irmãos Nogueira, forte no MMA, no boxe e na trocação.'},
+  {id:'kb_kings',n:'Kings MMA',sede:'Huntington Beach, Califórnia',mens:1000,q:1.3,rig:.85,prest:9,min:16,real:1,elite:1,d:'Academia de Rafael Cordeiro, referência mundial em kickboxing para MMA.'},
+  {id:'kb_glory',n:'Equipe Glory de Alto Rendimento',sede:'Países Baixos',mens:850,q:1.28,rig:.8,prest:8,min:18,elite:1,d:'Camp europeu de kickboxing que forma atletas para o circuito Glory.'}
+ ],
+ eventos:[
+  {id:'kb_est',n:'Campeonato Estadual de Kickboxing',t:1,mes:'maio',taxa:120,viagem:0,lutas:3,idade:[10,99],premio:[0,0,0],pts:1,d:'Torneio estadual no formato light contact e full contact.'},
+  {id:'kb_br',n:'Campeonato Brasileiro de Kickboxing (CBKB)',t:2,mes:'julho',taxa:250,viagem:1000,lutas:4,idade:[12,99],premio:[0,0,0],pts:3,d:'Nacional da confederação, com vaga na seleção.',ri:2},
+  {id:'kb_pan',n:'Pan-Americano de Kickboxing (WAKO)',t:3,mes:'setembro',taxa:400,viagem:5500,lutas:4,idade:[16,99],premio:[0,0,0],pts:5,d:'Disputa continental pela federação mundial.',ri:4},
+  {id:'kb_mundial',n:'Mundial de Kickboxing (WAKO)',t:4,mes:'outubro',taxa:700,viagem:15000,lutas:5,idade:[16,99],premio:[0,0,0],pts:9,d:'O mundial amador de kickboxing.',ri:5},
+  {id:'kb_k1',n:'K-1 World GP',t:4,mes:'março',taxa:0,viagem:15000,lutas:3,idade:[18,99],premio:[5000,1500,0],pts:8,pro:1,d:'O torneio mais famoso do kickboxing, no Japão. Três lutas em uma noite.',ri:7,fama:25},
+  {id:'kb_glory',n:'Cinturão Glory Kickboxing',t:5,mes:'novembro',taxa:0,viagem:15000,lutas:1,idade:[18,99],premio:[120000,30000,0],pts:13,pro:1,d:'O principal circuito profissional de kickboxing do mundo.',ri:8,fama:40}
+ ]},
+{id:'wrestling',n:'Wrestling (Luta Olímpica)',ico:'🤼',cor:'#0f766e',minAge:8,dom:{str:0,wr:1,gr:.25},
+ d:'Quedas, defesas de queda e controle no chão. É a base mais valiosa do MMA: quem domina o wrestling escolhe onde a luta acontece.',
+ sis:{nome:'Luta por pontos de queda e controle, com queda técnica e pin',passos:6,unid:'pontos',fins:['queda técnica','pin (ombros no chão)']},
+ ranks:mkRanks([['Iniciante',MC_B],['Cadete',MC_CZ],['Júnior novato',MC_AM],['Júnior',MC_LA],['Adulto nível C',MC_VE],['Adulto nível B',MC_AZ],['Adulto nível A',MC_RX],['Seleção estadual',MC_MA],['Seleção brasileira',MC_PR,1],['Atleta de elite',MC_VM,2],['Medalhista internacional',MC_PR,3]],12,86,i=>i<5?1:2),
+ cats:{quedas:['Quedas e ataques de perna','queda'],projecoes:['Projeções','queda'],defesa:['Defesa de queda','def'],controle:['Controle no chão','ctrl'],clinch:['Clinch e pegadas','clinch']},
+ golpes:[
+  ['wr_single','Single leg (ataque a uma perna)','quedas',1],['wr_double','Double leg (ataque às duas pernas)','quedas',1],['wr_ankle','Ankle pick (puxada de tornozelo)','quedas',2],['wr_highc','High crotch (entrada alta)','quedas',2],['wr_duck','Duck under (passar por baixo do braço)','quedas',2],['wr_armdrag','Arm drag para as costas','quedas',3],['wr_snap','Snap down (puxada de pescoço)','quedas',2],['wr_slide','Slide by (passar por baixo da pegada)','quedas',2],
+  ['wr_fireman','Fireman carry (carregada de bombeiro)','projecoes',2],['wr_suplex','Suplex (projeção de peito)','projecoes',3],['wr_hip','Quadril de wrestling (hip toss)','projecoes',1],['wr_greco','Projeção greco-romana (arm throw)','projecoes',3],['wr_lift','Levantada abraçando o tronco (bear hug)','projecoes',3],
+  ['wr_sprawl','Sprawl (jogar o quadril para trás)','defesa',1],['wr_whizzer','Whizzer (pegada de defesa por cima do braço)','defesa',2],['wr_underhook','Underhook (braço por baixo)','defesa',2],['wr_cross','Defesa em cruzado (cross face)','defesa',2],['wr_stand','Levantar da base (stand up)','defesa',2],
+  ['wr_gut','Gut wrench (cinturão)','controle',3],['wr_cradle','Cradle (cavalinho)','controle',2],['wr_half','Half nelson','controle',2],['wr_ride','Controle por cima (riding)','controle',1],['wr_legride','Controle com as duas pernas (leg ride)','controle',3],
+  ['wr_bodylock','Body lock (trava de tronco)','clinch',1],['wr_bodytrip','Rasteira de body lock','clinch',2],['wr_collar','Disputa de pescoço (collar tie)','clinch',1],['wr_overunder','Over-under (disputa de braços)','clinch',2]
+ ],
+ acoes:[
+  {id:'ataque',n:'Atacar as pernas: {g}',cat:'quedas',p:.48,pts:2,cp:2},
+  {id:'projecao',n:'Projetar o adversário: {g}',cat:'projecoes',p:.36,pts:4,cp:2,fin:['queda técnica',.03]},
+  {id:'controle',n:'Controlar por cima: {g}',cat:'controle',p:.5,pts:1,cp:1,fin:['pin (ombros no chão)',.05]},
+  {id:'clinch',n:'Disputar a pegada: {g}',cat:'clinch',p:.55,pts:1,cp:1},
+  {id:'defesa',n:'Defender o ataque: {g}',cat:'defesa',p:.62,pts:0,cp:0,def:1}
+ ],
+ acad:[
+  {id:'wr_projeto',n:'Projeto Social Tatame Olímpico',sede:'quadra do bairro',mens:0,q:.85,rig:.2,prest:0,min:8,cls:1,d:'Aulas gratuitas de luta olímpica num colchão de EVA remendado.'},
+  {id:'wr_bairro',n:'Núcleo de Luta Olímpica do Bairro',sede:'sua cidade',mens:90,q:.92,rig:.4,prest:1,min:8,d:'Núcleo de formação com treinadores formados na federação.'},
+  {id:'wr_clube',n:'Clube de Luta Olímpica Estadual',sede:'capital do seu estado',mens:160,q:1.05,rig:.6,prest:3,min:10,d:'Clube com tatame oficial e treinadores da seleção estadual.'},
+  {id:'wr_ct',n:'Centro de Treinamento da Seleção Brasileira de Luta',sede:'CT de alto rendimento',mens:0,q:1.22,rig:.9,prest:8,min:16,elite:1,exige:{ri:7,tec:58},d:'Concentração da seleção brasileira de luta olímpica.'},
+  {id:'wr_ata',n:'American Top Team',sede:'Coconut Creek, Flórida',mens:1100,q:1.32,rig:.85,prest:9,min:16,real:1,elite:1,d:'Uma das maiores academias de MMA do mundo, com wrestling de nível internacional.'}
+ ],
+ eventos:[
+  {id:'wr_est',n:'Campeonato Estadual de Luta Olímpica',t:1,mes:'março',taxa:70,viagem:0,lutas:3,idade:[8,99],premio:[0,0,0],pts:1,d:'Torneio da federação estadual, em tatame oficial, com chaveamento por peso.'},
+  {id:'wr_br',n:'Campeonato Brasileiro de Luta Olímpica (CBLA)',t:2,mes:'maio',taxa:150,viagem:900,lutas:4,idade:[12,99],premio:[0,0,0],pts:3,d:'Nacional da confederação, valendo vaga na seleção.',ri:3},
+  {id:'wr_pan',n:'Campeonato Pan-Americano de Luta',t:3,mes:'abril',taxa:300,viagem:5000,lutas:4,idade:[16,99],premio:[0,0,0],pts:5,d:'Disputa continental com seleções de todas as Américas.',ri:5},
+  {id:'wr_mundial',n:'Campeonato Mundial de Luta (UWW)',t:4,mes:'setembro',taxa:500,viagem:14000,lutas:5,idade:[16,99],premio:[0,0,0],pts:9,d:'O mundial da federação internacional, com os melhores lutadores do planeta.',ri:7},
+  {id:'wr_oly',n:'Jogos Olímpicos (Luta Olímpica)',t:5,mes:'agosto',taxa:0,viagem:15000,lutas:5,idade:[18,42],premio:[0,0,0],pts:14,ano:[4,0],d:'A maior vitrine da luta olímpica. Acontece a cada quatro anos.',ri:8,fama:15}
+ ]},
+{id:'judo',n:'Judô',ico:'🥋',cor:'#1d4ed8',minAge:4,dom:{str:0,wr:.78,gr:.4},
+ d:'A via suave: projeções, imobilizações, estrangulamentos e chaves. Nome oficial das técnicas em japonês, como no Kodokan.',
+ sis:{nome:'Luta por ippon, waza-ari e punições (shidos)',passos:6,unid:'pontos',fins:['ippon']},
+ ranks:mkRanks([['Faixa branca',MC_B],['Faixa cinza',MC_CZ],['Faixa azul-clara',['#38bdf8']],['Faixa amarela',MC_AM],['Faixa laranja',MC_LA],['Faixa verde',MC_VE],['Faixa roxa',MC_RX],['Faixa marrom',MC_MA],['Faixa preta, 1º dan (shodan)',MC_PR],['Faixa preta, 2º dan (nidan)',MC_PR],['Faixa preta, 3º dan (sandan)',MC_PR,1],['Faixa preta, 4º dan (yondan)',MC_PR,2],['Faixa preta, 5º dan (godan)',MC_PR,3],['Faixa vermelha e branca, 6º dan (rokudan)',['#dc2626','#f8fafc'],4],['Faixa vermelha, 9º dan (kudan)',MC_VM,6]],10,88,i=>i<8?1:3),
+ cats:{tewaza:['Te-waza (projeções de mão)','queda'],koshi:['Koshi-waza (projeções de quadril)','queda'],ashi:['Ashi-waza (projeções de perna)','queda'],sutemi:['Sutemi-waza (sacrifício)','queda'],osae:['Osaekomi-waza (imobilizações)','ctrl'],shime:['Shime-waza (estrangulamentos)','sub'],kansetsu:['Kansetsu-waza (chaves)','sub'],defesa:['Defesas e pegadas','def']},
+ golpes:[
+  ['jd_seoi','Seoi-nage (projeção por cima do ombro)','tewaza',1],['jd_ipponseoi','Ippon-seoi-nage','tewaza',2],['jd_taiotoshi','Tai-otoshi (queda de corpo)','tewaza',2],['jd_kata','Kata-guruma (roda de ombro)','tewaza',3],
+  ['jd_ogoshi','O-goshi (quadril grande)','koshi',1],['jd_haraigoshi','Harai-goshi (varrida de quadril)','koshi',2],['jd_uchimata','Uchi-mata (varrida interna de coxa)','koshi',3],['jd_tsurikomi','Tsurikomi-goshi (quadril puxando)','koshi',2],['jd_uki','Uki-goshi (quadril flutuante)','koshi',1],
+  ['jd_osotogari','O-soto-gari (grande ceifada externa)','ashi',1],['jd_ouchigari','O-uchi-gari (grande ceifada interna)','ashi',1],['jd_deashi','De-ashi-barai (varrida do pé avançado)','ashi',2],['jd_kouchi','Ko-uchi-gari (pequena ceifada interna)','ashi',2],['jd_sasae','Sasae-tsurikomi-ashi (bloqueio de pé)','ashi',3],
+  ['jd_tomoe','Tomoe-nage (queda circular de sacrifício)','sutemi',1],['jd_sumi','Sumi-gaeshi (sacrifício de canto)','sutemi',3],['jd_ura','Ura-nage (sacrifício por trás)','sutemi',3],
+  ['jd_kesa','Kesa-gatame (imobilização em lenço)','osae',1],['jd_yoko','Yoko-shiho-gatame (imobilização lateral)','osae',1],['jd_kami','Kami-shiho-gatame (imobilização de cima)','osae',2],['jd_tate','Tate-shiho-gatame (imobilização com a montada)','osae',2],
+  ['jd_okuri','Okuri-eri-jime (estrangulamento de lapela)','shime',2],['jd_hadaka','Hadaka-jime (estrangulamento nu)','shime',1],['jd_sankaku','Sankaku-jime (estrangulamento em triângulo)','shime',3],
+  ['jd_juji','Juji-gatame (chave de braço)','kansetsu',2],['jd_ude','Ude-garami (chave de braço dobrada)','kansetsu',3],['jd_udehishigi','Ude-hishigi-hiza-gatame (chave com o joelho)','kansetsu',3],
+  ['jd_kumi','Kumi-kata (disputa da pegada)','defesa',1],['jd_ukemi','Ukemi (queda correta)','defesa',1],['jd_counter','Contra-ataque de projeção (kaeshi-waza)','defesa',3]
+ ],
+ acoes:[
+  {id:'pegada',n:'Disputar a pegada: {g}',cat:'defesa',p:.58,pts:0,cp:0,shido:1},
+  {id:'tewaza',n:'Atacar com as mãos: {g}',cat:'tewaza',p:.38,pts:3,cp:2,fin:['ippon',.1]},
+  {id:'koshi',n:'Entrar de quadril: {g}',cat:'koshi',p:.36,pts:3,cp:2,fin:['ippon',.11]},
+  {id:'ashi',n:'Atacar as pernas: {g}',cat:'ashi',p:.44,pts:2,cp:1,fin:['ippon',.06]},
+  {id:'sutemi',n:'Arriscar o sacrifício: {g}',cat:'sutemi',p:.3,pts:4,cp:3,fin:['ippon',.14]},
+  {id:'osae',n:'Fechar a imobilização no chão: {g}',cat:'osae',p:.52,pts:2,cp:1,fin:['ippon',.1]},
+  {id:'shime',n:'Estrangular no chão: {g}',cat:'shime',p:.34,pts:0,cp:1,fin:['ippon',.2]}
+ ],
+ acad:[
+  {id:'jd_projeto',n:'Projeto Social Judô Cidadão',sede:'centro comunitário',mens:0,q:.88,rig:.25,prest:0,min:4,cls:1,d:'Aulas gratuitas de judô com tatame de EVA e kimono doado.'},
+  {id:'jd_bairro',n:'Dojô Sensei do Bairro',sede:'sua cidade',mens:100,q:.95,rig:.4,prest:1,min:4,d:'Dojô tradicional, com um sensei faixa-preta de décadas de tatame.'},
+  {id:'jd_reacao',n:'Instituto Reação',sede:'Rio de Janeiro, com núcleos pelo país',mens:0,q:1.12,rig:.65,prest:5,min:6,real:1,cls:1,d:'Projeto social de judô criado pelo medalhista olímpico Flávio Canto, com formação de atletas.'},
+  {id:'jd_pinheiros',n:'Esporte Clube Pinheiros',sede:'São Paulo',mens:380,q:1.15,rig:.7,prest:6,min:6,real:1,d:'Um dos clubes de judô mais tradicionais do país, com grandes campeões na história.'},
+  {id:'jd_sogipa',n:'Sogipa',sede:'Porto Alegre',mens:350,q:1.12,rig:.7,prest:6,min:6,real:1,d:'Sociedade de Ginástica de Porto Alegre, clube formador de atletas de judô.'},
+  {id:'jd_ct',n:'Centro de Treinamento da Seleção Brasileira de Judô',sede:'CT de alto rendimento',mens:0,q:1.3,rig:.9,prest:9,min:16,elite:1,exige:{ri:8,tec:62},d:'Concentração da seleção brasileira. Exige faixa preta e ranking nacional.'}
+ ],
+ eventos:[
+  {id:'jd_est',n:'Campeonato Estadual de Judô',t:1,mes:'março',taxa:90,viagem:0,lutas:3,idade:[4,99],premio:[0,0,0],pts:1,d:'Torneio da federação estadual, com chaveamento por peso e faixa.'},
+  {id:'jd_br',n:'Campeonato Brasileiro de Judô (CBJ)',t:2,mes:'junho',taxa:200,viagem:1000,lutas:4,idade:[12,99],premio:[0,0,0],pts:3,d:'Nacional da confederação, valendo ranking e vaga na seleção.',ri:4},
+  {id:'jd_pan',n:'Campeonato Pan-Americano de Judô',t:3,mes:'abril',taxa:300,viagem:5500,lutas:4,idade:[15,99],premio:[0,0,0],pts:5,d:'Disputa continental pela federação pan-americana.',ri:7},
+  {id:'jd_slam',n:'Grand Slam IJF',t:4,mes:'outubro',taxa:0,viagem:14000,lutas:5,idade:[17,99],premio:[8000,3000,1500],pts:8,d:'Circuito mundial da federação internacional, com premiação em dinheiro.',ri:8},
+  {id:'jd_mundial',n:'Campeonato Mundial de Judô',t:4,mes:'agosto',taxa:0,viagem:15000,lutas:5,idade:[17,99],premio:[0,0,0],pts:10,d:'O mundial da IJF, o segundo mais importante da modalidade.',ri:8},
+  {id:'jd_oly',n:'Jogos Olímpicos (Judô)',t:5,mes:'agosto',taxa:0,viagem:15000,lutas:5,idade:[18,40],premio:[0,0,0],pts:14,ano:[4,0],d:'O judô é um dos esportes que mais rendem medalhas ao Brasil. Acontece a cada quatro anos.',ri:8,fama:15}
+ ]},
+{id:'karate',n:'Karatê',ico:'🥋',cor:'#7c3aed',minAge:4,dom:{str:.6,wr:.05,gr:0},
+ d:'A arte das mãos vazias, de Okinawa. Estilos como Shotokan, Kyokushin e Goju-ryu. Precisão, distância e explosão.',
+ sis:{nome:'Kumite por pontos (yuko, waza-ari, ippon)',passos:6,unid:'pontos',fins:['ippon']},
+ ranks:mkRanks([['Faixa branca (9º kyu)',MC_B],['Faixa amarela (8º kyu)',MC_AM],['Faixa laranja (7º kyu)',MC_LA],['Faixa vermelha (6º kyu)',MC_VM],['Faixa verde (5º kyu)',MC_VE],['Faixa azul (4º kyu)',MC_AZ],['Faixa roxa (3º kyu)',MC_RX],['Faixa marrom (2º kyu)',MC_MA],['Faixa marrom (1º kyu)',MC_MA],['Faixa preta, 1º dan (shodan)',MC_PR],['Faixa preta, 2º dan (nidan)',MC_PR],['Faixa preta, 3º dan (sandan)',MC_PR,1],['Faixa preta, 4º dan (yondan)',MC_PR,2],['Faixa preta, 5º dan (godan)',MC_PR,3],['Faixa preta, 6º dan (rokudan)',MC_PR,5]],10,86,i=>i<9?1:3),
+ cats:{tsuki:['Tsuki (socos)','soco'],geri:['Geri (chutes)','chute'],uke:['Uke (defesas)','def'],kata:['Kata (formas)','def'],kumite:['Kumite (combinações)','soco']},
+ golpes:[
+  ['kr_oi','Oi-tsuki (soco avançando)','tsuki',1],['kr_gyaku','Gyaku-tsuki (soco de trás)','tsuki',1],['kr_kizami','Kizami-tsuki (soco de esquerda curto)','tsuki',1],['kr_ura','Ura-tsuki (soco curto)','tsuki',2],['kr_mawashi_tsuki','Mawashi-tsuki (soco circular)','tsuki',3],
+  ['kr_mae','Mae-geri (chute frontal)','geri',1],['kr_mawashi','Mawashi-geri (chute circular)','geri',2],['kr_yoko','Yoko-geri (chute lateral)','geri',2],['kr_ushiro','Ushiro-geri (chute para trás)','geri',3],['kr_uramawashi','Ura-mawashi-geri (chute circular invertido)','geri',3],['kr_kakato','Kakato-geri (chute de calcanhar)','geri',3],['kr_kizamimawashi','Kizami-mawashi-geri (chute circular com a perna da frente)','geri',2],
+  ['kr_gedan','Gedan-barai (defesa baixa)','uke',1],['kr_age','Age-uke (defesa alta)','uke',1],['kr_soto','Soto-uke (defesa de fora para dentro)','uke',2],['kr_uchi','Uchi-uke (defesa de dentro para fora)','uke',2],['kr_sabaki','Tai-sabaki (esquiva de corpo)','uke',2],
+  ['kr_heian','Heian Shodan (primeira forma)','kata',1],['kr_heiangodan','Heian Godan (quinta forma)','kata',2],['kr_bassai','Bassai-dai (forma de invasão da fortaleza)','kata',3],['kr_kanku','Kanku-dai (forma de olhar o céu)','kata',3],
+  ['kr_1','Kizami e gyaku (combinação de dois)','kumite',1],['kr_2','Contra-ataque em mae-geri','kumite',2],['kr_3','Finta com mawashi-geri e finalização em soco','kumite',3],['kr_kyokushin','Combinação de contato total (Kyokushin)','kumite',3]
+ ],
+ acoes:[
+  {id:'tsuki',n:'Atacar de soco: {g}',cat:'tsuki',p:.5,pts:1,cp:1},
+  {id:'geri',n:'Atacar de chute: {g}',cat:'geri',p:.42,pts:2,cp:2,fin:['ippon',.06]},
+  {id:'kumite',n:'Combinar o ataque: {g}',cat:'kumite',p:.4,pts:3,cp:2,fin:['ippon',.1]},
+  {id:'uke',n:'Esperar e contra-atacar: {g}',cat:'uke',p:.55,pts:1,cp:0,def:1},
+  {id:'kata',n:'Impor o ritmo da kata: {g}',cat:'kata',p:.45,pts:1,cp:1}
+ ],
+ acad:[
+  {id:'kr_projeto',n:'Projeto Social Karatê Kids',sede:'centro comunitário',mens:0,q:.85,rig:.25,prest:0,min:4,cls:1,d:'Aulas gratuitas de karatê no centro do bairro.'},
+  {id:'kr_bairro',n:'Dojô Shotokan do Bairro',sede:'sua cidade',mens:95,q:.92,rig:.4,prest:1,min:4,d:'Dojô de karatê Shotokan tradicional, com sensei de décadas.'},
+  {id:'kr_jka',n:'JKA Brasil (Japan Karate Association)',sede:'unidades pelo país',mens:180,q:1.1,rig:.7,prest:5,min:6,real:1,d:'Filial brasileira da associação que preserva o karatê Shotokan.'},
+  {id:'kr_kyokushin',n:'Kyokushin Brasil',sede:'unidades pelo país',mens:200,q:1.12,rig:.85,prest:5,min:8,real:1,d:'Estilo de contato total fundado por Masutatsu Oyama, famoso pelo condicionamento brutal.'},
+  {id:'kr_ct',n:'Centro de Treinamento da Seleção Brasileira de Karatê',sede:'CT de alto rendimento',mens:0,q:1.25,rig:.85,prest:8,min:16,elite:1,exige:{ri:9,tec:60},d:'Concentração da seleção brasileira de karatê.'}
+ ],
+ eventos:[
+  {id:'kr_est',n:'Campeonato Estadual de Karatê (Kumite)',t:1,mes:'abril',taxa:80,viagem:0,lutas:3,idade:[4,99],premio:[0,0,0],pts:1,d:'Torneio da federação estadual, com lutas por pontos.'},
+  {id:'kr_br',n:'Campeonato Brasileiro de Karatê (CBK)',t:2,mes:'julho',taxa:180,viagem:900,lutas:4,idade:[12,99],premio:[0,0,0],pts:3,d:'Nacional da confederação brasileira de karatê.',ri:4},
+  {id:'kr_pan',n:'Campeonato Pan-Americano de Karatê',t:3,mes:'maio',taxa:280,viagem:5000,lutas:4,idade:[15,99],premio:[0,0,0],pts:5,d:'Disputa continental pela federação pan-americana.',ri:8},
+  {id:'kr_k1',n:'Karate1 Premier League (WKF)',t:4,mes:'setembro',taxa:0,viagem:13000,lutas:5,idade:[16,99],premio:[2500,900,500],pts:7,d:'Circuito mundial da federação internacional, com premiação em dinheiro.',ri:9},
+  {id:'kr_mundial',n:'Campeonato Mundial de Karatê (WKF)',t:4,mes:'novembro',taxa:0,viagem:14000,lutas:5,idade:[16,99],premio:[0,0,0],pts:9,d:'O mundial da federação mundial de karatê.',ri:9}
+ ]},
+{id:'taekwondo',n:'Taekwondo',ico:'🦶',cor:'#0891b2',minAge:4,dom:{str:.55,wr:0,gr:0},
+ d:'A arte dos chutes de Taekwondo: velocidade, flexibilidade e chutes giratórios espetaculares. Dá ao lutador um arsenal de chutes imprevisíveis.',
+ sis:{nome:'Combate por pontos com colete eletrônico (chutes ao corpo e à cabeça)',passos:6,unid:'pontos',fins:['nocaute']},
+ ranks:mkRanks([['Faixa branca (10º gup)',MC_B],['Faixa amarela (8º gup)',MC_AM],['Faixa verde (6º gup)',MC_VE],['Faixa azul (4º gup)',MC_AZ],['Faixa vermelha (2º gup)',MC_VM],['Faixa vermelha com ponta preta (1º gup)',['#dc2626','#111827']],['Faixa preta, 1º dan',MC_PR],['Faixa preta, 2º dan',MC_PR],['Faixa preta, 3º dan',MC_PR,1],['Faixa preta, 4º dan',MC_PR,2],['Grão-mestre, 6º dan',MC_PR,4]],10,84,i=>i<6?1:2),
+ cats:{chutes:['Chutes básicos','chute'],giratorios:['Chutes giratórios','chute'],socos:['Jirugi (socos)','soco'],defesa:['Makgi (defesas)','def'],poomsae:['Poomsae (formas)','def']},
+ golpes:[
+  ['tk_ap','Ap Chagi (chute frontal)','chutes',1],['tk_dollyo','Dollyo Chagi (chute circular)','chutes',1],['tk_yeop','Yeop Chagi (chute lateral)','chutes',2],['tk_naeryeo','Naeryeo Chagi (chute machado)','chutes',2],['tk_bandae','Bandae Dollyo Chagi (circular reverso)','chutes',3],['tk_twimyo','Twimyo Dollyo Chagi (circular saltado)','chutes',3],
+  ['tk_dwit','Dwit Chagi (chute para trás)','giratorios',3],['tk_dwihuryeo','Dwi Huryeo Chagi (gancho giratório)','giratorios',3],['tk_momdollyo','Momdollyo Chagi (giratório de 360 graus)','giratorios',3],['tk_bituro','Bituro Chagi (chute em torção)','giratorios',1],
+  ['tk_momtong','Momtong Jirugi (soco ao tronco)','socos',1],['tk_olgul','Eolgul Jirugi (soco ao rosto)','socos',2],
+  ['tk_arae','Arae Makgi (defesa baixa)','defesa',1],['tk_momtong_makgi','Momtong Makgi (defesa de tronco)','defesa',1],['tk_olgul_makgi','Eolgul Makgi (defesa alta)','defesa',2],['tk_esquiva','Esquiva em recuo e contra-ataque','defesa',2],
+  ['tk_taegeuk1','Taegeuk Il Jang (primeira forma)','poomsae',1],['tk_taegeuk4','Taegeuk Sa Jang (quarta forma)','poomsae',2],['tk_koryo','Koryo (forma de faixa preta)','poomsae',3],['tk_keumgang','Keumgang (forma de faixa preta)','poomsae',3]
+ ],
+ acoes:[
+  {id:'frontal',n:'Atacar com chute básico: {g}',cat:'chutes',p:.5,pts:2,cp:1},
+  {id:'giratorio',n:'Arriscar o chute giratório: {g}',cat:'giratorios',p:.34,pts:4,cp:2,fin:['nocaute',.05]},
+  {id:'soco',n:'Entrar com o soco curto: {g}',cat:'socos',p:.5,pts:1,cp:1},
+  {id:'defesa',n:'Defender e contra-atacar: {g}',cat:'defesa',p:.58,pts:1,cp:0,def:1}
+ ],
+ acad:[
+  {id:'tk_projeto',n:'Projeto Social Taekwondo para Todos',sede:'ginásio do bairro',mens:0,q:.85,rig:.2,prest:0,min:4,cls:1,d:'Aulas gratuitas de taekwondo com colete e capacete doados.'},
+  {id:'tk_bairro',n:'Academia de Taekwondo Tigre Branco',sede:'sua cidade',mens:90,q:.92,rig:.4,prest:1,min:4,d:'Academia do bairro, com preparação para exames de faixa e competições.'},
+  {id:'tk_clube',n:'Clube de Taekwondo Estadual',sede:'capital do seu estado',mens:170,q:1.08,rig:.65,prest:4,min:6,d:'Clube de competição, com tatame oficial e sparring toda semana.'},
+  {id:'tk_ct',n:'Centro de Treinamento da Seleção Brasileira de Taekwondo',sede:'CT de alto rendimento',mens:0,q:1.25,rig:.9,prest:8,min:16,elite:1,exige:{ri:7,tec:58},d:'Concentração da seleção brasileira de taekwondo.'}
+ ],
+ eventos:[
+  {id:'tk_est',n:'Campeonato Estadual de Taekwondo',t:1,mes:'maio',taxa:90,viagem:0,lutas:3,idade:[4,99],premio:[0,0,0],pts:1,d:'Torneio da federação estadual, com colete eletrônico.'},
+  {id:'tk_br',n:'Campeonato Brasileiro de Taekwondo (CBTKD)',t:2,mes:'agosto',taxa:180,viagem:900,lutas:4,idade:[12,99],premio:[0,0,0],pts:3,d:'Nacional da confederação, com vaga na seleção.',ri:3},
+  {id:'tk_pan',n:'Campeonato Pan-Americano de Taekwondo',t:3,mes:'junho',taxa:300,viagem:5000,lutas:4,idade:[15,99],premio:[0,0,0],pts:5,d:'Disputa continental com os melhores do continente.',ri:6},
+  {id:'tk_gp',n:'Grand Prix de Taekwondo (World Taekwondo)',t:4,mes:'outubro',taxa:0,viagem:13000,lutas:5,idade:[17,99],premio:[4000,1500,800],pts:8,d:'Circuito mundial dos oito melhores de cada peso, com premiação em dinheiro.',ri:7},
+  {id:'tk_mundial',n:'Campeonato Mundial de Taekwondo',t:4,mes:'maio',taxa:0,viagem:14000,lutas:5,idade:[17,99],premio:[0,0,0],pts:9,d:'O mundial da World Taekwondo.',ri:7},
+  {id:'tk_oly',n:'Jogos Olímpicos (Taekwondo)',t:5,mes:'agosto',taxa:0,viagem:15000,lutas:5,idade:[18,38],premio:[0,0,0],pts:14,ano:[4,0],d:'O taekwondo é esporte olímpico. Acontece a cada quatro anos.',ri:7,fama:15}
+ ]},
+{id:'capoeira',n:'Capoeira',ico:'🪘',cor:'#ca8a04',minAge:4,dom:{str:.4,wr:.15,gr:0},
+ d:'Luta, dança e jogo brasileiros, com berimbau, atabaque e pandeiro. A ginga imprevisível confunde adversários, e as rasteiras surpreendem.',
+ sis:{nome:'Jogo na roda com pontuação de golpes limpos, rasteiras e floreios',passos:6,unid:'pontos',fins:[]},
+ ranks:mkRanks([['Aluno (corda crua)',['#f5f5dc']],['Crua e amarela',['#f5f5dc','#facc15']],['Corda amarela',MC_AM],['Amarela e laranja',['#facc15','#fb923c']],['Corda laranja',MC_LA],['Laranja e azul',['#fb923c','#1d4ed8']],['Corda azul',MC_AZ],['Azul e verde',['#1d4ed8','#22c55e']],['Corda verde',MC_VE],['Verde e roxa',['#22c55e','#7e22ce']],['Corda roxa',MC_RX],['Roxa e marrom',['#7e22ce','#7c4a21']],['Corda marrom (professor)',MC_MA],['Corda vermelha (contramestre)',MC_VM,1],['Vermelha e branca (mestre)',['#dc2626','#f8fafc'],3],['Corda branca (grão-mestre)',MC_B,6]],10,84,i=>i<10?1:3),
+ cats:{golpes:['Golpes de ataque','chute'],esquivas:['Esquivas','def'],rasteiras:['Rasteiras e quedas','queda'],acrobacias:['Acrobacias','soco'],jogo:['Jogo e ginga','def']},
+ golpes:[
+  ['cp_meia','Meia-lua de frente','golpes',1],['cp_compasso','Meia-lua de compasso','golpes',2],['cp_armada','Armada (chute giratório)','golpes',2],['cp_queixada','Queixada (chute de fora para dentro)','golpes',2],['cp_martelo','Martelo (chute descendente)','golpes',2],['cp_bencao','Bênção (chute frontal)','golpes',1],['cp_ponteira','Ponteira','golpes',2],['cp_chapa','Chapa de costas','golpes',2],
+  ['cp_negativa','Negativa (esquiva rente ao chão)','esquivas',1],['cp_cocorinha','Cocorinha','esquivas',1],['cp_role','Rolê','esquivas',2],['cp_resistencia','Resistência (esquiva lateral)','esquivas',2],['cp_queda_rins','Queda de rins','esquivas',2],
+  ['cp_rasteira','Rasteira','rasteiras',1],['cp_tesoura','Tesoura (queda com as pernas)','rasteiras',2],['cp_banda','Banda (queda de perna)','rasteiras',2],['cp_vingativa','Vingativa (rasteira sentada)','rasteiras',3],['cp_arrastao','Arrastão (queda por entrada baixa)','rasteiras',3],
+  ['cp_au','Aú (estrela)','acrobacias',1],['cp_au_sem_mao','Aú sem mão','acrobacias',3],['cp_macaco','Macaco (pulo de costas)','acrobacias',2],['cp_bananeira','Bananeira (apoio de mãos)','acrobacias',2],['cp_mortal','Mortal','acrobacias',3],['cp_parafuso','Parafuso','acrobacias',3],
+  ['cp_ginga','Ginga (movimento-base)','jogo',1],['cp_angola','Jogo de Angola (baixo e malicioso)','jogo',2],['cp_sao_bento','Jogo de São Bento Grande (rápido e alto)','jogo',2],['cp_cavalaria','Toque de Cavalaria (aviso de alerta)','jogo',3]
+ ],
+ acoes:[
+  {id:'golpe',n:'Atacar na roda: {g}',cat:'golpes',p:.48,pts:2,cp:1},
+  {id:'rasteira',n:'Aplicar a queda: {g}',cat:'rasteiras',p:.4,pts:3,cp:2},
+  {id:'acrobacia',n:'Surpreender com acrobacia: {g}',cat:'acrobacias',p:.38,pts:3,cp:2},
+  {id:'esquiva',n:'Esquivar e responder: {g}',cat:'esquivas',p:.58,pts:1,cp:0,def:1},
+  {id:'jogo',n:'Conduzir o jogo: {g}',cat:'jogo',p:.55,pts:1,cp:1}
+ ],
+ acad:[
+  {id:'cp_projeto',n:'Projeto Social Capoeira na Roda',sede:'praça do bairro',mens:0,q:.88,rig:.15,prest:0,min:4,cls:1,d:'Roda gratuita na praça, com instrumentos feitos à mão.'},
+  {id:'cp_bairro',n:'Grupo de Capoeira Raízes do Bairro',sede:'sua cidade',mens:80,q:.93,rig:.3,prest:1,min:4,d:'Grupo do bairro com mestre de décadas de roda.'},
+  {id:'cp_senzala',n:'Grupo Senzala',sede:'núcleos pelo país',mens:130,q:1.05,rig:.5,prest:5,min:4,real:1,d:'Um dos grupos mais tradicionais da capoeira regional, de onde saiu o cordão de ouro de mestres.'},
+  {id:'cp_abada',n:'Abadá-Capoeira',sede:'núcleos pelo mundo',mens:150,q:1.08,rig:.5,prest:6,min:4,real:1,d:'Grupo internacional que popularizou a capoeira com as camisetas brancas e as cordas coloridas.'},
+  {id:'cp_cordao',n:'Cordão de Ouro',sede:'núcleos pelo mundo',mens:150,q:1.1,rig:.5,prest:6,min:4,real:1,d:'Grupo do Mestre Suassuna, referência mundial de capoeira.'},
+  {id:'cp_angola',n:'Centro Esportivo de Capoeira Angola',sede:'Salvador',mens:100,q:1.1,rig:.45,prest:5,min:4,d:'Escola de capoeira angola, de ritmo lento, jogo baixo e muita malícia.'}
+ ],
+ eventos:[
+  {id:'cp_roda',n:'Roda de Batizado e Troca de Cordas',t:1,mes:'novembro',taxa:60,viagem:0,lutas:3,idade:[4,99],premio:[0,0,0],pts:1,d:'Festa da capoeira: a roda de batizado e a troca de cordas do grupo.'},
+  {id:'cp_est',n:'Campeonato Estadual de Capoeira',t:1,mes:'agosto',taxa:90,viagem:0,lutas:3,idade:[6,99],premio:[0,0,0],pts:1,d:'Torneio da federação estadual de capoeira.'},
+  {id:'cp_br',n:'Campeonato Brasileiro de Capoeira',t:2,mes:'outubro',taxa:160,viagem:900,lutas:4,idade:[10,99],premio:[0,0,0],pts:3,d:'Os melhores capoeiristas do país numa grande roda competitiva.',ri:5},
+  {id:'cp_festival',n:'Festival Internacional de Capoeira (Salvador)',t:3,mes:'setembro',taxa:250,viagem:2500,lutas:4,idade:[12,99],premio:[0,0,0],pts:5,d:'A terra da capoeira recebe mestres de todo o mundo.',ri:8},
+  {id:'cp_mundial',n:'Mundial de Capoeira',t:4,mes:'julho',taxa:500,viagem:12000,lutas:5,idade:[16,99],premio:[0,0,0],pts:8,d:'Competição mundial de capoeira, com mais de trinta países.',ri:10}
+ ]},
+{id:'lutalivre',n:'Luta Livre Esportiva',ico:'🤼‍♂️',cor:'#be185d',minAge:10,dom:{str:0,wr:.55,gr:.7},
+ d:'A luta livre esportiva brasileira, sem kimono, nascida no Rio de Janeiro. Quedas, pegadas pesadas e finalizações de pernas.',
+ sis:{nome:'Luta de chão e quedas sem kimono, com pontos e finalização',passos:6,unid:'pontos',fins:['finalização']},
+ ranks:mkRanks([['Faixa branca',MC_B],['Faixa azul',MC_AZ],['Faixa roxa',MC_RX],['Faixa marrom',MC_MA],['Faixa preta',MC_PR],['Faixa preta, 1º grau',MC_PR,1],['Faixa preta, 2º grau',MC_PR,3],['Mestre',MC_VM,5]],14,82,i=>i<5?2:3),
+ cats:{quedas:['Quedas','queda'],controle:['Controle e passagem','ctrl'],finalizacoes:['Finalizações','sub'],pernas:['Chaves de perna','sub'],raspagens:['Raspagens e fugas','rasp']},
+ golpes:[
+  ['ll_takedown','Queda de duas pernas','quedas',1],['ll_ouchi','Queda de ceifada interna','quedas',1],['ll_arm','Queda por arm drag','quedas',2],['ll_cabeca','Queda com pegada de cabeça','quedas',2],['ll_tomoe','Queda de sacrifício','quedas',3],
+  ['ll_meiaguarda','Passagem de meia-guarda sem kimono','controle',1],['ll_pressao','Passagem em pressão','controle',2],['ll_lateral','Controle de cem quilos','controle',1],['ll_costas','Pegada das costas com gancho','controle',2],['ll_montada','Montada alta','controle',2],
+  ['ll_guilhotina','Guilhotina','finalizacoes',1],['ll_kimura','Kimura (chave de ombro)','finalizacoes',1],['ll_americana','Americana (chave de braço em figura de quatro)','finalizacoes',1],['ll_mataleao','Mata-leão','finalizacoes',2],['ll_triangulo','Triângulo sem kimono','finalizacoes',2],['ll_armlock','Chave de braço (armlock)','finalizacoes',2],['ll_dce','Estrangulamento "d\'arce"','finalizacoes',3],
+  ['ll_calcanhar','Chave de calcanhar (heel hook)','pernas',3],['ll_joelho','Chave de joelho (kneebar)','pernas',2],['ll_tornozelo','Chave de tornozelo reta','pernas',1],['ll_ashi','Entrada de 50-50 e controle de perna','pernas',3],
+  ['ll_escape','Fuga de quadril (hip escape)','raspagens',1],['ll_pendulo','Raspagem pendulo sem kimono','raspagens',2],['ll_tesoura','Raspagem de tesoura','raspagens',1],['ll_levantada','Levantada técnica (technical stand up)','raspagens',2]
+ ],
+ acoes:[
+  {id:'queda',n:'Buscar a queda: {g}',cat:'quedas',p:.46,pts:2,cp:2},
+  {id:'passar',n:'Passar o controle: {g}',cat:'controle',p:.45,pts:3,cp:1},
+  {id:'sub',n:'Atacar a finalização: {g}',cat:'finalizacoes',p:.32,pts:0,cp:1,fin:['finalização',.22]},
+  {id:'pernas',n:'Atacar as pernas: {g}',cat:'pernas',p:.3,pts:0,cp:2,fin:['finalização',.24]},
+  {id:'escapar',n:'Escapar e recuperar: {g}',cat:'raspagens',p:.55,pts:1,cp:0,def:1}
+ ],
+ acad:[
+  {id:'ll_projeto',n:'Projeto Social Luta Livre Raiz',sede:'quadra do bairro',mens:0,q:.85,rig:.2,prest:0,min:10,cls:1,d:'Aulas gratuitas de luta livre num galpão do bairro.'},
+  {id:'ll_bairro',n:'Academia de Luta Livre Pé na Lona',sede:'sua cidade',mens:100,q:.92,rig:.4,prest:1,min:10,d:'Academia de luta livre esportiva, cultura carioca e muita rasteira.'},
+  {id:'ll_rio',n:'Casa da Luta Livre Esportiva do Rio',sede:'Rio de Janeiro',mens:210,q:1.12,rig:.65,prest:5,min:12,d:'Uma casa tradicional da luta livre, famosa pela queda e pelas chaves de perna.'},
+  {id:'ll_toptm',n:'Top Team',sede:'Rio de Janeiro, com unidades pelo país',mens:350,q:1.15,rig:.7,prest:6,min:14,real:1,d:'Equipe de MMA que mistura luta livre, jiu-jitsu e boxe.'},
+  {id:'ll_blackhouse',n:'Black House',sede:'Rio de Janeiro e Los Angeles',mens:500,q:1.22,rig:.8,prest:8,min:16,real:1,elite:1,d:'Equipe de MMA com vários campeões do Pride e do UFC.'}
+ ],
+ eventos:[
+  {id:'ll_est',n:'Campeonato Carioca de Luta Livre',t:1,mes:'maio',taxa:90,viagem:0,lutas:3,idade:[10,99],premio:[0,0,0],pts:1,d:'Torneio estadual, de onde sempre saem os grandes lutadores.'},
+  {id:'ll_copa',n:'Copa Rio de Luta Livre',t:2,mes:'junho',taxa:120,viagem:400,lutas:3,idade:[12,99],premio:[0,0,0],pts:2,d:'Torneio aberto, com as principais equipes cariocas e convidados de outros estados.',ri:1},
+  {id:'ll_br',n:'Campeonato Brasileiro de Luta Livre Esportiva',t:2,mes:'setembro',taxa:170,viagem:900,lutas:4,idade:[14,99],premio:[0,0,0],pts:3,d:'Nacional, valendo ranking e vaga em equipes de MMA.',ri:2},
+  {id:'ll_sulam',n:'Sul-Americano de Luta Livre',t:3,mes:'junho',taxa:280,viagem:4500,lutas:4,idade:[16,99],premio:[0,0,0],pts:5,d:'Disputa continental entre as principais equipes da América do Sul.',ri:3},
+  {id:'ll_mundial',n:'Campeonato Mundial de Luta Livre Esportiva',t:4,mes:'novembro',taxa:500,viagem:13000,lutas:5,idade:[16,99],premio:[0,0,0],pts:8,d:'O mundial, com delegações de vários continentes.',ri:5}
+ ]}
+];
+const MESTRE_T={muaythai:'Kru',judo:'Sensei',karate:'Sensei',taekwondo:'Mestre',capoeira:'Mestre',boxe:'Treinador',kickboxing:'Treinador'};
+const ARTE_ID=Object.fromEntries(ARTES.map(a=>[a.id,a]));
+// O jiu-jitsu é um módulo à parte (P.jj). Aparece como arte para o MMA.
+const ARTE_BJJ={id:'bjj',n:'Jiu-Jitsu Brasileiro',ico:'🥋',cor:'#1e3a8a',dom:{str:0,wr:.2,gr:1}};
+
+// ---------- estado das artes ----------
+const artS=id=>P.artes?.[id]||null;
+const artCond=()=>P.mma?.cond??P.condicionamento??50;
+function artNovo(a,ac){
+  const f=P.g==='F';
+  return {ini:year(),ri:0,anosR:0,anos:0,tec:0,resp:55,fama:0,gym:ac.id,mestre:(MESTRE_T[a.id]||'Professor')+' '+randName('M',P.reg),ritmo:'regular',
+    golpes:{},usos:{},hist:[],medalhas:{ouro:0,prata:0,bronze:0},titulos:[],lutas:{v:0,d:0,f:0,tot:0},parou:false,aulas:false,compAno:{},pausas:0,pts:0,camp:0,liberado:false};
+}
+const artReg=(id,tipo,detalhe)=>{const st=artS(id);st.hist.push({ano:year(),tipo,detalhe});if(st.hist.length>60)st.hist.shift()};
+const artUsos=(id,k)=>artS(id).usos[k]||0;
+const artGastar=(id,k)=>{const st=artS(id);st.usos[k]=(st.usos[k]||0)+1};
+const artAcad=(a,st)=>a.acad.find(x=>x.id===st.gym)||a.acad[0];
+const artRank=(a,st)=>a.ranks[Math.min(st.ri,a.ranks.length-1)];
+const mmaLesao=()=>!!(P.mmaLes&&P.mmaLes.anos>0);
+function artTecEf(id){
+  const t=artTecId(id);
+  return t+(artCond()-50)*.15-(mmaLesao()?8:0)-(P.s.sau<45?4:0);
+}
+function artTecId(id){return id==='bjj'?(P.jj?.tec||0):(P.artes?.[id]?.tec||0)}
+function artMastery(a,st,k){return st.golpes[k]??(a.golpes.find(g=>g[0]===k)?.[3]===1?10:0)}
+function artSabe(a,st,k){return artMastery(a,st,k)>0}
+// carga de treino: soma dos ritmos de todas as artes e do MMA. Treinar demais divide o ganho
+function artCarga(){
+  let s=0;
+  for(const st of Object.values(P.artes||{}))if(!st.parou)s+=JJ_RITMOS[st.ritmo].tec;
+  if(P.jj&&!P.jj.parou)s+=JJ_RITMOS[P.jj.ritmo].tec;
+  if(P.mma&&!P.mma.parou&&!P.mma.aposentado)s+=JJ_RITMOS[P.mma.ritmo].tec;
+  return s;
+}
+const artDilui=()=>Math.min(1,MMA_CARGA/Math.max(1,artCarga()));
+// ---------- graduação ----------
+function artProxima(a,st){return st.ri+1<a.ranks.length?a.ranks[st.ri+1]:null}
+function artPode(a,st){
+  const n=artProxima(a,st);
+  if(!n)return {ok:false,motivo:'Você já está no topo da graduação'};
+  if(st.parou)return {ok:false,motivo:'Treinos pausados'};
+  if(st.anosR<n.anos)return {ok:false,motivo:'Tempo mínimo na graduação: '+n.anos+' ano(s)'};
+  if(st.tec<n.tec)return {ok:false,motivo:'Falta técnica: precisa de '+n.tec+' (você tem '+Math.round(st.tec)+')'};
+  if(n.med&&st.medalhas.ouro<n.med)return {ok:false,motivo:'Exige '+n.med+' título(s) de campeonato'};
+  if(P.age<(a.minAge||0)+Math.floor(st.ri/2))return {ok:false,motivo:'Idade mínima ainda não atingida'};
+  if(mmaLesao())return {ok:false,motivo:'O mestre espera você se recuperar da lesão'};
+  return {ok:true,n};
+}
+function artPromover(a,st,cerimonia=true){
+  const r=artPode(a,st);if(!r.ok)return false;
+  st.ri++;st.anosR=0;st.resp=cl(st.resp+4);st.fama=cl(st.fama+(st.ri>=a.ranks.length-4?4:1));
+  const nome=a.ranks[st.ri].n;
+  artReg(a.id,'Graduação','Recebeu: '+nome);
+  log('Você foi graduad'+o_a()+' em '+a.n+': '+nome+'.',G);
+  S('fel',st.ri>=a.ranks.length-4?10:5);
+  if(cerimonia&&st.ri>=4)dlg('🎓 Graduação em '+a.n,`${st.mestre} chamou você na frente da turma, falou do seu progresso e entregou o novo nível: ${nome}.`,[['Agradecer ao mestre',()=>['Você recebeu: '+nome+'.',G]]]);
+  return true;
+}
+function artGanhoAnual(a,st){
+  const R=JJ_RITMOS[st.ritmo],ac=artAcad(a,st);
+  let g=R.tec*ac.q*(1-st.tec/135)*artDilui();
+  if(P.age<10)g*=.85;else if(P.age>=45)g*=.85;else if(P.age>=35)g*=.93;
+  if(mmaLesao())g*=.3;
+  g*=.8+Math.min(.4,(P.s.sau-50)/200+.2);
+  return Math.max(.3,g);
+}
+// ---------- ações de treino ----------
+function artBloqueioTreino(id){
+  const st=artS(id);
+  if(!st)return 'Você ainda não treina esta arte';
+  if(st.parou)return 'Treinos pausados';
+  return '';
+}
+function artTreinar(id){
+  const a=ARTE_ID[id],st=artS(id);
+  if(artBloqueioTreino(id)||artUsos(id,'treino')>=MMA_MAX_TREINO)return false;
+  artGastar(id,'treino');
+  const g=(1.05+artAcad(a,st).q*.5)*(1-st.tec/140)*artDilui();
+  st.tec=cl(st.tec+g);st.resp=cl(st.resp+.5);
+  if(P.mma)P.mma.cond=cl(P.mma.cond+.5);
+  if(P.combate)P.combate.treino=cl((P.combate.treino||0)+1);
+  S('sau',1);
+  if(chance(.04)&&!mmaLesao())return artLesionar('no treino de '+a.n.toLowerCase())||['Treino puxado.',''];
+  return [pick(['Você treinou até o suor escorrer do queixo.','O mestre mandou repetir a sequência até ficar automática.','Dia de treino técnico: três horas de repetições.','Rodada de treino de competição, valendo a roda.']),G];
+}
+function artSpar(id){
+  const a=ARTE_ID[id],st=artS(id);
+  if(artBloqueioTreino(id)||artUsos(id,'spar')>=MMA_MAX_SPAR||P.age<12)return false;
+  artGastar(id,'spar');
+  const g=(1.7+artAcad(a,st).q*.7)*(1-st.tec/130)*artDilui();
+  st.tec=cl(st.tec+g);if(P.mma){P.mma.cond=cl(P.mma.cond+1.2);P.mma.int=cl(P.mma.int+.4)}
+  S('sau',-1);
+  if(P.combate)P.combate.treino=cl((P.combate.treino||0)+1);
+  if(chance(.1+artAcad(a,st).rig*.06)&&!mmaLesao())return artLesionar('no sparring de '+a.n.toLowerCase())||['Sparring pesado.',''];
+  return [pick(['Sparring pesado com os melhores da casa: você aprendeu mais perdendo do que ganhando.','Rounds de sparring com o adversário mais forte do grupo. Cada erro virou lição.','Sparring contra um atleta de outra equipe, com o mestre gritando orientações.']),G];
+}
+function artSeminario(id){
+  const st=artS(id),a=ARTE_ID[id],preco=450;
+  if(artBloqueioTreino(id)||artUsos(id,'seminario')>=MMA_MAX_SEMINARIO||!temSaldo(preco)||P.age<14)return false;
+  artGastar(id,'seminario');M(-preco,'Seminário de '+a.n);
+  st.tec=cl(st.tec+2.1);st.resp=cl(st.resp+1);st.fama=cl(st.fama+.3);
+  return ['Você foi a um seminário com um campeão da modalidade e aprendeu detalhes que nenhum vídeo mostra.',G];
+}
+function artLesionar(onde){
+  if(mmaLesao())return null;
+  const [nome,anos]=pick(MMA_LESOES.filter(x=>x[2]!=='luta'));
+  P.mmaLes={nome,anos};S('sau',-8);
+  log(`Lesão ${onde}: ${nome.toLowerCase()}. Recuperação de cerca de ${anos} ano(s) ${P.cls<=1?'com fisioterapia pelo SUS':'com fisioterapia'}.`,B);
+  return ['Você se machucou: '+nome.toLowerCase()+'. Vai precisar de tempo e fisioterapia.',B];
+}
+const MMA_LESOES=[['Lesão no joelho (menisco)',2],['Mão quebrada',1],['Lesão no ombro',2],['Costelas machucadas',1],['Tornozelo torcido',1],['Torção no cotovelo',1],['Lesão na lombar',1],['Contusão no antebraço',1],
+  ['Traumatismo leve (afastamento médico)',1,'luta'],['Corte na sobrancelha (precisou de pontos)',1,'luta'],['Nariz quebrado',1,'luta'],['Lesão no ligamento do joelho',2,'luta']];
+function artAprender(id){
+  const st=artS(id),a=ARTE_ID[id];
+  if(artBloqueioTreino(id)||artUsos(id,'aprender')>=MMA_MAX_APRENDER)return false;
+  ask('📚 Aprender em '+a.n,'Qual grupo de golpes o mestre vai ensinar hoje?',[
+    ...Object.entries(a.cats).map(([c,v])=>[v[0],()=>{artEscolherGolpe(id,c);return ''}]),['Voltar',()=>'']
+  ]);
+  return true;
+}
+const artDificuldadeLiberada=(a,st,d)=>st.ri>=Math.floor((d-1)*a.ranks.length*.28);
+function artEscolherGolpe(id,cat){
+  const st=artS(id),a=ARTE_ID[id],lista=a.golpes.filter(g=>g[2]===cat);
+  ask('📚 '+a.cats[cat][0],'Escolha o golpe. Os mais difíceis rendem mais, mas pedem graduação e repetição.',lista.map(g=>{
+    const lib=artDificuldadeLiberada(a,st,g[3]);
+    return [g[1]+' · domínio '+Math.round(artMastery(a,st,g[0]))+'%'+(lib?'':' (exige graduação maior)'),()=>{
+      if(!lib)return 'O mestre acha que ainda é cedo para esse golpe.';
+      if(artUsos(id,'aprender')>=MMA_MAX_APRENDER)return 'Chega por hoje.';
+      artGastar(id,'aprender');
+      const ganho=Math.round(([0,34,26,18][g[3]])*(1+(st.tec-20)/200)*(.8+artAcad(a,st).q*.2));
+      const antes=st.golpes[g[0]]??0;
+      st.golpes[g[0]]=cl((antes||10)+ganho);st.tec=cl(st.tec+.4);
+      return [(antes?'Você aperfeiçoou ':'Você aprendeu ')+g[1]+'. Domínio: '+Math.round(st.golpes[g[0]])+'%.',G];
+    },()=>!lib];
+  }).concat([['Voltar',()=>'']]),1);
+}
+function artRitmo(id){
+  const st=artS(id);
+  ask('⏱️ Ritmo de treino','Quanto você vai treinar esta arte durante o ano? O total das suas artes, do jiu-jitsu e do MMA divide o ganho quando passa de '+MMA_CARGA+' pontos de carga (hoje: '+artCarga()+').',[
+    ...Object.entries(JJ_RITMOS).map(([k,r])=>[r.n+' · '+r.d+(r.age&&P.age<r.age?' (a partir dos '+r.age+' anos)':''),()=>{if(r.age&&P.age<r.age)return 'Ainda não.';st.ritmo=k;return 'Você passou a treinar no ritmo '+r.n.toLowerCase()+': '+r.d+'.'},()=>!!(r.age&&P.age<r.age)]),
+    ['Manter',()=>'']
+  ]);
+  return true;
+}
+function artPausar(id){
+  const st=artS(id);st.parou=!st.parou;
+  actTec(()=>[st.parou?'Você pausou os treinos de '+ARTE_ID[id].n+'.':'Você voltou a treinar '+ARTE_ID[id].n+'.','']);
+  return true;
+}
+function artPedir(id){
+  const a=ARTE_ID[id],st=artS(id),r=artPode(a,st);
+  if(r.ok){actTec(()=>{artPromover(a,st,false);return ['Você pediu o exame e o mestre aprovou: '+artRank(a,st).n+'.',G]});return true}
+  actTec(()=>{st.resp=cl(st.resp-4);return [st.mestre+' recusou: '+r.motivo.toLowerCase()+'. Pedir sem estar pronto custa o respeito do mestre.',B]});
+  return true;
+}
+// ---------- academias ----------
+function artBloqueioAcad(a,ac,st){
+  if(P.age<ac.min)return 'A partir dos '+ac.min+' anos';
+  if(ac.cls!=null&&P.cls>ac.cls&&P.age<18)return 'Para famílias de menor renda';
+  if(st&&st.gym===ac.id)return 'Você treina aqui';
+  if(ac.exige&&(!st||st.ri<ac.exige.ri||st.tec<ac.exige.tec))return 'Exige graduação mais alta e técnica '+ac.exige.tec;
+  if(P.age<18&&ac.mens*12>JJ_CAP_FAM[P.cls]&&!(st&&st.bolsa===ac.id))return ac.elite||ac.real?'A família não consegue pagar. Só com bolsa de atleta':'A família não consegue pagar';
+  if(P.age>=18&&ac.mens>0&&!temSaldo(ac.mens))return 'Saldo insuficiente: '+R$(ac.mens)+' por mês';
+  return '';
+}
+function artComecar(id,gymId){
+  const a=ARTE_ID[id],ac=a.acad.find(x=>x.id===gymId);
+  if(!a||!ac||P.age<a.minAge)return false;
+  const st=artS(id);
+  if(st&&!st.parou)return false;
+  if(artBloqueioAcad(a,ac,st&&st.gym===ac.id?null:st)&&!(st?.parou))return false;
+  actTec(()=>{
+    P.artes??={};
+    if(st){st.parou=false;st.gym=ac.id;artReg(id,'Retorno','Voltou a treinar na '+ac.n);return ['Você voltou aos treinos de '+a.n+', na '+ac.n+'.',G]}
+    P.artes[id]=artNovo(a,ac);
+    artReg(id,'Início','Primeira aula na '+ac.n);
+    S('fel',4);
+    return ['Você começou a treinar '+a.n+' na '+ac.n+'. '+P.artes[id].mestre+' recebeu você e explicou as regras da casa. Todo mundo começa do nível mais baixo.',G];
+  });
+  return true;
+}
+function artTrocar(id,gymId){
+  const a=ARTE_ID[id],st=artS(id),ac=a.acad.find(x=>x.id===gymId);
+  if(!ac||!st||artBloqueioAcad(a,ac,st))return false;
+  const lib=st.resp>=45;
+  ask('🔄 Trocar de academia',`Você quer sair da ${artAcad(a,st).n} e treinar na ${ac.n}? ${lib?'O seu mestre entende e libera você, e a sua graduação é reconhecida.':'O mestre ficou chateado com o pedido. A graduação continua sua, mas a saída deixou um clima ruim.'}`,[
+    ['Trocar de academia',()=>{st.gym=ac.id;st.mestre=(MESTRE_T[id]||'Professor')+' '+randName('M',P.reg);st.resp=lib?55:30;artReg(id,'Academia','Passou a treinar na '+ac.n);st.fama=cl(st.fama+(ac.prest>=5?1:0));return ['Você agora treina na '+ac.n+', com '+st.mestre+'.',G]}],
+    ['Ficar onde está',()=>'']
+  ]);
+  return true;
+}
+function artAulas(id){
+  const a=ARTE_ID[id],st=artS(id);
+  if(st.aulas){st.aulas=false;artReg(id,'Aulas','Parou de dar aulas');actTec(()=>['Você deixou as aulas.','']);return true}
+  if(st.ri<Math.floor(a.ranks.length*.6)||P.age<16)return false;
+  const sal=Math.round((900+st.ri*260)*(1+st.fama/80)/50)*50;
+  ask('👨‍🏫 Dar aulas de '+a.n,'Você pode dar aulas na '+artAcad(a,st).n+'. O pagamento é de cerca de '+R$(sal)+' por mês, somado ao salário do seu ano.',[
+    ['Começar a dar aulas',()=>{st.aulas=true;st.salario=sal;artReg(id,'Aulas','Começou a dar aulas na '+artAcad(a,st).n);st.resp=cl(st.resp+3);return ['Você assumiu uma turma na '+artAcad(a,st).n+'.',G]}],
+    ['Agora não',()=>'']
+  ]);
+  return true;
+}
+// ---------- competição por arte ----------
+function artDivisao(){
+  const a=P.age;
+  if(a<=9)return 'Mirim';if(a<=12)return 'Infantil';if(a<=15)return 'Infanto-juvenil';if(a<=17)return 'Juvenil';
+  if(a<30)return 'Adulto';if(a<35)return 'Master 1';if(a<40)return 'Master 2';return 'Master 3';
+}
+function artCatPeso(){
+  const kg=P.mma?.kg??(P.age<16?Math.round(14+P.age*3.2):P.g==='F'?60:78);
+  const M=[['Pluma',60],['Leve',66],['Médio-leve',73],['Médio',81],['Meio-pesado',90],['Pesado',100]],F=[['Pluma',52],['Leve',57],['Médio',63],['Meio-pesado',70]];
+  for(const [n,l] of (P.g==='F'?F:M))if(kg<=l)return n+' (até '+l+' kg)';
+  return 'Pesado (acima de 100 kg)';
+}
+function artBloqueioComp(a,ev){
+  const st=artS(a.id);
+  if(!st)return 'Você ainda não treina esta arte';
+  if(st.parou)return 'Treinos pausados';
+  if(P.age<ev.idade[0]||P.age>ev.idade[1])return P.age<ev.idade[0]?'A partir dos '+ev.idade[0]+' anos':'Até os '+ev.idade[1]+' anos';
+  if(ev.ri!=null&&st.ri<ev.ri)return 'Exige: '+a.ranks[Math.min(ev.ri,a.ranks.length-1)].n.toLowerCase();
+  if(ev.fama&&st.fama<ev.fama)return 'Só por convite: precisa de '+ev.fama+' de fama na arte';
+  if(ev.ano&&year()%ev.ano[0]!==ev.ano[1])return 'Só em anos de '+(ev.ano[1]===0?'Olimpíada':'Pan-Americano')+' (a cada '+ev.ano[0]+' anos)';
+  if(mmaLesao())return 'Lesionad'+o_a();
+  if(st.compAno[ev.id]===year())return 'Você já disputou neste ano';
+  const n=Object.values(st.compAno).filter(v=>v===year()).length;
+  if(n>=MMA_MAX_COMP)return 'Limite de '+MMA_MAX_COMP+' campeonatos por ano nesta arte';
+  const custo=ev.taxa+ev.viagem;
+  if(P.age>=18){if(custo>0&&!temSaldo(custo))return 'Saldo insuficiente: '+R$(custo)}
+  else if(custo>(JJ_CAP_FAM[P.cls]/4)&&!(st.medalhas.ouro+st.medalhas.prata>=2||st.tec>=45))return 'A família não consegue pagar a viagem';
+  return '';
+}
+function artAdversario(a,ev,i){
+  const centro=[0,20,36,52,68,82][ev.t]+(ev.pro?4:0);
+  const tec=cl(Math.round(centro+i*3+rnd(-7,7)));
+  const eqs=[...a.acad.filter(x=>!x.exige).map(x=>x.n),'Equipe independente','Equipe do bairro'];
+  return {nome:randName(P.g,P.reg),equipe:pick(eqs),tec,cond:cl(Math.round(centro*.95+rnd(-9,9))),estilo:pick(['agressivo','técnico','defensivo','explosivo'])};
+}
+function artCompetir(id,evId){
+  const a=ARTE_ID[id],ev=a.eventos.find(e=>e.id===evId),st=artS(id);
+  if(!ev||artBloqueioComp(a,ev))return false;
+  const custo=ev.taxa+ev.viagem;
+  ask('🏆 '+ev.n,`${ev.d}\nDivisão: ${artDivisao()} · ${artCatPeso()} · ${artRank(a,st).n.toLowerCase()}.\nSistema: ${a.sis.nome}.\nCusto: ${custo?(P.age>=18?R$(custo):R$(custo)+' (paga pela família ou pela equipe)'):'grátis'}${ev.premio[0]?' · premiação de '+R$(ev.premio[0])+' ao campeão':''}. Chaveamento de até ${ev.lutas} luta(s).`,[
+    ['Inscrever-se e comandar cada luta',()=>{artIniciarTorneio(a,ev,'manual');return ''}],
+    ['Inscrever-se e deixar o mestre guiar',()=>{artIniciarTorneio(a,ev,'auto');return ''}],
+    ['Desistir',()=>'']
+  ]);
+  return true;
+}
+function artIniciarTorneio(a,ev,modo){
+  const st=artS(a.id),custo=ev.taxa+ev.viagem;
+  if(P.age>=18&&custo)M(-custo,'Inscrição e viagem: '+ev.n);
+  st.compAno[ev.id]=year();
+  const T={a,ev,modo,i:0,n:Math.max(1,ev.lutas+(ev.lutas>2&&chance(.25)?-1:0)),res:[]};
+  artRodada(T);
+}
+const ART_FASES=['Final','Semifinal','Quartas de final','Oitavas de final','Primeira fase'];
+function artRodada(T){
+  const nome=T.n===1?'Luta':ART_FASES[T.n-1-T.i]||'Luta '+(T.i+1);
+  const op=artAdversario(T.a,T.ev,T.i);
+  const lt={a:T.a,ev:T.ev,op,rodada:nome,fase:0,pts:[0,0],pen:[0,0],relato:[],fim:null,mom:0,lutaId:T.i};
+  artLutar(lt,T.modo,r=>{
+    T.res.push({nome,op,r});
+    if(r.venceu&&T.i<T.n-1){T.i++;artRodada(T)}
+    else artFimTorneio(T,r.venceu);
+  });
+}
+function artFimTorneio(T,campeao){
+  const {a,ev}=T,st=artS(a.id);
+  const ult=T.res.length,n=T.n;
+  const lugar=campeao?1:(n>1&&ult===n?2:n>1&&ult===n-1?3:0);
+  const ganhou=T.res.filter(x=>x.r.venceu).length;
+  st.lutas.tot+=ult;st.lutas.v+=ganhou;st.lutas.d+=ult-ganhou;st.lutas.f+=T.res.filter(x=>x.r.venceu&&x.r.fin).length;
+  let t='';
+  if(lugar){
+    const k=['','ouro','prata','bronze'][lugar];st.medalhas[k]++;
+    st.pts+=[0,9,3,1][lugar]*ev.pts/2;
+    const prem=ev.premio[lugar-1]||0;
+    if(prem&&P.age>=16)M(prem,'Premiação: '+ev.n);
+    const cat=`${artDivisao()}, ${artCatPeso()}, ${artRank(a,st).n.toLowerCase()}`;
+    if(lugar===1)st.titulos.push({ano:year(),ev:ev.n,cat});
+    st.fama=cl(st.fama+(lugar===1?ev.t*2.4:lugar===2?ev.t*1.3:ev.t*.6));
+    S('fel',lugar===1?8:lugar===2?4:2);
+    ganharSeguidores(Math.round(ev.t*ev.t*(lugar===1?1000:300)));
+    artReg(a.id,lugar===1?'Campeão':lugar===2?'Vice-campeão':'Bronze',`${ev.n}${prem?' · '+R$(prem):''}`);
+    t=lugar===1?`Campe${A('ão','ã')} do ${ev.n}! `:lugar===2?`Medalha de prata no ${ev.n}. `:`Medalha de bronze no ${ev.n}. `;
+    if(prem)t+='Premiação: '+R$(prem)+'. ';
+    if(lugar===1&&ev.t>=4)t=`🥇 ${P.nome} é campe${A('ão','ã')} no ${ev.n}! `+(prem?'Premiação: '+R$(prem)+'. ':'');
+    if(P.mma)P.mma.fama=cl(P.mma.fama+(lugar===1?ev.t*.5:ev.t*.2));
+  }else{
+    st.fama=cl(st.fama+.2);
+    artReg(a.id,'Campeonato',`${ev.n} · eliminad${o_a()} na ${T.res[T.res.length-1].nome.toLowerCase()}`);
+    t=`Você foi eliminad${o_a()} na ${T.res[T.res.length-1].nome.toLowerCase()} do ${ev.n}. `;
+  }
+  st.tec=cl(st.tec+ult*.55+ev.t*.2);st.resp=cl(st.resp+(lugar?1:.3));
+  if(P.mma)P.mma.cond=cl(P.mma.cond+.4);
+  if(P.combate)P.combate.treino=cl((P.combate.treino||0)+ult);
+  st.ult={ano:year(),ev:ev.n,lugar,lutas:T.res.map(x=>`${x.nome}: ${x.r.venceu?'venceu':'perdeu'} de ${x.op.nome} (${x.r.tipo}${x.r.golpe?', '+x.r.golpe:''}, ${x.r.placar})`)};
+  let les=null;if(chance(.035+ult*.015)&&!mmaLesao())les=artLesionar('no campeonato');
+  const linhas=st.ult.lutas.map(l=>'• '+l).join('\n');
+  ask(lugar===1?'🥇 Resultado':lugar?'🏅 Resultado':a.ico+' Resultado',t+'\n'+linhas,[['Continuar',()=>{log(t.trim(),lugar?G:'');return les||''}]]);
+}
+// ---------- a luta de cada arte ----------
+function artMelhorGolpe(a,st,cat){
+  const lista=a.golpes.filter(g=>g[2]===cat);
+  let best=null,bm=-1;
+  for(const g of lista){const m=artMastery(a,st,g[0]);if(m>bm){bm=m;best=g}}
+  return best&&bm>0?{n:best[1],m:bm}:{n:'golpe básico',m:6};
+}
+function artOpcoes(lt){
+  const a=lt.a,st=artS(a.id);
+  return a.acoes.map(x=>{const g=artMelhorGolpe(a,st,x.cat);return {...x,g:g.n,m:g.m,nome:x.n.replace('{g}',g.n)}});
+}
+function artEstiloBonus(lt,o){
+  const e=lt.op.estilo;let b=0;
+  if(e==='agressivo'&&o.def)b+=.05;
+  if(e==='defensivo'&&!o.def&&o.pts>=3)b-=.04;
+  if(e==='explosivo'&&o.def)b+=.03;
+  if(e==='técnico'&&o.cp>=2)b-=.03;
+  return b;
+}
+function artSomar(lt,quem,p,txt){lt.pts[quem]+=p;lt.relato.push(`${lt.fase+1}ª troca: ${txt}${p?` (${lt.pts[0]} x ${lt.pts[1]})`:''}`)}
+function artFase(lt,id){
+  const a=lt.a,st=artS(a.id),op=lt.op;
+  const o=artOpcoes(lt).find(x=>x.id===id);if(!o)return;
+  const d=(artTecEf(a.id)-(op.tec+(op.cond-50)*.15))/100;
+  const mst=(o.m-30)/150,mom=lt.mom*.025;
+  const p=cl(o.p+d+mst+artEstiloBonus(lt,o)+mom,.06,.92);
+  if(chance(p)){
+    lt.mom=Math.min(2,lt.mom+1);
+    if(o.shido){lt.pen[1]++;lt.relato.push(`${lt.fase+1}ª troca: você venceu a disputa de pegada e ${op.nome} levou uma punição (shido).`);if(lt.pen[1]>=3){lt.fim={venceu:true,tipo:'punições (hansoku-make)',golpe:'',fin:false};return}}
+    else{
+      artSomar(lt,0,o.pts,`${o.g}! Ponto para você`);
+      if(o.fin&&a.sis.fins.length&&chance(o.fin[1]*(1+Math.max(0,d*3))*(1+lt.fase*.12))){lt.fim={venceu:true,tipo:o.fin[0],golpe:o.g,fin:true};lt.relato.push(`${lt.fase+1}ª troca: ${o.g} termina a luta com ${o.fin[0]}.`);return}
+    }
+  }else{
+    lt.mom=Math.max(-2,lt.mom-1);
+    lt.relato.push(`${lt.fase+1}ª troca: ${o.g} não funcionou.`);
+    const pc=cl(.22+(-d)*.8+o.cp*.04,.05,.6);
+    if(chance(pc)&&!o.def&&o.cp>0){
+      artSomar(lt,1,Math.max(1,o.cp),`${op.nome} contra-atacou`);
+      if(a.sis.fins.length&&o.cp>=2&&chance(.025+Math.max(0,-d)*.1)){lt.fim={venceu:false,tipo:a.sis.fins[0],golpe:'',fin:true};lt.relato.push(`${op.nome} encerrou a luta por ${a.sis.fins[0]}.`);return}
+    }
+  }
+  lt.fase++;
+  if(lt.fase>=a.sis.passos&&!lt.fim)artFechar(lt);
+}
+function artFechar(lt){
+  const d=(artTecEf(lt.a.id)-lt.op.tec)/100;
+  const [x,y]=lt.pts;let v,tipo;
+  if(x!==y){v=x>y;tipo='pontos'}
+  else if(lt.pen[0]!==lt.pen[1]){v=lt.pen[0]<lt.pen[1];tipo='punições'}
+  else{v=chance(.5+d/1.5);tipo='decisão dos juízes'}
+  lt.fim={venceu:v,tipo,golpe:'',fin:false};
+}
+function artAuto(lt){
+  const o=artOpcoes(lt);let melhor=o[0],bp=-9;
+  for(const x of o){
+    let s=x.p+(x.m-30)/150+artEstiloBonus(lt,x);
+    if(lt.pts[0]<lt.pts[1]&&x.pts>=3)s+=.12;
+    if(lt.pts[0]>lt.pts[1]&&x.def)s+=.1;
+    if(s>bp){bp=s;melhor=x}
+  }
+  return melhor.id;
+}
+function artLutar(lt,modo,cb){
+  const a=lt.a;
+  const fim=()=>{
+    const f=lt.fim,v=f.venceu,t=f.golpe||'';
+    const placar=f.fin?f.tipo:lt.pts[0]+' x '+lt.pts[1];
+    const res={venceu:v,tipo:f.tipo,golpe:t,placar,fin:!!f.fin};
+    const resumo=(v?`Vitória sobre ${lt.op.nome} (${lt.op.equipe}) por ${f.tipo}${t?' com '+t:''}.`:`Derrota para ${lt.op.nome} (${lt.op.equipe}) por ${f.tipo}.`);
+    ask(a.ico+' '+lt.rodada+': '+(v?'vitória':'derrota'),resumo+'\n\n'+lt.relato.join('\n'),[['Continuar',()=>{cb(res);return ''}]]);
+  };
+  const passo=()=>{
+    if(lt.fim)return fim();
+    if(modo==='auto'){while(!lt.fim&&lt.fase<a.sis.passos)artFase(lt,artAuto(lt));return fim()}
+    const o=artOpcoes(lt);
+    ask(a.ico+' '+lt.rodada+' contra '+lt.op.nome,`${lt.op.equipe} · estilo ${lt.op.estilo}. Placar ${lt.pts[0]} x ${lt.pts[1]}. Troca ${lt.fase+1} de ${a.sis.passos}.${lt.relato.length?'\nÚltima jogada: '+lt.relato[lt.relato.length-1]:''}`,
+      o.map(x=>[x.nome,()=>{artFase(lt,x.id);passo();return ''}]));
+  };
+  if(modo!=='auto'&&!lt.relato.length)lt.relato.push(`${lt.op.nome} cumprimenta você e a luta começa.`);
+  passo();
+}
+// ---------- evolução anual das artes ----------
+function anoArtes(){
+  if(!P.artes)return;
+  const soma=artCarga(),dil=artDilui();
+  if(soma>MMA_CARGA+3&&P.age>=14){S('sau',-1);log('Você treinou mais do que o corpo aguenta: muita carga em muitas artes. O ganho de técnica foi dividido.','')}
+  for(const [id,st] of Object.entries(P.artes)){
+    const a=ARTE_ID[id];if(!a)continue;
+    st.anos++;st.usos={};
+    if(st.parou){st.tec=cl(st.tec-1.2);st.pausas++;continue}
+    st.anosR++;
+    const ac=artAcad(a,st),R=JJ_RITMOS[st.ritmo];
+    const mens=P.age>=18?ac.mens*12*R.custo:0;
+    if(mens>0){if(temSaldo(mens))M(-Math.round(mens),'Mensalidade: '+ac.n);else{st.parou=true;log('Sem dinheiro para a mensalidade, você pausou '+a.n+'.',B);continue}}
+    st.tec=cl(st.tec+artGanhoAnual(a,st));
+    for(const k of Object.keys(st.golpes))st.golpes[k]=cl(st.golpes[k]+(st.golpes[k]<60?2:-1));
+    st.fama=cl(st.fama-.6);
+    if(st.aulas&&st.salario)M(Math.round(st.salario*12*.55),'Aulas de '+a.n);
+    const r=artPode(a,st);
+    if(r.ok){
+      const p=cl(.5+(st.tec-r.n.tec)/60+(st.resp-50)/200+(st.medalhas.ouro+st.medalhas.prata)*.02-ac.rig*.25,.25,.92);
+      if(chance(p))artPromover(a,st,true);else log(`${st.mestre} achou que ainda não era a hora de graduar você em ${a.n}.`,'');
+    }
+  }
+}
+
+// ====================== CARREIRA DE MMA ======================
+// Do torneio amador ao UFC. A força no octógono vem das artes treinadas: trocação, quedas e chão.
+const MMA_CLASSES_M=[['Peso mosca',56.7],['Peso galo',61.2],['Peso pena',65.8],['Peso leve',70.3],['Peso meio-médio',77.1],['Peso médio',83.9],['Peso meio-pesado',93],['Peso pesado',120.2]];
+const MMA_CLASSES_F=[['Peso palha',52.2],['Peso mosca',56.7],['Peso galo',61.2],['Peso pena',65.8]];
+const mmaClasses=()=>P.g==='F'?MMA_CLASSES_F:MMA_CLASSES_M;
+const MMA_MAX_LUTAS=3,MMA_PPR=3;
+const MMA_GYMS=[
+  {id:'mg_projeto',n:'Projeto Social Octógono do Bairro',sede:'ginásio comunitário',mens:0,q:.85,rig:.3,prest:0,min:14,cls:1,d:'Treino de MMA gratuito, com tatame remendado e uma jaula de lona.'},
+  {id:'mg_bairro',n:'Fight Club do Bairro',sede:'sua cidade',mens:150,q:.93,rig:.4,prest:1,min:14,d:'Academia de MMA pequena, com um treinador que lutou em eventos regionais.'},
+  {id:'mg_top',n:'Top Team',sede:'Rio de Janeiro, com unidades pelo país',mens:420,q:1.15,rig:.7,prest:6,min:16,real:1,d:'Equipe fundada nos anos 90, que mistura luta livre, jiu-jitsu e boxe.'},
+  {id:'mg_nog',n:'Team Nogueira',sede:'Rio de Janeiro, com unidades pelo país',mens:400,q:1.15,rig:.7,prest:6,min:16,real:1,d:'Equipe dos irmãos Nogueira, forte no jiu-jitsu, no boxe e na formação de lutadores.'},
+  {id:'mg_chute',n:'Chute Boxe Academy',sede:'Curitiba',mens:450,q:1.2,rig:.8,prest:7,min:16,real:1,d:'Lendária academia de muay thai e MMA, berço de campeões do Pride e do UFC.'},
+  {id:'mg_bh',n:'Black House',sede:'Rio de Janeiro e Los Angeles',mens:600,q:1.25,rig:.8,prest:8,min:18,real:1,exige:{vit:3},d:'Equipe com vários campeões do Pride e do UFC.'},
+  {id:'mg_ata',n:'American Top Team',sede:'Coconut Creek, Flórida',mens:1200,q:1.33,rig:.85,prest:9,min:18,real:1,elite:1,exige:{vit:5},d:'Uma das maiores academias de MMA do mundo, casa de vários campeões do UFC.'},
+  {id:'mg_kings',n:'Kings MMA',sede:'Huntington Beach, Califórnia',mens:1000,q:1.3,rig:.85,prest:8,min:18,real:1,elite:1,exige:{vit:5},d:'Academia de Rafael Cordeiro, referência em trocação para MMA.'},
+  {id:'mg_evolve',n:'Evolve MMA',sede:'Singapura',mens:1100,q:1.3,rig:.85,prest:9,min:18,real:1,elite:1,exige:{vit:5},d:'Academia de artes marciais de alto nível, ligada ao circuito ONE.'}
+];
+// tier: 0 amador, 1 regional, 2 nacional, 3 internacional, 4 UFC
+const MMA_ORGS=[
+  {id:'amador',n:'Torneio Amador de MMA da federação do seu estado',t:0,vit:0,fama:0,bolsa:[0,0],viagem:0,rounds:3,mes:'março',camp:0,d:'Lutas de três rounds de três minutos, com capacete e protetor. É a porta de entrada do MMA.'},
+  {id:'regional',n:'Evento regional de MMA no seu estado',t:1,vit:0,fama:0,bolsa:[800,4000],viagem:0,rounds:3,mes:'maio',camp:300,pro:1,d:'Cartel profissional num ginásio lotado, com a bolsa paga em dinheiro vivo e luva de quatro onças.'},
+  {id:'mrcage',n:'Mr. Cage',t:2,vit:3,fama:3,bolsa:[3000,14000],viagem:600,rounds:3,mes:'julho',camp:900,pro:1,real:1,d:'Evento brasileiro conhecido por revelar lutadores nos estados do Norte e Nordeste.'},
+  {id:'shooto',n:'Shooto Brasil',t:2,vit:3,fama:3,bolsa:[3500,18000],viagem:600,rounds:3,mes:'setembro',camp:900,pro:1,real:1,d:'Organização brasileira ligada ao circuito Shooto, com cartéis técnicos e transmissão na TV por assinatura.'},
+  {id:'jungle',n:'Jungle Fight',t:2,vit:4,fama:6,bolsa:[5000,30000],viagem:900,rounds:3,mes:'novembro',camp:1200,pro:1,real:1,d:'O maior evento brasileiro de MMA fora do UFC, vitrine para quem quer chegar lá fora.'},
+  {id:'cagew',n:'Cage Warriors',t:3,vit:6,fama:10,bolsa:[9000,60000],viagem:7000,rounds:3,mes:'fevereiro',camp:2500,pro:1,real:1,d:'Organização europeia que revelou campeões do UFC.'},
+  {id:'lfa',n:'LFA (Legacy Fighting Alliance)',t:3,vit:6,fama:10,bolsa:[10000,70000],viagem:7000,rounds:3,mes:'abril',camp:2500,pro:1,real:1,d:'Circuito norte-americano que serve de escola para o UFC.'},
+  {id:'pfl',n:'PFL (Professional Fighters League)',t:3,vit:8,fama:15,bolsa:[25000,200000],viagem:8000,rounds:3,mes:'junho',camp:5000,pro:1,real:1,d:'Liga em formato de temporada e playoffs, com prêmio milionário ao campeão.'},
+  {id:'one',n:'ONE Championship',t:3,vit:8,fama:18,bolsa:[30000,250000],viagem:12000,rounds:3,mes:'agosto',camp:6000,pro:1,real:1,d:'O maior circuito de artes marciais da Ásia, com regras próprias e público enorme.'},
+  {id:'dwcs',n:"Dana White's Contender Series",t:3,vit:8,fama:12,bolsa:[20000,25000],viagem:8000,rounds:3,mes:'agosto',camp:4000,pro:1,real:1,contender:1,d:'Uma luta para convencer o UFC. Quem impressiona sai com contrato.'},
+  {id:'ufc',n:'UFC',t:4,vit:0,fama:0,bolsa:[0,0],viagem:9000,rounds:3,mes:'todo ano',camp:12000,pro:1,real:1,ufc:1,d:'O maior evento de MMA do mundo. Cinturões, ranking e o octógono.'}
+];
+const MMA_ORG=Object.fromEntries(MMA_ORGS.map(o=>[o.id,o]));
+const MMA_TIER_NOME=['Amador','Profissional regional','Profissional nacional','Profissional internacional','UFC'];
+const MMA_MARCAS=[['Venum','Equipamentos de luta'],['Hayabusa','Equipamentos de luta'],['Monster Energy','Energético'],['Under Armour','Roupas esportivas'],['Everlast','Equipamentos de boxe'],['Nike','Roupas esportivas'],['Integralmédica','Suplementos'],['Growth Supplements','Suplementos'],['Reebok','Roupas esportivas']];
+const MMA_APELIDOS=['Trovão','Martelo','Tigre','Fantasma','Cobra','Rolo Compressor','Relâmpago','Tubarão','Demolidor','Faísca','Fúria','Pantera','Falcão','Machado','Gladiador','Corvo','Leão','Guerreiro','Matador de Gigantes','Furacão'];
+const MMA_PAISES=['Brasil','Estados Unidos','Rússia','Inglaterra','Japão','Austrália','Canadá','Geórgia','Cazaquistão','México','Irlanda','Nigéria','Polônia','Coreia do Sul','Argentina'];
+const MMA_ESTILOS={trocador:{str:9,wr:-6,gr:-5,n:'trocador'},lutador:{str:-5,wr:9,gr:0,n:'lutador de quedas'},chao:{str:-6,wr:1,gr:10,n:'especialista em chão'},completo:{str:3,wr:3,gr:3,n:'lutador completo'}};
+// ---------- estado e força ----------
+const mmaAtivo=()=>!!P.mma&&!P.mma.aposentado;
+function mmaNovo(gym,cl_){
+  const [catN,catKg]=cl_;
+  return {ini:year(),gym:gym.id,treinador:'Treinador '+randName('M',P.reg),ritmo:'regular',int:4,cond:Math.round(P.condicionamento??50),queixo:rnd(55,80),
+    kg:catKg,cat:catN,pro:false,am:{v:0,d:0},cartel:{v:0,d:0,e:0,ko:0,sub:0,dec:0,koSof:0,subSof:0},
+    org:null,contrato:null,rankPos:null,campeao:false,defesas:0,fama:0,titulos:[],cinturoes:[],lutasAno:{},seq:0,ultima:null,patro:[],hist:[],usos:{},parou:false,aposentado:false,
+    ganhos:0,bonus:0,trocouCat:0,ufcLutas:0,tierMax:0,camp:0};
+}
+const mmaReg=(tipo,detalhe)=>{const m=P.mma;m.hist.push({ano:year(),tipo,detalhe});if(m.hist.length>100)m.hist.shift()};
+const mmaGym=()=>MMA_GYMS.find(g=>g.id===P.mma.gym)||MMA_GYMS[1];
+const mmaUsos=k=>P.mma.usos[k]||0;
+const mmaGastar=k=>{P.mma.usos[k]=mmaUsos(k)+1};
+const mmaVit=()=>P.mma?P.mma.cartel.v:0;
+function mmaDom(){
+  const D={str:[],wr:[],gr:[]};
+  const add=(tec,dom)=>{if(tec<=0)return;for(const k of ['str','wr','gr'])if(dom[k]>0)D[k].push(tec*dom[k])};
+  for(const [id,st] of Object.entries(P.artes||{})){const a=ARTE_ID[id];if(a)add(st.tec,a.dom)}
+  if(P.jj)add(P.jj.tec,ARTE_BJJ.dom);
+  const out={};
+  for(const k of Object.keys(D)){const l=D[k].sort((x,y)=>y-x);out[k]=cl((l[0]||0)+.35*(l[1]||0)+.15*(l[2]||0))}
+  return out;
+}
+function mmaIdadeFator(){const a=P.age;return a<22?-3:a<=33?0:a<=37?-3:-(a-33)*.9}
+function mmaForca(){
+  const d=mmaDom(),m=P.mma,mx=Math.max(d.str,d.wr,d.gr),mn=Math.min(d.str,d.wr,d.gr);
+  const lac=Math.max(0,mx*.5-mn)*.25;
+  const geral=cl((d.str+d.wr+d.gr)/3*.8+(m?m.cond:50)*.08+(m?m.int:0)*.12-lac+mmaIdadeFator()*.3);
+  return {...d,cond:m?m.cond:50,int:m?m.int:0,geral:Math.round(geral)};
+}
+// melhor golpe do jogador numa classe de golpe do MMA (soco, chute, clinch, queda, ctrl, rasp, sub, def)
+const MMA_BASE={soco:'Soco direto',chute:'Chute baixo',clinch:'Joelhada no clinch',queda:'Queda improvisada',ctrl:'Controle pelo peso',rasp:'Levantada rápida',sub:'Finalização improvisada',def:'Defesa de cabeça'};
+const JJ_CAT_MMA={queda:'queda',guarda:'rasp',raspagem:'rasp',passagem:'ctrl',finalizacao:'sub'};
+function mmaTec(cls){
+  let best={n:MMA_BASE[cls],m:8};
+  for(const [id,st] of Object.entries(P.artes||{})){
+    const a=ARTE_ID[id];if(!a)continue;
+    for(const g of a.golpes){
+      if(a.cats[g[2]][1]!==cls)continue;
+      const m=artMastery(a,st,g[0]);
+      if(m>best.m)best={n:g[1].replace(/ \(.*\)$/,''),m,art:id};
+    }
+  }
+  if(P.jj){
+    for(const g of JJ_GOLPES){
+      if(g.gi||JJ_CAT_MMA[g.c]!==cls)continue;
+      const m=P.jj.golpes[g.k]??0;
+      if(m>best.m)best={n:g.n,m,art:'bjj'};
+    }
+  }
+  return best;
+}
+// ---------- treino de MMA ----------
+const mmaBloqueioTreino=()=>!P.mma?'Entre numa academia de MMA':P.mma.parou?'Treinos pausados':P.mma.aposentado?'Você se aposentou':'';
+function mmaTreinar(){
+  const m=P.mma;
+  if(mmaBloqueioTreino()||mmaUsos('treino')>=MMA_MAX_TREINO)return false;
+  mmaGastar('treino');
+  const g=(1.6+mmaGym().q*.7)*(1-m.int/130)*artDilui();
+  m.int=cl(m.int+g);m.cond=cl(m.cond+.6);
+  S('sau',1);
+  if(P.combate)P.combate.treino=cl((P.combate.treino||0)+1);
+  if(chance(.045)&&!mmaLesao())return artLesionar('no treino de MMA')||['Treino puxado.',''];
+  return [pick(['Treino de MMA completo: trocação, quedas e chão na mesma sessão, sem descanso.','Rodadas de transição: levantar, derrubar, finalizar, e de novo.','Treino de gaiola, com paredes e tapete, para não ficar preso.','O treinador montou circuitos de cinco minutos com regras de MMA.']),G];
+}
+function mmaSpar(){
+  const m=P.mma;
+  if(mmaBloqueioTreino()||mmaUsos('spar')>=MMA_MAX_SPAR||P.age<16)return false;
+  mmaGastar('spar');
+  const g=(2.2+mmaGym().q*.8)*(1-m.int/120)*artDilui();
+  m.int=cl(m.int+g);m.cond=cl(m.cond+1.2);
+  for(const st of Object.values(P.artes||{}))if(!st.parou)st.tec=cl(st.tec+.15);
+  S('sau',-1);
+  if(P.combate)P.combate.treino=cl((P.combate.treino||0)+2);
+  if(chance(.12+mmaGym().rig*.05)&&!mmaLesao())return artLesionar('no sparring de MMA')||['Sparring pesado.',''];
+  return [pick(['Sparring de MMA com luvas de quatro onças: você aprendeu a respirar apanhando.','Cinco rounds contra um profissional da casa, de trocação a chão.','Sparring de jaula, com o treinador de olho no relógio.']),G];
+}
+function mmaCardio(){
+  const m=P.mma;
+  if(mmaBloqueioTreino()||mmaUsos('cardio')>=4)return false;
+  mmaGastar('cardio');
+  m.cond=cl(m.cond+2.4*(1-m.cond/130));S('sau',2);
+  return [pick(['Corrida na orla ao amanhecer, depois tiros no morro.','Natação e corda: o fôlego é o que vence o terceiro round.','Circuito de condicionamento com pneus, corda naval e bicicleta.']),G];
+}
+function mmaEstudo(){
+  const m=P.mma;
+  if(mmaBloqueioTreino()||mmaUsos('estudo')>=2)return false;
+  mmaGastar('estudo');m.int=cl(m.int+1.3);
+  return ['Você passou a noite estudando vídeos de lutas: estilos, vícios e o jeito de cada rival se defender.',G];
+}
+function mmaSeminario(){
+  const m=P.mma,preco=700;
+  if(mmaBloqueioTreino()||mmaUsos('seminario')>=1||!temSaldo(preco))return false;
+  mmaGastar('seminario');M(-preco,'Seminário de MMA');
+  m.int=cl(m.int+2.2);m.fama=cl(m.fama+.3);
+  return ['Um campeão de MMA deu um seminário na sua academia, e você aprendeu a tirar vantagem de cada posição.',G];
+}
+function mmaRitmo(){
+  const m=P.mma;
+  ask('⏱️ Ritmo do treino de MMA','Quanto você vai treinar MMA integrado no ano? Soma carga com as artes marciais (hoje: '+artCarga()+' de '+MMA_CARGA+').',[
+    ...Object.entries(JJ_RITMOS).map(([k,r])=>[r.n+' · '+r.d+(r.age&&P.age<r.age?' (a partir dos '+r.age+' anos)':''),()=>{if(r.age&&P.age<r.age)return 'Ainda não.';m.ritmo=k;return 'Você passou a treinar MMA no ritmo '+r.n.toLowerCase()+'.'},()=>!!(r.age&&P.age<r.age)]),
+    ['Manter',()=>'']
+  ]);
+  return true;
+}
+function mmaPausar(){
+  const m=P.mma;m.parou=!m.parou;
+  actTec(()=>[m.parou?'Você pausou os treinos de MMA.':'Você voltou aos treinos de MMA.','']);
+  return true;
+}
+// ---------- academia ----------
+function mmaBloqueioGym(g,troca){
+  const m=P.mma;
+  if(P.age<g.min)return 'A partir dos '+g.min+' anos';
+  if(g.cls!=null&&P.cls>g.cls&&P.age<18)return 'Para famílias de menor renda';
+  if(m&&m.gym===g.id)return 'Você treina aqui';
+  if(g.exige&&(!m||m.cartel.v<g.exige.vit))return 'Exige '+g.exige.vit+' vitórias profissionais ou amadoras';
+  if(P.age<18&&g.mens*12>JJ_CAP_FAM[P.cls])return 'A família não consegue pagar';
+  if(P.age>=18&&g.mens>0&&!temSaldo(g.mens))return 'Saldo insuficiente: '+R$(g.mens)+' por mês';
+  return '';
+}
+function mmaComecar(id){
+  const g=MMA_GYMS.find(x=>x.id===id);
+  if(!g||P.age<14||P.mma||mmaBloqueioGym(g))return false;
+  const cs=mmaClasses();
+  ask('🥊 Categoria de peso','Em qual categoria você quer lutar? É a mesma do UFC. Dá para mudar uma vez por ano, mas o ranking recomeça.',[
+    ...cs.map(c=>[c[0]+' (até '+c[1].toString().replace('.',',')+' kg)',()=>{
+      P.mma=mmaNovo(g,c);
+      mmaReg('Início','Entrou na '+g.n+', com '+P.mma.treinador+', na categoria '+c[0].toLowerCase());
+      S('fel',5);
+      log('Você entrou na '+g.n+' para lutar MMA.',G);
+      return ['Você entrou na '+g.n+'. '+P.mma.treinador+' explicou o plano: construir base nas artes marciais e depois lutar no octógono. Seu primeiro objetivo é o torneio amador.',G];
+    }])
+  ],1);
+  return true;
+}
+function mmaTrocar(id){
+  const g=MMA_GYMS.find(x=>x.id===id),m=P.mma;
+  if(!g||!m||mmaBloqueioGym(g,true))return false;
+  ask('🔄 Trocar de academia de MMA','Você quer sair da '+mmaGym().n+' e treinar na '+g.n+'?',[
+    ['Trocar',()=>{m.gym=g.id;m.treinador='Treinador '+randName('M',P.reg);mmaReg('Academia','Passou a treinar na '+g.n);m.fama=cl(m.fama+(g.prest>=6?1:0));return ['Você agora treina na '+g.n+', com '+m.treinador+'.',G]}],
+    ['Ficar',()=>'']
+  ]);
+  return true;
+}
+function mmaMudarCat(){
+  const m=P.mma;
+  if(!m||m.trocouCat===year())return false;
+  ask('⚖️ Mudar de categoria','Mudar de categoria zera o seu ranking no UFC. Escolha o novo peso:',[
+    ...mmaClasses().map(c=>[c[0]+' (até '+c[1].toString().replace('.',',')+' kg)',()=>{
+      if(c[0]===m.cat)return 'Você já luta nesta categoria.';
+      m.cat=c[0];m.kg=c[1];m.trocouCat=year();m.rankPos=null;
+      if(m.campeao){m.campeao=false;mmaReg('Cinturão','Desocupou o cinturão ao mudar de categoria')}
+      mmaReg('Categoria','Passou a lutar no '+c[0].toLowerCase());
+      return 'Você passou a lutar no '+c[0].toLowerCase()+'.';
+    }]),
+    ['Ficar onde está',()=>'']
+  ],1);
+  return true;
+}
+// ---------- adversário ----------
+function mmaSkillUFC(rank){return rank==null?rnd(58,68):rank===0?rnd(90,96):Math.round(66+(16-rank)*1.55+rnd(-2,2))}
+function mmaAdversario(org,rankOp){
+  const t=org.t;
+  const skill=(t===0?rnd(16,34):t===1?rnd(28,48):t===2?rnd(44,64):t===3?rnd(58,76):mmaSkillUFC(rankOp));
+  const e=pick(Object.keys(MMA_ESTILOS)),E=MMA_ESTILOS[e];
+  const dom={str:cl(skill+E.str+rnd(-4,4)),wr:cl(skill+E.wr+rnd(-4,4)),gr:cl(skill+E.gr+rnd(-4,4))};
+  const pais=t>=3&&chance(.7)?pick(MMA_PAISES):'Brasil';
+  const nick=t>=1&&chance(.55)?' “'+pick(MMA_APELIDOS)+'”':'';
+  const v=t===0?rnd(0,3):Math.max(0,Math.round(skill/5+rnd(-2,4))),d=Math.max(0,Math.round(v*(.55-skill/200)+rnd(0,2)));
+  return {nome:randName(P.g,P.reg).split(' ')[0]+nick+' '+randName(P.g,P.reg).split(' ').pop(),pais,skill,estilo:e,estiloN:E.n,dom,cond:cl(skill*.9+rnd(-8,8)),queixo:rnd(45,80),v,d,rank:rankOp??null,
+    equipe:pick(['Chute Boxe','Nova União','Team Alpha Male','Tristar','City Kickboxing','Dagestan Fighting Club','Equipe independente','Fight Ready','Academia do bairro','Kings MMA'])};
+}
+// ---------- elegibilidade ----------
+function mmaLutasAno(){return P.mma.lutasAno[year()]||0}
+function mmaBloqueioLuta(org){
+  const m=P.mma;
+  if(!m)return 'Entre numa academia de MMA';
+  if(m.aposentado)return 'Aposentado';
+  if(m.parou)return 'Treinos pausados';
+  if(P.age<18)return 'A partir dos 18 anos';
+  if(mmaLesao())return 'Lesionad'+o_a();
+  if(mmaLutasAno()>=MMA_MAX_LUTAS)return 'Limite de '+MMA_MAX_LUTAS+' lutas por ano';
+  if(org.t===0&&m.pro)return 'Você já é profissional';
+  if(org.t===1&&!m.pro&&(m.am.v+m.am.d)<3)return 'Faça 3 lutas amadoras antes de virar profissional';
+  if(org.t>=2&&!m.pro)return 'Você ainda não é profissional';
+  if(org.vit&&m.cartel.v<org.vit)return 'Exige '+org.vit+' vitórias';
+  if(org.fama&&m.fama<org.fama)return 'Exige fama '+org.fama+' (você tem '+Math.round(m.fama)+')';
+  if(org.ufc){
+    if(!m.contrato)return 'Sem contrato com o UFC';
+    if(m.campeao)return 'Use a defesa de cinturão';
+  }
+  if(org.contender&&m.contrato)return 'Você já tem contrato com o UFC';
+  if(m.contrato&&org.t<4&&org.t>=1&&!org.contender)return 'Você tem contrato com o UFC';
+  const c=org.viagem+(org.camp||0)*0;
+  if(c&&!temSaldo(c))return 'Saldo insuficiente: '+R$(c);
+  return '';
+}
+function mmaTituloLiberado(){
+  const m=P.mma;
+  return !!(m&&m.contrato&&!m.campeao&&m.rankPos!=null&&m.rankPos<=4&&m.seq>=2);
+}
+const mmaRankNome=m=>m.campeao?'Campeão do UFC':m.rankPos!=null?(m.rankPos===0?'Campeão':'#'+m.rankPos+' do ranking do UFC'):m.contrato?'Sem ranking no UFC':'';
+// bolsa em reais
+function mmaBolsa(org,ctx){
+  const m=P.mma;
+  if(org.ufc){
+    if(ctx.titulo||m.campeao){const v=rnd(1500000,3500000);return Math.round(v*(1+m.fama/150)/10000)*10000}
+    const r=m.rankPos;
+    const base=r==null?rnd(90000,150000):160000+(16-r)*45000+rnd(0,40000);
+    return Math.round(base*(1+m.fama/200)/1000)*1000;
+  }
+  if(org.t===0)return 0;
+  const [a,b]=org.bolsa;
+  return Math.round((a+(b-a)*Math.min(1,(m.fama/60+m.cartel.v/40)/2)*random())*(1+m.fama/150)/50)*50;
+}
+// ---------- camp e pré-luta ----------
+function mmaMontarLuta(org,ctx,rankOp){
+  const m=P.mma,op=mmaAdversario(org,rankOp);
+  const rounds=ctx.titulo||ctx.defesa?5:org.ufc&&m.rankPos!=null&&m.rankPos<=5&&chance(.3)?5:org.rounds;
+  return {org,op,rounds,tempo:org.t===0?3:5,ctx,rd:1,passo:0,pos:'pe',rp:[0,0],dr:[0,0],pts:[0,0],dano:[0,0],fad:[0,0],mom:0,cards:[[0,0],[0,0],[0,0]],relato:[],fim:null,bonus:{str:0,wr:0,gr:0}};
+}
+function mmaIniciar(org,ctx={}){
+  const m=P.mma;
+  if(!(ctx.titulo||ctx.defesa)&&mmaBloqueioLuta(org))return false;
+  let rankOp;
+  if(org.ufc){
+    if(ctx.titulo){rankOp=0}
+    else if(ctx.defesa){rankOp=rnd(1,3)}
+    else{
+      const p=m.rankPos;
+      if(p==null)rankOp=chance(.55)?null:rnd(11,15);
+      else{rankOp=cl(p+rnd(-3,3),1,15);if(rankOp===p)rankOp=Math.min(15,p+1)}
+    }
+  }
+  const lt=mmaMontarLuta(org,ctx,rankOp),op=lt.op,rounds=lt.rounds,tempo=lt.tempo;
+  const cr=org.camp,F=mmaForca();
+  const dom=op.dom,fraco=Object.entries({str:F.str,wr:F.wr,gr:F.gr}).sort((a,b)=>a[1]-b[1])[0][0];
+  const forteOp=Object.entries(dom).sort((a,b)=>b[1]-a[1])[0][0];
+  const nomeD={str:'trocação',wr:'quedas',gr:'chão'};
+  ask('🥊 '+(ctx.titulo?'Disputa de cinturão':ctx.defesa?'Defesa de cinturão':'Próxima luta')+' · '+org.n,
+    `Adversário: ${op.nome} (${op.pais}) · cartel ${op.v}-${op.d} · ${op.estiloN}${op.rank!=null?' · '+(op.rank===0?'campeão':'#'+op.rank+' do ranking'):''}.\nLuta de ${rounds} rounds de ${tempo} minutos. O seu ponto fraco hoje é ${nomeD[fraco]}; o ponto forte dele é ${nomeD[forteOp]}.\nComo é o seu camp de preparação?`,[
+    ['Camp padrão (sem custo extra)',()=>{mmaCombate(lt);return ''}],
+    ...(cr?[['Camp reforçado · '+R$(cr)+' (+3 em tudo)',()=>{if(!temSaldo(cr))return 'Saldo insuficiente.';M(-cr,'Camp de preparação');lt.bonus={str:3,wr:3,gr:3};mmaCombate(lt);return ''},()=>!temSaldo(cr)],
+      ['Camp focado em '+nomeD[forteOp]+' · '+R$(Math.round(cr*.7))+' (+7 contra o ponto forte dele)',()=>{const c=Math.round(cr*.7);if(!temSaldo(c))return 'Saldo insuficiente.';M(-c,'Camp focado');lt.focoOp=forteOp;lt.bonus[forteOp]=7;mmaCombate(lt);return ''},()=>!temSaldo(Math.round(cr*.7))]]:[]),
+    ['Desistir da luta',()=>{m.fama=cl(m.fama-1);return 'Você recusou a luta. A fama caiu um pouco.'}]
+  ],1);
+  return true;
+}
+// ---------- o octógono ----------
+const MMA_POS={pe:'Em pé, no centro do octógono',clinch:'No clinch, encostado na grade',topo:'Você por cima, dentro da guarda dele',fundo:'Você por baixo, na guarda',dom:'Você dominando o chão (montada ou costas)',ruim:'Você por baixo, com ele dominando'};
+function mmaDomEf(lt,k){
+  const F=mmaForca();
+  const fadPen=Math.max(0,(lt.fad[0]-10)/2.5);
+  let v=F[k]+F.int*.12+(F.cond-50)*.1+lt.bonus[k]-fadPen;
+  if(mmaLesao())v-=6;
+  if(P.s.sau<45)v-=3;
+  return v+mmaIdadeFator()*.5;
+}
+function mmaOpDomEf(lt,k){return lt.op.dom[k]-Math.max(0,(lt.fad[1]-10)/2.5)}
+function mmaOpcoes(lt){
+  const o=[],T=c=>mmaTec(c),pos=lt.pos;
+  const add=(id,txt,cls,dom,vs,p,extra={})=>{const t=cls?T(cls):{n:'',m:30};o.push({id,cls,dom,vs,p,t,n:txt.replace('{g}',t.n),...extra})};
+  if(pos==='pe'){
+    add('soco','Trocar socos: {g}','soco','str','str',.5);
+    add('chute','Chutar: {g}','chute','str','str',.46);
+    add('clinch','Entrar no clinch e usar o joelho: {g}','clinch','str','str',.45);
+    add('queda','Tentar a queda: {g}','queda','wr','wr',.42);
+    if(P.jj&&P.jj.tec>=15)add('puxar','Puxar para a guarda (jiu-jitsu): {g}','rasp','gr','gr',.78);
+    add('medir','Medir a distância e respirar',null,'str','str',.7);
+  }else if(pos==='clinch'){
+    add('joelho','Joelhadas e cotoveladas no clinch: {g}','clinch','str','str',.46);
+    add('derrubar','Derrubar do clinch: {g}','queda','wr','wr',.46);
+    add('separar','Quebrar o clinch e voltar para o centro',null,'wr','wr',.65);
+  }else if(pos==='topo'){
+    add('gnp','Ground and pound por cima: {g}','soco','str','gr',.58);
+    add('passar','Passar a guarda: {g}','ctrl','gr','gr',.42);
+    add('sub','Atacar a finalização: {g}','sub','gr','gr',.22);
+    add('controlar','Controlar e descansar',null,'wr','wr',.62);
+    add('levantar','Deixar levantar',null,'wr','wr',.75);
+  }else if(pos==='dom'){
+    add('gnp','Ground and pound na posição dominante: {g}','soco','str','gr',.64);
+    add('sub','Buscar a finalização: {g}','sub','gr','gr',.36);
+    add('manter','Manter a posição e respirar',null,'wr','wr',.65);
+  }else if(pos==='fundo'){
+    add('rasp','Raspar ou levantar: {g}','rasp','wr','wr',.38);
+    add('sub','Finalizar da guarda: {g}','sub','gr','gr',.13);
+    add('levantar','Levantar rente à grade (wall walk)',null,'wr','wr',.4);
+    add('defender','Fechar a guarda e defender',null,'gr','gr',.62);
+  }else{
+    add('escapar','Escapar da posição ruim: {g}','rasp','gr','gr',.28);
+    add('defender','Proteger a cabeça e esperar',null,'gr','gr',.58);
+  }
+  return o;
+}
+const mmaFadiga=(lt,quem,p)=>{lt.fad[quem]+=p};
+// nocaute: chance depende do dano acumulado e do queixo de quem apanha
+function mmaKO(lt,quem,mult){
+  const def=quem===1?lt.op.queixo:P.mma.queixo;
+  const dano=lt.dano[quem];
+  return cl(((dano-20)/150)*mult*(1-def/260),0,.34);
+}
+function mmaFim(lt,venceu,tipo,golpe){lt.fim={venceu,tipo,golpe:golpe||'',fin:true}}
+function mmaFase(lt,id){
+  if(lt.fim)return;
+  const o=mmaOpcoes(lt).find(x=>x.id===id);if(!o)return;
+  const me=mmaDomEf(lt,o.dom),op=mmaOpDomEf(lt,o.vs);
+  const diff=(me-op)/100;
+  const p=cl(o.p+diff+(o.t.m-30)/240+lt.mom*.02,.05,.92);
+  const ok=chance(p),n=o.t.n,rd=lt.rd;
+  const tag=`R${rd}`;
+  const dd=hit=>Math.round(hit*(1+Math.max(0,diff)*1.2));
+  const rel=t=>lt.relato.push(`${tag} · ${t}`);
+  mmaFadiga(lt,0,(100-P.mma.cond)/26+.6);mmaFadiga(lt,1,(100-lt.op.cond)/26+.6);
+  if(id==='medir'||id==='controlar'||id==='manter'||id==='defender'||id==='levantar'&&lt.pos!=='fundo'){
+    lt.fad[0]=Math.max(0,lt.fad[0]-5);
+    if(id==='levantar'){lt.pos='pe';rel('Você deixou o adversário levantar e a luta voltou ao centro.')}
+    else if(id==='defender')rel(lt.pos==='ruim'?'Você protegeu a cabeça e sobreviveu à sequência dele.':'Você fechou a guarda e segurou o ritmo do adversário.');
+    else if(id==='controlar'||id==='manter'){lt.rp[0]+=.5;rel('Você controlou a posição e recuperou o fôlego.')}
+    else rel('Você mediu a distância e recuperou o fôlego.');
+    if(id==='defender'){mmaContra(lt,.45,diff)}else mmaContra(lt,.6,diff);
+    return mmaFechar(lt);
+  }
+  if(ok){
+    lt.mom=Math.min(2,lt.mom+1);
+    switch(id){
+      case'soco':{lt.rp[0]+=1;lt.dano[1]+=dd(9);rel(`${n}! O golpe encaixou.`);
+        if(chance(mmaKO(lt,1,1.1))){mmaFim(lt,true,'nocaute',n);rel(`${n} derruba ${lt.op.nome}. O árbitro encerra a luta: nocaute!`)}break}
+      case'chute':{lt.rp[0]+=1;lt.dano[1]+=dd(8);rel(`${n} acerta ${lt.op.nome}.`);
+        if(chance(mmaKO(lt,.95,1))){mmaFim(lt,true,'nocaute',n);rel(`${n} desliga ${lt.op.nome}. O árbitro interrompe a luta: nocaute!`)}break}
+      case'clinch':{lt.rp[0]+=1;lt.dano[1]+=dd(7);lt.pos='clinch';rel(`Você prendeu ${lt.op.nome} no clinch com ${n}.`);break}
+      case'joelho':{lt.rp[0]+=1;lt.dano[1]+=dd(10);rel(`${n} no clinch: ${lt.op.nome} sentiu.`);
+        if(chance(mmaKO(lt,1.1,1))){mmaFim(lt,true,'nocaute',n);rel(`${lt.op.nome} cai depois de ${n}. Nocaute!`)}break}
+      case'queda':case'derrubar':{lt.rp[0]+=1.2;lt.pos='topo';rel(`${n}! Você levou ${lt.op.nome} ao chão e caiu por cima.`);break}
+      case'puxar':{lt.pos='fundo';rel('Você puxou para a guarda sem ser atacado.');break}
+      case'separar':{lt.pos='pe';rel('Você quebrou o clinch e voltou para o centro.');break}
+      case'gnp':{lt.rp[0]+=1;lt.dano[1]+=dd(11);rel(`Ground and pound: ${n} por cima.`);
+        if(chance(mmaKO(lt,1.4,1))){mmaFim(lt,true,'nocaute técnico',n);rel(`O árbitro interrompe a luta enquanto ${lt.op.nome} não se defende: nocaute técnico!`)}break}
+      case'passar':{lt.rp[0]+=1.5;lt.pos='dom';rel(`Você passou a guarda com ${n} e pegou a posição dominante.`);break}
+      case'sub':{const f=lt.pos==='dom'?.07:lt.pos==='topo'?.03:0;
+        if(chance(.5+f*3+Math.max(0,diff)*.6)){mmaFim(lt,true,'finalização',n);rel(`${n}! ${lt.op.nome} bate: finalização!`)}
+        else{lt.rp[0]+=.7;rel(`Você quase finalizou com ${n}. ${lt.op.nome} escapou no limite.`)}break}
+      case'rasp':case'escapar':{lt.rp[0]+=.8;lt.pos=id==='escapar'?'fundo':'topo';rel(id==='escapar'?`Você escapou da posição ruim com ${n}.`:`Você inverteu a posição com ${n}.`);if(lt.pos==='topo')lt.pos='topo';break}
+      case'levantar':{lt.pos='pe';rel('Você levantou rente à grade e a luta voltou para o centro.');break}
+    }
+    if(!lt.fim)mmaContra(lt,.55,diff);
+  }else{
+    lt.mom=Math.max(-2,lt.mom-1);
+    rel(({soco:`${n} não encaixou; ${lt.op.nome} bloqueou.`,chute:`${n} errou o alvo.`,clinch:'O adversário se soltou antes do clinch.',joelho:`${n} foi bloqueado.`,queda:`A queda de ${n} foi defendida.`,derrubar:`A queda do clinch foi defendida.`,puxar:'A puxada não saiu limpa.',gnp:`${lt.op.nome} se cobriu e anulou os golpes.`,passar:`${lt.op.nome} segurou a guarda e você não passou.`,sub:`${lt.op.nome} defendeu a finalização com ${n}.`,rasp:'A raspagem não saiu: ele manteve a base.',escapar:'A fuga falhou.',levantar:'Você não conseguiu levantar.',separar:'Ele manteve a pegada.'})[id]||'A jogada não funcionou.');
+    mmaContra(lt,1.25,diff);
+  }
+  mmaFechar(lt);
+}
+// resposta do adversário depois da sua jogada
+function mmaContra(lt,fator,diff){
+  if(lt.fim)return;
+  const op=lt.op,E=op.estilo,pos=lt.pos,rel=t=>lt.relato.push(`R${lt.rd} · ${t}`);
+  const fo=k=>mmaDomEf(lt,k);
+  const perigo=cl(.34+(-diff)*.9,.08,.7)*fator;
+  if(pos==='pe'||pos==='clinch'){
+    if(E==='lutador'||(E==='chao'&&chance(.5))){
+      if(chance(cl(.28+(op.dom.wr-fo('wr'))/100,.06,.6)*fator)){lt.pos='fundo';lt.rp[1]+=1.2;rel(`${op.nome} derrubou você e caiu dentro da sua guarda.`)}
+    }else if(chance(perigo)){
+      const hit=Math.round(8*(1+Math.max(0,(op.dom.str-fo('str'))/100)*1.2));
+      lt.dano[0]+=hit;lt.rp[1]+=1;rel(`${op.nome} acertou uma sequência em você.`);
+      if(chance(mmaKO(lt,0,1.0))){mmaFim(lt,false,'nocaute',op.nome);rel(`${op.nome} encontra o queixo e encerra a luta: nocaute.`)}
+    }
+  }else if(pos==='topo'){
+    if(chance(cl(.16+(op.dom.gr-fo('gr'))/130,.04,.5)*fator)){lt.pos='fundo';lt.rp[1]+=1;rel(`${op.nome} raspou você e foi para cima.`)}
+    else if(chance(cl(.03+Math.max(0,(op.dom.gr-fo('gr')))/220,.01,.18)*fator)){mmaFim(lt,false,'finalização',op.nome);rel(`${op.nome} encaixa a finalização por baixo e você bate.`)}
+  }else if(pos==='dom'){
+    if(chance(cl(.14+(op.dom.wr-fo('wr'))/160,.04,.4)*fator)){lt.pos='topo';rel(`${op.nome} escapou da posição e voltou para a guarda.`)}
+  }else if(pos==='fundo'){
+    if(chance(perigo*.9)){
+      lt.dano[0]+=Math.round(8*(1+Math.max(0,(op.dom.str-fo('str'))/100)));lt.rp[1]+=1;rel(`${op.nome} trabalhou golpes dentro da sua guarda.`);
+      if(chance(mmaKO(lt,0,1.2))){mmaFim(lt,false,'nocaute técnico',op.nome);rel('O árbitro interrompe a luta: nocaute técnico.')}
+      else if(chance(.3))lt.pos='ruim'
+    }
+  }else{
+    lt.dano[0]+=Math.round(11*(1+Math.max(0,(op.dom.str-fo('str'))/100)));lt.rp[1]+=1.3;rel(`${op.nome} castigou você na posição dominante.`);
+    if(chance(mmaKO(lt,0,1.5))){mmaFim(lt,false,'nocaute técnico',op.nome);rel('O árbitro interrompe a luta: nocaute técnico.')}
+    else if(chance(cl(.1+(op.dom.gr-fo('gr'))/160,.02,.3))){mmaFim(lt,false,'finalização',op.nome);rel(`${op.nome} encaixa a finalização e você bate.`)}
+  }
+}
+function mmaFechar(lt){
+  if(lt.fim)return;
+  lt.passo++;
+  if(lt.passo%MMA_PPR!==0)return;
+  const dmgMe=lt.dano[0]-lt.dr[0],dmgOp=lt.dano[1]-lt.dr[1];
+  const rs=lt.rp[0]-lt.rp[1]+(dmgOp-dmgMe)/18+(lt.pos==='topo'?.4:lt.pos==='dom'?.9:lt.pos==='fundo'?-.3:lt.pos==='ruim'?-.9:0);
+  for(let j=0;j<3;j++){
+    const x=rs+(random()-.5)*.9;
+    let a=10,b=10;
+    if(x>.2){b=Math.abs(x)>=4.5?8:9}else if(x<-.2){a=Math.abs(x)>=4.5?8:9}else{if(random()<.5)b=9;else a=9}
+    lt.cards[j][0]+=a;lt.cards[j][1]+=b;
+  }
+  lt.relato.push(`R${lt.rd} termina${rs>.2?' a seu favor':rs<-.2?' a favor dele':' equilibrado'}.`);
+  lt.rp=[0,0];lt.dr=[lt.dano[0],lt.dano[1]];lt.rd++;
+  lt.fad[0]=Math.max(0,lt.fad[0]-8);lt.fad[1]=Math.max(0,lt.fad[1]-8);
+  lt.pos='pe';
+  if(lt.rd>lt.rounds){
+    let me=0,ele=0;
+    for(const c of lt.cards){if(c[0]>c[1])me++;else if(c[0]<c[1])ele++}
+    const ce=lt.cards.map(c=>c[0]+'-'+c[1]).join(', ');
+    if(me>ele){mmaFimDec(lt,true,me===3?'decisão unânime':ele===0?'decisão majoritária':'decisão dividida',ce)}
+    else if(ele>me){mmaFimDec(lt,false,ele===3?'decisão unânime':me===0?'decisão majoritária':'decisão dividida',ce)}
+    else{lt.fim={venceu:false,tipo:'empate',golpe:'',fin:false,emp:true,cartoes:ce}}
+  }
+}
+function mmaFimDec(lt,v,t,ce){lt.fim={venceu:v,tipo:t,golpe:'',fin:false,cartoes:ce}}
+const MMA_VALOR={soco:1,chute:1.05,clinch:.8,queda:1.4,puxar:.15,medir:0,joelho:1.1,derrubar:1.3,separar:0,gnp:1.05,passar:1.5,sub:2.2,controlar:.5,levantar:.05,manter:.55,rasp:1.1,defender:.25,escapar:.9};
+function mmaAuto(lt){
+  const o=mmaOpcoes(lt);let melhor=o[0],bp=-9;
+  const atras=lt.cards.reduce((s,c)=>s+(c[0]-c[1]),0)<0;
+  for(const x of o){
+    const pe=cl(x.p+(mmaDomEf(lt,x.dom)-mmaOpDomEf(lt,x.vs))/100+(x.t.m-30)/240,.05,.92);
+    let s=(MMA_VALOR[x.id]??.5)*pe+random()*.04;
+    if(x.id==='sub'&&atras)s+=.15;
+    if((x.id==='medir'||x.id==='controlar'||x.id==='manter')&&lt.fad[0]>24)s+=.3;
+    if(lt.pos==='ruim'&&x.id==='escapar')s+=.1;
+    if(s>bp){bp=s;melhor=x}
+  }
+  return melhor.id;
+}
+function mmaCombate(lt){
+  const fim=()=>{
+    const f=lt.fim,m=P.mma;
+    const res={venceu:f.venceu,tipo:f.tipo,golpe:f.golpe||'',fin:!!f.fin,emp:!!f.emp,cartoes:f.cartoes||'',rounds:Math.min(lt.rd,lt.rounds)};
+    const txt=f.emp?'Empate técnico, sem vencedor.':f.venceu?`Vitória sobre ${lt.op.nome} por ${f.tipo}${f.golpe?' com '+f.golpe:''}.`:`Derrota para ${lt.op.nome} por ${f.tipo}.`;
+    ask('🥊 '+(f.emp?'Empate':f.venceu?'Vitória':'Derrota')+' · '+lt.org.n,txt+(f.cartoes?'\nCartões dos juízes: '+f.cartoes+'.':'')+'\n\n'+lt.relato.slice(-9).join('\n'),[['Continuar',()=>{mmaFimLuta(lt,res);return ''}]]);
+  };
+  const passo=()=>{
+    if(lt.fim)return fim();
+    if(lt.auto){while(!lt.fim)mmaFase(lt,mmaAuto(lt));return fim()}
+    const o=mmaOpcoes(lt);
+    ask('🥊 R'+lt.rd+' de '+lt.rounds+' · contra '+lt.op.nome,`${MMA_POS[lt.pos]}. Dano: você ${Math.round(lt.dano[0])} · ele ${Math.round(lt.dano[1])}. Cansaço: ${Math.round(lt.fad[0])}.${lt.relato.length?'\nÚltima jogada: '+lt.relato[lt.relato.length-1].replace(/^R\d+ · /,''):''}`,
+      [...o.map(x=>[x.n,()=>{mmaFase(lt,x.id);passo();return ''}]),['Deixar o córner guiar o resto da luta',()=>{lt.auto=true;passo();return ''}]]);
+  };
+  lt.relato.push(`R1 · ${lt.op.nome} entra no octógono. O árbitro chama os dois para o centro.`);
+  passo();
+}
+// ---------- depois da luta ----------
+function mmaFimLuta(lt,res){
+  const m=P.mma,org=lt.org,t=org.t,v=res.venceu,emp=res.emp;
+  m.lutasAno[year()]=mmaLutasAno()+1;
+  const bonusFin=res.fin&&v?(res.tipo==='finalização'?2:2.5):0;
+  let txt='';
+  if(t===0){
+    if(v)m.am.v++;else if(!emp)m.am.d++;
+  }else{
+    if(!m.pro){m.pro=true;mmaReg('Profissional','Estreia profissional no '+org.n)}
+    if(v){m.cartel.v++;if(res.tipo==='nocaute'||res.tipo==='nocaute técnico')m.cartel.ko++;else if(res.tipo==='finalização')m.cartel.sub++;else m.cartel.dec++}
+    else if(emp)m.cartel.e++;
+    else{m.cartel.d++;if(res.tipo.startsWith('nocaute'))m.cartel.koSof++;else if(res.tipo==='finalização')m.cartel.subSof++}
+  }
+  // fama, sequência
+  const peso=[1,1.6,2.8,4.4,6.5][t];
+  const rkb=lt.op.rank!=null&&lt.op.rank<=5?1.5:1;
+  if(v){m.seq++;m.fama=cl(m.fama+peso*(1+bonusFin*.25)*rkb*(lt.ctx.titulo?2:1))}
+  else{m.seq=0;m.fama=cl(m.fama-(emp?.3:t>=3?1.8:.8))}
+  if(!v&&!emp&&res.tipo==='nocaute'){m.queixo=cl(m.queixo-3);}
+  const parte=lt.op.nome;
+  // bolsa
+  let bolsa=mmaBolsa(org,lt.ctx);
+  if(bolsa){
+    let total=bolsa;
+    if(org.ufc||org.id==='pfl'||org.id==='one')total=v?bolsa*2:bolsa;
+    else if(v)total=Math.round(bolsa*1.25);
+    m.ganhos+=total;M(total,'Bolsa: '+org.n);
+    txt+='Bolsa: '+R$(total)+(v&&org.ufc?' (inclui o bônus de vitória)':'')+'. ';
+    if(org.t>=3&&v&&chance(.14+(res.fin?.22:0))){const bn=org.ufc?rnd(200000,320000):rnd(15000,40000);m.bonus+=bn;M(bn,'Bônus de luta da noite');txt+='Bônus de '+(res.fin?'finalização':'luta')+' da noite: '+R$(bn)+'. '}
+  }
+  // ranking e título do UFC
+  if(org.ufc){
+    m.ufcLutas++;
+    if(m.contrato)m.contrato.lutas--;
+    const r=lt.op.rank;
+    if(lt.ctx.titulo&&v){m.campeao=true;m.rankPos=0;m.defesas=0;m.cinturoes.push({ano:year(),cat:m.cat});m.titulos.push({ano:year(),n:'Campeão do UFC · '+m.cat});m.fama=cl(m.fama+14);txt+='Você é o novo campeão do UFC! '}
+    else if(lt.ctx.defesa){if(v){m.defesas++;m.fama=cl(m.fama+3);txt+='Cinturão defendido ('+m.defesas+'ª defesa). '}else{m.campeao=false;m.rankPos=1;txt+='Você perdeu o cinturão. '}}
+    else if(v){
+      if(m.rankPos==null){m.rankPos=r!=null?Math.min(15,r+rnd(0,1)):(m.ufcLutas>=3?15:null)}
+      else{m.rankPos=r!=null&&r<m.rankPos?Math.max(1,r+rnd(0,1)):Math.max(1,m.rankPos-rnd(0,1))}
+    }else if(!emp){
+      if(m.rankPos!=null){m.rankPos+=rnd(1,3);if(m.rankPos>15)m.rankPos=null}
+    }
+    if(m.rankPos!=null&&!m.campeao)txt+='Ranking: #'+m.rankPos+'. ';
+  }
+  // marcos
+  if(t>m.tierMax&&(v||emp)){m.tierMax=t;mmaReg('Marco','Chegou a '+MMA_TIER_NOME[t].toLowerCase());log('Você chegou ao nível '+MMA_TIER_NOME[t].toLowerCase()+' do MMA.',G)}
+  const depois=[];
+  if(org.contender&&!m.contrato){
+    if(v&&(res.fin||res.tipo==='decisão unânime')&&chance(res.fin?.9:.55))depois.push(()=>mmaOfertaUFC('contender'));
+    else if(v&&chance(.25))depois.push(()=>mmaOfertaUFC('contender'));
+  }
+  // contrato terminando
+  if(org.ufc&&m.contrato&&m.contrato.lutas<=0){
+    if(m.campeao||(m.rankPos!=null&&m.rankPos<=15)||v)depois.push(()=>mmaOfertaUFC('renovacao'));
+    else{m.contrato=null;m.rankPos=null;mmaReg('Contrato','Liberado pelo UFC');log('O UFC não renovou o seu contrato. Você segue para outros eventos.',B)}
+  }
+  // lesão e saúde
+  S('sau',v?-2:-4-(res.tipo.startsWith('nocaute')?3:0));
+  let les=null;
+  if(!mmaLesao()&&chance(.07+(v?0:.1)+(res.rounds>=4?.05:0))){
+    const [nome,anos]=pick(MMA_LESOES);
+    P.mmaLes={nome,anos};
+    les=['Você saiu da luta machucad'+o_a()+': '+nome.toLowerCase()+'. Recuperação de cerca de '+anos+' ano(s).',B];
+  }
+  // seguidores
+  ganharSeguidores(Math.round(peso*peso*(v?900:250)));
+  const cartel=t===0?`${m.am.v}-${m.am.d} no amador`:`${m.cartel.v}-${m.cartel.d}${m.cartel.e?'-'+m.cartel.e:''}`;
+  mmaReg(v?'Vitória':emp?'Empate':'Derrota',`${org.n} · ${lt.op.nome} · ${res.tipo}${res.golpe?' ('+res.golpe+')':''}`);
+  m.ultima={ano:year(),org:org.n,op:lt.op.nome,res:v?'V':emp?'E':'D',tipo:res.tipo};
+  // melhora técnica depois da luta
+  for(const st of Object.values(P.artes||{}))if(!st.parou)st.tec=cl(st.tec+.25);
+  m.int=cl(m.int+(v?.8:.5));
+  const final=(emp?'Empate. ':v?'Vitória! ':'Derrota. ')+txt+'Cartel: '+cartel+'.';
+  ask(v?'🏆 Resultado':'🥊 Resultado',final,[['Continuar',()=>{log(final,v?G:B);for(const f of depois)f();return les||''}]]);
+}
+function mmaOfertaUFC(origem){
+  const m=P.mma;if(!m||m.aposentado)return;
+  const ren=origem==='renovacao';
+  if(ren&&!m.contrato)return;
+  const valor=1+Math.round(m.fama/10)/10;
+  dlg(ren?'📝 Renovação com o UFC':'📝 Proposta do UFC',ren?`O UFC quer renovar o seu contrato por mais 4 lutas, com ${Math.round((valor-1)*100)+10}% de aumento.`:origem==='contender'?'Dana White levantou da cadeira e disse a frase que todo lutador sonha ouvir: "Você tem um contrato com o UFC". São 4 lutas, com bolsa de estreante.':'O UFC olhou o seu cartel e ofereceu um contrato de 4 lutas, com bolsa de estreante.',[
+    [ren?'Renovar contrato':'Assinar com o UFC',()=>{
+      m.contrato={lutas:4,ano:year(),valor};m.pro=true;
+      if(!ren){m.rankPos=null;mmaReg('UFC','Assinou contrato com o UFC');m.fama=cl(m.fama+8);S('fel',18);ganharSeguidores(30000)}
+      return [ren?'Contrato renovado com o UFC.':'Você é lutador do UFC!',G];
+    }],
+    ['Recusar e seguir por conta própria',()=>{if(ren)m.contrato=null;return 'Você recusou a proposta.'}]
+  ]);
+}
+function mmaTitulo(defesa=false){
+  const m=P.mma,org=MMA_ORG.ufc;
+  if(!m||(!defesa&&!mmaTituloLiberado())||(defesa&&!m.campeao))return false;
+  const b=mmaBloqueioLuta({...org,ufc:0,t:4});
+  if(b)return false;
+  return mmaIniciar(org,defesa?{defesa:1}:{titulo:1});
+}
+function mmaAposentar(){
+  const m=P.mma;if(!m||m.aposentado)return false;
+  ask('🏁 Aposentadoria','Pendurar as luvas é definitivo. Você mantém o dinheiro, o cartel e o nome no esporte.',[
+    ['Aposentar-se',()=>{
+      m.aposentado=true;
+      const hof=m.cinturoes.length>0||(m.contrato&&m.cartel.v>=15);
+      mmaReg('Aposentadoria','Aposentou-se com cartel '+m.cartel.v+'-'+m.cartel.d);
+      if(hof){m.hof=true;log('Você foi indicado ao Hall da Fama do MMA.',G);return ['Você pendurou as luvas e entrou para o Hall da Fama do MMA.',G]}
+      return ['Você pendurou as luvas. A carreira no octógono acabou, mas o tatame continua.','']
+    }],
+    ['Ainda não',()=>'']
+  ]);
+  return true;
+}
+// ---------- evolução anual do MMA ----------
+function mmaOfertaPatro(){
+  const m=P.mma;
+  if(m.patro.length>=2||m.fama<8||P.age<16)return;
+  const livres=MMA_MARCAS.filter(x=>!m.patro.some(p=>p.marca===x[0]));if(!livres.length)return;
+  const [mc,cat]=pick(livres);
+  const valor=Math.round((m.fama*420+m.cartel.v*700)/100)*100+2400;
+  dlg('🤝 Proposta de patrocínio',`A ${mc} (${cat.toLowerCase()}) quer patrocinar você por 2 anos. Eles pagam ${R$(valor)} por ano e mandam o material.`,[
+    ['Fechar o patrocínio',()=>{m.patro.push({marca:mc,valor,fim:year()+2});mmaReg('Patrocínio',mc+' · '+R$(valor)+'/ano');m.fama=cl(m.fama+1);return ['Contrato assinado com a '+mc+'.',G]}],
+    ['Recusar',()=>'']
+  ]);
+}
+function anoMMA(){
+  const m=P.mma;if(!m)return;
+  m.usos={};
+  if(m.aposentado)return;
+  if(m.parou){m.cond=cl(m.cond-3);m.int=cl(m.int-1);return}
+  const g=mmaGym(),R=JJ_RITMOS[m.ritmo];
+  const mens=P.age>=18?g.mens*12*R.custo:0;
+  if(mens>0){if(temSaldo(mens))M(-Math.round(mens),'Mensalidade: '+g.n);else{m.parou=true;log('Sem dinheiro para a mensalidade, você pausou o MMA.',B);return}}
+  m.int=cl(m.int+R.tec*.5*g.q*(1-m.int/120)*artDilui());
+  m.cond=cl(m.cond+(P.age<33?R.tec/5:-1.5)+(P.age>=40?-1.5:0));
+  P.condicionamento=cl(Math.round((P.condicionamento??50)*.8+m.cond*.2));
+  if(P.age>=30)m.queixo=cl(m.queixo-.4);
+  S('sau',R.sau);
+  m.fama=cl(m.fama-.9);
+  // patrocínio
+  for(const p of m.patro.splice(0)){if(year()<p.fim){m.patro.push(p);M(p.valor,'Patrocínio: '+p.marca)}else log('O patrocínio da '+p.marca+' terminou.','')}
+  if(P.mmaLes){P.mmaLes.anos--;if(P.mmaLes.anos<=0)P.mmaLes=null}
+  if(!m.patro.length||chance(.3))mmaOfertaPatro();
+  // proposta direta do UFC
+  if(!m.contrato&&m.pro&&m.cartel.v>=9&&m.fama>=20&&m.seq>=3&&chance(.5))mmaOfertaUFC('direta');
+  // envelhecimento
+  if(P.age>=41&&!m.aposentado&&chance(.35)){
+    dlg('🏁 O corpo cobra a conta',`Aos ${P.age} anos, o seu corpo já não responde como antes. Ainda dá para lutar, mas os rivais são mais jovens. Você quer parar?`,[['Aposentar-se',()=>{mmaAposentar();return ''}],['Mais um ano',()=>'']]);
+  }
+  if(P.age>=48){m.aposentado=true;mmaReg('Aposentadoria','Aposentou-se aos '+P.age+' anos')}
+}
+
+// ---------- telas do MMA e das artes ----------
+let mmaAba='mma';
+const mmaPl=(n,s,p)=>n+' '+(n===1?s:p);
+const MMA_DOM_N={str:'Trocação',wr:'Quedas',gr:'Chão'};
+function mmaNav(){
+  const itens=[['mma','🥊 MMA']];
+  if(P.age>=4||P.jj)itens.push(['bjj','🥋 Jiu-Jitsu']);
+  for(const a of ARTES)if(P.age>=a.minAge-1||artS(a.id))itens.push([a.id,a.ico+' '+a.n.replace(' (Luta Olímpica)','').replace(' Esportiva','')]);
+  return `<div class="subtabs mmanav" role="tablist">${itens.map(([k,t])=>`<button data-k="mma:aba:${k}" aria-pressed="${mmaAba===k}">${esc(t)}</button>`).join('')}</div>`;
+}
+function renderMMA(){
+  if(mmaAba!=='mma'&&mmaAba!=='bjj'&&!ARTE_ID[mmaAba])mmaAba='mma';
+  let h=mmaNav();
+  if(mmaAba==='mma')return h+renderMMAHome();
+  if(mmaAba==='bjj')return h+renderJJ();
+  return h+renderArte(mmaAba);
+}
+function artFaixaHtml(a,st){
+  const r=artRank(a,st),c=r.c;
+  const fundo=c.length===2?`linear-gradient(180deg,${c[0]} 0 35%,${c[1]} 35% 70%,${c[0]} 70% 100%)`:c[0];
+  return `<div style="display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid #0004;margin:10px 0"><div style="flex:1;background:${fundo}"></div><div style="width:70px;background:${a.cor}"></div><div style="width:46px;background:${fundo}"></div></div>`;
+}
+function renderMMAHome(){
+  const m=P.mma;
+  let h='';
+  const F=mmaForca();
+  if(!m){
+    h+='<p class="relmuted">O MMA (artes marciais mistas) é a luta total: trocação em pé, quedas e chão. Para chegar ao UFC você precisa treinar várias artes marciais, ganhar experiência nos torneios amadores, virar profissional e subir degrau por degrau: eventos regionais, nacionais, internacionais e o UFC. Cada arte marcial tem a sua aba, com graduações, golpes e campeonatos.</p>';
+    if(P.age<14)return h+'<p class="relmuted">Você pode começar a treinar as artes marciais nas abas ao lado. O MMA integrado começa aos 14 anos.</p>'+mmaResumoArtes(F);
+    h+='<h5>🏫 Onde treinar MMA</h5>';
+    for(const g of MMA_GYMS)h+=uiBtn('mma:entrar:'+g.id,g.n,g.d+' · '+(g.mens?R$(g.mens)+'/mês':'gratuito')+' · '+g.sede,mmaBloqueioGym(g,false));
+    return h+mmaResumoArtes(F);
+  }
+  const g=mmaGym();
+  const tierN=MMA_TIER_NOME[m.tierMax];
+  h+=`<div class="pol-hero" style="--pc:#991b1b"><div class="pol-ico">🥊</div><div><b>${esc(m.aposentado?'Lutador aposentado':m.campeao?'Campeão do UFC':m.contrato?'Lutador do UFC':m.pro?'Lutador profissional':'Lutador amador')}</b><small>${esc(m.cat)} · ${esc(g.n)} · ${esc(m.treinador)}${m.parou?' · treinos pausados':''}</small></div></div>`;
+  h+=`<div class="pol-meters">${uiBarra('Trocação',Math.round(F.str),'linear-gradient(90deg,#f87171,#b91c1c)','🥊')}${uiBarra('Quedas',Math.round(F.wr),'linear-gradient(90deg,#34d399,#047857)','🤼')}${uiBarra('Chão',Math.round(F.gr),'linear-gradient(90deg,#818cf8,#4f46e5)','🥋')}${uiBarra('Condicionamento',Math.round(m.cond),'linear-gradient(90deg,#fbbf24,#d97706)','🫁')}${uiBarra('Integração de MMA',Math.round(m.int),'linear-gradient(90deg,#f472b6,#be185d)','🧩')}${uiBarra('Força geral',F.geral,'linear-gradient(90deg,#94a3b8,#334155)','⭐')}</div>`;
+  const cr=m.cartel,tot=cr.v+cr.d+cr.e;
+  h+=uiFatos([
+    ['Nível da carreira',tierN],
+    ['Cartel profissional',tot?`${mmaPl(cr.v,'vitória','vitórias')} · ${mmaPl(cr.d,'derrota','derrotas')}${cr.e?' · '+mmaPl(cr.e,'empate','empates'):''}`:'Ainda sem luta profissional'],
+    ['Como você vence',tot?`${mmaPl(cr.ko,'nocaute','nocautes')} · ${mmaPl(cr.sub,'finalização','finalizações')} · ${mmaPl(cr.dec,'decisão','decisões')}`:'—'],
+    ['Cartel amador',`${mmaPl(m.am.v,'vitória','vitórias')} · ${mmaPl(m.am.d,'derrota','derrotas')}`],
+    ['Sequência de vitórias',String(m.seq)],['Fama no MMA',String(Math.round(m.fama))],
+    ...(m.contrato?[['Contrato com o UFC',m.contrato.lutas+' luta(s) restante(s)'],['Ranking no UFC',mmaRankNome(m)||'Sem ranking']]:[]),
+    ...(m.cinturoes.length?[['Cinturões do UFC',String(m.cinturoes.length)+(m.campeao?` · ${m.defesas} defesa(s)`:'')]]:[]),
+    ['Ritmo de treino',JJ_RITMOS[m.ritmo].n+' · '+JJ_RITMOS[m.ritmo].d],
+    ['Ganhos no octógono',R$(m.ganhos+m.bonus)],
+    ['Patrocínios',m.patro.length?m.patro.map(p=>p.marca+' ('+R$(p.valor)+'/ano)').join(', '):'Nenhum'],
+    ...(mmaLesao()?[['Lesão',P.mmaLes.nome+' · '+P.mmaLes.anos+' ano(s)']]:[]),
+    ...(m.hof?[['Reconhecimento','Hall da Fama do MMA']]:[])
+  ]);
+  if(!m.aposentado){
+    h+='<h5>🥊 Treino de MMA</h5>';
+    const bt=mmaBloqueioTreino();
+    h+=uiBtn('mma:treinar','Treino de MMA integrado','Trocação, quedas e chão juntos · '+mmaUsos('treino')+'/'+MMA_MAX_TREINO+' no ano',bt||(mmaUsos('treino')>=MMA_MAX_TREINO?'Limite do ano':''));
+    h+=uiBtn('mma:spar','Sparring de MMA','Mais integração e fôlego, com risco de lesão · '+mmaUsos('spar')+'/'+MMA_MAX_SPAR,bt||(P.age<16?'A partir dos 16 anos':mmaUsos('spar')>=MMA_MAX_SPAR?'Limite do ano':''));
+    h+=uiBtn('mma:cardio','Condicionamento físico','Corrida, natação e circuito · '+mmaUsos('cardio')+'/4',bt||(mmaUsos('cardio')>=4?'Limite do ano':''));
+    h+=uiBtn('mma:estudo','Estudar vídeos de lutas','Estilos, vícios e defesas · '+mmaUsos('estudo')+'/2',bt||(mmaUsos('estudo')>=2?'Limite do ano':''));
+    h+=uiBtn('mma:seminario','Seminário com campeão de MMA','Detalhes que não estão nos vídeos · '+R$(700),bt||(mmaUsos('seminario')>=1?'Um por ano':!temSaldo(700)?'Saldo insuficiente':''));
+    h+=uiBtn('mma:ritmo','Mudar o ritmo de treino','Atual: '+JJ_RITMOS[m.ritmo].n+' · carga total '+artCarga()+'/'+MMA_CARGA,'');
+    h+=uiBtn('mma:pausar',m.parou?'Voltar a treinar':'Pausar os treinos','','');
+    h+='<h5>🏆 Lutas</h5>';
+    h+=`<p class="relmuted">${MMA_MAX_LUTAS-mmaLutasAno()} luta(s) restante(s) neste ano. O resultado depende do que você treinou nas artes marciais: quem só sabe trocar é derrubado, quem só sabe o chão leva soco no caminho.</p>`;
+    if(m.campeao)h+=uiBtn('mma:defesa','Defender o cinturão do UFC','Luta de 5 rounds contra um desafiante do top 3 · defesas: '+m.defesas,mmaBloqueioLuta({...MMA_ORG.ufc,ufc:0,t:4}));
+    else if(mmaTituloLiberado())h+=uiBtn('mma:titulo','Disputar o cinturão do UFC ('+m.cat.toLowerCase()+')','Você ganhou a chance: luta de 5 rounds contra o campeão',mmaBloqueioLuta({...MMA_ORG.ufc,ufc:0,t:4}));
+    for(const o of MMA_ORGS){
+      if(o.t===0&&m.pro)continue;
+      const bl=mmaBloqueioLuta(o);
+      const sub=o.ufc?(m.contrato?'Luta do card, contra um rival do seu ranking · '+R$(o.viagem)+' de viagem':'Assine contrato: vença o Contender Series, o Jungle Fight ou acumule cartel')
+        :`${o.d} · ${o.mes}${o.bolsa[1]?' · bolsa '+R$(o.bolsa[0])+' a '+R$(o.bolsa[1]):''}${o.viagem?' · viagem '+R$(o.viagem):''}`;
+      h+=uiBtn('mma:lutar:'+o.id,(o.t===0?'Lutar: ':'Lutar no ')+o.n,sub,bl);
+    }
+    h+='<h5>🏫 Academia e categoria</h5>';
+    h+=uiBtn('mma:cat','Mudar de categoria de peso','Atual: '+m.cat+' · zera o ranking',m.trocouCat===year()?'Uma por ano':'');
+    for(const x of MMA_GYMS){if(x.id===m.gym)continue;const bl=mmaBloqueioGym(x,true);if(bl&&bl.startsWith('A partir'))continue;h+=uiBtn('mma:trocar:'+x.id,'Treinar em: '+x.n,x.d+' · '+(x.mens?R$(x.mens)+'/mês':'gratuito'),bl)}
+    h+=uiBtn('mma:aposentar','Aposentar-se do MMA','Pendurar as luvas','');
+  }
+  if(m.titulos.length)h+='<h5>🏆 Títulos</h5>'+uiFatos(m.titulos.slice(-8).reverse().map(t=>[String(t.ano),t.n]));
+  if(m.hist.length)h+='<h5>📜 Histórico</h5>'+uiFatos(m.hist.slice(-12).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
+  return h+mmaResumoArtes(F);
+}
+function mmaResumoArtes(F){
+  let h='<h5>🥋 Artes marciais que formam o seu MMA</h5><p class="relmuted">A sua força no octógono é a soma da trocação (boxe, muay thai, kickboxing, karatê, taekwondo, capoeira), das quedas (wrestling, judô, luta livre) e do chão (jiu-jitsu, luta livre, judô). Quem treina só uma base tem buracos: o adversário descobre.</p>';
+  h+=uiFatos([['Trocação',Math.round(F.str)+'%'],['Quedas',Math.round(F.wr)+'%'],['Chão',Math.round(F.gr)+'%']]);
+  const lista=[...(P.jj?[[ARTE_BJJ,P.jj.tec,jjFaixaNome(),'bjj']]:[]),...ARTES.filter(a=>artS(a.id)).map(a=>[a,artS(a.id).tec,artRank(a,artS(a.id)).n,a.id])];
+  if(!lista.length)h+='<p class="relmuted">Você ainda não treina nenhuma arte marcial. Escolha uma nas abas ao lado.</p>';
+  for(const [a,tec,n,id] of lista)h+=uiBtn('mma:aba:'+id,a.ico+' '+a.n,n+' · técnica '+Math.round(tec)+'%','');
+  return h;
+}
+function renderArte(id){
+  const a=ARTE_ID[id],st=artS(id);
+  let h=`<p class="relmuted">${esc(a.d)}</p>`;
+  if(!st){
+    if(P.age<a.minAge)return h+`<p class="relmuted">As aulas de ${esc(a.n)} começam aos ${a.minAge} anos.</p>`;
+    h+='<h5>🏫 Onde treinar</h5>';
+    for(const ac of a.acad)h+=uiBtn('art:comecar:'+id+':'+ac.id,ac.n,ac.d+' · '+(ac.mens?R$(ac.mens)+'/mês':'gratuito')+' · '+ac.sede,artBloqueioAcad(a,ac,null));
+    return h;
+  }
+  const ac=artAcad(a,st),r=artRank(a,st),nx=artProxima(a,st),pode=artPode(a,st);
+  h+=`<div class="pol-hero" style="--pc:${a.cor}"><div class="pol-ico">${a.ico}</div><div><b>${esc(r.n)}</b><small>${esc(ac.n)} · ${esc(st.mestre)}${st.parou?' · treinos pausados':''}</small></div></div>`;
+  h+=artFaixaHtml(a,st);
+  h+=`<div class="pol-meters">${uiBarra('Técnica',Math.round(st.tec),'linear-gradient(90deg,#818cf8,#4f46e5)','🧠')}${uiBarra('Respeito do mestre',Math.round(st.resp),'linear-gradient(90deg,#f472b6,#be185d)','🙇')}${uiBarra('Fama na arte',Math.round(st.fama),'linear-gradient(90deg,#fbbf24,#d97706)','⭐')}</div>`;
+  const top=Object.entries(st.golpes).sort((x,y)=>y[1]-x[1]).slice(0,6).map(([k,v])=>{const g=a.golpes.find(x=>x[0]===k);return g?g[1].replace(/ \(.*\)$/,'')+' ('+Math.round(v)+'%)':''}).filter(Boolean).join(', ');
+  const dom=Object.entries(a.dom).filter(([,v])=>v>0).map(([k,v])=>({str:'trocação',wr:'quedas',gr:'chão'}[k])+' '+Math.round(v*100)+'%').join(' · ');
+  h+=uiFatos([
+    ['Graduação',r.n],['Tempo na graduação',st.anosR+' ano(s)'],
+    ['Próxima graduação',nx?nx.n+(pode.ok?' · pronto para receber':' · '+pode.motivo):'Topo da graduação'],
+    ['Divisão e peso',artDivisao()+' · '+artCatPeso()],['Academia',ac.n+' ('+ac.sede+')'],
+    ['Ritmo de treino',JJ_RITMOS[st.ritmo].n+' · '+JJ_RITMOS[st.ritmo].d],['Contribuição para o MMA',dom||'—'],
+    ['Sistema de luta',a.sis.nome],
+    ['Medalhas',`${st.medalhas.ouro} ouro · ${st.medalhas.prata} prata · ${st.medalhas.bronze} bronze`],['Lutas',`${mmaPl(st.lutas.v,'vitória','vitórias')} · ${mmaPl(st.lutas.d,'derrota','derrotas')} · ${st.lutas.f} por finalização ou nocaute`],
+    ['Golpes que você domina',top||'Nenhum ainda'],...(mmaLesao()?[['Lesão',P.mmaLes.nome+' · '+P.mmaLes.anos+' ano(s)']]:[]),
+    ...(st.titulos.length?[['Títulos',String(st.titulos.length)]]:[])
+  ]);
+  const bt=artBloqueioTreino(id);
+  h+='<h5>🥋 Treino</h5>';
+  h+=uiBtn('art:treinar:'+id,'Treino extra','Técnica · '+artUsos(id,'treino')+'/'+MMA_MAX_TREINO+' no ano',bt||(artUsos(id,'treino')>=MMA_MAX_TREINO?'Limite do ano':''));
+  h+=uiBtn('art:aprender:'+id,'Aprender ou aperfeiçoar um golpe',Object.values(a.cats).map(c=>c[0]).join(', ')+' · '+artUsos(id,'aprender')+'/'+MMA_MAX_APRENDER,bt||(artUsos(id,'aprender')>=MMA_MAX_APRENDER?'Limite do ano':''));
+  h+=uiBtn('art:spar:'+id,'Sparring','Mais técnica, com risco de lesão · '+artUsos(id,'spar')+'/'+MMA_MAX_SPAR,bt||(P.age<12?'A partir dos 12 anos':artUsos(id,'spar')>=MMA_MAX_SPAR?'Limite do ano':''));
+  h+=uiBtn('art:seminario:'+id,'Seminário com campeão','Detalhes que não estão nos vídeos · '+R$(450),bt||(P.age<14?'A partir dos 14 anos':artUsos(id,'seminario')>=MMA_MAX_SEMINARIO?'Um por ano':!temSaldo(450)?'Saldo insuficiente':''));
+  h+=uiBtn('art:ritmo:'+id,'Mudar o ritmo de treino','Atual: '+JJ_RITMOS[st.ritmo].n+' · carga total '+artCarga()+'/'+MMA_CARGA,'');
+  h+=uiBtn('art:pausar:'+id,st.parou?'Voltar a treinar':'Pausar os treinos','','');
+  h+='<h5>🎓 Graduação</h5>';
+  h+=uiBtn('art:pedir:'+id,'Pedir o exame de graduação','Quem pede sem estar pronto perde o respeito do mestre',nx?'':'Você já está no topo');
+  h+='<h5>🏫 Academia</h5>';
+  for(const x of a.acad){if(x.id===st.gym)continue;const bl=artBloqueioAcad(a,x,st);if(bl&&(bl.startsWith('A partir')||bl.startsWith('Para famílias')))continue;h+=uiBtn('art:trocar:'+id+':'+x.id,'Treinar em: '+x.n,x.d+' · '+(x.mens?R$(x.mens)+'/mês':'gratuito'),bl)}
+  h+='<h5>🏆 Campeonatos</h5>';
+  const n=Object.values(st.compAno).filter(v=>v===year()).length;
+  h+=`<p class="relmuted">${MMA_MAX_COMP-n} inscrição(ões) restante(s) neste ano. Sistema: ${esc(a.sis.nome)}.</p>`;
+  for(const ev of a.eventos){
+    const bl=artBloqueioComp(a,ev);
+    if(bl&&(bl.startsWith('Até')||(bl.startsWith('A partir dos')&&ev.idade[0]>P.age+5)))continue;
+    h+=uiBtn('art:comp:'+id+':'+ev.id,ev.n,`${ev.mes}${ev.pro?' · profissional':''} · ${ev.taxa+ev.viagem?R$(ev.taxa+ev.viagem):'grátis'}${ev.premio[0]?' · premiação '+R$(ev.premio[0]):''}`,bl);
+  }
+  h+='<h5>👨‍🏫 Ensino</h5>';
+  h+=uiBtn('art:aulas:'+id,st.aulas?'Parar de dar aulas':'Dar aulas na academia','A partir de 60% da graduação',st.aulas?'':st.ri<Math.floor(a.ranks.length*.6)?'Graduação ainda baixa':P.age<16?'A partir dos 16 anos':'');
+  if(st.titulos.length)h+='<h5>🏆 Títulos</h5>'+uiFatos(st.titulos.slice(-8).reverse().map(t=>[t.ano+' · '+t.ev,t.cat]));
+  if(st.hist.length)h+='<h5>📜 Histórico</h5>'+uiFatos(st.hist.slice(-12).reverse().map(x=>[x.ano+' · '+x.tipo,x.detalhe]));
+  return h;
+}
+function executarMMA(k){
+  const [pre,a,id,arg]=k.split(':');
+  if(!P.vivo||estaPreso()||emCativeiro())return false;
+  const tec=f=>{const r=f();if(!r)return false;actTec(()=>r);return true};
+  if(pre==='mma'){
+    switch(a){
+      case'aba':mmaAba=id;renderSheet(true);return true;
+      case'entrar':return mmaComecar(id);
+      case'treinar':return tec(mmaTreinar);
+      case'spar':return tec(mmaSpar);
+      case'cardio':return tec(mmaCardio);
+      case'estudo':return tec(mmaEstudo);
+      case'seminario':return tec(mmaSeminario);
+      case'ritmo':return mmaRitmo();
+      case'pausar':return mmaPausar();
+      case'lutar':return MMA_ORG[id]?mmaIniciar(MMA_ORG[id]):false;
+      case'titulo':return mmaTitulo(false);
+      case'defesa':return mmaTitulo(true);
+      case'trocar':return mmaTrocar(id);
+      case'cat':return mmaMudarCat();
+      case'aposentar':return mmaAposentar();
+    }
+    return false;
+  }
+  if(!ARTE_ID[id])return false;
+  switch(a){
+    case'comecar':return artComecar(id,arg);
+    case'treinar':return tec(()=>artTreinar(id));
+    case'spar':return tec(()=>artSpar(id));
+    case'seminario':return tec(()=>artSeminario(id));
+    case'aprender':return artAprender(id);
+    case'ritmo':return artRitmo(id);
+    case'pausar':return artPausar(id);
+    case'pedir':return artPedir(id);
+    case'trocar':return artTrocar(id,arg);
+    case'comp':return artCompetir(id,arg);
+    case'aulas':return artAulas(id);
   }
   return false;
 }
@@ -14850,7 +16404,7 @@ function ageUp(){
   anoJustica();
   anoPolitica(anterior);
   anoCrime();
-  anoFarda();anoAtor();anoJJ();
+  anoFarda();anoAtor();anoJJ();anoArtes();anoMMA();
   anoFutebol();anoGuerra();anoDitadura();anoTerror();if(!P.vivo)return;
   anoArmas();
   anoDoencas();if(!P.vivo)return;
@@ -15904,11 +17458,11 @@ function renderSheet(reset=false){
     if(estaPreso())h+=facts([[P.prisao.internado?'Medida restante':'Pena restante',P.prisao.restantes+' ano(s)'],['Disciplina',P.prisao.disciplina+'%'],['Convivência',P.prisao.convivencia+'%']]);
     list(ACTS());
   }
-  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}${P.age>=6||P.ator?`<button data-k="carr:ator" aria-pressed="${carreiraAba==='ator'}">🎭 Ator</button>`:''}${P.age>=4||P.jj?`<button data-k="carr:jj" aria-pressed="${carreiraAba==='jj'}">🥋 Jiu-Jitsu</button>`:''}</div>`;
+  if(sheet==='c')h+=`<div class="subtabs" role="tablist"><button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}${P.age>=6||P.ator?`<button data-k="carr:ator" aria-pressed="${carreiraAba==='ator'}">🎭 Ator</button>`:''}${P.age>=4||P.jj||P.mma||P.artes?`<button data-k="carr:mma" aria-pressed="${carreiraAba==='mma'}">🥊 MMA</button>`:''}</div>`;
   if(sheet==='c'&&carreiraAba==='tec')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para dirigir um clube.</p>':renderTec();
   if(sheet==='c'&&carreiraAba==='com')h+=estaPreso()?'<p class="relmuted">Na prisão não há microfone.</p>':renderCom();
   if(sheet==='c'&&carreiraAba==='ator')h+=estaPreso()?'<p class="relmuted">Na prisão não há palco nem câmeras.</p>':renderAtor();
-  if(sheet==='c'&&carreiraAba==='jj')h+=estaPreso()?'<p class="relmuted">Na prisão não há tatame para o seu treino.</p>':renderJJ();
+  if(sheet==='c'&&carreiraAba==='mma')h+=estaPreso()?'<p class="relmuted">Na prisão não há tatame nem octógono para o seu treino.</p>':renderMMA();
   if(sheet==='c'&&carreiraAba==='fut')h+=estaPreso()?'<p class="relmuted">Na prisão não há futebol profissional.</p>':renderFut();
   if(sheet==='c'&&carreiraAba==='mil')h+=estaPreso()?'<p class="relmuted">Na prisão não há carreira fardada. Quem foi condenado é reprovado na investigação social dos concursos.</p>':renderFarda();
   if(sheet==='c'&&carreiraAba==='crime')h+=estaPreso()?'<p class="relmuted">Na prisão, a vida no crime continua pelas ações da facção em Atividades.</p>':renderCrime();
@@ -15942,7 +17496,7 @@ function renderSheet(reset=false){
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
-  if(k.startsWith('carr:')){const a=k.slice(5);carreiraAba=['pol','crime','mil','fut','tec','com','ator','jj'].includes(a)?a:'trab';renderSheet(true);return true}
+  if(k.startsWith('carr:')){const a=k.slice(5);if(a==='jj'){mmaAba='bjj';carreiraAba='mma'}else carreiraAba=['pol','crime','mil','fut','tec','com','ator','mma'].includes(a)?a:'trab';renderSheet(true);return true}
   if(emCativeiro()&&k.startsWith('cat:'))return executarCativeiro(k);
   if(emCativeiro()&&!['agenda','dia','rel-voltar'].includes(k))return false;
   if(estaPreso()&&!k.startsWith('prisao:')&&!['agenda','dia','rel-voltar'].includes(k))return false;
@@ -15958,6 +17512,7 @@ function executarAcao(k){
   if(k.startsWith('com:'))return executarCom(k);
   if(k.startsWith('ator:'))return executarAtor(k);
   if(k.startsWith('jj:'))return executarJJ(k);
+  if(k.startsWith('mma:')||k.startsWith('art:'))return executarMMA(k);
   if(k.startsWith('int:'))return executarIntimo(k);
   if(k.startsWith('idn:'))return executarIdentidade(k);
   if(k.startsWith('rel-aba:')){relAba=k.endsWith(':int')?'int':'pes';renderSheet(true);return true}

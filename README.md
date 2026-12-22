@@ -4,6 +4,18 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.44 — MMA completo: do amador ao UFC, com nove artes marciais
+
+- **Nova aba MMA** no lugar do Jiu-Jitsu. Dentro dela ficam o painel do MMA e uma sub-aba para cada arte marcial: Jiu-Jitsu (o sistema que já existia), Muay Thai, Boxe, Kickboxing, Wrestling, Judô, Karatê, Taekwondo, Capoeira e Luta Livre.
+- **Cada arte tem o seu próprio sistema:** graduações (prajioud do Muay Thai, faixas do Judô e do Karatê, dan do Taekwondo, cordas da Capoeira, categorias do Boxe etc.), academias reais e duas opções gratuitas ou baratas, mestre, aulas, seminários, ritmo de treino e respeito do mestre. Cada uma tem seu estilo de luta: pontos e nocaute, ippon, kumite, rounds de Wrestling, roda de Capoeira.
+- **Mais de 230 golpes com nome** (Teep, Khao Trong, Sok Tat, Cruzado, Single leg, Uchi mata, Mawashi geri, Bicycle kick, Au batido...). Você aprende, aperfeiçoa e usa nas lutas; cada golpe tem sua dificuldade.
+- **Campeonatos separados por arte**, com nomes reais: Rajadamnern e Lumpinee, Mundial IFMA, K-1, Glory, Grand Slam do IJF, Olimpíadas, Pan-Americano, WBC/WBA/IBF/WBO, entre outros. Limite de 3 inscrições por arte por ano e lesões que atrapalham a carreira.
+- **MMA de verdade:** a força no octógono vem de três domínios (trocação, quedas e chão), calculados a partir das artes que você treinou, do condicionamento e da integração entre elas. Quem treina só uma arte vira especialista e tem lacunas; quem treina várias vira lutador completo, mas divide o tempo e rende menos em cada uma (há um limite de carga de treino).
+- **Luta em rounds** com posições (em pé, clinch, por cima, domínio, no chão), decisões por round, três juízes, cansaço, nocaute e finalização. Dá para comandar a luta ou deixar o córner guiar.
+- **Carreira:** amador, regional, Mr. Cage, Shooto Brasil, Jungle Fight, Cage Warriors, LFA, PFL, ONE, Contender Series e UFC, com cartel, ranking de 1 a 15, disputa e defesa de cinturão, contrato, bolsa, patrocínios, até três lutas por ano, aposentadoria e Hall da Fama.
+- A navegação das artes usa três colunas no celular e o texto das contagens respeita o singular ("1 vitória").
+- 27 novos testes (512 no total).
+
 ## Versão 0.43 — Herdar a vida do filho, mpox e limite de posts
 
 - **Continuar como o filho:** quando o personagem morre e deixa filhos vivos, a tela de fim de vida oferece "Continuar como ..." para cada um (também pelo botão Nova vida, enquanto não escolher). A família segue: quem morreu vira pai ou mãe falecidos, os outros filhos viram irmãos, os pais viram avós, os irmãos viram tios e os netos viram filhos do novo personagem. O calendário continua no mesmo ano (o personagem passa a ter o próprio ano de nascimento).
