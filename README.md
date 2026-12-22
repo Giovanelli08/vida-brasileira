@@ -4,6 +4,13 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.50 — a cena final
+- **Cada morte tem a sua mini cutscene.** São 120 cenas ilustradas e animadas, uma para cada causa: doenças, velhice, trânsito, drogas, violência, serviço militar e policial, guerra, atentados, invasão alienígena, cativeiro e seita.
+  - Cada cena tem três planos próprios, com câmera, som e legenda, e usa o rosto, a roupa e a família do personagem. Depois vêm as lembranças em fotos e a lápide com uma frase tirada da vida dele.
+  - Toque na imagem para adiantar um plano. **Pular** (ou Esc) vai direto para o resumo da vida, e **Rever a cena final** mostra tudo de novo.
+  - Nada de sangue nem do golpe em si. Depressão e estresse pós-traumático mostram o CVV (188); as mortes por drogas mostram o CAPS AD.
+  - A cena é só visual: não usa os sorteios do jogo. Com o modo de menos movimento do aparelho, vira quadros parados.
+
 ## Versão 0.49 — Invasão alienígena, subaba de prostituição e carreira pornô
 
 - **Invasão alienígena:** a Terra inteira contra uma de três espécies (Kharun, Velari e Colmeia), cada uma com o seu objetivo e o seu ponto fraco. Pode ser sorteada, ou você escolhe na criação se vai acontecer.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.49</title>
+<title>Vida Brasileira — 0.50</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -687,12 +687,78 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 @keyframes vfClarao{0%,40%{opacity:0}46%{opacity:1}52%{opacity:.9}64%{opacity:.1}70%{opacity:.7}82%,100%{opacity:0}}
 @keyframes vfTreme{0%{transform:translate(0,0)}25%{transform:translate(-5px,3px)}50%{transform:translate(4px,-4px)}75%{transform:translate(-3px,-2px)}100%{transform:translate(0,0)}}
 @media(prefers-reduced-motion:reduce){#voltaFx .raios,#voltaFx .clarao{display:none}#voltaFx .relogio,#voltaFx .relogio i{animation:none}#game.treme,body.treme{animation:none}}
+/* 0.50: a cena final (uma mini cutscene para cada causa de morte) */
+#cenaFx{position:fixed;inset:0;z-index:100000;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom));animation:csEntra .6s ease-out both;outline:none;overflow:hidden}
+#cenaFx.sai{animation:csSai .5s ease-in forwards;pointer-events:none}
+#cenaFx .cs-topo{text-align:center;line-height:1.2;flex:none}
+#cenaFx .cs-topo small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#a9adbf}
+#cenaFx .cs-topo b{font-size:19px;font-weight:800;color:#fff}
+#cenaFx .cs-tela{position:relative;flex:none;width:min(100vw,620px,calc((100vh - 196px)*.9));width:min(100vw,620px,calc((100dvh - 196px)*.9));aspect-ratio:9/10;overflow:hidden;background:#05050a;cursor:pointer}
+#cenaFx .cs-tela::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 18px rgba(0,0,0,.62);background:linear-gradient(rgba(0,0,0,.3),transparent 16%,transparent 84%,rgba(0,0,0,.35))}
+#cenaFx .cs-plano{position:absolute;inset:0;animation:csEntra .6s ease-out both}
+#cenaFx .cs-plano svg{width:100%;height:100%;display:block}
+#cenaFx .cs-leg{margin:0;flex:none;min-height:70px;max-width:600px;padding:0 20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.4;font-weight:500;color:#f6f3ea;text-wrap:balance}
+#cenaFx .cs-leg.vai{animation:csLeg .7s ease-out both}
+#cenaFx .cs-pe{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;width:min(100vw,620px);padding:0 16px;min-height:44px}
+#cenaFx .cs-prog{display:flex;gap:6px;flex:1}
+#cenaFx .cs-prog i{height:4px;flex:1;max-width:46px;border-radius:4px;background:#3a3d4c;transition:background .4s}
+#cenaFx .cs-prog i.on{background:#ffd98a}
+#cenaFx .cs-pe button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #6a6f85;background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#cenaFx .cs-pe button:hover{border-color:#fff}
+#cenaFx .cs-pe button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+#cenaFx .cs-pe .cs-ok{background:#ffd98a;border-color:#ffd98a;color:#241a08;padding:0 28px}
+#cenaFx.fim .cs-leg{display:none}
+#cenaFx.fim .cs-topo{visibility:hidden}
+#cenaFx.fim .cs-tela{cursor:default}
+#cenaFx .cs-lapide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 22px;text-align:center;background:linear-gradient(#0b1028,#262a52 62%,#5a4468);animation:csEntra 1.1s ease-out both}
+#cenaFx .cs-ceu{position:absolute;inset:0;background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),radial-gradient(1.3px 1.3px at 82% 12%,#fff,transparent),radial-gradient(1.8px 1.8px at 68% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 24% 42%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 48%,#fff,transparent),radial-gradient(1.2px 1.2px at 8% 66%,#fff,transparent),radial-gradient(1.4px 1.4px at 44% 8%,#fff,transparent),radial-gradient(1.3px 1.3px at 88% 78%,#fff,transparent);animation:csBrilho 2.4s ease-in-out infinite alternate}
+#cenaFx .cs-lapide>*:not(.cs-ceu){position:relative}
+#cenaFx .cs-retrato{width:min(40%,190px);border-radius:50%;box-shadow:0 0 0 5px #ffd98a,0 0 0 9px #7a5a2c,0 0 60px 14px rgba(255,217,138,.45);line-height:0;margin-bottom:12px}
+#cenaFx .cs-retrato svg{width:100%;height:auto;border-radius:50%}
+#cenaFx .cs-lapide h2{margin:4px 0 0;font-size:clamp(20px,5.4vw,28px);line-height:1.15;color:#fff}
+#cenaFx .cs-lapide>b{font-size:16px;color:#ffd98a}
+#cenaFx .cs-lapide em{font-size:16px;color:#e9e4f4;max-width:26em}
+#cenaFx .cs-lapide p{margin:8px 0 0;font-size:14px;line-height:1.4;color:#fff;background:rgba(0,0,0,.35);border-radius:12px;padding:9px 13px;max-width:30em}
+#cenaFx .csm,#cenaFx .cschama,#cenaFx .csrotor,#cenaFx .csfoco,#cenaFx .cscort,#cenaFx .csasa,#cenaFx .csbate,#cenaFx .csband,#cenaFx .csbalanca,#cenaFx .cslimpa{transform-box:fill-box;transform-origin:center}
+#cenaFx .cschama{transform-origin:50% 100%;animation:csChama .34s ease-in-out infinite alternate}
+#cenaFx .csrotor{animation:csRotor .12s linear infinite alternate}
+#cenaFx .csfoco{transform-origin:50% 0;animation:csFoco 2.6s ease-in-out infinite alternate}
+#cenaFx .cscort{transform-origin:0 0;animation:csCort 3s ease-in-out infinite alternate}
+#cenaFx .csasa{animation:csAsa .3s ease-in-out infinite alternate}
+#cenaFx .csbate{animation:csBate 1.05s ease-in-out infinite}
+#cenaFx .csband{animation:csCort 2.2s ease-in-out infinite alternate}
+#cenaFx .csbalanca{transform-origin:50% 100%;animation:csBalanca 2.6s ease-in-out infinite alternate}
+#cenaFx .cslimpa{transform-origin:0 100%;animation:csLimpa .8s ease-in-out infinite alternate}
+#cenaFx .csradar{transform-box:view-box;transform-origin:180px 200px;animation:csRadar 2.6s linear infinite}
+#cenaFx .csecg{stroke-dasharray:100;animation:csEcg 3s linear both}
+#cenaFx .csfaixa{animation:csFaixa .5s linear infinite alternate}
+@keyframes csEntra{from{opacity:0}to{opacity:1}}
+@keyframes csSai{to{opacity:0}}
+@keyframes csLeg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes csVai{from{transform:translate(var(--x0),var(--y0)) rotate(var(--r0,0deg)) scale(var(--s0,1))}to{transform:translate(var(--x),var(--y)) rotate(var(--r,0deg)) scale(var(--s,1))}}
+@keyframes csTom{from{opacity:var(--a)}to{opacity:var(--b)}}
+@keyframes csClarao{0%{opacity:0}8%{opacity:1}30%{opacity:.95}100%{opacity:0}}
+@keyframes csTreme{0%{transform:none}25%{transform:translate(-4px,3px)}50%{transform:translate(4px,-3px)}75%{transform:translate(-3px,-2px)}100%{transform:none}}
+@keyframes csChama{from{transform:scale(1,.9) skewX(-3deg)}to{transform:scale(.94,1.08) skewX(4deg)}}
+@keyframes csRotor{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@keyframes csFoco{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes csCort{from{transform:skewX(0)}to{transform:skewX(5deg)}}
+@keyframes csAsa{from{transform:scaleY(1)}to{transform:scaleY(.2)}}
+@keyframes csBate{0%,46%,100%{transform:scale(1)}14%{transform:scale(1.1)}28%{transform:scale(1.03)}36%{transform:scale(1.07)}}
+@keyframes csBalanca{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes csLimpa{from{transform:rotate(-24deg)}to{transform:rotate(34deg)}}
+@keyframes csRadar{to{transform:rotate(360deg)}}
+@keyframes csEcg{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes csFaixa{from{opacity:.55}to{opacity:1}}
+@keyframes csBrilho{from{opacity:.5}to{opacity:1}}
+@media(max-height:560px){#cenaFx .cs-topo{display:none}#cenaFx .cs-leg{min-height:48px;font-size:15px}#cenaFx .cs-tela{width:calc((100vh - 130px)*.9)}}
+@media(prefers-reduced-motion:reduce){#cenaFx,#cenaFx *{animation:none!important}#cenaFx.sai{opacity:0}#cenaFx .cscapa{display:none}}
 </style>
 </head>
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.49</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.50</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div><div class="sub2">Estatura</div><div class="chips" id="qnan"></div><div class="sub2">Invasão alienígena</div><div class="chips" id="qinv"></div></div>
@@ -720,7 +786,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.49</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.50</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -819,6 +885,60 @@ const SONS={
   invasao(){tom(55,0,2.6,{tipo:'sawtooth',vol:.16,slide:-18,filtro:420});tom(110,.3,2.2,{tipo:'sine',vol:.14,slide:45});[0,.9,1.8].forEach(t=>tom(330,t,.75,{tipo:'triangle',vol:.1,slide:-170}));ruido(.1,2.4,{vol:.07,de:200,ate:1400})},
   conquista(){[523,659,784,1047,1319].forEach((f,i)=>tom(f,i*.07,.22,{tipo:'triangle',vol:.19}));tom(2093,.4,.45,{vol:.08});tom(1568,.46,.45,{vol:.08});ruido(.35,.3,{vol:.04,de:2000,ate:7000})}
 };
+// 0.50: sons da cena final. Todos abafados: sugerem o que aconteceu sem assustar.
+const pianinho=(ns,t0=0,p=.42,vol=.1)=>ns.forEach((f,i)=>{if(f){tom(f,t0+i*p,1.5,{tipo:'triangle',vol});tom(f*2,t0+i*p,.8,{vol:vol*.25})}});
+Object.assign(SONS,{
+  cs_trilha_triste(){pianinho([220,262,330,294,262,220],.2)},
+  cs_trilha_tenso(){tom(55,0,3.6,{tipo:'sawtooth',vol:.09,filtro:260});tom(58,.4,3,{tipo:'sawtooth',vol:.06,filtro:240})},
+  cs_trilha_suave(){pianinho([262,330,392,330,294,262],.2,.46)},
+  cs_trilha_paz(){pianinho([262,330,392,523,440,392],.2,.46)},
+  cs_trilha_farda(){[0,.32,.48,.64,1.3,1.62,1.78,1.94].forEach(t=>ruido(t,.12,{vol:.07,de:900,ate:300}));tom(110,0,3,{vol:.09})},
+  cs_trilha_guerra(){tom(65,0,3.6,{tipo:'sawtooth',vol:.09,filtro:300});[.2,1.2,2.2].forEach(t=>tom(48,t,.7,{vol:.2,slide:-8}))},
+  cs_trilha_alien(){tom(82,0,3.6,{tipo:'sawtooth',vol:.08,filtro:420,slide:-20});tom(330,.3,3,{vol:.04,slide:90})},
+  cs_final(){pianinho([262,330,392,523,494,392,440,523],.1,.4,.11);tom(131,.1,4,{vol:.08});tom(196,1.7,3,{vol:.06})},
+  cs_caixinha(){[1047,1319,1568,1319,1175,1568,2093].forEach((f,i)=>tom(f,.2+i*.34,.9,{vol:.06}))},
+  cs_sino(){tom(523,.1,2.6,{vol:.12});tom(1047,.1,2,{vol:.05});tom(1318,.12,1.4,{vol:.03});tom(392,1.6,2.4,{vol:.08})},
+  cs_coracao(){[0,1.05,2.15,3.3].forEach(t=>{tom(62,t,.16,{vol:.32,slide:-14});tom(52,t+.24,.2,{vol:.24,slide:-10})})},
+  cs_coracaoRapido(){for(let i=0;i<7;i++){tom(66,i*.46,.13,{vol:.3,slide:-14});tom(54,i*.46+.17,.15,{vol:.22,slide:-10})}},
+  cs_monitor(){[0,.9,1.8,2.7].forEach(t=>tom(880,t,.12,{vol:.08}))},
+  cs_linha(){[0,.7,1.5].forEach(t=>tom(880,t,.12,{vol:.08}));tom(880,2.3,2.6,{vol:.05})},
+  cs_chuva(){ruido(0,4,{vol:.09,de:2600,ate:1800});ruido(.6,3.4,{vol:.06,de:5000,ate:3400})},
+  cs_trovao(){ruido(0,4,{vol:.09,de:2600,ate:1800});ruido(1,2.2,{vol:.28,de:260,ate:50})},
+  cs_vento(){ruido(0,3.8,{vol:.1,de:300,ate:900});ruido(1,2.8,{vol:.06,de:900,ate:400})},
+  cs_ar(){[0,1.3,2.8].forEach((t,i)=>{ruido(t,.7,{vol:.1-i*.02,de:700,ate:1700});ruido(t+.75,.55,{vol:.06,de:1500,ate:500})})},
+  cs_mar(){ruido(0,2.2,{vol:.11,de:300,ate:1500});ruido(1.9,2.4,{vol:.1,de:1500,ate:250})},
+  cs_agua(){[0,.8,1.9,2.6].forEach(t=>tom(900,t,.14,{vol:.09,slide:500}));ruido(0,3.4,{vol:.03,de:400,ate:300})},
+  cs_fogo(){ruido(0,3.6,{vol:.09,de:500,ate:900});for(let i=0;i<12;i++)ruido(.1+Math.random()*3.2,.05,{vol:.16,de:1800,ate:3200})},
+  cs_mata(){for(let i=0;i<9;i++)tom(3600+(i%2)*400,i*.38,.07,{vol:.025});[.3,.75,1.15,1.5,1.8].forEach(t=>ruido(t,.13,{vol:.12,de:900,ate:300}))},
+  cs_grilo(){for(let i=0;i<8;i++)[0,.06,.12].forEach(k=>tom(4200,i*.45+k,.04,{vol:.022}))},
+  cs_passaro(){[0,.2,.9,1.1,1.3,2.3,2.5].forEach((t,i)=>tom(2100+i%3*300,t,.13,{vol:.05,slide:i%2?500:-400}))},
+  cs_tique(){for(let i=0;i<7;i++)tom(i%2?1500:1900,i*.5,.035,{tipo:'square',vol:.05})},
+  cs_porta(){ruido(.4,.5,{vol:.07,de:500,ate:900});tom(80,1.1,.4,{vol:.3,slide:-30});ruido(1.1,.18,{vol:.18,de:600,ate:150})},
+  cs_passos(){for(let i=0;i<9;i++)ruido(i*.3,.08,{vol:.13,de:500,ate:180})},
+  cs_tiro(){ruido(1.5,.5,{vol:.26,de:900,ate:70});tom(70,1.5,.5,{vol:.28,slide:-30});tom(2400,1.7,1.8,{vol:.02})},
+  cs_tiros(){[.3,.55,.7,1.1,1.25,1.9].forEach(t=>{ruido(t,.22,{vol:.16,de:800,ate:90});tom(75,t,.18,{vol:.16,slide:-30})})},
+  cs_explosao(){ruido(.5,2.4,{vol:.3,de:700,ate:45});tom(58,.5,1.8,{vol:.34,slide:-18});tom(2600,1.1,2.4,{vol:.018})},
+  cs_queda(){tom(300,.2,.9,{vol:.08,slide:-220});ruido(1.1,1.3,{vol:.24,de:500,ate:60});tom(55,1.1,.9,{vol:.28,slide:-15})},
+  cs_freio(){tom(1300,.3,1,{tipo:'sawtooth',vol:.05,slide:-500,filtro:2400});ruido(.3,1.1,{vol:.12,de:3000,ate:1200});ruido(1.45,.7,{vol:.26,de:900,ate:80});tom(60,1.45,.6,{vol:.3,slide:-20})},
+  cs_motor(){tom(72,0,3.6,{tipo:'sawtooth',vol:.09,filtro:340,slide:30});tom(76,0,3.6,{tipo:'sawtooth',vol:.06,filtro:300,slide:26})},
+  cs_sirene(){for(let i=0;i<4;i++){tom(560,i*.9,.45,{tipo:'triangle',vol:.07,slide:240});tom(800,i*.9+.45,.45,{tipo:'triangle',vol:.07,slide:-240})}},
+  cs_helice(){for(let i=0;i<26;i++)ruido(i*.14,.09,{vol:.13,de:260,ate:120})},
+  cs_drone(){tom(210,0,3.4,{tipo:'sawtooth',vol:.05,filtro:900,slide:130});tom(217,0,3.4,{tipo:'sawtooth',vol:.05,filtro:900,slide:150})},
+  cs_nave(){tom(48,0,3.8,{tipo:'sawtooth',vol:.14,filtro:300,slide:-10});tom(220,.2,3.2,{vol:.06,slide:-120});tom(660,.8,2.4,{vol:.025,slide:200})},
+  cs_foguete(){ruido(0,2.8,{vol:.15,de:300,ate:2400});tom(90,0,2.8,{tipo:'sawtooth',vol:.09,filtro:420,slide:90})},
+  cs_radio(){ruido(0,.35,{vol:.08,de:1800,ate:2600});tom(1200,.4,.08,{tipo:'square',vol:.04});ruido(.6,.9,{vol:.05,de:1500,ate:2000});tom(1200,1.6,.08,{tipo:'square',vol:.04});ruido(2,1,{vol:.05,de:2000,ate:1400})},
+  cs_telefone(){[0,1.5].forEach(t=>{for(let i=0;i<8;i++)tom(i%2?620:740,t+i*.09,.08,{tipo:'square',vol:.04})})},
+  cs_clarim(){[[392,.1,.5],[523,.65,.9],[392,1.6,.4],[523,2,.4],[659,2.4,1.6]].forEach(([f,t,d])=>{tom(f,t,d,{tipo:'triangle',vol:.12});tom(f*2,t,d,{vol:.03})})},
+  cs_copo(){tom(2300,.3,.5,{vol:.07});tom(3100,.31,.35,{vol:.04});[.9,1.15,1.35].forEach(t=>tom(420,t,.1,{vol:.07,slide:220}));ruido(0,3,{vol:.03,de:500,ate:700})},
+  cs_festa(){for(let i=0;i<8;i++){tom(60,i*.45,.2,{vol:.28,slide:-20});tom(i%2?330:392,i*.45+.22,.12,{tipo:'sawtooth',vol:.04,filtro:700})}},
+  cs_multidao(){ruido(0,3.8,{vol:.1,de:500,ate:900});ruido(.8,2.8,{vol:.07,de:900,ate:1400})},
+  cs_cidade(){ruido(0,3.6,{vol:.05,de:400,ate:600});tom(440,.9,.2,{tipo:'triangle',vol:.04});tom(370,2.1,.3,{tipo:'triangle',vol:.04})},
+  cs_inseto(){tom(560,0,3.2,{tipo:'sawtooth',vol:.03,slide:160,filtro:1600});tom(572,.2,3,{tipo:'sawtooth',vol:.025,slide:120,filtro:1600})},
+  cs_painel(){[.3,2.4].forEach(t=>{tom(880,t,.25,{tipo:'triangle',vol:.1});tom(660,t+.28,.4,{tipo:'triangle',vol:.1})})},
+  cs_cintila(){for(let i=0;i<14;i++)tom(1200+Math.random()*1800,i*.22,.2,{vol:.03})},
+  cs_clique(){tom(1800,1.4,.03,{tipo:'square',vol:.12});ruido(2.1,1.6,{vol:.28,de:700,ate:50});tom(56,2.1,1.2,{vol:.3,slide:-16})},
+  cs_trem(){for(let i=0;i<8;i++){ruido(i*.42,.07,{vol:.14,de:700,ate:250});ruido(i*.42+.12,.07,{vol:.1,de:700,ate:250})}tom(440,.8,1.2,{tipo:'triangle',vol:.05});tom(554,.8,1.2,{tipo:'triangle',vol:.04})}
+});
 function tocar(nome){
   if(!SOM.on||SOM.calar||!SONS[nome])return;
   const c=audio();if(!c)return;
@@ -1705,6 +1825,8 @@ const CENARIOS_AV=[
   ['#b8dcff','#fff4e6',()=>forma('M0 84C30 74 90 74 120 84V120H0Z','#9fce7c')+(u=>u+espelhoAv(u))(`<path d="M16 90C17 76 15 66 18 56" stroke="#7a5236" stroke-width="3.5" fill="none"/>`+forma('M2 48C0 36 10 30 16 32C22 24 34 30 34 40C40 46 36 58 28 58C22 64 10 64 8 58C2 58 0 52 2 48Z','#f7b7d8')+forma('M6 44C8 38 14 36 18 38C22 34 28 36 30 42C24 42 12 42 6 48Z','#ffd9ec'))],
   ['#6fb8e8','#fdeccb',()=>forma('M0 84C16 70 30 72 46 84ZM74 84C90 68 108 70 120 78V90H70Z','#fff5dc')+forma('M0 82C24 76 40 90 60 88C80 84 100 78 120 86V120H0Z','#fbe7bb')+forma('M0 100C14 92 30 94 34 104C28 112 8 112 0 108ZM120 100C106 92 92 94 86 104C92 112 112 112 120 108Z','#4cc3c9')]
 ];
+// Na cena final (0.50) o retrato entra sem o fundo; "dorme" fecha os olhos.
+let AV_CENA=null;
 function avatar(L,g,age,cor,mood,bg){
   const tone=TONE[cor][L.t??1],old=age>=60,baby=age<2,kid=age<13,fem=g==='F',teen=age<17,id='av'+(++AVID);
   const claro=['Branca','Amarela'].includes(cor);
@@ -1719,12 +1841,12 @@ function avatar(L,g,age,cor,mood,bg){
   const lg=(k,a,b,m='x1="0" y1="0" x2=".7" y2="1"')=>`<linearGradient id="${id}${k}" ${m}><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
   const rg=(k,c,o,ex='')=>`<radialGradient id="${id}${k}"${ex}><stop offset="0" stop-color="${c}" stop-opacity="${o}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
   const iris=L.e||'#33200f',ic=mixCor(iris,.42,iris==='#17110d'?'#6b4a3a':'#c98a62');
-  let s=`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs>${lg('g',cen[0],cen[1],'x1="0" y1="0" x2="0" y2="1"')}<radialGradient id="${id}f" cx=".42" cy=".36" r=".78"><stop offset="0" stop-color="${lz}"/><stop offset=".45" stop-color="${tone}"/><stop offset="1" stop-color="${mixCor(tone,.55,sb)}"/></radialGradient>${lg('p',mixCor(tone,.2,lz),mixCor(tone,.35,sb))}${lg('n',mixCor(sb,.25,sb2),tone,'x1="0" y1="0" x2="0" y2="1"')}${lg('h',mixCor(hc,.12,'#d9935a'),mixCor(hc,.3,'#080302'),'x1=".3" y1="0" x2=".6" y2="1"')}${lg('r',mixCor(L.sh,.12,'#fff2cf'),mixCor(L.sh,.2,'#1c0d2a'))}${roupa==='jeans'?lg('j','#5b8cc9','#335a92'):''}${roupa==='canarinho'?lg('c','#ffdc3d','#f0b400'):''}${roupa==='terno'?lg('t','#364264','#1c2440'):''}${roupa==='jaleco'?lg('w','#ffffff','#d3dbe7'):''}${rg('b','#ff4d4d',tem('blush')?.5:fem||kid?(claro?.26:.17):(claro?.13:.08))}${rg('o',sb2,.5)}<radialGradient id="${id}i" cx=".5" cy=".7" r=".62"><stop offset="0" stop-color="${ic}"/><stop offset=".72" stop-color="${mixCor(iris,.12,'#c98a62')}"/><stop offset="1" stop-color="${mixCor(iris,.55,'#080302')}"/></radialGradient><clipPath id="${id}cc"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#${id}cc)"><rect width="120" height="120" fill="url(#${id}g)"/><g opacity=".85">${cen[2]()}</g><rect width="120" height="120" fill="#fff" opacity=".14"/>`;
+  let s=`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs>${lg('g',cen[0],cen[1],'x1="0" y1="0" x2="0" y2="1"')}<radialGradient id="${id}f" cx=".42" cy=".36" r=".78"><stop offset="0" stop-color="${lz}"/><stop offset=".45" stop-color="${tone}"/><stop offset="1" stop-color="${mixCor(tone,.55,sb)}"/></radialGradient>${lg('p',mixCor(tone,.2,lz),mixCor(tone,.35,sb))}${lg('n',mixCor(sb,.25,sb2),tone,'x1="0" y1="0" x2="0" y2="1"')}${lg('h',mixCor(hc,.12,'#d9935a'),mixCor(hc,.3,'#080302'),'x1=".3" y1="0" x2=".6" y2="1"')}${lg('r',mixCor(L.sh,.12,'#fff2cf'),mixCor(L.sh,.2,'#1c0d2a'))}${roupa==='jeans'?lg('j','#5b8cc9','#335a92'):''}${roupa==='canarinho'?lg('c','#ffdc3d','#f0b400'):''}${roupa==='terno'?lg('t','#364264','#1c2440'):''}${roupa==='jaleco'?lg('w','#ffffff','#d3dbe7'):''}${rg('b','#ff4d4d',tem('blush')?.5:fem||kid?(claro?.26:.17):(claro?.13:.08))}${rg('o',sb2,.5)}<radialGradient id="${id}i" cx=".5" cy=".7" r=".62"><stop offset="0" stop-color="${ic}"/><stop offset=".72" stop-color="${mixCor(iris,.12,'#c98a62')}"/><stop offset="1" stop-color="${mixCor(iris,.55,'#080302')}"/></radialGradient><clipPath id="${id}cc"><circle cx="60" cy="60" r="60"/></clipPath></defs>${AV_CENA?'<g>':`<g clip-path="url(#${id}cc)"><rect width="120" height="120" fill="url(#${id}g)"/><g opacity=".85">${cen[2]()}</g><rect width="120" height="120" fill="#fff" opacity=".14"/>`}`;
   // enquadramento: criança tem a cabeça maior e o corpo pequeno
   const T=baby?'translate(1.2 19) scale(.98)':kid?`translate(2.4 ${nAv(17-age*.75)}) scale(.96)`:teen?'translate(4.2 9.5) scale(.93)':'translate(5.4 10.5) scale(.91)';
   s+=`<g transform="${T}">`+(H.b||'');
   const cw=baby?.56:kid?nAv((.62+age*.018)*100)/100:teen?.9:1,cy=baby?-9:kid?nAv(-6.5+age*.3):0;
-  s+=`<g transform="translate(${nAv(60-60*cw)} ${cy}) scale(${cw} 1)"><rect x="0" y="118" width="120" height="30" fill="${mixCor(L.sh,.2,'#1c0d2a')}"/>`;
+  s+=`<g transform="translate(${nAv(60-60*cw)} ${cy}) scale(${cw} 1)">${AV_CENA?`<path d="M9 116H111C117 125 119 136 119 148H1C1 136 3 125 9 116Z" fill="${mixCor(L.sh,.2,'#1c0d2a')}"/>`:`<rect x="0" y="118" width="120" height="30" fill="${mixCor(L.sh,.2,'#1c0d2a')}"/>`}`;
   s+=forma(fem||kid?'M51.5 70L51.5 86C51 92 47 95 42 96.5L78 96.5C73 95 69 92 68.5 86L68.5 70Z':'M48.5 68L48.5 86C48 91 44 93.5 38 95L82 95C76 93.5 72 91 71.5 86L71.5 68Z',`url(#${id}n)`)+corpoRoupa(roupa,L.sh,tone,id,fem||teen,sb)+'</g>';
   // sombra do queixo no pescoço
   s+=`<g transform="translate(0 ${cy})">`+forma(fem||kid?'M51.5 78C55 91 65 91 68.5 78Z':'M48.5 78C53 92 67 92 71.5 78Z',sb2,.42)+'</g>';
@@ -1757,7 +1879,8 @@ function avatar(L,g,age,cor,mood,bg){
   const olho=`<g transform="translate(${cx0} 52.5) scale(${ek} ${nAv((alegre?.96:1)*ek*100)/100})"><ellipse cy="-1" rx="8" ry="7" fill="url(#${id}o)" opacity=".5"/><path d="${EB}" fill="#fffdfb"/><g clip-path="url(#${id}e)">`;
   const olhoFim=`<path d="M-7-6H7V.5C4.5-2.4 3-2.7 .4-2.8C-2.6-2.8-4.5-1.9-7 .8Z" fill="#4a2a3a" opacity=".22"/></g><path d="M-6.9 1.5C-6-3.7-2.8-5.5 .6-5.4C4.3-5.3 6.3-2.7 6.5 .8C5.2-2.1 3.2-3.7 .5-3.8C-2.5-3.8-4.8-2.3-6.9 1.5Z" fill="${cil}"/>${fem&&age>=10?`<path d="M-6.6 .8C-7.6 .2-8.6-1-9.3-2.6C-7.8-2-6.6-1.8-5.8-1.8ZM-5-2.2C-6-2.8-6.9-3.9-7.3-5C-6-4.3-4.8-3.8-3.6-3.7Z" fill="${cil}"/>`:''}<path d="M-5 3.3C-3 5.8 2.8 6 5.2 2.8" stroke="${sb2}" stroke-width=".8" fill="none" opacity=".6" stroke-linecap="round"/><path d="M-5.6-4.3C-3.5-7 3-7.2 5.6-4.1" stroke="${sb2}" stroke-width=".7" fill="none" opacity=".4" stroke-linecap="round"/></g>`;
   const ir=(x)=>`<circle cx="${x}" cy=".1" r="${baby||kid?4.5:4.15}" fill="url(#${id}i)"/><circle cx="${x}" cy=".1" r="2.05" fill="#120806"/><circle cx="${x-1.4}" cy="-1.5" r="1.25" fill="#fff"/><circle cx="${x+1.5}" cy="1.5" r=".6" fill="#fff" opacity=".8"/>`;
-  s+=olho+ir(.7)+olhoFim+espelhoAv(olho+`<g transform="translate(.7 0) scale(-1 1) translate(-.7 0)">${ir(1.3)}</g>`+olhoFim);
+  if(AV_CENA==='dorme')s+=(u=>u+espelhoAv(u))(traco('M42 53.500C44.500 57.800 53.500 57.800 56 53.500',cil,2)+traco('M43.500 55.500L41.500 57.500M46.500 57L45.500 59.300M50 57.400V59.800',cil,1.1,fem?.9:.45));
+  else s+=olho+ir(.7)+olhoFim+espelhoAv(olho+`<g transform="translate(.7 0) scale(-1 1) translate(-.7 0)">${ir(1.3)}</g>`+olhoFim);
   if(tem('blush')&&age>=12)s+=(u=>u+espelhoAv(u))(forma('M42.5 50C44 44.5 53 43.5 56 49C52 46 46 46 42.5 50Z','#8e3fb0',.55));
   // sobrancelhas
   const br=['#e2ddd3','#c9a24a','#d9a066'].includes(L.hc)&&!old?mixCor(L.hc,.45,'#5a3416'):mixCor(bc,.15,'#1a0b06'),bw=baby?.9:kid?1.8:fem?2.1:3.3,al=alegre?-.8:0,ta=triste?2.4:0;
@@ -17447,6 +17570,755 @@ function die(c){
   const ob=`${P.nome} (${P.ano0??ANO0}–${year()})\nCausa da morte: ${mor.causa}.\n${mor.porque}\n\nNasceu ${P.cid.startsWith('interior')?'no ':'em '}${P.cid}, ${R().nome}, numa família de classe ${CLS[P.cls].n.toLowerCase()}.\n\nEscolaridade: ${ED[P.ed]}${P.cur?' em '+P.cur:''}\nÚltima ocupação: ${P.apos?'aposentad'+o_a():P.job?P.job.n:'nenhuma'}\nFilhos: ${P.fil.length}\nPatrimônio deixado: ${R$(tot)}\nFelicidade no fim da vida: ${P.s.fel}%${P.flags.boi?`\nTorcia para o boi ${P.flags.boi}.`:''}${P.flags.pet?`\nNunca esqueceu ${P.flags.pet}.`:''}`;
   escolhaFimDeVida(ob);
   render();save();
+  CENA.passar(P.morte.causa);
+}
+
+// ---------- 0.50: a cena final. Cada causa de morte tem a sua mini cutscene ----------
+// Tudo aqui é cosmético: nunca usa o sorteio do jogo, nunca muda o personagem e nunca mostra sangue nem o golpe.
+// Cada cena é uma lista de planos [desenho, legenda, som]; o rosto, a roupa e a família são os da própria vida que acabou.
+const CENA=(()=>{
+  // ===== ferramentas de desenho (quadro de 360 x 400) =====
+  let DEFS=[],N=0,sem=7;
+  const id=()=>'cs'+(++N),al=()=>{sem=sem*16807%2147483647;return sem/2147483647},en=(a,b)=>nAv(a+al()*(b-a)),rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const grad=(cs,x=0)=>{const k=id();DEFS.push(`<linearGradient id="${k}" x1="0" y1="0" x2="${x}" y2="${1-x}">${cs.map((c,i)=>`<stop offset="${nAv(i/(cs.length-1)*100)/100}" stop-color="${c}"/>`).join('')}</linearGradient>`);return `url(#${k})`};
+  const halo=c=>{const k=id();DEFS.push(`<radialGradient id="${k}"><stop offset="0" stop-color="${c}"/><stop offset=".45" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`);return `url(#${k})`};
+  const op=o=>o<1?` opacity="${o}"`:'';
+  const re=(x,y,w,h,f,o=1,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${r?` rx="${r}"`:''}${op(o)}/>`;
+  const ci=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${op(o)}/>`,ov=(x,y,a,b,f,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"${op(o)}/>`;
+  const F=forma,Li=traco,em=(x,y,h,s=1,r=0,fx=1)=>`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''} scale(${s*fx} ${s})">${h}</g>`;
+  const luz=(x,y,r,c,o=1)=>ci(x,y,r,halo(c),o),tx=(x,y,t,s,c,ex='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-family="Rubik,Arial,sans-serif" font-weight="800" text-anchor="middle"${ex}>${esc(t)}</text>`;
+  // movimento: de (x0,y0,s0,r0) para (x,y,s,r)
+  const mo=(h,o={})=>{const {x=0,y=0,s=1,r=0,x0=0,y0=0,s0=1,r0=0,d=3.4,at=0,e='ease-in-out',n=1,v=0,org=''}=o;return `<g class="csm" style="--x:${x}px;--y:${y}px;--s:${s};--r:${r}deg;--x0:${x0}px;--y0:${y0}px;--s0:${s0};--r0:${r0}deg;animation:csVai ${d}s ${e} ${at}s ${n} ${v?'alternate':'normal'} both${org?`;transform-box:view-box;transform-origin:${org}`:''}">${h}</g>`};
+  const fa=(h,a,b,d=1,at=0,n=1,v=0)=>`<g style="--a:${a};--b:${b};animation:csTom ${d}s ease-in-out ${at}s ${n} ${v?'alternate':'normal'} both">${h}</g>`;
+  const pisca=(h,d=.5,at=0,a=0,b=1)=>fa(h,a,b,d,at,'infinite',1),boia=(h,y=6,d=2.2,at=0,x=0,r=0)=>mo(h,{y,x,r,d,at,n:'infinite',v:1});
+  const cam=(h,o={})=>mo(h,{s0:1.02,s:1.12,d:5,e:'ease-out',org:'180px 200px',...o});
+  // capa: clarão ou escuridão por cima de tudo (some para quem pediu menos movimento)
+  const capa=(c,a,b,d=.6,at=2.6)=>`<g class="cscapa">${fa(re(-60,-60,480,520,c),a,b,d,at)}</g>`,apaga=(at=2.7,d=.7)=>capa('#000',0,1,d,at),clarao=(at=1.8,c='#fff')=>`<g class="cscapa" style="opacity:0;animation:csClarao 1.4s ease-out ${at}s both">${re(-60,-60,480,520,c)}</g>`;
+  const treme=(h,at=0,n=8)=>`<g class="csm" style="animation:csTreme .11s linear ${at}s ${n}">${h}</g>`;
+  const filtro=c=>{const k=id();DEFS.push(`<filter id="${k}" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="${c}"/><feComposite in2="SourceAlpha" operator="in"/></filter>`);return k};
+  const sombra=(h,c='#0a0b18')=>`<g filter="url(#${filtro(c)})">${h}</g>`;
+  // luz ambiente: multiplica as cores do personagem para combinar com o lugar
+  const tinge=(h,[r,g,b])=>{const k=id();DEFS.push(`<filter id="${k}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix values="${r} 0 0 0 0 0 ${g} 0 0 0 0 0 ${b} 0 0 0 0 0 1 0"/></filter>`);return `<g filter="url(#${k})">${h}</g>`};
+  const NOITE=[.62,.66,.95],FOGO=[1,.72,.52],HOSP=[.86,.96,1],TARDE=[1.02,.86,.74],CINZA=[.72,.74,.78],ALIEN=[.82,.68,1];
+
+  // ===== personagem =====
+  const L=(o={})=>{const l={...P.look,...o};if(o.farda){l.c='camiseta';l.sh=o.farda;l.hat='nenhum';l.acc=(l.acc||[]).filter(x=>!/fone|oculossol/.test(x))}return l};
+  function busto(x,y,s,o={}){
+    AV_CENA=o.dorme?'dorme':'aberto';let h='';
+    try{h=avatar(o.L||L(o),o.g||P.g,o.age??P.age,o.cor||P.cor,o.mood??45,'')}finally{AV_CENA=null}
+    return `<g transform="translate(${nAv(x-60*s)} ${nAv(y-52*s)}) scale(${s})">${h.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`;
+  }
+  
+  // quem aparece de passagem não tem a cara do personagem
+  const anon=o=>{if(!o.g||o.L)return o;const v=o.g==='F'?['longo','coque','rabo','chanel','cacheado']:['curto','degrade','crespo','raspado'];return {age:32,cor:'Parda',...o,L:{t:1,h:v[Math.floor(al()*v.length)],hc:'#1d1410',sh:o.sh||'#4a5a7a',c:o.c||'camiseta',hat:o.hat||'nenhum',acc:[]}}};
+  // figura de corpo inteiro; (x,y) é o chão entre os pés
+  function gente(x,y,s,o={}){
+    o=anon(o);const l=o.L||L(o),pele=TONE[o.cor||P.cor][l.t??1],ca=mixCor(l.sh,.08,'#1c0d2a'),cal=o.calca||(o.farda?mixCor(o.farda,.25,'#101510'):'#2b3352'),p=o.pose||'pe',age=o.age??P.age,k=id();
+    const per=(d,c)=>Li(d,c,13),bra=(d,m)=>Li(d,ca,11)+ci(m[0],m[1],5.6,pele);
+    const P0={pe:[['M-8 -52L-9 -6','M8 -52L9 -6'],['M-19 -82C-26 -70 -26 -60 -24 -50',[-24,-45]],['M19 -82C26 -70 26 -60 24 -50',[24,-45]]],
+      anda:[['M-6 -52L-13 -28L-22 -7','M6 -52L15 -28L13 -6'],['M-18 -82C-26 -72 -28 -62 -20 -52',[-17,-48]],['M18 -82C28 -74 30 -64 32 -56',[33,-51]]],
+      corre:[['M-6 -52L-20 -34L-38 -40','M6 -52L25 -38L20 -8'],['M-18 -82C-32 -78 -36 -66 -24 -58',[-20,-56]],['M18 -82C32 -74 36 -80 40 -92',[41,-97]]],
+      alto:[['M-8 -52L-10 -6','M8 -52L10 -6'],['M-19 -82C-32 -90 -34 -108 -30 -122',[-29,-127]],['M19 -82C32 -90 34 -108 30 -122',[29,-127]]],
+      senta:[['M-8 -44L-20 -26L-18 -4','M8 -44L20 -26L18 -4'],['M-19 -82C-28 -66 -26 -52 -16 -40',[-14,-36]],['M19 -82C28 -66 26 -52 16 -40',[14,-36]]],
+      joelho:[['M-8 -46L-18 -10L-34 -6','M8 -46L22 -28L20 -6'],['M-19 -82C-26 -70 -26 -56 -14 -48',[-10,-46]],['M19 -82C28 -72 28 -56 24 -40',[23,-35]]]}[p];
+    DEFS.push(`<clipPath id="${k}"><path d="M-44-190H44V-92L25-86L21-60H-21L-25-86L-44-92Z"/></clipPath>`);
+    const pe=P0[0].map(d=>{const m=d.match(/L(-?\d+) (-?\d+)$/);return p==='corre'&&d===P0[0][0]?ci(m[1],m[2],7,'#1b1a22'):ov(+m[1]+(p==='anda'||p==='corre'?3:0),+m[2]+3,9,4.6,'#1b1a22')}).join('');
+    const h=pe+per(P0[0][0],mixCor(cal,.2,'#000000'))+per(P0[0][1],cal)+bra(P0[1][0],P0[1][1])+F('M-23-88C-12-94 12-94 23-88L19-46C10-42-10-42-19-46Z',ca)+`<g clip-path="url(#${k})">${busto(0,-114,.52,{...o,L:l,age})}</g>`+(o.capacete?em(0,-114,capacete(o.capacete),.52):'')+bra(P0[2][0],P0[2][1])+(o.mais||'');
+    return em(x,y,h,s*(age<13?.72:age<17?.9:1),o.r||0,o.vira?-1:1);
+  }
+  const capacete=(c='#59683a')=>F('M-29-14C-32-46-16-60 0-60C16-60 32-46 29-14C33-12 34-7 30-5C12-14-12-14-30-5C-34-7-33-12-29-14Z',c)+F('M-20-46C-12-56 4-56 10-54C-4-52-14-44-18-30Z','#fff',.18)+Li('M-28-12C-12-20 12-20 28-12',mixCor(c,.4,'#000000'),2);
+  // silhuetas iguais são desenhadas uma vez só e repetidas com <use>
+  let MOLDES={};
+  const sil=(x,y,s,o={},c)=>{o=anon(o);const k=JSON.stringify(o);if(!MOLDES[k]){const h=gente(0,0,1,o),n=id();DEFS.push('<g id="'+n+'">'+h+'</g>');MOLDES[k]=n}return sombra(em(x,y,'<use href="#'+MOLDES[k]+'"/>',s),c)};
+  const FARDA={pm:'#6d7f94',pc:'#23262e',pf:'#23262e',bm:'#b5402a',mb:'#7a8896',fab:'#4d6284',eb:'#59683a'},CORPO={pm:'PM',pc:'POLÍCIA CIVIL',pf:'POLÍCIA FEDERAL',bm:'BOMBEIROS',mb:'MARINHA',fab:'FAB',eb:'EXÉRCITO'};
+  const fd=()=>FARDA[P.farda?.corp]||'#59683a',soldado=(o={})=>({farda:fd(),capacete:P.farda?.corp==='bm'?'#e8c21a':mixCor(fd(),.1,'#000000'),...o});
+  // quem fica: uma pessoa de verdade da vida (par, filho, mãe, pai, amigo)
+  const parente=()=>{const v=[P.par,...(P.fil||[]).filter(f=>f.a>=4),...(P.pais||[])].filter(n=>n&&n.vivo!==false&&n.look&&TONE[n.cor||P.cor]);return v[0]||null};
+  const deles=n=>({L:n.look,g:n.g,age:n.a??30,cor:n.cor||P.cor}),pri=n=>String(n?.n||'').split(' ')[0];
+
+  // ===== céus, tempo e partículas =====
+  const CEU={noite:['#060a1c','#142350','#3c3c74'],madrugada:['#0a1126','#2b3a68','#96738f'],aurora:['#3a5687','#ea927c','#ffdca6'],tarde:['#2b1a4f','#c2496a','#ffb066'],dia:['#3f9bd8','#a6daf2','#fdf3d4'],chuva:['#141b28','#2f3e54','#57677c'],fogo:['#17080d','#7a1f16','#f08a2c'],poeira:['#4e301c','#a86f3e','#e8c083'],alien:['#0b0420','#3b1466','#a0405f'],cinza:['#2a2e38','#5b616e','#9a9ca2'],mata:['#04120f','#0d2c26','#1f4a3a'],dourado:['#f0a04b','#ffd27a','#fff3cf']};
+  const estrelas=(n=46,h=230)=>rep(n,()=>ci(en(0,360),en(0,h),en(.5,1.5),'#fff',en(.35,.95)))+pisca(rep(8,()=>ci(en(10,350),en(5,h*.8),1.7,'#fff')),1.1);
+  const ceu=(t,o={})=>re(-60,-60,480,520,grad(CEU[t]))+(['noite','madrugada','alien'].includes(t)&&!o.seco?estrelas():'');
+  const lua=(x=280,y=70,r=22)=>luz(x,y,r*3.4,'#cfe0ff',.4)+ci(x,y,r,'#f3f0dc')+ci(x-r*.3,y-r*.2,r*.2,'#dcd6bd')+ci(x+r*.35,y+r*.3,r*.14,'#dcd6bd'),sol=(x,y,r=34)=>luz(x,y,r*4,'#ffe08a',.8)+ci(x,y,r,'#fff1b8');
+  const nuvem=(x,y,s,c='#fff',o=.6)=>em(x,y,F('M-44 10C-56 10-56-6-42-6C-40-22-16-26-8-14C4-28 28-20 26-6C42-8 46 10 32 10Z',c,o),s);
+  const cai=(h,d,at=0)=>`<g class="csm" style="--y0:-400px;--y:0px;--x:0px;--x0:0px;animation:csVai ${d}s linear ${-at}s infinite">${h}${em(0,400,h)}</g>`;
+  const chuva=(o=.5)=>cai(Li(rep(46,()=>{const x=en(-20,380),y=en(0,400);return `M${x} ${y}l-4 17`}),'#cfe3ff',1.2,o),.62)+cai(Li(rep(26,()=>{const x=en(-20,380),y=en(0,400);return `M${x} ${y}l-6 26`}),'#fff',1.6,o*.6),.45,.2);
+  const cinzas=(c='#e9e3dc',n=34,d=6)=>cai(rep(n,()=>ci(en(0,360),en(0,400),en(.8,2.4),c,en(.3,.85))),d);
+  const petalas=(c='#ffb7c9',n=16,d=7)=>cai(rep(n,()=>em(en(0,360),en(0,400),F('M0-5C4-4 4 3 0 6C-4 3-4-4 0-5Z',c,.9),en(.7,1.5),en(0,180))),d);
+  const poeira=(c='#ffeab0',n=18)=>rep(n,()=>boia(ci(en(0,360),en(60,380),en(.8,2.2),c,en(.25,.7)),en(-34,-10),en(2.4,5),0,en(-10,10)));
+  const sobe=(c='#ffd48a',n=16)=>rep(n,()=>{const x=en(20,340),d=en(1.8,3.6);return mo(fa(ci(x,en(330,400),en(.9,2.3),c),.95,0,d,-en(0,3),'infinite'),{y:-en(160,320),x:en(-30,30),d,at:-en(0,3),n:'infinite',e:'linear'})});
+  const fumo=(x,y,s=1,c='#2a2a33',n=6)=>em(x,y,rep(n,i=>mo(fa(ci(0,0,24,halo(c)),.95,0,3.4,-i*.56,'infinite'),{y:-120,x:en(-26,34),s0:.4,s:2.6,d:3.4,at:-i*.56,n:'infinite',e:'linear'})),s);
+  const chama=(x,y,s=1)=>em(x,y,luz(0,-20,70,'#ff8a2a',.55)+`<g class="cschama">${F('M-22 0C-34-26-12-34-14-58C-2-48 2-40 4-28C10-36 10-44 9-52C26-36 30-14 20 0Z','#e2451b')+F('M-14 0C-22-18-6-26-6-40C4-32 6-24 8-16C18-14 16-4 12 0Z','#ff9a2e')+F('M-7 0C-11-10-1-14 0-22C6-14 9-6 6 0Z','#ffe27a')}</g>`,s);
+  const sirene=(x,y,r=120)=>pisca(luz(x-16,y,r,'#ff2b3a',.75),.28)+pisca(luz(x+16,y,r,'#2d6bff',.75),.28,.28);
+  const passaros=(x=120,y=120,c='#1b1a2c')=>mo(rep(6,i=>em(x+i*17-(i%2)*8,y+(i%3)*11,`<g class="csasa">${Li('M-7-3C-4-7-1-4 0 0C1-4 4-7 7-3',c,2)}</g>`)),{x:70,y:-60,d:6,e:'linear'});
+  const chao=(y,...c)=>re(-60,y,480,460-y,grad(c.length>1?c:[c[0],c[0]]));
+
+  // ===== lugares =====
+  function predios(y,c,lz='#ffd98a',o={}){let x=-24,h='';while(x<384){const w=en(22,42),a=en(o.a0||36,o.a1||120);h+=re(x,y-a,w,a+4,mixCor(c,al()*.12));if(!o.escuro)for(let j=y-a+8;j<y-8;j+=11)for(let i=x+5;i<x+w-6;i+=8)if(al()<.34)h+=re(nAv(i),nAv(j),3.4,5,lz,.85);x+=w+en(-2,4)}return h}
+  function morro(y=240,noite=1){
+    let h=F(`M-20 ${y+60}C40 ${y-30} 90 ${y-90} 180 ${y-104}C270 ${y-96} 330 ${y-34} 390 ${y+40}V420H-20Z`,noite?'#151628':'#4c6b46');const cs=noite?['#2c2944','#3a2c43','#27334f','#40303c']:['#c9764e','#d8a05e','#7fa6b8','#c9c2ae','#b4646a'];
+    for(let l=0;l<9;l++){const by=y-86+l*23,half=70+l*20;for(let x=180-half;x<180+half;x+=en(19,28)){const w=en(17,25),a=en(15,23);h+=re(nAv(x),nAv(by-a+en(-4,4)),w,a+8,cs[Math.floor(al()*cs.length)])+re(nAv(x-1),nAv(by-a-1),w+2,3,noite?'#12111f':'#8a5a43');if(al()<.55)h+=re(nAv(x+w*.34),nAv(by-a*.6),5,6,noite?'#ffd27a':'#33405a',.95)}}return h}
+  const poste=(x,y,s=1,l='#ffd98a')=>em(x,y,luz(18,-116,74,l,.7)+F('M8-112L-34 4H74L30-112Z',l,.13)+Li('M0 0V-112C0-122 12-122 18-118','#11131f',4)+ov(20,-116,8,3.5,'#fff3cf'),s);
+  const mata=(c=['#0c2420','#071713','#030c0a'],n=[7,5,4])=>c.map((k,j)=>rep(n[j],i=>{const x=nAv((i+.5)*360/n[j]+en(-20,20)),w=6+j*7;return F(`M${x-w/2} 420C${x-w*.4} 260 ${x-w*.7} 120 ${x-w*.2} -10H${x+w*.3}C${x+w*.6} 140 ${x+w*.3} 280 ${x+w*.8} 420Z`,k)})+rep(6,()=>{const x=en(0,360),y=en(-10,60+j*10);return ov(x,y,en(36,64),en(16,30),k)})+rep(9,()=>{const x=en(-10,370),y=en(350,410);return F(`M${x} ${y}C${x-22} ${y-34} ${x-30} ${y-30} ${x-38} ${y-20}C${x-26} ${y-22} ${x-16} ${y-10} ${x} ${y}C${x+4} ${y-34} ${x+20} ${y-42} ${x+34} ${y-34}C${x+18} ${y-26} ${x+10} ${y-12} ${x} ${y}Z`,k)})).join('');
+  const estrada=(c='#1d1f2b',f='#e8c95a',y=230)=>F(`M168 ${y}H192L420 430H-60Z`,c)+`<g class="csfaixa">${rep(6,i=>{const t=i/6,a=y+t*t*200+6,b=a+6+t*26,w=1+t*5;return F(`M${180-w} ${a}H${180+w}L${180+w*1.5} ${b}H${180-w*1.5}Z`,f)})}</g>`;
+  const mar=(y,c=['#1b5f86','#0b2e4a'],o={})=>re(-60,y,480,460-y,grad(c))+rep(5,i=>boia(Li(`M-40 ${y+14+i*26}q22 -${6+i*2} 44 0t44 0t44 0t44 0t44 0t44 0t44 0t44 0t44 0t44 0`,o.crista||'#bfe6f5',1+i*.5,.22+i*.05),4+i,1.6+i*.3,0,(i%2?-1:1)*16));
+  const quadro=(x,y,w,h,m='')=>re(x-4,y-4,w+8,h+8,'#5a3a26',1,2)+re(x,y,w,h,'#efe2c8')+m;
+  const janela=(x,y,w,h,t='noite',ex='')=>{const k=id();DEFS.push(`<clipPath id="${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>`);return re(x-7,y-7,w+14,h+14,'#e9e2d6',1,3)+`<g clip-path="url(#${k})">${re(x,y,w,h,grad(CEU[t]))}${ex}</g>`+re(x+w/2-2,y,4,h,'#e9e2d6')+re(x,y+h/2-2,w,4,'#e9e2d6')};
+  const cortina=(x,y,w,h,c='#cf7d68')=>`<g class="cscort">${F(`M${x} ${y}H${x+w}C${x+w-4} ${y+h*.4} ${x+w*.7} ${y+h*.7} ${x+w*.8} ${y+h}H${x}Z`,c,.94)}${Li(`M${x+w*.3} ${y+4}C${x+w*.28} ${y+h*.5} ${x+w*.3} ${y+h*.8} ${x+w*.28} ${y+h-4}M${x+w*.6} ${y+4}C${x+w*.56} ${y+h*.5} ${x+w*.5} ${y+h*.8} ${x+w*.52} ${y+h-4}`,'#00000033',2)}</g>`;
+  // monitor cardíaco: bate e, se for o caso, vira uma linha reta
+  const ecg=(x,y,s=1,reta=1,c='#4dffa0')=>em(x,y,re(-62,-40,124,80,'#1d2733',1,8)+re(-55,-33,110,66,'#04130e',1,4)+Li(rep(4,i=>`M-55 ${-20+i*14}H55`)+rep(6,i=>`M${-44+i*18} -33V33`),'#0f3b2c',.8)+`<path class="csecg" pathLength="100" d="M-55 4H-44L-40-4L-36 4L-33 10L-28-24L-23 20L-19 4H-8L-4-4L0 4L3 10L7-20L12 17L16 4${reta?'H55':'H26L30-4L34 4L37 9L41-18L45 14L49 4H55'}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"/>`+luz(0,0,80,c,.16),s);
+  const soro=(x,y,s=1)=>em(x,y,Li('M0 0V-150M-14 0H14M-10-150H10','#b9c3cc',3)+F('M-22-146H-4V-116C-4-110-22-110-22-116Z','#dff3ff',.85)+F('M-22-132H-4V-116C-4-110-22-110-22-116Z','#8fd0f0',.8)+Li('M-13-112C-13-60 20-60 26-34','#dff3ff',1.6)+mo(ci(-13,-108,1.8,'#8fd0f0'),{y:14,d:1.1,n:'infinite',e:'ease-in'}),s);
+  // cama vista de cima, com quem dorme
+  const leito=(x,y,s,o={})=>em(x,y,re(-92,-96,184,330,o.madeira||'#c9d5de',1,14)+re(-84,-88,168,320,'#f4f6f8',1,10)+F('M-62-78C-30-86 30-86 62-78C70-50 70-10 60 4C30 12-30 12-60 4C-70-10-70-50-62-78Z','#ffffff')+F('M-62-78C-30-86 30-86 62-78C66-60 68-30 64-8C40-24-40-24-64-8C-68-30-66-60-62-78Z','#cfdbe6',.6)+em(0,-30,busto(0,0,.98,{dorme:o.acorda?0:1,mood:o.mood??50}),1,o.r||0)+
+    mo(F('M-90 34C-50 22 50 22 90 34V240H-90Z',grad([o.manta||'#8fc4d8',mixCor(o.manta||'#8fc4d8',.35,'#1c2440')]))+F('M-90 34C-50 22 50 22 90 34V52C50 40-50 40-90 52Z','#ffffff',.8)+Li('M-40 60C-30 110-46 160-34 230M36 58C26 120 44 170 30 230','#00000022',3),{y:-2.5,d:o.para?.1:1.9,n:o.para?1:'infinite',v:1})+(o.mais||''),s);
+  const parede=(a,b,p='#6d5a4a')=>re(-60,-60,480,400,grad([a,b]))+re(-60,322,480,140,grad([p,mixCor(p,.5,'#000000')]))+re(-60,316,480,7,mixCor(p,.35,'#ffffff'));
+  const hospital=(o={})=>parede('#cfe3ea','#9fbccb','#7f97a5')+janela(38,54,96,112,o.t||'madrugada',o.fora||(o.t==='chuva'?chuva(.4):''))+soro(300,322,1.05)+ecg(236,118,.62,o.reta??0)+Li('M236 143V200','#7d8d99',4)+
+    em(196,318,F('M-116 0L-96-44H104L118 0Z','#dfe8ee')+re(-120,-2,240,12,'#93a7b4',1,4)+Li('M-104 10V34M108 10V34','#6d808d',5)+re(-118,-86,10,96,'#93a7b4',1,4)+F('M-104-50C-96-70-56-72-48-50C-46-38-100-38-104-50Z','#ffffff')+`<g>${em(-74,-58,busto(0,0,.5,{dorme:1,mood:45}),1,-14)}</g>`+mo(F('M-58-46C-30-62 40-60 104-46L116 0H-66Z',grad(['#8fc4d8','#5a93ad']))+F('M-58-46C-50-50-40-52-34-53L-46 0H-66Z','#fff',.8),{y:-2,d:1.8,n:'infinite',v:1}))+(o.mais||'');
+  const quarto=(o={})=>parede(o.a||'#3a3150',o.b||'#574463','#4a3328')+janela(210,56,104,126,o.t||'noite',o.fora||'')+cortina(200,48,34,150,o.cor||'#a45a5a')+em(320,48,cortina(0,0,34,150,o.cor||'#a45a5a'),1,0,-1)+(o.mais||'');
+
+  // ===== veículos e objetos =====
+  const roda=(x,y,r=11)=>ci(x,y,r,'#14141a')+ci(x,y,r*.5,'#8b919c');
+  const carro=(c='#b8343c',o={})=>F('M-70 0C-72-14-66-20-52-22L-34-42C-30-46 20-48 28-42L46-24C62-22 70-18 70 0Z',c)+F('M-44-24L-30-39H-4V-24ZM2-24V-39H22L36-24Z',o.v||'#bfe0f0')+F('M-70-6H70V0H-70Z','#000',.25)+roda(-42,0)+roda(42,0)+ci(67,-12,4,'#fff3b0')+ci(-68,-12,3,'#ff4a3a')+(o.farol?F('M68-16L190-40V24L68-6Z','#fff3b0',.32):'')+(o.txt?re(-36,-18,66,9,o.fx||'#fff')+tx(-3,-11,o.txt,7.5,o.tc||'#17305e'):'')+(o.gir?re(-12,-51,18,6,'#222')+pisca(ci(-8,-49,4,'#ff2b3a'),.25)+pisca(ci(2,-49,4,'#2d6bff'),.25,.25):'');
+  const viatura=()=>carro('#e9edf2',{txt:'POLÍCIA',gir:1}),ambulancia=()=>F('M-78 0V-58C-78-62-76-64-72-64H34C40-64 44-62 48-56L66-30C76-28 80-22 80 0Z','#f7f9fb')+F('M36-56H46L60-32H36Z','#a9d3e8')+re(-78,-24,156,8,'#e2483d')+re(-48,-52,9,26,'#e2483d')+re(-56.5,-43.500,26,9,'#e2483d')+tx(2,-34,'SAMU 192',11,'#e2483d')+roda(-46,0,13)+roda(48,0,13)+re(-10,-71,28,8,'#333',1,3)+pisca(ci(-2,-68,6,'#ff2b3a'),.25)+pisca(ci(12,-68,6,'#2d6bff'),.25,.25);
+  const moto=(c='#d8432f')=>roda(-30,0,15)+roda(32,0,15)+Li('M-30 0L-8-22L20-20L32 0M20-20L14-38L4-42','#444b58',4)+F('M-14-24C-10-36 8-36 18-26L10-14H-8Z',c)+F('M-34-28C-24-34-14-30-12-24H-32Z','#1d1d24')+ci(20,-30,4,'#fff3b0');
+  const heli=(o={})=>boia((o.foco?`<g class="csfoco">${F('M-6 8L-86 260H86L10 8Z','#dff0ff',.24)}</g>`:'')+F('M-34 0C-36-18-12-24 8-20C22-18 26-8 24 0C20 10-28 12-34 0Z',o.c||'#20263a')+F('M-30-2C-30-14-20-18-10-17V0Z','#a9d3e8',.8)+F('M22-10L70-14V-8L24 0ZM66-26L74-26L76-6H68Z',o.c||'#20263a')+Li('M-26 16H20M-18 8V16M10 8V16','#20263a',2.5)+`<g class="csrotor">${re(-60,-29,120,3,'#0c0f18',.75,1)}</g>`+re(-3,-28,5,9,'#20263a'),5,1.4,0,8);
+  const barco=(c='#9a4b34')=>F('M-60-14H64C58 4 48 12 36 14H-38C-50 10-58-2-60-14Z',c)+F('M-60-14H64L62-8H-59Z','#fff',.5)+F('M-20-14V-34H12L22-14Z','#e9dcc4')+re(-14,-30,10,9,'#3a5a78')+re(0,-30,10,9,'#3a5a78');
+  const navio=(c='#4a5866')=>F('M-150-10H150C146 14 132 30 116 34H-120C-138 24-146 8-150-10Z',c)+F('M-70-10V-40H-20V-64H36V-40H70V-10Z',mixCor(c,.25))+Li('M8-64V-100M-6-88H22','#2b3440',3)+rep(7,i=>ci(-96+i*32,6,3.4,'#ffe6a0'));
+  const drone=(c='#15171f')=>boia(F('M-9-4H9L6 5H-6Z',c)+Li('M-9-2L-24-8M9-2L24-8',c,3)+`<g class="csrotor">${re(-36,-12,24,2,c,.8)+re(12,-12,24,2,c,.8)}</g>`+pisca(ci(0,2,2.2,'#ff3b30'),.3),7,.9,0,10);
+  const nave=(s='kharun')=>s==='colmeia'?F('M-90 0C-70-34-40-20-20-40C0-54 26-36 40-30C64-28 84-14 90 0C70 24 40 14 20 30C-4 38-30 20-50 20C-70 18-84 12-90 0Z','#2f3b1c')+rep(9,i=>ci(-60+i*15,(i%3)*7-6,4,'#d9ff5a',.9))+Li('M-60 18C-70 40-58 50-66 66M0 32C-6 54 8 60 0 80M54 16C64 36 52 46 62 64','#2f3b1c',5):s==='velari'?ov(0,0,96,13,'#54408f')+ov(0,-5,96,10,'#8f77d6')+F('M-44-8C-42-50 42-50 44-8Z','#b9f5e2',.75)+luz(0,0,110,'#a78bfa',.45)+rep(7,i=>ci(-66+i*22,3,3,'#eafff7')):F('M-110 4L-20-18L112-6L30 16Z','#31243f')+F('M-110 4L-20-18L20-12L-30 8Z','#5d4577')+F('M-10-18L4-44L18-14Z','#31243f')+rep(6,i=>ci(-58+i*24,2,3,'#ff6a4d'));
+  const especie=()=>P.inv?.especie||'kharun',feixe=(x,y,w=60,h=300,c='#b8ffde')=>pisca(F(`M${x-10} ${y}L${x-w} ${y+h}H${x+w}L${x+10} ${y}Z`,c,.34),.5,0,.45,1);
+  const vela=(x,y,s=1)=>em(x,y,luz(0,-34,46,'#ffb648',.6)+re(-6,-24,12,24,'#f7ecd2',1,2)+re(-6,-24,12,4,'#fffaf0',1,2)+Li('M0-24V-29','#333',1.4)+`<g class="cschama">${F('M0-42C7-34 5-27 0-27C-5-27-7-34 0-42Z','#ffd25a')+F('M0-36C3-32 2-28 0-28C-2-28-3-32 0-36Z','#fff6d0')}</g>`,s);
+  const flor=(x,y,s=1,c='#e8516e')=>em(x,y,Li('M0 0C-2-14 2-22 0-34','#3d7a47',2.6)+F('M0-14C8-22 14-20 16-16C10-10 4-10 0-14Z','#4f9a58')+rep(6,i=>em(0,-38,ov(0,-6.500,4,6.500,c),1,i*60))+ci(0,-38,3.8,'#ffd25a'),s);
+  const foto=(x,y,s,o={})=>em(x,y,re(-26,-34,52,64,'#f7f1e3',1,2)+re(-22,-30,44,46,grad(['#8fb7cf','#dfe9dd']))+(()=>{const k=id();DEFS.push(`<clipPath id="${k}"><rect x="-22" y="-30" width="44" height="46"/></clipPath>`);return `<g clip-path="url(#${k})">${busto(0,-8,.44,o)}</g>`})(),s,o.r||0);
+  const celular=(x,y,s,o={})=>em(x,y,luz(0,0,70,'#8ec5ff',.5)+re(-26,-48,52,96,'#14161f',1,8)+re(-22,-42,44,84,grad(o.c||['#dfeeff','#9fc3ee']),1,3)+(o.m||''),s,o.r||0);
+  const flag=(x,y,s=1)=>em(x,y,`<g class="csband">${re(-40,-27,80,54,'#149a4d',1,2)+F('M0-22L34 0L0 22L-34 0Z','#ffd23f')+ci(0,0,12,'#1f3f9e')+Li('M-11-3C-4-6 6-3 11 3','#fff',2.4)}</g>`,s);
+  const placa=(x,y,w,t,c='#e7e0cf',f='#2a2433',s=11)=>re(x-w/2,y-13,w,20,c,1,3)+tx(x,y+1.500,t,s,f);
+  const foco=(c='#ffe7b0',o=.6)=>F('M150-20L40 400H320L210-20Z',c,.12)+ov(180,330,130,34,halo(c),o);
+  const palco=(a='#1a1626',b='#07060d')=>re(-60,-60,480,520,grad([b,a,b]));
+  // ===== planos que se repetem com outra luz, outro lugar e outra legenda =====
+  const rosto=(t,o={})=>cam((o.fundo||ceu(t))+(o.atras||'')+(o.tom?tinge(busto(180,196,2.5,o),o.tom):busto(180,196,2.5,o))+(o.frente||''),{s:1.1,...o.cam});
+  const partida=(t,ch,o={})=>cam(ceu(t)+luz(180,236,170,o.luz||'#fff1c4',.95)+(o.fundo||'')+chao(286,...ch)+F('M168 286H192L250 420H110Z',o.trilha||'#ffffff',.16)+mo(fa(sil(180,372,1.25,{pose:'anda'},'#1a1424'),1,.15,2.6,.9),{y:-74,s:.36,d:4,e:'linear'})+(o.frente||''),{s:1.06});
+  const olhando=(t,o={})=>cam(parede('#262036','#352b45','#1d1826')+janela(74,40,212,214,t,o.fora||(o.chuva?chuva(.45):''))+sil(180,404,1.7,{pose:o.pose||'pe'},'#100c1b')+(o.mais||''),{s:1.1,d:5});
+  const raiox=(m)=>cam(palco('#16202c','#070b12')+re(64,42,232,300,'#dbe9f2',1,8)+re(76,54,208,276,'#0c1822',1,4)+Li('M180 66V318','#7fa3b8',9,.7)+rep(8,i=>Li(`M176 ${92+i*25}C120 ${76+i*25} 96 ${98+i*25} 100 ${122+i*24}M184 ${92+i*25}C240 ${76+i*25} 264 ${98+i*25} 260 ${122+i*24}`,'#a9c8d8',4.5,.42))+F('M170 96C128 84 98 150 98 218C98 262 118 272 146 264C166 258 172 240 172 220Z','#33566b',.8)+F('M190 96C232 84 262 150 262 218C262 262 242 272 214 264C194 258 188 240 188 220Z','#33566b',.8)+m,{s:1.14});
+  const manchas=(c='#dcecf5',n=9)=>rep(n,i=>fa(ci(i%2?en(112,160):en(200,250),en(130,245),en(9,24),halo(c)),0,.9,1.2,.3+i*.2));
+  const objeto=(h,o={})=>cam(palco(o.a,o.b)+foco(o.luz,.75)+poeira('#ffe9b8',12)+h,{s:1.16,d:5});
+  const corredor=(h='',c='#b9cfd8')=>re(-60,-60,480,520,mixCor(c,.55,'#000000'))+F('M-60-60H420L230 160H130Z',mixCor(c,.2,'#000000'))+F('M-60 460H420L230 246H130Z',grad([mixCor(c,.6,'#000000'),mixCor(c,.25,'#000000')]))+re(130,160,100,86,'#f6fbff')+luz(180,203,120,'#ffffff',.8)+rep(4,i=>{const k=1+i*.9;return re(180-22*k,203-54*k,44*k,5*k,'#ffffff',.85,2)})+F('M96 122L112 140V262L96 292Z',mixCor(c,.4,'#000000'))+F('M264 122L248 140V262L264 292Z',mixCor(c,.4,'#000000'))+h;
+  const cidadeNoite=(o={})=>ceu(o.t||'noite')+(o.lua===0?'':lua())+predios(270,'#1a2145')+predios(306,'#10152e','#ffcf7a',{a0:24,a1:80})+chao(304,'#171a2b','#0b0d18');
+  const rua=(h='',o={})=>cidadeNoite(o)+poste(58,336)+poste(286,322,.8)+chao(330,'#22263a','#0f111d')+(o.chuva?chuva():'')+h;
+  const becoF=(h='',o={})=>re(-60,-60,480,520,grad(['#0a0d1e','#1b1d36','#2a2437']))+estrelas(14,90)+F('M-60-60H120L142 210V420H-60Z',grad(['#3a2f42','#1a1524']))+F('M420-60H246L222 210V420H420Z',grad(['#33303f','#171421']))+rep(7,i=>Li(`M-10 ${20+i*52}H${122+i*2}M${242-i*2} ${36+i*52}H380`,'#00000055',1.5))+rep(6,i=>F(`M${142-i*17} ${262+i*26}H${222+i*17}V${290+i*28}H${142-i*17}Z`,i%2?'#2a2638':'#363048'))+luz(182,86,86,'#ffca75',.8)+F('M176 84L92 300H276L190 84Z','#ffca75',.12)+Li('M120 74C150 92 214 90 246 70','#0b0a12',2)+ci(182,86,6,'#fff0c2')+Li('M96 120C140 132 220 132 262 118','#0b0a12',1.5)+em(150,128,F('M0 0H20V24H0Z','#7a4a55')+F('M26 0H42V18H26Z','#4a6a7a'),1)+h;
+  const morroN=(h='',o={})=>ceu(o.t||'noite')+(o.lua===0?'':lua(300,60,18))+morro(250,o.dia?0:1)+chao(372,'#0d0e1a','#07070f')+h;
+  const ruinas=(t='poeira',c='#3a2b28',h='')=>ceu(t)+luz(290,150,120,'#ffb765',.6)+rep(6,i=>{const x=-10+i*66+en(-8,8),a=en(60,150),w=en(38,58);return F(`M${x} 300V${300-a}L${x+w*.3} ${300-a+en(4,26)}L${x+w*.5} ${300-a-en(0,14)}L${x+w*.8} ${300-a+en(10,40)}L${x+w} ${300-a*.6}V300Z`,mixCor(c,al()*.2))+rep(4,j=>re(nAv(x+8+(j%2)*16),nAv(300-a*.55+Math.floor(j/2)*20),8,10,'#120d10',.8))})+chao(296,mixCor(c,.1,'#000000'),mixCor(c,.6,'#000000'))+h;
+  const deserto=(t='poeira',h='')=>ceu(t)+sol(268,120,26)+F('M-60 250C40 206 120 262 210 232C290 208 340 238 420 222V460H-60Z','#c08a50')+F('M-60 296C60 254 150 310 250 276C320 256 360 286 420 274V460H-60Z','#8f6236')+F('M-60 356C80 326 220 372 420 338V460H-60Z','#55391f')+h;
+  // despedidas
+  const honras=()=>cam(ceu('tarde')+sol(180,236,30)+chao(262,'#4a5a3c','#1d2618')+rep(5,i=>sil(38+i*24,300+i*5,.62+i*.03,{pose:'pe',g:i%2?'F':'M'},'#17141f')+sil(322-i*24,300+i*5,.62+i*.03,{pose:'pe'},'#17141f'))+em(180,352,F('M-66-30H66V8H-66Z','#5a3a26')+flag(0,-32,1.45)+re(-74,8,148,10,'#2b1c14'))+em(180,262,F('M-16 0C-18-26 18-26 16 0Z',mixCor(fd(),.1))+re(-20,-2,40,5,mixCor(fd(),.4,'#000000')))+petalas('#ffe08a',10),{s:1.1});
+  const mural=(o={})=>cam(re(-60,-60,480,520,grad(o.ceu||['#5b4a6a','#a3627a','#d98a6a']))+re(28,40,304,276,'#c9866a')+rep(9,j=>rep(6,i=>re(28+i*52-(j%2)*18,42+j*31,48,27,'#b5745a',.5)))+luz(180,160,150,'#ffd98a',.7)+rep(12,i=>em(180,160,F('M-8-96L0-150L8-96Z',i%2?(o.r1||'#ffd23f'):(o.r2||'#e8516e'),.85),1,i*30))+ci(180,160,88,o.disco||'#3b78c9')+tinge(busto(180,168,1.5,{mood:80}),[1,.95,.9])+tx(180,294,pri({n:P.nome}).toUpperCase(),30,'#fff')+chao(316,'#4a3b46','#241c26')+vela(120,352,.9)+vela(150,362,.7)+flor(206,360,.8)+flor(228,364,.9,'#ffd23f')+vela(256,354,.8)+(o.mais??sil(60,398,.8,{pose:'joelho',g:'F'},'#1a1424')),{s:1.1});
+  const espera=(o={})=>{const q=parente();return cam(quarto({t:'noite',fora:lua(262,86,12),mais:re(40,250,150,10,'#7a4f33',1,3)+Li('M56 260V332M176 260V332','#5c3a25',7)+ov(112,248,30,7,'#f3efe6')+ov(112,246,20,4.500,'#d99a52')+luz(112,150,110,'#ffd98a',.55)+Li('M112-60V120','#1a1420',2)+F('M92 134C96 116 128 116 132 134Z','#e8b04a')})+(o.mais||'')+(o.so?'':q?tinge(gente(236,384,1.3,{...deles(q),mood:20,pose:'pe',vira:1}),NOITE):sil(236,384,1.3,{g:'F'})),{s:1.12})};
+  const flores=(t='aurora',mais='')=>cam(ceu(t)+estrada('#3a3a48','#fff',214)+chao(330,'#6a8a4c','#2f4526')+em(180,356,Li('M0 0V-74M-22-50H22','#f7f3ea',9)+tx(0,-46,'♥',10,'#e8516e'))+flor(134,364,1)+flor(152,372,1.2,'#ffd23f')+flor(214,370,1.1,'#b06be0')+flor(232,362,.9)+vela(180,380,.7)+passaros(90,110)+mais,{s:1.1});
+  const memorial=(t='tarde')=>cam(ceu(t)+passaros(60,90)+chao(300,'#5b6a48','#232b1a')+F('M150 300V120L180 88L210 120V300Z','#d9d3c4')+F('M180 88L210 120V300H180Z','#a9a292')+tx(180,170,'★',22,'#b8892b')+rep(5,i=>Li(`M160 ${192+i*14}H200`,'#8a8372',2.4))+em(180,322,ov(-13,10,14,6,'#1b1712')+ov(13,10,14,6,'#1b1712')+F('M-22 8V-26H-6V8ZM6 8V-26H22V8Z','#2b231b')+em(0,-12,capacete(mixCor(fd(),.1))))+flor(118,340,1)+flor(244,342,1,'#ffd23f')+vela(222,344,.7),{s:1.1});
+  // objetos e gente para os últimos planos
+  const multid=(y,s,n=7,p='pe',c='#1a1424',a)=>rep(n,i=>sil(Math.round((i+.5)*360/n),y+(i%2)*6,s,{pose:p,g:i%2?'F':'M',...(a?{age:a}:{})},c));
+  const visita=()=>{const p=parente();return p?em(300,404,tinge(gente(0,0,1.05,{...deles(p),pose:'senta',mood:12,vira:1}),HOSP)):em(296,396,F('M-24 0V-70H-16V-34H22V0H14V-24H-16V0Z','#6d808d'))};
+  const relogio=(x,y)=>em(x,y,ci(0,0,24,'#5a6a76')+ci(0,0,20,'#fff')+Li('M0 0V-13M0 0L9 5','#23303a',2.6));
+  const folhaP=(t,linhas,ex='')=>em(180,214,re(-86,-108,172,206,'#f4efe3',1,3)+tx(0,-84,t,14,'#23201a')+rep(linhas,i=>re(-68,-62+i*18,i%3===2?86:136,4,'#a9a390'))+ex,1,-3);
+  const livro=(x,y,s=1,h='')=>em(x,y,F('M0 0C-24-14-70-14-92-4V-104C-70-114-24-114 0-100C24-114 70-114 92-104V-4C70-14 24-14 0 0Z','#f4efe3')+Li('M0-100V0','#b9ae97',3)+rep(6,i=>Li(`M-78 ${-88+i*13}C-56 ${-94+i*13}-28 ${-94+i*13}-12 ${-86+i*13}`,'#a9a390',2.4))+h,s);
+  const bota=(x,y,s=1,c='#4a3a28',v=1)=>em(x,y,F('M-20 8V-42H8V-15C24-13 32-5 32 8Z',c)+re(-22,8,56,6,'#14100b')+rep(3,i=>Li(`M-2 ${-34+i*9}L9 ${-32+i*9}`,'#e0c08a',2)),s,0,v);
+  const vazio=(h='')=>cam(parede('#b9a58c','#8f7a63','#5d4330')+janela(214,60,96,120,'aurora')+luz(250,140,170,'#ffe2ad',.6)+em(120,330,F('M-34-120C-36-136 36-136 34-120V-60H-34Z','#8a4f3c')+re(-38,-62,76,14,'#a0614a',1,5)+Li('M-30-50V0M30-50V0','#5d3425',7))+h,{s:1.12});
+  const cama=(o={})=>cam(re(-60,-60,480,520,grad([o.a||'#51626e',o.b||'#27323b']))+leito(180,150,1.15,o)+(o.frente||''),{s:1.12});
+  const olhoNoite=(o={})=>rosto('noite',{tom:NOITE,mood:20,...o});
+  const samu=(o={})=>rua(sirene(180,250,150)+mo(em(0,352,ambulancia(),1.15),{x0:-120,x:210,d:3,e:'cubic-bezier(.2,.7,.3,1)'}),o);
+  const socorro=(o={})=>cam(samu(o),{s:1.05});
+
+  const nm=()=>pri({n:P.nome}),q=(m,f)=>P.g==='F'?f:m,fam=()=>{const p=parente();return p?pri(p):'alguém'};
+  // ===== roteiros: chave → [título, trilha, planos] =====
+  const R={
+    // ---- doenças ----
+    dengue:['Água parada','triste',[
+      [()=>cam(ceu('tarde')+sol(70,170,24)+re(-60,216,480,70,'#7a4a55')+rep(12,i=>re(-50+i*40,216,36,70,'#8c5a60',.7))+chao(284,'#6d7a45','#2f3a22')+em(190,330,ov(0,0,86,34,'#17171d')+ov(0,-5,60,20,'#2a3340')+ov(0,-3,56,16,'#7fc0d8',.85)+boia(ov(-10,-4,20,5,'#d9f2fb',.6),0,1.8,0,14))+mo(em(0,0,Li('M-10 4L-26 26M-4 6L-10 32M6 6L14 32M12 3L30 22','#15151c',2)+ov(0,0,20,6,'#15151c')+Li('M-8-4V4M0-5V5M8-4V4','#fff',2)+ci(22,-3,6,'#15151c')+Li('M27 0L40 14','#15151c',2)+pisca(ov(-4,-12,18,6,'#dfeaf5',.7),.07,0,.3,.8),1.5),{x0:300,y0:60,x:176,y:210,d:3.2})),'Um pneu velho no quintal. Dois dedos de água parada.','inseto'],
+      [()=>cama({r:-6,mood:10,manta:'#d8a35c',frente:em(286,120,re(-6,-56,12,86,'#fff',.95,6)+ci(0,36,11,'#e2303a')+mo(re(-3,-40,6,72,'#e2303a'),{y0:46,y:0,d:2.4,org:''}),1.1)}),'Febre de quarenta graus, dor atrás dos olhos, manchas na pele. Parecia só uma virose.','coracao'],
+      [()=>cam(hospital({t:'aurora',reta:1,mais:visita()})),'A dengue grave foi mais rápida do que o soro.','linha']]],
+    pneumonia:['Falta de ar','triste',[
+      [()=>olhando('chuva',{chuva:1}),'Começou com uma tosse, numa semana de chuva.','chuva'],
+      [()=>raiox(manchas('#e8f4fb',14)),'No raio X, uma névoa branca tomou conta dos pulmões.','ar'],
+      [()=>cama({manta:'#8fb4c9',frente:em(180,136,F('M-26 0C-30 26 30 26 26 0C18-12-18-12-26 0Z','#d6eef5',.8)+Li('M0 18C6 60 70 50 110 90','#d6eef5',4,.8))}),`${'Cada respiração ficou mais curta que a anterior. Até que veio o silêncio.'}`,'linha']]],
+    tuberculose:['O tratamento interrompido','triste',[
+      [()=>raiox(manchas('#fff4cf',7)),'Três semanas de tosse. A doença tem cura, e o remédio é de graça.','ar'],
+      [()=>objeto(em(180,250,re(-92,-96,184,140,'#f4efe3',1,6)+re(-92,-96,184,24,'#c0453c',1,6)+tx(0,-79,'6 MESES DE REMÉDIO',12,'#fff')+rep(24,i=>{const x=-76+(i%6)*30,y=-56+Math.floor(i/6)*24;return ci(x,y,9,i<8?'#8fd19a':'#ddd5c2')+(i<8?Li(`M${x-4} ${y}l3 4l6-8`,'#23693a',2.4):'')}))),'O tratamento durava seis meses. Parou antes da hora.','tique'],
+      [()=>cam(hospital({t:'chuva',reta:1,mais:em(200,96,'')+re(168,40,40,54,'#fff',.9,3)+tx(188,60,'SILÊNCIO',7,'#5a6a76')+Li('M182 72H194M188 66V80','#e2483d',3)+em(300,390,re(-26,-60,52,60,'#93a7b4',1,4)+re(-20,-52,40,14,'#e9f3f7',1,2)+re(-20,-32,40,14,'#e9f3f7',1,2)+re(-8,-74,16,14,'#fff',.9,3))})),'Quando voltou a pedir ajuda, os pulmões já não acompanhavam.','linha']]],
+    mpox:['Atrás do vidro','triste',[
+      [()=>objeto(em(180,210,re(-70,-120,140,220,'#f4efe3',1,8)+tx(0,-88,'ISOLAMENTO',17,'#c0453c')+ci(0,-10,46,'#ffd23f')+Li('M0-10V-46M0-10L30 10M0-10L-30 10','#2a2433',7)+ci(0,-10,12,'#ffd23f')+tx(0,70,'21 dias',18,'#2a2433')),{luz:'#ffe7b0'}),'O exame deu positivo para mpox. O isolamento era de vinte e um dias.','porta'],
+      [()=>{const p=parente();return cam(re(-60,-60,480,520,grad(['#a9c6d2','#5f7e8d']))+tinge(busto(108,214,1.7,{mood:12}),HOSP)+re(172,-60,16,520,'#e9f3f7')+re(180,-60,240,520,'#cfeaf5',.28)+(p?tinge(busto(268,214,1.7,{...deles(p),mood:12}),[.86,.9,.98]):sil(270,420,1.8,{g:'F'},'#5d7686'))+Li('M200 40L236 190M214 30L232 110','#fff',4,.45),{s:1.07})},()=>`Do outro lado do vidro, ${fam()} encostou a mão. Não dava para fazer mais do que isso.`,'coracao'],
+      [()=>cam(corredor(fa(re(130,160,100,86,'#05060c'),0,1,2.4,.9))),'As complicações vieram de madrugada. A luz do corredor se apagou devagar.','linha']]],
+    asma:['O último jato','tenso',[
+      [()=>objeto(em(180,226,F('M-34-70H18V46C18 58 6 62-6 62H-22C-34 62-34 52-34 46Z','#3f7fd0')+F('M-34 30H-70V60H-10Z','#2f63ac')+re(-26,-112,36,48,'#dfe6ec',1,6)+re(-26,-12,34,20,'#0f1722',1,3)+pisca(tx(-9,3,'000',14,'#ff5a4a'),.6)),{luz:'#cfe4ff'}),'A bombinha marcava zero fazia uma semana.','tique'],
+      [()=>rosto('cinza',{fundo:re(-60,-60,480,520,grad(['#4a4550','#8a7d78']))+fumo(60,380,2.4,'#b7aba0',7)+fumo(300,390,2.4,'#b7aba0',7),mood:5,tom:CINZA,frente:poeira('#fff',26)}),'O ar entrava cada vez menos, como se o mundo passasse por um canudo.','ar'],
+      [()=>cam(samu()+em(300,388,carro('#33506f'),.85)+em(60,392,carro('#8a2f3c'),.85),{s:1.05}),'A ambulância veio depressa. A crise foi mais depressa ainda.','sirene']]],
+    hipertensao:['Doze por oito','tenso',[
+      [()=>objeto(em(180,210,ci(0,0,92,'#e9edf2')+ci(0,0,82,'#fff')+Li('M-58 40A70 70 0 0 1-40-57','#4fb96a',12)+Li('M-40-57A70 70 0 0 1 40-57','#ffd23f',12)+Li('M40-57A70 70 0 0 1 58 40','#e2303a',12)+tx(0,46,'mmHg',13,'#6b7280')+mo(F('M-5 0L0-62L5 0Z','#1b1f2a'),{r0:-110,r:104,d:2.6,org:'0px 0px'}).replace('transform-box:view-box;transform-origin:0px 0px','transform-box:fill-box;transform-origin:50% 100%')+ci(0,0,9,'#1b1f2a')),{luz:'#ffe7b0'}),'Pressão alta não dói. Por isso é tão fácil deixar para depois.','tique'],
+      [()=>objeto(em(180,280,re(-120,0,240,12,'#7a4f33',1,3)+re(-84,-44,60,44,'#eef4fb',1,4)+re(-84,-44,60,12,'#3f7fd0',1,4)+tx(-54,-14,'1x AO DIA',8.500,'#22314a')+F('M20 0L26-52H54L60 0Z','#eef4fb')+re(24,-62,32,12,'#8b919c',1,3)+tx(40,-20,'SAL',12,'#22314a')+ov(92,-3,24,6,'#f3efe6')+ov(92,-8,16,6,'#b5653a'))),'O remédio ficou na caixa. O sal ficou na mesa.','coracao'],
+      [()=>cam(hospital({t:'noite',reta:1,mais:relogio(172,80)+em(60,392,re(-34,-64,68,64,'#93a7b4',1,4)+flor(-10,-64,.8)+flor(8,-64,.9,'#ffd23f'))})),'O coração trabalhou dobrado por anos. Naquela noite, pediu para parar.','linha']]],
+    diabetes:['O açúcar no sangue','triste',[
+      [()=>objeto(em(180,220,re(-52,-84,104,168,'#28405e',1,26)+re(-40,-62,80,60,'#cfe6c9',1,6)+pisca(tx(0,-22,'487',32,'#1d2b1f'),.7)+tx(0,-8,'mg/dL',10,'#1d2b1f')+ci(0,40,18,'#e9edf2')+re(-8,84,16,30,'#e9edf2')),{luz:'#dff5d8'}),'Quatrocentos e oitenta e sete. O aparelho apitou, e ninguém deu importância.','tique'],
+      [()=>olhando('tarde',{fora:sol(180,190,22)}),'A sede não passava, a vista embaçava, e o cansaço virou rotina.','coracao'],
+      [()=>cam(hospital({t:'madrugada',reta:1,mais:em(296,396,re(-34,-60,68,8,'#8a5a3a')+Li('M-26-52V0M26-52V0','#6b4630',5)+F('M-20-60C-20-76 20-76 20-60Z','#f3efe6')+ci(-4,-74,6,'#d6283c')+ci(8,-73,6,'#ff9a2e'))+em(170,86,re(-22,-26,44,52,'#fff',.9,3)+tx(0,-8,'DIETA',10,'#1f7a4d')+rep(3,i=>re(-14,2+i*7,28,3,'#a9b8c2')))})),'O corpo foi avisando aos poucos, até que parou de avisar.','linha']]],
+    depressao:['Dias sem cor','suave',[
+      [()=>cam(quarto({a:'#4a4d57',b:'#5e626c',cor:'#70747e',t:'chuva',fora:chuva(.4)})+em(120,346,leito(0,-90,.62,{manta:'#7d828c',acorda:1,mood:8}))),'A depressão não chegou de uma vez. Foi tirando a cor das coisas, um dia por vez.','chuva'],
+      [()=>objeto(celular(180,220,1.7,{m:rep(5,i=>re(-18,-34+i*14,i%2?30:36,10,i%2?'#ffffff':'#7fc8a0',.95,4))})+tx(180,96,'“Tá tudo bem?”',17,'#e8eefc')),'As mensagens chegavam. Responder parecia pesar uma tonelada.','tique'],
+      [()=>cam(ceu('aurora')+luz(180,210,190,'#fff1c4',.9)+F('M-60 270C80 236 260 246 420 268V460H-60Z','#7d9a78')+rep(9,i=>flor(20+i*42,320+(i%3)*22,.9+(i%2)*.3,['#ffd23f','#fff','#f2a7bd'][i%3]))+passaros(110,120,'#4a4a66')),'Era uma doença, e o corpo também sentiu. Quem ficou queria ter ouvido o pedido de ajuda.','sino']]],
+    tept:['A guerra que não acabou','suave',[
+      [()=>cam(ceu('noite')+predios(290,'#151a36')+rep(3,i=>pisca(em(80+i*100,90+(i%2)*40,rep(10,j=>em(0,0,Li('M0-10V-30',['#ffd23f','#ff7a9a','#8ad6ff'][i],3),1,j*36))),.9,i*.4))+tinge(busto(180,286,1.9,{mood:5}),NOITE)),'Eram só fogos de fim de ano. Para quem voltou de lá, não eram.','explosao'],
+      [()=>olhando('madrugada',{fora:lua(230,90,14)}),'O sono não vinha. E, quando vinha, trazia tudo de volta.','coracao'],
+      [()=>cam(ceu('aurora')+luz(180,220,190,'#fff1c4',.9)+chao(290,'#8aa07a','#3f5238')+em(180,350,ov(-13,10,14,6,'#1b1712')+ov(13,10,14,6,'#1b1712')+F('M-22 8V-26H-6V8ZM6 8V-26H22V8Z','#3a2f25'),1.5)+flor(180,330,1.3,'#ffd23f')+flor(120,350,1)+flor(246,352,1,'#fff')),'O estresse pós-traumático também é ferimento. Este ninguém viu a tempo.','sino']]],
+    cancer:['O ipê da janela','suave',[
+      [()=>cam(ceu('dia')+nuvem(80,70,1)+chao(300,'#8dbb6a','#43683a')+F('M168 330C176 260 160 230 172 180L188 180C186 232 196 262 196 330Z','#5b3d2a')+Li('M176 210C150 190 130 186 116 170M184 200C212 184 226 180 246 160','#5b3d2a',8)+rep(26,()=>ci(en(92,268),en(70,190),en(16,30),['#ffd23f','#ffc21a','#ffe06b'][Math.floor(al()*3)]))+petalas('#ffd23f',14,6)),()=>`Todo ano, ${nm()} contava os dias para o ipê florir.`,'vento'],
+      [()=>rosto('dia',{fundo:parede('#dfeaf0','#b9cdd8','#93a7b4')+janela(236,46,90,110,'aurora'),h:'careca',hat:'turbante',b:'nenhuma',mood:62,tom:HOSP}),'Vieram a quimioterapia, o lenço na cabeça e a coragem de dizer que estava tudo bem.','coracao'],
+      [()=>cam(ceu('dourado')+luz(180,150,200,'#fff',.7)+chao(300,'#b99a55','#5a4a2a')+F('M168 330C176 260 160 230 172 180L188 180C186 232 196 262 196 330Z','#5b3d2a')+Li('M176 210C150 190 130 186 116 170M184 200C212 184 226 180 246 160M180 180V130M150 188L140 150M216 184L224 140','#5b3d2a',7)+petalas('#ffd23f',30,5)+rep(26,()=>ov(en(60,300),en(326,350),7,3,'#ffd23f'))),'Naquele agosto, as flores caíram todas de uma vez. E foi bonito mesmo assim.','sino']]],
+    avc:['A cidade que se apagou','tenso',[
+      [()=>cam(palco('#1a1440','#07061a')+sil(180,520,3.4,{},'#2b2363')+em(180,176,rep(26,i=>{const x=en(-52,52),y=en(-52,30);return Li(`M0-10Q${nAv(x/2+8)} ${nAv(y/2-12)} ${x} ${y}`,'#8ad6ff',1.3,.7)+pisca(luz(x,y,9,'#dff4ff'),en(.4,1.2),en(0,1))}))),'Dentro da cabeça, bilhões de luzes acesas ao mesmo tempo.','cintila'],
+      [()=>cam(cidadeNoite({lua:0})+rep(7,i=>fa(re(-20+i*56,140,60,170,'#05060f'),0,.93,.25,.4+i*.3))),'Um vaso se fechou. E as luzes foram apagando, bairro por bairro.','queda'],
+      [()=>cam(hospital({t:'noite',reta:1,mais:relogio(172,84)+relogio(172,84).replace('5a6a76','c0342c')+visita()})),'No AVC, cada minuto conta. Dessa vez, faltaram minutos.','linha']]],
+    infarto:['O último compasso','tenso',[
+      [()=>cam(palco('#3a0d18','#12040a')+luz(180,196,190,'#ff4a5a',.5)+`<g class="csbate">${em(180,200,F('M0 66C-78 14-74-52-34-56C-14-58-2-44 0-32C2-44 14-58 34-56C74-52 78 14 0 66Z','#d6283c')+F('M-44-34C-40-48-24-50-16-44C-32-40-40-28-42-14C-46-20-46-28-44-34Z','#ff9aa4',.8),1.4)}</g>`),()=>`O coração de ${nm()} bateu mais de ${Math.max(1,Math.round(P.age*.0368*10)/10).toLocaleString('pt-BR')} bilh${P.age>=54?'ões':'ão'} de vezes.`,'coracao'],
+      [()=>rosto('noite',{fundo:parede('#4a3a44','#2b222c','#1a141c')+luz(180,160,190,'#ff7a5a',.35),mood:4,tom:TARDE}),'Uma dor no peito, um suor frio, o braço esquerdo dormente.','coracaoRapido'],
+      [()=>cam(palco('#062018','#02100b')+em(180,200,ecg(0,0,2.5,1))),'E então, no meio de um dia qualquer, ele errou o compasso.','linha']]],
+    alzheimer:['O álbum em branco','suave',[
+      [()=>cam(parede('#d9c3a0','#b89a74','#6a4a34')+rep(6,i=>{const x=78+(i%3)*102,y=86+Math.floor(i/3)*110;return fa(foto(x,y,1.05,{age:[7,16,24,35,50,66][i],mood:80}),1,.06,1,.5+i*.42)+Li(`M${x-28} ${y-36}H${x+28}V${y+32}H${x-28}Z`,'#8a6a4a',3)})),'Primeiro foram os nomes. Depois, os rostos nas fotografias.','caixinha'],
+      [()=>{const p=parente();return cam(re(-60,-60,480,520,grad(['#e8d9bf','#b99f80']))+luz(180,140,220,'#fff',.6)+(p?fa(busto(256,206,1.8,{...deles(p),mood:70}),1,.25,3):fa(sil(256,430,1.9,{g:'F'},'#8d7358'),1,.25,3))+busto(104,214,1.8,{mood:50}),{s:1.06})},()=>`${fam()==='alguém'?'Alguém':fam()} vinha todos os dias. E se apresentava, com paciência, todos os dias.`,'caixinha'],
+      [()=>partida('dourado',['#c9b06a','#7d6a38'],{luz:'#ffffff',frente:petalas('#fff',14)}),()=>`Um dia, ${nm()} esqueceu até de respirar. Quem amava ${q('ele','ela')} lembrou por todos.`,'sino']]],
+    dpoc:['A última tragada','triste',[
+      [()=>objeto(em(180,290,ov(0,0,74,20,'#5a5f6a')+ov(0,-5,60,13,'#2b2e36')+rep(9,i=>em(-40+i*10,-6-(i%3)*3,re(-3,-20,6,20,'#f3e9d4')+re(-3,-6,6,6,'#d98a3a'),1,-30+i*9))+em(50,-14,re(-3,-46,6,46,'#f3e9d4')+ci(0,-46,3.4,'#ff6a2a'),1,34))+fumo(208,232,1.2,'#8f93a0',6)),'Um depois do café. Um na espera do ônibus. Um para dormir.','vento'],
+      [()=>raiox(rep(16,i=>ci(i%2?en(112,160):en(200,250),en(120,250),en(8,20),'#05080c',.75))),'Os pulmões foram escurecendo em silêncio, por décadas.','ar'],
+      [()=>olhando('aurora',{mais:em(286,384,re(-15,-128,30,128,'#4f9a6a',1,10)+re(-6,-142,12,16,'#c9ced6')+tx(0,-60,'O₂',14,'#fff')+Li('M0-138C-40-170-70-150-96-196','#dff3ff',3))}),'No fim, respirar era o trabalho do dia inteiro.','ar']]],
+    cirrose:['A saideira','triste',[
+      [()=>cam(re(-60,-60,480,520,grad(['#2b1520','#5a2b2a']))+rep(3,j=>re(20,70+j*62,320,6,'#7a4a2c')+rep(9,i=>em(42+i*35,70+j*62,F('M-7 0V-26C-7-32-3-32-3-46H3C3-32 7-32 7-26V0Z',['#7a9a3c','#b5653a','#d9c27a','#3f6a8a'][(i+j)%4],.9))))+re(-60,300,480,18,'#8a5432')+chao(318,'#4a2b1c','#1f120c')+em(180,300,F('M-16 0L-20-40H20L16 0Z','#fff',.35)+F('M-17-8L-19-30H19L17-8Z','#f0b43a')+re(-20,-40,40,8,'#fff8e6'))+luz(180,60,160,'#ffb765',.5)),'"Só mais uma." Todo dia tinha uma saideira.','copo'],
+      [()=>cam(parede('#d8cfa8','#a39a6c','#6a5f3c')+em(180,260,re(-120,0,240,10,'#7a4f33')+rep(4,i=>em(-90+i*60,-2,Li('M-16 0V-54H16V0','#6b4630',6)))+tx(0,-96,'CADEIRAS VAZIAS',0.1,'#0000')+ov(0,-4,26,6,'#fff'))+luz(180,120,170,'#ffe9a8',.6)),'Os amigos do bar sumiram na mesma ordem em que o corpo foi falhando.','tique'],
+      [()=>cam(hospital({t:'aurora',reta:1,mais:em(292,398,Li('M-22 0V-36H22V0M-22-36V-76','#8a5a3a',6))+em(64,396,re(-26,-52,52,52,'#93a7b4',1,4)+F('M-8-52L-10-74H10L8-52Z','#dff3ff',.9))})),'O fígado aguentou muito mais do que devia. Um dia, não aguentou.','linha']]],
+    aids:['A fita vermelha','suave',[
+      [()=>objeto(em(180,214,F('M-14-84C-44-60-20 0 44 84L66 60C16 0 2-40 0-62C-2-40-16 0-66 60L-44 84C20 0 44-60 14-84C6-90-6-90-14-84Z','#d6283c')+F('M-14-84C-6-90 6-90 14-84C10-70 4-62 0-62C-4-62-10-70-14-84Z','#a31a2c'))),'Ninguém falou sobre o exame. O medo falou mais alto.','sino'],
+      [()=>cam(re(-60,-60,480,520,grad(['#cfe3ea','#93b2c0']))+re(60,60,240,190,'#fff',1,8)+re(60,60,240,34,'#1f7a4d',1,8)+tx(180,83,'FARMÁCIA · SUS',17,'#fff')+rep(3,j=>re(78,120+j*40,204,4,'#b9c9d2')+rep(8,i=>re(84+i*25,100+j*40,18,20,['#e8f1f5','#8fc4d8','#ffd98a'][(i+j)%3],1,2)))+chao(300,'#7f97a5','#4a5c68')+sil(180,404,1.5,{},'#223038')),'O tratamento existia, de graça, a poucos quarteirões de casa.','tique'],
+      [()=>cam(ceu('madrugada')+chao(286,'#2b2538','#0e0b16')+rep(13,i=>vela(20+i*27,330+(i%3)*24,.8+(i%2)*.25))+sil(90,330,.8,{g:'F'},'#0f0c18')+sil(270,330,.8,{},'#0f0c18')),'Na vigília, cada vela tinha um nome. A sua foi acesa por último.','sino']]],
+    saude:['A senha 487','triste',[
+      [()=>cam(corredor(em(180,96,re(-74,-30,148,54,'#10151d',1,6)+tx(0,-12,'SENHA',10,'#8fd0f0')+pisca(tx(0,14,'0412',26,'#ff5a4a'),.9))+sil(66,392,1.15,{pose:'senta'},'#26343c')+sil(300,396,1.2,{pose:'senta',g:'F'},'#26343c')+tinge(gente(180,392,1.2,{pose:'senta',mood:15}),HOSP))),'O painel chamava a senha 412. O papel na mão dizia 487.','painel'],
+      [()=>rosto('cinza',{fundo:re(-60,-60,480,520,grad(['#7f97a5','#4a5c68'])),mood:8,tom:CINZA}),'O corpo vinha dando sinais havia muito tempo.','coracao'],
+      [()=>cam(hospital({t:'aurora',reta:1,mais:em(300,398,Li('M-22 0V-36H22V0M-22-36V-72','#6d808d',6))+em(304,360,F('M-14-6L12-12L16 2L-10 8Z','#f4efe3')+tx(1,1,'487',8,'#c0342c'))})),'Quando a vez chegou, já era tarde.','linha']]],
+    saudeplano:['Quarto 302','triste',[
+      [()=>cam(hospital({t:'tarde',mais:flor(90,300,1.1)})),'Quarto com vista, flores na mesa e os melhores aparelhos.','monitor'],
+      [()=>{const p=parente();return cam(re(-60,-60,480,520,grad(['#dfeaf0','#8aa3b2']))+leito(150,150,1.05,{manta:'#8fc4d8',para:1})+(p?em(300,250,tinge(busto(0,0,1.35,{...deles(p),mood:12}),HOSP)):''),{s:1.08})},()=>`${fam()==='alguém'?'A enfermeira da noite':fam()} segurou a sua mão até o fim.`,'coracao'],
+      [()=>cam(palco('#062018','#02100b')+em(180,200,ecg(0,0,2.5,1))),'O corpo já tinha gastado tudo o que tinha para gastar.','linha']]],
+    crianca:['O avião de papel','suave',[
+      [()=>cam(parede('#bfe3ef','#8fc4d8','#e8c98a')+janela(210,50,110,120,'dia',nuvem(260,90,.6))+rep(5,i=>em(40+i*34,80+(i%2)*26,F('M0-10L3-3L10-3L4 2L7 10L0 5L-7 10L-4 2L-10-3L-3-3Z','#ffe27a')))+leito(110,250,.62,{manta:'#ffb3c1',madeira:'#fff'})+em(230,336,ci(0,-20,22,'#b5794a')+ci(-16,-38,8,'#b5794a')+ci(16,-38,8,'#b5794a')+ov(0,-14,10,8,'#e3b88a')+ci(-7,-24,2.4,'#2a1a10')+ci(7,-24,2.4,'#2a1a10')+ov(0,14,24,20,'#b5794a'))),()=>`${nm()} dobrou um avião de papel e disse que ia longe.`,'caixinha'],
+      [()=>cam(ceu('dia')+nuvem(70,90,1.2)+nuvem(280,150,1)+nuvem(120,300,1.6)+mo(em(0,0,F('M-34 10L40-14L-6 24Z','#fff')+F('M-34 10L40-14L-10 12Z','#dbe7f0'),1.4),{x0:-40,y0:330,x:400,y:40,d:4.6,e:'ease-in-out',r0:4,r:-12})),'O avião saiu pela janela, passou do muro, do poste, do prédio mais alto.','vento'],
+      [()=>cam(ceu('noite')+lua(270,80,20)+pisca(luz(130,120,34,'#fff7d0'),1.2,0,.6,1)+chao(330,'#141a33','#090c1b')+predios(332,'#0f142c','#ffd98a',{a0:20,a1:60})),'Naquela noite, a rua inteira jurou que havia uma estrela a mais.','sino']]],
+    cela:['A janela da cela','triste',[
+      [()=>cam(re(-60,-60,480,520,grad(['#39414c','#1b2028']))+rep(9,j=>rep(7,i=>re(-20+i*60-(j%2)*26,-10+j*36,56,32,'#434c58',.5)))+re(130,60,100,96,'#0c1430')+em(0,0,estrelas(0)+lua(196,96,13))+rep(5,i=>re(140+i*20,54,6,108,'#10131a'))+F('M130 156H230L330 420H60Z','#cfe0ff',.13)+tinge(gente(180,390,1.2,{pose:'senta',mood:10,sh:'#d98a3a',c:'camiseta'}),NOITE)),'A lua só cabia na janela da cela por uma hora.','porta'],
+      [()=>cam(re(-60,-60,480,520,'#20252e')+rep(26,i=>em(50+(i%9)*31,90+Math.floor(i/9)*66,Li('M0 0V40M7 0V40M14 0V40M21 0V40M-4 34L26 6','#c9cfd8',2.4,.8)))),'Os dias eram riscos na parede. A saúde foi embora antes da pena.','tique'],
+      [()=>cam(corredor(rep(6,i=>re(118+i*22,150,7,110,'#1b2028')),'#6b7480')),'A enfermaria ficava no fim do corredor. Foi o corredor mais comprido da vida.','linha']]],
+    // ---- drogas ----
+    odalcool:['Última rodada','tenso',[
+      [()=>cam(re(-60,-60,480,520,grad(['#1a0f24','#4a1f3a']))+pisca(tx(180,80,'BAR DO ZÉ',34,'#ff7ab8'),1.4,0,.55,1)+luz(180,76,170,'#ff4a9a',.4)+re(-60,280,480,16,'#7a4a2c')+chao(296,'#3a2018','#150b09')+rep(8,i=>em(70+i*32,280,F('M-7 0V-26C-7-32-3-32-3-46H3C3-32 7-32 7-26V0Z','#7a9a3c',.85),1,i===5?84:0))),'O bar já tinha virado as cadeiras. O copo continuava cheio.','copo'],
+      [()=>objeto(em(180,300,celular(0,0,1.5,{r:-24,c:['#1f7a4d','#0f3a28'],m:tx(0,-14,fam()==='alguém'?'Casa':fam().slice(0,9),12,'#fff')+pisca(ci(0,14,11,'#fff',.9),.5)+tx(0,18,'✆',13,'#1f7a4d')}))),()=>`O telefone tocou onze vezes. Era ${fam()==='alguém'?'gente de casa':fam()}.`,'telefone'],
+      [()=>socorro({chuva:1}),'O corpo tem um limite, e ele não avisa quando chega.','sirene']]],
+    odfesta:['O som foi sumindo','tenso',[
+      [()=>cam(palco('#2a0f4a','#0a0418')+rep(6,i=>pisca(F(`M${30+i*60}-20L${-40+i*70} 420H${60+i*70}Z`,['#ff3a9a','#3ad6ff','#ffe23a','#7a5cff','#3affa0','#ff7a3a'][i],.28),.3+i*.07,i*.1))+rep(9,i=>boia(sil(20+i*40,398,.95,{pose:'alto',g:i%2?'F':'M'},'#0a0612'),-12,.24,i*.05))),'A pista inteira pulava no mesmo compasso.','festa'],
+      [()=>rosto('noite',{fundo:palco('#1b0a33','#05020d')+fa(luz(180,180,220,'#ff3a9a',.5),1,.1,3),mood:4,tom:[.8,.55,.95]}),'Primeiro sumiu a música. Depois, as pessoas. O chão ficou muito longe.','coracaoRapido'],
+      [()=>socorro(),'A luz que piscava já não era a da festa.','sirene']]],
+    overdose:['Chamada perdida','tenso',[
+      [()=>cam(quarto({a:'#1d1a30',b:'#2b2540',t:'noite',cor:'#3b3352',fora:lua(290,90,12)})+pisca(luz(120,330,90,'#8ec5ff',.8),.6)+em(120,350,celular(0,0,.8,{r:-70}))),'O telefone acendeu no escuro. Vibrou, apagou, acendeu outra vez.','telefone'],
+      [()=>objeto(celular(180,214,2,{c:['#22304a','#101828'],m:tx(0,-20,'9',26,'#fff')+tx(0,-4,'chamadas',8,'#cfe0ff')+tx(0,6,'perdidas',8,'#cfe0ff')+tx(0,28,fam()==='alguém'?'Casa':fam().slice(0,9),10,'#ffd98a')})),()=>`Nove chamadas perdidas. Todas de ${fam()==='alguém'?'casa':fam()}.`,'telefone'],
+      [()=>cam(corredor(pisca(re(-60,-60,480,520,'#ff2b3a',.14),.4)+fa(re(-60,-60,480,520,'#000'),0,.75,2.6,.8))),'A dependência é uma doença. A ajuda estava a caminho, mas o tempo acabou antes.','linha']]],
+    // ---- velhice ----
+    sono:['Boa noite','paz',[
+      [()=>cam(quarto({t:'noite',fora:lua(290,96,14),mais:em(60,250,re(-26,0,52,8,'#6b4630')+Li('M-18 8V80M18 8V80','#5c3a25',5)+re(-4,-30,8,30,'#c9a24a')+F('M-22-30L-12-58H12L22-30Z','#ffe2a0')+luz(0,-40,80,'#ffd98a',.7))})+leito(180,330,.8,{manta:'#7a5a8c',madeira:'#8a5a3a'})),()=>`${nm()} ajeitou o travesseiro, apagou a luz e disse boa noite, como sempre.`,'grilo'],
+      [()=>cama({a:'#3a3150',b:'#1d1830',madeira:'#8a5a3a',manta:'#7a5a8c',mood:85,para:0}),'Sonhou com a casa da infância. O portão estava aberto, e a mesa, posta.','caixinha'],
+      [()=>cam(quarto({a:'#e8b98a',b:'#c98f6a',t:'aurora',fora:sol(262,140,18),cor:'#f0cfa8'})+luz(262,130,240,'#fff1c4',.7)+passaros(200,110)+leito(130,300,.8,{manta:'#b58ac0',madeira:'#8a5a3a',para:1})),'De manhã, o sol entrou sem fazer barulho. Foi em paz.','sino']]],
+    varanda:['A cadeira de balanço','paz',[
+      [()=>cam(ceu('tarde')+sol(270,190,28)+F('M-60 250C60 214 200 256 420 222V460H-60Z','#5a7a4a')+re(-60,-60,480,64,'#6b3f2a')+re(20,0,14,330,'#8a5636')+re(326,0,14,330,'#8a5636')+chao(326,'#8a5a3a','#4a2d1c')+rep(14,i=>re(34+i*21,250,5,78,'#a86f48'))+re(34,246,292,7,'#a86f48')+`<g class="csbalanca">${em(170,366,Li('M-46 6C-20 18 26 18 50 4','#4a2d1c',7)+Li('M-30-6V-58H30V-6','#5c3825',7))}${gente(170,366,1.15,{pose:'senta',mood:85})}</g>`),'Fim de tarde, café coado e a cadeira no lugar de sempre.','passaro'],
+      [()=>rosto('tarde',{atras:luz(90,120,170,'#ffd98a',.8),mood:88,tom:TARDE,frente:poeira()}),()=>`Foram ${P.age} anos. Dava para ouvir todo mundo rindo na cozinha.`,'caixinha'],
+      [()=>cam(ceu('madrugada')+F('M-60 250C60 214 200 256 420 222V460H-60Z','#26304a')+re(-60,-60,480,64,'#2b1c1c')+re(20,0,14,330,'#3a2622')+re(326,0,14,330,'#3a2622')+chao(326,'#3a2622','#1a100f')+`<g class="csbalanca">${em(180,366,Li('M-46 6C-20 18 26 18 50 4','#160e0d',7)+Li('M-30-6V-120M30-6V-120M-34-58H34M-30-118H30M-30-98H30M-30-78H30','#241614',7))}</g>`),'A cadeira ainda balançou um pouco, sozinha.','sino']]],
+    praia:['A última onda','paz',[
+      [()=>cam(ceu('tarde')+sol(180,196,36)+mar(206,['#e88a5a','#5a3a68'],{crista:'#ffe2b0'})+F('M-60 330C80 306 260 316 420 336V460H-60Z','#d9a86a')+passaros(70,90,'#3a2140')+sil(180,374,1,{pose:'pe'},'#2a1a30')),()=>`${nm()} quis ver o mar mais uma vez.`,'mar'],
+      [()=>rosto('tarde',{atras:sol(280,130,30)+mar(240,['#e88a5a','#5a3a68'],{crista:'#ffe2b0'}),mood:86,tom:TARDE}),'A água veio morna até os pés, como se já se conhecessem.','mar'],
+      [()=>cam(ceu('dourado')+luz(180,150,190,'#fff',.8)+mar(196,['#ffd9a0','#c98a7a'],{crista:'#fff'})+F('M-60 316C80 292 260 302 420 322V460H-60Z','#f0cf9a')+rep(6,i=>fa(em(168+(i%2)*22,392-i*14,ov(0,0,5-i*.4,8-i*.6,'#b5895a')),1,0,.8,1+i*.3))),'As pegadas foram sumindo uma a uma. O mar guardou todas.','sino']]],
+    jardim:['O pé de manga','paz',[
+      [()=>cam(ceu('dia')+nuvem(280,60,1)+chao(290,'#8dbb6a','#3f6a34')+F('M150 340C164 270 146 232 158 180H200C196 236 214 272 214 340Z','#5b3d2a')+rep(14,()=>ci(en(76,284),en(70,170),en(28,46),['#3f8a4a','#2f7a40','#54a05a'][Math.floor(al()*3)]))+rep(9,()=>ov(en(90,270),en(110,190),7,9,'#ffb03a'))+gente(258,366,.95,{mood:86})),()=>`O pé de manga foi plantado no ano em que ${nm()} nasceu.`,'passaro'],
+      [()=>cam(ceu('dourado')+luz(180,130,210,'#fff6d0',.9)+rep(14,()=>ci(en(-10,370),en(-20,80),en(36,60),'#3f8a4a',.8))+busto(180,250,2,{mood:90,dorme:1})+petalas('#cfe08a',12)),'Deitou na sombra só por um minutinho, depois do almoço.','caixinha'],
+      [()=>cam(ceu('aurora')+chao(290,'#a3b86a','#4a6a38')+F('M150 340C164 270 146 232 158 180H200C196 236 214 272 214 340Z','#5b3d2a')+rep(14,()=>ci(en(76,284),en(70,170),en(28,46),['#5aa05a','#3f8a4a'][Math.floor(al()*2)]))+rep(20,()=>ov(en(80,280),en(100,196),7,9,'#ffb03a'))+em(250,352,F('M0 0C-2-16-2-20 0-30','#3f8a4a')+F('M0-20C12-30 20-26 22-16C12-12 4-14 0-20ZM0-26C-12-36-20-32-22-22C-12-18-4-20 0-26Z','#6abf5a')+Li('M0 0V-26','#3f8a4a',3))),'No verão seguinte, a árvore deu mais manga do que em qualquer outro ano.','sino']]],
+    // ---- trânsito ----
+    moto:['A curva','tenso',[
+      [()=>cam(ceu('noite')+lua(290,60,16)+F('M-60 236C40 180 120 214 200 184C280 160 340 200 420 190V240H-60Z','#0d1430')+estrada('#1b1d2b')+chuva(.4)+boia(em(180,356,luz(0,-60,90,'#fff3b0',.7)+em(0,-18,sil(0,0,.95,{pose:'senta'},'#0a0b14'))+em(0,2,ov(0,0,9,24,'#0a0b14')),1.1),2,.12)),'Pista molhada, pressa e um corredor estreito entre os carros.','motor'],
+      [()=>rosto('noite',{fundo:re(-60,-60,480,520,'#05060c')+mo(luz(180,150,60,'#fff',1),{s0:.4,s:9,d:1.8,e:'ease-in'}),mood:5,tom:NOITE,frente:em(180,196,F('M-72-40C-76-120 76-120 72-40V20C76 60 50 78 20 80H-20C-50 78-76 60-72 20ZM-50-30C-54 24-46 40-30 44H30C46 40 54 24 50-30C30-40-30-40-50-30Z','#c0342c').replace('<path','<path fill-rule="evenodd"'),1.18)+clarao(1.7)}),'Um farol onde não devia haver farol.','freio'],
+      [()=>flores('aurora',em(180,300,F('M-20 0C-24-34 24-34 20 0V6C10 12-10 12-20 6Z','#c0342c')+F('M-13-8C-12-18 12-18 13-8V0C6 4-6 4-13 0Z','#1a1420'))),'Na curva, alguém plantou uma cruz branca. Quem passa buzina baixinho.','sino']]],
+    carro:['Duas luzes na neblina','tenso',[
+      [()=>cam(ceu('noite',{seco:1})+estrada('#1b1d2b')+chuva(.5)+mo(luz(166,236,16,'#fff')+luz(194,236,16,'#fff'),{s0:.6,s:1.6,d:3.4})+F('M-60 470V330C60 290 300 290 420 330V470Z','#0a0b12')+Li('M96 400A84 84 0 0 1 264 400','#23262f',15)+`<g class="cslimpa">${Li('M60 330L200 214','#0a0b12',6)}</g>`+ci(62,356,12,'#1f8a5b')+ci(298,356,12,'#ffb03a')),'Estrada de sempre, chuva de sempre, um pouco mais de pressa.','motor'],
+      [()=>treme(cam(ceu('noite',{seco:1})+estrada('#1b1d2b')+mo(luz(150,220,60,'#fff')+luz(210,220,60,'#fff'),{s0:.7,s:4.5,d:1.6,e:'ease-in'})+chuva(.6)+clarao(1.45)),.8,12),'As luzes do outro carro vieram pela contramão.','freio'],
+      [()=>flores('chuva',em(90,376,re(-30,-24,60,28,'#23262f',1,4)+pisca(re(-22,-18,26,8,'#7ad06a'),.7,0,.4,1)+ci(16,-10,7,'#8b919c'))+chuva(.3)),'O rádio continuou tocando, baixinho, até alguém desligar.','sino']]],
+    pe:['Sinal verde','tenso',[
+      [()=>cam(rua(rep(7,i=>F(`M${70+i*34} 340L${54+i*36} 400H${76+i*36}L${86+i*34} 340Z`,'#e9edf2',.85))+em(306,330,re(-4,-120,8,120,'#11131f')+re(-15,-168,30,52,'#11131f',1,5)+ci(0,-153,9,'#3a1418')+luz(0,-131,24,'#3aff8a',.9)+ci(0,-131,9,'#4dff9a'))+tinge(gente(150,378,1.1,{pose:'anda'}),NOITE),{chuva:0})),'O sinal estava verde para o pedestre.','tique'],
+      [()=>cam(rua(mo(luz(300,320,60,'#fff')+luz(334,322,60,'#fff'),{s0:.4,s:5,x:-70,d:1.7,e:'ease-in'})+clarao(1.5))),'O motorista olhava para o celular.','freio'],
+      [()=>objeto(em(180,300,F('M-52 0C-56-22-40-30-26-30L6-16C26-8 52-10 54 0V8H-52Z','#e9edf2')+re(-54,4,110,8,'#c9ced6',1,4)+Li('M-20-26L-10-16M-10-24L0-14','#e2483d',3))+rep(4,i=>F(`M${20+i*90} 340H${70+i*90}L${84+i*90} 400H${10+i*90}Z`,'#e9edf2',.2)),{a:'#22263a',b:'#0b0d18'}),'Sobrou um tênis na faixa branca, esperando o sinal abrir.','sino']]],
+    aurora:['Freio','tenso',[
+      [()=>cam(ceu('noite')+lua(70,64,18)+F('M-60 190L60 90L140 200L240 60L420 210V460H-60Z','#101632')+F('M-60 320C80 260 240 300 420 230V460H-60Z','#080b18')+Li('M-60 312C80 252 240 292 420 222','#e8c95a',2,.7)+mo(em(0,0,carro('#c9ced6',{farol:1}),.62,-7),{x0:60,y0:276,x:250,y:266,d:4,e:'linear'})+mo(em(0,0,carro('#0a0a10',{farol:1}),.66,-7),{x0:-60,y0:286,x:150,y:280,d:4,e:'linear'})),'Na serra, um carro preto acompanhava cada curva.','motor'],
+      [()=>objeto(em(180,240,re(-44,-70,88,120,'#23262f',1,10)+rep(5,i=>re(-32,-56+i*20,64,8,'#3b404c',1,3))+mo(re(-44,-70,88,120,'#00000055',1,10),{y0:0,y:16,d:.4,n:6,v:1}))+tx(180,90,'PEDAL SEM RESPOSTA',13,'#ff7a6a'),{luz:'#ff9a8a'}),'O pé desceu até o fundo. O freio não respondeu.','freio'],
+      [()=>objeto(em(180,214,re(-104,-94,208,200,'#efe8d6')+tx(0,-66,'DIÁRIO DA CIDADE',18,'#23201a')+re(-90,-56,180,2,'#23201a')+tx(0,-34,'“FATALIDADE NA SERRA”',13,'#23201a')+re(-90,-22,86,70,'#8f8a7a')+rep(8,i=>re(6,-20+i*9,i%3===2?56:84,4,'#a9a390'))+rep(4,i=>re(-90,60+i*9,180,4,'#a9a390')),1,-4)),'O jornal chamou de fatalidade. A Sociedade Aurora mandou flores.','sino']]],
+    // ---- violência na rua ----
+    briga:['Por nada','tenso',[
+      [()=>cam(rua(sil(110,384,1.35,{pose:'pe'})+sil(250,384,1.35,{pose:'pe',vira:1})+pisca(ov(180,300,3,3,'#fff'),.4))),'Começou com uma palavra. Podia ter terminado com outra.','coracaoRapido'],
+      [()=>rosto('noite',{tom:NOITE,mood:4,frente:clarao(1.2)+apaga(1.9,.6)}),'Um segundo inteiro sem som nenhum.','tiro'],
+      [()=>cam(rua(rep(9,i=>em(60+i*30,372-(i%2)*10,F('M-9 0L-3-14H3L9 0Z','#ffb03a')+tx(0,-2,i+1,6,'#2a1a10')))+sirene(180,220,160)+Li('M-20 330C80 344 260 326 380 340','#ffd23f',7))),'Depois, ninguém conseguiu lembrar por que a briga começou.','sirene']]],
+    confronto:['O outro lado da rua','tenso',[
+      [()=>cam(rua(sil(180,392,1.5,{pose:'pe'})+rep(3,i=>sil(70+i*110,340,.8,{pose:'pe',g:'M'},'#161a2e')),{chuva:1})),'Três contra um, numa rua sem testemunhas.','chuva'],
+      [()=>treme(rosto('noite',{tom:NOITE,mood:3,frente:chuva(.5)+apaga(1.5,.5)}),.3,8),'Não houve tempo de pedir desculpas, nem de correr.','queda'],
+      [()=>espera({mais:em(112,244,F('M-24 2C-24-18 24-18 24 2Z','#c9d2dc')+ci(0,-16,4,'#93a0ad'))}),()=>`Em casa, o prato de ${nm()} ficou coberto até o outro dia.`,'sino']]],
+    depois:['Só um machucado','triste',[
+      [()=>cam(parede('#cfe3ea','#9fbccb','#7f97a5')+re(120,60,120,150,'#e9f3f7',1,6)+re(128,68,104,134,'#a9c6d2')+tinge(busto(180,150,1.1,{mood:20}),HOSP)+Li('M168 130L196 122','#fff',7)+re(90,232,180,26,'#fff',1,10)+re(170,222,20,14,'#93a7b4',1,3)),'"Não foi nada", disse para o espelho, com um curativo na testa.','agua'],
+      [()=>olhando('madrugada'),'A dor voltou de madrugada, mais funda.','coracao'],
+      [()=>cam(hospital({t:'aurora',reta:1,mais:visita()+re(166,50,44,56,'#fff',.9,3)+tx(188,66,'ALTA',9,'#5a6a76')+tx(188,84,'?',18,'#c0342c')})),'A briga tinha acabado dias antes. O corpo só entendeu agora.','linha']]],
+    tiroteio:['Tarde demais para correr','tenso',[
+      [()=>cam(rua(passaros(80,90,'#8a90b8')+tinge(gente(180,390,1.4,{pose:'corre',mood:5}),NOITE))),'O primeiro estouro pareceu fogos. O segundo, não.','tiro'],
+      [()=>cam(rua(rep(3,i=>pisca(luz(60+i*120,240,50,'#fff3b0'),.16,i*.12))+apaga(1.6,.4))),'As janelas da rua se fecharam todas ao mesmo tempo.','tiros'],
+      [()=>mural({ceu:['#2b4a7a','#7aa0c9','#ffd9a0'],disco:'#e8516e',r1:'#fff',r2:'#ffd23f'}),()=>`O muro da esquina ganhou o rosto de ${nm()}.`,'sino']]],
+    assalto:['Reagir','tenso',[
+      [()=>cam(rua(tinge(gente(210,390,1.4,{pose:'pe',mood:10}),NOITE)+sil(92,392,1.4,{pose:'pe',hat:'bone'}))),'"Passa o celular." Eram só três palavras.','coracaoRapido'],
+      [()=>objeto(em(180,300,celular(0,0,1.25,{r:-80})+em(-90,20,F('M-26 0V-16C-26-24 26-24 26-16V0Z','#7a4a2c')+re(-6,-14,12,6,'#c9a24a')))+clarao(.5)),'Um celular se compra de novo.','tiro'],
+      [()=>espera({mais:em(66,240,celular(0,0,.42,{r:-70}))+pisca(luz(66,236,34,'#8ec5ff',.9),.5)}),()=>`${fam()==='alguém'?'Em casa, alguém':fam()} ligou para aquele número a noite toda.`,'telefone']]],
+    troca:['Entre dois lados','tenso',[
+      [()=>cam(becoF(sirene(180,210,120)+sil(180,392,1.35,{pose:'pe'}))),'De um lado, a sirene. Do outro, a parede.','sirene'],
+      [()=>cam(palco('#1a1626','#05050a')+rep(8,i=>pisca(Li(`M${i%2?-20:380} ${70+i*36}L${i%2?380:-20} ${90+i*32}`,'#ffe9a0',1.8,.8),.13,i*.07))+apaga(1.7,.4)),'O barulho durou menos de um minuto.','tiros'],
+      [()=>cam(quarto({a:'#23283a',b:'#30364c',mais:re(40,150,150,100,'#0b0d14',1,6)+re(47,157,136,86,'#24457a')+re(47,217,136,26,'#c0342c')+tx(115,234,'PLANTÃO · 1 MORTO',11,'#fff')+rep(3,i=>pisca(ci(70+i*44,186,10,i%2?'#ff5a4a':'#5a8aff',.7),.4,i*.2))+re(30,252,170,8,'#5c3825')})+vela(278,330,1)+em(240,336,foto(0,0,.8,{mood:80}))),()=>`Para o noticiário, um número. Para a rua, ${nm()}.`,'sino']]],
+    boca:['A última noite na laje','tenso',[
+      [()=>cam(morroN(sil(180,398,1.35,{pose:'pe'})+pisca(em(70,140,rep(8,j=>em(0,0,Li('M0-6V-20','#ff5a4a',2.4),1,j*45))),.8))),'Os fogos avisaram: tinha gente subindo.','explosao'],
+      [()=>cam(morroN(em(180,96,heli({foco:1}),1)+rep(4,i=>pisca(luz(70+i*70,230+i%2*40,26,'#fff3b0'),.14,i*.1)),{lua:0})+apaga(2.6,.5)),'A invasão veio por três vielas ao mesmo tempo.','tiros'],
+      [()=>cam(morroN(sil(180,398,1.35,{pose:'pe',g:'M',hat:'bone'})+pisca(em(70,140,rep(8,j=>em(0,0,Li('M0-6V-20','#ff5a4a',2.4),1,j*45))),.8),{t:'tarde',dia:1,lua:0})),'No dia seguinte, outra pessoa já estava no mesmo lugar.','sino']]],
+    matafuga:['Mato fechado','tenso',[
+      [()=>cam(re(-60,-60,480,520,grad(CEU.mata))+mata()+pisca(F('M330 300L60 210V330Z','#fff3c0',.25),.9,0,.4,1)+sil(140,392,1.25,{pose:'corre'},'#020807')),'Os galhos quebravam embaixo dos pés, alto demais.','mata'],
+      [()=>cam(re(-60,-60,480,520,grad(CEU.mata))+rep(5,i=>pisca(luz(40+i*70,180+(i%2)*50,44,'#fff3c0'),.7+i*.1,i*.2))+mata()+clarao(1.7)),'As lanternas chegaram pelos dois lados.','tiro'],
+      [()=>cam(ceu('aurora')+rep(7,i=>F(`M${i*60-20} 420V${230-(i%2)*30}L${i*60+10} ${170-(i%3)*20}L${i*60+40} ${240}V420Z`,'#1f4a3a'))+passaros(80,110)+chao(350,'#17362a','#0b1c16')),'Quando o dia clareou, a mata já tinha voltado a cantar.','passaro']]],
+    fugitivo:['A caçada','tenso',[
+      [()=>cam(re(-60,-60,480,520,grad(CEU.mata))+mata()+rep(3,i=>pisca(luz(70+i*110,230,50,'#fff3c0'),1,i*.3))+sil(180,392,1.3,{pose:'anda'},'#020807')),'Foi atrás de alguém que não tinha mais nada a perder.','mata'],
+      [()=>rosto('noite',{fundo:re(-60,-60,480,520,grad(CEU.mata))+mata(),tom:[.55,.75,.7],mood:8,frente:clarao(1.6)}),'O estalo veio de trás, bem perto.','tiro'],
+      [()=>espera({so:1,mais:Li('M250 332V276H290V332M250 276V214','#8a5a3a',7)+em(262,262,F('M-22 0C-22-20 22-20 24 0Z','#7a4a55'))}),'A caçada terminou. A pessoa errada não voltou.','sino']]],
+    beco:['Sem saída','tenso',[
+      [()=>cam(becoF(sil(180,396,1.3,{pose:'corre'}))),'Conhecia cada beco dali desde criança. Menos aquele.','passos'],
+      [()=>cam(becoF(mo(em(182,400,sombra(gente(0,0,1.9,{pose:'pe',g:'M',hat:'bone'}),'#05050a')),{y0:0,y:0,x0:0})+clarao(1.8))),'No fim da escada, alguém já esperava.','tiro'],
+      [()=>cam(becoF(vela(150,392,1)+vela(214,396,.8)+flor(182,398,1)+petalas('#ffb7c9',10))),'A lâmpada do beco continua acesa.','sino']]],
+    viela:['Fogo cruzado','tenso',[
+      [()=>cam(becoF(boia(ci(210,360,9,'#fff'),-26,.5)+sil(150,396,1.2,{pose:'pe'}))),'Uma bola ainda quicava na viela.','passos'],
+      [()=>treme(cam(becoF(rep(4,i=>pisca(luz(90+i*60,150+(i%2)*70,34,'#fff3b0'),.12,i*.08))+apaga(1.7,.4))),.2,14),'Depois, só o barulho.','tiros'],
+      [()=>mural({disco:'#3f8a4a',r2:'#3bb0d8',mais:boia(em(64,366,ci(0,0,15,'#fff')+F('M0-7L7-2L4 6H-4L-7-2Z','#23262f')),-18,.6)}),()=>`Pintaram ${nm()} no muro onde a bola batia.`,'sino']]],
+    rival:['Território','tenso',[
+      [()=>cam(morroN(em(110,374,Li('M0 0V-92','#4a4552',5)+placa(0,-84,84,'NÃO ENTRE','#c0342c','#fff',12))+sil(232,398,1.2,{pose:'anda',vira:1}))),'Havia uma linha que não estava no mapa. Todo mundo sabia onde ela ficava.','passos'],
+      [()=>cam(morroN(rep(6,i=>pisca(luz(50+i*52,200+(i%3)*44,24,'#fff3b0'),.13,i*.09)))+apaga(2,.4)),'Do outro lado da linha, já estavam esperando.','tiros'],
+      [()=>espera({so:1,mais:Li('M236 372V300H292V372M292 300V228H236V300','#6b4630',8)+Li('M-60 392H420','#c0342c',3,.8)}),'A linha continua lá, no mesmo lugar. Só ficou mais uma cadeira vazia.','sino']]],
+    milicia:['A cobrança da noite','tenso',[
+      [()=>cam(rua(em(110,356,carro('#16181f',{v:'#0a0b10',farol:1}),1.2)+sil(296,388,1.2,{pose:'pe'}),{chuva:1})),'Um carro sem placa parou na esquina, com os faróis acesos.','motor'],
+      [()=>cam(rua(rep(3,i=>sil(80+i*66,390,1.25,{pose:'pe',g:'M',hat:'bone'}))+apaga(1.7,.5),{chuva:1})),'Eles diziam que protegiam o bairro.','tiro'],
+      [()=>cam(cidadeNoite({t:'madrugada'})+re(20,70,320,270,'#3a3346')+rep(12,i=>{const x=42+(i%4)*74,y=92+Math.floor(i/4)*78;return re(x,y,50,54,'#1a1624')+re(x,y,24,54,'#5a4f6a')+re(x+26,y,24,54,'#5a4f6a')+rep(5,j=>Li(`M${x+3} ${y+8+j*10}H${x+21}M${x+29} ${y+8+j*10}H${x+47}`,'#3a3346',2))+(i===6?pisca(re(x+23,y,4,54,'#ffd98a'),1.3,0,.2,1):'')})+chao(340,'#22202e','#0c0b13')+vela(180,372,1.1)+flor(206,378,.8)),'Ninguém viu nada. Todo mundo sabe.','sino']]],
+    bope:['Boina preta','tenso',[
+      [()=>cam(morroN(em(180,96,heli({foco:1,c:'#0c0e14'}),1.1)+sil(180,398,1.2,{pose:'corre'}),{lua:0})),'O helicóptero deixou a noite clara como o dia.','helice'],
+      [()=>cam(becoF(rep(3,i=>em(120+i*62,398,sombra(gente(0,0,1.2,{pose:'pe',g:'M',capacete:'#111',h:'careca',hat:'nenhum'}),'#04040a')+Li('M-12-60L26-74','#04040a',5)+pisca(ci(0,-112,1.8,'#ff3b30'),.5,i*.2)))+clarao(1.8))),'Eles sobem em silêncio. Quando se ouve, já chegaram.','passos'],
+      [()=>cam(morroN(rep(5,i=>luz(70+i*56,190+(i%3)*40,16,'#ffd98a',.8)),{t:'madrugada'})+em(290,392,re(-58,-54,104,46,'#0c0e14',1,6)+re(-52,-46,30,16,'#23303f')+roda(-34,-6,13)+roda(20,-6,13)+pisca(ci(44,-30,4,'#ff3b30'),.6))),'O caveirão desceu a ladeira. Quem ficou em casa contou as janelas acesas.','sino']]],
+    tribunal:['A conta','tenso',[
+      [()=>cam(re(-60,-60,480,520,grad(['#0d0b14','#241c2a']))+luz(180,40,170,'#ffca75',.6)+F('M160 40L60 330H300L200 40Z','#ffca75',.12)+Li('M180-60V34','#0b0a12',3)+F('M164 40C166 28 194 28 196 40Z','#c9a24a')+em(180,350,Li('M-24 0V-64H24V0M-24-64V-120H24V-64','#5c3825',7))+rep(4,i=>sil(50+i*87,404,1.1,{pose:'pe',g:'M'},'#08070d'))),'Uma cadeira, uma lâmpada e uma conta que não fechava.','tique'],
+      [()=>rosto('noite',{fundo:re(-60,-60,480,520,'#120e18')+luz(180,30,190,'#ffca75',.6),tom:[.9,.78,.62],mood:3,frente:apaga(1.8,.5)}),'A mesma facção que chamava de irmão apagou a luz.','porta'],
+      [()=>cam(quarto({a:'#2b2238',b:'#3d3048',mais:re(52,120,120,150,'#e9dcc4')+tinge(em(112,196,busto(0,0,.95,{mood:75})),TARDE)+Li('M52 120H172V270H52Z','#8a5a3a',8)})+vela(112,318,1.1)+sil(256,398,1.3,{pose:'joelho',g:'F'},'#15101d')),'Lealdade era a palavra que mais se ouvia ali.','sino']]],
+    jurado:['Nome na lista','tenso',[
+      [()=>objeto(em(180,210,re(-74,-104,148,196,'#efe8d6')+rep(6,i=>Li(`M-56 ${-72+i*28}H${i===3?56:30+i*5}`,i===3?'#c0342c':'#5b5548',i===3?5:3)),1,3)),'A lista correu de mão em mão. O nome estava lá havia meses.','tique'],
+      [()=>cam(rua(mo(em(0,360,em(0,0,moto('#16181f'),1.1)+em(0,-20,sil(-6,0,.8,{pose:'senta'}),1)),{x0:-90,x:430,d:2.6,e:'linear'})+tinge(gente(210,388,1.2,{pose:'pe',mood:20}),NOITE)+clarao(1.5))),'A moto passou devagar demais.','motor'],
+      [()=>objeto(em(180,300,F('M-46 0L-14-70H20L46 0Z','#e9dcc4')+rep(7,i=>flor(-30+i*10,-46-(i%3)*10,.95,['#e8516e','#fff','#b06be0'][i%3]))+em(40,6,re(-34,-22,68,44,'#fff',1,3)+Li('M-20-6H20M-20 6H6','#c9c2ae',2.4),1,9))),'Quem jurou, cumpriu. Alguém deixou flores sem assinar o cartão.','sino']]],
+    emboscada:['A rua estava quieta demais','tenso',[
+      [()=>cam(rua(tinge(gente(180,392,1.35,{pose:'anda',mood:30}),NOITE),{lua:1})),'Nem cachorro latia naquela noite.','grilo'],
+      [()=>cam(rua(rep(4,i=>fa(sil(50+i*87,392,1.2,{pose:'pe',g:'M'}),0,1,.3,.3+i*.2))+apaga(1.9,.35))),'Quando percebeu o silêncio, já era tarde.','tiros'],
+      [()=>cam(quarto({a:'#3a3450',b:'#574a63',mais:Li('M70 150H180','#6b4630',8)+Li('M96 150V168M150 150V168','#6b4630',5)+em(96,182,F('M-24 4C-26-20 22-22 24 0L44 4C44 10 26 10 20 8Z',P.look.sh))+em(150,206,F('M-24-34L0-40L24-34L30 40H-30Z','#4a5a7a'))})+luz(110,170,120,'#ffd98a',.4)),()=>`Sobrou um apelido no muro e uma saudade em casa.`,'sino']]],
+    operacao:['Cinco da manhã','tenso',[
+      [()=>cam(morroN(em(190,86,heli({foco:1}),1)+rep(3,i=>em(70+i*100,392,viatura(),.72)),{t:'madrugada',lua:0})),'A operação começou antes do sol.','helice'],
+      [()=>treme(cam(morroN(rep(7,i=>pisca(luz(40+i*48,190+(i%3)*50,24,'#fff3b0'),.12,i*.07)),{t:'madrugada',lua:0})+apaga(2.2,.4)),.3,16),'Nas casas, as crianças foram para o chão do banheiro.','tiros'],
+      [()=>cam(ceu('aurora')+re(40,110,280,210,'#c9866a')+re(56,190,248,130,'#fff1cf')+re(40,150,280,34,'#c0342c')+tx(180,174,'PADARIA',24,'#fff')+rep(7,i=>F(`M${40+i*40} 184H${80+i*40}V198C${80+i*40} 210 ${40+i*40} 210 ${40+i*40} 198Z`,i%2?'#fff':'#e8516e'))+rep(8,i=>ov(76+i*30,262,12,7,'#d99a52'))+re(56,272,248,8,'#8a5a3a')+chao(320,'#7a7f8c','#3a3d48')+sil(130,392,1,{g:'F'},'#2a2436')+sil(240,392,1,{g:'M',pose:'anda'},'#2a2436')),'Às sete, a padaria abriu. A vida seguiu, com uma pessoa a menos.','sino']]],
+    fugarival:['Plataforma 12','tenso',[
+      [()=>cam(re(-60,-60,480,520,grad(['#1b2036','#38405e']))+re(-60,40,480,26,'#10131f')+placa(180,58,170,'RODOVIÁRIA · PLATAFORMA 12','#ffd23f','#17140a',9.5)+em(120,330,re(-140,-150,260,140,'#d9dee6',1,14)+re(-130,-138,240,54,'#1b2438',1,8)+re(-140,-60,260,14,'#c0342c')+roda(-80,-8,20)+roda(70,-8,20))+chao(326,'#3a4056','#14172a')+tinge(gente(296,390,1.2,{pose:'anda',vira:1}),NOITE)),'Uma mochila, outro estado, um nome novo.','motor'],
+      [()=>cam(re(-60,-60,480,520,'#0c0e18')+luz(180,130,170,'#ffd98a',.4)+rep(3,i=>sil(72+i*108,404,1.4,{pose:'pe',g:'M',hat:i===1?'bone':'nenhum'},'#04050a'))+apaga(1.8,.4)),'Mas alguém na plataforma reconheceu o rosto.','passos'],
+      [()=>objeto(em(180,310,F('M-44 0V-58C-44-84 44-84 44-58V0Z','#3f6a8a')+re(-30,-40,60,30,'#33566f',1,5)+Li('M-20-72C-20-96 20-96 20-72','#2a4557',6)+re(-20,-8,56,10,'#efe8d6'))),'A passagem de volta estava no bolso da frente da mochila.','sino']]],
+    sequestro:['O cerco','tenso',[
+      [()=>cam(cidadeNoite({lua:0})+em(180,330,re(-90,-120,180,120,'#3a3550')+F('M-104-116L0-176L104-116Z','#251f36')+re(-16,-54,32,54,'#17131f')+re(-66,-86,34,34,'#ffd98a')+re(32,-86,34,34,'#17131f')+fa(sil(-49,-30,.42,{}),.9,.9))+em(60,384,viatura(),.8)+em(310,386,viatura(),.8,0,-1)+sirene(180,330,170)),'Megafone, sirene, e a casa inteira cercada.','sirene'],
+      [()=>rosto('noite',{fundo:re(-60,-60,480,520,'#17131f')+pisca(re(-60,-60,480,520,'#ff2b3a',.25),.3)+pisca(re(-60,-60,480,520,'#2d6bff',.25),.3,.3),tom:NOITE,mood:4,frente:clarao(1.9)}),'Ainda dava para sair com as mãos para cima. Ainda dava.','coracaoRapido'],
+      [()=>cam(ceu('aurora')+predios(290,'#3a3a5a','#ffd98a')+chao(300,'#4a4a62','#1d1d2c')+sil(130,390,1.1,{pose:'alto',g:'F'},'#17131f')+sil(190,390,1.1,{pose:'alto',g:'M'},'#17131f')+luz(160,200,170,'#fff1c4',.6)),'A refém voltou para casa. Foi a única boa notícia da manhã.','sino']]],
+    ladroes:['Atrás do prejuízo','tenso',[
+      [()=>cam(becoF(sil(232,330,.7,{pose:'corre'})+tinge(gente(150,398,1.25,{pose:'corre',mood:10}),NOITE))),'Eles levaram a mochila. Dava para deixar para lá.','passos'],
+      [()=>cam(becoF(fa(sil(180,330,.9,{pose:'pe'}),0,1,.2,.8)+clarao(1.5))),'Na dobra do beco, um deles parou de correr.','tiro'],
+      [()=>objeto(em(180,310,F('M-44 0V-58C-44-84 44-84 44-58V0Z','#8a4f3c')+re(-30,-40,60,30,'#6f3f30',1,5)+Li('M-20-72C-20-96 20-96 20-72','#5d3425',6))),'A mochila apareceu dois dias depois, intacta.','sino']]],
+    disparos:['A curiosidade','tenso',[
+      [()=>cam(rua(rep(5,i=>mo(sil(40+i*62,392,.95,{pose:'corre',vira:1,g:i%2?'F':'M'}),{x0:120,x:-160,d:3.4,e:'linear'}))+tinge(gente(220,398,1.3,{pose:'corre',mood:20}),NOITE))),'A rua inteira corria para um lado. Só uma pessoa corria para o outro.','tiro'],
+      [()=>rosto('noite',{tom:NOITE,mood:6,frente:clarao(1.5)}),'Queria só ver o que tinha acontecido.','tiros'],
+      [()=>cam(cidadeNoite({t:'tarde',lua:0})+re(70,40,220,300,'#6b4f5a')+rep(6,i=>{const x=92+(i%2)*100,y=62+Math.floor(i/2)*90;return re(x,y,72,60,'#ffd98a')+(i%2?sil(x+36,y+76,.52,{g:'F'},'#2a1f2e')+sil(x+16,y+74,.42,{age:8,g:'M'},'#2a1f2e'):cortina(x,y,34,60,'#a45a5a')+em(x+72,y,cortina(0,0,34,60,'#a45a5a'),1,0,-1))})+chao(340,'#33293a','#120e18')),()=>`${nm()} virou a história que as mães contam para ninguém sair na janela.`,'sino']]],
+    // ---- em serviço ----
+    ocorrencia:['Chamado de rotina','farda',[
+      [()=>cam(rua(em(120,356,P.farda?.corp==='bm'?carro('#c0342c',{txt:'BOMBEIROS',gir:1}):viatura(),1.15)+tinge(gente(278,388,1.2,soldado({pose:'pe',mood:40})),NOITE))),'O rádio chamou. Era para ser só mais uma ocorrência.','radio'],
+      [()=>rosto('noite',{...soldado(),capacete:0,tom:NOITE,mood:20,atras:sirene(180,170,190),frente:clarao(1.8)}),'Rotina é a palavra mais perigosa da profissão.','tiro'],
+      [()=>honras(),'Continência, silêncio e uma bandeira dobrada com cuidado.','clarim']]],
+    missao:['Missão cumprida','farda',[
+      [()=>cam(ceu('madrugada')+em(180,110,heli({}),1.4)+chao(320,'#2b3a2c','#0f1710')+rep(4,i=>sil(60+i*80,392,1,{pose:'anda',capacete:'#111'},'#0c120d'))),'O helicóptero deixou a equipe às quatro da manhã.','helice'],
+      [()=>rosto('madrugada',{...soldado(),tom:NOITE,mood:35,frente:apaga(2.2,.6)}),()=>`${nm()} foi o primeiro nome a responder ao chamado, e o último a sair.`.replace('o último',q('o último','a última')),'coracao'],
+      [()=>objeto(folhaP('RELATÓRIO',3,em(0,40,F('M-34 20L-14-20L6 20ZM-10 20L10-10L34 20Z','#59683a',.5)+tx(0,48,'MISSÃO CUMPRIDA',12,'#1f7a4d')))+em(286,330,F('M-18-52H18L10-20H-10Z','#149a4d')+ci(0,0,20,'#e8b84a')+tx(0,8,'★',20,'#fff6d0'))),'A missão foi cumprida. O relatório coube em uma página.','clarim']]],
+    operfarda:['A operação','farda',[
+      [()=>cam(morroN(em(190,90,heli({foco:1}),1)+rep(4,i=>em(48+i*88,398,sombra(gente(0,0,1.05,{pose:'anda',g:'M',capacete:'#111'}),'#07080f'))),{t:'madrugada',lua:0})),c=>`${(c.match(/Operação [A-ZÀ-Ú][\wÀ-ú ]+/)||['Operação'])[0]}. Era o nome no papel, dobrado no bolso do colete.`,'helice'],
+      [()=>treme(cam(becoF(tinge(gente(180,398,1.35,soldado({pose:'pe',mood:20})),NOITE)+rep(4,i=>pisca(luz(100+i*50,120+(i%2)*80,26,'#fff3b0'),.12,i*.09))+apaga(2.1,.4))),.4,12),'A equipe entrou em fila. Um lugar da fila ficou vazio.','tiros'],
+      [()=>honras(),'O batalhão inteiro formou. Ninguém falou nada.','clarim']]],
+    risco:['Alguma coisa não encaixava','farda',[
+      [()=>objeto(em(180,214,re(-120,-86,240,172,'#efe8d6')+Li('M-100 40C-60-20-20 60 30-10S90-50 104-66','#8a8372',4)+Li('M-100-50L-40-20L0-60L60 10','#8a8372',2.5)+ci(-60,-6,8,'none')+Li('M30-20L46-4M46-20L30-4','#c0342c',5)+Li('M-84 30C-40 0-10 10 28-10','#c0342c',3.5),1,-3)),'O mapa estava velho. A informação, também.','radio'],
+      [()=>cam(rua(sil(180,392,1.3,{pose:'pe',capacete:'#111'})+rep(5,i=>pisca(luz(40+i*70,230+(i%2)*40,28,'#fff3b0'),.13,i*.1))+apaga(1.8,.4))),'Quando o plano falhou, não havia plano B.','tiros'],
+      [()=>objeto(folhaP('INQUÉRITO',7,em(24,66,`<g opacity=".85">${Li('M-52-16H52V16H-52Z','#c0342c',4)}${tx(0,6,'ARQUIVADO',16,'#c0342c')}</g>`,1,-14))+vela(300,340,1)),'Houve inquérito. Não trouxe ninguém de volta.','clarim']]],
+    incendio:['A linha de fogo','farda',[
+      [()=>cam(ceu('fogo')+rep(8,i=>F(`M${i*54-30} 330V${200+(i%3)*20}C${i*54-30} ${160} ${i*54+6} ${160} ${i*54+6} ${200+(i%3)*20}V330Z`,'#1a0a0c'))+rep(7,i=>chama(20+i*54,330,1+(i%2)*.5))+chao(328,'#2a0f0c','#0d0506')+sobe('#ffb04a',26)+sil(180,392,1.2,{pose:'pe',capacete:'#111'},'#0a0405')+fumo(90,170,2,'#2a1a1a',6)),'O fogo pulou o aceiro às três da tarde.','fogo'],
+      [()=>rosto('fogo',{...soldado(),tom:FOGO,mood:25,atras:rep(4,i=>chama(40+i*95,340,2)),frente:sobe('#ffd48a',20)+capa('#e8dccb',0,.9,1.6,1.9)}),'O vento virou. A fumaça fechou a trilha de volta.','fogo'],
+      [()=>cam(ceu('aurora')+chao(280,'#3a332c','#171310')+rep(6,i=>Li(`M${20+i*66} 330V${240+(i%2)*20}M${20+i*66} ${270}l12-16`,'#17120f',6))+cinzas('#fff',26,8)+em(180,360,Li('M0 0C-3-16-2-26 0-36','#4f9a4a',4)+F('M0-22C14-34 24-28 26-16C14-10 4-14 0-22ZM0-30C-14-42-24-36-26-24C-14-18-4-22 0-30Z','#7ad06a'),1.5)),'Semanas depois, choveu. A primeira folha nasceu justamente ali.','sino']]],
+    telhado:['O telhado','farda',[
+      [()=>cam(ceu('noite')+em(180,330,re(-110,-170,220,170,'#4a3038')+F('M-126-166L0-236L126-166Z','#2a1a20')+rep(3,i=>re(-84+i*60,-130,40,46,'#ff9a2e')+chama(-64+i*60,-86,.8))+re(-22,-62,44,62,'#ff7a2a'))+fumo(150,110,2,'#2a2a33',6)+chao(330,'#26222e','#0d0b12')+sil(180,392,1.1,{pose:'pe',capacete:'#111'})),'"Tem mais alguém lá dentro?" Alguém respondeu que sim.','fogo'],
+      [()=>treme(cam(re(-60,-60,480,520,grad(['#3a120c','#b0401a']))+rep(5,i=>chama(10+i*86,404,2.2))+sil(180,400,1.4,{pose:'corre',capacete:'#111'},'#120605')+mo(F('M-60-80H420V-30L300 6L200-24L90 14L-60-20Z','#1a0a08'),{y0:-90,y:60,d:1.2,at:1.3,e:'ease-in'})+apaga(2.2,.3)),1.3,10),'O telhado estalou uma vez. Só uma.','queda'],
+      [()=>cam(ceu('aurora')+chao(300,'#7a8a6a','#33402a')+em(180,384,gente(0,0,1.25,{L:{t:1,h:'cacheado',hc:'#2a160c',sh:'#f0a04b',c:'camiseta',hat:'nenhum',acc:[]},g:'M',age:8,mood:85,pose:'pe'})+em(0,-97,capacete('#e8c21a'),.5))+flor(110,372,1)+flor(250,374,1,'#ffd23f')+passaros(70,90)+luz(180,190,170,'#fff1c4',.6)),'A pessoa que estava lá dentro saiu com vida.','clarim']]],
+    onibus:['A porta do ônibus','farda',[
+      [()=>cam(cidadeNoite({lua:0})+em(180,356,re(-150,-130,300,120,'#d9a23a',1,12)+rep(5,i=>re(-136+i*56,-116,46,46,'#1b2438',1,4)+(i%2?em(-113+i*56,-66,sil(0,0,.34,{g:'F'},'#5a6a8a'),1):''))+roda(-92,-6,20)+roda(92,-6,20)+re(118,-116,24,100,'#2b3450'))+sirene(180,250,170)),'Dezenove passageiros, um homem armado e uma porta.','sirene'],
+      [()=>rosto('noite',{...soldado(),tom:NOITE,mood:20,atras:sirene(180,170,190),frente:clarao(1.7)}),'Alguém precisava entrar primeiro.','tiro'],
+      [()=>cam(ceu('chuva')+chao(262,'#4a4f5e','#1d2028')+rep(19,i=>sil(22+(i%10)*35+(i>9?16:0),i>9?392:332,i>9?.92:.72,{g:i%2?'F':'M'},i>9?'#14161f':'#2a2e3a'))+rep(9,i=>em(38+i*35,352,flor(0,0,.6,['#fff','#ffd23f','#e8516e'][i%3])))+chuva(.25)),'Os dezenove passageiros foram ao velório.','clarim']]],
+    negociacao:['Palavra por palavra','farda',[
+      [()=>cam(corredor(re(140,140,80,110,'#4a3a2c')+ci(210,198,4,'#e8c95a')+tinge(gente(180,398,1.4,soldado({pose:'pe',mood:45})),HOSP),'#8a8f9c')),'"Eu só quero conversar", repetiu, com as mãos vazias à mostra.','tique'],
+      [()=>cam(palco('#1a1626','#05050a')+re(120,60,120,260,'#4a3a2c')+ci(224,196,6,'#e8c95a')+mo(re(120,60,120,260,'#ffca75',.9),{s0:.02,s:1,d:.5,at:1.3})+clarao(1.7)),'Por duas horas, funcionou.','tiro'],
+      [()=>cam(ceu('aurora')+re(90,40,180,270,'#8a8f9c')+rep(9,i=>re(108+(i%3)*52,60+Math.floor(i/3)*54,36,32,'#5a6070'))+re(150,226,60,84,'#fff3d0')+luz(180,268,110,'#fff3d0',.7)+chao(310,'#6b7080','#2b2e3a')+rep(5,i=>mo(sil(0,0,.7+i*.08,{g:i%2?'F':'M',pose:'anda'},'#1f2230'),{x0:180,y0:314,x:60+i*62,y:380+(i%2)*10,d:3,at:i*.35,e:'ease-out'}))),'As pessoas de dentro saíram, uma por uma. Foi por causa daquelas duas horas.','clarim']]],
+    comunidade:['A ladeira de volta','farda',[
+      [()=>cam(morroN(em(110,384,viatura(),1)+tinge(gente(250,398,1.15,soldado({pose:'anda',vira:1,mood:55})),TARDE),{t:'tarde',dia:1,lua:0})),'O serviço tinha acabado. Faltava só descer a ladeira.','radio'],
+      [()=>cam(morroN(rep(3,i=>pisca(luz(90+i*90,190+i*20,24,'#fff3b0'),.14,i*.14))+apaga(1.5,.35),{t:'madrugada'})),'O tiro veio de longe, sem endereço.','tiros'],
+      [()=>cam(re(-60,-60,480,520,grad(['#7f8ca0','#4a5568']))+rep(5,i=>re(-20+i*82,40,76,330,i===2?'#6a7f9c':'#5a6a82',1,3)+rep(4,j=>re(-4+i*82,62+j*10,44,4,'#3a4659'))+ci(46+i*82,200,4,'#c9ced6'))+em(182,168,foto(0,0,1.15,{...soldado(),capacete:0,mood:80}))+em(182,196,'')+Li('M160 250C170 262 194 262 204 250','#ffd98a',3)+flor(196,372,1)+vela(164,378,.9)+chao(370,'#3a4150','#1a1e28')),'O armário ficou fechado. Colaram uma foto na porta.','clarim']]],
+    becofarda:['O beco lateral','farda',[
+      [()=>cam(becoF(tinge(gente(180,398,1.3,soldado({pose:'anda',mood:35})),NOITE)+F('M196 330L120 210H250Z','#fff3c0',.2))),'"Eu vou pela lateral." Foi a última frase no rádio.','radio'],
+      [()=>cam(becoF(clarao(1.1)+apaga(1.8,.4))),'A lanterna caiu e continuou acesa.','tiro'],
+      [()=>objeto(em(180,240,re(-44,-70,88,140,'#23262f',1,10)+re(-30,-150,10,82,'#14161c',1,4)+re(-32,-56,64,30,'#7ad06a',1,3)+pisca(tx(0,-36,'CANAL 1',12,'#14301a'),.8)+rep(5,i=>re(-28,-12+i*13,56,6,'#0f1117',1,3))+pisca(ci(32,-84,5,'#ff3b30'),.6))+rep(3,i=>fa(Li(`M${256+i*20} ${150-i*12}Q${276+i*22} 200 ${256+i*20} ${250+i*12}`,'#ffd98a',4),0,1,.6,i*.3,'infinite',1))),'No rádio, chamaram o seu nome três vezes. É assim que se despede.','radio']]],
+    pouso:['Cinco minutos de céu','farda',[
+      [()=>cam(ceu('tarde')+nuvem(70,280,2,'#ffd0a0',.8)+nuvem(300,340,2.4,'#ffd0a0',.8)+mo(em(0,0,F('M-70 0C-60-10 40-14 74-4C78 0 74 6 60 8H-50C-66 8-74 4-70 0Z','#6a7f9c')+F('M-20-4L10-40H26L14-4ZM-64-2L-78-26H-66L-50-4Z','#4d6284')+F('M22-9C28-20 46-18 52-8Z','#bfe0f0')+F('M-16 4L-30 24H-14L14 6Z','#3b4d68')+fumo(-64,-6,.9,'#2a2a33',6),1.2,8),{x0:30,y0:130,x:240,y:230,d:4,e:'linear'})),'O motor falhou sobre a cidade. Dava para ejetar ali mesmo.','motor'],
+      [()=>rosto('tarde',{...soldado({capacete:0}),tom:TARDE,mood:40,atras:nuvem(100,200,2.4,'#fff',.5),frente:F('M106 176C104 120 256 120 254 176V214C230 236 130 236 106 214Z','#1b2438',.78)+Li('M116 176C122 146 160 138 186 138','#fff',4,.5)}),'Havia uma escola embaixo. As mãos continuaram no manche.','coracaoRapido'],
+      [()=>cam(ceu('dia')+chao(290,'#8dbb6a','#3f6a34')+em(250,300,re(-60,-70,120,70,'#f3efe6')+F('M-68-68L0-100L68-68Z','#c0453c')+rep(3,i=>re(-46+i*34,-50,22,24,'#8fc4d8'))+tx(0,-76,'ESCOLA',9,'#fff'))+rep(5,i=>boia(sil(40+i*34,370,.5,{pose:'alto',age:9,g:i%2?'F':'M'},'#2a3a2c'),-7,.5,i*.1))+Li('M-20 90C100 60 240 70 380 30','#fff',5,.8)),'O avião caiu no campo vazio. Na escola, ninguém se feriu.','sino']]],
+    perseguicao:['Cento e quarenta por hora','farda',[
+      [()=>cam(cidadeNoite({lua:0})+rep(8,i=>mo(re(0,340+i%3*14,60,3,'#fff',.5),{x0:420,x:-120,d:.5,at:-i*.07,n:'infinite',e:'linear'}))+treme(em(250,352,carro('#8a2f3c',{farol:1}),.9),0,40)+treme(em(100,360,P.farda?viatura():carro('#33506f',{farol:1}),1),0,40)+sirene(100,300,120)),'Sinal vermelho, contramão, sinal vermelho.','sirene'],
+      [()=>treme(cam(ceu('noite',{seco:1})+estrada('#1b1d2b')+mo(luz(180,230,40,'#fff'),{s0:.5,s:8,d:1.5,e:'ease-in'})+clarao(1.4)),.6,12),'Na esquina, o tempo ficou lento.','freio'],
+      [()=>P.farda?honras():flores('aurora'),'O cruzamento ganhou uma placa com o seu nome.','sino']]],
+    acidserv:['Fim de plantão','farda',[
+      [()=>cam(ceu('madrugada')+predios(280,'#1f2747')+chao(300,'#252a40','#0e1020')+em(150,360,P.farda?.corp==='bm'?carro('#c0342c',{txt:'BOMBEIROS',gir:1}):viatura(),1.3)+chuva(.35)),'Vinte e quatro horas de plantão. Faltavam dez minutos.','chuva'],
+      [()=>cam(ceu('noite',{seco:1})+estrada('#1b1d2b')+chuva(.5)+pisca(re(-60,-60,480,520,'#ffb03a',.2),.4)+clarao(1.6)),'A pista molhada não quis saber do horário.','freio'],
+      [()=>objeto(livro(180,320,1.25,rep(5,i=>Li(`M14 ${-88+i*13}C28 ${-94+i*13} 52 ${-94+i*13} 78 ${-88+i*13}`,'#a9a390',2.4))+Li('M18-16H76','#c0342c',2)+tx(48,-22,'SAÍDA ____',8,'#c0342c'))+em(300,330,re(-4,-60,8,60,'#1f3f7a',1,3),1,24)),'O livro de plantão ficou aberto, sem a assinatura da saída.','clarim']]],
+    altura:['A corda','farda',[
+      [()=>cam(ceu('dia')+re(200,-60,220,520,grad(['#b9c4d2','#7f8ca0']))+rep(9,j=>rep(3,i=>re(222+i*48,-30+j*50,28,32,'#4a6a8a')))+Li('M150-60V210','#e8c21a',3)+boia(tinge(gente(150,330,.95,soldado({pose:'alto',mood:35})),[1,1,1]),5,1.6,0,12)+rep(6,i=>re(-30+i*36,380,24,14,'#5a6a7a'))),'Lá embaixo, os carros pareciam de brinquedo.','vento'],
+      [()=>cam(ceu('dia')+nuvem(90,130,1.6)+nuvem(280,260,2)+Li('M180-60V150','#e8c21a',4)+mo(Li('M180 150C196 190 150 230 184 280','#e8c21a',4),{y:260,d:1.4,at:1})+capa('#fff',0,1,1,2.1)),'A corda cedeu depois que a vítima já estava em segurança.','vento'],
+      [()=>cam(re(-60,-60,480,520,grad(['#b9c4d2','#8a96aa']))+re(80,60,200,230,'#5a6a82')+re(90,70,180,210,grad(CEU.aurora))+re(176,70,8,210,'#e9edf2')+re(66,288,228,18,'#e9edf2')+em(180,290,F('M-40 0L-30-34H30L40 0Z','#c0705a')+rep(7,i=>flor(-30+i*10,-28-(i%2)*8,1.1,['#e8516e','#ffd23f','#fff'][i%3])))+luz(180,160,150,'#fff1c4',.6)),'Quem foi resgatado leva flores todo ano, na mesma data.','clarim']]],
+    maralto:['Mar revolto','farda',[
+      [()=>cam(ceu('chuva')+mar(190,['#2a4a5e','#0a1c2a'])+boia(em(180,260,barco('#d8762f'),1.5),16,1.3,0,10,9)+chuva(.6)+pisca(re(-60,-60,480,520,'#fff',.25),.13,1)),'Havia uma pessoa no mar. Isso bastava para sair com aquele tempo.','trovao'],
+      [()=>cam(re(-60,-60,480,520,grad(['#1c4a62','#06141f']))+rep(16,i=>mo(ci(en(120,240),420,en(2,6),'#cfefff',.6),{y:-460,x:en(-20,20),d:en(2.4,4),at:-i*.2,n:'infinite',e:'linear'}))+mo(sil(180,300,1.2,{pose:'alto'},'#04101a'),{y0:-60,y:60,d:4,e:'ease-out'})+luz(180,-20,200,'#bfe6f5',.6)),'Empurrou o colete para a outra pessoa e segurou firme.','agua'],
+      [()=>cam(ceu('aurora')+luz(180,190,170,'#fff1c4',.8)+mar(210,['#e8a07a','#3a4a6a'],{crista:'#ffe9c9'})+boia(rep(9,i=>em(60+i*30,300+(i%3)*18,rep(6,j=>em(0,-4,ov(0,-5,3,5,i%2?'#fff':'#ffd23f'),1,j*60)))),4,2)),'De manhã, o mar amanheceu liso, cheio de flores brancas.','mar']]],
+    navio:['Abordagem','farda',[
+      [()=>cam(ceu('noite')+lua(70,70,18)+mar(236,['#142a4a','#060d1c'])+boia(em(210,250,navio('#1b2130'),1.1),5,2.4)+boia(em(80,320,barco('#4a5866'),.8),9,1.2,0,6,4)+F('M96 296L300 200V250Z','#fff3c0',.16)),'O navio não respondia ao rádio e navegava de luzes apagadas.','mar'],
+      [()=>rosto('noite',{...soldado(),tom:NOITE,mood:25,frente:clarao(1.7)}),'O convés estava vazio. Até deixar de estar.','tiros'],
+      [()=>cam(ceu('tarde')+mar(230,['#c98a6a','#2a2a4a'],{crista:'#ffe2b0'})+boia(em(180,250,navio(),1.2)+flag(196,120,.7),4,2.4)+petalas('#fff',14)),'A Marinha se despediu no mar, com três apitos longos.','clarim']]],
+    garimpo:['Terra vermelha','farda',[
+      [()=>cam(ceu('dia')+rep(8,i=>ci(i*52,170,44,'#1f5a3a'))+F('M-60 200C60 180 300 184 420 204V460H-60Z','#c9693a')+ov(180,300,130,44,'#7a3a22')+ov(180,306,104,30,'#c9a05a')+rep(4,i=>sil(80+i*68,392,.9,{pose:'anda',capacete:'#111'},'#2a1410'))),'A floresta terminava ali, de repente, num buraco cor de ferrugem.','mata'],
+      [()=>cam(re(-60,-60,480,520,grad(CEU.mata))+mata()+rep(4,i=>pisca(luz(60+i*80,220+(i%2)*40,30,'#fff3b0'),.13,i*.1))+apaga(1.8,.4)),'O ouro tinha dono, e o dono tinha capangas.','tiros'],
+      [()=>cam(re(-60,-60,480,520,'#0a1626')+re(50,50,260,260,'#1f5a3a',1,6)+rep(30,()=>ci(en(64,296),en(64,296),en(12,24),['#2f7a40','#256b38','#3f8a4a'][Math.floor(al()*3)]))+Li('M50 210C110 180 150 250 210 214S280 190 310 176','#4aa0c9',9)+fa(ov(190,150,50,30,'#c9693a'),1,0,3,.6)+Li('M130 110H148M130 110V128M250 110H232M250 110V128M130 190H148M130 190V172M250 190H232M250 190V172','#fff',3)+tx(180,340,'1 ANO DEPOIS',15,'#bfe6f5')),'Um ano depois, o satélite mostrou verde naquele ponto.','clarim']]],
+    salto:['Salto noturno','farda',[
+      [()=>cam(re(-60,-60,480,520,'#10141f')+F('M70 30H290V330H70Z','#0a1640')+em(0,0,estrelas(20,300))+re(56,20,14,320,'#3a4252')+re(290,20,14,320,'#3a4252')+pisca(ci(320,60,10,'#ff3b30'),.5)+tinge(gente(180,390,1.4,soldado({pose:'pe',mood:45})),[.95,.5,.5])),'A luz vermelha ficou verde. O vento gritava na porta.','vento'],
+      [()=>cam(ceu('noite')+lua(280,80,20)+nuvem(90,320,2.6,'#8a9ac8',.5)+mo(em(0,0,Li('M-40-60L0 0L40-60M-14-70L0 0L14-70','#c9d2e8',1.4)+F('M-46-58C-44-112 44-112 46-58C24-68-24-68-46-58Z','#59683a')+sil(0,60,.5,{pose:'alto'}),1.2,-8),{x0:120,y0:80,x:220,y:330,d:4,e:'linear',r:18})),'O paraquedas abriu torto. O chão, no escuro, não avisa a distância.','vento'],
+      [()=>cam(re(-60,-60,480,520,'#10141f')+luz(180,60,190,'#ff5a4a',.35)+re(-60,300,480,14,'#3a4252')+rep(5,i=>i===2?Li('M160 300V230H200V300','#5a6478',5)+ci(180,222,7,'#ffd98a'):sil(36+i*72,392,1.15,{pose:'senta',capacete:'#111',g:'M'},'#04060b'))+Li('M-60 120H420','#5a6478',4)+rep(5,i=>Li(`M${36+i*72} 120V${i===2?210:180}`,'#ffca75',2.4))),'A turma fez o salto seguinte com um lugar vago no avião.','clarim']]],
+    torcidas:['O clássico','farda',[
+      [()=>cam(ceu('tarde')+F('M-60 230C40 160 320 160 420 230V300H-60Z','#8a8f9c')+rep(20,i=>re(-10+i*19,190+Math.abs(i-10)*3,10,70,'#5a6070'))+chao(290,'#3a3a48','#17171f')+rep(8,i=>boia(sil(20+i*22,372,.7,{pose:'alto',g:'M'},'#7a1f2a'),-6,.3,i*.05)+boia(sil(190+i*22,372,.7,{pose:'alto',g:'M'},'#1f3f7a'),-6,.3,i*.06))+fumo(180,300,1.6,'#d8432f',5)),'Dentro do estádio, zero a zero. Do lado de fora, não.','festa'],
+      [()=>treme(rosto('tarde',{...soldado(),tom:TARDE,mood:15,frente:fumo(180,430,3,'#e8dccb',7)+apaga(2.2,.4)}),.5,12),'No meio das duas torcidas, um cordão fino de gente fardada.','queda'],
+      [()=>cam(ceu('tarde')+F('M-60 170C40 90 320 90 420 170V260H-60Z','#5a6070')+rep(3,j=>rep(26,i=>ci(-6+i*15,176+j*24-Math.round(26*Math.sin(i/25*3.14)),6,i<13?'#7a1f2a':'#1f3f7a')))+chao(250,'#4f9a4a','#1f5a2a')+ov(180,316,60,26,'#ffffff',.0)+Li('M180 250V420M120 320A60 26 0 1 0 240 320A60 26 0 1 0 120 320','#ffffff',3,.8)+rep(11,i=>sil(60+i*24,330+(i%2)*4,.42,{g:'M'},'#e9edf2'))+tx(180,60,'1 MINUTO DE SILÊNCIO',17,'#fff3d0')),'No jogo seguinte, um minuto de silêncio. Cumprido pelos dois lados.','clarim']]],
+    mina:['Lá embaixo','farda',[
+      [()=>cam(re(-60,-60,480,520,'#17120f')+F('M60 400V180C60 90 300 90 300 180V400Z','#0a0705')+rep(3,i=>Li(`M${84+i*22} 400V${190+i*14}C${84+i*22} ${120+i*20} ${276-i*22} ${120+i*20} ${276-i*22} ${190+i*14}V400`,'#5c3a25',8-i*2))+luz(180,250,90,'#ffca75',.6)+Li('M150 400L172 280M210 400L188 280M156 370H204M162 340H198M168 310H192','#7a7f8c',3)+sil(180,398,1.05,{pose:'pe',capacete:'#111'})),'Doze trabalhadores esperavam atrás do desabamento.','radio'],
+      [()=>treme(cam(re(-60,-60,480,520,'#0a0705')+luz(180,220,120,'#ffca75',.6)+tinge(busto(180,230,1.7,{...soldado(),mood:30}),FOGO)+cinzas('#8a6a4a',50,1.6)+apaga(2.1,.4)),1,14),'Onze já tinham subido quando a terra se mexeu de novo.','queda'],
+      [()=>cam(ceu('aurora')+F('M60 330V200C60 120 300 120 300 200V330Z','#1a120d')+Li('M60 330V200C60 120 300 120 300 200V330','#6b4630',12)+chao(326,'#8a6a4a','#3a2a1c')+rep(12,i=>em(30+(i%6)*60,360+Math.floor(i/6)*32,capacete('#e8c21a'),.42)+pisca(luz(30+(i%6)*60,336+Math.floor(i/6)*32,14,'#fff3c0'),1,i*.1,.5,1))),'Os doze saíram. Onze andando, um carregado nos seus braços até a escada.','clarim']]],
+    // ---- guerra ----
+    patrulha:['A última patrulha','guerra',[
+      [()=>cam(ruinas('poeira','#4a3630',rep(4,i=>sil(60+i*80,372+i*6,.9+i*.08,{pose:'anda',capacete:'#111'},'#1a100c'))+cinzas('#ffe9c9',20,7))),'Quarta patrulha da semana. A mesma rua, a mesma poeira.','vento'],
+      [()=>rosto('poeira',{...soldado(),tom:TARDE,mood:30,frente:clarao(1.8)}),'Um brilho numa janela. Depois, nada.','tiro'],
+      [()=>memorial('tarde'),'O seu nome foi gravado na pedra, na terceira linha.','clarim']]],
+    reconhecimento:['Atrás das linhas','guerra',[
+      [()=>cam(ceu('noite')+lua(284,70,18)+F('M-60 260C60 230 180 280 420 236V460H-60Z','#1a2438')+rep(3,i=>em(80+i*96,262,F('M-24 0L0-26L24 0Z','#0a0f1c')+ci(0,-6,3,'#ffb765')))+chao(330,'#0e1526','#05080f')+em(180,392,sombra(gente(0,0,1.1,{pose:'joelho',capacete:'#111'}),'#02040a')+ov(24,-60,9,5,'#02040a'))),'Dois dias sem falar, contando luzes inimigas.','grilo'],
+      [()=>cam(re(-60,-60,480,520,'#04110a')+F('M-60-60H420V460H-60ZM100 200a70 70 0 1 0 140 0a70 70 0 1 0-140 0Z','#000').replace('<path','<path fill-rule="evenodd"')+em(170,200,luz(0,0,70,'#4dff9a',.5)+sil(0,54,.6,{pose:'pe',g:'M'},'#0c3a22')+Li('M-70 0H70M0-70V70','#4dff9a',1))+clarao(1.8)),'O vigia parou de andar. E olhou na sua direção.','tiro'],
+      [()=>objeto(em(180,214,re(-124,-90,248,180,'#efe0b9')+Li('M-41-90V90M41-90V90M-124 0H124','#c9b88a',2)+Li('M-110 50C-70 10-40 60 0 20S70-40 112-60','#4a8ab0',5)+Li('M-90-50L-50-10L0-34L50 30L96 44','#1f7a4d',4)+rep(4,i=>em([-90,-50,50,96][i],[-50,-10,30,44][i],ci(0,0,6,'#1f7a4d')))+Li('M-30-70L-14-54M-14-70L-30-54','#c0342c',4),1,-4)),'O mapa que você desenhou salvou o batalhão inteiro.','clarim']]],
+    posicao:['Ninguém passa','guerra',[
+      [()=>cam(ceu('fogo')+F('M-60 260C60 246 260 270 420 250V460H-60Z','#3a2620')+rep(16,i=>ov(12+i*24,316+(i%2)*12,18,10,i%2?'#9a7f58':'#86704c'))+rep(3,i=>sil(90+i*90,340,1,{pose:'pe',capacete:'#111'},'#140a08'))+rep(15,i=>ov(18+i*26,342,19,11,'#6f5a3c'))+chao(350,'#4a3626','#1a120c')+rep(4,i=>pisca(luz(50+i*90,226,28,'#ffd98a'),.2,i*.13))),'"Segurem até amanhecer", disse o rádio. E o rádio calou.','tiros'],
+      [()=>treme(cam(ceu('fogo')+luz(180,200,190,'#ff8a2a',.8)+fumo(180,330,3,'#1a1010',8)+capa('#ffe9c9',0,1,.5,2)),.4,16),'Amanheceu. A posição continuava de pé.','explosao'],
+      [()=>cam(ceu('aurora')+sol(180,230,34)+F('M-60 260C60 246 260 270 420 250V460H-60Z','#6a5a44')+em(180,290,Li('M0 60V-120','#3a2a1c',6)+em(44,-96,flag(0,0,1.05)))+rep(16,i=>ov(12+i*24,346+(i%2)*12,18,10,i%2?'#b59a70':'#9a8560'))+rep(15,i=>ov(18+i*26,372,19,11,'#86704c'))+passaros(60,90)),'Ninguém passou.','clarim']]],
+    drones:['O zumbido','guerra',[
+      [()=>cam(ceu('madrugada')+rep(3,i=>em(70+i*110,330,F('M-46 0L0-54L46 0Z','#4a5238')+F('M0-54L46 0H14Z','#343a28')+F('M-10 0L0-26L10 0Z','#ffca75',.8)))+chao(328,'#3a3626','#14120c')+rep(5,i=>mo(em(0,0,drone(),1+i%2*.4),{x0:420,y0:60+i*24,x:40+i*50,y:90+i*20,d:3.6,at:i*.2}))),'Era um som pequeno, quase de mosquito.','drone'],
+      [()=>rosto('madrugada',{...soldado(),tom:NOITE,mood:10,atras:mo(em(0,0,drone('#05060a'),1),{x0:250,y0:40,x:214,y:90,s0:.6,s:2.6,d:2.4}),frente:clarao(2)}),'Não dá para se esconder do céu.','explosao'],
+      [()=>cam(ceu('dia')+nuvem(80,90,1)+nuvem(290,170,1.3)+Li('M150 392C190 320 210 240 236 150','#fff',1.6)+boia(em(240,120,F('M0-34L26 0L0 40L-26 0Z','#e8516e')+F('M0-34L26 0H-26Z','#ffd23f')+Li('M0 40C10 56-8 66 4 84','#e8516e',3)),10,1.8,0,12,8)+chao(340,'#8dbb6a','#3f6a34')+sil(140,396,.95,{age:9,pose:'alto',g:'M'},'#2a3a2c')),'A guerra ficou moderna. A saudade continua a mesma.','clarim']]],
+    resgate:['Eu volto para buscar','guerra',[
+      [()=>cam(ruinas('fogo','#2a1a18',sil(150,394,1.2,{pose:'corre',capacete:'#111'},'#0f0706')+em(262,374,sombra(gente(0,0,1,{pose:'joelho',g:'M',capacete:'#111'}),'#0f0706'))+rep(3,i=>pisca(luz(70+i*110,210,30,'#ffe9a0'),.16,i*.12)))),'Uma voz pediu ajuda do outro lado da rua. A distância era de trinta metros.','tiros'],
+      [()=>cam(ruinas('fogo','#2a1a18',mo(em(0,0,sombra(gente(0,0,1.2,{pose:'anda',capacete:'#111'})+em(8,-96,gente(0,0,.6,{pose:'senta',g:'M'}),1,-20),'#0f0706')),{x0:290,y0:390,x:120,y:394,d:4,e:'linear'})+capa('#fff',0,.95,.7,2.7))),'Foi. Pegou. E quase voltou.','explosao'],
+      [()=>cam(quarto({a:'#cfe0d8',b:'#a9c6b8',t:'aurora',cor:'#f0cfa8'})+em(150,330,F('M-70-60H70L56 10H-56Z','#fff')+rep(7,i=>re(-54+i*17,-58,6,64,'#d9b98a'))+Li('M-76-62H76','#c79a62',9)+Li('M-60 22C-20 40 20 40 60 22','#c79a62',8)+busto(-16,-66,.5,{dorme:1,age:0,mood:80,h:'curto',L:{t:1,h:'curto',hc:'#2a160c',sh:'#8fc4d8',c:'camiseta',hat:'nenhum',acc:[]},g:'M'}))+placa(150,300,Math.max(60,pri({n:P.nome}).length*13+20),pri({n:P.nome}).toUpperCase(),'#ffe9a8','#5b3d2a',15)+rep(5,i=>boia(em(96+i*28,90,Li('M0-60V0','#b98a5a',1.4)+tx(0,12,'★',18,'#ffc21a')),6,1.4,i*.2))),'Quem foi carregado naquele dia deu o seu nome ao primeiro filho.','clarim']]],
+    comboio:['A rota sete','guerra',[
+      [()=>cam(deserto('poeira',mo(rep(3,i=>em(-i*120,0,re(-44,-42,62,34,'#5b5a38',1,3)+re(20,-32,26,24,'#6f6e48',1,3)+roda(-28,-4,9)+roda(4,-4,9)+roda(34,-4,9))),{x0:150,y0:330,x:330,y:326,d:4.2,e:'linear'})+cinzas('#ffe9c9',26,3))),'Caminhões em fila, vinte metros entre um e outro. Como manda o manual.','motor'],
+      [()=>treme(cam(deserto('poeira',luz(180,300,150,'#ff8a2a',1)+fumo(180,310,3,'#1a1410',8)+clarao(.3))),.2,16),'O primeiro caminhão passou. O segundo, não.','explosao'],
+      [()=>cam(ceu('dia')+F('M-60 240C60 200 200 260 420 214V460H-60Z','#a3b86a')+F('M150 460C170 380 260 330 210 280S150 250 190 232H200C176 254 250 262 246 300S260 390 260 460Z','#d9c39a')+em(214,300,re(-36,-44,48,34,'#f7f9fb',1,3)+re(12,-34,22,24,'#c9ced6',1,3)+re(-20,-36,16,5,'#e2483d')+re(-14.500,-41.500,5,16,'#e2483d')+roda(-22,-8,8)+roda(18,-8,8))+em(90,352,re(-30,-40,60,40,'#c79a62')+re(-9,-27,18,5,'#e2483d')+re(-2.500,-33.500,5,18,'#e2483d')+re(-20,-70,44,30,'#b5854f'))),'Os remédios chegaram ao hospital no dia seguinte, por outra estrada.','clarim']]],
+    aeromedica:['Voo de volta','guerra',[
+      [()=>cam(ceu('fogo')+em(190,130,heli({c:'#3b4630'}),1.6)+re(166,118,14,5,'#e2303a')+re(170,114,5,14,'#e2303a')+chao(330,'#3a2620','#120a08')+cinzas('#ffcaa0',40,1.8)+rep(3,i=>sil(90+i*90,392,1,{pose:i===1?'anda':'corre',capacete:'#111'},'#120908'))),'Quatro feridos, lugar para três e alguém que ficou no chão atirando.','helice'],
+      [()=>cam(ceu('fogo')+mo(em(0,0,heli({c:'#1a1410'}),1),{x0:180,y0:180,x:320,y:40,s:.4,d:3.6})+chao(320,'#3a2620','#120a08')+sil(150,394,1.4,{pose:'pe',capacete:'#111'},'#120908')+capa('#fff',0,.9,.8,2.7)),'O helicóptero subiu com todos os feridos a bordo.','helice'],
+      [()=>cam(ceu('dourado')+luz(180,160,190,'#fff',.8)+chao(300,'#8dbb6a','#3f6a34')+rep(4,i=>gente(60+i*80,388,1.05,{L:{t:i%3,h:['curto','longo','crespo','coque'][i],hc:'#24140c',sh:['#e8516e','#3b78c9','#ffc21a','#3f8a4a'][i],c:'camiseta',hat:'nenhum',acc:[]},g:i%2?'F':'M',age:36,mood:85,pose:i===1?'alto':'pe',mais:i===2?Li('M30-84L38 2','#b9a58c',5):''}))),'Os quatro sobreviveram.','clarim']]],
+    minas:['Um passo','guerra',[
+      [()=>objeto(em(180,300,ov(0,0,130,34,'#8a6236')+em(-30,-8,F('M-20 8V-40H6V-14C22-12 30-4 30 8Z','#2b231b')+re(-22,8,54,6,'#14100b'))+ov(54,4,26,8,'#6b4a28')+pisca(ci(54,2,3,'#ff3b30'),.5)),{luz:'#ffca75'}),'Todo o segredo é não ter pressa.','tique'],
+      [()=>rosto('poeira',{...soldado(),tom:TARDE,mood:25,frente:clarao(2)}),'Um clique. O mundo inteiro coube naquele clique.','clique'],
+      [()=>cam(ceu('dia')+chao(270,'#a3c06a','#4a6a34')+rep(20,i=>flor(14+i*18,330+(i%4)*18,.6+(i%3)*.15,['#ffd23f','#e8516e','#fff'][i%3]))+rep(3,i=>boia(sil(80+i*96,336,.55,{pose:'corre',age:9,g:i%2?'F':'M'},'#3a4a2c'),-6,.5,i*.1))),'Hoje as crianças jogam bola naquele campo.','sino']]],
+    bombardeio:['O céu caiu','guerra',[
+      [()=>cam(ruinas('noite','#1d2036',rep(4,i=>F(`M${40+i*90} 420L${10+i*110} -20H${40+i*110}Z`,'#fff3c0',.13))+sil(180,392,1.2,{pose:'corre',capacete:'#111'}))),'A sirene tocou. Desta vez, não era treino.','sirene'],
+      [()=>treme(cam(ruinas('fogo','#2a1a18',rep(3,i=>fa(luz(70+i*110,240,110,'#ffca75'),0,1,.2,.4+i*.6))+fumo(120,300,2.4,'#1a1010',7)+capa('#fff',0,1,.4,2.4))),.4,24),'Uma. Duas. A terceira caiu mais perto.','explosao'],
+      [()=>cam(ruinas('chuva','#5a5f6e',chuva(.35)+em(180,384,sil(0,0,.95,{age:9,g:'F'},'#23262f')+F('M-46-96C-44-140 44-140 46-96C30-106 16-106 0-96C-16-106-30-106-46-96Z','#e8516e')+Li('M0-96V-44','#2a2433',3))+flor(110,392,.9,'#ffd23f'))),'Choveu por três dias. A cidade foi lavada de cinza.','clarim']]],
+    estilhacos:['Estilhaços','guerra',[
+      [()=>cam(ruinas('poeira','#4a3630',sil(140,390,1.2,{pose:'pe',capacete:'#111'},'#1a100c')+sil(230,390,1.1,{pose:'pe',capacete:'#111',g:'M'},'#1a100c'))),()=>`"Quando isso acabar, eu quero comer ${P.reg==='N'?'um açaí de verdade':P.reg==='NE'?'uma tapioca':P.reg==='S'?'um churrasco':P.reg==='CO'?'um arroz com pequi':'um pão de queijo'}." Os dois riram.`,'vento'],
+      [()=>cam(palco('#3a1a10','#0a0504')+luz(180,200,180,'#ffb04a',1)+rep(26,i=>em(180,200,mo(F('M-4-2L6 0L-3 4Z','#1a1010'),{x:Math.round(230*Math.cos(i)),y:Math.round(230*Math.sin(i)),r:400,d:1.3,at:.5,e:'ease-out'})))+apaga(1.9,.5)),'A explosão nem foi perto. Um pedaço de metal bastou.','explosao'],
+      [()=>cam(quarto({a:'#d9a86a',b:'#c98a55',t:'tarde',mais:Li('M130-60V96','#5c3825',2)+F('M108 112C112 92 148 92 152 112Z','#e8516e')+luz(130,130,120,'#fff1c4',.6)})+rep(4,i=>sil(70+i*74,350,1,{g:i%2?'F':'M',age:i===2?9:44},'#4a2d22'))+re(24,300,312,16,'#7a4a2c')+chao(316,'#6b4028','#3a2114')+rep(4,i=>ov(70+i*74,300,24,6,'#fff')+ov(70+i*74,296,15,5,['#7a3a8a','#fff3d0','#a5482c','#e8b04a'][i]))+em(180,300,F('M-14 0V-26H14V0Z','#c9d2dc'))),'Seu colega levou a encomenda até a sua casa, e comeu junto com a família.','clarim']]],
+    hospitalguerra:['A cruz no telhado','guerra',[
+      [()=>cam(ruinas('noite','#1d2036',em(180,340,re(-110,-130,220,130,'#cfd6de')+re(-22,-108,44,14,'#e2303a')+re(-7,-123,14,44,'#e2303a')+rep(4,i=>re(-94+i*50,-52,30,30,'#ffd98a'))))),'Havia uma cruz vermelha enorme no telhado. Dava para ver do céu.','sirene'],
+      [()=>treme(cam(corredor(tinge(gente(180,396,1.4,soldado({pose:'corre',mood:10})),HOSP)+pisca(re(-60,-60,480,520,'#000',.7),.15)+capa('#fff',0,1,.4,2.2))),.8,18),()=>`${nm()} voltou para buscar mais um paciente.`,'explosao'],
+      [()=>cam(ceu('aurora')+luz(180,170,170,'#fff1c4',.7)+rep(3,i=>F(`M${70+i*110} 300V190`,'#0000')+Li(`M${70+i*110} 300V210`,'#5b3d2a',10)+ci(70+i*110,184,44,'#3f8a4a'))+chao(290,'#8dbb6a','#33502a')+rep(27,i=>sil(16+(i%9)*41,334+Math.floor(i/9)*30,.5,{g:i%2?'F':'M',pose:i%4?'pe':'senta'},'#2a3a30'))),'Os vinte e sete pacientes já estavam do lado de fora.','clarim']]],
+    foguete:['Risco no céu','guerra',[
+      [()=>cam(ceu('tarde')+ruinas('tarde','#4a2a30')+mo(em(0,0,F('M-20-4H14L24 0L14 4H-20Z','#e9edf2')+F('M-20-4L-52 0L-20 4Z','#ffb04a'),1.4,24),{x0:-30,y0:30,x:330,y:210,d:3.2,e:'linear'})),'Parecia uma estrela cadente em plena tarde.','foguete'],
+      [()=>rosto('tarde',{...soldado(),tom:TARDE,mood:15,frente:clarao(1.6)}),'Deu tempo de empurrar alguém para dentro da vala.','explosao'],
+      [()=>cam(ceu('noite')+estrelas(60,300)+mo(em(0,0,Li('M0 0L-90-34','#cfe3ff',3,.7)+ci(0,0,4,'#fff')+luz(0,0,20,'#fff')),{x0:60,y0:50,x:340,y:150,d:2.4,at:.6,e:'ease-in'})+F('M-60 320C60 280 240 300 420 316V460H-60Z','#0b1024')+sil(180,350,.95,{pose:'senta',g:'M'},'#04060f')),'Esse alguém faz um pedido por você a cada estrela cadente.','clarim']]],
+    vala:['A vala','guerra',[
+      [()=>cam(ceu('chuva')+chao(230,'#5a4a3a','#2a2018')+F('M-60 300C60 270 300 270 420 300V460H-60Z','#17100b')+tinge(gente(180,392,1.2,soldado({pose:'joelho',mood:15})),CINZA)+chuva(.5)),'A vala era rasa, mas era a única.','chuva'],
+      [()=>treme(cam(re(-60,-60,480,520,'#17100b')+F('M-60-60H420V150C300 190 60 190-60 150Z',grad(CEU.chuva))+rep(6,i=>pisca(Li(`M${-20+i*70} 20L${60+i*70} 150`,'#ffe9a0',2),.14,i*.08))+apaga(1.9,.4)),.3,16),'De cima, dava para ver tudo.','tiros'],
+      [()=>cam(ceu('dourado')+luz(250,130,150,'#fff',.7)+chao(290,'#a3b85a','#4a5a28')+rep(46,i=>{const x=en(-10,370),y=en(310,404),a=en(40,86);return boia(Li(`M${x} ${y}C${x+4} ${nAv(y-a*.5)} ${x+10} ${nAv(y-a*.8)} ${x+18} ${nAv(y-a)}`,i%3?'#6f8a34':'#c9b85a',3),0,en(1.6,2.6),en(0,1),4,3)})),'Nasceu capim alto naquele lugar. O vento penteia de leve.','clarim']]],
+    areia:['Tempestade de areia','guerra',[
+      [()=>cam(deserto('poeira',mo(F('M420-60V460H140C90 380 150 320 110 240C80 160 150 90 120-60Z','#b07a45',.95),{x0:200,x:-40,d:4.4})+sil(110,392,1.1,{pose:'anda',capacete:'#111'},'#2a1a10'))),'O horizonte inteiro levantou e veio andando.','vento'],
+      [()=>cam(re(-60,-60,480,520,grad(['#8a5a30','#c98f55']))+rep(6,i=>mo(ov(0,60+i*56,200,26,'#e8c083',.35),{x0:460,x:-200,d:1.1+i*.12,at:-i*.3,n:'infinite',e:'linear'}))+fa(sil(180,390,1.4,{pose:'anda',capacete:'#111'},'#4a2f18'),1,0,2.6,.5)),'A dez passos, já não dava para ver ninguém.','vento'],
+      [()=>cam(deserto('tarde',em(190,344,F('M-26-6C-30-46 26-52 30-12C28 12-20 14-26-6Z','#8b919c')+F('M-18-20C-14-38 2-42 12-40C0-34-10-26-12-12Z','#fff',.7)+re(-6,-58,14,12,'#5a606e',1,2)+Li('M-20-34C-50-70 44-86 26-34','#7a5a34',4),1,16)+pisca(em(176,316,Li('M0-22V22M-22 0H22','#fff',3)),.9))),'Quando a areia baixou, só o cantil brilhava no sol.','clarim']]],
+    veiculo:['Dentro do blindado','guerra',[
+      [()=>cam(re(-60,-60,480,520,'#14170f')+re(70,90,220,70,grad(CEU.poeira),1,8)+Li('M70 160H290M70 90H290','#2c3222',10)+tinge(gente(110,398,1.2,soldado({pose:'senta',mood:40})),[.75,.85,.6])+sil(250,398,1.2,{pose:'senta',g:'M',capacete:'#111'},'#080a06')+pisca(ci(320,60,6,'#ff3b30'),.6)),'Lá dentro, todo mundo cantava desafinado para passar o tempo.','motor'],
+      [()=>treme(cam(re(-60,-60,480,520,'#14170f')+re(70,90,220,70,'#ffb04a',1,8)+luz(180,125,190,'#ffb04a',1)+capa('#fff',0,1,.3,1.3)),.4,18),'A música parou no refrão.','explosao'],
+      [()=>cam(ceu('noite')+estrelas(30,200)+chao(290,'#26202c','#0b0810')+chama(180,352,1.6)+rep(5,i=>sil(40+i*70,i===2?330:392,1.05,{pose:'senta',g:'M'},'#07050b'))+em(110,352,F('M-16 8C-26-2-22-16-10-16C-4-16 0-20 8-16C20-10 16 8 4 10Z','#8a5a34')+Li('M6-12L44-40','#5c3825',5),1)+sobe('#ffb04a',14)+rep(3,i=>mo(fa(tx(130+i*50,250,'♪',22,'#ffd98a'),1,0,2.4,i*.5,'infinite'),{y:-70,x:14,d:2.4,at:i*.5,n:'infinite'}))),'O pelotão ainda canta aquela música. Sempre para na mesma parte.','clarim']]],
+    anfibio:['A praia','guerra',[
+      [()=>cam(ceu('madrugada')+mar(170,['#3a4a66','#121a2c'])+rep(3,i=>boia(em(70+i*110,250+i%2*30,F('M-40-20H40L32 14H-32Z','#4a5866')+rep(4,j=>ci(-24+j*16,-24,7,'#2b3326')),1),6,1.3,i*.2))+F('M-60 350C100 330 280 338 420 352V460H-60Z','#8a7a5a')),'A rampa ia descer em trinta segundos. Todo mundo olhava para as botas.','mar'],
+      [()=>treme(cam(ceu('fogo')+mar(210,['#6a3a34','#1a1420'],{crista:'#ffcaa0'})+rep(5,i=>sil(30+i*76,392,1,{pose:'corre',capacete:'#111'},'#0f0a10'))+rep(4,i=>pisca(luz(50+i*90,180,40,'#ffe9a0'),.15,i*.1))+capa('#fff',0,.95,.5,2.4)),.3,18),'A água estava gelada. A areia parecia não chegar nunca.','tiros'],
+      [()=>cam(ceu('aurora')+mar(200,['#e8a07a','#4a4a6a'],{crista:'#ffe9c9'})+F('M-60 316C80 292 260 302 420 322V460H-60Z','#e0c08a')+rep(15,i=>em(30+(i%5)*74,330+Math.floor(i/5)*28,Li('M0 0V-22M-8-15H8','#fff',4)))),'Hoje é uma praia comum. No fim da tarde, alguém sempre deixa uma flor.','mar']]],
+    fogoamigo:['O erro','guerra',[
+      [()=>cam(re(-60,-60,480,520,'#04110a')+rep(6,i=>`<circle cx="180" cy="200" r="${28*(i+1)}" fill="none" stroke="#1f6a42" stroke-width="1.4"/>`)+`<g class="csradar">${F('M180 200L180 30A170 170 0 0 1 300 80Z','#4dff9a',.3)}</g>`+rep(5,i=>pisca(ci(120+i*30,130+(i%3)*50,5,'#4dff9a'),.8,i*.2))+tx(214,190,'?',26,'#ffd23f')),'No radar, eram só cinco pontos sem nome.','radio'],
+      [()=>rosto('madrugada',{...soldado(),tom:NOITE,mood:20,frente:clarao(1.9)}),'"Somos nós! Somos nós!" O rádio chiava demais.','explosao'],
+      [()=>memorial('chuva'),'Quem deu a ordem visita o memorial todos os anos. Fica sempre até o fim.','clarim']]],
+    preventivo:['Antes deles','tenso',[
+      [()=>cam(morroN(rep(5,i=>sil(40+i*72,398,1.05,{pose:'anda',g:'M'},'#05060b')))),'"Se a gente não for hoje, eles vêm amanhã."','passos'],
+      [()=>cam(morroN(rep(7,i=>pisca(luz(40+i*48,180+(i%3)*46,24,'#fff3b0'),.12,i*.08)))+apaga(2,.4)),'Eles também tinham pensado a mesma coisa.','tiros'],
+      [()=>cam(ceu('tarde')+morro(190,1)+rep(2,k=>{const x=92+k*176;return re(x-72,190,144,140,k?'#7a8fae':'#c9866a')+ci(x,246,42,k?'#e8516e':'#3b78c9')+(k?sil(x,322,.72,{g:'M'},'#23202e'):tinge(em(x,250,busto(0,0,.72,{mood:80})),TARDE))+vela(x-30,360,.8)+vela(x+26,364,.8)+flor(x,366,.8,k?'#ffd23f':'#fff')})+chao(330,'#4a3b46','#241c26').replace('<rect','<rect opacity=".0"')),'Dois muros ganharam pintura naquela semana. Um de cada lado do morro.','sino']]],
+    barreira:['A barreira','guerra',[
+      [()=>cam(ruinas('chuva','#3a3e4a',rep(5,i=>em(50+i*66,372,Li('M-20 0L20-34M20 0L-20-34','#17181f',7)))+Li('M-20 350C80 336 100 366 180 348S300 338 390 356','#8b919c',2.4)+sil(180,396,1.1,{pose:'anda',capacete:'#111'},'#0f1016'))),'Do outro lado da barreira, havia gente precisando passar.','radio'],
+      [()=>treme(rosto('chuva',{...soldado(),tom:CINZA,mood:15,frente:chuva(.5)+apaga(1.9,.4)}),.6,10),'Alguém tinha que abrir caminho.','tiros'],
+      [()=>cam(ceu('aurora')+chao(280,'#b99a6a','#5a4528')+F('M150 280H210L300 460H60Z','#e0c89a')+Li('M96 330V170M264 330V170','#5c3825',11)+placa(180,176,190,'PASSAGEM '+pri({n:P.nome}).toUpperCase(),'#1f7a4d','#fff',14)+rep(6,i=>mo(sil(0,0,.5+i*.09,{g:i%2?'F':'M',pose:'anda',age:i%3?34:9},'#2a2018'),{x0:180,y0:290,x:120+(i%3)*60,y:330+i*12,d:4,at:-i*.6,e:'linear'}))),'A passagem ficou aberta. Leva o seu nome até hoje.','clarim']]],
+    escola:['A fila de mãos dadas','guerra',[
+      [()=>cam(corredor(re(20,150,60,110,'#e8c98a')+rep(6,i=>re(26+(i%3)*18,160+Math.floor(i/3)*30,14,20,['#ff9a8a','#8fc4d8','#ffe27a'][i%3]))+rep(4,i=>em(130+i*32,390-i*22,sil(0,0,.8-i*.08,{age:8,g:i%2?'F':'M'},'#26343c')))+tinge(gente(86,398,1.25,soldado({pose:'pe',mood:40})),HOSP),'#d8cfa8')),'"Um de cada vez, segurando a mão do colega da frente."','passos'],
+      [()=>treme(cam(corredor(sil(180,400,1.5,{pose:'alto',capacete:'#111'},'#2a2418')+pisca(re(-60,-60,480,520,'#000',.6),.14)+capa('#fff',0,1,.4,2),'#8a8260')),.6,16),()=>`${nm()} ficou por último, segurando a porta.`,'explosao'],
+      [()=>cam(ceu('dia')+chao(290,'#a3c06a','#4a6a34')+rep(7,i=>boia(em(40+i*46,130+(i%3)*34,ov(0,0,13,16,['#e8516e','#ffd23f','#3f8ad8','#7ad06a'][i%4])+Li('M0 16C4 40-4 60 2 90','#5a5a6a',1.2)),-10,2+i*.2))+rep(7,i=>sil(40+i*46,376,.55,{age:8,pose:'alto',g:i%2?'F':'M'},'#3a4a2c'))),'Todas as crianças saíram. A escola nova tem o seu nome na porta.','sino']]],
+    escoltamed:['A estrada do posto','guerra',[
+      [()=>cam(deserto('dia',em(150,346,ambulancia(),1)+sil(290,392,1.15,{pose:'pe',capacete:'#111'},'#2a1a10'))),'Vacinas, gaze e uma médica que cantarolava no banco da frente.','motor'],
+      [()=>treme(cam(deserto('poeira',rep(4,i=>pisca(luz(60+i*80,230,30,'#ffe9a0'),.15,i*.1))+capa('#ffe9c9',0,1,.5,2))),.4,14),'Quando os tiros começaram, você entrou na frente.','tiros'],
+      [()=>cam(ceu('dia')+chao(290,'#d9c39a','#7a6238')+em(70,300,re(-50,-90,100,90,'#fff')+re(-60,-98,120,12,'#1f7a4d')+tx(0,-64,'POSTO',14,'#1f7a4d')+re(-14,-46,28,46,'#8fc4d8'))+gente(130,388,1.15,{L:{t:1,h:'coque',hc:'#24140c',sh:'#ffffff',c:'jaleco',hat:'nenhum',acc:['oculos']},g:'F',age:40,mood:80})+rep(5,i=>gente(196+i*36,388,1,{L:{t:i%3,h:i%2?'cacheado':'curto',hc:'#24140c',sh:['#e8516e','#ffc21a','#3b78c9'][i%3],c:'camiseta',hat:'nenhum',acc:[]},g:i%2?'F':'M',age:7,mood:80}))),'A médica vacinou trezentas crianças naquele dia.','clarim']]],
+    emboscadaguerra:['Silêncio no desfiladeiro','guerra',[
+      [()=>cam(ceu('poeira')+F('M-60-60H110L150 220L90 460H-60Z','#8a5a34')+F('M420-60H250L214 210L280 460H420Z','#75492a')+F('M150 220H214L280 460H90Z','#c08a50')+rep(3,i=>sil(150+i*30,330+i*30,.7+i*.18,{pose:'anda',capacete:'#111'},'#2a1a10'))),'Os pássaros tinham ido embora daquele vale.','vento'],
+      [()=>cam(ceu('poeira')+F('M-60-60H110L150 220L90 460H-60Z','#6a4226')+F('M420-60H250L214 210L280 460H420Z','#5a3620')+rep(6,i=>pisca(luz(i%2?70:290,90+i*46,26,'#fff3b0'),.13,i*.07))+apaga(1.8,.4)),'Eles estavam nos dois lados, lá em cima.','tiros'],
+      [()=>cam(ceu('dourado')+luz(180,210,190,'#fff',.8)+F('M-60-60H40L120 260L60 460H-60Z','#a86f3e')+F('M420-60H320L240 260L300 460H420Z','#8f5a30')+chao(286,'#d9b070','#8a6236').replace('<rect','<rect opacity=".6"')+rep(4,i=>mo(sil(0,0,.9-i*.12,{pose:'anda',capacete:'#111',g:'M'},'#2a1a10'),{x0:180+(i-1.5)*34,y0:392-i*20,x:180+(i-1.5)*16,y:330-i*14,s:.7,d:5,e:'linear'}))),'O seu grupo saiu de lá porque alguém ficou cobrindo.','clarim']]],
+    desgaste:['A guerra que coube no corpo','guerra',[
+      [()=>objeto(bota(140,300,1.5)+bota(214,310,1.5,'#5c4a34')),'As botas já tinham atravessado três campanhas.','vento'],
+      [()=>rosto('poeira',{...soldado(),tom:CINZA,mood:12,frente:cinzas('#fff',20,8)}),'O corpo foi guardando tudo: o frio, a fome, o barulho.','coracao'],
+      [()=>cam(ceu('madrugada')+lua(270,80,20)+chao(300,'#26304a','#0b1020')+em(180,320,F('M-34 0V-76C-34-104 34-104 34-76V0Z','#b9bdc9')+tx(0,-52,pri({n:P.nome}).toUpperCase().slice(0,9),10,'#4a4f5e')+tx(0,-34,'★',14,'#7a6a3a'))+bota(140,372,.8)+bota(180,378,.8,'#5c4a34')+vela(236,370,1)),'Não foi uma bala. Foram todos os dias somados.','clarim']]],
+    // ---- poder e terror ----
+    colapso:['O palácio vazio','tenso',[
+      [()=>cam(ceu('fogo')+em(180,310,re(-130,-120,260,120,'#e6dcc6')+rep(6,i=>re(-116+i*44,-112,14,112,'#fff7e4'))+F('M-144-118L0-184L144-118Z','#cfc2a4'))+chao(308,'#4a2a22','#170c0a')+rep(16,i=>sil(8+i*23,396,.62,{pose:'alto',g:i%2?'F':'M'},'#120807'))+fumo(280,200,1.6,'#1a1010',6)),'Da janela do gabinete, dava para ouvir a praça inteira.','multidao'],
+      [()=>cam(re(-60,-60,480,520,grad(['#4a1f24','#1a0b0e']))+re(110,40,140,190,'#7a5a2c')+re(118,48,124,174,'#2b1a1c')+busto(180,140,1.1,{mood:45,c:'terno',sh:'#1b2233'})+mo(re(108,38,146,196,'#00000000'),{})+re(40,300,280,16,'#5c3825')+chao(316,'#3a1a1c','#12080a')+rep(7,i=>em(60+i*42,330+(i%3)*22,re(-14,-9,28,18,'#efe8d6'),1,i*47))+apaga(2.1,.6)),'O retrato continuava na parede. Os generais já não estavam na sala.','tiros'],
+      [()=>cam(ceu('aurora')+chao(280,'#8a8372','#3a3528')+em(180,300,re(-50,-60,100,60,'#a9a292')+Li('M-20-60V-84M20-60V-78','#5a5648',12))+rep(9,i=>boia(sil(20+i*40,390,.8,{pose:'alto',g:i%2?'F':'M'},'#2b231b'),-8,.5,i*.07))+flag(180,120,1.2)),'Sobrou só o pedestal. A praça voltou a ter o nome antigo.','multidao']]],
+    regime:['O carro blindado','tenso',[
+      [()=>cam(ceu('tarde')+predios(280,'#5a3a55','#ffd98a')+chao(300,'#3a2a3a','#140e18')+em(180,356,carro('#0d0e14',{v:'#1a1c26'}),1.3)+flag(110,306,.28)+em(50,370,moto('#1a1c26'),.8)+em(320,370,moto('#1a1c26'),.8)+rep(10,i=>sil(10+i*38,318,.4,{g:i%2?'F':'M'},'#241826'))),'O trajeto era secreto. Mais de uma pessoa sabia dele.','motor'],
+      [()=>treme(cam(ceu('tarde')+predios(280,'#3a2438','#ffd98a')+luz(180,300,190,'#ffb04a',1)+fumo(180,320,3,'#1a1010',8)+clarao(.3)),.2,18),'Quem governa pelo medo aprende a conhecê-lo de perto.','explosao'],
+      [()=>cam(re(-60,-60,480,520,grad(['#2b1a1c','#120a0c']))+em(180,330,re(-44,-190,88,130,'#7a1f2a',1,12)+re(-56,-70,112,22,'#8a2a34',1,6)+Li('M-46-50V0M46-50V0','#c9a24a',8)+Li('M-44-186H44M-44-186V-64M44-186V-64','#c9a24a',5))+luz(180,120,150,'#ffca75',.5)),'Antes do anoitecer, já havia quem disputasse a cadeira.','sino']]],
+    terror:['Um dia comum','suave',[
+      [()=>cam(ceu('dia')+predios(270,'#7f9ab8','#e9f3fb')+chao(290,'#c9ced6','#7a8290')+rep(6,i=>mo(sil(30+i*58,372,.9,{pose:'anda',g:i%2?'F':'M',vira:i%2},['#5a6a82','#7a5a6a','#5a7a6a'][i%3]),{x0:i%2?40:-40,x:i%2?-60:60,d:5,e:'linear'}))+gente(180,392,1.1,{pose:'anda',mood:70})),'Um café na mão, o ônibus no horário. Um dia igual aos outros.','cidade'],
+      [()=>cam(ceu('dia')+predios(270,'#7f9ab8','#e9f3fb')+chao(290,'#c9ced6','#7a8290')+passaros(120,170,'#33405a')+capa('#fff',0,1,.35,1.4)),'Os pássaros voaram todos de uma vez.','explosao'],
+      [()=>cam(ceu('madrugada')+predios(270,'#1f2747')+chao(290,'#252a40','#0d1020')+rep(22,i=>vela(14+(i%11)*33,340+Math.floor(i/11)*34,.6+(i%3)*.12))+rep(8,i=>flor(26+i*44,392,.7,['#fff','#ffd23f','#e8516e'][i%3]))+rep(5,i=>sil(50+i*66,322,.62,{g:i%2?'F':'M'},'#0b0e1c'))),()=>`Na praça, acenderam uma vela para cada nome. Leram ${nm()} em voz alta.`,'sino']]],
+    // ---- invasão alienígena ----
+    invcidade:['A noite em que o céu desceu','alien',[
+      [()=>cam(ceu('alien')+mo(em(0,0,nave(especie()),1.7),{x0:180,y0:-40,x:180,y:110,d:3.4,e:'ease-out'})+feixe(180,130,80,300)+predios(330,'#150a26','#ffe08a')+chao(330,'#0d0618')+sil(180,396,1.1,{pose:'pe'},'#050209')),'As luzes da cidade se apagaram. As do céu, não.','nave'],
+      [()=>rosto('alien',{tom:ALIEN,mood:8,atras:feixe(180,-20,170,420),frente:capa('#d9fff0',0,1,.8,2)}),'Não fazia barulho nenhum. Era isso o que dava mais medo.','nave'],
+      [()=>cam(ceu('madrugada')+predios(290,'#1f1a3a','#ffca75',{escuro:1})+chao(296,'#241f3a','#0b0816')+rep(9,i=>vela(24+i*40,352+(i%2)*20,.8))+rep(4,i=>sil(60+i*82,336,.75,{g:i%2?'F':'M'},'#0b0816'))),'No abrigo, escreveram os nomes na parede com carvão. O seu ficou perto da porta.','sino']]],
+    invpredio:['O prédio do lado','alien',[
+      [()=>cam(ceu('alien')+em(270,90,nave(especie()),.9)+feixe(270,100,30,120)+re(110,120,130,260,'#2a1f42')+rep(18,i=>re(122+(i%4)*28,136+Math.floor(i/4)*44,16,24,i%5?'#ffe08a':'#120a20'))+chao(360,'#140b22','#07030d')+sil(80,398,1.1,{pose:'corre',vira:1},'#050209')),'Oito andares de escada, no escuro, com o chão tremendo.','passos'],
+      [()=>treme(cam(re(-60,-60,480,520,grad(['#1a0f2a','#4a2a4a']))+rep(9,i=>mo(em(20+i*42,0,F('M-24-20L18-26L26 10L-10 22Z','#3a2f4a'),1+i%3*.3,i*30),{y0:-120,y:460,r:120,d:1.6,at:.3+i*.12,e:'ease-in'}))+apaga(1.9,.4)),.2,20),'Alguém gritou "por aqui!". E então, poeira.','queda'],
+      [()=>cam(ceu('aurora')+rep(9,i=>F(`M${-20+i*46} 340L${i*46} ${290-(i%3)*18}L${30+i*46} ${300-(i%2)*14}L${44+i*46} 340Z`,'#5a4a5a'))+chao(336,'#4a3b4a','#1a121c')+em(190,300,flor(0,0,1.4,'#ffd23f'))+sil(80,392,1,{pose:'joelho',g:'F'},'#1a121c')),'No meio do concreto, alguém fincou uma flor.','sino']]],
+    invnave:['A sombra','alien',[
+      [()=>cam(ceu('alien')+chao(300,'#2a1a3a','#0b0614')+predios(300,'#1a1030','#ffe08a')+mo(ov(180,350,240,40,'#000',.65),{x0:-300,x:0,d:2.6})+mo(em(180,120,nave(especie()),2.6),{x0:-360,x:10,d:3,e:'ease-out'})+tinge(gente(180,394,1.1,{pose:'pe',mood:12}),ALIEN)),'Primeiro passou a sombra. Demorou quase um minuto para passar inteira.','nave'],
+      [()=>treme(cam(ceu('alien')+em(180,90,nave(especie()),2.8)+rep(4,i=>feixe(40+i*94,110,26,320))+capa('#d9fff0',0,1,.6,2)),.5,18),'Ela voava baixo demais.','explosao'],
+      [()=>cam(ceu('noite')+estrelas(80,320)+Li('M96 120L150 90L206 130L262 96L286 150L206 130L180 200L150 90','#cfe3ff',1.4,.7)+rep(7,i=>{const p=[[96,120],[150,90],[206,130],[262,96],[286,150],[180,200],[206,130]][i];return pisca(luz(p[0],p[1],15,'#fff7d0'),.9,i*.15,.6,1)+ci(p[0],p[1],3,'#fff')})+tx(190,236,pri({n:P.nome}).toUpperCase(),13,'#cfe3ff',' letter-spacing="5"')+chao(330,'#141a33','#070a16')+sil(110,392,.9,{g:'F'},'#04050c')+sil(150,392,.62,{age:8,g:'M'},'#04050c')),'As estrelas voltaram a aparecer. Alguém batizou uma com o seu nome.','sino']]],
+    invemboscada:['Eles aprendem','alien',[
+      [()=>cam(re(-60,-60,480,520,grad(['#120a1f','#2f1f4a']))+predios(300,'#0c0616','#ffca75',{escuro:1})+chao(300,'#241a38','#0b0614')+tinge(gente(180,392,1.25,soldado({pose:'anda',mood:25})),ALIEN)+rep(6,i=>pisca(ci(40+i*56,220+(i%2)*30,2.6,'#b8ff5a')+ci(52+i*56,220+(i%2)*30,2.6,'#b8ff5a'),1,i*.2))),'As luzinhas verdes pareciam vagalumes. Vinham aos pares.','grilo'],
+      [()=>treme(rosto('alien',{...soldado(),tom:ALIEN,mood:6,frente:feixe(180,-40,220,460,'#c9ff7a')+apaga(1.9,.4)}),.6,12),'Tinham aprendido a esperar. Com a gente.','nave'],
+      [()=>cam(cidadeNoite({t:'madrugada',lua:0})+rep(9,i=>sil(22+i*40,398,.95,{pose:'pe',capacete:'#111',g:i%2?'F':'M'},'#07050c'))+rep(9,i=>F(`M${22+i*40} 340L${-8+i*42} 180H${48+i*42}Z`,'#fff3c0',.14))+tx(180,120,'“APAGUEM AS LUZES. OLHEM AOS PARES.”',11,'#d9ffb0')),'O relatório do seu grupo ensinou o mundo a ver as luzinhas a tempo.','clarim']]],
+    invretirada:['Alguém tem que ficar','alien',[
+      [()=>cam(ceu('alien')+em(270,80,nave(especie()),1)+chao(290,'#2a1a3a','#0b0614')+rep(7,i=>mo(sil(190+i*26,340-i*4,.6,{pose:'corre',g:i%2?'F':'M'},'#0b0614'),{x:140,d:4,e:'linear'}))+tinge(gente(100,394,1.3,soldado({pose:'pe',vira:1,mood:30})),ALIEN)),'"Vão. Eu seguro mais um pouco."','tiros'],
+      [()=>cam(ceu('alien')+chao(290,'#2a1a3a','#0b0614')+sil(180,388,1.1,{pose:'pe',capacete:'#111'},'#050209')+rep(3,i=>feixe(70+i*110,-20,40,340))+em(180,60,nave(especie()),1.8)+capa('#d9fff0',0,1,.8,2)),'Foram onze minutos. Pareceram o bastante.','nave'],
+      [()=>cam(ceu('aurora')+luz(300,190,150,'#fff1c4',.8)+mar(290,['#c98a7a','#3a3a5a'],{crista:'#ffe2b0'})+re(-60,250,480,18,'#5a4a5a')+rep(4,i=>re(30+i*100,264,16,130,'#4a3b4a'))+rep(18,i=>mo(sil(-20+i*22,252,.42,{pose:'anda',g:i%2?'F':'M',age:i%5?33:8},'#241826'),{x:50,d:5,e:'linear'}))),'Trezentas pessoas atravessaram a ponte naquela noite.','clarim']]],
+    invcomboio:['O comboio de comida','alien',[
+      [()=>cam(ceu('alien')+estrada('#1d1530','#ffca75',220)+rep(3,i=>em(180-(i-1)*8,250+i*56,re(-26,-34,52,34,'#4a4f36',1,4)+re(-20,-28,40,14,'#17121f')+ci(-18,-4,3,'#fff3b0')+ci(18,-4,3,'#fff3b0'),.6+i*.5))),'Arroz, remédio e água para um bairro inteiro.','motor'],
+      [()=>treme(cam(ceu('alien')+estrada('#1d1530','#ffca75',220)+em(180,80,nave(especie()),1.9)+feixe(180,96,120,330)+capa('#d9fff0',0,1,.6,1.9)),.6,14),'As naves não queriam a comida. Queriam que ela não chegasse.','nave'],
+      [()=>cam(ceu('aurora')+chao(300,'#8a7a5a','#3a3020')+em(180,340,ov(0,0,60,16,'#3a3f4a')+F('M-58-2C-54-44 54-44 58-2Z','#5a606e')+fumo(0,-30,.7,'#fff',4))+rep(6,i=>sil(36+i*58,398,.85,{g:i%2?'F':'M',age:i%3?30:9},'#2a2018'))),'Dois caminhões chegaram. Naquele dia, todo mundo comeu.','sino']]],
+    invresist:['Resistência','alien',[
+      [()=>cam(re(-60,-60,480,520,grad(['#1a1424','#0a0710']))+luz(180,120,140,'#ffca75',.6)+re(70,250,220,12,'#5c3825')+re(100,228,160,24,'#efe8d6')+Li('M112 246L150 234L190 244L246 232','#c0342c',2.4)+rep(4,i=>sil(50+i*87,398,1.15,{g:i%2?'F':'M'},'#07050c'))+Li('M180-60V84','#0b0a12',2)),'Uma lâmpada, um mapa e gente comum: padeira, motoboy, professora.','radio'],
+      [()=>treme(cam(ceu('alien')+predios(300,'#150a26','#ffe08a',{escuro:1})+luz(230,230,130,'#ffb04a',1)+em(240,120,nave(especie()),1.1,18)+chao(300,'#1d1230','#0b0614')+sil(110,394,1.2,{pose:'corre',vira:1},'#050209')+capa('#fff',0,1,.6,2)),.5,14),'O plano funcionou. Só faltou tempo para sair de perto.','explosao'],
+      [()=>mural({ceu:['#1a0b3a','#5b2a7a','#c0507a'],disco:'#5b2a9a',r1:'#b8ffde',r2:'#a78bfa',mais:placa(180,386,150,'RESISTE','#120a24','#b8ffde',19)}),()=>`Pintaram ${nm()} no muro, com uma palavra embaixo: RESISTE.`,'sino']]],
+    invponte:['A ponte','alien',[
+      [()=>cam(ceu('alien')+mar(300,['#2a1f4a','#0a0614'],{crista:'#c9b0ff'})+re(-60,250,480,16,'#1b1228')+rep(3,i=>re(50+i*120,140,14,170,'#1b1228'))+Li('M-60 160Q57 262 57 142Q117 250 177 142Q237 250 297 142Q340 230 420 170','#3a2a55',4)+rep(5,i=>mo(sil(20+i*30,250,.42,{pose:'corre',g:i%2?'F':'M'},'#050209'),{x:200,d:5,e:'linear'}))+em(280,70,nave(especie()),1)),'Metade da cidade ainda precisava atravessar.','nave'],
+      [()=>treme(cam(ceu('alien')+re(-60,290,480,20,'#1b1228')+sil(180,290,1.1,{pose:'pe',capacete:'#111'},'#050209')+feixe(180,-30,140,340)+capa('#d9fff0',0,1,.7,2)),.5,14),'A defesa durou até a última pessoa passar.','tiros'],
+      [()=>cam(ceu('dia')+mar(300,['#5fb0d8','#2a6a94'])+re(-60,250,480,14,'#c9ced6')+rep(3,i=>re(50+i*120,130,14,180,'#c9ced6'))+Li('M-60 150Q57 252 57 132Q117 240 177 132Q237 240 297 132Q340 220 420 160','#e2483d',4)+placa(180,230,170,'PONTE '+P.nome.toUpperCase().slice(0,16),'#1f7a4d','#fff',11)+passaros(60,70)),'A ponte foi reconstruída. Mudaram o nome dela.','sino']]],
+    invtrem:['O último trem','alien',[
+      [()=>cam(ceu('alien')+chao(320,'#20142f','#0a0612')+rep(12,i=>re(-20+i*34,344,18,6,'#3a2a45'))+Li('M-60 340H420M-60 354H420','#8b7a9c',3)+mo(rep(3,i=>em(-i*150,0,re(-70,-70,140,62,'#4a4f66',1,8)+rep(4,j=>re(-58+j*32,-56,22,22,'#ffe08a'))+roda(-44,-2)+roda(44,-2))),{x0:120,y0:340,x:330,y:340,d:4,e:'linear'})+em(90,80,nave(especie()),1)),'O trem levava as famílias para longe do litoral.','trem'],
+      [()=>treme(cam(ceu('alien')+em(180,100,nave(especie()),2)+rep(3,i=>feixe(80+i*100,116,40,320))+capa('#d9fff0',0,1,.6,1.9)),.4,18),()=>`${nm()} desengatou o último vagão com as próprias mãos.`,'nave'],
+      [()=>cam(ceu('aurora')+chao(320,'#7a8a5a','#33401f')+Li('M170 460L178 300M200 460L186 300','#8b919c',3)+rep(6,i=>re(168-i*3,310+i*18,26+i*5,4,'#5c3825'))+mo(em(182,300,re(-10,-18,20,18,'#4a4f66',1,3)+luz(0,-10,16,'#ffe08a')),{s0:1.6,s:.3,d:4.5})+passaros(70,90)),'O trem chegou. Todo mundo desceu olhando para trás.','trem']]],
+    invtunel:['Os túneis','alien',[
+      [()=>cam(corredor(re(-60,-60,480,520,'#05040c',.72)+rep(5,i=>pisca(ci(150+i*15,196+(i%2)*10,2.4,'#b8ff5a'),.8,i*.17))+tinge(gente(180,400,1.3,soldado({pose:'anda',mood:20})),ALIEN),'#4a4460')),'A linha azul do metrô, sem luz, sem trem e sem silêncio.','agua'],
+      [()=>treme(cam(corredor(rep(14,i=>mo(ov(0,0,9,6,'#0a0612')+ci(4,-1,1.6,'#b8ff5a'),{x0:180,y0:200,x:en(-20,380),y:en(260,420),s:3,d:1.4,at:i*.1,e:'ease-in'}))+apaga(1.9,.4),'#4a4460')),.4,18),'Eles vieram pelo teto.','drone'],
+      [()=>cam(re(-60,-60,480,520,grad(['#2a3040','#4a5568']))+re(-60,60,480,34,'#1f3f9e')+tx(180,83,'ESTAÇÃO '+P.nome.toUpperCase().slice(0,16),15,'#fff')+mo(em(0,0,re(-190,-130,380,130,'#d9dee6',1,12)+rep(4,i=>re(-168+i*88,-108,66,50,'#1b2438',1,6))+re(-190,-40,380,12,'#1f3f9e')),{x0:-240,y0:300,x:180,y:300,d:2.4,e:'cubic-bezier(.1,.8,.3,1)'})+re(-60,300,480,10,'#ffd23f')+chao(310,'#6b7384','#2a3040')+rep(4,i=>sil(60+i*82,398,1,{g:i%2?'F':'M'},'#161a24'))),'O metrô voltou a funcionar. Na sua estação, o trem para dez segundos a mais.','clarim']]],
+    invarmadilha:['Dentro da nave','alien',[
+      [()=>cam(re(-60,-60,480,520,grad(['#1a0f3a','#3a1f6a','#120a24']))+rep(6,i=>`<ellipse cx="180" cy="200" rx="${40+i*32}" ry="${46+i*36}" fill="none" stroke="#a78bfa" stroke-width="3" opacity="${nAv(.8-i*.1)}"/>`)+luz(180,200,90,'#b8ffde',.9)+sil(180,394,1.2,{pose:'anda',capacete:'#111'},'#07030f')),'Por dentro, a nave respirava.','nave'],
+      [()=>rosto('alien',{...soldado(),fundo:re(-60,-60,480,520,grad(['#0f3a34','#1a0f3a'])),tom:[.7,1,.9],mood:15,atras:rep(6,i=>pisca(em(60+(i%3)*110,70+Math.floor(i/3)*130,Li('M-14 0L0-16L14 0L0 16Z','#b8ffde',3)),.7,i*.15)),frente:capa('#b8ffde',0,1,.9,1.9)}),'As paredes se fecharam sem fazer barulho. A gravação continuou até o fim.','porta'],
+      [()=>cam(re(-60,-60,480,520,'#0d1524')+re(60,70,240,160,'#04130e',1,8)+Li('M76 150C110 80 130 220 160 150S220 90 240 150S270 180 286 140','#4dffa0',3)+rep(5,i=>sil(36+i*72,398,1,{g:i%2?'F':'M',c:'jaleco'},'#060a12'))),'Aqueles nove minutos de gravação viraram a primeira arma da humanidade.','radio']]],
+    invmae:['A nave-mãe','alien',[
+      [()=>cam(re(-60,-60,480,520,grad(['#02030c','#0b1030']))+estrelas(70,400)+F('M-60 380C80 320 280 320 420 380V460H-60Z','#2f7ac0')+Li('M-60 380C80 320 280 320 420 380','#bfe6ff',4,.8)+em(180,140,nave(especie()),1.8)+mo(em(0,0,F('M0-14L9 12L0 7L-9 12Z','#e9edf2')+ci(0,13,4,'#8ad6ff'),1),{x0:110,y0:360,x:172,y:176,s:.4,d:4.2})),'Lá de cima, não dava para ver nenhuma fronteira.','foguete'],
+      [()=>rosto('noite',{...soldado(),fundo:re(-60,-60,480,520,'#050714')+estrelas(50,400),tom:[.85,.9,1.1],mood:55,frente:capa('#fff',0,1,1.1,1.8)}),()=>`"Digam para ${fam()==='alguém'?'todo mundo':fam()} que a vista é linda."`,'coracao'],
+      [()=>cam(ceu('noite')+pisca(luz(180,110,120,'#fff7d0'),.6,0,.5,1)+rep(18,i=>mo(ci(180,110,en(1,2.6),'#ffe9a0'),{x:Math.round(170*Math.cos(i)),y:Math.round(120*Math.sin(i))+60,d:3.6,e:'ease-out'}))+predios(330,'#0f142c','#ffd98a',{a0:20,a1:70})+chao(330,'#0a0d1c')+rep(9,i=>boia(sil(20+i*40,398,.7,{pose:'alto',g:i%2?'F':'M'},'#04050c'),-7,.5,i*.06))),'Em todas as cidades do planeta, as pessoas saíram para a rua ao mesmo tempo.','multidao']]],
+    invfinal:['A batalha final','alien',[
+      [()=>cam(ceu('alien')+rep(5,i=>em(40+i*72,60+(i%2)*50,nave(especie()),.55+(i%3)*.15))+rep(8,i=>pisca(Li(`M${20+i*46} 330L${60+i*36} 90`,'#ffe08a',2),.2,i*.07))+predios(330,'#150a26','#ffe08a',{a0:20,a1:70})+chao(330,'#0d0618')+rep(8,i=>sil(16+i*48,398,.85,{pose:i%2?'corre':'pe',capacete:i%3?'#111':0,g:i%2?'F':'M'},'#050209'))),'No mesmo minuto, no mundo inteiro, todo mundo atacou.','tiros'],
+      [()=>rosto('alien',{tom:ALIEN,mood:45,atras:rep(4,i=>pisca(luz(50+i*90,110,80,i%2?'#ffb04a':'#a78bfa'),.3,i*.1)),frente:capa('#fff',0,1,1,1.9)}),'Não era mais por um país. Era por todos.','explosao'],
+      [()=>cam(ceu('aurora')+luz(180,220,190,'#fff1c4',.9)+chao(300,'#6a7a4a','#2b3318')+F('M150 300V130L180 98L210 130V300Z','#e9e3d4')+ci(180,176,22,'#3f8ad8')+F('M168 168C174 158 184 162 186 170C180 178 172 180 168 168ZM184 180C192 176 198 182 192 190C186 192 182 188 184 180Z','#7ad06a')+rep(8,i=>flor(40+i*42,372,.8,['#fff','#ffd23f','#e8516e'][i%3]))),'No memorial, os nomes estão em ordem alfabética, sem separar por país.','clarim']]],
+    // ---- cativeiro ----
+    forcado:['A conta que nunca fechava','triste',[
+      [()=>cam(ceu('tarde')+sol(290,130,26)+rep(26,i=>Li(`M${-10+i*15} 400C${-14+i*15} 330 ${-4+i*15} 290 ${2+i*15} 250`,i%2?'#5a7a2a':'#6f8a34',6))+tinge(gente(180,396,1.25,{pose:'joelho',mood:6,c:'regata',sh:'#8a7a5a',hat:'panama'}),TARDE)),'A dívida crescia mais depressa do que a cana.','vento'],
+      [()=>objeto(em(180,210,re(-90,-100,180,190,'#d9c9a4')+rep(6,i=>Li(`M-74 ${-70+i*26}H40`,'#5b4a30',2.4)+tx(60,-64+i*26,['ÁGUA','BOTA','CAMA','COMIDA','ÁGUA','LUZ'][i],8,'#c0342c'))+tx(0,82,'DEVE',18,'#c0342c'),1,-2)),'Até a água era anotada no caderno.','tique'],
+      [()=>cam(ceu('aurora')+chao(290,'#8a7a4a','#3a3018')+em(180,330,re(-90,-10,22,10,'#5c3825')+Li('M-80 0V-90M80 0V-90','#5c3825',10)+mo(Li('M-80-70H80M-80-40H80','#8a5a3a',8),{r:-24,d:1.6,at:.6}))+em(290,344,carro('#e9edf2',{txt:'FISCALIZAÇÃO'}),.9)+passaros(70,90)),'A fiscalização chegou em abril. Os outros saíram pela porteira da frente.','sino']]],
+    cativeiro:['A porta trancada','triste',[
+      [()=>cam(re(-60,-60,480,520,grad(['#14121a','#2a2530']))+re(150,40,60,34,'#cfe0ff')+rep(3,i=>re(160+i*18,38,4,38,'#0a0a10'))+F('M150 74H210L280 400H80Z','#cfe0ff',.12)+tinge(gente(180,392,1.2,{pose:'senta',mood:5}),NOITE)),'Um quadrado de luz andava pelo chão. Era assim que se contava o dia.','agua'],
+      [()=>cam(re(-60,-60,480,520,'#1a171f')+rep(28,i=>em(44+(i%7)*42,90+Math.floor(i/7)*60,Li('M0 0V34M8 0V34M16 0V34M-4 28L22 6','#b9b2c4',2.4,.7)))),'Os riscos na parede passaram de cem.','tique'],
+      [()=>cam(re(-60,-60,480,520,'#0c0a10')+F('M130 60H230V340H130Z','#fff3d0')+luz(180,200,190,'#fff3d0',.8)+F('M130 340H230L300 460H60Z','#fff3d0',.3)+sil(150,350,.9,{g:'F',pose:'anda'},'#2a2530')+sil(206,352,.9,{g:'M',pose:'anda'},'#2a2530')),'A porta finalmente se abriu. Pena que foi tarde.','porta']]],
+    // ---- seita ----
+    ilhabarco:['O barco','tenso',[
+      [()=>cam(ceu('noite')+lua(280,64,20)+F('M-60 236C0 180 60 150 130 170C180 190 200 224 260 236Z','#0a1020')+rep(6,i=>pisca(ci(20+i*30,206+(i%2)*10,2.6,'#ff9a3a'),.4,i*.1))+mar(232,['#1a2c50','#060b18'])+boia(mo(em(0,0,barco('#5a3a2c')+sil(2,-14,.5,{pose:'pe'},'#05070f'),1.1),{x0:110,y0:290,x:220,y:330,d:4,e:'linear'}),5,1.1)),'As tochas foram ficando pequenas. Parecia que ia dar certo.','mar'],
+      [()=>rosto('noite',{tom:NOITE,mood:12,atras:mar(260,['#1a2c50','#060b18'])+rep(4,i=>pisca(luz(60+i*80,190,22,'#ffb04a'),.2,i*.1)),frente:clarao(1.8)}),'O motor engasgou a cem metros do píer.','tiros'],
+      [()=>cam(ceu('aurora')+mar(210,['#e8a07a','#3a4a6a'],{crista:'#ffe9c9'})+boia(em(180,300,barco('#5a3a2c'),1.3),7,2.2,0,8,5)+luz(180,190,150,'#fff1c4',.7)),'O barco apareceu na outra praia, sozinho, com um caderno dentro. A última página tinha nomes.','sino']]],
+    seitaestrada:['A estrada do mangue','tenso',[
+      [()=>cam(ceu('noite',{seco:1})+lua(70,70,18)+F('M-60 250C40 226 120 244 200 230S340 236 420 224V460H-60Z','#0a1420')+rep(9,i=>{const x=-20+i*48;return Li(`M${x} 262V226M${x} 246L${x-12} 262M${x} 246L${x+12} 262`,'#0e2018',4)+ci(x,214,19,'#12291f')})+chao(262,'#23212c','#0c0b12')+rep(6,i=>mo(re(0,372,54,3,'#e8c95a',.6),{x0:420,x:-120,d:.8,at:-i*.13,n:'infinite',e:'linear'}))+treme(em(256,350,carro('#33506f',{farol:1}),.9),0,40)+mo(luz(0,330,60,'#fff3c0',.8),{x0:-40,y0:0,x:70,y:0,d:4,e:'ease-in'})),'Por uma hora, a estrada foi só deles. Aí dois faróis acenderam lá atrás.','motor'],
+      [()=>cam(re(-60,-60,480,520,'#07070d')+em(180,196,re(-132,-58,264,116,'#2a2d38',1,22)+re(-120,-46,240,92,'#0d1220',1,14)+mo(luz(-34,0,34,'#fff3c0')+luz(34,0,34,'#fff3c0')+ci(-34,0,7,'#fff')+ci(34,0,7,'#fff'),{s0:.35,s:2,d:3.2,e:'ease-in'}))+tx(180,300,'OBJETOS NO ESPELHO ESTÃO MAIS PERTO DO QUE PARECEM',8.5,'#6d7688')+clarao(3)),'No retrovisor, os faróis cresceram.','freio'],
+      [()=>cam(ceu('chuva')+chao(270,'#3a4438','#161c16')+rep(8,i=>{const x=-10+i*54;return Li(`M${x} 290V236M${x} 268L${x-14} 290M${x} 268L${x+14} 290`,'#1a2a20',5)+ci(x,222,24,'#22382b')})+re(-60,330,480,60,'#2b2d36')+em(200,366,re(-30,-20,60,26,'#4a4f5e',1,4)+ci(-14,-7,8,'#8b919c')+pisca(ci(18,-12,4,'#ff3b30'),.6)+tx(12,2,'REC',8,'#ffb0a8'),1.7)+luz(200,352,90,'#ff8a80',.4)+chuva(.35)),'Sobrou o gravador na beira da estrada, ainda ligado. Alguém achou, e alguém ouviu.','chuva']]],
+    ilhacapangas:['Capuzes','tenso',[
+      [()=>cam(re(-60,-60,480,520,grad(CEU.mata))+mata(['#0c2420','#071713'],[6,4])+rep(5,i=>em(46+i*68,398,F('M-30 0C-34-60-18-96 0-108C18-96 34-60 30 0Z','#12060a')+pisca(em(26,-84,chama(0,0,.5)),.5,i*.1,.7,1)))),'Cinco tochas. Cinco capuzes. Nenhuma palavra.','fogo'],
+      [()=>rosto('fogo',{fundo:re(-60,-60,480,520,'#1a0808'),tom:FOGO,mood:6,atras:rep(4,i=>chama(30+i*100,330,1.6)),frente:apaga(1.9,.5)}),'Um deles tirou o capuz. Era alguém conhecido.','coracaoRapido'],
+      [()=>objeto(em(180,250,re(-84,-104,168,150,'#efe8d6',1,4)+re(-84,-104,22,150,'#7a1f2a',1,4)+rep(7,i=>Li(`M-48 ${-80+i*17}H${40+(i%3)*12}`,'#5b5548',3))+em(40,30,F('M-16-10L0 10L16-10Z','#c0342c'),.1),1,-5)+vela(296,330,1)),'O caderno chegou à redação pelo correio, sem remetente.','sino']]],
+    ilhatiros:['Madrugada da carga','tenso',[
+      [()=>cam(ceu('noite')+mar(210,['#142443','#060a16'])+re(120,240,300,14,'#3a2a22')+rep(5,i=>re(140+i*56,250,9,90,'#2a1d17'))+rep(4,i=>re(210+i*30,212-(i%2)*24,26,24,'#6b4630'))+boia(em(60,268,barco('#23303f'),.9),6,1.4)+sirene(60,220,100)),'Os barcos da polícia chegaram de luzes apagadas.','mar'],
+      [()=>treme(cam(palco('#0f1430','#04050c')+re(-60,330,480,130,'#2a1d17')+sil(180,392,1.3,{pose:'corre'},'#05060c')+rep(8,i=>pisca(Li(`M${i%2?-20:380} ${80+i*30}L${i%2?380:-20} ${96+i*28}`,'#ffe9a0',1.8),.13,i*.06))+apaga(2,.4)),.3,16),'Três minutos de clarões, refletidos na água.','tiros'],
+      [()=>cam(ceu('aurora')+mar(230,['#e8a07a','#3a4a6a'],{crista:'#ffe9c9'})+rep(7,i=>sil(40+i*46,392,.9,{pose:'pe',g:i%2?'F':'M'},'#2a2030'))+chao(384,'#5a4a3a')+luz(180,210,160,'#fff1c4',.8)),'A ilha caiu naquela manhã. Muita gente voltou para casa.','sino']]],
+    ilhacerimonia:['A cerimônia','tenso',[
+      [()=>cam(re(-60,-60,480,520,grad(['#0d060c','#2b0f16']))+luz(180,190,170,'#ff7a2a',.6)+rep(7,i=>vela(36+i*48,300+Math.abs(i-3)*14,1))+rep(7,i=>em(30+i*50,404,F('M-28 0C-32-56-16-88 0-98C16-88 32-56 28 0Z','#0a0408')))),'Cantavam numa língua que não existe.','fogo'],
+      [()=>cam(corredor(sil(180,400,1.4,{pose:'corre'},'#05060c')+rep(4,i=>fa(em(150+i*20,262,F('M-9 0C-10-20-5-30 0-33C5-30 10-20 9 0Z','#05060c')),0,1,.4,.6+i*.2))+apaga(2.1,.4),'#5a3a40')),'O capuz emprestado caiu no meio do corredor.','passos'],
+      [()=>objeto(em(180,300,F('M-70 6C-60-30-30-46 0-46C30-46 60-30 70 6C30 20-30 20-70 6Z','#2a0f16')+F('M-30 0C-24-22 24-22 30 0C10 8-10 8-30 0Z','#0a0408'))+vela(90,330,1.1)+vela(270,330,1.1)),'Dizem que, desde então, a ilha nunca mais acendeu as tochas.','sino']]],
+    galpao:['O galpão','tenso',[
+      [()=>cam(re(-60,-60,480,520,grad(['#0f141c','#28303c']))+rep(9,i=>Li(`M${-10+i*46}-60V340`,'#1a212b',6))+chao(320,'#1d242e','#0a0d12')+rep(7,i=>re(20+(i%4)*84,320-(i>3?96:0)-48,64,46,i%2?'#7a5436':'#6a4a30'))+F('M300 250L60 330H190Z','#fff3c0',.22)+sil(250,396,1.2,{pose:'anda',vira:1},'#05070b')),'Dentro das caixas, tudo o que faltava provar.','passos'],
+      [()=>cam(re(-60,-60,480,520,'#080a0f')+re(120,70,120,250,'#ffca75',.9)+sil(180,320,1.5,{pose:'pe',g:'M'},'#05070b')+F('M120 320H240L320 460H40Z','#ffca75',.25)+apaga(1.8,.4)),'A porta do galpão se abriu por fora.','tiro'],
+      [()=>objeto(em(180,250,em(0,0,re(-60,-40,120,80,'#23262f',1,8)+ci(0,0,30,'#10121a')+ci(0,0,20,'#3a5a78')+ci(-6,-6,6,'#cfe6f5')+re(-50,-52,30,14,'#23262f')+pisca(ci(46,-28,4,'#ff3b30'),.6)))),'A câmera ficou gravando atrás da última caixa.','sino']]],
+  };
+  // ===== que cena combina com cada causa =====
+  // A ordem importa: a primeira regra que casar vence. O contexto (guerra, farda, invasão, seita) escolhe o grupo.
+  const INV=[[/defendendo a cidade na batalha|batalha final/i,'invfinal'],[/nave-m[ãa]e/i,'invmae'],[/comboio/i,'invcomboio'],[/resist[êe]ncia/i,'invresist'],[/ponte/i,'invponte'],[/trem/i,'invtrem'],[/t[úu]ne/i,'invtunel'],[/armadilha/i,'invarmadilha'],[/desabamento|pr[ée]dio/i,'invpredio'],[/emboscada/i,'invemboscada'],[/retirada/i,'invretirada'],[/nave/i,'invnave'],[/./,'invcidade']];
+  const CAMPO=[[/reconhecimento/i,'reconhecimento'],[/hospital/i,'hospitalguerra'],[/drone/i,'drones'],[/bombardeio/i,'bombardeio'],[/foguete/i,'foguete'],[/estilha/i,'estilhacos'],[/desminagem|numa mina\b/i,'minas'],[/trabalhadores da mina/i,'mina'],[/aerom[ée]dica/i,'aeromedica'],[/m[ée]dica|posto de sa[úu]de/i,'escoltamed'],[/comboio|caminh[õo]es/i,'comboio'],[/ve[íi]culo atingido/i,'veiculo'],[/vala/i,'vala'],[/areia/i,'areia'],[/anf[íi]bio/i,'anfibio'],[/fogo amigo/i,'fogoamigo'],[/barreira/i,'barreira'],[/escola\b/i,'escola'],[/posi[cç][ãa]o/i,'posicao'],[/patrulha/i,'patrulha'],[/desgaste/i,'desgaste'],
+    [/inc[êe]ndio florestal|pantanal/i,'incendio'],[/telhado|desabamento/i,'telhado'],[/[ôo]nibus/i,'onibus'],[/negocia[cç][ãa]o/i,'negociacao'],[/sa[íi]da da comunidade/i,'comunidade'],[/beco/i,'becofarda'],[/pouso/i,'pouso'],[/persegui[cç][ãa]o/i,'perseguicao'],[/acidente em servi/i,'acidserv'],[/em altura/i,'altura'],[/no mar|mar revolto/i,'maralto'],[/navio/i,'navio'],[/garimpo/i,'garimpo'],[/assalto/i,'assalto'],[/\bsalto/i,'salto'],[/torcida/i,'torcidas'],[/assalto/i,'assalto'],[/mal planejada|opera[cç][ãa]o de risco/i,'risco'],[/durante a Opera/,'operfarda'],[/miss[ãa]o/i,'missao'],[/resgat/i,'resgate']];
+  const REGRAS=[
+    [/sociedade aurora/i,'aurora'],
+    [/baphomet|\bilha\b|capangas/i,c=>/fugindo da ilha|p[íi]er|tentando fugir/i.test(c)?'ilhabarco':/cerim[ôo]nia/i.test(c)?'ilhacerimonia':/galp[ãa]o/i.test(c)?'galpao':/tiroteio/i.test(c)?'ilhatiros':/persegui/i.test(c)?'seitaestrada':'ilhacapangas'],
+    [/invas[ãa]o alien/i,c=>acha(INV,c.replace(/.*alien[íi]gena,?\s*/i,'')||'cidade')],
+    [/trabalho for[cç]ado/i,'forcado'],[/cativeiro/i,'cativeiro'],[/sequestro/i,'sequestro'],
+    [/colapso do regime/i,'colapso'],[/atentado contra o regime/i,'regime'],[/atentado terrorista|terroris/i,'terror'],
+    [/ferimentos de guerra/i,c=>acha(CAMPO,c)||(/emboscada/i.test(c)?'emboscadaguerra':'patrulha')],
+    [/em servi[cç]o/i,c=>acha(CAMPO,c.replace(/ferimentos em servi[cç]o,?\s*/i,''))||(/emboscada/i.test(c)?'emboscadaguerra':'ocorrencia')],
+    [/overdose/i,c=>/[áa]lcool/i.test(c)?'odalcool':/sint[ée]tica|ecstasy/i.test(c)?'odfesta':'overdose'],
+    [/tr[âa]nsito|atropel/i,()=>P.ativos?.moto||P.bens?.moto?'moto':P.ativos?.carro||P.bens?.carro?'carro':'pe'],
+    [/causas naturais|velhice/i,()=>{let h=P.age;for(const k of P.nome)h=(h*31+k.charCodeAt(0))>>>0;return ['sono','varanda','praia','jardim'][h%4]}],
+    [/mpox/i,'mpox'],[/dengue/i,'dengue'],[/pneumonia/i,'pneumonia'],[/tuberculose/i,'tuberculose'],[/asma/i,'asma'],[/hipertens/i,'hipertensao'],[/diabet/i,'diabetes'],[/p[óo]s-traum/i,'tept'],[/depress/i,'depressao'],[/c[âa]ncer/i,'cancer'],[/\bavc\b/i,'avc'],[/infarto/i,'infarto'],[/alzheimer/i,'alzheimer'],[/dpoc|enfisema/i,'dpoc'],[/cirrose/i,'cirrose'],[/aids|hiv/i,'aids'],
+    [/ap[óo]s um confronto/i,'depois'],[/confronto com o BOPE/i,'bope'],[/fac[cç][ãa]o rival, depois/i,'fugarival'],[/milician/i,'milicia'],[/defendendo a boca/i,'boca'],[/pela mata/i,'matafuga'],[/becos/i,'beco'],[/viela/i,'viela'],[/territ[óo]rio rival|disputa de fronteira|ataque aos rivais/i,'rival'],[/preventivo/i,'preventivo'],[/cobran[cç]a da pr[óo]pria/i,'tribunal'],[/assalto/i,'assalto'],[/te jurou|tentativa de atentado/i,'jurado'],[/fugitivo/i,'fugitivo'],[/ladr[õo]es/i,'ladroes'],[/dire[cç][ãa]o aos disparos/i,'disparos'],[/emboscada/i,'emboscada'],[/opera[cç][ãa]o policial|ofensiva policial/i,'operacao'],[/troca de tiros/i,'troca'],[/tiroteio/i,'tiroteio'],[/torcidas/i,'torcidas'],
+    [/em um confronto/i,()=>P.age<18?'briga':'confronto'],[/confronto|ferimento|briga/i,c=>acha(CAMPO,c)||'briga']
+  ];
+  function acha(l,c){const r=l.find(x=>x[0].test(c));return r?typeof r[1]==='function'?r[1](c):r[1]:''}
+  // sem causa específica, o lugar onde a pessoa estava conta a história
+  const geral=()=>P.age<13?'crianca':typeof estaPreso==='function'&&estaPreso()?'cela':temPlano()?'saudeplano':'saude';
+  const chave=c=>{const k=acha(REGRAS,String(c||''));return R[k]?k:geral()};
+
+  // ===== a vida passando: três fotos de verdade =====
+  function lembrancas(){
+    const p=parente(),f=(P.fil||[]).filter(x=>x.vivo!==false&&x.look)[0],i=P.age,l=[];
+    l.push([{age:Math.min(i,i<10?Math.max(0,i-3):7),mood:90},i<4?'O começo':'A infância']);
+    if(p&&P.par===p)l.push([{...deles(p),mood:88},pri(p)]);else if(i>=16)l.push([{age:Math.min(i,17),mood:85},'Aos 17']);else if(p)l.push([{...deles(p),mood:88},pri(p)]);
+    if(f&&f!==p)l.push([{...deles(f),mood:92},pri(f)]);else l.push([{age:i,mood:85},P.farda?.corp?'A farda':P.job?'O trabalho':'Ontem mesmo']);
+    const pos=[[104,142,-9],[256,176,7],[172,286,-3]];
+    return cam(palco('#3a2b4a','#0f0a18')+luz(180,200,200,'#ffd98a',.35)+poeira('#ffe9b8',22)+l.map(([o,t],k)=>mo(fa(em(pos[k][0],pos[k][1],foto(0,0,1.75,o)+tx(0,45,t.slice(0,12),12,'#4a3b30'),1,pos[k][2]),0,1,.6,.25+k*.75),{y0:46,s0:1.18,r0:k%2?8:-8,d:1,at:.25+k*.75,e:'cubic-bezier(.2,.8,.3,1)'})).join(''),{s:1.07,d:6});
+  }
+  const lembrar=()=>{const a=P.age,n=(P.fil||[]).length;return a<13?'Coube tanta coisa em tão pouco tempo.':n?`${a} anos. ${n===1?'Um filho':n+' filhos'}, e uma casa cheia de histórias.`.replace('Um filho',P.fil[0].g==='F'?'Uma filha':'Um filho'):`${a} anos passando num segundo só.`};
+  // uma frase para a lápide, tirada da própria vida
+  function epitafio(){
+    const e=P.inv?.eu,j=P.job?.n,f=P.farda;
+    if(e?.heroi)return 'Defendeu a Terra inteira';if(f?.medalhas?.length)return `${f.medalhas.length===1?'Uma medalha':f.medalhas.length+' medalhas'} e nenhum passo atrás`;
+    if((P.guerra?.civis||0)>=20)return `Levou ${P.guerra.civis} pessoas de volta para casa`;if((P.fil||[]).length>=2)return `${P.g==='F'?'Mãe':'Pai'} de ${P.fil.length}, com muito orgulho`;
+    if(P.age<13)return 'Pequena estrela, grande saudade';if(P.par&&P.par.vivo!==false&&P.par.cas)return `O grande amor de ${pri(P.par)}`;if(P.fil?.length)return `${P.g==='F'?'Mãe':'Pai'} de ${pri(P.fil[0])}`;
+    if(P.age>=80)return 'Viveu tudo o que tinha para viver';if(P.apos)return 'Trabalhou, descansou e fez falta';if(j)return `${j[0].toUpperCase()+j.slice(1)}, e muito mais do que isso`;return P.s.fel>=60?'Foi feliz, e isso não é pouco':'Fez o que deu com o que tinha';
+  }
+  const AJUDA={depressao:1,tept:1},CAPS={overdose:1,odalcool:1,odfesta:1};
+
+  // ===== montagem =====
+  const planos=(k,c)=>{const r=R[k];return [...r[2],[lembrancas,lembrar,'caixinha']].map(p=>({arte:p[0],leg:typeof p[1]==='function'?p[1]:()=>p[1],som:p[2]}))};
+  function desenhar(p){DEFS=[];MOLDES={};sem=20011;const h=p.arte();return `<svg viewBox="0 0 360 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${DEFS.join('')}</defs>${h}</svg>`}
+  let ativa=null;
+  // toca a cena por cima de tudo; o jogo já foi salvo e a janela de fim de vida já está pronta embaixo
+  function passar(c){
+    if(!P||P.vivo||ativa||typeof document==='undefined'||!document.body||!document.createElement||typeof setTimeout!=='function')return false;
+    let fx;
+    try{
+      const causa=c||P.morte?.causa||'',k=chave(causa),r=R[k],ps=planos(k,causa),nome=P.nome;
+      fx=document.createElement('div');fx.id='cenaFx';fx.className='t-'+r[1];fx.tabIndex=-1;
+      fx.setAttribute?.('role','dialog');fx.setAttribute?.('aria-modal','true');fx.setAttribute?.('aria-label','Cena final: '+r[0]);
+      fx.innerHTML=`<div class="cs-topo"><small>Cena final</small><b>${esc(r[0])}</b></div><div class="cs-tela"></div><p class="cs-leg" aria-live="polite"></p><div class="cs-pe"><span class="cs-prog">${ps.map(()=>'<i></i>').join('')}</span><button type="button" class="cs-pular">Pular ⏭</button></div>`;
+      document.body.append(fx);
+      const q=s=>fx.querySelector?.(s),tela=q('.cs-tela'),leg=q('.cs-leg');
+      if(!tela||!leg){fx.remove?.();return false}
+      let i=-1,t=0,volta=null;
+      const mod=$('modal');mod.inert=true;ativa=fx;
+      const sair=()=>{clearTimeout(t);if(ativa!==fx)return;ativa=null;mod.inert=false;calarCena();document.removeEventListener?.('keydown',tecla,true);fx.classList.add('sai');setTimeout(()=>fx.remove(),500);$('mc').querySelector?.('button:not(:disabled)')?.focus()};
+      const lapide=()=>{
+        clearTimeout(t);i=ps.length;fx.classList.add('fim');tocar('cs_final');
+        AV_CENA=null;const ret=avatar(P.look,P.g,P.age,P.cor,72,'');
+        tela.innerHTML=`<div class="cs-lapide"><div class="cs-ceu"></div><div class="cs-retrato">${ret}</div><h2>${esc(nome)}</h2><b>${P.ano0??ANO0} – ${P.morte?.ano??year()}</b><em>“${esc(epitafio())}”</em>${AJUDA[k]?'<p>Se você ou alguém que você conhece precisa conversar, o CVV atende de graça, 24 horas por dia: ligue <b>188</b>.</p>':CAPS[k]?'<p>Dependência tem tratamento. O <b>CAPS AD</b> atende de graça pelo SUS, sem encaminhamento.</p>':''}</div>`;
+        leg.textContent='';const pe=q('.cs-pe');pe.innerHTML='<button type="button" class="cs-rever">↻ Rever</button><button type="button" class="cs-ok">Continuar</button>';
+        pe.querySelector('.cs-ok').onclick=e=>{e.stopPropagation();sair()};pe.querySelector('.cs-rever').onclick=e=>{e.stopPropagation();sair();setTimeout(()=>passar(causa),520)};pe.querySelector('.cs-ok').focus();
+      };
+      const ir=()=>{
+        clearTimeout(t);if(ativa!==fx)return;i++;if(i>=ps.length){lapide();return}
+        const p=ps[i],d=document.createElement('div');d.className='cs-plano';
+        try{d.innerHTML=desenhar(p)}catch(e){d.innerHTML=''}
+        const velho=tela.querySelector('.cs-plano:last-child');tela.append(d);if(velho)setTimeout(()=>velho.remove(),650);
+        const txt=generoTexto(p.leg(causa));leg.classList.remove('vai');void leg.offsetWidth;leg.textContent=txt;leg.classList.add('vai');
+        fx.querySelectorAll('.cs-prog i').forEach((b,n)=>b.classList.toggle('on',n<=i));
+        calarCena();if(!i)tocar('cs_trilha_'+r[1]);if(p.som)tocar('cs_'+p.som);
+        t=setTimeout(ir,Math.max(3600,1500+txt.length*48));
+      };
+      const tecla=e=>{if(ativa!==fx)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();sair()}else if(e.key==='Tab'){const b=[...fx.querySelectorAll('button')];if(!b.length)return;e.preventDefault();b[(b.indexOf(document.activeElement)+1)%b.length].focus()}};
+      document.addEventListener?.('keydown',tecla,true);
+      q('.cs-pular').onclick=e=>{e.stopPropagation();sair()};
+      tela.onclick=()=>{if(i<ps.length)ir()};
+      q('.cs-pular').focus();vibrar([30,60,30]);ir();
+      return true;
+    }catch(e){ativa=null;try{$('modal').inert=false}catch(_){}fx?.remove?.();return false}
+  }
+  return {R,chave,passar,planos,desenhar,REGRAS,epitafio,aberta:()=>!!ativa};
+})();
+// ao trocar de plano ou pular, o som do plano anterior não fica sobrando
+function calarCena(){
+  const c=SOM.ctx;if(!c||!SOM.mestre)return;
+  try{const v=SOM.mestre;v.gain.setTargetAtTime?.(0.0001,c.currentTime,.12);setTimeout(()=>{try{v.disconnect()}catch(e){}},900);SOM.mestre=c.createGain();SOM.mestre.gain.value=.55;SOM.mestre.connect(c.destination)}catch(e){}
 }
 
 // ---------- 0.43: herdar a vida do filho ----------
@@ -17465,7 +18337,7 @@ function escolhaFimDeVida(ob){
   const hs=herdeirosVivos(),h=hs.length?calcularHeranca():null;
   const texto=hs.length?ob+'\n\nQuem fica: '+hs.map(f=>f.n.split(' ')[0]+' ('+f.a+' ano'+(f.a===1?'':'s')+')').join(', ')+'. '+(h.cada>0?'Cada filho recebe '+R$(h.cada)+' de herança, depois de imposto e inventário.':'Não sobrou herança para dividir.'):ob;
   const ch=hs.map(f=>['Continuar como '+f.n.split(' ')[0]+' · '+f.a+' ano'+(f.a===1?'':'s')+(f.adotado?' · adotad'+(f.g==='F'?'a':'o'):''),()=>assumirFilho(f.id)]);
-  ch.push(['Começar uma nova vida',()=>{toStart();return''}],['Ver o diário desta vida',()=>'']);
+  ch.push(['Começar uma nova vida',()=>{toStart();return''}],['Ver o diário desta vida',()=>''],['Rever a cena final',()=>{escolhaFimDeVida(ob);CENA.passar();return''}]);
   ask('Fim da vida',texto,ch);
 }
 function assumirFilho(id){
