@@ -500,3 +500,28 @@ test('0.41 ator: quem já tem outro perfil não perde o nicho, e os posts passam
   p.ator.aposentado = true;
   assert.notEqual(j.ctxCarreira(), 'ator');
 });
+
+test('0.45.4 jiu-jitsu: a lesão cura com os anos, mesmo com os treinos pausados ou sem dinheiro', () => {
+  const j = mestre(28, 'preta');
+  const p = j.personagem(), jj = p.jj;
+  jj.lesao = { nome: 'Lesão no ombro', anos: 2 };
+  jj.parou = true;
+  j.anoJJ(); livre(j);
+  assert.equal(jj.lesao.anos, 1);
+  j.anoJJ(); livre(j);
+  assert.equal(jj.lesao, null, 'curou mesmo pausado');
+  assert.equal(jj.imune, 1, 'um ano de folga depois de curar');
+  assert.equal(j.jjLesionar('no treino'), null, 'sem nova lesão durante a folga');
+});
+
+test('0.45.4 jiu-jitsu: nunca fica mais de 2 anos seguidos lesionado', () => {
+  const j = mestre(28, 'preta');
+  const p = j.personagem(), jj = p.jj;
+  jj.ritmo = 'atleta';
+  let seguidos = 0, max = 0;
+  for (let a = 0; a < 40; a++) {
+    j.anoJJ(); livre(j);
+    seguidos = jj.lesao ? seguidos + 1 : 0; max = Math.max(max, seguidos);
+  }
+  assert.ok(max <= 2, 'lesionado por ' + max + ' anos seguidos');
+});

@@ -4,6 +4,12 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.45.4 — Lesão infinita no Jiu-Jitsu e revisão de todas as artes
+
+- **Corrigido:** no Jiu-Jitsu a lesão só diminuía quando o treino do ano corria normal. Com o treino pausado (ou sem dinheiro para a mensalidade), ela ficava para sempre. Agora cura todo ano, com o treino pausado ou não.
+- **Revisão em todas as artes:** as outras nove artes e o MMA usam uma lesão só, que cura todo ano (corrigido na 0.45.2). Há testes para cada arte, para treino pausado e para carreira de MMA aposentada. Nenhuma arte deixa mais de 2 anos seguidos lesionado.
+- **Jiu-Jitsu mais leve:** o risco anual de lesão caiu para 40% do que era (era o maior de todas as artes), o risco por treino e por campeonato também, as lesões de 2 anos ficaram mais raras e, depois de curar, há um ano de folga.
+
 ## Versão 0.45.3 — Ainda menos lesões
 
 - As chances de lesão no treino, no sparring, nos campeonatos e nas lutas caíram pela metade de novo.
