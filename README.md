@@ -4,6 +4,11 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.45.2 — Lesão que nunca curava e proteção entre mulheres
+
+- **Corrigido:** a lesão das artes marciais só diminuía a cada ano para quem tinha carreira de MMA ativa. Quem treinava só uma arte (como o Kickboxing) ficava lesionado para sempre. Agora ela cura com os anos para todo mundo, e o diário avisa quando você está liberado para treinar. Quem já estava com uma lesão presa se cura na próxima virada de ano.
+- **Proteção entre duas mulheres:** o diálogo não fala mais em camisinha nem em gravidez nesse caso. Aparece "proteção de barreira", só o risco de IST, e a falha da proteção não menciona pílula do dia seguinte. Casais sem risco de gravidez (como com vasectomia) também deixam de ver "gravidez" nas opções.
+
 ## Versão 0.45.1 — Voltar vários anos
 
 - O jogo agora guarda os **últimos 5 anos**, e o botão de voltar no tempo pode ser usado várias vezes seguidas (a ficha mostra quantos anos estão guardados).
