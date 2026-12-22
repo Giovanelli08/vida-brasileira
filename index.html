@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.45.4</title>
+<title>Vida Brasileira — 0.46</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -672,7 +672,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.45.4</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.46</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -700,7 +700,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.45.4</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.46</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -3112,7 +3112,8 @@ function enfileirarSudeste(e){
 const REDES={
   foto:{n:'Fotogram',d:'Fotos e stories',cor:'#e8467c'},
   curto:{n:'Vibe',d:'Vídeos curtos',cor:'#17a3a3'},
-  longo:{n:'Tela',d:'Vídeos longos e lives',cor:'#e04848'}
+  longo:{n:'Tela',d:'Vídeos longos e lives',cor:'#e04848'},
+  ringue:{n:'Ringue',d:'Clipes de luta, bastidores e resenha',cor:'#c4221c'} // só existe para quem tem fama nas lutas (0.46)
 };
 const NICHOS={
   humor:{n:'Humor',stat:'fel',rede:'curto',temas:['POV: segunda-feira no ônibus lotado','Imitando a família no almoço de domingo','Tipos de pessoa na fila do banco','Meu tio explicando tudo no churrasco']},
@@ -3125,6 +3126,7 @@ const NICHOS={
   financas:{n:'Finanças',stat:'int',rede:'longo',temas:['Como sair das dívidas','Minha planilha do mês','Investindo R$ 100','Quanto custa morar sozinho']},
   atuacao:{n:'Atuação e bastidores',stat:'apa',rede:'foto',temas:['Bastidores da gravação de hoje','Decorando o texto da cena nova','Dia de preparação de elenco','Look do dia para o ensaio','Respondendo perguntas sobre a vida de ator','Camarim por dentro: maquiagem e figurino','Teste de elenco: como foi','Um dia no teatro, antes da estreia','Lendo o roteiro com vocês','Nos bastidores da pré-estreia']},
   futebol:{n:'Futebol e esporte',stat:'sau',rede:'foto',temas:['Bastidores do vestiário depois do jogo','Dia de treino no CT','Respondendo perguntas da torcida','Chuteira nova: primeiras impressões','O golaço da rodada, em câmera lenta']},
+  luta:{n:'Lutas e artes marciais',oculto:true,stat:'sau',rede:'ringue',temas:['Treino de hoje: três rounds de sparring','O dia da pesagem, do café ao peso batido','Respondendo perguntas sobre a vida de lutador','Meu corte de peso: o que ninguém mostra','Aquecimento antes de subir no ringue','Análise da última luta, round a round','O que um lutador come num dia de campo de treino','Bastidores do vestiário antes da luta']},
   regional:{n:'Cultura da minha terra',stat:'fel',rede:'curto',temas:['Gírias da minha cidade','Provando {comida}','Um dia em {festa}','Respondendo quem zoa meu sotaque']}
 };
 const FORMATOS={
@@ -3133,7 +3135,10 @@ const FORMATOS={
   longo:{n:'Vídeo longo no Tela',rede:'longo',alcance:.8,viral:.03},
   live:{n:'Live no Tela',rede:'longo',alcance:.5,viral:.01,minimo:1000},
   treta:{n:'Polêmica para engajar',rede:'curto',alcance:2.2,viral:.15},
-  colab:{n:'Collab com outro criador',rede:'curto',alcance:1.8,viral:.1,minimo:1000}
+  colab:{n:'Collab com outro criador',rede:'curto',alcance:1.8,viral:.1,minimo:1000},
+  clipe:{n:'Clipe de luta no Ringue',rede:'ringue',alcance:1.3,viral:.07},
+  vestiario:{n:'Bastidores e pesagem no Ringue',rede:'ringue',alcance:1,viral:.04},
+  desafio:{n:'Desafiar um rival no Ringue',rede:'ringue',alcance:2,viral:.13,polemica:true}
 };
 // 0.43: no máximo 3 posts por ano em cada categoria (foto, vídeo curto, vídeo longo, live, polêmica e collab), para as redes não virarem farm infinito de seguidores e dinheiro
 const MAX_POSTS_FORMATO=3;
@@ -3295,7 +3300,7 @@ function checarCancelamento(){
 }
 function criarContas(){
   ask('Criar perfis nas redes','Sobre o que vai ser o seu conteúdo? Cada nicho combina com um atributo e com uma rede.',[
-    ...Object.entries(NICHOS).map(([k,n])=>[`${n.n} · combina com ${REDES[n.rede].n}`,()=>{
+    ...Object.entries(NICHOS).filter(([k,n])=>!n.oculto).map(([k,n])=>[`${n.n} · combina com ${REDES[n.rede].n}`,()=>{
       const s=P.social;if(s.ativo)return '';
       s.ativo=true;s.nicho=k;for(const r of Object.keys(s.redes))s.redes[r]=rnd(15,80);
       S('fel',3);return [`Você criou perfis no Fotogram, no Vibe e no Tela. Família e amigos já seguem: ${fmtNum(totalSeg())} seguidores.`,G];
@@ -3304,7 +3309,7 @@ function criarContas(){
 }
 function qualidadePost(fmt){
   const s=P.social,ni=NICHOS[s.nicho],f=FORMATOS[fmt];
-  let q=22+P.s[ni.stat]*.35+s.equipamento*7+(ni.rede===f.rede?8:0)+(s.equipe.editor?10:0)+rnd(0,30);
+  let q=22+P.s[f.rede==='ringue'?'sau':ni.stat]*.35+s.equipamento*7+(ni.rede===f.rede?8:0)+(s.equipe.editor?10:0)+rnd(0,30);
   if(fmt==='longo'||fmt==='live')q+=P.s.int*.1;
   return cl(Math.round(q),5,100);
 }
@@ -3349,19 +3354,20 @@ function postar(fmt){
   let views=Math.round(Math.max(40,seg*.6+t*.08)*f.alcance*(.4+q/80)*(.7+random()*.6)*(s.reputacao<30?.6:1)*(s.falsos>t*.3?.6:1)*(1+bonusFrequencia()));
   const viral=chance(f.viral+q/1500);
   if(viral){views=Math.round(views*rnd(4,12)+rnd(5000,40000));s.virais++}
-  let novos=saturar(Math.round(views*((fmt==='treta'?.02:.008)+q/6000)*(viral?.6:1)));
+  let novos=saturar(Math.round(views*((fmt==='treta'||f.polemica?.02:.008)+q/6000)*(viral?.6:1)));
   if(fmt==='colab'){const parceiro=Math.round(t*rnd(60,220)/100);novos+=saturar(Math.round(Math.min(parceiro*.05,t*.2)+rnd(30,200)));s.reputacao=cl(s.reputacao+1);s.colabs=(s.colabs||0)+1}
   const flop=!viral&&q<30&&chance(.35);
   if(flop)novos=-Math.round(seg*.01);
-  const likes=Math.round(views*(.04+q/1000)),titulo=fmt==='treta'?'Opinião polêmica sobre '+pick(['o reality do momento','a briga de dois famosos','um assunto que divide a internet']):fmt==='colab'?'Collab com '+pick(['uma criadora do Rio','um criador de Minas','um casal de youtubers','um humorista conhecido','uma banda da sua cidade']):tituloPost();
+  const likes=Math.round(views*(.04+q/1000)),titulo=f.rede==='ringue'?lutaTitulo(fmt):fmt==='treta'?'Opinião polêmica sobre '+pick(['o reality do momento','a briga de dois famosos','um assunto que divide a internet']):fmt==='colab'?'Collab com '+pick(['uma criadora do Rio','um criador de Minas','um casal de youtubers','um humorista conhecido','uma banda da sua cidade']):tituloPost();
   s.redes[f.rede]=Math.max(0,seg+novos);
   if(novos>0)for(const r of Object.keys(s.redes))if(r!==f.rede)s.redes[r]+=Math.round(novos*.05);
-  s.viewsAno[f.rede]+=views;
+  s.viewsAno[f.rede]=(s.viewsAno[f.rede]||0)+views;
   s.posts.push({ano:year(),dia:P.tempo.dia,fmt,rede:f.rede,titulo,views,likes,novos,viral,q});
   if(s.posts.length>40)s.posts.shift();
   let extra='';
   if(fmt==='live'){const pix=Math.round(views*rnd(2,8)/100);if(pix>0){M(pix,'Pix na live');extra=` Pix na live: ${R$(pix)}.`}}
-  if(fmt==='treta')s.reputacao=cl(s.reputacao-rnd(6,14));else if(q>=60)s.reputacao=cl(s.reputacao+1);
+  if(fmt==='treta')s.reputacao=cl(s.reputacao-rnd(6,14));else if(f.polemica)s.reputacao=cl(s.reputacao-rnd(1,5));else if(q>=60)s.reputacao=cl(s.reputacao+1);
+  if(f.rede==='ringue')lutaFamaPost(fmt,viral);
   S('fel',viral?8:flop?-3:2);
   if(viral&&t>=3000)gerarPropostas(1);
   const msg=`${f.n}: "${titulo}". ${fmtNum(views)} visualizações, ${fmtNum(likes)} curtidas, ${novos>=0?'+':''}${fmtNum(novos)} seguidores.${extra}`;
@@ -3416,20 +3422,21 @@ function anoRedes(){
   for(const e of EQUIPE){if(!s.equipe[e.k]||!e.custo)continue;if(temSaldo(e.custo))M(-e.custo,'Equipe: '+e.n);else{s.equipe[e.k]=false;log(`Sem dinheiro para pagar ${e.n.toLowerCase()}: a pessoa saiu da equipe.`,B)}}
   if(s.produtos.length){const r=rendaProdutos();if(r>0){M(r,'Produtos próprios');s.ganhoTotal+=r;log(`Seus produtos renderam ${R$(r)} no ano (${s.produtos.map(x=>PRODUTOS.find(q=>q.k===x.k)?.n.toLowerCase()).join(', ')}).`,G)}}
   const vibe=s.redes.curto>=10000?Math.round(s.viewsAno.curto/1000*.4):0,tela=s.redes.longo>=1000?Math.round(s.viewsAno.longo/1000*7):0;
-  ganhoAno+=vibe+tela;
+  const ring=s.redes.ringue>=5000?Math.round((s.viewsAno.ringue||0)/1000*5):0;
+  ganhoAno+=vibe+tela+ring;
   for(const c of s.contratos){
     if(s.reputacao>=35&&postsAno>=3){ganhoAno+=Math.round(c.valor*(s.equipe.empresario?.85:1));c.anos--}
     else{c.anos=0;log(`A ${c.marca} rescindiu o contrato: ${postsAno<3?'poucos posts no ano':'reputação baixa'}.`,B)}
   }
   s.contratos=s.contratos.filter(c=>c.anos>0);
-  if(ganhoAno>0){M(ganhoAno,'Redes sociais');s.ganhoTotal+=ganhoAno;log(`As redes sociais renderam ${R$(ganhoAno)} no ano`+(vibe||tela?` (monetização: ${R$(vibe+tela)})`:'')+'.',G)}
+  if(ganhoAno>0){M(ganhoAno,'Redes sociais');s.ganhoTotal+=ganhoAno;log(`As redes sociais renderam ${R$(ganhoAno)} no ano`+(vibe||tela||ring?` (monetização: ${R$(vibe+tela+ring)})`:'')+'.',G)}
   s.ganhoAno=ganhoAno;
   const antes=totalSeg(),fator=postsAno===0?.85:postsAno<3?.95:.99;
   for(const k of Object.keys(s.redes))s.redes[k]=Math.round(s.redes[k]*fator);
   if(postsAno===0&&antes>=1000)log(`Sem postar no ano, seus perfis perderam ${fmtNum(antes-totalSeg())} seguidores.`,B);
   if(s.falsos>0&&chance(.35)){const f=Math.min(s.falsos,s.redes.foto);s.redes.foto-=f;s.falsos=0;s.reputacao=cl(s.reputacao-8);log(`O Fotogram removeu contas falsas: ${fmtNum(f)} seguidores comprados sumiram e a história vazou.`,B)}
   s.reputacao=cl(s.reputacao+(s.reputacao<60?2:s.reputacao>85?-1:0));
-  s.viewsAno={foto:0,curto:0,longo:0};s.propostas=[];
+  s.viewsAno={foto:0,curto:0,longo:0,...(s.redes.ringue!=null?{ringue:0}:{})};s.propostas=[];
   s.hist.push({ano:year()-1,seg:totalSeg(),ganho:ganhoAno+rendaProdutos(),posts:postsAno});if(s.hist.length>12)s.hist.shift();
   if(segIni||s.hist.length>1)log(`Balanço de ${year()-1} nas redes: ${postsAno} posts, ${totalSeg()>=segIni?'+':''}${fmtNum(totalSeg()-segIni)} seguidores (total ${fmtNum(totalSeg())}).`,totalSeg()>=segIni?G:B);
   s.freq={ano:year(),n:0};
@@ -3444,6 +3451,20 @@ function lancarProduto(k,gratis){
   S('fel',6);tocar('conquista');confete(18);verificarMetas();return true;
 }
 const EVENTOS_FAMA=[
+  {id:'ringue-clipe',min:2000,ok:()=>P.social.redes.ringue!=null,t:()=>'Um clipe seu, de uma luta ou de um treino, está rodando no Ringue e já passou de cem mil visualizações. Os comentários pedem a sequência.',c:[
+    ['Postar a sequência com os bastidores',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.04),'ringue');S('fel',5);return ['O público do Ringue adorou: +'+fmtNum(g)+' seguidores.',G]}],
+    ['Vender camisetas do clipe (R$ 800 de produção)',()=>{if(!temSaldo(800))return 'Sem saldo para a produção.';M(-800,'Camisetas do clipe');const v=rnd(1500,5000);M(v,'Venda de camisetas');return ['As camisetas esgotaram: R$ '+fmtNum(v)+' de venda.',G]}],
+    ['Deixar rodar sem mexer',()=>'O clipe seguiu rendendo sozinho.']]},
+  {id:'ringue-rival',min:2000,ok:()=>P.social.redes.ringue!=null,t:()=>'Um lutador rival provocou você no Ringue: "Muito clipe e pouca luta de verdade". Os fãs dos dois lados estão em guerra nos comentários.',c:[
+    ['Aceitar o desafio publicamente',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.05),'ringue');P.social.reputacao=cl(P.social.reputacao-4);if(P.mma)P.mma.fama=cl(P.mma.fama+1);return ['O desafio bombou: +'+fmtNum(g)+' seguidores, e a luta virou assunto.',G]}],
+    ['Responder com classe e elogiar o rival',()=>{P.social.reputacao=cl(P.social.reputacao+5);S('fel',2);return ['A resposta educada ganhou respeito da comunidade.',G]}],
+    ['Ignorar a provocação',()=>{S('fel',1);return 'Você deixou o recado no vácuo e voltou a treinar.'}]]},
+  {id:'ringue-academia',min:3000,ok:()=>P.social.redes.ringue!=null,t:()=>'Uma academia de lutas da sua cidade quer que você divulgue as aulas experimentais no Ringue, em troca de um cachê.',c:[
+    ['Fechar a divulgação (R$ 2.000)',()=>{M(2000,'Divulgação de academia');P.social.reputacao=cl(P.social.reputacao+1);return ['Você divulgou a academia e recebeu o cachê. A turma lotou.',G]}],
+    ['Recusar para manter o foco no treino',()=>{S('sau',1);return 'Você preferiu poupar tempo para treinar.'}]]},
+  {id:'ringue-corte',min:5000,ok:()=>P.social.redes.ringue!=null&&!!(P.mma&&P.mma.pro),t:()=>'Um fã perguntou no Ringue como você faz o corte de peso, e a pergunta virou polêmica: alguns dizem que o seu método é perigoso.',c:[
+    ['Explicar o método com um nutricionista',()=>{P.social.reputacao=cl(P.social.reputacao+4);ganharSeguidores(Math.round(totalSeg()*.01),'ringue');return ['O vídeo educativo foi elogiado pela comunidade.',G]}],
+    ['Apagar o post',()=>{P.social.reputacao=cl(P.social.reputacao-1);return 'A polêmica esfriou.'}]]},
   {id:'agencia',min:25000,ok:()=>!P.social.equipe.empresario,t:()=>'Uma agência de talentos procurou você: querem cuidar da sua carreira e negociar com as marcas.',c:[
     ['Assinar com a agência',()=>{P.social.equipe.empresario=true;gerarPropostas(1);verificarMetas();return ['Você agora tem empresário(a). As propostas chegam melhores, e a agência fica com 15% dos acordos.',G]}],
     ['Continuar por conta própria',()=>'Você preferiu manter o controle de tudo.']]},
@@ -3743,10 +3764,10 @@ function renderRedes(){
     if(mt){const [a,b]=mt.prog(s),pc=Math.min(100,Math.round(a/b*100));h+=`<div class="pol-meters"><div class="pol-meter"><span>🎯 Próxima meta: ${esc(mt.n)}</span><b>${pc}%</b><i><em style="width:${pc}%;background:linear-gradient(90deg,#f6c637,#ff9f1c)"></em></i></div></div>`}
     h+=`<div class="relsummary"><div><b>${fmtNum(t)}</b><small>Seguidores</small></div><div><b>${s.reputacao}%</b><small>Reputação</small></div><div><b>${R$(s.ganhoAno)}</b><small>Ganho no último ano</small></div></div>`;
     h+=`<div class="facts">${[['Nível',nivelFama(t)+(t>=100000?' · verificado':'')],['Nicho',ni.n],['Equipamento',EQUIPAMENTOS[s.equipamento].n],['Posts que viralizaram',String(s.virais)],['Total ganho nas redes',R$(s.ganhoTotal)],...(s.cancelamentos?[['Cancelamentos',String(s.cancelamentos)]]:[])].map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
-    h+='<div class="net-grid">'+Object.entries(REDES).map(([k,r])=>{
-      const mon=k==='curto'?(s.redes[k]>=10000?'Monetizado':'Monetiza com 10 mil'):k==='longo'?(s.redes[k]>=1000?'Monetizado':'Monetiza com 1 mil'):'Ganha com publis';
+    h+='<div class="net-grid">'+Object.entries(REDES).filter(([k])=>s.redes[k]!=null).map(([k,r])=>{
+      const mon=k==='curto'?(s.redes[k]>=10000?'Monetizado':'Monetiza com 10 mil'):k==='longo'?(s.redes[k]>=1000?'Monetizado':'Monetiza com 1 mil'):k==='ringue'?(s.redes[k]>=5000?'Monetizado':'Monetiza com 5 mil'):'Ganha com publis';
       return `<div class="net" style="--net:${r.cor}"><span>${esc(r.n)}</span><b>${fmtNum(s.redes[k])}</b><small>${esc(r.d)} · ${esc(mon)}</small></div>`}).join('')+'</div>';
-    h+='<h5>Postar</h5>'+Object.entries(FORMATOS).map(([k,f])=>btn('soc:post:'+k,f.n,(k==='treta'?'Alcance enorme, mas a reputação cai':k==='live'?'Recebe Pix do público':k==='colab'?'Cresce com o público de outro criador':REDES[f.rede].d)+' · '+postsFormato(k)+'/'+MAX_POSTS_FORMATO+' no ano',bloqueioPost(k))).join('');
+    h+='<h5>Postar</h5>'+Object.entries(FORMATOS).filter(([k,f])=>s.redes[f.rede]!=null).map(([k,f])=>btn('soc:post:'+k,f.n,(k==='treta'?'Alcance enorme, mas a reputação cai':k==='live'?'Recebe Pix do público':k==='colab'?'Cresce com o público de outro criador':REDES[f.rede].d)+' · '+postsFormato(k)+'/'+MAX_POSTS_FORMATO+' no ano',bloqueioPost(k))).join('');
     h+='<h5>Patrocínios</h5>';
     if(!s.propostas.length&&!s.contratos.length)h+=`<p class="relmuted">${t<3000?'As marcas aparecem a partir de 3 mil seguidores.':'Nenhuma proposta agora. Elas chegam na virada do ano e quando um post viraliza.'}</p>`;
     for(const p of s.propostas)h+=`<div class="deal"><div><b>${esc(p.marca)}</b><small>${esc(p.cat)} · ${p.tipo==='contrato'?`contrato de ${R$(p.valor)} por ano, por ${p.anos} ano(s)`:`publi única de ${R$(p.valor)}`}${p.risco?' · marca polêmica':''}</small></div><div class="deal-btns">${btn('soc:aceitar:'+p.id,'Aceitar',p.tipo==='contrato'?'Contrato de patrocínio':'Publi única',p.tipo==='publi'?bloqueioTempo('post:?'):'')}${btn('soc:recusar:'+p.id,'Recusar','Sem custo','')}</div></div>`;
@@ -6348,6 +6369,61 @@ function atEventoAno(){
     a.evv.push(e.i);atMostrarEvento(e);
   }
 }
+// 0.46: a rede social das lutas. Nasce quando a fama no mundo da luta passa de um limite, em qualquer arte, no MMA ou no Jiu-Jitsu.
+const FAMA_RINGUE=8;
+function lutaFama(){
+  let f=0;
+  if(P.mma)f=Math.max(f,P.mma.fama||0);
+  if(P.jj)f=Math.max(f,P.jj.fama||0);
+  for(const st of Object.values(P.artes||{}))f=Math.max(f,st?.fama||0);
+  return f;
+}
+function lutaGolpesConhecidos(){
+  const out=[];
+  for(const [id,st] of Object.entries(P.artes||{})){
+    const a=ARTE_ID[id];if(!a)continue;
+    for(const [k,n] of a.golpes)if((st.golpes?.[k]||0)>=20)out.push(n);
+  }
+  if(P.jj?.golpes&&typeof JJ_G!=='undefined')for(const [k,v] of Object.entries(P.jj.golpes))if(v>=20&&JJ_G[k])out.push(JJ_G[k].n);
+  return out;
+}
+function lutaRival(){
+  const l=P.mma?.ultimaLuta?.op?.nome||P.mma?.ultimoAdv;
+  return l||null;
+}
+function lutaTitulo(fmt){
+  const gs=lutaGolpesConhecidos(),g=gs.length?pick(gs):'jab',rival=lutaRival();
+  if(fmt==='desafio')return pick(['Desafio aberto: '+(rival?rival+', quando quiser':'quem quer subir no ringue comigo?'),'Mandei o recado para o meu próximo adversário','Você fala muito, eu falo no ringue','Aceito qualquer card, em qualquer peso: '+g+' não escolhe lugar']);
+  if(fmt==='vestiario')return pick(['Pesagem: bateu o peso!','Vestiário antes da luta: nervoso, mas pronto','Dia de corte de peso: o café da manhã é água','Enfaixando as mãos para a luta','Sábado de luta: o caminho até o ginásio']);
+  return pick(['Clipe do treino: '+g,'O meu '+g+' no sparring de hoje','Câmera lenta: '+g+' acertando em cheio','Três rounds de sparring em 60 segundos','Treinando '+g+' até sair perfeito','A melhor sequência da semana: '+g]);
+}
+function lutaFamaPost(fmt,viral){
+  const f=Math.max(0,viral?.6:.2);
+  if(P.mma)P.mma.fama=cl((P.mma.fama||0)+f);
+  else if(P.jj)P.jj.fama=cl((P.jj.fama||0)+f);
+  else for(const st of Object.values(P.artes||{})){st.fama=cl((st.fama||0)+f);break}
+}
+function lutaCriarRede(){
+  const s=P.social;
+  if(!s||s.redes.ringue!=null||P.age<13||lutaFama()<FAMA_RINGUE)return false;
+  const base=Math.round(rnd(400,1200)+lutaFama()*180);
+  const nova=!s.ativo;
+  if(nova){
+    s.ativo=true;s.nicho='luta';
+    for(const k of ['foto','curto','longo'])s.redes[k]=rnd(30,160);
+  }
+  s.redes.ringue=base;s.viewsAno.ringue=0;
+  log('O mundo da luta notou o seu nome: você ganhou um perfil no Ringue, a rede social dos lutadores e dos fãs de luta. Já são '+fmtNum(base)+' seguidores.',G);
+  dlg('Você entrou no Ringue','Com a sua fama nas lutas, fãs e outros lutadores criaram o seu perfil no Ringue, a rede social do mundo da luta. Poste clipes dos treinos, bastidores de pesagem e até desafios para os rivais. Os cliques viram seguidores, e os seguidores viram patrocínio. Veja em Fama e redes sociais.',[['Entrar no Ringue',()=>{S('fel',4);tocar('pip');return''}]]);
+  return true;
+}
+function lutaPosResultado(peso,v){
+  const s=P.social;
+  if(!s)return;
+  lutaCriarRede();
+  if(s.redes?.ringue!=null)ganharSeguidores(Math.round(peso*peso*(v?600:150)),'ringue');
+}
+
 // 0.41: quem entra na carreira de ator ganha perfis profissionais nas redes (a partir dos 13 anos), com seguidores conforme a fama e os trabalhos
 function atCriarRedes(){
   const a=P.ator,s=P.social;
@@ -6892,7 +6968,7 @@ function jjFimTorneio(T,campeao){
     if(lugar===1){j.titulos.push({ano:year(),ev:ev.n,cat});}
     j.fama=cl(j.fama+(lugar===1?ev.t*2.2:lugar===2?ev.t*1.2:ev.t*.6));
     S('fel',lugar===1?8:lugar===2?4:2);
-    ganharSeguidores(Math.round(ev.t*ev.t*(lugar===1?900:300)));
+    ganharSeguidores(Math.round(ev.t*ev.t*(lugar===1?900:300)));lutaPosResultado(ev.t,lugar===1);
     jjReg(lugar===1?'Campeão':lugar===2?'Vice-campeão':'Bronze',`${ev.n} · ${cat}${prem?' · '+R$(prem):''}`);
     t=lugar===1?`Campeã${A('o','')} do ${ev.n}! `:lugar===2?`Medalha de prata no ${ev.n}. `:`Medalha de bronze no ${ev.n}. `;
     if(prem)t+='Premiação: '+R$(prem)+'. ';
@@ -7888,7 +7964,7 @@ function artFimTorneio(T,campeao){
     if(lugar===1)st.titulos.push({ano:year(),ev:ev.n,cat});
     st.fama=cl(st.fama+(lugar===1?ev.t*2.4:lugar===2?ev.t*1.3:ev.t*.6));
     S('fel',lugar===1?8:lugar===2?4:2);
-    ganharSeguidores(Math.round(ev.t*ev.t*(lugar===1?1000:300)));
+    ganharSeguidores(Math.round(ev.t*ev.t*(lugar===1?1000:300)));lutaPosResultado(ev.t,lugar===1);
     artReg(a.id,lugar===1?'Campeão':lugar===2?'Vice-campeão':'Bronze',`${ev.n}${prem?' · '+R$(prem):''}`);
     t=lugar===1?`Campe${A('ão','ã')} do ${ev.n}! `:lugar===2?`Medalha de prata no ${ev.n}. `:`Medalha de bronze no ${ev.n}. `;
     if(prem)t+='Premiação: '+R$(prem)+'. ';
@@ -8566,7 +8642,7 @@ function mmaFimLuta(lt,res){
     les=['Você saiu da luta machucad'+o_a()+': '+nome.toLowerCase()+'. Recuperação de cerca de '+anos+' ano(s).',B];
   }
   // seguidores
-  ganharSeguidores(Math.round(peso*peso*(v?900:250)));
+  ganharSeguidores(Math.round(peso*peso*(v?900:250)));lutaPosResultado(peso,v);
   const cartel=t===0?`${m.am.v}-${m.am.d} no amador`:`${m.cartel.v}-${m.cartel.d}${m.cartel.e?'-'+m.cartel.e:''}`;
   mmaReg(v?'Vitória':emp?'Empate':'Derrota',`${org.n} · ${lt.op.nome} · ${res.tipo}${res.golpe?' ('+res.golpe+')':''}`);
   m.ultima={ano:year(),org:org.n,op:lt.op.nome,res:v?'V':emp?'E':'D',tipo:res.tipo};
@@ -16457,7 +16533,7 @@ function ageUp(){
   anoJustica();
   anoPolitica(anterior);
   anoCrime();
-  anoFarda();anoAtor();anoJJ();anoLesaoMMA();anoArtes();anoMMA();
+  anoFarda();anoAtor();anoJJ();anoLesaoMMA();anoArtes();anoMMA();lutaCriarRede();
   anoFutebol();anoGuerra();anoDitadura();anoTerror();if(!P.vivo)return;
   anoArmas();
   anoDoencas();if(!P.vivo)return;
