@@ -48,10 +48,10 @@ test('nanismo: todas as situações e respostas funcionam, e o ano roda até a v
   assert.ok(j.alturaNanismo() > 1 && j.alturaNanismo() < 1.4);
 });
 
-test('nascer: a escolha da criação vale e o filho herda ao assumir a vida', () => {
+test('nascer: nanismo é sempre sorteado e o filho herda ao assumir a vida', () => {
   const j = jogo({ age: 40 });
-  j.C.nanismo = 'sim'; j.born(); assert.equal(j.personagem().nanismo, true);
-  j.C.nanismo = 'nao'; j.born(); assert.ok(!j.personagem().nanismo);
+  let n = 0; for (let i = 0; i < 400; i++) { j.C.nanismo = i % 2 ? 'sim' : 'nao'; j.born(); if (j.personagem().nanismo) n++; }
+  assert.ok(n < 120, 'a escolha antiga não pode mais valer: ' + n);
   const k = jogo({ age: 60 }), p = k.personagem(), f = k.npcFamilia('F', 20, 'Filha', 'Bia Souza');
   f.nanismo = true; p.fil.push(f); p.vivo = false; k.assumirFilho(f.id);
   assert.equal(k.personagem().nanismo, true);
