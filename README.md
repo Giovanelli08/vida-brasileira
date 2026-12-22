@@ -4,6 +4,13 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.45 — Voltar no tempo
+
+- **Botão escondido na ficha:** clique na foto do personagem e role até o fim da ficha. Lá, bem discreto, fica o botão **"⏳ Voltar um ano no tempo"**.
+- **Efeito de raios:** a tela escurece, raios cortam a tela, um relógio gira ao contrário, o ano vai de 2050 para 2049, a tela treme e dá um clarão (com som e vibração no celular). Quem prefere menos movimento no sistema vê só o relógio e o ano.
+- **O jogo volta 1 ano antes:** o jogo guarda o estado de antes de cada "Avançar um ano". Voltar restaura exatamente esse momento (idade, dinheiro, relações, carreira e tudo mais) e desfaz o que aconteceu depois. Os sorteios do ano são outros, então não repete o mesmo resultado. Vale uma volta por vez; depois de avançar de novo, dá para voltar de novo. Fica salvo mesmo se você fechar o jogo, e é apagado ao começar uma nova vida ou continuar como um filho.
+- 6 novos testes (518 no total).
+
 ## Versão 0.44.1 — Menos lesões no MMA
 
 - As chances de lesão no treino, no sparring, nos campeonatos das artes e nas lutas de MMA caíram para cerca de um terço do que eram. Lutar em rounds mais longos e perder ainda aumentam o risco, mas bem menos.
