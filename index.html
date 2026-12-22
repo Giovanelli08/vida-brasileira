@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.52</title>
+<title>Vida Brasileira — 0.52.1</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -816,7 +816,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.52</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.52.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -844,7 +844,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.52</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.52.1</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -3585,6 +3585,7 @@ function criarContas(){
 function qualidadePost(fmt){
   const s=P.social,ni=NICHOS[s.nicho],f=FORMATOS[fmt];
   let q=22+P.s[f.rede==='ringue'?'sau':ni.stat]*.35+s.equipamento*7+(ni.rede===f.rede?8:0)+(s.equipe.editor?10:0)+rnd(0,30);
+  if(muPosta()&&f.rede!=='ringue')q+=(P.mus.hab.voz+P.mus.hab.palco)*.06;
   if(fmt==='longo'||fmt==='live')q+=P.s.int*.1;
   return cl(Math.round(q),5,100);
 }
@@ -3614,6 +3615,7 @@ function ctxCarreira(){
   return null;
 }
 function nichoAtual(){
+  if(muPosta())return {...NICHOS.musica,n:'Música · '+MZ_EST[P.mus.est].n};
   const base=NICHOS[P.social.nicho],c=ctxCarreira();
   if(P.social.nicho!=='futebol'||c==='futebol')return base;
   return {...base,...TEMAS_CARREIRA[c||'dia']};
@@ -3635,7 +3637,7 @@ function postar(fmt){
   if(fmt==='colab'){const parceiro=Math.round(t*rnd(60,220)/100);novos+=saturar(Math.round(Math.min(parceiro*.05,t*.2)+rnd(30,200)));s.reputacao=cl(s.reputacao+1);s.colabs=(s.colabs||0)+1}
   const flop=!viral&&q<30&&chance(.35);
   if(flop)novos=-Math.round(seg*.01);
-  const likes=Math.round(views*(.04+q/1000)),titulo=f.rede==='ringue'?lutaTitulo(fmt):fmt==='treta'?'Opinião polêmica sobre '+pick(['o reality do momento','a briga de dois famosos','um assunto que divide a internet']):fmt==='colab'?'Collab com '+pick(['uma criadora do Rio','um criador de Minas','um casal de youtubers','um humorista conhecido','uma banda da sua cidade']):tituloPost();
+  const likes=Math.round(views*(.04+q/1000)),titulo=f.rede==='ringue'?lutaTitulo(fmt):muPosta()?muTituloPost(fmt):fmt==='treta'?'Opinião polêmica sobre '+pick(['o reality do momento','a briga de dois famosos','um assunto que divide a internet']):fmt==='colab'?'Collab com '+pick(['uma criadora do Rio','um criador de Minas','um casal de youtubers','um humorista conhecido','uma banda da sua cidade']):tituloPost();
   s.redes[f.rede]=Math.max(0,seg+novos);
   if(novos>0)for(const r of Object.keys(s.redes))if(r!==f.rede)s.redes[r]+=Math.round(novos*.05);
   s.viewsAno[f.rede]=(s.viewsAno[f.rede]||0)+views;
@@ -3645,6 +3647,7 @@ function postar(fmt){
   if(fmt==='live'){const pix=Math.round(views*rnd(2,8)/100);if(pix>0){M(pix,'Pix na live');extra=` Pix na live: ${R$(pix)}.`}}
   if(fmt==='treta')s.reputacao=cl(s.reputacao-rnd(6,14));else if(f.polemica)s.reputacao=cl(s.reputacao-rnd(1,5));else if(q>=60)s.reputacao=cl(s.reputacao+1);
   if(f.rede==='ringue')lutaFamaPost(fmt,viral);
+  else if(muPosta()&&!flop)extra+=muEfeitoPost(views,viral);
   S('fel',viral?8:flop?-3:2);
   if(viral&&t>=3000)gerarPropostas(1);
   const msg=`${f.n}: "${titulo}". ${fmtNum(views)} visualizações, ${fmtNum(likes)} curtidas, ${novos>=0?'+':''}${fmtNum(novos)} seguidores.${extra}`;
@@ -3758,6 +3761,17 @@ const EVENTOS_FAMA=[
     ['Chamar para uma collab e virar parceiros',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.04));P.social.reputacao=cl(P.social.reputacao+3);return [`A rivalidade virou parceria: +${fmtNum(g)} seguidores.`,G]}],
     ['Expor a cópia nos stories',()=>{if(chance(.5)){P.social.reputacao=cl(P.social.reputacao+2);return ['O público ficou do seu lado.',G]}P.social.reputacao=cl(P.social.reputacao-6);return ['Pegou mal: parecia perseguição.',B]}],
     ['Ignorar e melhorar o seu conteúdo',()=>{P.social.equipamento=Math.min(P.social.equipamento,EQUIPAMENTOS.length-1);S('fel',1);return 'Você respondeu com qualidade.'}]]},
+  {id:'mus-danca',min:1500,ok:()=>muPosta()&&!!muRecente(),t:()=>`Um grupo de dança criou uma coreografia para "${muRecente().t}", e ela começou a se espalhar pelo TikTok.`,c:[
+    ['Aprender a coreografia e postar',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.06+300),'curto'),x=muEfeitoPost(20000+totalSeg()*2,false);S('fel',4);return [`Você errou o terceiro passo, e foi isso que viralizou: +${fmtNum(g)} seguidores.${x}`,G]}],
+    ['Chamar o grupo para o próximo show',()=>{muS('fama',2);P.social.reputacao=cl(P.social.reputacao+4);return ['O grupo subiu ao palco com você, e o público dançou junto.',G]}],
+    ['Só curtir o vídeo',()=>{muEfeitoPost(5000,false);return 'A dança seguiu o caminho dela.'}]]},
+  {id:'mus-letra',min:1500,ok:()=>muPosta()&&!!muRecente(),t:()=>`Metade da internet jura que você canta outra coisa no refrão de "${muRecente().t}". A versão errada já virou legenda de foto.`,c:[
+    ['Gravar a versão errada de propósito',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.05+200)),x=muEfeitoPost(30000,false);return [`A versão errada agora também é sua: +${fmtNum(g)} seguidores.${x}`,G]}],
+    ['Postar a letra certa com calma',()=>{P.mus.crit=cl(P.mus.crit+2);return 'Ficou esclarecido. Ninguém parou de cantar errado.'}]]},
+  {id:'mus-vazou',min:8000,ok:()=>muPosta()&&muGaveta().length>0,t:()=>`Um trecho de "${muGaveta().at(-1).t}", que ainda não saiu, vazou num grupo de fãs.`,c:[
+    ['Postar um trecho melhor, oficial',()=>{const o=muGaveta().at(-1);P.mus.ouv+=Math.round(1500+P.mus.ouv*.08);const g=ganharSeguidores(Math.round(totalSeg()*.04));return [`O vazamento de "${o.t}" virou campanha de lançamento: +${fmtNum(g)} seguidores.`,G]}],
+    ['Pedir que não compartilhem',()=>{P.social.reputacao=cl(P.social.reputacao+3);return 'Quase todo mundo respeitou.'}],
+    ['Reclamar do grupo de fãs',()=>{P.social.reputacao=cl(P.social.reputacao-6);return ['Os fãs ficaram magoados.',B]}]]},
   {id:'um-ano',min:3000,ok:()=>P.social.posts.length>=10,t:()=>'Seu perfil faz mais um ano. Dá para comemorar com uma live especial.',c:[
     ['Fazer a live de aniversário',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.02));S('fel',4);return [`A live bombou: +${fmtNum(g)} seguidores.`,G]}],
     ['Deixar passar',()=>'O ano seguiu normalmente.']]},
@@ -4040,7 +4054,7 @@ function renderRedes(){
     const mt=metaAtual();
     if(mt){const [a,b]=mt.prog(s),pc=Math.min(100,Math.round(a/b*100));h+=`<div class="pol-meters"><div class="pol-meter"><span>🎯 Próxima meta: ${esc(mt.n)}</span><b>${pc}%</b><i><em style="width:${pc}%;background:linear-gradient(90deg,#f6c637,#ff9f1c)"></em></i></div></div>`}
     h+=`<div class="relsummary"><div><b>${fmtNum(t)}</b><small>Seguidores</small></div><div><b>${s.reputacao}%</b><small>Reputação</small></div><div><b>${R$(s.ganhoAno)}</b><small>Ganho no último ano</small></div></div>`;
-    h+=`<div class="facts">${[['Nível',nivelFama(t)+(t>=100000?' · verificado':'')],['Nicho',ni.n],['Equipamento',EQUIPAMENTOS[s.equipamento].n],['Posts que viralizaram',String(s.virais)],['Total ganho nas redes',R$(s.ganhoTotal)],...(s.cancelamentos?[['Cancelamentos',String(s.cancelamentos)]]:[])].map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
+    h+=`<div class="facts">${[['Nível',nivelFama(t)+(t>=100000?' · verificado':'')],...(muPosta()?[['Perfil',muArroba()]]:[]),['Nicho',ni.n],['Equipamento',EQUIPAMENTOS[s.equipamento].n],['Posts que viralizaram',String(s.virais)],['Total ganho nas redes',R$(s.ganhoTotal)],...(s.cancelamentos?[['Cancelamentos',String(s.cancelamentos)]]:[])].map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
     h+='<div class="net-grid">'+Object.entries(REDES).filter(([k])=>s.redes[k]!=null).map(([k,r])=>{
       const mon=k==='curto'?(s.redes[k]>=10000?'Monetizado':'Monetiza com 10 mil'):k==='longo'?(s.redes[k]>=1000?'Monetizado':'Monetiza com 1 mil'):k==='ringue'?(s.redes[k]>=5000?'Monetizado':'Monetiza com 5 mil'):'Ganha com publis';
       return `<div class="net" style="--net:${r.cor}"><span>${esc(r.n)}</span><b>${fmtNum(s.redes[k])}</b><small>${esc(r.d)} · ${esc(mon)}</small></div>`}).join('')+'</div>';
@@ -20593,7 +20607,8 @@ function muComecar(S){
   M.membros=Array.from({length:MU_FMT[S.fmt][2]},(_,i)=>muMembro(S.fmt==='dupla'?'Segunda voz e violão':E.banda[i%E.banda.length]));
   for(const e of Object.keys(MZ_EST))M.onda[e]??=rnd(75,125)/100;
   muHist('Estreia',`${MU_FMT[S.fmt][0]} · ${E.n}`);P.s.fel=cl(P.s.fel+5);
-  const t=`${S.fmt==='solo'?'Começa a carreira de '+M.nome:'Nasce '+(S.fmt==='dupla'?'a dupla ':'a banda ')+M.nome}. ${S.fmt==='banda'?`Com você, ${M.membros.map(m=>`${m.n} (${m.f.toLowerCase()})`).join(', ')}. O primeiro ensaio foi numa garagem com goteira.`:S.fmt==='dupla'?`${M.membros[0].n} aceitou dividir o palco e a gasolina.`:'Um nome no caderno, um sonho e o vizinho batendo na parede.'}`;
+  M.redes=0;const rede=muCriarRedes()||(P.age<13?'Os perfis nas redes sociais chegam aos 13 anos.':'');
+  const t=`${S.fmt==='solo'?'Começa a carreira de '+M.nome:'Nasce '+(S.fmt==='dupla'?'a dupla ':'a banda ')+M.nome}. ${S.fmt==='banda'?`Com você, ${M.membros.map(m=>`${m.n} (${m.f.toLowerCase()})`).join(', ')}. O primeiro ensaio foi numa garagem com goteira.`:S.fmt==='dupla'?`${M.membros[0].n} aceitou dividir o palco e a gasolina.`:'Um nome no caderno, um sonho e o vizinho batendo na parede.'}${rede?' '+rede:''}`;
   log(t,G);mostrarResultado(t,G);
 }
 
@@ -20664,7 +20679,8 @@ function muPromo(l,tipo){
 }
 function muLancar(l,tipo,pk){
   const m=P.mus,s=m.selo,S0=s&&MU_SELOS[s.k],C=s&&MU_CONTR[s.tipo];muGasta('lanc');
-  const lider=l[0],cansa=1/(1+.3*(muUso('lanc')-1)),rng=()=>(random()+random()+random())/1.5-1;let total=0,viral=null;
+  const lider=l[0];if(m.feat)lider.ft=m.feat.n;
+  const cansa=1/(1+.3*(muUso('lanc')-1)),rng=()=>(random()+random()+random())/1.5-1;let total=0,viral=null;
   const alcSelo=S0?[0,60000,320000,1300000][S0.p]*C.promo*(!S0.est||S0.est.includes(lider.est)?1:.6):0,feat=m.feat?m.feat.al:0;
   for(const o of l){
     const E=MZ_EST[o.est],q=muQ(o),onda=muOnda(o.est)*E.pop*(E.reg.includes(P.reg)?1.1:1)*(o.est===m.est?1:.85);
@@ -20673,12 +20689,12 @@ function muLancar(l,tipo,pk){
     if(chance(cl(.014+(q-55)*.0026*onda+(o.or>=60?.02:0)+(pk==='clipe'?.015:0),.006,.17))&&!viral){viral=o;o.vi=1;x*=rnd(7,30)}
     o.lanc=year();o.str=Math.round(3e8*(1-Math.exp(-x/3e8)));o.tot=0;o.roy=s?s.roy:.85;o.mestre=C?C.mestre:'eu';o.selo=s?s.k:null;o.pos=muPos(o.str);total+=o.str;
   }
-  if(tipo!=='Single'){const d={id:mzNovoId(),n:tipo==='EP'?`${lider.t} (EP)`:pick([lider.t,m.nome,MZ_TEMAS[lider.tema]?.t[0]||lider.t]),tipo,ano:year(),f:l.map(o=>o.id)};m.discos.push(d);l.forEach(o=>o.alb=d.id);muHist(tipo,d.n)}else muHist('Single',lider.t);
+  if(tipo!=='Single'){const d={id:mzNovoId(),n:tipo==='EP'?`${lider.t} (EP)`:pick([lider.t,m.nome,MZ_TEMAS[lider.tema]?.t[0]||lider.t]),tipo,ano:year(),f:l.map(o=>o.id)};m.discos.push(d);l.forEach(o=>o.alb=d.id);muHist(tipo,d.n)}else muHist('Single',muNomeObra(lider));
   if(s)s.feitas=(s.feitas||0)+l.length;
   const qm=l.reduce((a,o)=>a+muQ(o),0)/l.length;m.crit=cl(Math.round(m.crit+(qm-m.crit)*(tipo==='Single'?.12:tipo==='EP'?.2:.32)+(l.some(o=>o.or>=60)?2:0)));
-  const antes=m.ouv;m.ouv=muOuvintes();muS('fama',Math.min(16,Math.max(.5,Math.log10(Math.max(10,total))*1.5-5+(viral?5:0))));if(P.social?.ativo)ganharSeguidores(Math.round(Math.sqrt(total)*(viral?14:6)));m.feat=null;
+  const antes=m.ouv;m.ouv=muOuvintes();muS('fama',Math.min(16,Math.max(.5,Math.log10(Math.max(10,total))*1.5-5+(viral?5:0))));if(P.social?.ativo)muPostAuto(tipo==='Single'?`Saiu! ${muNomeObra(lider)} já está em todas as plataformas`:`Saiu o ${tipo==='EP'?'EP':'álbum'} "${m.discos.at(-1).n}": ouçam na ordem`,viral?'curto':'foto',ganharSeguidores(Math.round(Math.sqrt(total)*(viral?14:6))),!!viral);m.feat=null;
   const ps=lider.pos;P.s.fel=cl(P.s.fel+(ps<=50?12:5));if(ps<=50||viral){tocar('conquista');confete(28,['🎵','🎶','⭐','🎤'])}
-  const txt=`${tipo==='Single'?`"${lider.t}"`:`${tipo} "${m.discos.at(-1).n}"`} está no mundo: previsão de ${fmtNum(total)} plays no ano. ${viral?`"${viral.t}" viralizou! Tem gente dublando no elevador, no ônibus e no batizado.`:ps<=10?'Você entrou no top 10 do país!':ps<=50?`A música chegou ao ${ps}º lugar da parada nacional.`:ps<=200?`Ela apareceu em ${ps}º na parada nacional.`:m.ouv>antes?'Os primeiros ouvintes estão chegando.':'O lançamento passou quase em silêncio.'}`;
+  const txt=`${tipo==='Single'?`"${muNomeObra(lider)}"`:`${tipo} "${m.discos.at(-1).n}"`} está no mundo: previsão de ${fmtNum(total)} plays no ano. ${viral?`"${viral.t}" viralizou! Tem gente dublando no elevador, no ônibus e no batizado.`:ps<=10?'Você entrou no top 10 do país!':ps<=50?`A música chegou ao ${ps}º lugar da parada nacional.`:ps<=200?`Ela apareceu em ${ps}º na parada nacional.`:m.ouv>antes?'Os primeiros ouvintes estão chegando.':'O lançamento passou quase em silêncio.'}`;
   return [txt,ps<=200||viral?G:''];
 }
 const muPos=s=>s<=0?999:Math.max(1,Math.round(200-33*Math.log2(Math.max(1,s)/1.2e5)));
@@ -20702,7 +20718,7 @@ function muShowFim(k,r,local){
   if(liq)M_(liq,'Show: '+local);m.ganho+=liq;{const g=(nota-38)/22*s.fx*bonus;muS('fama',g>0?g*cl((muAlvo()+22-m.fama)/22,.06,1):g)} // palco sozinho não sustenta a fama: é preciso ter quem ouça
   muH('palco',nota>=50?3:2);muH('voz',1);m.garg=cl(m.garg+9+(s.fx>1.4?4:0));
   P.s.fel=cl(P.s.fel+(nota>=70?6:nota>=45?3:-5));for(const x of m.membros)x.rel=cl(x.rel+(nota>=60?2:-2));
-  m.ouv+=Math.round(s.pub*nota/100*.35);if(P.social?.ativo)ganharSeguidores(Math.round(s.pub*nota/100*.12));if(k==='festival'||k==='estadio')muHist('Show',local);
+  m.ouv+=Math.round(s.pub*nota/100*.35);if(P.social?.ativo)muPostAuto(nota>=45?pick([`${local}: que noite!`,`Vocês cantando comigo · ${local}`,`Obrigad${o_a()}, de coração · ${local}`]):`Nem todo show sai perfeito. Valeu pela força · ${local}`,pick(['foto','curto']),ganharSeguidores(Math.round(s.pub*nota/100*.12)));if(k==='festival'||k==='estadio')muHist('Show',local);
   return [`${local}: ${nota>=85?'o bis virou três, e ninguém queria ir embora':nota>=65?'a plateia cantou junto do começo ao fim':nota>=45?'o público aplaudiu, e um casal dançou no canto':nota>=25?'o som falhou, a letra também, e você riu para não chorar':'vaias, microfonia e uma saída pela porta dos fundos'}. Nota do show: ${nota}.${liq?` Você recebeu ${R$(liq)}${m.membros.length||C?.show||m.emp?', já com as partes divididas':''}.`:''}`,nota>=45?G:B];
 }
 function muTurne(){
@@ -20714,7 +20730,7 @@ function muTurne(){
 function muTurneFim(n,custo,media,f,cansa){
   const m=P.mus;if(!temSaldo(custo))return ['Faltou dinheiro para bancar a estrutura da turnê.',B];M_(-custo,'Estrutura da turnê');m.usos.turne=1;
   const q=cl(m.hab.palco*.5+muHabil('voz')*.3+rnd(8,26)-m.garg*.15),C=m.selo&&MU_CONTR[m.selo.tipo],liq=Math.round(n*media*f*(.45+q/110)*muParte()*(1-(C?.show||0))*(m.emp?.85:1));
-  M_(liq,'Bilheteria da turnê');m.ganho+=liq;m.shows+=n;muS('fama',q>=50?5:1);muH('palco',7);m.garg=cl(m.garg+cansa);P.s.sau=cl(P.s.sau-Math.round(cansa/5));P.s.fel=cl(P.s.fel+(cansa>20?2:8));for(const x of m.membros)x.rel=cl(x.rel+(cansa>20?-8:3));m.ouv=Math.round(m.ouv*1.15)+n*400;muHist('Turnê',n+' shows');
+  M_(liq,'Bilheteria da turnê');m.ganho+=liq;m.shows+=n;muS('fama',q>=50?5:1);muH('palco',7);m.garg=cl(m.garg+cansa);P.s.sau=cl(P.s.sau-Math.round(cansa/5));P.s.fel=cl(P.s.fel+(cansa>20?2:8));for(const x of m.membros)x.rel=cl(x.rel+(cansa>20?-8:3));m.ouv=Math.round(m.ouv*1.15)+n*400;muHist('Turnê',n+' shows');if(P.social?.ativo)muPostAuto(`Fim da turnê: ${n} shows e uma saudade enorme`,'longo',ganharSeguidores(Math.round(n*(60+m.fama*20))));
   return [`${n} cidades depois, você já não sabe em que hotel acordou. A turnê rendeu ${R$(liq)} para você, contra ${R$(custo)} de estrutura. ${cansa>20?'O corpo cobrou, e o clima no ônibus pesou.':'Todo mundo voltou inteiro e com história para contar.'}`,liq>=custo?G:B];
 }
 
@@ -20745,6 +20761,7 @@ function muMesa(k,t,of,rod){
 function muAssinar(k,t,of){
   const m=P.mus,s=MU_SELOS[k];m.selo={k,tipo:t,ini:year(),fim:year()+of.anos,roy:of.roy,adi:of.adi,div:of.adi,lib:of.lib,feitas:0,falta:0};
   if(of.adi){const v=Math.round(of.adi*muParte());M_(v,'Adiantamento: '+s.n);m.ganho+=v}
+  muPostAuto('Novidade: agora faço parte da '+s.n,'foto',ganharSeguidores(s.p*300));
   muHist('Contrato',`${s.n} · ${MU_CONTR[t].n}`);muS('fama',s.p*1.5);P.s.fel=cl(P.s.fel+8);tocar('conquista');
   return [`Contrato assinado com a ${s.n}. ${of.adi?`Adiantamento de ${R$(of.adi)}${m.membros.length?', dividido entre todos':''}. Lembre: ele é um empréstimo contra os seus royalties.`:'Suas músicas vão chegar a todas as plataformas.'}`,G];
 }
@@ -20761,8 +20778,9 @@ const muTx=(c)=>c?R$(c):'a família ou um projeto social ajuda';
 const ACOES_MUS=[
   {k:'nova',grp:'🎼 Criação',n:'🎛️ Criar uma nova música',d:()=>`No estúdio ou no automático · ${muUso('musica')}/${MU_MAX.musica} no ano`,dis:()=>muUso('musica')>=MU_MAX.musica?'Limite do ano':'',ab:()=>muNova()},
   {k:'lancar',grp:'🎼 Criação',n:'🚀 Lançar single, EP ou álbum',d:()=>`${muGaveta().length} na gaveta · ${muUso('lanc')}/${MU_MAX.lanc} lançamentos no ano`,dis:()=>!muGaveta().length?'Crie uma música primeiro':muUso('lanc')>=MU_MAX.lanc?'Limite do ano':'',ab:()=>muLancarMenu()},
-  {k:'feat',grp:'🎼 Criação',n:'🤝 Convidar alguém para um feat',d:'Aumenta o alcance do próximo lançamento',dis:()=>P.mus.feat?'O próximo lançamento já tem convidado':muUso('feat')?'Um por ano':P.mus.fama<6?'Exige fama 6':'',ab:()=>muFeat()},
+  {k:'feat',grp:'🎼 Criação',n:'🤝 Convidar alguém para um feat',d:()=>P.mus.feat?P.mus.feat.n+' vai estar no próximo lançamento':`Artistas reais de todos os estilos · ${muUso('feat')}/3 convites no ano`,dis:()=>P.mus.feat?'O próximo lançamento já tem convidado':muUso('feat')>=3?'Limite do ano':P.mus.fama<6?'Exige fama 6':'',ab:()=>muFeat()},
   {k:'show',grp:'🎤 Palco',n:'🎤 Fazer um show',d:()=>`Jogo de ritmo com a sua música ou automático · ${muUso('shows')}/${MU_MAX.shows} no ano`,dis:()=>muUso('shows')>=MU_MAX.shows?'Limite do ano':P.mus.garg>=90?'Sua garganta precisa de descanso':'',ab:()=>muShowMenu()},
+  {k:'redes',grp:'🎤 Palco',n:'📱 Postar nas redes',d:()=>`${muArroba()} · ${fmtNum(totalSeg())} seguidores · os posts trazem ouvintes`,dis:()=>P.age<13?'A partir dos 13 anos':'',ab:()=>{openSheet('s');return true}},
   {k:'turne',grp:'🎤 Palco',n:'🚌 Sair em turnê',d:'Muitos shows de uma vez · exige fama 20 e 4 músicas lançadas',dis:()=>muUso('turne')?'Uma por ano':P.age<16?'A partir dos 16 anos':P.mus.fama<20?'Exige fama 20':muLancadas().length<4?'Lance pelo menos 4 músicas':P.mus.garg>=70?'Sua garganta precisa de descanso':'',ab:()=>muTurne()},
   {k:'voz',grp:'🎓 Estudo',n:'🎙️ Aula de canto',d:()=>'Voz + · '+muTx(muPrecoAula()),dis:muSemTreino,fx:muTreina('voz',6,['A professora mandou cantar com uma rolha na boca. Funcionou.','Trinta minutos só respirando. Depois, uma nota que você nunca tinha alcançado.'])},
   {k:'inst',grp:'🎓 Estudo',n:'🎸 Aula de instrumento',d:()=>'Instrumento + · '+muTx(muPrecoAula()),dis:muSemTreino,fx:muTreina('inst',6,['Os dedos doeram, a pestana saiu.','A escala que travava há semanas fluiu de repente.'])},
@@ -20779,9 +20797,51 @@ const ACOES_MUS=[
   {k:'descanso',grp:'🧭 Rumo',n:'🍯 Descansar a voz',d:'Mel, silêncio e fonoaudióloga',dis:()=>P.mus.garg<15?'Sua garganta está bem':muUso('descanso')>=2?'Limite do ano':'',fx:()=>{muGasta('descanso');P.mus.garg=cl(P.mus.garg-40);P.s.fel=cl(P.s.fel+2);return ['Uma semana falando por bilhetes. A família achou ótimo.',G]}},
   {k:'parar',grp:'🧭 Rumo',n:'🌙 Encerrar a carreira musical',d:'As músicas continuam rendendo',ab:()=>{dlgMus('🌙 Último acorde?','Você deixa os palcos e os lançamentos. Os plays continuam pagando, e dá para voltar um dia.',[['Fazer o show de despedida',()=>{const m=P.mus;if(m.selo)muSairSelo('Fim da carreira');m.ativo=false;m.fim=year();m.membros=[];muHist('Despedida',m.shows+' shows na carreira');P.s.fel=cl(P.s.fel+4);return ['A última música terminou, e a luz demorou a acender.','']}],['Continuar',()=>'']]);return true}}
 ];
-function muFeat(){
-  const m=P.mus,l=[['Um nome da cena local',m.fama+4,20000,0],['Um artista em ascensão',m.fama*.7+12,150000,8000],['Uma estrela nacional',34,1200000,90000]];
-  dlgMus('🤝 Feat','Quem você chama para dividir a próxima música?',[...l.map(([n,f,al,c],i)=>[`${n}${c?' · '+R$(c):' · pela amizade'}`,()=>{const nome=pick(['Lua Bittencourt','Kaio Mansur','Dandara do Vale','Nego Tito','Bela Cordeiro','Jotapê Rios','Marina Solar','Tuca Verano','MC Lírio','Zé do Cais']);m.usos.feat=1;const pr=cl([.9,.55+m.fama/200,.12+m.fama/130+m.crit/400][i],.1,.95);if(!chance(pr))return [`${nome} agradeceu o convite e disse que a agenda está cheia até o Carnaval.`,B];if(c)M_(-c,'Cachê do feat');m.feat={n:nome,al};return [`${nome} topou e já mandou uma gravação da cozinha. O próximo lançamento vai chegar a muito mais gente.`,G]},()=>!!c&&!temSaldo(c)]),['Fazer sem ninguém',()=>'']]);return true;
+// Artistas reais para feat, por estilo: em ascensão ou de cena | conhecidos | grandes nomes. O alcance, o cachê e a resposta são ficção do jogo.
+const MU_FEATS={
+  sertanejo:'Yasmin Santos;Ícaro & Gilmar;Clayton & Romário;Fred & Fabrício;Diego & Arnaldo|Lauana Prado;Murilo Huff;Hugo & Guilherme;Matheus & Kauan;Simone Mendes;Panda;Israel & Rodolffo;Guilherme & Benuto|Henrique & Juliano;Jorge & Mateus;Ana Castela;Zé Neto & Cristiano;Luan Santana;Maiara & Maraisa;Gusttavo Lima',
+  modao:'Mayck & Lyan;Bruna Viola;Adriana Farias|Almir Sater;César Menotti & Fabiano;Edson & Hudson;Gian & Giovani;Rionegro & Solimões;Paula Fernandes|Chitãozinho & Xororó;Bruno & Marrone;Zezé Di Camargo & Luciano;Leonardo;Daniel',
+  samba:'Marina Iris;Moacyr Luz;Casuarina;Mosquito|Diogo Nogueira;Teresa Cristina;Roberta Sá;Mariene de Castro;Xande de Pilares;Fabiana Cozza|Zeca Pagodinho;Martinho da Vila;Alcione;Jorge Aragão;Maria Rita',
+  pagode:'Marvvila;Vou pro Sereno;Clareou|Dilsinho;Mumuzinho;Turma do Pagode;Pixote;Suel;Tiee|Thiaguinho;Péricles;Grupo Menos É Mais;Sorriso Maroto;Ferrugem;Belo;Ludmilla',
+  bossa:'Paula Morelenbaum;Celso Fonseca;Rosa Passos|Roberto Menescal;Joyce Moreno;Marcos Valle;Leila Pinheiro;Fernanda Takai|Toquinho;Bebel Gilberto;Caetano Veloso;Gilberto Gil',
+  mpb:'Rubel;Tim Bernardes;Josyara;Zé Ibarra;Luedji Luna|Liniker;Céu;Silva;Lenine;Zeca Baleiro;Chico César;Anavitória;Vanessa da Mata|Caetano Veloso;Gilberto Gil;Maria Bethânia;Djavan;Marisa Monte;Chico Buarque;Ney Matogrosso',
+  funk:'MC Carol;Tati Quebra Barraco;Deize Tigrona|MC Hariel;MC Livinho;MC Cabelinho;Lexa;Kevin O Chris;Dennis;MC Meno K;MC Lele JP;Valesca Popozuda|Anitta;Ludmilla;MC Ryan SP;MC IG;Pedro Sampaio;DJ Japa NK',
+  trap:'Duquesa;Ebony;Kyan;Brandão85|WIU;Teto;KayBlack;Orochi;L7NNON;Tz da Coronel;MC Cabelinho|Matuê;Veigh;Filipe Ret',
+  rap:'Drik Barbosa;Tasha & Tracie;Don L;Rincon Sapiência;Rashid|Rael;Black Alien;Negra Li;Karol Conká;FBC;Criolo|Emicida;Racionais MC\'s;Djonga;BK\';Marcelo D2;Baco Exu do Blues',
+  piseiro:'Eric Land;Biu do Piseiro;Toca do Vale;Raí Saia Rodada|Tarcísio do Acordeon;Vitor Fernandes;Os Barões da Pisadinha;Zé Vaqueiro;Japãozin;Felipe Amorim|João Gomes;Nattan;Mari Fernandez;Wesley Safadão',
+  forro:'Mestrinho;Lucy Alves;Flávio Leandro;Trio Nordestino;Os Gonzagas|Dorgival Dantas;Flávio José;Falamansa;Santanna, O Cantador;Mastruz com Leite;Calcinha Preta;Solange Almeida|Elba Ramalho;Alceu Valença;Wesley Safadão;Xand Avião;João Gomes',
+  axe:'Rachel Reis;Luedji Luna;Filhos de Jorge;Alinne Rosa|Saulo;Banda Eva;Olodum;Timbalada;Margareth Menezes;Carlinhos Brown;Durval Lelys;É o Tchan|Ivete Sangalo;Claudia Leitte;Daniela Mercury;Bell Marques;Léo Santana',
+  rock:'Supercombo;Terno Rei;Far From Alaska;Boogarins;Black Pantera|Fresno;Detonautas;CPM 22;Barão Vermelho;NX Zero;Nando Reis;Raimundos|Capital Inicial;Titãs;Os Paralamas do Sucesso;Pitty;Jota Quest',
+  metal:'Eskröta;Project46;Torture Squad;Claustrofobia|Nervosa;Crypta;Korzus;Ratos de Porão;Black Pantera|Angra;Krisiun',
+  pop:'Carol Biazin;Agnes Nunes;Urias;Zeeba;Jade Baraldo|Marina Sena;Vitor Kley;Lagum;Manu Gavassi;Duda Beat;Priscilla;OUTROEU|Anitta;IZA;Luísa Sonza;Pabllo Vittar;Jão;Gloria Groove;Sandy',
+  eletronica:'ANNA;Mochakk;Illusionize;Curol;Gabe|Cat Dealers;Dubdogz;KVSH;Bhaskar;Liu;Bruno Martini|Alok;Vintage Culture;Pedro Sampaio',
+  gospel:'Kemilly Santos;Eli Soares;Marcos Freire|Isadora Pompeo;Bruna Karla;Fernanda Brum;Morada;Casa Worship;Cassiane;Thalles Roberto;Julliany Souza|Gabriela Rocha;Aline Barros;Fernandinho;Anderson Freire',
+  reggae:'Mato Seco;Tribo de Jah;Leões de Israel;Marina Peralta|Planta & Raiz;Ponto de Equilíbrio;Onze:20;Edson Gomes;Toni Garrido|Maneva;Armandinho;Cidade Negra',
+  arrocha:'Thiago Aquino;Unha Pintada;Devinho Novaes;Silvanno Salles|Tayrone;Nadson O Ferinha;Tierry;Henry Freitas;Heitor Costa|Pablo;Natanzinho Lima;Simone Mendes',
+  bregafunk:'MC Tocha;Dadá Boladão;Shevchenko e Elloco;Thiaguinho MT|Priscila Senna;Raphaela Santos;MC Loma e as Gêmeas Lacração;JS O Mão de Ouro|Pabllo Vittar;Pedro Sampaio;João Gomes'
+};
+const MU_FT=[['em ascensão',2500,60000],['nome conhecido',25000,350000],['grande nome',150000,1400000]];
+const muFeats=est=>MU_FEATS[est].split('|').map(x=>x.split(';'));
+const muNomeObra=o=>o.ft?`${o.t} (feat. ${o.ft})`:o.t;
+function muFeatChance(nome,t,est){
+  const m=P.mus,junto=m.obras.filter(o=>o.ft===nome).length;
+  return cl(([.6,.32,.06][t]+m.fama/[150,130,125][t]+m.crit/[900,700,500][t]+(m.emp?.05:0)+junto*.2)*(est===m.est?1:(est==='gospel')!==(m.est==='gospel')?.35:.85),.03,.95);
+}
+function muFeat(est=P.mus.est,pag=0){
+  const m=P.mus,F=muFeats(est),pgs=Math.max(...F.map(l=>Math.ceil(l.length/2))),l=[];
+  for(const t of [2,1,0])for(let i=0;i<2;i++){const n=F[t][(pag*2+i)%F[t].length];if(!l.some(x=>x[0]===n))l.push([n,t])}
+  dlgMus('🤝 Feat · '+MZ_EST[est].n,`Quem você chama para a próxima música? Você ainda pode fazer ${3-muUso('feat')} convite${muUso('feat')===2?'':'s'} neste ano e só paga se a resposta for sim.`,[
+    ...l.map(([n,t])=>{const p=muFeatChance(n,t,est);return [`🎤 ${n} · ${MU_FT[t][0]} · ${R$(MU_FT[t][1])} · chance ${p>=.65?'alta':p>=.35?'média':'baixa'}${m.usos['ft:'+n]?' · já respondeu':''}`,()=>muConvidar(n,t,est),()=>!!m.usos['ft:'+n]||!temSaldo(MU_FT[t][1])]}),
+    ...(pgs>1?[[`🔄 Ver outros nomes (${pag%pgs+1} de ${pgs})`,()=>{muFeat(est,(pag+1)%pgs);return ''}]]:[]),
+    ['🎶 Procurar em outro estilo',()=>{dlgMus('🎶 De qual estilo?','Misturar estilos leva a sua música a um público novo.',Object.entries(MZ_EST).map(([k,e])=>[`${e.ico} ${e.n}`,()=>{muFeat(k);return ''}]));return ''}],
+    ['Fazer sem ninguém',()=>'']]);
+  return true;
+}
+function muConvidar(n,t,est){
+  const m=P.mus,p=muFeatChance(n,t,est);muGasta('feat');m.usos['ft:'+n]=1;
+  if(!chance(p))return [`${n}: desta vez não deu, por causa da agenda. Fica o convite para uma próxima.`,B];
+  M_(-MU_FT[t][1],'Cachê do feat');m.feat={n,al:Math.round(MU_FT[t][2]*(est===m.est?1:1.15))};muHist('Feat',n);muPostAuto('Vem aí: feat com '+n,'curto',ganharSeguidores([80,700,4000][t]));
+  return [`Feat fechado com ${n}! A participação entra no seu próximo lançamento.`,G];
 }
 function muBanda(){
   const m=P.mus,pior=[...m.membros].sort((a,b)=>a.rel-b.rel)[0];m.usos.banda=1;
@@ -20790,6 +20850,54 @@ function muBanda(){
     ['Investir em aulas para todo mundo (R$ 5.000)',()=>{M_(-5000,'Aulas para o grupo');for(const x of m.membros){x.hab=cl(x.hab+8);x.rel=cl(x.rel+4)}return ['O grupo voltou afiado e mais unido.',G]},()=>!temSaldo(5000)],
     [`Trocar ${pior.n.split(' ')[0]} por outra pessoa`,()=>{const i=m.membros.indexOf(pior);m.membros[i]=muMembro(pior.f);for(const x of m.membros)if(x!==m.membros[i])x.rel=cl(x.rel-6);muHist('Troca na formação',`${pior.n} → ${m.membros[i].n}`);return [`${pior.n} saiu e levou o cabo do amplificador. ${m.membros[i].n} assume.`,'']}],
     ['Seguir em carreira solo',()=>{const n=m.nome;m.membros=[];m.fmt='solo';m.nome=P.nome.split(' ').slice(0,2).join(' ');m.ouv=Math.round(m.ouv*.7);muS('fama',-4);muHist('Carreira solo','Saída de '+n);return [`${n} virou saudade e camiseta de brechó. Agora o nome no cartaz é ${m.nome}.`,'']}]]);return true;
+}
+
+// ----- redes sociais da carreira: os perfis nascem com o projeto, e os posts falam da música -----
+const muPosta=()=>muAtivo()&&(P.social?.nicho==='musica'||ctxCarreira()==='musico');
+const muArroba=()=>'@'+(mzNorm(P.mus.nome).toLowerCase().replace(/&/g,'e').replace(/[^a-z0-9]+/g,'').slice(0,22)||'musica');
+function muCriarRedes(){
+  const m=P.mus,s=P.social;if(!muAtivo()||!s||m.redes||P.age<13)return '';
+  m.redes=1;const antes=s.ativo?s.nicho:null;s.nicho='musica';
+  if(s.ativo)return antes==='musica'?`Os seus perfis agora assinam ${muArroba()}.`:`Os seus perfis viraram ${muArroba()} e agora falam da sua música.`;
+  s.ativo=true;const b=Math.round(rnd(150,600)+m.fama*250+Math.min(200000,m.ouv*.05));
+  s.redes.curto=Math.round(b*.45);s.redes.foto=Math.round(b*.35);s.redes.longo=Math.round(b*.2);
+  return `Os perfis ${muArroba()} já estão no Instagram, no TikTok e no YouTube, com ${fmtNum(totalSeg())} seguidores.`;
+}
+const muRecente=()=>muLancadas().sort((a,b)=>b.lanc-a.lanc||P.mus.obras.indexOf(b)-P.mus.obras.indexOf(a))[0]||null;
+function muTemasPost(fmt){
+  const m=P.mus,est=MZ_EST[m.est].n.toLowerCase(),rec=muRecente(),hit=muLancadas().sort((a,b)=>(b.tot+b.str)-(a.tot+a.str))[0],gv=muGaveta().at(-1),d=m.discos.at(-1),alta=Object.keys(MZ_EST).filter(k=>k!==m.est).sort((a,b)=>muOnda(b)-muOnda(a))[0],pr=m.premios.filter(p=>!/^Indica/.test(p.n)).at(-1),mao=m.obras.filter(o=>o.m).at(-1),mb=m.membros[0],q=o=>`"${o.t}"`,l=[],add=(ok,...x)=>{if(ok)l.push(...x)};
+  if(fmt==='foto'){
+    add(1,'O meu caderno de letras','Look do próximo show','Passagem de som','Microfone novo, voz de sempre');
+    add(rec,rec&&`A capa de ${q(rec)}`,rec&&`Bastidores da gravação de ${q(rec)}`);add(gv,'Noite de estúdio: vem música nova aí');add(mb,mb&&`${mb.n.split(' ')[0]} e eu antes do ensaio`);add(m.selo,m.selo&&`Reunião na ${MU_SELOS[m.selo.k].n}`);add(pr,pr&&`${pr.n}: este também é de vocês`);
+  }else if(fmt==='longo'){
+    add(1,`Um dia na vida de um artista de ${est}`,'Diário de estúdio: da ideia à música pronta','Reagindo às minhas primeiras gravações','Tour pelos meus instrumentos');
+    add(rec,rec&&`Clipe oficial: ${muNomeObra(rec)}`,rec&&`Como nasceu ${q(rec)}`);add(hit,hit&&`Aprenda a tocar ${q(hit)}`);add(d,d&&`${d.n}, faixa a faixa`);add(mao,mao&&`Montei ${q(mao)} do zero: beat, baixo, letra e mixagem`);add(m.shows>=10,'Bastidores da estrada: o que ninguém vê');
+  }else if(fmt==='live'){
+    add(1,'Live acústica com os pedidos do chat','Compondo uma música ao vivo com vocês','Aquecimento vocal e conversa');add(rec,rec&&`Ouvindo ${q(rec)} junto com vocês`);add(m.membros.length,'Ensaio aberto com o grupo todo');
+  }else{
+    add(1,`Cover de um clássico do ${est}`,'Cantando no corredor por causa do eco','Aquecimento vocal que assusta o vizinho','Criando um beat com panela e colher');
+    add(rec,rec&&`Um trecho de ${q(rec)}`,rec&&`A história por trás de ${q(rec)} em 30 segundos`);add(hit,hit&&`Desafio de dança: ${q(hit)}`,hit&&`${q(hit)} em versão ${MZ_EST[alta].n.toLowerCase()}`);add(gv,gv&&'O refrão que ainda não lancei: aprovam?');add(mao,mao&&`Como montei o beat de ${q(mao)}`);
+  }
+  return l;
+}
+function muTituloPost(fmt){
+  const m=P.mus,rec=muRecente();
+  if(fmt==='treta')return 'Opinião polêmica sobre '+pick(['playback em show','afinação automática','quem compra plays','o cachê dos grandes festivais','quem diz que o estilo morreu']);
+  if(fmt==='colab'){if(rec?.ft&&chance(.6))return `Dueto com ${rec.ft}: "${rec.t}"`;return 'Dueto com '+pick(muFeats(m.est)[m.fama<35?0:m.fama<65?1:2])}
+  return pick(muTemasPost(fmt));
+}
+// quem gostou do post vai atrás da música
+function muEfeitoPost(views,viral){
+  const m=P.mus,rec=muRecente();if(!rec)return '';
+  m.ouv+=Math.round(Math.min(views*.012,1500+m.ouv*.06));rec.str=Math.round(Math.min(3e8,rec.str*(viral?1.2:1.02)+views*.04));if(viral)muS('fama',1.5);
+  return ` "${rec.t}" ganhou ouvintes novos.`;
+}
+// lançamentos, shows, contratos e prêmios viram post sozinhos e não gastam o limite do ano
+function muPostAuto(titulo,fmt='foto',novos=0,viral=false){
+  const s=P.social;if(!s?.ativo||P.age<13||!P.mus.redes)return;
+  const f=FORMATOS[fmt],views=Math.round((rnd(60,400)+totalSeg()*rnd(45,90)/100+P.mus.fama*P.mus.fama*15)*(viral?rnd(4,9):1));
+  s.posts.push({ano:year(),dia:P.tempo?.dia||1,fmt,rede:f.rede,titulo,views,likes:Math.round(views*rnd(5,13)/100),novos:Math.round(novos||0),viral:!!viral,q:60,auto:1});if(s.posts.length>40)s.posts.shift();
+  s.viewsAno[f.rede]=(s.viewsAno[f.rede]||0)+views;
 }
 
 // ----- eventos -----
@@ -20832,6 +20940,7 @@ function anoMusica(){
   m.ouv=Math.round(muOuvintes()*.8+m.ouv*(at?.2:.08));
   if(!m.ativo){m.fama=cl(m.fama-(m.fama>50?1.5:2.5));m.usos={};return}
   m.anos++;
+  {const x=muCriarRedes();if(x)log(x,G)}
   const alvo=muAlvo();m.fama=cl(Math.round((m.fama+(alvo-m.fama)*(alvo>m.fama?.35:.3)-(at||m.usos.shows?0:3))*10)/10);
   m.garg=cl(m.garg-22);for(const x of m.membros)x.rel=cl(x.rel+rnd(-6,3));
   if(estaPreso()||emGuerra()||invFront()){m.usos={};return}
@@ -20844,7 +20953,7 @@ function anoMusica(){
   }
   // prêmios
   const cand=muLancadas().filter(o=>o.lanc===ant).sort((a,b)=>muQ(b)-muQ(a))[0];
-  if(cand)for(const [n,f,q] of MU_PREMIOS){if(m.fama<f||muQ(cand)<q)continue;if(!chance(.55))continue;const v=chance(cl((muQ(cand)-q)/45+m.fama/320+m.crit/500,.08,.7));m.premios.push({ano:ant,n:(v?'':'Indicação: ')+n,o:cand.t});if(v){muS('fama',5);m.crit=cl(m.crit+6);S('fel',10);tocar('conquista');log(`"${cand.t}" venceu o ${n}! O discurso foi curto, porque a voz embargou.`,G)}else log(`"${cand.t}" foi indicada ao ${n}.`,'');break}
+  if(cand)for(const [n,f,q] of MU_PREMIOS){if(m.fama<f||muQ(cand)<q)continue;if(!chance(.55))continue;const v=chance(cl((muQ(cand)-q)/45+m.fama/320+m.crit/500,.08,.7));m.premios.push({ano:ant,n:(v?'':'Indicação: ')+n,o:cand.t});if(v){muS('fama',5);m.crit=cl(m.crit+6);S('fel',10);tocar('conquista');muPostAuto(`${n}! Este prêmio também é de vocês`,'foto',ganharSeguidores(Math.round(2000+totalSeg()*.03)));log(`"${cand.t}" venceu o ${n}! O discurso foi curto, porque a voz embargou.`,G)}else log(`"${cand.t}" foi indicada ao ${n}.`,'');break}
   // alguém deixa o grupo
   const sai=m.membros.find(x=>x.rel<=14);if(sai){m.membros=m.membros.filter(x=>x!==sai);if(!m.membros.length)m.fmt='solo';else m.membros.push(muMembro(sai.f));muHist('Saída',sai.n);log(`${sai.n} saiu ${m.fmt==='solo'?'da dupla, e você ficou sozinh'+o_a()+' no palco':'do grupo por causa do clima ruim. Outra pessoa entrou no lugar'}.`,B)}
   m.usos={};
@@ -20866,7 +20975,7 @@ function renderMusica(){
     h+=uiFatos([['Ouvintes por mês',fmtNum(m.ouv)],['Em alta agora',Object.keys(MZ_EST).sort((a,b)=>muOnda(b)-muOnda(a)).slice(0,3).map(k=>MZ_EST[k].n).join(', ')],...(s?[['Contrato',`${MU_CONTR[s.tipo].n} até ${s.fim} · sua parte ${Math.round(s.roy*100)}%`],['Adiantamento a recuperar',R$(s.div)],...(MU_CONTR[s.tipo].meta?[['Meta do ano',`${s.feitas||0} de ${MU_CONTR[s.tipo].meta} músicas`]]:[])]:[]),...(m.feat?[['Convidado do próximo lançamento',m.feat.n]]:[]),['Ganhos com a música',R$(m.ganho)],['Shows na carreira',String(m.shows)]]);
     const L=ACOES_MUS.filter(a=>!a.ok||a.ok());for(const g of [...new Set(L.map(a=>a.grp))]){h+=`<h5>${g}</h5>`;for(const a of L.filter(a=>a.grp===g))h+=uiBtn('mus:'+a.k,a.n,typeof a.d==='function'?a.d():a.d,mot||a.dis?.()||'')}
   }
-  const card=o=>`<div class="mus-obra">${mzCapa({sd:o.sd},54)}<div><b>${esc(o.t)}</b><small>${MZ_EST[o.est].n} · qualidade ${muQ(o)}${o.au?'':' · feita no estúdio'}${o.lanc?` · ${o.lanc} · ${fmtNum(o.tot+o.str)} plays${o.pos<=200?` · ${o.pos}º na parada`:''}`:' · na gaveta'}</small></div><button data-k="mus:ouvir:${o.id}" aria-label="Ouvir ${esc(o.t)}">▶</button>${!o.lanc&&m.ativo?`<button data-k="mus:editar:${o.id}" aria-label="Abrir ${esc(o.t)} no estúdio">🎛️</button>`:''}</div>`;
+  const card=o=>`<div class="mus-obra">${mzCapa({sd:o.sd},54)}<div><b>${esc(muNomeObra(o))}</b><small>${MZ_EST[o.est].n} · qualidade ${muQ(o)}${o.au?'':' · feita no estúdio'}${o.lanc?` · ${o.lanc} · ${fmtNum(o.tot+o.str)} plays${o.pos<=200?` · ${o.pos}º na parada`:''}`:' · na gaveta'}</small></div><button data-k="mus:ouvir:${o.id}" aria-label="Ouvir ${esc(o.t)}">▶</button>${!o.lanc&&m.ativo?`<button data-k="mus:editar:${o.id}" aria-label="Abrir ${esc(o.t)} no estúdio">🎛️</button>`:''}</div>`;
   const gv=muGaveta(),la=muLancadas().sort((a,b)=>(b.tot+b.str)-(a.tot+a.str));
   if(gv.length)h+='<h5>🗄️ Na gaveta</h5><div class="mus-lista">'+gv.slice(-12).reverse().map(card).join('')+'</div>';
   if(la.length)h+='<h5>💿 Discografia</h5><div class="mus-lista">'+la.slice(0,20).map(card).join('')+'</div>'+(m.discos.length?uiFatos(m.discos.slice(-6).reverse().map(d=>[`${d.ano} · ${d.tipo}`,`${d.n} · ${d.f.length} faixas`])):'');
@@ -20878,8 +20987,9 @@ function executarMusica(k){
   const [,a,id]=k.split(':');if(!P.vivo||open||P.episodio||estaPreso()||emCativeiro())return false;
   if(a==='comecar')return abrirProjeto();
   if(!P.mus)return false;
-  if(a==='ouvir'){const o=muObra(id);if(!o)return false;mzOuvir(muMusica(o),{sd:o.sd,artista:P.mus.nome});return true}
+  if(a==='ouvir'){const o=muObra(id);if(!o)return false;mzOuvir(muMusica(o),{sd:o.sd,artista:P.mus.nome+(o.ft?' e '+o.ft:'')});return true}
   if(muPode()||!P.mus.ativo)return false;
+  {const x=muCriarRedes();if(x)log(x,G)} // carreiras começadas antes desta versão
   if(a==='editar'){const o=muObra(id);if(!o||o.lanc)return false;if(!o.m){const g=muMusica(o);g.mao={};g.id=o.id;g.t=o.t;o.m=g;delete o.au}muEstudio(o.m,o);return true}
   const x=ACOES_MUS.find(y=>y.k===a);if(!x||x.ok&&!x.ok()||x.dis?.())return false;
   if(x.ab){const r=x.ab();render();save();return r}
