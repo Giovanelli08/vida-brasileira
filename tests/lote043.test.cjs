@@ -126,7 +126,7 @@ test('0.43 herança: o ano do calendário depende do nascimento do novo personag
 test('0.43 redes: no máximo 3 posts por ano em cada formato', () => {
   const j = jogo({ age: 25, m: 1000 });
   const p = j.personagem();
-  j.criarContas(); j.clicar(/Fotogram|Vibe|Tela/); j.Q.length = 0;
+  j.criarContas(); j.clicar(/Instagram|TikTok|YouTube/); j.Q.length = 0;
   assert.ok(p.social.ativo);
   p.social.redes = { foto: 5000, curto: 5000, longo: 5000 };
   for (const fmt of ['foto', 'curto', 'longo']) {

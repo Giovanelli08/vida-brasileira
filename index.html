@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.46</title>
+<title>Vida Brasileira — 0.46.1</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -672,7 +672,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.46</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.46.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -700,7 +700,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.46</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.46.1</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -3108,12 +3108,12 @@ function enfileirarSudeste(e){
   return true;
 }
 
-/* 0.6 — Fama e redes sociais. As plataformas e os programas de TV são fictícios ou usam o nome real; os patrocinadores são marcas reais (0.39). */
+/* 0.6 — Fama e redes sociais. As plataformas, os programas de TV e os patrocinadores usam o nome real; os patrocinadores são marcas reais (0.39). */
 const REDES={
-  foto:{n:'Fotogram',d:'Fotos e stories',cor:'#e8467c'},
-  curto:{n:'Vibe',d:'Vídeos curtos',cor:'#17a3a3'},
-  longo:{n:'Tela',d:'Vídeos longos e lives',cor:'#e04848'},
-  ringue:{n:'Ringue',d:'Clipes de luta, bastidores e resenha',cor:'#c4221c'} // só existe para quem tem fama nas lutas (0.46)
+  foto:{n:'Instagram',d:'Fotos e stories',cor:'#e8467c'},
+  curto:{n:'TikTok',d:'Vídeos curtos',cor:'#17a3a3'},
+  longo:{n:'YouTube',d:'Vídeos longos e lives',cor:'#e04848'},
+  ringue:{n:'X',d:'Clipes de luta, bastidores e resenha',cor:'#c4221c'} // só existe para quem tem fama nas lutas (0.46)
 };
 const NICHOS={
   humor:{n:'Humor',stat:'fel',rede:'curto',temas:['POV: segunda-feira no ônibus lotado','Imitando a família no almoço de domingo','Tipos de pessoa na fila do banco','Meu tio explicando tudo no churrasco']},
@@ -3130,15 +3130,15 @@ const NICHOS={
   regional:{n:'Cultura da minha terra',stat:'fel',rede:'curto',temas:['Gírias da minha cidade','Provando {comida}','Um dia em {festa}','Respondendo quem zoa meu sotaque']}
 };
 const FORMATOS={
-  foto:{n:'Foto no Fotogram',rede:'foto',alcance:1,viral:.03},
-  curto:{n:'Vídeo curto no Vibe',rede:'curto',alcance:1.4,viral:.07},
-  longo:{n:'Vídeo longo no Tela',rede:'longo',alcance:.8,viral:.03},
-  live:{n:'Live no Tela',rede:'longo',alcance:.5,viral:.01,minimo:1000},
+  foto:{n:'Foto no Instagram',rede:'foto',alcance:1,viral:.03},
+  curto:{n:'Vídeo curto no TikTok',rede:'curto',alcance:1.4,viral:.07},
+  longo:{n:'Vídeo longo no YouTube',rede:'longo',alcance:.8,viral:.03},
+  live:{n:'Live no YouTube',rede:'longo',alcance:.5,viral:.01,minimo:1000},
   treta:{n:'Polêmica para engajar',rede:'curto',alcance:2.2,viral:.15},
   colab:{n:'Collab com outro criador',rede:'curto',alcance:1.8,viral:.1,minimo:1000},
-  clipe:{n:'Clipe de luta no Ringue',rede:'ringue',alcance:1.3,viral:.07},
-  vestiario:{n:'Bastidores e pesagem no Ringue',rede:'ringue',alcance:1,viral:.04},
-  desafio:{n:'Desafiar um rival no Ringue',rede:'ringue',alcance:2,viral:.13,polemica:true}
+  clipe:{n:'Clipe de luta no X',rede:'ringue',alcance:1.3,viral:.07},
+  vestiario:{n:'Bastidores e pesagem no X',rede:'ringue',alcance:1,viral:.04},
+  desafio:{n:'Desafiar um rival no X',rede:'ringue',alcance:2,viral:.13,polemica:true}
 };
 // 0.43: no máximo 3 posts por ano em cada categoria (foto, vídeo curto, vídeo longo, live, polêmica e collab), para as redes não virarem farm infinito de seguidores e dinheiro
 const MAX_POSTS_FORMATO=3;
@@ -3303,7 +3303,7 @@ function criarContas(){
     ...Object.entries(NICHOS).filter(([k,n])=>!n.oculto).map(([k,n])=>[`${n.n} · combina com ${REDES[n.rede].n}`,()=>{
       const s=P.social;if(s.ativo)return '';
       s.ativo=true;s.nicho=k;for(const r of Object.keys(s.redes))s.redes[r]=rnd(15,80);
-      S('fel',3);return [`Você criou perfis no Fotogram, no Vibe e no Tela. Família e amigos já seguem: ${fmtNum(totalSeg())} seguidores.`,G];
+      S('fel',3);return [`Você criou perfis no Instagram, no TikTok e no YouTube. Família e amigos já seguem: ${fmtNum(totalSeg())} seguidores.`,G];
     }]),['Agora não',()=>'']
   ]);
 }
@@ -3434,7 +3434,7 @@ function anoRedes(){
   const antes=totalSeg(),fator=postsAno===0?.85:postsAno<3?.95:.99;
   for(const k of Object.keys(s.redes))s.redes[k]=Math.round(s.redes[k]*fator);
   if(postsAno===0&&antes>=1000)log(`Sem postar no ano, seus perfis perderam ${fmtNum(antes-totalSeg())} seguidores.`,B);
-  if(s.falsos>0&&chance(.35)){const f=Math.min(s.falsos,s.redes.foto);s.redes.foto-=f;s.falsos=0;s.reputacao=cl(s.reputacao-8);log(`O Fotogram removeu contas falsas: ${fmtNum(f)} seguidores comprados sumiram e a história vazou.`,B)}
+  if(s.falsos>0&&chance(.35)){const f=Math.min(s.falsos,s.redes.foto);s.redes.foto-=f;s.falsos=0;s.reputacao=cl(s.reputacao-8);log(`O Instagram removeu contas falsas: ${fmtNum(f)} seguidores comprados sumiram e a história vazou.`,B)}
   s.reputacao=cl(s.reputacao+(s.reputacao<60?2:s.reputacao>85?-1:0));
   s.viewsAno={foto:0,curto:0,longo:0,...(s.redes.ringue!=null?{ringue:0}:{})};s.propostas=[];
   s.hist.push({ano:year()-1,seg:totalSeg(),ganho:ganhoAno+rendaProdutos(),posts:postsAno});if(s.hist.length>12)s.hist.shift();
@@ -3451,18 +3451,18 @@ function lancarProduto(k,gratis){
   S('fel',6);tocar('conquista');confete(18);verificarMetas();return true;
 }
 const EVENTOS_FAMA=[
-  {id:'ringue-clipe',min:2000,ok:()=>P.social.redes.ringue!=null,t:()=>'Um clipe seu, de uma luta ou de um treino, está rodando no Ringue e já passou de cem mil visualizações. Os comentários pedem a sequência.',c:[
-    ['Postar a sequência com os bastidores',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.04),'ringue');S('fel',5);return ['O público do Ringue adorou: +'+fmtNum(g)+' seguidores.',G]}],
+  {id:'ringue-clipe',min:2000,ok:()=>P.social.redes.ringue!=null,t:()=>'Um clipe seu, de uma luta ou de um treino, está rodando no X e já passou de cem mil visualizações. Os comentários pedem a sequência.',c:[
+    ['Postar a sequência com os bastidores',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.04),'ringue');S('fel',5);return ['O público do X adorou: +'+fmtNum(g)+' seguidores.',G]}],
     ['Vender camisetas do clipe (R$ 800 de produção)',()=>{if(!temSaldo(800))return 'Sem saldo para a produção.';M(-800,'Camisetas do clipe');const v=rnd(1500,5000);M(v,'Venda de camisetas');return ['As camisetas esgotaram: R$ '+fmtNum(v)+' de venda.',G]}],
     ['Deixar rodar sem mexer',()=>'O clipe seguiu rendendo sozinho.']]},
-  {id:'ringue-rival',min:2000,ok:()=>P.social.redes.ringue!=null,t:()=>'Um lutador rival provocou você no Ringue: "Muito clipe e pouca luta de verdade". Os fãs dos dois lados estão em guerra nos comentários.',c:[
+  {id:'ringue-rival',min:2000,ok:()=>P.social.redes.ringue!=null,t:()=>'Um lutador rival provocou você no X: "Muito clipe e pouca luta de verdade". Os fãs dos dois lados estão em guerra nos comentários.',c:[
     ['Aceitar o desafio publicamente',()=>{const g=ganharSeguidores(Math.round(totalSeg()*.05),'ringue');P.social.reputacao=cl(P.social.reputacao-4);if(P.mma)P.mma.fama=cl(P.mma.fama+1);return ['O desafio bombou: +'+fmtNum(g)+' seguidores, e a luta virou assunto.',G]}],
     ['Responder com classe e elogiar o rival',()=>{P.social.reputacao=cl(P.social.reputacao+5);S('fel',2);return ['A resposta educada ganhou respeito da comunidade.',G]}],
     ['Ignorar a provocação',()=>{S('fel',1);return 'Você deixou o recado no vácuo e voltou a treinar.'}]]},
-  {id:'ringue-academia',min:3000,ok:()=>P.social.redes.ringue!=null,t:()=>'Uma academia de lutas da sua cidade quer que você divulgue as aulas experimentais no Ringue, em troca de um cachê.',c:[
+  {id:'ringue-academia',min:3000,ok:()=>P.social.redes.ringue!=null,t:()=>'Uma academia de lutas da sua cidade quer que você divulgue as aulas experimentais no X, em troca de um cachê.',c:[
     ['Fechar a divulgação (R$ 2.000)',()=>{M(2000,'Divulgação de academia');P.social.reputacao=cl(P.social.reputacao+1);return ['Você divulgou a academia e recebeu o cachê. A turma lotou.',G]}],
     ['Recusar para manter o foco no treino',()=>{S('sau',1);return 'Você preferiu poupar tempo para treinar.'}]]},
-  {id:'ringue-corte',min:5000,ok:()=>P.social.redes.ringue!=null&&!!(P.mma&&P.mma.pro),t:()=>'Um fã perguntou no Ringue como você faz o corte de peso, e a pergunta virou polêmica: alguns dizem que o seu método é perigoso.',c:[
+  {id:'ringue-corte',min:5000,ok:()=>P.social.redes.ringue!=null&&!!(P.mma&&P.mma.pro),t:()=>'Um fã perguntou no X como você faz o corte de peso, e a pergunta virou polêmica: alguns dizem que o seu método é perigoso.',c:[
     ['Explicar o método com um nutricionista',()=>{P.social.reputacao=cl(P.social.reputacao+4);ganharSeguidores(Math.round(totalSeg()*.01),'ringue');return ['O vídeo educativo foi elogiado pela comunidade.',G]}],
     ['Apagar o post',()=>{P.social.reputacao=cl(P.social.reputacao-1);return 'A polêmica esfriou.'}]]},
   {id:'agencia',min:25000,ok:()=>!P.social.equipe.empresario,t:()=>'Uma agência de talentos procurou você: querem cuidar da sua carreira e negociar com as marcas.',c:[
@@ -3496,7 +3496,7 @@ const EVENTOS_FAMA=[
     ['Recusar com educação',()=>'Fica para uma próxima.']]},
   {id:'hacker',min:5000,t:()=>'Chegou um e-mail: "Sua conta será desativada em 24 horas. Clique aqui para confirmar seus dados."',c:[
     ['Ignorar e ativar a verificação em duas etapas',()=>{S('fel',1);return ['Era golpe. Sua conta ficou mais segura.',G]}],
-    ['Clicar no link para resolver logo',()=>{const g=ganharSeguidores(-Math.round(P.social.redes.foto*.4),'foto');M(-500,'Golpe da conta hackeada');S('fel',-8);return [`Hackearam seu Fotogram. Até recuperar, perdeu ${fmtNum(-g)} seguidores e R$ 500.`,B]}]]},
+    ['Clicar no link para resolver logo',()=>{const g=ganharSeguidores(-Math.round(P.social.redes.foto*.4),'foto');M(-500,'Golpe da conta hackeada');S('fel',-8);return [`Hackearam seu Instagram. Até recuperar, perdeu ${fmtNum(-g)} seguidores e R$ 500.`,B]}]]},
   {id:'fake',min:50000,t:()=>'Um perfil de fofoca inventou que você brigou feio com a própria família.',c:[
     ['Desmentir com provas e bom humor',()=>{P.social.reputacao=cl(P.social.reputacao+4);return ['O público acreditou em você.',G]}],
     ['Processar o perfil (R$ 3.000 de advogado)',()=>{M(-3000,'Advogado');if(chance(.6)){M(10000,'Indenização');P.social.reputacao=cl(P.social.reputacao+6);return ['Você ganhou o processo e recebeu R$ 10.000 de indenização.',G]}return ['O processo não deu em nada.',B]},()=>!temSaldo(3000)],
@@ -3756,7 +3756,7 @@ function renderRedes(){
   const s=P.social,t=totalSeg(),btn=(k,tit,sub,motivo)=>`<button class="act" data-k="${esc(k)}" ${motivo||!P.vivo?'disabled':''}>${esc(tit)}<small>${esc(motivo||sub)}</small></button>`;
   let h='';
   if(!s.ativo){
-    h+=`<div class="fame-hero"><b>Você ainda não tem perfis nas redes</b><p>Crie contas no Fotogram, no Vibe e no Tela, escolha um nicho, poste, cresça, feche patrocínios e tente a sorte em realities.</p></div>`;
+    h+=`<div class="fame-hero"><b>Você ainda não tem perfis nas redes</b><p>Crie contas no Instagram, no TikTok e no YouTube, escolha um nicho, poste, cresça, feche patrocínios e tente a sorte em realities.</p></div>`;
     h+=btn('soc:criar','Criar perfis nas redes','Escolher um nicho de conteúdo',P.age<13?'A partir dos 13 anos':'');
   }else{
     const ni=nichoAtual();
@@ -6413,8 +6413,8 @@ function lutaCriarRede(){
     for(const k of ['foto','curto','longo'])s.redes[k]=rnd(30,160);
   }
   s.redes.ringue=base;s.viewsAno.ringue=0;
-  log('O mundo da luta notou o seu nome: você ganhou um perfil no Ringue, a rede social dos lutadores e dos fãs de luta. Já são '+fmtNum(base)+' seguidores.',G);
-  dlg('Você entrou no Ringue','Com a sua fama nas lutas, fãs e outros lutadores criaram o seu perfil no Ringue, a rede social do mundo da luta. Poste clipes dos treinos, bastidores de pesagem e até desafios para os rivais. Os cliques viram seguidores, e os seguidores viram patrocínio. Veja em Fama e redes sociais.',[['Entrar no Ringue',()=>{S('fel',4);tocar('pip');return''}]]);
+  log('O mundo da luta notou o seu nome: você ganhou um perfil no X, onde lutadores e fãs de luta se encontram. Já são '+fmtNum(base)+' seguidores.',G);
+  dlg('Você entrou no X','Com a sua fama nas lutas, fãs e outros lutadores criaram o seu perfil no X, onde o mundo da luta se encontra. Poste clipes dos treinos, bastidores de pesagem e até desafios para os rivais. Os cliques viram seguidores, e os seguidores viram patrocínio. Veja em Fama e redes sociais.',[['Entrar no X',()=>{S('fel',4);tocar('pip');return''}]]);
   return true;
 }
 function lutaPosResultado(peso,v){

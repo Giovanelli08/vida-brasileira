@@ -107,7 +107,7 @@ test('criar perfis e postar', () => {
   j.responderTudo();
   assert.equal(p.social.posts.length, 1);
   assert.equal(j.executarAcao('soc:post:foto'), true);
-  assert.equal(j.executarAcao('soc:post:live'), false, 'live exige 1 mil seguidores no Tela');
+  assert.equal(j.executarAcao('soc:post:live'), false, 'live exige 1 mil seguidores no YouTube');
 });
 
 test('patrocínio: contrato paga na virada com 3 posts e é rescindido sem eles', () => {

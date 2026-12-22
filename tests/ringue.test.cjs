@@ -34,13 +34,13 @@ function jogo({ age = 24, seed = 777 } = {}) {
 }
 const comFamaNoMMA = (j, fama) => { const p = j.personagem(); p.mma = { fama, pro: true }; return p; };
 
-test('0.46 sem fama nas lutas, não existe a rede Ringue', () => {
+test('0.46 sem fama nas lutas, não existe a rede X', () => {
   const j = jogo();
   const p = comFamaNoMMA(j, 3);
   assert.equal(j.lutaFama(), 3);
   assert.equal(j.lutaCriarRede(), false);
   assert.equal(p.social.redes.ringue, undefined);
-  assert.ok(!/Ringue/.test(j.renderRedes()));
+  assert.ok(!j.renderRedes().includes('<span>X</span>'));
 });
 
 test('0.46 com fama, a rede nasce sozinha, com seguidores, perfil ativo e aviso', () => {
@@ -53,11 +53,11 @@ test('0.46 com fama, a rede nasce sozinha, com seguidores, perfil ativo e aviso'
   assert.ok(p.social.redes.ringue >= 400, 'seguidores iniciais');
   assert.ok(j.totalSeg() > p.social.redes.ringue - 1);
   assert.ok(j.Q.length > 0 || j.el('modal'), 'aviso na fila');
-  assert.ok(p.log.at(-1).l.some(x => /Ringue/.test(x[0])));
+  assert.ok(p.log.at(-1).l.some(x => /no X,/.test(x[0])));
   assert.equal(j.lutaCriarRede(), false, 'só nasce uma vez');
 });
 
-test('0.46 quem já tinha redes mantém o nicho e ganha o Ringue', () => {
+test('0.46 quem já tinha redes mantém o nicho e ganha o X', () => {
   const j = jogo();
   const p = j.personagem();
   p.social.ativo = true; p.social.nicho = 'humor'; p.social.redes = { foto: 500, curto: 800, longo: 100 };
@@ -82,17 +82,17 @@ test('0.46 vale para qualquer arte, e o nicho de luta não aparece na criação 
   assert.ok(!/Lutas e artes marciais/.test(botoes), 'nicho escondido');
 });
 
-test('0.46 a tela mostra o Ringue e os formatos de post da rede', () => {
+test('0.46 a tela mostra o X e os formatos de post da rede', () => {
   const j = jogo();
   comFamaNoMMA(j, 10); j.lutaCriarRede();
   const h = j.renderRedes();
-  assert.match(h, /Ringue/);
-  assert.match(h, /Clipe de luta no Ringue/);
-  assert.match(h, /Desafiar um rival no Ringue/);
+  assert.ok(h.includes('<span>X</span>'));
+  assert.match(h, /Clipe de luta no X/);
+  assert.match(h, /Desafiar um rival no X/);
   assert.ok(!/NaN|undefined/.test(h), 'sem NaN ou undefined na tela');
 });
 
-test('0.46 postar no Ringue rende seguidores, tem limite anual e usa golpes que você conhece', () => {
+test('0.46 postar no X rende seguidores, tem limite anual e usa golpes que você conhece', () => {
   const j = jogo();
   const p = comFamaNoMMA(j, 10);
   const a = j.ARTE_ID.muaythai;
@@ -103,7 +103,7 @@ test('0.46 postar no Ringue rende seguidores, tem limite anual e usa golpes que 
   assert.ok(j.lutaGolpesConhecidos().includes(nome));
   const antes = p.social.redes.ringue;
   const r = j.postar('clipe');
-  assert.ok(Array.isArray(r) && /Clipe de luta no Ringue/.test(r[0]), r[0]);
+  assert.ok(Array.isArray(r) && /Clipe de luta no X/.test(r[0]), r[0]);
   assert.ok(Number.isFinite(p.social.redes.ringue) && Number.isFinite(p.social.viewsAno.ringue));
   assert.ok(p.social.redes.ringue >= antes - 5);
   j.postar('clipe'); j.postar('clipe');
@@ -113,7 +113,7 @@ test('0.46 postar no Ringue rende seguidores, tem limite anual e usa golpes que 
   assert.ok(p.social.reputacao <= rep, 'desafio custa um pouco de reputação');
 });
 
-test('0.46 na virada do ano o Ringue paga monetização e mantém as visualizações', () => {
+test('0.46 na virada do ano o X paga monetização e mantém as visualizações', () => {
   const j = jogo();
   const p = comFamaNoMMA(j, 10);
   j.lutaCriarRede(); j.fechar();
@@ -135,7 +135,7 @@ test('0.46 resultado de luta e de campeonato cria a rede e dá seguidores', () =
   assert.ok(p.social.redes.ringue > base);
 });
 
-test('0.46 eventos próprios do Ringue só aparecem para quem tem a rede', () => {
+test('0.46 eventos próprios do X só aparecem para quem tem a rede', () => {
   const j = jogo();
   comFamaNoMMA(j, 10);
   const ids = j.EVENTOS_FAMA.filter(e => /^ringue-/.test(e.id));
