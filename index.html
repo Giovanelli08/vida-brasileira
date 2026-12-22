@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.46.1</title>
+<title>Vida Brasileira — 0.47</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -672,7 +672,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.46.1</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.47</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -700,7 +700,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.46.1</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.47</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -1554,178 +1554,228 @@ function mixCor(a,t,b='#ffffff'){
   if(!x||!y)return a;
   return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');
 }
+// 0.47: retratos em estilo de xilogravura de cordel: rosto em três quartos, contorno de tinta grosso, cores chapadas e luz "talhada" na madeira.
+// Tudo é desenhado nas mesmas coordenadas (crânio de 33 a 83 em x, topo em 12, queixo perto de 79). O personagem olha para a direita.
+const TINTA='#21150f';
+const FUNDOS_AV=['#f2b134','#e8694a','#3fa796','#5b9bd5','#e58aa8','#8fb84e','#d98a3d','#7f7fd0'];
+const nAv=v=>Math.round(v*10)/10;
+// talho de goiva: um risco que começa e termina em ponta
+const talho=(x1,y1,cx,cy,x2,y2,w,cor,o=1)=>`<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}Q${nAv(cx+w)} ${nAv(cy+w)} ${x1} ${y1}Z" fill="${cor}"${o<1?` opacity="${o}"`:''}/>`;
 function cabelo(h,hc){
-  const d=mixCor(hc,.4,'#000000'),l=mixCor(hc,.3);
-  const F=p=>`<path d="${p}" fill="${hc}"/>`;
-  const st=(p,w=1.2,o=.35)=>`<path d="${p}" stroke="${d}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${o}"/>`;
-  const hi=p=>`<path d="${p}" stroke="${l}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".5"/>`;
-  const C=(pts,r)=>`<g fill="${hc}">${pts.map(([x,y,rr])=>`<circle cx="${x}" cy="${y}" r="${rr||r}"/>`).join('')}</g>`;
-  const cap='M38 53Q36 28 60 27Q84 28 82 53Q78 42 70 39Q60 36 50 39Q42 42 38 53Z';
-  const lados=`<path d="M38 56Q36 44 43 39L45 47Q42 50 42 58Z" fill="${hc}" opacity=".4"/><path d="M82 56Q84 44 77 39L75 47Q78 50 78 58Z" fill="${hc}" opacity=".4"/>`;
-  const pta=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${hc}" stroke-width="5" stroke-linecap="round"/>`;
+  const esc_=mixCor(hc,.45,'#120a08'),luz=mixCor(hc,.42,'#ffd9a0');
+  const F=p=>`<path d="${p}" fill="${hc}" stroke="${TINTA}" stroke-width="2" stroke-linejoin="round"/>`;
+  const S=(p,w=1.3)=>`<path d="${p}" stroke="${esc_}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  const T=l=>l.map(a=>talho(...a.slice(0,6),a[6]||2,luz,.85)).join('');
+  // nuvem de cachos: o contorno sai por baixo e as bolas se juntam por cima
+  const C=(pts,r)=>`<g fill="${TINTA}">${pts.map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${nAv((q||r)+1.6)}"/>`).join('')}</g><g fill="${hc}">${pts.map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q||r}"/>`).join('')}</g>`;
+  const mola=pts=>`<path d="${pts.map(([x,y])=>`M${x-2.4} ${y+.8}q.6-3.6 3.2-2.8q2.2 1.2.2 3`).join('')}" stroke="${luz}" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  const corda=(p,w)=>`<path d="${p}" stroke="${TINTA}" stroke-width="${w+3}" fill="none" stroke-linecap="round"/><path d="${p}" stroke="${hc}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  const anel=(p,w)=>`<path d="${p}" stroke="${luz}" stroke-width="${w}" fill="none" stroke-dasharray="1.6 4.4" opacity=".75"/>`;
+  const lado=`<path d="M47.5 53L42 46Q37 46 36 55Q30 46 32 33Q34 24 40 19L50 30Q50 44 47.5 53Z" fill="${hc}" opacity=".5"/><path d="M34 37l5-2M34.4 42l4.6-2M37 31l6-3M44 40l4-1M45 45l3.4-1M39 26l6-2" stroke="${hc}" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>`;
+  const casco='M82.8 38Q80 29 72 25.5Q60 24 52 33Q49 40 47.5 53L42 46Q37 46 36 57Q29 47 30.5 33Q35 9 59 8Q84 9 82.8 38Z';
+  const molas0=[[41,24],[50,16],[61,13],[72,18],[57,20],[36,36],[79,27],[45,33],[67,21]];
+  const elastico=(x,y,r=0)=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="6" transform="rotate(${r} ${x} ${y})" fill="#e23d5b" stroke="${TINTA}" stroke-width="1.6"/>`;
   const H={
-    bebe:{f:`<path d="M55 32q5-8 10 0" stroke="${hc}" stroke-width="3" fill="none" stroke-linecap="round"/>`},
-    curto:{f:F(cap)+hi('M46 37Q54 31 66 33')+st('M44 41Q50 37 56 39M64 38Q72 37 77 42')},
-    social:{f:F('M38 54Q35 26 60 25Q85 26 82 54Q80 43 73 39Q58 46 44 41Q40 44 38 54Z')+st('M47 29Q49 36 45 42',1.5,.6)+hi('M52 30Q66 27 74 34')},
-    degrade:{f:lados+F('M43 41Q43 24 60 23Q77 24 77 41Q70 34 60 34Q50 34 43 41Z')+hi('M48 30Q60 24 70 29')},
-    topete:{f:lados+F('M39 50Q33 20 58 17Q86 15 81 48Q78 36 66 33Q50 30 39 50Z')+hi('M44 28Q58 18 74 24')+st('M48 26Q52 32 50 36M60 22Q64 29 62 33')},
-    undercut:{f:lados+F('M42 42Q40 22 62 21Q82 22 78 42Q72 32 56 33Q46 35 42 42Z')+hi('M44 34Q60 24 78 30')},
-    crespo:{f:C([[42,40],[47,32],[54,28],[62,27],[70,29],[77,34],[80,42],[40,48],[82,49],[60,34]],5.6)+st('M46 36q2-2 4 0M60 31q2-2 4 0M72 34q2-2 4 0',1,.4)},
-    raspado:{f:`<path d="M38.5 50Q38.5 29 60 29Q81.5 29 81.5 50Q75.5 40 60 39Q44.5 40 38.5 50Z" fill="${hc}" opacity=".55"/>`},
-    moicano:{f:lados+`<path d="M38.5 50Q38.5 29 60 29Q81.5 29 81.5 50Q75.5 40 60 39Q44.5 40 38.5 50Z" fill="${hc}" opacity=".3"/>`+F('M53 40Q50 18 56 6Q60 10 64 6Q70 18 67 40Z')+st('M57 14L57 36M63 14L63 36',1.2,.4)},
-    calvicie:{b:'',f:`<path d="M38 60Q35 46 41 40L45 48Q42 52 43 62Z" fill="${hc}"/><path d="M82 60Q85 46 79 40L75 48Q78 52 77 62Z" fill="${hc}"/><path d="M42 40Q60 30 78 40Q76 36 60 34Q44 36 42 40Z" fill="${hc}" opacity=".5"/><path d="M48 34Q56 29 66 31" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".3"/>`},
-    surfista:{b:F('M34 50Q30 84 38 98Q48 104 52 92L68 92Q72 104 82 98Q90 84 86 50Z'),m:F('M36 56Q32 82 40 96Q46 90 44 70Z')+F('M84 56Q88 82 80 96Q74 90 76 70Z'),f:F('M38 54Q34 26 60 25Q86 26 82 54Q82 42 72 38Q64 46 60 38Q56 46 48 38Q40 42 38 54Z')+st('M40 62Q36 72 40 82M80 62Q84 72 80 82',1.4,.4)+hi('M48 32Q60 26 72 32')},
-    careca:{f:`<path d="M47 37q6-4 13-4" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none" stroke-linecap="round"/>`},
-    longo:{b:F('M36 50q-6 46 4 62h40q10-16 4-62z'),f:F('M37 60q-2-32 23-32q25 0 23 32q-4-18-14-22q-10 9-32 22z')+hi('M46 38Q56 31 68 34')},
-    ondulado:{b:F('M35 50Q28 66 36 78Q30 90 40 100Q46 108 54 100L66 100Q74 108 80 100Q90 90 84 78Q92 66 85 50Z'),m:F('M37 58Q30 76 38 86Q34 96 42 102Q48 94 44 80Q48 70 44 58Z')+F('M83 58Q90 76 82 86Q86 96 78 102Q72 94 76 80Q72 70 76 58Z'),f:F('M37 60Q34 28 60 26Q86 28 83 60Q82 46 72 38Q60 46 44 40Q38 46 37 60Z')+st('M40 68Q36 76 40 84M80 68Q84 76 80 84',1.4,.4)+hi('M46 36Q58 30 70 34')},
-    chanel:{b:F('M35 52Q32 78 40 86L80 86Q88 78 85 52Z'),m:F('M37 56Q34 78 43 84L52 82Q44 72 44 58Z')+F('M83 56Q86 78 77 84L68 82Q76 72 76 58Z'),f:F('M37 58Q35 28 60 27Q85 28 83 58Q80 42 70 38Q60 46 44 40Q38 46 37 58Z')+hi('M46 36Q58 30 70 34')},
-    franja:{b:F('M35 48q-4 30 2 40h46q6-10 2-40z'),f:F('M37 56q-2-28 23-28q25 0 23 28l-3-10H40z')+st('M44 38L46 46M54 36L55 46M66 36L66 46M76 38L74 46',1,.35)},
-    pixie:{f:F('M37 58Q34 28 60 26Q86 28 83 58Q82 46 78 42Q66 36 48 40Q40 44 37 58Z')+F('M38 56L38 64L42 60Z')+F('M82 56L82 64L78 60Z')+hi('M44 38Q60 28 78 38')},
-    rabo:{b:F('M78 38q24 6 15 42q-4 10-10 6q6-22-8-36z'),f:F(cap)+hi('M46 37Q54 31 66 33')+`<circle cx="80" cy="42" r="3" fill="#e8467c"/>`},
-    rabalto:{b:F('M56 28Q56 8 76 10Q94 14 88 42Q86 26 72 22Q64 22 64 30Z')+st('M70 14Q82 18 84 34',1.2,.4),f:F('M38 52Q36 30 60 28Q84 30 82 52Q76 40 60 38Q44 40 38 52Z')+`<ellipse cx="60" cy="29" rx="7" ry="3.2" fill="#e8467c"/>`},
-    coque:{b:`<circle cx="60" cy="25" r="10" fill="${hc}"/>`+st('M54 22Q60 18 66 24M55 28Q61 24 66 28',1.2,.45),f:F(cap)+`<ellipse cx="60" cy="34" rx="7" ry="2.6" fill="#e8467c" opacity=".9"/>`},
-    coquebaixo:{b:`<circle cx="33" cy="74" r="9" fill="${hc}"/><path d="M28 72q5-4 10 0M28 77q5-4 10 0" stroke="${d}" stroke-width="1.2" fill="none" opacity=".4"/>`,f:F('M37 58Q35 28 60 26Q85 28 83 58Q80 44 70 38L60 34L50 38Q40 44 37 58Z')+st('M60 28L60 36',1.4,.5)+hi('M46 36Q58 30 70 34')},
-    maria:{b:F('M38 40Q24 52 28 76Q32 86 40 78Q36 62 42 48Z')+F('M82 40Q96 52 92 76Q88 86 80 78Q84 62 78 48Z')+`<circle cx="39" cy="42" r="3.4" fill="#ff6fa5"/><circle cx="81" cy="42" r="3.4" fill="#ff6fa5"/>`,f:F('M37 56Q35 28 60 27Q85 28 83 56Q80 42 70 38L60 34L50 38Q40 42 37 56Z')+st('M60 28L60 36',1.4,.5)},
-    cachoslongos:{b:C([[34,52],[30,66],[34,80],[40,92],[86,52],[90,66],[86,80],[80,92],[60,98],[50,96],[70,96]],9),m:C([[41,94,8],[79,94,8]],8),f:C([[42,34],[52,26],[64,25],[74,30],[80,40],[40,44]],8)},
-    lateral:{b:F('M35 50Q30 84 40 104L84 104Q92 80 85 50Z'),m:F('M80 56Q92 84 84 104Q72 100 74 80Q76 66 80 56Z'),f:F('M37 58Q34 26 58 25Q86 28 83 58Q82 44 72 40Q56 34 44 44Q38 48 37 58Z')+st('M46 28Q44 36 42 44',1.5,.55)+hi('M52 30Q66 28 76 36')},
-    bantu:{f:F(cap)+C([[44,36],[52,29],[60,27],[68,29],[76,36],[40,46],[80,46]],6.2)+`<g stroke="${d}" stroke-width="1" fill="none" opacity=".45">${[[44,36],[52,29],[60,27],[68,29],[76,36],[40,46],[80,46]].map(([x,y])=>`<path d="M${x-3} ${y}q3-4 6 0q-3 4-6 0"/>`).join('')}</g>`},
-    afro:{b:`<circle cx="60" cy="46" r="33" fill="${hc}"/>`+st('M36 40q4-6 8-4M76 34q4-2 8 2M34 56q2 4 6 4M80 60q4 0 6-4M58 18q4 2 8 0',1.3,.4),f:F('M38 54Q36 28 60 28Q84 28 82 54Q78 44 60 43Q42 44 38 54Z')},
-    cacheado:{b:C([[38,46],[41,32],[51,24],[64,22],[77,26],[84,36],[85,50],[35,60],[86,62]],10),f:F('M38 54Q36 28 60 28Q84 28 82 54Q78 44 60 43Q42 44 38 54Z')+C([[46,33],[58,29],[70,32]],8)},
-    trancas:{b:F('M38 50Q36 70 40 80H80Q84 70 82 50Z')+`<g stroke="${hc}" stroke-width="5" stroke-linecap="round"><path d="M40 62V106M47 66V108M73 66V108M80 62V106"/></g><g stroke="${d}" stroke-width="1.2" opacity=".5">${[70,80,90,100].map(y=>`<path d="M37.5 ${y}h5M44.5 ${y+2}h5M70.5 ${y+2}h5M77.5 ${y}h5"/>`).join('')}</g>`,m:`<g stroke="${hc}" stroke-width="4.5" stroke-linecap="round"><path d="M42 70V100M48 72V104M72 72V104M78 70V100"/></g>`,f:F('M38 54Q37 28 60 28Q83 28 82 54Q77 41 60 40Q43 41 38 54Z')+`<path d="M50 30l-4 13M60 28v13M70 30l4 13" stroke="${d}" stroke-width="1.6" opacity=".4"/>`},
-    dread:{b:`<g stroke="${hc}" stroke-width="5" stroke-linecap="round" fill="none">${[38,43,48,53,67,72,77,82].map((x,i)=>{const s=x<60?-1:1;return `<path d="M${x} 44Q${x+s*5} 76 ${x+s*7} ${98+(i%3)*4}"/>`}).join('')}</g>`,m:`<g stroke="${hc}" stroke-width="4.6" stroke-linecap="round" fill="none"><path d="M41 54Q36 78 34 100"/><path d="M46 56Q42 80 42 104"/><path d="M79 54Q84 78 86 100"/><path d="M74 56Q78 80 78 104"/></g><g stroke="${d}" stroke-width="1.2" opacity=".5">${[72,82,92].map(y=>`<path d="M31 ${y}h6M39 ${y+2}h6M75 ${y+2}h6M83 ${y}h6"/>`).join('')}</g>`,f:F('M38 54Q36 28 60 28Q84 28 82 54Q78 43 60 41Q42 43 38 54Z')+C([[44,34],[54,29],[66,29],[76,34]],5)}
+    bebe:{o:1,f:`<path d="M36 52Q28 36 38 21Q48 10 62 11Q78 13 82 27Q68 18 56 24Q44 32 42 46Z" fill="${hc}" opacity=".16"/><path d="M50 15Q48 3 60 4Q55 7 57 11Q62 1 72 5Q66 7 67 11Q73 7 78 12Q71 12 68 17Q58 12 50 15Z" fill="${hc}" stroke="${TINTA}" stroke-width="1.6" stroke-linejoin="round"/>`},
+    curto:{o:1,f:F('M47.5 53L42 46Q37 46 36 57Q28 44 32 27Q38 7 61 7Q86 8 83.5 38L79 29L75 34L70 26L65 32L59 27L55 34L50 32Q50 44 47.5 53Z')+T([[38,31,42,18,54,13],[45,27,50,19,60,15],[62,13,72,14,77,22]])},
+    social:{o:1,f:F('M47.5 53L42 46Q37 46 36 57Q28 44 32 26Q38 9 54 9Q62 1 78 9Q88 17 83 38Q80 28 70 26Q58 29 51 31Q50 44 47.5 53Z')+S('M54 10Q50 18 51 30',1.8)+T([[59,20,68,10,79,16],[60,25,70,17,82,25],[36,33,38,20,48,14]])},
+    degrade:{o:1,f:lado+F('M43 31Q36 12 52 7Q74 1 84 17Q87 27 83.5 38Q80 29 70 26Q56 25 43 31Z')+T([[46,22,54,11,68,10],[56,20,66,13,78,18]])},
+    topete:{o:1,f:lado+F('M43 32Q36 18 49 12Q51-3 72-2Q92 0 89 16Q83 22 84 38Q80 29 70 26Q56 25 43 32Z')+T([[52,20,54,4,70,3],[58,21,62,8,80,6],[66,21,72,12,86,13],[45,26,46,20,50,17]])},
+    undercut:{o:1,f:lado+F('M45 31Q29 28 30 14Q42 1 66 4Q88 8 83.8 38Q79 26 66 24Q53 24 45 31Z')+T([[78,20,60,6,38,15],[76,25,60,13,40,21],[70,24,58,18,46,25]])},
+    crespo:{o:1,f:lado+C([[45,28],[44,20],[50,13],[58,10],[67,10],[75,14],[80,21],[81,29],[55,21],[64,19],[72,22]],5.6)+mola([[46,22],[53,15],[62,12],[71,14],[78,23],[59,20],[68,21]])},
+    raspado:{o:1,f:`<path d="${casco}" fill="${hc}" opacity=".55"/><path d="M40 30l2-3M47 21l2-3M56 16l2-3M66 16l2-2M74 20l2-2M50 28l2-3M60 22l2-2M36 40l1-3M70 23l2-1" stroke="${hc}" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>`},
+    moicano:{o:1,f:lado+`<path d="M44 30Q48 14 60 11Q80 10 83 36Q76 26 66 25Q54 25 44 30Z" fill="${hc}" opacity=".35"/>`+F('M42 28L32 14L45 14L46-1L57 7L66-5L72 7L84 0L82 13L91 17L84 34Q78 25 68 24Q54 19 42 28Z')+T([[48,17,48,9,48,4],[60,17,63,8,66,1],[72,17,77,10,81,5],[42,22,38,18,35,16]])},
+    calvicie:{o:1,f:F('M47.5 53L42 46Q37 46 36 57Q28 44 32 28Q38 33 46 35Q50 44 47.5 53Z')+`<path d="M38 24Q46 14 58 13M42 26Q50 18 62 17" stroke="${hc}" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/><path d="M66 17Q75 20 78 28" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".5"/>`},
+    careca:{o:1,f:`<path d="M62 16Q74 19 78 29" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/><path d="M53 16l3-.8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>`},
+    surfista:{b:F('M32 40Q26 70 34 92L80 92Q90 70 84 44Z'),f:F('M68 20Q54 28 51 42Q50 62 55 78Q48 74 48 86Q40 80 36 92Q32 82 25 86Q31 66 28 42Q28 7 60 7Q88 7 86 40Q87 56 92 72Q87 72 86 80Q81 70 82 50Q83 30 68 20Z')+T([[36,36,40,18,58,13],[42,62,40,46,48,32],[34,74,34,56,36,46],[72,15,81,22,82,34]])},
+    longo:{b:F('M32 40Q24 74 24 106L96 106Q90 76 84 44Z'),f:F('M69 20Q53 28 50 46Q48 74 53 106Q38 112 20 106Q29 78 28 42Q28 7 60 7Q88 7 86 40Q87 74 96 102Q90 107 83 105Q84 76 82.5 50Q83 29 69 20Z')+T([[36,38,38,18,58,12],[38,98,35,66,45,38],[30,96,33,72,34,50],[45,98,42,74,45,56],[73,15,82,23,83,38],[89,98,87,82,86,66]])},
+    ondulado:{b:F('M32 40Q20 74 26 106L96 106Q94 76 84 44Z'),f:F('M69 20Q53 27 50 43Q43 54 50 64Q57 74 49 84Q46 96 54 105Q42 114 34 106Q24 110 18 100Q27 92 21 80Q17 68 27 58Q31 50 28 40Q28 7 60 7Q88 7 86 40Q84 50 91 59Q98 70 91 80Q90 92 98 100Q91 108 84 103Q80 92 85 80Q78 66 82.5 50Q83 29 69 20Z')+T([[36,38,38,18,58,12],[39,58,38,46,46,34],[33,82,28,70,35,60],[43,100,36,90,43,78],[29,98,34,90,29,84],[73,15,82,23,83,38],[90,96,85,86,89,74]])},
+    chanel:{b:F('M32 40Q26 60 30 78L86 78Q88 60 84 44Z'),f:F('M69 20Q53 28 50 46Q49 62 56 76Q42 86 23 77Q30 60 28 42Q28 7 60 7Q88 7 86 40Q86 58 93 71Q88 77 81 75Q84 62 82.5 50Q83 29 69 20Z')+T([[36,38,38,18,58,12],[42,76,36,56,45,38],[32,74,33,60,34,48],[73,15,82,23,83,38]])},
+    franja:{b:F('M32 40Q26 60 30 78L86 78Q88 60 84 44Z'),f:F('M50 39Q48 60 55 76Q42 85 24 77Q30 60 28 42Q28 6 60 6Q88 6 86.5 40Q86 58 92 71Q87 77 81 75Q84 58 82.5 39Q80 41 77 39Q74 42 70 39.5Q67 42.5 63 39.5Q59 43 56 40Q53 42.5 50 39Z')+T([[54,36,54,22,62,14],[62,36,62,24,67,15],[70,36,71,26,72,18],[78,36,80,28,77,21],[36,38,38,20,52,12],[40,74,34,58,42,42]])},
+    pixie:{o:1,f:F('M47 60L42 47Q37 46 34 60Q26 44 31 27Q37 6 61 6Q87 7 84 41Q81 34 77 31Q64 40 51 36Q51 50 47 60Z')+T([[38,34,42,17,58,12],[53,32,64,28,72,16],[62,33,74,29,79,21]])},
+    rabo:{o:1,b:F('M36 26Q14 24 14 48Q15 64 7 80Q22 80 26 64Q29 48 38 42Z')+T([[29,33,18,38,20,54],[33,37,24,44,22,62]]),f:F(casco)+elastico(33,33,25)+T([[42,32,44,18,62,13],[52,29,58,18,76,19],[39,40,38,28,44,20]])},
+    rabalto:{o:1,b:F('M44 16Q28-6 14 10Q2 30 13 60Q15 74 9 84Q24 80 26 60Q22 36 40 26Z')+T([[36,14,20,8,17,30],[36,20,22,20,20,46],[17,52,20,64,17,74]]),f:F(casco)+elastico(42,14,-40)+T([[47,30,48,20,54,14],[56,27,58,18,66,13],[70,24,72,18,76,17]])},
+    coque:{o:1,b:C([[46,3,10.5]],10)+S('M39 1Q46-6 53 2M41 7Q47 0 54 7'),f:F(casco)+`<path d="M39 13Q46 16 56 8" stroke="#e23d5b" stroke-width="3.6" fill="none" stroke-linecap="round"/>`+T([[44,31,44,20,51,14],[55,27,56,18,63,13],[70,24,72,18,76,17]])},
+    coquebaixo:{o:1,b:C([[27,56,10.5]],10)+S('M20 53Q27 47 34 55M20 59Q27 53 33 61'),f:F('M82.8 38Q80 28 68 22Q54 26 51 38Q50 48 46 52L42 46Q37 46 37 60Q28 48 30 33Q35 8 59 8Q84 9 82.8 38Z')+S('M68 22Q66 14 62 8',1.8)+T([[38,42,38,26,60,14],[45,40,48,28,62,20],[73,18,79,22,81,30]])},
+    maria:{o:1,b:F('M84 34Q100 36 98 56Q98 68 104 76Q90 78 88 62Q88 50 82 44Z'),f:F('M82.8 38Q80 28 68 22Q54 26 51 38Q50 48 46 52L42 46Q37 46 38 56Q28 46 30 33Q35 8 59 8Q84 9 82.8 38Z')+S('M68 22Q66 14 62 8',1.8)+F('M33 42Q14 42 16 62Q17 76 9 86Q26 88 30 72Q31 58 38 52Z')+elastico(35,46,20)+T([[28,48,19,54,22,70],[40,36,42,22,59,14],[73,18,79,22,81,30]])},
+    cachoslongos:{b:C([[34,50],[28,64],[26,78],[30,92],[42,98],[58,100],[74,98],[88,92],[90,78],[88,62],[84,48]],11),f:C([[52,28],[60,16],[72,17],[81,26],[85,38,6],[44,19],[35,29],[32,43],[34,57],[29,71],[33,85],[42,95],[43,40],[42,70],[43,83],[89,54,6],[91,68,7],[92,82,7]],9)+mola([[38,26],[48,18],[61,13],[73,17],[34,42],[43,36],[35,58],[29,71],[41,68],[35,86],[43,95],[43,82],[90,68],[92,82],[81,26]])},
+    lateral:{b:F('M32 40Q26 66 28 90L60 96Q84 70 84 44Z'),f:F('M76 22Q54 24 51 44Q50 60 57 76Q68 92 58 114Q36 118 20 108Q29 78 28 42Q28 5 62 6Q90 8 84 42Q83 30 76 22Z')+T([[36,38,38,16,64,12],[54,30,62,18,78,17],[40,102,34,68,45,40],[30,102,33,74,34,52],[51,106,54,90,46,70]])},
+    bantu:{o:1,f:F(casco)+C([[36,20,6.4],[46,8,6.8],[59,3,7],[72,7,6.8],[82,18,6]],6)+`<path d="${[[36,20],[46,8],[59,3],[72,7],[82,18]].map(([x,y])=>`M${x-3.6} ${y+1}q.6-5 4.6-4q3.4 1.8.4 4.6q-2.8 1-2.6-1.4`).join('')}" stroke="${luz}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`+S('M44 30Q48 20 47 15M56 26Q59 18 59 11M69 25Q71 18 71 14M36 42Q34 34 36 27')},
+    afro:{o:1,b:C([[24,36],[22,50],[30,62],[26,22],[36,8],[50,-1],[66,-2],[80,5],[91,16],[95,31],[94,46],[88,58,8]],12)+`<ellipse cx="58" cy="32" rx="34" ry="32" fill="${hc}"/>`,f:C([[50,31,5],[57,26,5],[65,24,5],[73,25,5],[80,31,4.6],[84,28,5],[47,40,4.6]],5)+`<path d="M83 36Q82 12 60 9Q34 9 31 38Q31 50 36 58L42 47L47 46L49 34L62 27L76 28Z" fill="${hc}"/>`+mola([[30,22],[40,10],[52,2],[65,1],[78,8],[88,20],[91,34],[24,38],[28,52],[43,22],[55,13],[69,13],[80,22],[38,34],[60,21],[90,48]])},
+    cacheado:{o:1,b:C([[31,46],[29,34],[33,58],[88,44,6]],8.5),f:C([[34,40,7],[34,27],[41,16],[51,9],[63,7],[74,11],[82,19],[86,30,6.6],[48,26],[58,20],[69,20],[78,27,6.4],[46,37,5.4]],8.4)+mola([...molas0,[34,28],[83,20],[52,9],[64,7]])},
+    trancas:{b:corda('M36 46Q28 74 30 104',5)+corda('M84 46Q90 70 88 100',5)+corda('M80 60Q82 80 80 102',5),f:F('M82.8 38Q80 29 72 25.5Q60 24 52 33Q49 42 48 52L36 58Q28 46 30.5 33Q35 9 59 8Q84 9 82.8 38Z')+S('M51 33Q46 22 50 11M60 27Q58 17 60 9M70 25Q70 16 70 11M44 48Q36 36 38 20',1.6)+['M46 50Q42 76 46 108','M39 52Q32 78 36 110','M33 48Q22 74 25 104'].map(p=>corda(p,5.4)+anel(p,5.4)).join('')+['M46 50Q42 76 46 108','M33 48Q22 74 25 104'].map((p,i)=>`<circle cx="${i?24.4:45}" cy="${i?98:101}" r="3.2" fill="#f2b134" stroke="${TINTA}" stroke-width="1.2"/>`).join('')},
+    dread:{b:['M84 40Q93 62 90 92','M36 40Q24 66 26 98','M78 60Q84 78 82 98'].map(p=>corda(p,6)).join(''),f:C([[34,30],[40,18],[50,10],[62,8],[74,12],[82,22],[84,32,5],[46,28],[57,20],[69,20]],7)+['M50 32Q44 60 49 96','M43 34Q34 66 39 102','M35 36Q24 64 30 92'].map(p=>corda(p,6)+anel(p,6)).join('')+T([[38,24,42,16,50,12],[52,22,56,14,66,12],[68,22,74,17,80,22]])}
   };
   return H[h]||{};
 }
-
-function corpoRoupa(c,sh,tone,id,fem){
-  const shd=mixCor(sh,.32,'#000000'),shl=mixCor(sh,.3);
-  const T='M16 120Q16 98 40 91L52 88L68 88L80 91Q104 98 104 120Z';
-  const base=(fill)=>`<path d="${T}" fill="${fill}"/>`;
-  const sombra=`<path d="${T}" fill="url(#${id}s)"/>`;
-  const pele=`<path d="M52 88Q60 99 68 88Z" fill="${tone}"/>`;
-  const dobras=`<path d="M30 114Q34 102 44 97M90 114Q86 102 76 97" stroke="rgba(0,0,0,.14)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M28 110Q31 102 38 98" stroke="rgba(255,255,255,.22)" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  const gola=(cor,w=3)=>`<path d="M49 88Q60 102 71 88" stroke="${cor}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+// roupas: corpo inteiro até a borda, com a sombra chapada do lado de trás
+function corpoRoupa(c,sh,tone,id,fem,tp){
+  const esc_=mixCor(sh,.34,'#1a0d18'),luz=mixCor(sh,.4,'#fff3d6');
+  const corpo=fem?'M15 124Q15 104 34 97Q45 93 47 87L73 87Q76 93 86 97Q105 104 106 124Z':'M5 124Q6 102 28 96Q43 92 46 85L75 85Q78 92 92 96Q113 102 115 124Z';
+  const P0=(d,f,w=2)=>`<path d="${d}" fill="${f}" stroke="${TINTA}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const Li=(d,cor=TINTA,w=1.6)=>`<path d="${d}" stroke="${cor}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const base=f=>P0(corpo,f);
+  const clip=`<clipPath id="${id}x"><path d="${corpo}"/></clipPath>`;
+  const dentro=t=>clip+`<g clip-path="url(#${id}x)">${t}</g>`;
+  const sombra=cor=>`<path d="M0 124L0 90L38 92Q28 102 30 124Z" fill="${cor}"/><path d="M34 104l8 1.6l-9 2ZM32.5 110l10 2l-10 2.4ZM31 116.5l12 2l-12 2.6Z" fill="${cor}"/>`;
+  const cont=Li(corpo,TINTA,2);
+  const manga='';
+  const decote=(d='M46.5 88Q59 106 74 88L70 82L50 82Z')=>`<path d="${d}" fill="${tone}"/><path d="M50 84Q58 93 71 86L72 80L50 80Z" fill="${tp}"/>`;
+  const gola=(cor,w=3.4)=>Li('M46 88.5Q59 107 74.5 88.5',TINTA,w+3)+Li('M46 88.5Q59 107 74.5 88.5',cor,w);
+  const golaCamisa=f=>P0('M47 85L41 93L52 106L61 97Z',f)+P0('M73.5 85L80 92L71 105L61 97Z',f);
   const R={
-    camiseta:{pre:'',s:base(sh)+dobras+`<path d="M50 88Q60 101 70 88Z" fill="${tone}"/>`+gola(shd)},
-    gola_v:{pre:'',s:base(sh)+dobras+`<path d="M50 88L60 107L70 88Z" fill="${tone}"/><path d="M49 88L60 109L71 88" stroke="${shd}" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`},
-    regata:{pre:'',s:base(tone)+`<path d="M16 120Q16 98 40 91L40 108Q30 114 30 120Z" fill="rgba(0,0,0,.05)"/><path d="M32 120L33 104Q36 94 46 90L48 97Q60 108 72 97L74 90Q84 94 87 104L88 120Z" fill="${sh}"/><path d="M46 95Q60 103 74 95" stroke="rgba(0,0,0,.12)" stroke-width="1.6" fill="none"/>`},
-    moletom:{pre:`<path d="M36 78Q28 100 26 114L94 114Q92 100 84 78Q60 94 36 78Z" fill="${shd}"/>`,s:base(sh)+dobras+`<path d="M44 90Q60 106 76 90" stroke="${shd}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M47 90Q60 101 73 90" stroke="${shl}" stroke-width="1.4" fill="none" opacity=".5"/><path d="M54 99L53 113M66 99L67 113" stroke="#fff" stroke-width="1.7" opacity=".85" stroke-linecap="round"/><path d="M34 120L38 108Q60 113 82 108L86 120" stroke="${shd}" stroke-width="1.6" fill="none"/>`},
-    polo:{pre:'',s:base(sh)+dobras+`<path d="M50 88Q60 96 70 88Z" fill="${tone}"/><path d="M48 89L56 99L60 95L64 99L72 89Q60 96 48 89Z" fill="${shl}"/><path d="M60 95L60 108" stroke="${shd}" stroke-width="1.6"/><circle cx="60" cy="100" r="1.3" fill="${shd}"/><circle cx="60" cy="106" r="1.3" fill="${shd}"/>`},
-    social:{pre:'',s:base(sh)+dobras+`<path d="M51 88L60 101L69 88Z" fill="${tone}"/><path d="M50 88L61 103L47 101Q43 96 50 88Z" fill="${shl}"/><path d="M70 88L59 103L73 101Q77 96 70 88Z" fill="${shl}"/><path d="M60 103L60 120" stroke="${shd}" stroke-width="1.5"/><circle cx="60" cy="109" r="1.4" fill="${shd}"/><circle cx="60" cy="116" r="1.4" fill="${shd}"/>`},
-    xadrez:{pre:'',s:base(sh)+`<clipPath id="${id}x"><path d="${T}"/></clipPath><g clip-path="url(#${id}x)" stroke="${shd}" stroke-width="2.2" opacity=".5">${[18,26,34,42,50,58,66,74,82,90,98].map(x=>`<path d="M${x} 88V120"/>`).join('')}${[94,102,110,118].map(y=>`<path d="M14 ${y}H106" />`).join('')}</g><g clip-path="url(#${id}x)" stroke="#fff" stroke-width="1" opacity=".3">${[22,38,54,70,86,102].map(x=>`<path d="M${x} 88V120"/>`).join('')}</g>`+dobras+`<path d="M51 88L60 101L69 88Z" fill="${tone}"/><path d="M50 88L61 103L47 101Q43 96 50 88Z" fill="${shl}"/><path d="M70 88L59 103L73 101Q77 96 70 88Z" fill="${shl}"/><path d="M60 103L60 120" stroke="${shd}" stroke-width="1.5"/>`},
-    jeans:{pre:'',s:base('#4a78b8')+`<path d="M50 88L47 120L73 120L70 88Q60 98 50 88Z" fill="${sh}"/><path d="M50 88Q60 99 70 88Z" fill="${tone}"/><path d="M50 88L47 120M70 88L73 120" stroke="#2c4d80" stroke-width="1.8"/><path d="M44 90L52 97L50 88Z" fill="#5d8bcb"/><path d="M76 90L68 97L70 88Z" fill="#5d8bcb"/><path d="M28 108H42M78 108H92" stroke="#2c4d80" stroke-width="1.2" stroke-dasharray="2 1.6"/>`+dobras},
-    vestido:{pre:'',s:base(tone)+`<path d="M24 120Q25 103 41 99L46 105Q60 114 74 105L79 99Q95 103 96 120Z" fill="${sh}"/><path d="M41 92L42 101M79 92L78 101" stroke="${sh}" stroke-width="3.6" stroke-linecap="round"/><path d="M46 105Q60 114 74 105" stroke="${shd}" stroke-width="1.6" fill="none"/><path d="M42 94Q60 102 78 94" stroke="rgba(0,0,0,.1)" stroke-width="1.4" fill="none"/>`},
-    canarinho:{pre:'',s:base('#ffd23f')+dobras+`<path d="M50 88Q60 101 70 88Z" fill="${tone}"/><path d="M48 88Q60 104 72 88" stroke="#0f8a4f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M17 110Q20 98 38 92M103 110Q100 98 82 92" stroke="#0f8a4f" stroke-width="3" fill="none"/><path d="M52 112h16" stroke="#0f8a4f" stroke-width="1.2" opacity=".5"/>`},
-    terno:{pre:'',s:base('#2a3140')+`<path d="M52 88L60 118L68 88Z" fill="#f5f6f8"/><path d="M57 91L63 91L64.5 98L60 116L55.5 98Z" fill="#c1272d"/><path d="M55.6 91L64.4 91L62.5 93.6L57.5 93.6Z" fill="#8f1d22"/><path d="M44 91L58 114L50 120L34 120Z" fill="#363f52"/><path d="M76 91L62 114L70 120L86 120Z" fill="#363f52"/><path d="M44 91L58 114M76 91L62 114" stroke="#1d2330" stroke-width="1.2"/><path d="M52 88L60 94L68 88" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>`},
-    jaleco:{pre:'',s:base('#f4f6f8')+`<path d="M51 88L60 106L69 88Z" fill="${sh}"/><path d="M50 88L58 108L44 96Z" fill="#e5e9ee"/><path d="M70 88L62 108L76 96Z" fill="#e5e9ee"/><path d="M60 108V120" stroke="#c9d0d8" stroke-width="1.4"/><path d="M45 93Q42 108 53 111" stroke="#3c4350" stroke-width="1.6" fill="none"/><circle cx="53" cy="111.5" r="2.6" fill="#9aa4b0"/><path d="M70 108h10v9H70z" fill="none" stroke="#c9d0d8" stroke-width="1.3"/><path d="M73 105v6" stroke="#2f6fe4" stroke-width="1.6"/>`+dobras.replace(/rgba\(0,0,0,\.14\)/,'rgba(0,0,0,.08)')}
+    camiseta:()=>base(sh)+dentro(sombra(esc_))+cont+manga+decote()+gola(luz),
+    gola_v:()=>base(sh)+dentro(sombra(esc_))+cont+manga+decote('M46 88L61 112L75 88L70 82L50 82Z')+Li('M45.5 88L61 112L75 88',TINTA,6)+Li('M45.5 88L61 112L75 88',luz,3),
+    regata:()=>base(tone)+dentro(`<path d="M0 124L0 90L34 95Q22 104 22 124Z" fill="${tp}"/>`+P0(fem?'M30 126L36 96L45 91Q50 110 61 110Q72 109 76 91L84 96L90 126Z':'M27 126Q33 108 32 95L43 91Q48 110 61 110Q74 109 78 91L88 95Q87 108 93 126Z',sh))+cont+decote('M50 86L71 86L70 80L50 80Z')+Li('M53 98Q48 97 45 95M68 97Q73 96 76 94',tp,1.8),
+    moletom:()=>base(sh)+dentro(sombra(esc_))+cont+manga+decote()+P0('M42 80Q32 90 42 100Q54 112 62 112Q74 110 82 98Q88 88 78 80Q80 96 62 103Q46 98 42 80Z',sh)+Li('M44 92Q52 104 62 106Q74 103 79 92',esc_,1.8)+Li('M55 109L53 121M69 108L71 120','#fff6df',2.4)+Li('M52.5 119v4M71.3 118v4',TINTA,2.4),
+    polo:()=>base(sh)+dentro(sombra(esc_))+cont+manga+decote('M47 86L61 104L74 86L70 82L50 82Z')+P0('M57 99L57 126L66 126L66 99Z',sh,1.6)+golaCamisa(luz)+`<circle cx="61.5" cy="109" r="1.5" fill="${TINTA}"/><circle cx="61.5" cy="117" r="1.5" fill="${TINTA}"/>`,
+    social:()=>base(sh)+dentro(sombra(esc_))+cont+manga+decote('M47 86L61 104L74 86L70 82L50 82Z')+Li('M61 98L62 124')+golaCamisa(luz)+`<circle cx="64.5" cy="109" r="1.3" fill="${TINTA}"/><circle cx="64.8" cy="117" r="1.3" fill="${TINTA}"/>`+P0('M78 110L91 109L91 122L79 122Z',luz,1.4),
+    xadrez:()=>base(sh)+dentro(`<g stroke="${esc_}" stroke-width="5">${[12,28,44,60,76,92,108].map(x=>`<path d="M${x} 84L${x-3} 126"/>`).join('')}<path d="M0 100H120M0 116H120"/></g><g stroke="${luz}" stroke-width="1.4">${[20,36,52,68,84,100].map(x=>`<path d="M${x} 84L${x-3} 126"/>`).join('')}<path d="M0 108H120M0 93H120"/></g>`)+cont+manga+decote('M47 86L61 104L74 86L70 82L50 82Z')+Li('M61 98L62 124',TINTA,2)+golaCamisa(sh),
+    jeans:()=>base('#3f6fa8')+dentro(sombra('#28497a')+P0('M46 84L40 126L82 126L76 84Z',sh))+cont+manga+decote()+Li('M46 88.5Q59 107 74.5 88.5',TINTA,2)+P0('M46 84L34 95L46 106L43 126L36 126L30 94Z','#5787c0')+P0('M75 84L88 94L77 105L80 126L87 126L93 95Z','#5787c0')+Li('M20 108H31M94 110H104','#f2b134',1.6)+Li('M41 110L39 124M83 110L84 124','#f2b134',1.2),
+    vestido:()=>base(tone)+dentro(`<path d="M0 124L0 90L34 95Q22 104 22 124Z" fill="${tp}"/>`+P0('M24 126Q28 108 40 103Q50 101 61 111Q71 101 80 102Q92 106 96 126Z',sh)+Li('M41 104L38 95M80 103L84 95',TINTA,6)+Li('M41 104L38 95M80 103L84 95',sh,3)+`<g fill="${luz}">${[[38,113],[48,109],[52,118],[70,110],[74,119],[84,112],[88,121],[61,119],[42,122]].map(([x,y])=>`<path d="M${x} ${y-2.6}L${x+2} ${y}L${x} ${y+2.6}L${x-2} ${y}Z"/>`).join('')}</g>`)+cont+decote('M50 86L71 86L70 80L50 80Z')+Li('M53 97Q48 96 45 94M68 96Q73 95 76 93',tp,1.8),
+    canarinho:()=>base('#ffd02e')+dentro(sombra('#e0a010')+Li('M4 118L26 121M96 121L116 118','#0b7a43',5))+cont+manga+decote('M46 88L61 108L75 88L70 82L50 82Z')+Li('M45.5 88L61 108L75 88',TINTA,7)+Li('M45.5 88L61 108L75 88','#0b7a43',4)+P0('M79 107Q85 104 91 107L90 116Q85 120 80 116Z','#1f57b5',1.4)+`<path d="M81.5 111.5Q85 109.5 89 111.5" stroke="#fff" stroke-width="1.3" fill="none"/>`,
+    terno:()=>base('#2b3350')+dentro(sombra('#181d33'))+cont+manga+P0('M47 86L61 126L74 86Z','#fbf6ea',1.6)+decote('M50 86L71 86L70 80L50 80Z')+P0('M58 97L65 97L67 103L64 126L58 126L56 103Z',sh==='#f4f1e8'||sh==='#222831'?'#c22f3a':sh,1.6)+P0('M47 84L43 90L53 102L61 97Z','#fff')+P0('M73.5 84L78 90L70 101L61 97Z','#fff')+P0('M43 90L33 96L38 105L34 108L57 126L47 100Z','#3c4668')+P0('M78 90L89 95L84 105L88 108L67 126L76 100Z','#3c4668')+P0('M88 113L97 111L96 117L89 118Z','#f2b134',1.2),
+    jaleco:()=>base('#f7f3e8')+dentro(sombra('#cfd3da'))+cont+manga+P0('M47 86L61 120L74 86Z',sh,1.6)+decote('M48 86L60 100L72 86L70 80L50 80Z')+P0('M46 85L36 95L44 103L59 124L50 100Z','#fffdf5')+P0('M75 85L86 94L79 102L64 124L73 99Z','#fffdf5')+Li('M42 91Q34 112 47 115M79 91Q88 104 80 111',TINTA,4)+Li('M42 91Q34 112 47 115M79 91Q88 104 80 111','#3fa796',1.8)+`<circle cx="80" cy="113" r="4" fill="#c9ced6" stroke="${TINTA}" stroke-width="1.6"/>`
   };
-  const x=R[c]||R.camiseta;
-  return {pre:x.pre,s:x.s+sombra};
+  return (R[c]||R.camiseta)();
 }
-
-function chapeu(c,sh,hc){
-  const shd=mixCor(sh,.3,'#000000'),shl=mixCor(sh,.3);
+function chapeu(c,sh){
+  const e=mixCor(sh,.34,'#1a0d18'),l=mixCor(sh,.4,'#fff3d6');
+  const p=(d,f,w=2)=>`<path d="${d}" fill="${f}" stroke="${TINTA}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const r=(d,cor,w=1.6)=>`<path d="${d}" stroke="${cor}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
   return {
-    bone:`<path d="M38 46Q38 22 60 22Q82 22 82 46Q70 40 60 40Q50 40 38 46Z" fill="${sh}"/><path d="M60 23V40" stroke="${shd}" stroke-width="1.2" opacity=".6"/><circle cx="60" cy="22.5" r="2" fill="${shd}"/><path d="M37 43Q60 50 83 43Q89 47 81 48.5Q60 52 39 48.5Q31 47 37 43Z" fill="${shd}"/><path d="M42 46Q60 50 78 46" stroke="${shl}" stroke-width="1" fill="none" opacity=".5"/>`,
-    gorro:`<path d="M37 50Q33 22 60 20Q87 22 83 50Q60 44 37 50Z" fill="${sh}"/><path d="M36 45Q60 39 84 45L83 55Q60 49 37 55Z" fill="${shd}"/><path d="M44 45V53M52 43V52M60 42V51M68 43V52M76 45V53" stroke="${shl}" stroke-width="1" opacity=".4"/><circle cx="60" cy="17" r="5.5" fill="${shl}"/>`,
-    bandana:`<path d="M37 49Q38 28 60 28Q82 28 83 49Q60 41 37 49Z" fill="${sh}"/><g fill="#fff" opacity=".7"><circle cx="46" cy="38" r="1.4"/><circle cx="54" cy="34" r="1.4"/><circle cx="64" cy="34" r="1.4"/><circle cx="73" cy="38" r="1.4"/><circle cx="60" cy="40" r="1.2"/></g><path d="M82 44L94 38L91 50Z" fill="${sh}"/><path d="M82 46L92 54L86 56Z" fill="${shd}"/>`,
-    turbante:`<path d="M35 52Q30 22 60 19Q90 22 85 52Q60 42 35 52Z" fill="${sh}"/><path d="M40 34Q60 22 82 36M37 42Q60 30 85 45" stroke="${shd}" stroke-width="1.6" fill="none" opacity=".6"/><path d="M42 30Q58 24 70 28" stroke="${shl}" stroke-width="2" fill="none" opacity=".5"/><path d="M54 32Q60 24 66 32Q60 38 54 32Z" fill="${shd}"/><circle cx="60" cy="31" r="2" fill="${shl}"/>`,
-    laco:`<path d="M72 30L58 22Q56 30 60 36Z" fill="${sh}"/><path d="M72 30L84 20Q88 30 80 38Z" fill="${sh}"/><circle cx="72" cy="30" r="4" fill="${shd}"/><path d="M62 24L60 34M82 24L80 34" stroke="${shd}" stroke-width="1" opacity=".5"/>`,
-    panama:`<ellipse cx="60" cy="40" rx="37" ry="8" fill="#dcc88a"/><path d="M42 40Q40 16 60 16Q80 16 78 40Q60 46 42 40Z" fill="#e9d6a1"/><path d="M42 38Q60 44 78 38L78 33Q60 39 42 33Z" fill="${sh}"/><path d="M30 40Q60 50 90 40" stroke="#bda76a" stroke-width="1" fill="none" opacity=".7"/><path d="M46 22Q60 18 74 22M44 28Q60 24 76 28" stroke="#cdb677" stroke-width="1" fill="none" opacity=".7"/>`,
-    sertanejo:`<path d="M16 42Q22 52 40 45L80 45Q98 52 104 42Q98 34 80 38L40 38Q22 34 16 42Z" fill="#6b4226"/><path d="M42 40Q40 16 52 13Q60 18 68 13Q80 16 78 40Q60 46 42 40Z" fill="#7a4b2a"/><path d="M42 38Q60 44 78 38L78 32Q60 38 42 32Z" fill="#3d2514"/><circle cx="60" cy="38" r="2.2" fill="#e0b84a"/><path d="M30 42Q60 48 90 42" stroke="#4a2d18" stroke-width="1" fill="none" opacity=".6"/>`
+    bone:p('M30 37Q29 5 58 4Q84 4 84 32Q60 24 30 37Z',sh)+r('M57 4Q50 16 52 29M57 4Q72 10 76 27',e)+`<circle cx="57.5" cy="4" r="2.4" fill="${e}" stroke="${TINTA}" stroke-width="1.2"/>`+p('M50 31Q70 22 86 29Q104 33 107 41Q92 38 78 39Q62 39 50 31Z',e)+p('M61 12Q68 10 72 14L71 22Q66 24 62 21Z',l,1.4),
+    gorro:p('M30 34Q30 2 58 1Q84 2 84 30Q58 22 30 34Z',sh)+r('M42 26Q42 12 50 5M54 23Q54 10 58 3M67 23Q69 12 65 5M77 25Q77 14 72 8',e,2)+p('M28 42Q26 33 32 31Q60 20 84 27Q89 32 86 38Q58 28 28 42Z',l)+r('M36 37v-5M44 34v-5M53 32v-5M62 31v-5M71 32v-5M79 34v-5',e,1.8)+`<circle cx="57" cy="0" r="6.5" fill="${l}" stroke="${TINTA}" stroke-width="2"/>`,
+    bandana:p('M36 38Q18 34 14 46Q24 46 28 44Q20 52 22 60Q32 54 37 44Z',e)+p('M30 41Q29 8 59 7Q84 8 84 35Q58 22 30 41Z',sh)+`<g fill="${l}">${[[42,24],[52,15],[64,13],[75,19],[60,22],[71,27],[38,33],[49,28]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.9"/>`).join('')}</g>`,
+    turbante:p('M29 42Q18 12 48 1Q82-8 90 20Q91 32 84 38Q58 22 29 42Z',sh)+r('M31 32Q52 10 87 28M30 22Q56 0 89 18M44 6Q64-2 82 9',e,2.2)+p('M58 24Q50 8 62 3Q76 6 72 23Q65 28 58 24Z',l)+r('M62 20Q59 11 63 7M67 21Q69 12 66 8',e,1.4),
+    laco:p('M46 14Q28-4 24 8Q22 20 44 19Z',sh)+p('M49 13Q62-8 70 2Q74 14 51 18Z',sh)+p('M43 11Q48 8 53 11L52 20Q47 22 43 19Z',e)+r('M31 9L41 14M65 4L55 13',e),
+    panama:p('M20 36Q24 24 58 24Q100 22 102 34Q92 42 74 34Q50 27 38 40Q24 44 20 36Z','#ecd59a')+p('M33 29Q31 2 48 1Q58 5 66 0Q84 2 83 27Q58 19 33 29Z','#f6e4b4')+p('M32.5 30Q32 24 33 20Q58 11 83 19L83 28Q58 20 32.5 30Z',sh,1.6)+r('M40 14Q42 8 47 6M72 9Q77 9 78 13M27 34Q34 28 46 28M80 30Q90 30 96 33','#b8955a',1.5),
+    sertanejo:p('M12 40Q9 26 24 20L98 14Q112 22 106 36Q92 30 70 26Q44 24 12 40Z','#8c4f27')+p('M32 27Q32 0 50 1Q58 7 67 0Q86 1 83 24Q58 14 32 27Z','#a9622f')+p('M31.5 28Q31 22 32 18Q58 7 83 16L83 25Q58 15 31.5 28Z','#4a2612',1.6)+`<g fill="#f2b134" stroke="${TINTA}" stroke-width=".9"><path d="M58 9l2 4 4 .4-3 3 .8 4.2-3.8-2-3.8 2 .8-4.2-3-3 4-.4Z"/><circle cx="41" cy="21" r="2"/><circle cx="75" cy="18" r="2"/></g>`+r('M20 32Q24 26 34 25M88 23Q98 22 102 27','#5a2f16',1.6)
   }[c]||'';
 }
-
 function barbaSvg(b,bc,face){
-  const mu=`<path d="M51 67.5q9-4.5 18 0q-3 3.5-9 2.4q-6 1.1-9-2.4z" fill="${bc}"/>`;
+  const luz=mixCor(bc,.42,'#ffd9a0');
+  const p=(d,w=1.6)=>`<path d="${d}" fill="${bc}" stroke="${TINTA}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const mu=p('M58 67Q60 62 68 62Q76 61.5 79 66Q74 66.5 69 64.8Q64 67.5 58 67Z',1.2);
+  const q=face==='longo'?4:face==='redondo'?-1.5:0;
+  const mask='M46 50Q48 61 55 65Q60 60 69 60.5Q78 60 80 63Q83 60 83 53Q86 68 79 '+(76+q)+'Q74 '+(84+q)+' 66 '+(84+q)+'Q52 '+(82+q)+' 45 66Z';
   return {
     bigode:mu,
-    guidao:mu+`<path d="M50 69Q42 72 41 64M70 69Q78 72 79 64" stroke="${bc}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-    cavanhaque:mu+`<path d="M54 75q6 3 12 0q-1 8-6 9q-5-1-6-9z" fill="${bc}"/>`,
-    ancora:mu+`<path d="M57.5 75Q60 78 62.5 75L62.5 84Q60 86 57.5 84Z" fill="${bc}"/>`,
-    barba3:`<path d="M38 58Q40 79 60 85Q80 79 82 58Q76 72 60 72Q44 72 38 58Z" fill="${bc}" opacity=".3"/><path d="M51 67.5q9-4 18 0q-3 3-9 2q-6 1-9-2z" fill="${bc}" opacity=".3"/>`,
-    costeletas:`<path d="M38 50L38 70L42 75L43.5 56Z" fill="${bc}"/><path d="M82 50L82 70L78 75L76.5 56Z" fill="${bc}"/>`,
-    curta:`<path d="M38 58q2 26 22 26q20 0 22-26q-4 14-10 16q-4-6-12-6q-8 0-12 6q-6-2-10-16z" fill="${bc}" opacity=".42"/>`,
-    cheia:`<path d="M38 56q1 30 22 30q21 0 22-30q-4 14-10 16q-4-6-12-6q-8 0-12 6q-6-2-10-16z" fill="${bc}"/>`+mu,
-    longa:`<path d="M38 56Q37 92 58 106Q60 108 62 106Q83 92 82 56Q76 72 70 74Q60 70 50 74Q44 72 38 56Z" fill="${bc}"/>`+mu+`<path d="M52 84Q60 90 68 84M54 94Q60 98 66 94" stroke="${mixCor(bc,.4,'#000000')}" stroke-width="1.1" fill="none" opacity=".4"/>`
+    guidao:mu+`<path d="M58.5 66.5Q52 69 52 62.5M78.5 65.5Q84 67 84 61" stroke="${TINTA}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M58.5 66.5Q52 69 52 62.5M78.5 65.5Q84 67 84 61" stroke="${bc}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+    cavanhaque:mu+p(`M58 67Q59 73 62 73.5Q69 75.5 76 72.5Q78 70 79 66Q81 78 75 ${84+q}Q68 ${89+q} 62 ${82+q}Q58 76 58 67Z`,1.2),
+    ancora:mu+p(`M66 74L71 74L77 ${77+q}Q72 ${85+q} 67 ${84+q}Q60 ${83+q} 57 ${76+q}Z`,1.2),
+    barba3:`<path d="${mask}" fill="${bc}" opacity=".28"/><path d="${[[50,64],[53,69],[57,73],[62,77],[67,79],[73,77],[78,72],[80,67],[55,66],[60,70],[70,75],[76,70],[48,59]].map(([x,y])=>`M${x} ${y}l.8 1.8`).join('')}" stroke="${bc}" stroke-width="1.3" stroke-linecap="round"/>`,
+    costeletas:p('M47 48L53 51Q56 60 55 66Q49 66 46 58Z',1.2),
+    curta:`<path d="${mask}" fill="${bc}" opacity=".62"/><path d="${[[50,64],[53,69],[57,74],[62,78],[67,80],[73,78],[78,73],[80.5,67],[55,68],[60,75],[70,77]].map(([x,y])=>`M${x} ${y}l1 2.2`).join('')}" stroke="${bc}" stroke-width="1.5" stroke-linecap="round"/>`+mu,
+    cheia:p(mask)+mu+talho(50,66,54,76,64,80+q,2,luz,.8)+talho(78,69,77,76,71,80+q,1.6,luz,.8)+talho(57,72,60,77,66,78,1.5,luz,.7),
+    longa:p('M46 50Q48 61 55 65Q60 60 69 60.5Q78 60 80 63Q83 60 83 53Q88 76 81 92Q75 104 68 110Q54 100 48 84Q44 74 45 62Z')+mu+talho(50,68,52,86,64,98,2.4,luz,.8)+talho(79,70,80,86,71,100,2.2,luz,.8)+talho(58,76,60,88,67,96,2,luz,.7)+talho(74,77,75,86,70,94,1.6,luz,.7)
   }[b]||'';
 }
-
 function avatar(L,g,age,cor,mood,bg){
   const tone=TONE[cor][L.t??1],old=age>=60,baby=age<2,kid=age<13,fem=g==='F',id='av'+(++AVID);
-  const grisalho=age>=45&&age<60?mixCor(L.hc,.4,'#cfcac2'):L.hc;
-  const hc=old&&L.h!=='careca'?'#cfcac2':grisalho,bc=old?'#cfcac2':grisalho;
-  const sc=baby?.78:kid?.88:1,fundo=bg||'#cdeed9';
+  const claro=['Branca','Amarela'].includes(cor);
+  const som=mixCor(tone,claro?.26:.36,claro?'#a3402e':'#3a1210'),brilho=mixCor(tone,.4,'#ffe6bd');
+  const grisalho=age>=45&&age<60?mixCor(L.hc,.4,'#d8d2c6'):L.hc;
+  const hc=old&&L.h!=='careca'?'#ded8cb':grisalho,bc=old?'#ded8cb':grisalho;
   const ac=L.acc||[],roupa=L.c||'camiseta',chap=baby||kid&&age<4?'nenhum':(L.hat||'nenhum'),cobre=COBREM.includes(chap);
   let h=baby?'bebe':L.h;
-  if(cobre&&VOLUMOSOS.includes(h))h='curto';
-  const fs=L.fs||'oval';
-  const FACE={oval:'M38 54C38 37 48 28 60 28C72 28 82 37 82 54C82 70 72 84 60 84C48 84 38 70 38 54Z',redondo:'M37 54C37 37 47 28 60 28C73 28 83 37 83 54C83 71 73 82 60 82C47 82 37 71 37 54Z',quadrado:'M38 50C38 35 48 28 60 28C72 28 82 35 82 50L81 67Q80 83 60 84Q40 83 39 67Z',longo:'M39 52C39 35 48 27 60 27C72 27 81 35 81 52C81 72 72 87 60 87C48 87 39 72 39 52Z'}[fs]||'';
-  const H=cabelo(h,hc),cob=corpoRoupa(roupa,L.sh,tone,id,fem);
-  let s=`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${id}b" cx=".3" cy=".25" r=".95"><stop offset="0" stop-color="${mixCor(fundo,.55)}"/><stop offset="1" stop-color="${fundo}"/></radialGradient><radialGradient id="${id}f" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="${mixCor(tone,.22)}"/><stop offset=".7" stop-color="${tone}"/><stop offset="1" stop-color="${mixCor(tone,.14,'#000000')}"/></radialGradient><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><circle cx="60" cy="60" r="60" fill="url(#${id}b)"/><circle cx="60" cy="60" r="58.5" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="3"/><g transform="translate(60 70) scale(${sc}) translate(-60 -70)">`;
-  // atrás do corpo
+  if(cobre&&VOLUMOSOS.includes(h))h=h==='dread'?'dread':h==='cachoslongos'?'ondulado':h==='afro'||h==='cacheado'?'cacheado':'curto';
+  const fs=L.fs||'oval',H=cabelo(h,hc);
+  const Li=(d,w=1.8,c=TINTA)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const Pt=(d,f,w=2)=>`<path d="${d}" fill="${f}"${w?` stroke="${TINTA}" stroke-width="${w}" stroke-linejoin="round"`:''}/>`;
+  const tem=k=>ac.includes(k);
+  // fundo chapado com raios de sol, de uma cor que acompanha a pessoa a vida toda
+  let z=0;for(const ch of cor+fs+(L.n||'')+(L.e||'')+(L.t??1)+g)z=(z*31+ch.charCodeAt(0))>>>0;
+  const fundo=FUNDOS_AV[z%FUNDOS_AV.length],raio=mixCor(fundo,.3,'#fff1c9');
+  let raios='';for(let i=0;i<14;i++){const a=i*Math.PI/7+.11,b=a+.2;raios+=`M60 66L${nAv(60+90*Math.cos(a))} ${nAv(66+90*Math.sin(a))}L${nAv(60+90*Math.cos(b))} ${nAv(66+90*Math.sin(b))}Z`}
+  let s=`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><clipPath id="${id}c"><circle cx="60" cy="60" r="60"/></clipPath><g clip-path="url(#${id}c)"><rect width="120" height="120" fill="${fundo}"/><path d="${raios}" fill="${raio}"/>`;
+  s+=`<g transform="${baby?'translate(2 21) scale(.96)':kid?`translate(${nAv(3-age*.05)} ${nAv(18-age*.55)}) scale(${nAv((.93+age*.002)*1000)/1000})`:'translate(3.6 10) scale(.94)'}">`;
+  // corpo: criança tem ombro estreito e pescoço curto
+  const corpoG=baby?'translate(20 -11) scale(.68 .99)':kid?`translate(${nAv(17-age*.9)} ${nAv(-5+age*.35)}) scale(${nAv((.72+age*.015)*100)/100} .97)`:'';
   s+=H.b||'';
-  s+=cob.pre;
-  // pescoço
-  s+=`<rect x="52" y="72" width="16" height="19" rx="3" fill="${tone}"/><path d="M52 80q8 8 16 0v10q-8 4-16 0z" fill="rgba(0,0,0,.13)"/>`;
-  // roupa
-  s+=cob.s;
-  s+=H.m||'';
-  // orelhas e rosto
-  s+=`<ellipse cx="38" cy="58" rx="4" ry="6" fill="${tone}"/><ellipse cx="82" cy="58" rx="4" ry="6" fill="${tone}"/><ellipse cx="38.4" cy="58.4" rx="1.8" ry="3.4" fill="rgba(0,0,0,.14)"/><ellipse cx="81.6" cy="58.4" rx="1.8" ry="3.4" fill="rgba(0,0,0,.14)"/>`;
-  s+=`<path d="${FACE}" fill="url(#${id}f)" stroke="rgba(70,35,10,.2)" stroke-width="1"/>`;
-  s+=`<path d="M44 78Q60 90 76 78" stroke="rgba(0,0,0,.05)" stroke-width="3" fill="none"/>`;
-  // cabelo da frente
-  if(cobre){s+=h==='bebe'||['careca','raspado'].includes(h)?'':`<path d="M38 54Q37 46 41 42L44 50Z" fill="${hc}"/><path d="M82 54Q83 46 79 42L76 50Z" fill="${hc}"/>`}
-  else s+=H.f||'';
-  if(!['bebe','careca','raspado','calvicie'].includes(h)&&!cobre&&!['crespo','bantu','afro','cacheado','dread','cachoslongos'].includes(h))s+=`<path d="M44 38q10-9 23-5" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  // sobrancelhas
-  const br=L.h==='careca'||L.hc==='#e2ddd3'?'#5a4030':bc,triste=mood<30,alegre=mood>=75,yy=baby?49:47;
-  const sob=triste?`<path d="M44 ${yy+1.5}q5 ${-3} 10 ${-2}M66 ${yy-.5}q5 ${-1} 10 ${2}" `:`<path d="M44 ${yy}q5-3.4 10-.6M66 ${yy-.6}q5-2.8 10 .6" `;
-  s+=sob+`stroke="${br}" stroke-width="${fem?2.2:3.2}" fill="none" stroke-linecap="round"/>`;
-  // olhos
-  const er=baby?3.9:kid?3.4:3.1,ey=baby?56:55,iris=age>=60?'#5d5a55':(L.e||'#33200f');
-  for(const cx of [51,69]){
-    s+=`<ellipse cx="${cx}" cy="${ey}" rx="${er+1.8}" ry="${er+.9}" fill="#fff"/><circle cx="${cx}" cy="${ey+.2}" r="${er}" fill="${iris}"/><circle cx="${cx}" cy="${ey+.2}" r="${er*.5}" fill="#0c0805"/><circle cx="${cx+1}" cy="${ey-1.2}" r="1.15" fill="#fff"/>`;
-    s+=`<path d="M${cx-er-1.8} ${ey-.4}q${er+1.8} ${-er-2.6} ${2*er+3.6} 0" stroke="rgba(0,0,0,.5)" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+  const pl=fem||kid?'M50 62L50 90L72 90L70 70Z':'M47 60L46 90L75 90L73 68Z';
+  s+=`<g${corpoG?` transform="${corpoG}"`:''}>`+corpoRoupa(roupa,L.sh,tone,id,fem||age<16,som);
+  s+=Pt(pl,tone,0)+Pt(fem||kid?'M50 66L50 84Q60 93 72 80L70 72Z':'M47 66L46 84Q60 95 75 80L73 72Z',som,0)+Li(fem||kid?'M50 64L49.5 87M70.5 76L72 87':'M47 64L46 87M73.5 76L75 87',2)+'</g>';
+  if(tem('tatuagem')&&age>=16)s+=Li('M51 82q3-4 5 0t5 0M54 77l2 3l3-2','1.6','#24407a');
+  if(tem('colar')&&age>=10)s+=Li('M47 88Q60 108 74 88',3,TINTA)+Li('M47 88Q60 108 74 88',1.5,'#f2b134')+`<circle cx="61" cy="100" r="3.4" fill="#f2b134" stroke="${TINTA}" stroke-width="1.4"/>`;
+  if(tem('corrente')&&age>=14)s+=Li('M45 88Q60 116 76 88',5.4,TINTA)+`<path d="M45 88Q60 116 76 88" stroke="#f2b134" stroke-width="3" stroke-dasharray="3 1.3" fill="none"/>`;
+  // cabeça
+  const Q0={
+    oval:fem?'Q83.5 52 82 59Q78 73 67.5 78.5Q53 75 45 62':'Q84 52 82.5 60Q79 74 68 79.5Q53 77 45 63',
+    redondo:'Q85.5 53 84.5 62Q81 75 68 77.5Q50 77 44 62',
+    quadrado:'Q84 52 83 61L80.5 73Q75 80 67 80L58 78.5Q49 73 45 62',
+    longo:'Q83.5 52 82 62Q79 77 68.5 84Q55 80 45 64'}[fs];
+  const CAB=baby?'M42 61Q30 54 31 38Q33 10 60 10Q86 11 86.5 36Q85.5 43 86 47Q91 56 87 64Q81 74 66 74Q48 74 42 61Z':kid?'M43.5 62Q32 55 32.5 39Q34 11 60 11Q84 12 84 36Q83 42 83.5 47Q87.5 55 85 63Q80 75.5 67.5 76.5Q51 75.5 43.5 62Z':`M45 63Q33 55 33 39Q34 12 60 12Q83 13 83 36Q82 42 82 46${Q0}Z`;
+  s+=Pt(CAB,tone,2.2);
+  // sombra talhada na lateral do rosto, com pontas de goiva
+  const cla=`<clipPath id="${id}h"><path d="${CAB}"/></clipPath>`;
+  s+=cla+`<g clip-path="url(#${id}h)"><path d="${kid?'M28 40L40 40Q42 60 60 72L70 86L28 86Z':'M30 36L47 36L50 48L46.5 52L56 57L48.5 58.5L59 64L52 65L64 71L57 71.5Q63 77 72 77L70 86L30 86Z'}" fill="${som}"/>${fem||kid?'':`<path d="M83 62L77 64L82 67L74 71L79 73L70 77L80 80L88 66Z" fill="${som}"/>`}<path d="M73 29Q80 33 80 40Q75 33 66 31Z" fill="${brilho}" opacity=".75"/></g>`;
+  const orelha=`<path d="M46.5 47Q38 41 36.5 49Q37 60 45.5 61Z" fill="${tone}" stroke="${TINTA}" stroke-width="2" stroke-linejoin="round"/>`+Li('M43.5 50Q39.5 48 40 53L43 55',1.5);
+  // expressão
+  const triste=mood<30,alegre=mood>=75,dy=baby?8:kid?5:0,ek=baby?1.55:kid?1.32:fem?1.06:1;
+  const iris=L.e||'#33200f';
+  s+=`<g transform="translate(0 ${dy})">`;
+  if(tem('blush')&&age>=12)s+=`<path d="M49 47Q54 40 62 46L60 42Q54 37 49 47ZM70 46Q75 40 80.5 45Q77 37 70 46Z" fill="#8d3fa8" opacity=".75"/>`;
+  s+=`<path d="M50.5 57l7-1.6l-5 3l6.5-.6l-5 2.6Z" fill="${tem('blush')?'#e5406a':mixCor(tone,.5,'#e0523f')}" opacity="${tem('blush')?.95:kid||fem?.85:.45}"/><path d="M76 57l5.5-1.6l-3.5 2.8l3-.2l-3.5 2.4Z" fill="${tem('blush')?'#e5406a':mixCor(tone,.5,'#e0523f')}" opacity="${tem('blush')?.95:kid||fem?.85:.45}"/>`;
+  // olhos amendoados, pálpebra pesada
+  const ab=baby?1.5:kid?1.28:1,ir=baby?1.35:kid?1.18:1;
+  const olho=(cx,cy,w)=>{
+    const a=(baby?4.5:5.6)*w*ek,b=3.6*ek*ab,o=alegre?.82:1,am=cor==='Amarela'||cor==='Indígena'?1.1:0;
+    return `<path d="M${nAv(cx-a)} ${nAv(cy+.8)}Q${nAv(cx-1)} ${nAv(cy-b*1.35*o)} ${nAv(cx+a)} ${nAv(cy-.4-am)}Q${nAv(cx+1)} ${nAv(cy+b*o)} ${nAv(cx-a)} ${nAv(cy+.8)}Z" fill="#fff8ea"/>`
+      +`<ellipse cx="${nAv(cx+.9)}" cy="${nAv(cy-.1)}" rx="${nAv(2.5*w*ek*ir)}" ry="${nAv(2.6*ek*o*ir)}" fill="${iris}"/><circle cx="${nAv(cx+1)}" cy="${nAv(cy-.1)}" r="${nAv(1.25*ek*ir)}" fill="#0d0705"/><circle cx="${nAv(cx+1.9)}" cy="${nAv(cy-1.1)}" r="${nAv(.75*ek*ir)}" fill="#fff"/>`
+      +Li(`M${nAv(cx-a-.4)} ${nAv(cy+1)}Q${nAv(cx-1)} ${nAv(cy-b*1.45*o)} ${nAv(cx+a+.4)} ${nAv(cy-.5-am)}`,fem&&age>=12?2.5:2)
+      +Li(`M${nAv(cx-a*.4)} ${nAv(cy+b*.72*o)}Q${nAv(cx+1)} ${nAv(cy+b*.8*o)} ${nAv(cx+a*.8)} ${nAv(cy+.8)}`,.9);
+  };
+  s+=olho(56.5,49,1)+olho(75,48.5,.8);
+  if(fem&&age>=10)s+=Li('M50.8 49.5L47.6 47.3M52.2 47.2L50 44.6',1.5)+Li('M79.3 47.4L81.6 45.6',1.4);
+  // sobrancelhas com cara de talho
+  const br=['#e2ddd3','#c9a24a','#d9a066'].includes(L.hc)&&!old?mixCor(L.hc,.5,'#4a2c18'):bc,bw=baby?1:kid?1.7:fem?1.9:3.1,ta=triste?2.6:0,al=alegre?-1:0;
+  s+=`<path d="M49 ${nAv(43.5+ta+al)}Q55 ${nAv(38.5+al)} 63.5 ${nAv(42.2-ta+al)}Q56 ${nAv(38.5+bw+1+al)} 49 ${nAv(43.5+ta+al)}Z" fill="${br}" stroke="${br}" stroke-width="${nAv(bw*.5)}" stroke-linejoin="round"/><path d="M70.5 ${nAv(42.2-ta+al)}Q76 ${nAv(38.5+al)} 81.5 ${nAv(42.5+ta+al)}Q76 ${nAv(38.5+bw+1+al)} 70.5 ${nAv(42.2-ta+al)}Z" fill="${br}" stroke="${br}" stroke-width="${nAv(bw*.5)}" stroke-linejoin="round"/>`;
+  // nariz de verdade, com ponte, asa e narina
+  const N=L.n||'medio';
+  if(kid)s+=Li('M69.5 53.5Q71.5 56 69.5 56.8Q67.5 57.3 66.5 56',1.7);
+  else s+={
+    fino:Pt('M66.5 47L65 58.5L70 60Z',som,0)+Li('M69 45Q70 51 72.8 56.5Q73 59.5 69.5 60Q67 60.2 65.8 58.8',1.9),
+    medio:Pt('M66 47L63 58.5L69.5 61Z',som,0)+Li('M68.5 45Q69.5 51 73.5 56.5Q74 60 70 60.5L66 60.5Q62.5 60 64 56.5',2),
+    largo:Pt('M65.5 48L61.5 58L69 61.5Z',som,0)+Li('M68.5 46Q69 51 74 55.5Q76.5 59.5 72.5 61Q69 62 65.5 61Q60.5 60.5 62.5 55.8',2.1)
+  }[N]+`<ellipse cx="${N==='largo'?68.4:68}" cy="59.6" rx="1.7" ry=".9" fill="${TINTA}"/>`;
+  if(!kid)s+=`<path d="M69.8 50L71.6 55" stroke="${brilho}" stroke-width="1.5" stroke-linecap="round"/>`;
+  s+='</g>';
+  // barba, boca e bigode
+  if(age>=16&&L.b&&L.b!=='nenhuma')s+=barbaSvg(L.b,bc,fs);
+  const my=baby?0:kid?.6:0,lab=tem('batom')&&age>=12?'#c4123f':mixCor(tone,fem&&!kid?.62:.42,claro?'#b83a45':'#7c1f2b'),labE=mixCor(lab,.3,'#3a0a14');
+  s+=`<g transform="translate(${baby||kid?68*.12:0} ${nAv(my+(baby||kid?69*.12:0))}) scale(${baby||kid?.88:1})">`;
+  if(triste)s+=Pt('M61 71Q65 67 69 67.8Q73 67 76.5 70Q72 70 69 70.5Q65 70 61 71Z',labE,0)+Pt('M63 71Q69 69.8 75 70.5Q72 74.5 68.5 74.3Q65 74 63 71Z',lab,0)+Li('M60.5 71.8Q65 69.3 69 70.3Q73 69.3 77 71',1.9);
+  else if(alegre&&baby)s+=Pt('M62 66.5Q69 68.5 76 66Q75 74 69 74Q63 74 62 66.5Z',labE,1.7)+Pt('M65 71.5Q69 69.5 73 71.2Q71 73.5 69 73.5Q66 73.5 65 71.5Z','#e0707f',0);
+  else if(alegre)s+=Pt('M59.5 66Q69 68.5 79 65Q77.5 75.5 69 76Q61.5 75 59.5 66Z',lab,1.9)+Pt('M61.5 67.6Q69 69.6 77.3 66.8Q76.8 70 75.5 71Q69 72.6 63 71Z','#fffaf0',0)+Li('M58.3 67.2Q58.6 65.4 60.2 64.8M80 66Q80 64.5 78.8 63.8',1.5);
+  else if(mood>=45)s+=Pt('M60.5 68.2Q65 66 68.5 67Q73 65.6 77.5 67Q73 69.5 69 69.8Q64 70 60.5 68.2Z',labE,0)+Pt('M62 69Q69 70.5 76.5 67.8Q74 74 69 74Q64.5 73.5 62 69Z',lab,0)+Li('M59.5 67.5Q64 70 69 69.6Q74.5 69.3 78.8 66.2',1.9);
+  else s+=Pt('M61 69.5Q65 66.5 69 67.5Q73 66.5 77 69Q69 70.5 61 69.5Z',labE,0)+Pt('M62.5 69.7Q69 70.5 75.5 69.2Q73 74 69 74Q65 73.7 62.5 69.7Z',lab,0)+Li('M60.5 69.7Q69 70.7 77.5 69',1.9);
+  s+='</g>';
+  // a idade aparece nos sulcos
+  if(age>=40)s+=Li('M60.5 62Q57 65.5 57.5 70M79.3 60.5Q81 63 80 66.5',1.2)+Li('M47.8 51.5l-2.5 1.5M48 53l-1.6 2.4',1.1);
+  if(age>=50&&!cobre)s+=Li('M57 33Q66 30.5 77 33.5',1.2)+Li('M59 36.5Q67 34.5 76 37',1.1);
+  if(old)s+=Li('M52 54.5Q56 57.5 61 54.5M71.5 54Q75 56.5 79 53.5',1.2)+Li('M52.5 64l3 5.5',1.1)+Li('M52 82Q55 86 54.5 91',1.2);
+  if(tem('sardas')&&!baby)s+=`<g fill="${mixCor(tone,.6,'#7a2d12')}" transform="translate(0 ${dy})">${[[53,56],[56,58.5],[60,56],[62,59],[51,59],[76,55.5],[78,58],[75,59.5],[80,55]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1"/>`).join('')}</g>`;
+  if(tem('pinta')&&!baby)s+=`<circle cx="60" cy="64.5" r="1.4" fill="${TINTA}"/>`;
+  if(tem('cicatriz')&&age>=8)s+=Li('M53 36L60 57',1.7,'#9c3030')+Li('M52.5 40l4-1.6M57 55l4-1.6M55 38l0 0',1.3,'#9c3030');
+  if(tem('piercing')&&age>=14)s+=`<circle cx="64.5" cy="58" r="1.5" fill="#f4f6fa" stroke="${TINTA}" stroke-width=".8"/>`;
+  // cabelo e orelha: no cabelo curto a orelha fica por cima
+  if(!H.o)s+=orelha;
+  if(!cobre)s+=H.f||'';
+  else if(!['bebe','careca','raspado'].includes(h))s+=H.o?`<path d="M47.5 53L42 46Q37 46 36 57Q29 47 31 34L51 30Q50 44 47.5 53Z" fill="${hc}" stroke="${TINTA}" stroke-width="2" stroke-linejoin="round"/>`:H.f||'';
+  if(H.o||!H.f)s+=orelha;
+  if(chap!=='nenhum')s+=chapeu(chap,L.sh);
+  if(tem('piercingsob')&&age>=14)s+=Li('M50 43.5L52.5 39',2.6)+Li('M50 43.5L52.5 39',1.3,'#f4f6fa');
+  // óculos em três quartos: a lente de longe é mais estreita
+  const oy=dy,lente=baby?'':tem('oculossol')?'sol':tem('oculosq')?'q':tem('oculos')?'r':'';
+  if(lente){
+    const l1=lente==='r'?'M56.5 41.5a8 8 0 1 0 .01 0Z':'M48 43L65 42.5Q66 56 57.5 57Q48 57 48 43Z',l2=lente==='r'?'M75.5 41.5a6.3 7.7 0 1 0 .01 0Z':'M69.5 42.5L82.5 42.5Q83 55 76 56Q69 56 69.5 42.5Z';
+    s+=`<g transform="translate(0 ${oy})"><path d="${l1}${l2}" fill="${lente==='sol'?'#17120f':'#dff1f5'}" fill-opacity="${lente==='sol'?1:.28}" stroke="${lente==='r'?'#b0302f':TINTA}" stroke-width="2.2" stroke-linejoin="round"/>`+Li('M64.5 47.5Q67 45.5 69.5 47.5M48.5 47L41 49',2.2,lente==='r'?'#b0302f':TINTA)+Li(lente==='sol'?'M52 46l5 6M73 46l3.5 5':'M53 46l3 3M73.5 46l2 2.5',1.6,'#fff')+'</g>';
   }
-  if(fem&&age>=10)s+=`<path d="M45 ${ey-2.6}l-2-1.6M47 ${ey-3.6}l-1-2M73 ${ey-3.6}l1-2M75 ${ey-2.6}l2-1.6" stroke="rgba(0,0,0,.55)" stroke-width="1.1" stroke-linecap="round"/>`;
-  if(ac.includes('blush')&&age>=12)s+=`<path d="M44.5 ${ey-3}q6.5-5 13 0" stroke="#a24dbd" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".5"/><path d="M62.5 ${ey-3}q6.5-5 13 0" stroke="#a24dbd" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".5"/>`;
-  s+=`<circle cx="44.5" cy="64" r="5" fill="#ff5d73" opacity="${ac.includes('blush')?.38:alegre?.26:.16}"/><circle cx="75.5" cy="64" r="5" fill="#ff5d73" opacity="${ac.includes('blush')?.38:alegre?.26:.16}"/>`;
-  // nariz
-  const nz={fino:'M60 58q-2 6.4-.4 8.2q1.8 1 3.6-.4',medio:'M60 58q-3.4 6.6-.6 8.6q2.4 1.2 4.4-.6',largo:'M60 58q-4.6 6.8-2.6 9q2.6 1.8 6.2-.2'}[L.n||'medio'];
-  s+=`<path d="${nz}" stroke="rgba(0,0,0,.26)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="61.6" cy="61.6" r="1.1" fill="rgba(255,255,255,.35)"/>`;
-  if(L.n==='largo')s+=`<circle cx="57.6" cy="67.2" r=".8" fill="rgba(0,0,0,.3)"/><circle cx="62.4" cy="67.2" r=".8" fill="rgba(0,0,0,.3)"/>`;
-  // barba
-  if(age>=16&&L.b&&L.b!=='nenhuma')s+=barbaSvg(L.b,bc);
-  // boca
-  const lab=ac.includes('batom')?'#c2185b':fem&&age>=12?'#b8465d':'#7a2e2e',lw=ac.includes('batom')?3.2:2.3;
-  s+=triste?`<path d="M53 73q7-4.4 14 0" stroke="${lab}" stroke-width="${lw}" fill="none" stroke-linecap="round"/>`
-    :alegre?`<path d="M52 69.4q8 .8 16 0q-1.4 9.2-8 9.2t-8-9.2z" fill="${ac.includes('batom')?'#9d1049':'#8a2f3a'}"/><path d="M53.6 69.9q6.4 1.6 12.8 0v2.1q-6.4 1.4-12.8 0z" fill="#fff"/><path d="M56 75.6q4 2 8 0" stroke="#d9667a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
-    :mood>=45?`<path d="M53 70q7 5.4 14 0" stroke="${lab}" stroke-width="${lw}" fill="none" stroke-linecap="round"/>`
-    :`<path d="M54 71.4q6 1.6 12 0" stroke="${lab}" stroke-width="${lw}" fill="none" stroke-linecap="round"/>`;
-  if(age>=40)s+=`<path d="M47 41.5q13-3 26 0M47 44q13-2.4 26 0" stroke="rgba(0,0,0,.11)" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M45.6 66q-2.6 5 .8 9.4M74.4 66q2.6 5-.8 9.4" stroke="rgba(0,0,0,.15)" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
-  if(age>=55)s+=`<path d="M46 60.5q3 1.6 6 0M68 60.5q3 1.6 6 0" stroke="rgba(0,0,0,.14)" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
-  // chapéu
-  if(chap!=='nenhum')s+=chapeu(chap,L.sh,hc);
-  // acessórios
-  if(ac.includes('sardas')&&!baby)s+=`<g fill="rgba(120,60,20,.4)">${[[49,62],[53,64],[46,66],[71,62],[67,64],[74,66],[60,61]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1"/>`).join('')}</g>`;
-  if(ac.includes('pinta')&&!baby)s+=`<circle cx="66.5" cy="69.5" r="1.1" fill="#3a2418"/>`;
-  if(ac.includes('cicatriz')&&age>=8)s+=`<path d="M73 42L77 53" stroke="rgba(150,70,70,.75)" stroke-width="1.5" stroke-linecap="round"/><path d="M72 46l3-1M73 50l3-1" stroke="rgba(150,70,70,.6)" stroke-width="1"/>`;
-  if(ac.includes('brinco')&&age>=8)s+=`<circle cx="38" cy="68" r="3.6" fill="none" stroke="#f5c542" stroke-width="1.6"/><circle cx="82" cy="68" r="3.6" fill="none" stroke="#f5c542" stroke-width="1.6"/>`;
-  if(ac.includes('perola')&&age>=8)s+=`<circle cx="38" cy="65.6" r="2.3" fill="#f6f1e6" stroke="#cfc7b2" stroke-width=".6"/><circle cx="82" cy="65.6" r="2.3" fill="#f6f1e6" stroke="#cfc7b2" stroke-width=".6"/>`;
-  if(ac.includes('piercing')&&age>=14)s+=`<circle cx="57" cy="64.5" r="1.2" fill="#d9dde3"/>`;
-  if(ac.includes('piercingsob')&&age>=14)s+=`<path d="M70 44.6l5-1.8" stroke="#d9dde3" stroke-width="1.4" stroke-linecap="round"/><circle cx="70" cy="44.6" r="1.2" fill="#d9dde3"/><circle cx="75" cy="42.8" r="1.2" fill="#d9dde3"/>`;
-  if(ac.includes('tatuagem')&&age>=16)s+=`<path d="M54 82q3-2 6 0q3 2 6 0" stroke="#2b3a67" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M60 78v4M57.6 79.5l4.8 1" stroke="#2b3a67" stroke-width="1" opacity=".7"/>`;
-  if(ac.includes('colar')&&age>=10)s+=`<path d="M48 88.6Q60 101 72 88.6" stroke="#f5c542" stroke-width="1.1" fill="none"/><circle cx="60" cy="98.6" r="2.1" fill="#f5c542"/>`;
-  if(ac.includes('corrente')&&age>=14)s+=`<path d="M46 89Q60 109 74 89" stroke="#f5c542" stroke-width="2.6" stroke-dasharray="2.4 1.2" fill="none"/><circle cx="60" cy="104" r="3.6" fill="#f5c542" stroke="#c99a1c" stroke-width="1"/>`;
-  const oc=!old&&!baby;
-  if(ac.includes('oculos')&&oc)s+=`<circle cx="51" cy="55" r="7" fill="rgba(180,220,255,.14)" stroke="#222" stroke-width="1.6"/><circle cx="69" cy="55" r="7" fill="rgba(180,220,255,.14)" stroke="#222" stroke-width="1.6"/><path d="M58 55h4M44 54L38 53M76 54L82 53" stroke="#222" stroke-width="1.5"/>`;
-  else if(ac.includes('oculosq')&&oc)s+=`<rect x="43.5" y="49" width="15" height="12" rx="3.5" fill="rgba(180,220,255,.14)" stroke="#1f2937" stroke-width="1.8"/><rect x="61.5" y="49" width="15" height="12" rx="3.5" fill="rgba(180,220,255,.14)" stroke="#1f2937" stroke-width="1.8"/><path d="M58.5 53h3M43.5 52L38 53M76.5 52L82 53" stroke="#1f2937" stroke-width="1.6"/>`;
-  else if(ac.includes('oculossol')&&oc)s+=`<path d="M42 50h17q1 9-4 11q-6 2-11-1q-3-3-2-10z" fill="#101419" opacity=".9"/><path d="M61 50h17q1 7-2 10q-4 3-10 1q-6-2-5-11z" fill="#101419" opacity=".9"/><path d="M59 52h2M42 51L38 53M78 51L82 53" stroke="#101419" stroke-width="1.6"/><path d="M45 52l4 0M64 52l4 0" stroke="#fff" stroke-width="1.3" opacity=".35" stroke-linecap="round"/>`;
-  if(old)s+=`<circle cx="51" cy="55" r="7" fill="none" stroke="#4a4a4a" stroke-width="1.6"/><circle cx="69" cy="55" r="7" fill="none" stroke="#4a4a4a" stroke-width="1.6"/><path d="M58 55h4" stroke="#4a4a4a" stroke-width="1.6"/>`;
-  if(ac.includes('fone')&&age>=8&&chap==='nenhum')s+=`<path d="M37 56Q36 20 60 20Q84 20 83 56" stroke="#2b2f36" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="32" y="52" width="8" height="15" rx="4" fill="#2b2f36"/><rect x="80" y="52" width="8" height="15" rx="4" fill="#2b2f36"/><rect x="33.6" y="55" width="3" height="9" rx="1.5" fill="#4b5563"/><rect x="83.4" y="55" width="3" height="9" rx="1.5" fill="#4b5563"/>`;
-  return s+'</g></svg>';
+  if(tem('brinco')&&age>=8)s+=`<circle cx="42" cy="66" r="4.6" fill="none" stroke="${TINTA}" stroke-width="3.8"/><circle cx="42" cy="66" r="4.6" fill="none" stroke="#f2b134" stroke-width="1.9"/>`;
+  if(tem('perola')&&age>=8)s+=`<circle cx="42" cy="63" r="3" fill="#fffaf0" stroke="${TINTA}" stroke-width="1.5"/>`;
+  if(tem('fone')&&age>=8&&chap==='nenhum')s+=Li('M41 46Q34 3 60 4Q72 4 78 11',7.2)+Li('M41 46Q34 3 60 4Q72 4 78 11',3.6,'#e23d5b')+Pt('M35 44Q41 40 46 45L47 61Q42 66 36 61Z','#e23d5b')+Li('M40 48L41 58',1.6,'#ffd6c2');
+  return s+'</g></g></svg>';
 }
 const meAv=(bg)=>avatar(P.look,P.g,P.age,P.cor,P.s.fel,bg);
 // A aparência dos outros não pode mexer na sequência de sorteios do jogo: os campos antigos mantêm a mesma conta de sorteios
