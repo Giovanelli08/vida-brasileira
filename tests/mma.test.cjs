@@ -487,3 +487,49 @@ test('0.45.3 depois de curar há um ano de folga sem novas lesões', () => {
   j.anoLesaoMMA();
   assert.equal(p.mmaImune, 0);
 });
+
+test('0.45.4 a lesão cura em cada arte marcial, com a vida seguindo pela virada de ano real', () => {
+  for (const art of ['muaythai', 'boxe', 'kickboxing', 'wrestling', 'judo', 'karate', 'taekwondo', 'capoeira', 'lutalivre']) {
+    const j = jogo({ seed: 31 });
+    treina(j, art, 30, 1);
+    const p = j.personagem();
+    p.mmaLes = { nome: 'Lesão no ombro', anos: 2 };
+    j.ageUp(); j.fechar();
+    assert.ok(p.mmaLes && p.mmaLes.anos === 1, art + ': depois de 1 ano falta 1');
+    j.ageUp(); j.fechar();
+    assert.equal(p.mmaLes, null, art + ': curou depois de 2 anos');
+    assert.equal(p.mmaImune >= 0, true);
+  }
+});
+
+test('0.45.4 lesão cura mesmo com a carreira de MMA aposentada ou os treinos pausados', () => {
+  const j = jogo({ seed: 32 });
+  const p = j.personagem();
+  treina(j, 'boxe', 30, 1);
+  p.artes.boxe.parou = true;
+  p.mmaLes = { nome: 'Mão quebrada', anos: 1 };
+  j.ageUp(); j.fechar();
+  assert.equal(p.mmaLes, null);
+  const k = jogo({ seed: 33 });
+  const q = k.personagem();
+  q.mma = { aposentado: true, parou: true, usos: {}, patro: [] };
+  q.mmaLes = { nome: 'Mão quebrada', anos: 1 };
+  k.ageUp(); k.fechar();
+  assert.equal(q.mmaLes, null);
+});
+
+test('0.45.4 ninguém fica lesionado por mais de 2 anos seguidos treinando muito', () => {
+  for (const art of ['muaythai', 'kickboxing', 'lutalivre']) {
+    const j = jogo({ seed: 40, age: 20, m: 5000000 });
+    treina(j, art, 40, 3);
+    const p = j.personagem();
+    let seguidos = 0, max = 0;
+    for (let a = 0; a < 12; a++) {
+      j.ageUp(); j.fechar();
+      if (!p.vivo) break;
+      p.s.sau = 90;
+      seguidos = p.mmaLes ? seguidos + 1 : 0; max = Math.max(max, seguidos);
+    }
+    assert.ok(max <= 2, art + ': lesionado por ' + max + ' anos seguidos');
+  }
+});
