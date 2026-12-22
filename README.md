@@ -4,6 +4,15 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.46 — Ringue, a rede social das lutas
+
+- **Nasce com a fama:** quando a sua fama no mundo da luta passa de um limite (em qualquer arte marcial, no MMA ou no Jiu-Jitsu), fãs e outros lutadores criam o seu perfil no **Ringue**, a rede social dos lutadores. Aparece um aviso e a rede entra em Fama e redes sociais. Quem ainda não tinha redes ganha os perfis com o nicho "Lutas e artes marciais". Quem já tinha mantém o nicho e ganha o Ringue.
+- **Formatos de post próprios:** *Clipe de luta*, *Bastidores e pesagem* e *Desafiar um rival* (o desafio rende alcance, mas custa um pouco de reputação). Os títulos usam os golpes que você aprendeu, com os nomes reais deles. Valem os mesmos limites de 3 posts por ano em cada formato.
+- **Cresce com as lutas:** cada luta de MMA e cada medalha em campeonato de arte marcial ou de Jiu-Jitsu traz seguidores no Ringue, e os posts virais aumentam a fama na luta.
+- **Dinheiro:** a partir de 5 mil seguidores o Ringue paga por visualização, e o balanço do ano soma isso à monetização das outras redes.
+- **Eventos do Ringue:** clipe que viraliza (com opção de vender camisetas), rival que provoca, academia que pede divulgação e polêmica sobre o corte de peso.
+- 9 novos testes (535 no total).
+
 ## Versão 0.45.4 — Lesão infinita no Jiu-Jitsu e revisão de todas as artes
 
 - **Corrigido:** no Jiu-Jitsu a lesão só diminuía quando o treino do ano corria normal. Com o treino pausado (ou sem dinheiro para a mensalidade), ela ficava para sempre. Agora cura todo ano, com o treino pausado ou não.
