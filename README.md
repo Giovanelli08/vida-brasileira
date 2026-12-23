@@ -4,6 +4,18 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.63 — Pets
+
+- **397 raças de cachorro e 85 de gato**, cada uma desenhada com corpo, orelha, rabo, pelo e pelagem próprios. A lista segue a FCI e as principais associações de gatos, com as raças brasileiras. O catálogo tem busca, filtro de porte e escolha de pelagem.
+- **39 exóticos e domésticos:** dez de venda livre, onze só de criadouro autorizado e dezoito proibidos como pet.
+- **Nome escolhido pelo jogador** ao adotar ou comprar, com troca a qualquer momento.
+- **Abrigo:** adotar é grátis, e os bichos mudam todo ano. Menores de idade precisam convencer os pais.
+- **Cuidados:** passeio, brincadeira, truques, carinho, banho, castração, veterinário, concurso e foto. São três momentos por ano para cada bicho.
+- **Vida própria:** vinte acontecimentos, velhice, despedida e herança.
+- **Ibama:** bicho sem documento pode ser denunciado. Dá multa, apreensão e, na reincidência ou com espécie ameaçada, prisão. A entrega voluntária não tem multa. As regras são simplificadas.
+- Animais perigosos podem fugir ou atacar.
+- O vira-lata que aparece na infância virou um pet de verdade, e o companheiro da vida entra no filme.
+
 ## Versão 0.62 — Romance com o fantasma
 
 - **Romance no casarão:** depois de resolver o mistério, dá para convidar o fantasma para jantar. Vale também para quem já escolheu deixar o fantasma ficar.
