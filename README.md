@@ -4,6 +4,13 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.57 — Ranking e desafios no UFC
+
+- **📊 Ranking do UFC** (Carreira > MMA > Ranking): 16 rivais fixos por categoria, com cartel, estilo, idade e o histórico contra você. Dá para ver todas as categorias.
+- **🥊 Desafios:** escolha contra quem lutar, com respeito ou provocando no microfone. Cada pessoa pode aceitar ou recusar, e a chance aparece antes. Quem tem o cinturão escolhe a próxima defesa no top 5.
+- **Correção:** o ranking travava, porque metade das vitórias não mudava a posição. Agora vencer alguém acima dá a posição dessa pessoa, e vencer alguém abaixo sobe uma posição.
+- Quem está em #1 disputa o cinturão com uma vitória. O resto da categoria também luta, troca de posição e se aposenta a cada ano.
+
 ## Versão 0.56 — Superpoderes
 
 - **💥 A era dos supervilões:** um acontecimento muito raro muda o mundo. Quatorze vilões podem aparecer, atacar, ser presos e fugir, com ou sem heróis para enfrentá-los.
