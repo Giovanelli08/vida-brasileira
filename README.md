@@ -4,6 +4,28 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.58 — Guerra nuclear, aquecimento global e máquina do tempo
+
+- **☢️ Guerra nuclear** (evento muito raro, a partir de 2029): primeiro vem a tensão entre as potências, que pode esfriar. Se as bombas caírem, só entra no abrigo quem é rico, influente, tem cargo ou é da família de alguém assim. O resto tenta sobreviver do lado de fora.
+- **🥫 Mundo devastado:** o dinheiro perde o valor e a moeda vira lata de comida. É preciso cuidar de água, comida, radiação e moral, com 12 lugares para explorar, armas, roupas, companheiros e facções.
+- **📖 Sete histórias** de quatro capítulos cada, com finais diferentes conforme as escolhas.
+- **🏘️ Cidade própria:** dá para fundar, batizar e governar uma cidade, com 14 construções, leis, eventos, conselho e eleição. Quem governa mal perde o cargo.
+- **🎬 17 cenas de morte** do mundo devastado. As dos super-heróis chegaram na 0.56.
+- **🌡️ Aquecimento global:** o Presidente ganhou 12 medidas de meio ambiente. Oito pioram o clima e quatro melhoram. Quem estraga demais pode provocar um superaquecimento em etapas: ainda dá para reverter, mas, se não der, a Terra fica inabitável.
+- **🌀 Máquina do tempo:** um encontro raro permite entrar e viajar para o futuro. Por enquanto a visita dura onze segundos e deixa uma chave.
+- A herança continua no mesmo mundo: quem assume o filho recebe o ermo e a cidade como estavam.
+- Correção: os campeonatos da Twitch pareciam liberados e não respondiam quando o cansaço estava alto. Agora dá para competir com cansaço, com chance menor, e a suspensão aparece escrita no botão.
+- Correção: "Avó materno" virou "Avó materna".
+
+### Para o próximo update: o futuro
+
+O terreno está em `index.html`, no bloco `O futuro (0.58)`:
+
+1. Em `FUT_DESTINOS`, marque o destino com `pronto: true` e escreva `entrar(de)` e `ano()`.
+2. `futComeca(id, de)` guarda a origem e liga `P.futuro.ativo`. `futVolta(motivo)` devolve ao presente.
+3. O estado do destino fica em `P.futuro.mundo`, que já é salvo com o jogo.
+4. Quem entrou na máquina na 0.58 tem `P.futuro.chave = 1`, para ser reconhecido depois.
+
 ## Versão 0.57 — Ranking e desafios no UFC
 
 - **📊 Ranking do UFC** (Carreira > MMA > Ranking): 16 rivais fixos por categoria, com cartel, estilo, idade e o histórico contra você. Dá para ver todas as categorias.

@@ -108,6 +108,12 @@ test('twitch: três advertências suspendem, campeonato e situações rodam até
   assert.equal(j.occ(), 'Streamer'); assert.equal(j.infoEvento('Twitch · 🎮 Final', '').tag, 'Twitch');
 });
 
+test('copas: cansaço não trava o botão, e todo botão liberado responde', () => {
+  for (const cans of [0, 80, 100]) for (const ban of [0, 1]) { const j = jogo({ m: 50000 }), p = canal(j, 30000); p.tw.hab.cs2 = 95; p.tw.cans = cans; if (ban) { for (let i = 0; i < 3; i++) j.twStrike(); j.fechar(); }
+    for (let n = 0; n < 4; n++) { p.tw.torn = 0; j.fechar(); assert.equal(j.twTorneio('cs2', n), !ban, `cansaço ${cans}, copa ${n}`); if (!ban) roda(j); } j.fechar(); p.tw.torn = 0;
+    j.aba('comp'); const h = j.folha('c', 'tw'), b = [...h.matchAll(/<button class="act" data-k="tw:torn[^"]*" (disabled)?/g)]; assert.equal(b.length, 4); assert.ok(b.every(x => !!x[1] === !!ban)); if (ban) assert.match(h, /suspenso/); else if (cans > 75) assert.match(h, /chance menor/); }
+});
+
 test('vidas com canal ligado passam os anos sem travar', () => {
   for (let s = 1; s <= 3; s++) { const j = jogo({ seed: s * 401, age: 16 }); canal(j, 500); j.personagem().tw.rot = 'diaria'; for (let a = 0; a < 8 && j.personagem()?.vivo; a++) { j.fechar(); j.ageUp(); let k = 0; while (j.Q.length && j.personagem()?.vivo && k++ < 200) { const q = j.Q.shift(); if (/^Twitch ·/.test(q.t)) assert.doesNotMatch(q.x + q.ch.map(c => c[0]).join(' '), /undefined|NaN|@/); if (q.ch?.length) (livres(q)[0] || q.ch[0])[1](); } } }
 });
