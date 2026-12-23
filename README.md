@@ -4,6 +4,19 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.53 — Religiões por dentro
+
+Em **Atividades > 🙏 Fé**, cada religião virou uma vida inteira. São 17 tradições, cada uma com regras próprias:
+
+- **Católica** (leigo, sacerdócio, diaconato permanente e vida consagrada, do seminário ao conclave), **Evangélica** (Assembleia de Deus, Batista, Presbiteriana, Metodista, Luterana, Congregação Cristã, neopentecostal e igreja independente), **Espírita**, **Umbanda**, **Candomblé** (nações Ketu, Angola e Jeje), **Judaica**, **Islâmica** (sunita e xiita), **Budista** (cinco escolas) e **Satanismo** (LaVey, Templo Satânico, Templo de Set e teísta).
+- Em "outras tradições": Testemunhas de Jeová, Santos dos Últimos Dias, Santo Daime, Hare Krishna, Wicca, Jurema Sagrada e Batuque do Rio Grande do Sul. Há também um caminho para quem não tem religião.
+- **Cargos:** escadas com idade, tempo de casa, conhecimento, prestígio, celibato, dedicação integral, provas com perguntas da doutrina, eleição ou nomeação. Cardeais participam do conclave e podem ser eleitos Papa, com nome papal e ações próprias.
+- **Serviços:** missa, confissão, gira, passe, búzios, psicografia, khutbah, minian, sesshin, serviço de campo e dezenas de outros, sempre com uma situação para resolver.
+- **Rituais e feitiços:** novena, vigília, banho de ervas, ebó, oferenda para cada orixá, jogo de dezesseis búzios com os odus, Hajj, zazen, feitiços da Wicca... A força cresce com a fé. O jogo não diz se foi milagre ou coincidência.
+- **Casa própria:** funde igreja, terreiro, centro, sinagoga, mussala, templo ou coven. Há nome, bairro, fiéis, caixa, registro, projetos sociais, equipe, filiais, mídia e cinco tamanhos.
+- **Corrupção:** desviar a caixa, vender milagre, comprar silêncio, trocar votos, lavar dinheiro. O dinheiro vem rápido, a suspeita cresce e a investigação pode acabar em acordo, afastamento ou prisão. Também dá para devolver e recomeçar.
+- Saves antigos continuam funcionando. As hierarquias são inspiradas nas tradições reais e simplificadas; as casas, as pessoas e os casos são fictícios.
+
 ## Versão 0.52.1 — feats com artistas reais e redes da carreira
 
 - **Convidar para um feat** agora mostra artistas brasileiros reais dos 20 estilos, de nomes em ascensão a grandes nomes, com cachê, alcance e chance de aceitar.
