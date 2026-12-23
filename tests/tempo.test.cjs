@@ -457,7 +457,7 @@ test('nascimento, menus e viradas reais em todas as regiões',()=>{
       while(j.Q.length){
         assert.ok(tentativas++<30,'fila de eventos não termina');
         const botoes=j.botoes();
-        const indice=j.Q[0].t==='Fim da vida'?botoes.length-1:botoes.findIndex(b=>!b.disabled);
+        const indice=j.Q[0].t==='Fim da vida'?j.Q[0].ch.findIndex(c=>/diário/.test(c[0])):botoes.findIndex(b=>!b.disabled);
         assert.ok(indice>=0,'evento sem escolha disponível');
         j.responder(indice);
       }
