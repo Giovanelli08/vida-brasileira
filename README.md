@@ -4,6 +4,14 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.54 — Pesca, Uber e praia
+
+- **🎣 Pesca** (Atividades > Lazer, a partir dos 5 anos): um minijogo com arremesso, fundura da isca, boia que afunda na mordida, fisgada no tempo certo e briga com tensão da linha, vara para os lados e saltos. São 57 espécies e 14 lugares: Amazônia, Pantanal, Araguaia, São Francisco, açude, represa, mangue, costão, alto-mar e outros. Há oito iscas, hora do dia, clima, varas, linhas, sonar, caiaque, álbum com recordes, companhia da família, torneio e pescaria automática. Piracema, tamanho mínimo, espécies protegidas e licença contam.
+- **🚗 Uber** (Carreira > Bicos, a partir dos 18 anos): carro próprio ou alugado, três ritmos de trabalho, nota, UberX, Comfort e Black, escolha entre corridas e 70 situações com passageiros. E o evento do lanche: alguém entra com comida, e dá para roubar.
+- **🏖️ Vendedor na praia** (Carreira > Bicos, a partir dos 7 anos): só para quem mora em cidade com praia. São 12 produtos, estoque, clima, 16 acontecimentos na areia e turistas de dez países, que pagam mais caro quando a conversa funciona. Dá para ir da cesta de palha ao quiosque.
+- **Mudança para o litoral:** São Paulo, Rio Grande do Sul, Paraná, Piauí e Pará ganharam uma cidade de praia na mudança de estado.
+- Pesos, preços e tamanhos mínimos dos peixes são aproximados.
+
 ## Versão 0.53 — Religiões por dentro
 
 Em **Atividades > 🙏 Fé**, cada religião virou uma vida inteira. São 17 tradições, cada uma com regras próprias:
