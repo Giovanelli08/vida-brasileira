@@ -56,6 +56,7 @@ test('fazer amor: escolhe o lugar, vê a contracepção e a camisinha dá menos 
     j.executarRelacao('par', i);
     j.clicar(/Chamar para a cama/);
     j.clicar(/Na sua casa/);
+    j.clicar(/Revezar/);
     assert.match(j.texto(), /toma pílula/);
     const antes = p.s.fel;
     j.clicar(comCamisinha ? /Usar camisinha/ : /Sem camisinha/);

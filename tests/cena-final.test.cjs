@@ -56,7 +56,7 @@ test('toda causa de morte do código tem uma cena própria, nunca a genérica', 
   for (const c of causas) { const k = j.CENA.chave(c); usadas.add(k); if (c !== 'problemas de saúde') assert.ok(!GERAIS.includes(k), c + ' caiu na cena genérica'); }
   console.log(causas.length + ' causas em ' + usadas.size + ' cenas');
   // nenhuma cena fica esquecida: as que faltam dependem da vida da pessoa
-  const sobra = Object.keys(j.CENA.R).filter(k => !usadas.has(k) && !GERAIS.includes(k));
+  const sobra = Object.keys(j.CENA.R).filter(k => !k.startsWith('sup') /* conferidas em superpoderes.test.cjs */ && !usadas.has(k) && !GERAIS.includes(k));
   assert.deepEqual(sobra.filter(k => !['briga', 'moto', 'carro', 'pe', 'sono', 'varanda', 'praia', 'jardim', 'invcidade'].includes(k)), []);
 });
 

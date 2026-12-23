@@ -4,6 +4,15 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.56 — Superpoderes
+
+- **💥 A era dos supervilões:** um acontecimento muito raro muda o mundo. Quatorze vilões podem aparecer, atacar, ser presos e fugir, com ou sem heróis para enfrentá-los.
+- **🧪 14 acidentes de origem:** só a escolha perigosa de cada um causa a catástrofe. Dela sai um poder sorteado, uma temporada no hospital ou o fim da vida.
+- **🦸 30 poderes:** 20 bons e 10 grotescos, cada um com ataque, defesa, resgate e discrição próprios.
+- **⚔️ Vida com poder** (Carreira > Poderes): ser herói, vilão ou esconder tudo; codinome e uniforme, treino, patrulhas, golpes, batalhas por turnos, base, Liga, identidade secreta, 24 situações de vida dupla e a chance de repetir o acidente para trocar de poder.
+- **🎬 15 cenas de morte** novas para heróis, vilões e gente comum no meio da batalha.
+- **💞 Na intimidade entre adultos,** dá para escolher ser ativo, passivo ou revezar. Cada pessoa tem a sua preferência, e combinar melhora a noite.
+
 ## Versão 0.55 — Twitch e xadrez
 
 - **💜 Twitch** (Carreira > Twitch ou Redes, a partir dos 13 anos): uma rede social nova, com canal, seguidores e inscritos próprios. São 54 categorias, quase todas com jogos reais, cada uma com público, concorrência, preço, classificação indicativa e fases de alta e de baixa.
