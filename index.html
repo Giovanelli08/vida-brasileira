@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.55</title>
+<title>Vida Brasileira — 0.56</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -345,6 +345,21 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 .tw-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tw-cat button{min-width:0;padding:10px;border-radius:12px;border:2px solid var(--linha);background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}.tw-cat button[aria-pressed=true]{border-color:#7c4dcc;background:light-dark(#f1eafc,#2a1f3d)}.tw-cat button:disabled{opacity:.5}.tw-cat b,.tw-cat small{display:block}.tw-cat b{font:700 14px/1.2 Rubik,system-ui}.tw-cat small{font-size:11.5px;color:var(--mu);margin-top:2px}
 @media(max-width:760px){.xz-m{grid-template-columns:minmax(0,1fr);padding:8px 10px}.xz-j{width:100%}.xz-n ol{max-height:92px;min-height:44px}.xz-n .tw-chat{height:150px}.tw-m{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)}.tw-top .mz-tit b{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.mz .tw-alvo{animation:none}.tw-al{transition:none}}
+/* 0.56: superpoderes */
+.mz.hb{--mf:#0d1020;--mp2:#232a4a;--ml:#3b4470;--mt:#f2f4ff;--ms:#aab3d8;--am:#ffd23f}.mz.hb .mz-top{background:linear-gradient(#26305c,#161c38)}
+.hb-ar{position:relative;flex:1;min-height:220px;overflow:hidden;background:radial-gradient(circle at 78% 45%,color-mix(in srgb,var(--c) 55%,transparent),transparent 48%),linear-gradient(#1a2148,#46325e 62%,#b3586a)}
+.hb-pre{position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(#0d1020 0 0) 0 60%/9% 60% no-repeat,linear-gradient(#141833 0 0) 14% 100%/13% 88% no-repeat,linear-gradient(#0d1020 0 0) 33% 100%/10% 66% no-repeat,linear-gradient(#141833 0 0) 50% 100%/12% 96% no-repeat,linear-gradient(#0d1020 0 0) 70% 100%/11% 72% no-repeat,linear-gradient(#141833 0 0) 88% 100%/14% 90% no-repeat,linear-gradient(#0d1020 0 0) 0 100%/100% 22% no-repeat}
+.hb-lado{position:absolute;bottom:9%;width:min(34vw,170px);aspect-ratio:1;display:grid;place-items:center}.hb-a{left:max(7%,calc(50% - 320px))}.hb-v{right:max(7%,calc(50% - 320px))}
+.hb-a svg{position:relative;width:100%;height:100%;border-radius:50%}.hb-a .hb-capa{position:absolute;inset:44% -14% -12%;border-radius:44% 44% 12% 12%;clip-path:polygon(22% 0,78% 0,100% 100%,74% 90%,50% 100%,26% 90%,0 100%)}.hb-a>i{position:absolute;right:-8%;top:-6%;font:normal 30px/1 system-ui}
+.hb-v b{font:400 min(24vw,118px)/1 system-ui;filter:drop-shadow(0 0 22px var(--c))}
+.hb-a.bate{animation:hbBate .32s}.hb-v.leva,.hb-a.leva{animation:hbLeva .3s .12s}@keyframes hbBate{45%{transform:translateX(60%) rotate(9deg)}}@keyframes hbLeva{25%{transform:translateX(-9px);filter:brightness(2.4)}65%{transform:translateX(9px)}}
+.hb-vida{position:absolute;top:10px;left:12px;width:calc(50% - 20px);font-weight:700;font-size:13px}.hb-vida.v{left:auto;right:12px;text-align:right}.hb-vida span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}.hb-vida i{display:block;height:12px;margin-top:3px;border-radius:7px;background:#000a;overflow:hidden}.hb-vida em{display:block;height:100%;transition:width .35s}.hb-vida.v em{margin-left:auto}
+.hb-dn{position:absolute;inset:26% 0 auto;pointer-events:none}.hb-dn b{position:absolute;left:18%;font:800 30px Rubik,system-ui;color:#ff8a7a;text-shadow:0 2px 0 #000;animation:hbNum 1s both}.hb-dn .v{left:auto;right:18%;color:#ffe27a}@keyframes hbNum{from{transform:translateY(20px);opacity:0}30%{opacity:1}to{transform:translateY(-26px);opacity:0}}
+.hb-pn{display:grid;gap:8px;padding:10px max(12px,calc((100% - 760px)/2)) max(12px,env(safe-area-inset-bottom));background:#161c38}.hb-pn p{margin:0;text-align:center}.hb-int{padding:7px 10px;border-radius:10px;background:#2c3563;font-weight:700}.hb-int.golpao{background:#a3221a}.hb-int.carga{background:#8a4a10}.hb-int.refem{background:#1f5a8a}.hb-tx{min-height:40px;color:#d5dbf5}.hb-inf{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--ms)}
+.hb-pn .tw-tm{width:100%;box-sizing:border-box}.hb-pn .tw-tm[hidden]{display:none}.hb-bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:112px}.mz .hb-bt button{min-height:52px;padding:4px 8px;border-radius:13px;background:var(--mp2);border:1px solid var(--ml);font-weight:800;font-size:14.5px}.mz .hb-bt .pk-g{grid-column:1/-1;background:#ffd23f;color:#241c00;font-size:20px;border:0}.mz.hb .pk-carta{background:linear-gradient(#2c3563,#161c38)}
+.mz.hb-rev{align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;overflow:auto;background:#0d1020}.hb-luz{position:absolute;inset:0;overflow:hidden;pointer-events:none}.hb-luz::before{content:'';position:absolute;left:50%;top:32%;width:150vmax;height:150vmax;margin:-75vmax;background:repeating-conic-gradient(color-mix(in srgb,var(--c) 34%,transparent) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(#000,transparent 56%);mask:radial-gradient(#000,transparent 56%);animation:hbGira 40s linear infinite}@keyframes hbGira{to{transform:rotate(1turn)}}
+.hb-rev>:not(.hb-luz){position:relative}.hb-eu{width:150px;height:150px}.hb-eu svg{width:100%;height:100%;border-radius:50%}.hb-rev.ruim .hb-eu{filter:saturate(.7) hue-rotate(38deg)}.hb-pod{margin-top:-44px;font-size:58px;line-height:1;filter:drop-shadow(0 4px 8px #000)}.hb-rev small{font-weight:700;color:var(--am)}.hb-rev h2{margin:0;font:800 30px/1.1 Rubik,system-ui}.hb-rev p{margin:0;max-width:360px}.hb-at{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;width:min(340px,100%);font-size:13px;font-weight:700;text-align:left}.hb-at i{display:block;height:8px;margin-top:3px;border-radius:5px;background:#0008;overflow:hidden}.hb-at em{display:block;height:100%}.mz .hb-rev .pk-g,.mz.hb-rev .pk-g{min-width:220px}
+@media(prefers-reduced-motion:reduce){.hb-luz::before,.hb-a.bate,.hb-v.leva,.hb-a.leva{animation:none}}
 /* 0.44: navegação do MMA e das artes marciais */
 .subtabs.mmanav:has(button:nth-child(5)){grid-template-columns:repeat(3,1fr)}.subtabs.mmanav:has(button:nth-child(5)) button,.subtabs.mmanav:has(button:nth-child(5)) button:nth-child(n+5){grid-column:span 1;font-size:12.5px;padding:10px 2px;overflow:hidden;text-overflow:ellipsis}
 /* ===== interface 0.12: coluna única, abas embaixo e listas em linhas ===== */
@@ -872,7 +887,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.55</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.56</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -900,7 +915,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.55</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.56</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -1032,6 +1047,7 @@ Object.assign(SONS,{
   cs_tiro(){ruido(1.5,.5,{vol:.26,de:900,ate:70});tom(70,1.5,.5,{vol:.28,slide:-30});tom(2400,1.7,1.8,{vol:.02})},
   cs_tiros(){[.3,.55,.7,1.1,1.25,1.9].forEach(t=>{ruido(t,.22,{vol:.16,de:800,ate:90});tom(75,t,.18,{vol:.16,slide:-30})})},
   cs_explosao(){ruido(.5,2.4,{vol:.3,de:700,ate:45});tom(58,.5,1.8,{vol:.34,slide:-18});tom(2600,1.1,2.4,{vol:.018})},
+  impacto(){ruido(0,.13,{vol:.2,de:1100,ate:140});tom(120,.12,0,{tipo:'square',vol:.06})},
   cs_queda(){tom(300,.2,.9,{vol:.08,slide:-220});ruido(1.1,1.3,{vol:.24,de:500,ate:60});tom(55,1.1,.9,{vol:.28,slide:-15})},
   cs_freio(){tom(1300,.3,1,{tipo:'sawtooth',vol:.05,slide:-500,filtro:2400});ruido(.3,1.1,{vol:.12,de:3000,ate:1200});ruido(1.45,.7,{vol:.26,de:900,ate:80});tom(60,1.45,.6,{vol:.3,slide:-20})},
   cs_motor(){tom(72,0,3.6,{tipo:'sawtooth',vol:.09,filtro:340,slide:30});tom(76,0,3.6,{tipo:'sawtooth',vol:.06,filtro:300,slide:26})},
@@ -2226,10 +2242,10 @@ const CAT_EV=[
 function infoEvento(t,x){
   let tag='',titulo=String(t),m;
   if((m=titulo.match(/^Aos (\d+) anos?\s+[—-]\s+(.*)$/))){tag='Aos '+m[1]+(m[1]==='1'?' ano':' anos');titulo=m[2]}
-  else if((m=titulo.match(/^(Prisão|Internação|Eleição|Campanha|Guerra|Regime|Atentado|Invasão|Carreira|Fé|Uber|Praia|Pesca|Twitch|Xadrez)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
+  else if((m=titulo.match(/^(Prisão|Internação|Eleição|Campanha|Guerra|Regime|Atentado|Invasão|Carreira|Fé|Uber|Praia|Pesca|Twitch|Xadrez|Super)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
   let emoji='';const em=titulo.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200d\p{Extended_Pictographic})*)\s*/u);
   if(em){emoji=em[1];titulo=titulo.slice(em[0].length)}
-  const esp={Guerra:['guerra','🪖'],Regime:['politica','👑'],Atentado:['atentado','🕯️'],Invasão:['invasao','👽'],Carreira:['carreira','💼'],Fé:['vida','🙏'],Uber:['carreira','🚗'],Praia:['lazer','🏖️'],Pesca:['lazer','🎣'],Twitch:['social','💜'],Xadrez:['lazer','♟️']}[tag];
+  const esp={Guerra:['guerra','🪖'],Regime:['politica','👑'],Atentado:['atentado','🕯️'],Invasão:['invasao','👽'],Carreira:['carreira','💼'],Fé:['vida','🙏'],Uber:['carreira','🚗'],Praia:['lazer','🏖️'],Pesca:['lazer','🎣'],Twitch:['social','💜'],Xadrez:['lazer','♟️'],Super:['invasao','🦸']}[tag];
   if(esp)return{tag,titulo,ico:emoji||esp[1],cat:esp[0]};
   const c=CAT_EV.find(e=>e[0].test(titulo))||CAT_EV.find(e=>e[0].test(String(x||'')));
   return{tag:c?c[1]:(tag||'Decisão'),titulo,ico:emoji||(c?c[2]:'✨'),cat:c?c[3]:'vida'};
@@ -4344,9 +4360,25 @@ function infoContracepcao(n){
   const nome=n.n.split(' ')[0];
   return n.contracepcao?`${nome} toma ${CONTRACEPCAO[n.contracepcao].split(' (')[0].toLowerCase()}. Mesmo assim, a pílula não protege de ISTs.`:`${nome} disse que não toma anticoncepcional. Sem camisinha, existe risco de gravidez.`;
 }
+// 0.56: cada adulto tem um jeito preferido, que só se descobre convivendo; combinar melhora a noite
+const PAPEIS_CAMA={ativo:['ativo','ativa'],passivo:['passivo','passiva'],versatil:['versátil','versátil']};
+const papelNome=(k,g)=>PAPEIS_CAMA[k][g==='F'?1:0];
+function papelPreferido(n){return n.papelCama??=['ativo','passivo','versatil'][[...String(n.id||n.n)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%3]}
+function escolherPapel(n,seguir){
+  const q=n.n.split(' ')[0],v=k=>()=>{n.papelMeu=k;(P.intimo.papel??={ativo:0,passivo:0,versatil:0})[k]++;seguir();return ''};
+  ask('Como vai ser?',n.papelVisto?`${q} costuma preferir ser ${papelNome(papelPreferido(n),n.g)}. E você, hoje?`:`${q} perguntou baixinho do que você gosta. O que você responde?`,[
+    ['Ser '+papelNome('ativo',P.g)+' · conduzir a noite',v('ativo')],['Ser '+papelNome('passivo',P.g)+' · deixar que '+q+' conduza',v('passivo')],['Revezar · um pouco de cada',v('versatil')]],false,{});
+}
+function encaixePapel(n){
+  const m=n.papelMeu;if(!m)return [0,''];const o=papelPreferido(n),q=n.n.split(' ')[0],novo=!n.papelVisto;n.papelVisto=true;n.papelMeu=null;
+  if(m==='versatil')return [1,' Vocês se revezaram, sem pressa e sem placar.'];
+  if(o==='versatil')return [1,` ${q} gosta dos dois jeitos e acompanhou o seu.`];
+  if(o!==m)return [2,novo?` Combinou de primeira: ${q} prefere ser ${papelNome(o,n.g)}.`:' Os dois já sabem o que o outro gosta.'];
+  return [-1,` Os dois queriam ser ${papelNome(o,n.g)}. Riram, conversaram e deram um jeito.`];
+}
 function momentoIntimo(n,titulo,depois,lugarFixo){
   if(P.age<18||n.a<18){log(`${nomeCurto(n.n)} ainda não tem 18 anos. Vocês ficam só no carinho e na conversa.`);return}
-  const escolherProtecao=lugar=>ask(titulo+' · '+lugar.n.toLowerCase(),(entreMulheres(n)?'Proteção ou não? ':'Camisinha ou não? ')+infoContracepcao(n),opcoesProtecao(n,depois,lugar));
+  const escolherProtecao=lugar=>escolherPapel(n,()=>protecaoDaNoite(lugar)),protecaoDaNoite=lugar=>ask(titulo+' · '+lugar.n.toLowerCase(),(entreMulheres(n)?'Proteção ou não? ':'Camisinha ou não? ')+infoContracepcao(n),opcoesProtecao(n,depois,lugar));
   if(lugarFixo)return escolherProtecao(lugarFixo);
   ask(titulo,pick(CONVITES).replace('{n}',n.n.split(' ')[0])+' Onde vai ser?',[
     ...LUGARES_INTIMOS.filter(l=>!(l.k==='pousada'&&n!==P.par)).map(l=>[l.n+' · '+l.d(),()=>{
@@ -4379,7 +4411,8 @@ function consumar(n,protegido,depois,lugar){
   const riscos=riscosEncontro(n,protegido&&!estourou,estourou);
   if(P.par&&P.par!==n)I.traicoes.push({id:n.id,nome:n.n,ano:year(),descoberta:false});
   const imprevisto=lugar?.imprevisto?.();
-  const felicidade=(protegido?rnd(3,5):rnd(8,12))+(lugar?.fel||0)+(imprevisto?imprevisto[1]:0);
+  const [encaixe,notaPapel]=encaixePapel(n);
+  const felicidade=encaixe+(protegido?rnd(3,5):rnd(8,12))+(lugar?.fel||0)+(imprevisto?imprevisto[1]:0);
   efeitoRel(n,(n===P.par?'Noite a dois':'Noite juntos')+(lugar?' · '+lugar.n.toLowerCase():''),4,3,felicidade,n===P.par?8:10);
   if(n!==P.par)n.colorida=true;
   if(P.social?.ativo&&totalSeg()>=100000&&n!==P.par&&chance(.15)){P.social.reputacao=cl(P.social.reputacao-3);ganharSeguidores(Math.round(totalSeg()*.01));log(`Um perfil de fofoca postou que você foi vist${o_a()} saindo de um motel com ${n.n}.`,B)}
@@ -4397,7 +4430,7 @@ function consumar(n,protegido,depois,lugar){
   }else aplicarRiscos(n,riscos);
   if(depois)depois();
   const nota=cl(Math.round(felicidade/3.2+(n.romance-40)/30),1,5);
-  return [(imprevisto?imprevisto[0]+' ':'')+textoNoite(n,lugar)+` Nota da noite: ${'★'.repeat(nota)}${'☆'.repeat(5-nota)}.`+(protegido&&!estourou?(entreMulheres(n)?' Com proteção, como manda o figurino.':' Com camisinha, como manda o figurino.'):(entreMulheres(n)?' Sem proteção: foi intenso, mas agora é torcer para não ter consequências.':' Sem camisinha: foi intenso, mas agora é torcer para não ter consequências.')),G];
+  return [(imprevisto?imprevisto[0]+' ':'')+textoNoite(n,lugar)+notaPapel+` Nota da noite: ${'★'.repeat(nota)}${'☆'.repeat(5-nota)}.`+(protegido&&!estourou?(entreMulheres(n)?' Com proteção, como manda o figurino.':' Com camisinha, como manda o figurino.'):(entreMulheres(n)?' Sem proteção: foi intenso, mas agora é torcer para não ter consequências.':' Sem camisinha: foi intenso, mas agora é torcer para não ter consequências.')),G];
 }
 function tentarCama(n){
   const titulo=n.colorida?'Chamar para uma noite juntos':'Tentar levar para a cama';
@@ -15569,6 +15602,7 @@ function anoTrauma(){
 }
 // ===== a morte explicada para guerra, regime e atentado =====
 function explicacaoEspecial(c){
+  if(/super-?her|superpoder|supervil/i.test(c)){const s=P.sup||{},p=SPOD[s.pod];return /ataque de supervil/i.test(c)?'O mundo mudou quando os supervilões apareceram, e gente comum passou a dividir a calçada com batalhas. Naquele dia, a batalha passou por você.':!p?'Quase todos os poderes nascem de acidentes, e quase todos os acidentes não dão poder nenhum. Este foi um deles.':s.lado==='vilao'?`${s.nome||'Você'} escolheu o medo como ofício. Cedo ou tarde, alguém deixa de ter medo.`:`O poder era ${p.n.toLowerCase()}. ${s.salvos?`Antes do fim, ${fmtNum(s.salvos)} pessoas voltaram para casa por sua causa.`:'O corpo por trás do uniforme continuava sendo o de uma pessoa.'}`}
   if(/invas[aã]o alien/i.test(c)){const e=P.inv.eu;return `Você morreu na guerra da Terra contra os ${espInv().n}. ${e.civis?`Antes disso, ajudou a salvar ${e.civis} pessoas. `:''}${e.heroi?'O seu nome ficou gravado no memorial, entre os que foram quando ninguém queria ir.':'O seu nome ficou gravado no memorial da cidade.'}`}
   const g=P.guerra,d=P.ditadura,T=P.terror;
   if(d?.molde&&/regime|ditadura|golpe|junta|conspira[cç][aã]o|derrubad/i.test(c)){
@@ -18331,6 +18365,11 @@ const CENA=(()=>{
   const samu=(o={})=>rua(sirene(180,250,150)+mo(em(0,352,ambulancia(),1.15),{x0:-120,x:210,d:3,e:'cubic-bezier(.2,.7,.3,1)'}),o);
   const socorro=(o={})=>cam(samu(o),{s:1.05});
 
+  // super-herói: o personagem com a capa e a cor que escolheu
+  const cp=()=>P.sup?.cor||'#d9342b',pc=()=>SPOD[P.sup?.pod]?.c||'#ffd23f',hn=()=>P.sup?.nome||pri({n:P.nome});
+  const heroi=(x,y,s,o={})=>em(x,y,F('M-20-90C-38-56-48-28-42-4C-22-14-8-8 0-4C10-10 24-14 42-4C48-28 38-56 20-90Z',mixCor(cp(),.18,'#000000'))+gente(0,0,1,{L:L({sh:cp(),c:'camiseta',hat:'nenhum'}),...o}),s);
+  const estatua=(x,y,s)=>em(x,y,re(-44,0,88,34,'#8a8f9c')+re(-52,30,104,10,'#6a6f7c')+tinge(heroi(0,2,1,{pose:'alto'}),[.72,.62,.42])+tx(0,20,hn().toUpperCase().slice(0,12),9,'#23262f'),s);
+  const capaV=()=>Li('M0 20V-150','#6a6f7c',5)+boia(F('M2-146C40-150 60-132 92-140C84-110 96-92 88-66C60-58 40-76 2-68Z',cp()),4,1.6,0,6);
   const nm=()=>pri({n:P.nome}),q=(m,f)=>P.g==='F'?f:m,fam=()=>{const p=parente();return p?pri(p):'alguém'};
   // ===== roteiros: chave → [título, trilha, planos] =====
   const R={
@@ -18791,6 +18830,67 @@ const CENA=(()=>{
       [()=>cam(ceu('alien')+rep(5,i=>em(40+i*72,60+(i%2)*50,nave(especie()),.55+(i%3)*.15))+rep(8,i=>pisca(Li(`M${20+i*46} 330L${60+i*36} 90`,'#ffe08a',2),.2,i*.07))+predios(330,'#150a26','#ffe08a',{a0:20,a1:70})+chao(330,'#0d0618')+rep(8,i=>sil(16+i*48,398,.85,{pose:i%2?'corre':'pe',capacete:i%3?'#111':0,g:i%2?'F':'M'},'#050209'))),'No mesmo minuto, no mundo inteiro, todo mundo atacou.','tiros'],
       [()=>rosto('alien',{tom:ALIEN,mood:45,atras:rep(4,i=>pisca(luz(50+i*90,110,80,i%2?'#ffb04a':'#a78bfa'),.3,i*.1)),frente:capa('#fff',0,1,1,1.9)}),'Não era mais por um país. Era por todos.','explosao'],
       [()=>cam(ceu('aurora')+luz(180,220,190,'#fff1c4',.9)+chao(300,'#6a7a4a','#2b3318')+F('M150 300V130L180 98L210 130V300Z','#e9e3d4')+ci(180,176,22,'#3f8ad8')+F('M168 168C174 158 184 162 186 170C180 178 172 180 168 168ZM184 180C192 176 198 182 192 190C186 192 182 188 184 180Z','#7ad06a')+rep(8,i=>flor(40+i*42,372,.8,['#fff','#ffd23f','#e8516e'][i%3]))),'No memorial, os nomes estão em ordem alfabética, sem separar por país.','clarim']]],
+    // ---- superpoderes (0.56) ----
+    supvilao:['A última batalha','guerra',[
+      [()=>cam(ceu('fogo')+predios(300,'#2a1420','#ffb04a')+chao(300,'#3a2028','#12080c')+em(270,300,sil(0,0,1.35,{g:'M'},'#0a0508')+luz(0,-90,80,'#ff4a3a',.45))+heroi(100,386,1.15)+cinzas('#ffcaa0',26,5)),()=>`${hn()} chegou sem reforço. Não dava tempo de esperar.`,'vento'],
+      [()=>treme(cam(ceu('fogo')+luz(180,210,190,pc(),1)+rep(12,i=>em(180,210,F('M-5-60L0-190L5-60Z','#fff',.7),1,i*30))+chao(330,'#3a2028','#12080c')+clarao(1.7)),.3,20),'Os dois golpes se encontraram no meio do caminho.','explosao'],
+      [()=>cam(ceu('aurora')+predios(286,'#5a4a6a','#ffe2b0')+chao(300,'#8a7a8a','#3a3040')+estatua(180,316,1.2)+multid(404,.6,7)+flor(108,372,1)+flor(250,372,1,'#ffd23f')),()=>`A praça ganhou uma estátua. A capa de ${hn()} aponta para onde o sol nasce.`,'clarim']]],
+    suppredio:['Mais um minuto','guerra',[
+      [()=>cam(ceu('cinza')+re(90,20,180,260,'#6a6f7c')+rep(24,i=>re(104+(i%4)*42,34+Math.floor(i/4)*38,24,20,i%5?'#2b303c':'#ffd98a'))+Li('M130 280L150 210L138 150L170 90','#23262f',4)+chao(300,'#5a5f6b','#23262f')+heroi(180,384,1.2,{pose:'alto'})+mo(em(0,0,rep(5,i=>sil(i*34,0,.5,{pose:'corre',g:i%2?'F':'M'},'#17181f'))),{x0:220,y0:352,x:290,y:356,d:4})),'Nove andares nas costas. "Podem ir. Eu aguento."','queda'],
+      [()=>treme(rosto('cinza',{L:L({sh:cp()}),tom:CINZA,mood:35,frente:cinzas('#fff',44,2.4)+rep(5,i=>mo(em(40+i*70,0,F('M-16-12L12-18L18 8L-8 14Z','#4a4f5c')),{y0:-60,y:470,r:140,d:1.7,at:.4+i*.3,e:'ease-in'}))}),.4,22),'Faltava uma pessoa. Então faltava um minuto.','queda'],
+      [()=>cam(ceu('dourado')+luz(180,150,170,'#fff',.7)+chao(290,'#c9b08a','#6a5236')+em(180,320,re(-90,-150,180,150,'#e9dcc4')+re(-98,-160,196,14,'#c9866a')+tx(0,-124,'ABRIGO '+hn().toUpperCase().slice(0,14),12,'#5a3a26')+rep(6,i=>re(-74+i%3*54,-104+Math.floor(i/3)*46,36,28,'#8fc4d8'))+re(-14,-34,28,34,'#7a4a2c'))+rep(7,i=>sil(28+i*50,394,i%3?.85:.6,{g:i%2?'F':'M',age:i%3?30:8},'#4a3422'))),'Todo mundo saiu. No lugar do prédio, fizeram um abrigo.','sino']]],
+    supbomba:['Para longe','suave',[
+      [()=>cam(ceu('tarde')+predios(330,'#3a2444','#ffd98a')+mo(heroi(0,0,.9,{pose:'alto'})+em(0,-132,ci(0,0,15,'#23262f')+pisca(ci(0,0,6,'#ff3b30'),.25)),{x0:180,y0:380,x:180,y:170,s:.55,d:3.6,e:'ease-in'})),'Quarenta segundos. Dava para subir bastante em quarenta segundos.','tique'],
+      [()=>cam(ceu('noite')+luz(180,190,60,pc(),1)+ci(180,190,5,'#fff')+Li('M180 400C176 320 182 260 180 200',pc(),3,.6)+clarao(1.4)),'Lá embaixo, por um instante, foi dia de novo.','explosao'],
+      [()=>cam(ceu('noite')+estrelas(90,300)+pisca(luz(180,110,46,pc(),1),1.2,0,.6,1)+ci(180,110,5,'#fff')+Li('M180 88V132M158 110H202','#fff',1.6)+chao(320,'#141a33','#070a16')+sil(120,392,.95,{g:'F'},'#04050c')+sil(168,392,.6,{age:7,g:'M',pose:'alto'},'#04050c')+sil(250,392,1,{g:'M'},'#04050c')),'Desde aquela noite, há uma luz a mais no céu. As crianças acenam.','cintila']]],
+    suponda:['A muralha','suave',[
+      [()=>cam(ceu('chuva')+F('M-60 60C40 20 120 60 200 40C300 20 360 60 420 40V330H-60Z','#2a6a8a')+rep(5,i=>boia(Li(`M-40 ${80+i*42}q22-8 44 0t44 0t44 0t44 0t44 0t44 0t44 0t44 0t44 0`,'#bfe6f5',2,.6),5,1.4+i*.2))+chao(320,'#4a4438','#1d1a14')+heroi(180,388,1.15,{pose:'alto',vira:1})+luz(180,250,110,pc(),.55)+chuva(.4)),'A água inteira de um lado. Uma cidade do outro. E uma pessoa no meio.','agua'],
+      [()=>treme(rosto('chuva',{L:L({sh:cp()}),tom:CINZA,mood:30,frente:chuva(.7)+mo(re(-60,0,480,460,'#1f5a7a',.88),{y0:460,y:60,d:3})}),.5,18),'"O morro. Subam o morro."','trovao'],
+      [()=>cam(ceu('dia')+F('M-60 250C60 180 160 200 220 230C300 200 360 210 420 240V460H-60Z','#6f9a4a')+rep(16,i=>em(20+(i%8)*46,260+Math.floor(i/8)*34,re(-14,-14,28,16,['#e8c98a','#c9866a','#8fc4d8'][i%3])+F('M-18-14L0-26L18-14Z','#8a4a34')))+mar(340,['#5fb0d8','#2a6a94'])+passaros(70,90)),'A cidade continua ali, com a roupa no varal e o rio no lugar.','passaro']]],
+    suptrem:['O trilho que faltava','suave',[
+      [()=>cam(ceu('madrugada')+chao(300,'#23283a','#0a0c14')+Li('M-60 330H140M230 330H420','#8b919c',6)+F('M140 330H230L214 460H156Z','#05060b')+heroi(184,350,.95,{pose:'joelho'})+luz(20,310,70,'#fff3b0',.9)),'O trem das dezoito vinha lotado. Faltavam oito metros de trilho.','trem'],
+      [()=>treme(cam(ceu('madrugada')+chao(300,'#23283a','#0a0c14')+luz(182,330,120,pc(),.9)+mo(rep(3,i=>em(-i*150,0,re(-70,-70,140,62,'#4a4f66',1,8)+rep(4,j=>re(-58+j*32,-56,22,22,'#ffe08a')))),{x0:-60,y0:334,x:520,y:334,d:2.6,e:'linear'})+capa('#000',0,1,.5,2.7)),.2,24),'Passaram os oito vagões. Um por um.','trem'],
+      [()=>cam(ceu('aurora')+re(-60,210,480,20,'#8a8f9c')+rep(4,i=>re(20+i*100,230,18,120,'#6a6f7c'))+chao(330,'#7a8a5a','#33401f')+placa(180,190,210,'VIADUTO '+hn().toUpperCase().slice(0,15),'#1f7a4d','#fff',13)+mo(em(0,0,rep(2,i=>em(-i*130,0,re(-60,-46,120,44,'#e9edf2',1,8)+rep(4,j=>re(-48+j*26,-36,18,16,'#3b78c9'))))),{x0:-60,y0:210,x:460,y:210,d:4.5,e:'linear'})),'O trem ainda apita quando passa por ali. Sempre duas vezes.','trem']]],
+    supraio:['Contraluz','tenso',[
+      [()=>cam(ceu('noite')+predios(310,'#10152e','#ffcf7a',{escuro:1})+chao(312,'#14182a','#070910')+heroi(96,388,1.1)+sil(286,360,1.15,{pose:'alto'},'#05060c')+luz(286,226,56,'#ffe27a',1)),'A cidade estava apagada. Só uma pessoa brilhava, e não era quem devia.','trovao'],
+      [()=>treme(cam(ceu('noite')+Li('M300 40L250 120L280 140L210 230L236 244L170 340','#fff3b0',7)+Li('M300 40L250 120L280 140L210 230L236 244L170 340','#fff',3)+luz(170,320,150,'#ffe27a',1)+clarao(.9)),.3,16),'O raio foi mais rápido do que a capa.','trovao'],
+      [()=>cam(cidadeNoite()+rep(9,i=>vela(24+i*40,362+(i%2)*18,.75))+luz(180,240,170,'#ffd98a',.4)+em(180,312,capaV())),'A luz voltou em todos os bairros à meia-noite. Penduraram a capa no poste mais alto.','sino']]],
+    supgelo:['Zero grau','triste',[
+      [()=>cam(re(-60,-60,480,520,grad(['#9fd3ea','#dff3fb','#ffffff']))+chao(320,'#eaf8ff','#a9d3e8')+heroi(180,386,1.2)+cinzas('#fff',60,2.6)),'O ar parou primeiro. Depois as fontes, os carros, as palavras.','vento'],
+      [()=>rosto('chuva',{L:L({sh:cp()}),tom:[.7,.92,1.15],mood:45,frente:fa(re(-60,-60,480,520,'#dff3fb'),0,.82,3)+rep(12,i=>em(en(0,360),en(0,400),Li('M0-14V14M-12-7L12 7M12-7L-12 7','#fff',2,.9),en(.6,1.4)))}),'Um último sopro quente, para a criança que estava atrás.','ar'],
+      [()=>cam(ceu('aurora')+chao(300,'#9ac06a','#4a6a34')+em(180,350,F('M-46 0L-34-120L0-150L36-116L46 0Z','#bfe8f8',.7)+Li('M-20-110L-28-10M14-128L20-8','#fff',3,.7))+rep(16,i=>flor(20+i*22,372+(i%3)*10,.7,['#ffd23f','#fff','#e8516e'][i%3]))),'O gelo derreteu em abril. Embaixo dele, a praça inteira floresceu.','passaro']]],
+    suparmadilha:['O galpão vazio','tenso',[
+      [()=>cam(corredor(heroi(180,398,1.15,{pose:'anda',vira:1}),'#4a5060')),'O pedido de socorro era uma gravação.','porta'],
+      [()=>treme(cam(re(-60,-60,480,520,'#0a0b12')+rep(7,i=>pisca(ci(40+i*46,150+(i%3)*50,4,'#ff3b30'),.4,i*.1))+luz(180,250,120,pc(),.8)+heroi(180,386,1.1,{pose:'corre'})+apaga(2,.4)),.5,14),'Eram muitos. Mesmo assim, demorou.','explosao'],
+      [()=>cam(ceu('madrugada')+predios(300,'#1b2140','#ffcf7a')+chao(304,'#171a2b','#0b0d18')+rep(8,i=>heroi(24+i*45,390,.62,{L:{t:i%3,h:['curto','longo','crespo','coque'][i%4],hc:'#24140c',sh:cp(),c:'camiseta',hat:'nenhum',acc:[]},g:i%2?'F':'M',age:20+i*4,cor:['Parda','Preta','Branca'][i%3]}))),'Na noite seguinte, oito pessoas saíram às ruas com a mesma capa.','clarim']]],
+    supvilania:['O fim do plano','tenso',[
+      [()=>cam(ceu('fogo')+em(180,330,re(-70,-150,140,150,'#2a1420')+F('M-80-150L0-210L80-150Z','#1a0a12')+rep(6,i=>re(-50+i%3*40,-130+Math.floor(i/3)*50,18,26,'#ff7a4a')))+chao(330,'#2a1018','#0a0406')+rep(4,i=>em(60+i*80,100+(i%2)*30,sil(0,0,.45,{pose:'alto'},'#0a0406')+luz(0,-40,40,'#fff',.5)))),'O plano era perfeito. Só não contava com quatro heróis na hora do jantar.','sirene'],
+      [()=>treme(rosto('fogo',{L:L({sh:cp()}),tom:FOGO,mood:15,frente:clarao(1.8)+cinzas('#ffcaa0',30,3)}),.5,14),'Pela primeira vez, ninguém estava com medo de você.','explosao'],
+      [()=>cam(ceu('chuva')+chao(300,'#4a4f5c','#1c1f28')+em(180,340,F('M-30 0V-70C-30-96 30-96 30-70V0Z','#8a8f9c')+tx(0,-46,hn().toUpperCase().slice(0,11),9,'#2a2e38'))+sil(256,390,.62,{age:8,g:'F'},'#17181f')+flor(150,352,.9,'#ffd23f')+chuva(.4)),'Uma única pessoa foi ao enterro. Levou uma flor e um bilhete: "eu ainda acho que era bom".','chuva']]],
+    supcontrole:['Quando o poder venceu','suave',[
+      [()=>rosto('noite',{L:L({sh:cp()}),tom:NOITE,mood:25,atras:luz(180,210,190,pc(),.8),frente:sobe(pc(),24)}),'Primeiro foi um formigamento. Depois, um calor que não passava.','coracao'],
+      [()=>treme(cam(re(-60,-60,480,520,grad(['#0a0b18','#1a1434']))+rep(5,i=>pisca(`<circle cx="180" cy="230" r="${40+i*34}" fill="none" stroke="${pc()}" stroke-width="4" opacity=".7"/>`,.5,i*.1,.2,1))+heroi(180,330,1,{pose:'alto'})+clarao(1.9)),.4,20),'O poder pediu mais do que uma pessoa consegue dar.','trovao'],
+      [()=>cam(ceu('madrugada')+estrelas(50,220)+chao(310,'#26304a','#0b1020')+em(180,340,capaV())+sobe(pc(),18)+luz(180,300,100,pc(),.5)),'Sobrou a capa. Quem chega perto jura que ela ainda está quente.','cintila']]],
+    suporigem:['Perto demais','tenso',[
+      [()=>cam(re(-60,-60,480,520,grad(['#101a2a','#1d3044']))+rep(3,i=>em(70+i*110,300,re(-30,-130,60,130,'#2f4a60',1,8)+pisca(ci(0,-100,6,['#4dffa0','#ffd23f','#ff3b30'][i]),.5,i*.2)))+chao(300,'#22303f','#0b1118')+tinge(gente(180,392,1.2,{pose:'anda',mood:55}),HOSP)+luz(180,200,90,'#7ae0ff',.7)),'Curiosidade é uma coisa pequena, no começo.','painel'],
+      [()=>treme(cam(re(-60,-60,480,520,'#0c1420')+luz(180,210,220,'#7ae0ff',1)+rep(16,i=>em(180,210,F('M-4-30L0-220L4-30Z','#dff6ff',.8),1,i*22.5))+clarao(1.3)),.2,22),'Algumas pessoas ganham poderes assim. Outras, não.','explosao'],
+      [()=>cam(quarto({t:'aurora',mais:re(60,240,150,12,'#7a4f33',1,3)+foto(0,0,0)})+em(134,214,foto(0,0,1.25,{mood:88}))+vela(84,240,.8)+flor(190,240,.8)),'Na estante, ficou a foto do dia anterior. Era um dia bom.','sino']]],
+    supmaquina:['Parafusos','tenso',[
+      [()=>cam(re(-60,-60,480,520,grad(['#1f1a2e','#3a2f4a']))+em(180,340,re(-70,-200,140,200,'#5a6478',1,18)+re(-46,-170,92,130,'#0c1a24',1,10)+luz(0,-105,60,'#b06be0',.8)+rep(4,i=>ci(-54+i*36,-12,5,'#c9d2dc')))+chao(340,'#2a2436','#100c18')+sil(300,392,1.05,{c:'jaleco'},'#0c0a14')),'"Desta vez eu apertei os parafusos."','painel'],
+      [()=>treme(cam(re(-60,-60,480,520,'#120e1c')+luz(180,200,200,'#b06be0',1)+rep(10,i=>mo(em(180,200,re(-5,-3,10,6,'#c9d2dc')),{x:Math.round(210*Math.cos(i)),y:Math.round(210*Math.sin(i)),r:500,d:1.2,at:.5,e:'ease-out'}))+apaga(2,.4)),.3,18),'Sobrou um parafuso na mesa.','explosao'],
+      [()=>objeto(em(180,250,re(-60,8,120,12,'#5c3825',1,3)+F('M-8-34H8V-22H-8ZM-4-22H4V4H-4Z','#c9d2dc')+Li('M-4-18H4M-4-12H4M-4-6H4M-4 0H4','#8b919c',2))),'O cientista guarda aquele parafuso até hoje. Nunca mais ligou a máquina.','tique']]],
+    supgrotesco:['Do jeito que deu','suave',[
+      [()=>cam(ceu('tarde')+predios(290,'#4a3050','#ffd98a')+chao(300,'#4a3a48','#1a1420')+heroi(110,388,1.15,{mood:60})+boia(tx(110,226,SPOD[P.sup?.pod]?.i||'🫧',34,'#fff'),-8,1.2)+em(280,360,sil(0,0,1.2,{},'#0f0a14')+luz(0,-90,70,'#ff4a3a',.4))),'Não era o herói que a cidade pediu. Era quem estava lá.','vento'],
+      [()=>treme(cam(ceu('tarde')+luz(180,230,200,pc(),1)+rep(20,i=>em(180,230,mo(ci(0,0,en(5,13),pc(),.9),{x:Math.round(220*Math.cos(i)),y:Math.round(200*Math.sin(i)),d:1.3,at:.4,e:'ease-out'})))+clarao(2)),.4,16),'Foi o golpe mais nojento da história. E o mais corajoso.','explosao'],
+      [()=>mural({ceu:['#4a6a8a','#c98a6a','#f0c08a'],disco:pc(),mais:placa(180,362,176,'FEIO É NÃO AJUDAR','#23262f','#fff',14)}),()=>`Pintaram ${hn()} no muro, sem retoque nenhum. Ficou parecido. Ficou lindo.`,'sino']]],
+    supfilmando:['Gravando','tenso',[
+      [()=>cam(ceu('fogo')+predios(290,'#2a1420','#ffb04a')+chao(300,'#3a2028','#12080c')+sil(230,300,1,{pose:'alto'},'#0a0508')+luz(230,190,60,'#ff4a3a',.8)+celular(120,320,1.5,{c:['#ffb04a','#7a1f16'],m:sil(0,34,.42,{pose:'alto'},'#0a0508')+pisca(ci(14,-34,3,'#ff3b30'),.5)})),'"Gente, olha isso." Faltavam dez passos para ser longe o bastante.','multidao'],
+      [()=>treme(cam(palco('#3a1a10','#0a0504')+celular(180,210,2.4,{c:['#fff','#ffb04a']})+clarao(1.5)),.8,12),'O vídeo termina numa luz branca.','explosao'],
+      [()=>cam(ceu('madrugada')+predios(290,'#1b2140','#ffcf7a')+chao(296,'#171a2b','#0b0d18')+rep(12,i=>em(24+(i%6)*62,360+Math.floor(i/6)*28,luz(0,-10,20,'#8ec5ff',.8)+re(-4,-18,8,14,'#dfeeff',1,2)))+rep(6,i=>sil(24+i*62,340,.6,{g:i%2?'F':'M'},'#0b0e1c'))),'As imagens ajudaram a Liga a prever o ataque seguinte. Ninguém se feriu nele.','sino']]],
+    supreagindo:['Guarda-chuva','tenso',[
+      [()=>cam(re(-60,-60,480,520,grad(['#4a5568','#8a94a6']))+re(-60,300,480,160,'#3a4254')+re(40,120,280,30,'#1f7a4d')+tx(180,141,'LOTÉRICA',18,'#fff')+rep(3,i=>sil(60+i*46,372,.85,{pose:'senta',g:i%2?'F':'M'},'#1a1f2c'))+gente(236,390,1.15,{mood:25,mais:Li('M24-50L60-118','#23262f',6)})+sil(320,380,1.3,{},'#0a0c14')),'Todos ficaram sentados. Uma pessoa se levantou.','passos'],
+      [()=>treme(cam(re(-60,-60,480,520,'#10131c')+em(180,210,F('M-90 0C-90-90 90-90 90 0C60-14 30-14 0 0C-30-14-60-14-90 0Z',cp())+Li('M0 0V96','#c9d2dc',5),1,18)+clarao(1.6)),.4,14),'Ninguém ensina o que fazer nessa hora. Cada um descobre.','queda'],
+      [()=>cam(ceu('dia')+predios(290,'#7f9ab8','#e9f3fb')+chao(300,'#c9ced6','#7a8290')+rep(14,i=>em(20+(i%7)*54,330+Math.floor(i/7)*50,F('M-22-40C-22-66 22-66 22-40C12-46 8-46 0-40C-8-46-12-46-22-40Z',['#e8516e','#ffd23f','#3b78c9','#3f8a4a'][i%4])+Li('M0-40V-12','#4a4f5c',2))+sil(20+(i%7)*54,378+Math.floor(i/7)*20,.42,{g:i%2?'F':'M'},'#3a4254'))),'No enterro não choveu. Mesmo assim, todo mundo levou guarda-chuva.','sino']]],
     // ---- cativeiro ----
     forcado:['A conta que nunca fechava','triste',[
       [()=>cam(ceu('tarde')+sol(290,130,26)+rep(26,i=>Li(`M${-10+i*15} 400C${-14+i*15} 330 ${-4+i*15} 290 ${2+i*15} 250`,i%2?'#5a7a2a':'#6f8a34',6))+tinge(gente(180,396,1.25,{pose:'joelho',mood:6,c:'regata',sh:'#8a7a5a',hat:'panama'}),TARDE)),'A dívida crescia mais depressa do que a cana.','vento'],
@@ -18831,7 +18931,9 @@ const CENA=(()=>{
   const INV=[[/defendendo a cidade na batalha|batalha final/i,'invfinal'],[/nave-m[ãa]e/i,'invmae'],[/comboio/i,'invcomboio'],[/resist[êe]ncia/i,'invresist'],[/ponte/i,'invponte'],[/trem/i,'invtrem'],[/t[úu]ne/i,'invtunel'],[/armadilha/i,'invarmadilha'],[/desabamento|pr[ée]dio/i,'invpredio'],[/emboscada/i,'invemboscada'],[/retirada/i,'invretirada'],[/nave/i,'invnave'],[/./,'invcidade']];
   const CAMPO=[[/reconhecimento/i,'reconhecimento'],[/hospital/i,'hospitalguerra'],[/drone/i,'drones'],[/bombardeio/i,'bombardeio'],[/foguete/i,'foguete'],[/estilha/i,'estilhacos'],[/desminagem|numa mina\b/i,'minas'],[/trabalhadores da mina/i,'mina'],[/aerom[ée]dica/i,'aeromedica'],[/m[ée]dica|posto de sa[úu]de/i,'escoltamed'],[/comboio|caminh[õo]es/i,'comboio'],[/ve[íi]culo atingido/i,'veiculo'],[/vala/i,'vala'],[/areia/i,'areia'],[/anf[íi]bio/i,'anfibio'],[/fogo amigo/i,'fogoamigo'],[/barreira/i,'barreira'],[/escola\b/i,'escola'],[/posi[cç][ãa]o/i,'posicao'],[/patrulha/i,'patrulha'],[/desgaste/i,'desgaste'],
     [/inc[êe]ndio florestal|pantanal/i,'incendio'],[/telhado|desabamento/i,'telhado'],[/[ôo]nibus/i,'onibus'],[/negocia[cç][ãa]o/i,'negociacao'],[/sa[íi]da da comunidade/i,'comunidade'],[/beco/i,'becofarda'],[/pouso/i,'pouso'],[/persegui[cç][ãa]o/i,'perseguicao'],[/acidente em servi/i,'acidserv'],[/em altura/i,'altura'],[/no mar|mar revolto/i,'maralto'],[/navio/i,'navio'],[/garimpo/i,'garimpo'],[/assalto/i,'assalto'],[/\bsalto/i,'salto'],[/torcida/i,'torcidas'],[/assalto/i,'assalto'],[/mal planejada|opera[cç][ãa]o de risco/i,'risco'],[/durante a Opera/,'operfarda'],[/miss[ãa]o/i,'missao'],[/resgat/i,'resgate']];
+  const SUPM=[[/despertar/i,'suporigem'],[/m[áa]quina/i,'supmaquina'],[/controle/i,'supcontrole'],[/filmando/i,'supfilmando'],[/reagindo/i,'supreagindo'],[/por her[óo]is/i,'supvilania'],[/pr[ée]dio|escombros/i,'suppredio'],[/bomba|asteroide/i,'supbomba'],[/onda/i,'suponda'],[/trem/i,'suptrem'],[/raio/i,'supraio'],[/congelad/i,'supgelo'],[/armadilha/i,'suparmadilha'],[/./,'supvilao']];
   const REGRAS=[
+    [/super-?her|superpoder|supervil/i,c=>{const k=acha(SUPM,c.replace(/^[^,]*,\s*/,''))||'supvilao';return k==='supvilao'&&P.sup?.lado==='heroi'&&SPOD[P.sup.pod]?.r?'supgrotesco':k}],
     [/sociedade aurora/i,'aurora'],
     [/baphomet|\bilha\b|capangas/i,c=>/fugindo da ilha|p[íi]er|tentando fugir/i.test(c)?'ilhabarco':/cerim[ôo]nia/i.test(c)?'ilhacerimonia':/galp[ãa]o/i.test(c)?'galpao':/tiroteio/i.test(c)?'ilhatiros':/persegui/i.test(c)?'seitaestrada':'ilhacapangas'],
     [/invas[ãa]o alien/i,c=>acha(INV,c.replace(/.*alien[íi]gena,?\s*/i,'')||'cidade')],
@@ -18960,6 +19062,7 @@ function assumirFilho(id){
   if(idade>=18)novo.flags.pres18=1;
   if(f.nanismo)novo.nanismo=true;
   novo.inv=herdarInvasao(v.inv);
+  if(v.sup?.era)novo.sup={...novoSup(),era:v.sup.era,ale:v.sup.ale,vil:{...v.sup.vil}};
   if(novo.sch==='particular')novo.flags.part=1;
   // pais: o que morreu e o outro responsável (ou um pai/mãe ausente, como no nascimento)
   const falecido={n:v.nome,g:v.g,a:v.age,vivo:false,prof:v.apos?'aposentad'+(v.g==='F'?'a':'o'):(v.job?.n||'sem ocupação'),cor:v.cor,look:{...v.look},rel:85,falecidoEm:ano};
@@ -19599,7 +19702,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(invFront())return'Na linha de frente contra os invasores';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(rlgTitulo())return rlgTitulo();if(muAtivo()&&P.mus.obras.length&&(P.mus.fama>=10||!P.sch&&!P.fac&&P.age>=18))return muTitulo()+' · '+MZ_EST[P.mus.est].n;if(P.tw?.ativo&&(P.tw.par||twSeg()>=20000)&&!P.fac)return 'Streamer';if(P.uber?.ativo&&P.uber.reg!=='bico'&&!P.fac)return 'Motorista de Uber';if(P.amb?.regime)return 'Ambulante na praia';if(P.ps?.ativo)return psNome();if(P.porno?.ativo)return pnAtor();if(P.of?.ativo)return A('Criador de conteúdo (OnlyFans)','Criadora de conteúdo (OnlyFans)');if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(noCM())return gradCM()+' · '+P.mil.cm.n;if(P.fac?.inst)return'Engenharia no '+P.fac.inst;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(invFront())return'Na linha de frente contra os invasores';if(P.sup?.pod&&P.sup.pub&&P.sup.lado==='heroi'||P.sup?.pod&&P.sup.lado==='vilao')return spTitulo();if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(rlgTitulo())return rlgTitulo();if(muAtivo()&&P.mus.obras.length&&(P.mus.fama>=10||!P.sch&&!P.fac&&P.age>=18))return muTitulo()+' · '+MZ_EST[P.mus.est].n;if(P.tw?.ativo&&(P.tw.par||twSeg()>=20000)&&!P.fac)return 'Streamer';if(P.uber?.ativo&&P.uber.reg!=='bico'&&!P.fac)return 'Motorista de Uber';if(P.amb?.regime)return 'Ambulante na praia';if(P.ps?.ativo)return psNome();if(P.porno?.ativo)return pnAtor();if(P.of?.ativo)return A('Criador de conteúdo (OnlyFans)','Criadora de conteúdo (OnlyFans)');if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(noCM())return gradCM()+' · '+P.mil.cm.n;if(P.fac?.inst)return'Engenharia no '+P.fac.inst;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -21171,10 +21274,11 @@ function renderSheet(reset=false){
     if(atvAba==='fe'&&!estaPreso()&&P.fe&&P.age>=5)h+=renderRlg();
     else list(ACTS().filter(x=>estaPreso()||P.age<5||x.grp!=='Fé e comunidade'||x.k==='m21:fe-abrir'));
   }
-  if(carreiraAba==='ps'&&P.age<18||carreiraAba==='bico'&&P.age<7||carreiraAba==='tw'&&P.age<13||carreiraAba==='inv'&&!invEmCurso()&&!P.inv?.desfecho)carreiraAba='trab';
-  if(sheet==='c')h+=`<div class="subtabs" role="tablist">${invEmCurso()||P.inv?.desfecho?`<button data-k="carr:inv" aria-pressed="${carreiraAba==='inv'}">👽 Invasão</button>`:''}<button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}${P.age>=6||P.ator?`<button data-k="carr:ator" aria-pressed="${carreiraAba==='ator'}">🎭 Ator</button>`:''}${P.age>=8||P.mus?`<button data-k="carr:mus" aria-pressed="${carreiraAba==='mus'}">🎵 Música</button>`:''}${P.age>=4||P.jj||P.mma||P.artes?`<button data-k="carr:mma" aria-pressed="${carreiraAba==='mma'}">🥊 MMA</button>`:''}${P.age>=7?`<button data-k="carr:bico" aria-pressed="${carreiraAba==='bico'}">🚗 Bicos</button>`:''}${P.age>=13?`<button data-k="carr:tw" aria-pressed="${carreiraAba==='tw'}">💜 Twitch</button>`:''}${P.age>=18?`<button data-k="carr:ps" aria-pressed="${carreiraAba==='ps'}">🌹 Prostituição</button>`:''}</div>`;
+  if(carreiraAba==='ps'&&P.age<18||carreiraAba==='bico'&&P.age<7||carreiraAba==='tw'&&P.age<13||carreiraAba==='sup'&&!spAba()||carreiraAba==='inv'&&!invEmCurso()&&!P.inv?.desfecho)carreiraAba='trab';
+  if(sheet==='c')h+=`<div class="subtabs" role="tablist">${invEmCurso()||P.inv?.desfecho?`<button data-k="carr:inv" aria-pressed="${carreiraAba==='inv'}">👽 Invasão</button>`:''}${spAba()?`<button data-k="carr:sup" aria-pressed="${carreiraAba==='sup'}">🦸 Poderes</button>`:''}<button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}${P.age>=6||P.ator?`<button data-k="carr:ator" aria-pressed="${carreiraAba==='ator'}">🎭 Ator</button>`:''}${P.age>=8||P.mus?`<button data-k="carr:mus" aria-pressed="${carreiraAba==='mus'}">🎵 Música</button>`:''}${P.age>=4||P.jj||P.mma||P.artes?`<button data-k="carr:mma" aria-pressed="${carreiraAba==='mma'}">🥊 MMA</button>`:''}${P.age>=7?`<button data-k="carr:bico" aria-pressed="${carreiraAba==='bico'}">🚗 Bicos</button>`:''}${P.age>=13?`<button data-k="carr:tw" aria-pressed="${carreiraAba==='tw'}">💜 Twitch</button>`:''}${P.age>=18?`<button data-k="carr:ps" aria-pressed="${carreiraAba==='ps'}">🌹 Prostituição</button>`:''}</div>`;
   if(sheet==='c'&&carreiraAba==='inv')h+=renderInvasao();
   if(sheet==='c'&&carreiraAba==='ps')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para trabalhar com isso.</p>':renderPS();
+  if(sheet==='c'&&carreiraAba==='sup')h+=estaPreso()?'<p class="relmuted">O colar da prisão bloqueia qualquer poder.</p>':renderSuper();
   if(sheet==='c'&&carreiraAba==='tw')h+=estaPreso()?'<p class="relmuted">Na prisão não há live. O chat vai esperar.</p>':renderTwitch();
   if(sheet==='c'&&carreiraAba==='bico')h+=estaPreso()?'<p class="relmuted">Na prisão não há praia nem volante.</p>':renderBicos();
   if(sheet==='c'&&carreiraAba==='tec')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para dirigir um clube.</p>':renderTec();
@@ -21216,7 +21320,7 @@ function renderSheet(reset=false){
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
-  if(k.startsWith('carr:')){const a=k.slice(5);if(a==='jj'){mmaAba='bjj';carreiraAba='mma'}else if(a==='porno'){psAba='porno';carreiraAba='ps'}else if(a==='of'){psAba='of';carreiraAba='ps'}else if(a==='ps'){psAba='pro';carreiraAba='ps'}else carreiraAba=['pol','crime','mil','fut','tec','com','ator','mus','mma','ps','inv','bico','tw'].includes(a)?a:'trab';renderSheet(true);return true}
+  if(k.startsWith('carr:')){const a=k.slice(5);if(a==='jj'){mmaAba='bjj';carreiraAba='mma'}else if(a==='porno'){psAba='porno';carreiraAba='ps'}else if(a==='of'){psAba='of';carreiraAba='ps'}else if(a==='ps'){psAba='pro';carreiraAba='ps'}else carreiraAba=['pol','crime','mil','fut','tec','com','ator','mus','mma','ps','inv','bico','tw','sup'].includes(a)?a:'trab';renderSheet(true);return true}
   if(k.startsWith('ativ:')||k==='m21:fe-abrir'){atvAba=k==='ativ:ger'?'ger':'fe';renderSheet(true);return true}
   if(k.startsWith('cre:aba:'))return executarRlg(k);
   if(emCativeiro()&&k.startsWith('cat:'))return executarCativeiro(k);
@@ -21244,6 +21348,7 @@ function executarAcao(k){
   if(k.startsWith('mma:')||k.startsWith('art:'))return executarMMA(k);
   if(k==='m21:pesca')return abrirPesca();
   if(k==='m21:xadrez')return abrirXadrez();
+  if(k.startsWith('sp:'))return executarSuper(k);
   if(k.startsWith('tw:')||k.startsWith('m21:tw-'))return executarTwitch(k);
   if(k.startsWith('bico:')||k==='m21:bico-ing')return executarBico(k);
   if(k.startsWith('cre:'))return executarRlg(k);
@@ -22230,7 +22335,7 @@ function anoLote021(){
   anoVicios();if(!P.vivo)return;
   anoFe();
   const evR=anoRlg();if(!P.vivo)return;
-  anoUber();anoAmb();anoTwitch();
+  anoUber();anoAmb();anoTwitch();anoSuper();if(!P.vivo)return;
   if(!estaPreso())anoGravidezAdolescente();
   anoAtipicos();
   atualizarCansaco();
@@ -24667,6 +24772,348 @@ function executarTwitch(k){
   return false;
 }
 
+// ===== Superpoderes (0.56): vilões à solta, acidentes, 30 poderes, vida dupla e batalhas =====
+// n nome, i ícone, c cor, a ataque, d defesa, s resgate, f discrição (0 a 10), x descrição, ac o despertar, tr jeito honesto de ganhar dinheiro [texto, valor], r poder ruim
+const spP=(n,i,c,a,d,s,f,x,ac,tr,r)=>({n,i,c,a,d,s,f,x,ac,tr,r:!!r});
+const SPOD={
+ voo:spP('Voo','🕊️','#3b9ae0',5,5,9,3,'Você voa. Sem asa, sem motor e sem autorização da Aeronáutica.','Você acordou encostad@ no teto do quarto do hospital.',['Você entregou órgãos para transplante em onze minutos, de São Paulo a Goiânia.',9000]),
+ forca:spP('Superforça','💪','#d9482b',9,7,8,2,'Você levanta um ônibus como quem levanta uma cadeira.','Ao tentar sentar, você arrancou a grade da maca.',['Você fez a mudança de um prédio inteiro. Pela escada, em uma tarde.',7000]),
+ veloc:spP('Supervelocidade','⚡','#f5b400',7,5,9,6,'O mundo parece parado quando você corre.','Você piscou e já estava no fim do corredor, sem os chinelos.',['Você fez trezentas entregas antes do almoço. O aplicativo achou que era fraude.',8000]),
+ invis:spP('Invisibilidade','👻','#8aa0b8',3,6,4,10,'Você some quando quer. As roupas, com treino, também.','A enfermeira jurou que o leito estava vazio e apagou a luz.',['Uma seguradora pagou você para testar o alarme de um museu. Não tocou.',9500]),
+ telep:spP('Telepatia','🧠','#b05ad6',5,5,6,8,'Você ouve o que as pessoas pensam. Inclusive o que elas acham de você.','Quarenta vozes ao mesmo tempo. Nenhuma delas mexia a boca.',['Você ajudou a negociar um contrato difícil. Os dois lados saíram achando que ganharam.',11000]),
+ telec:spP('Telecinese','🌀','#6f63e8',8,6,8,6,'As coisas se mexem quando você pensa nelas.','O copo de água veio até a sua mão. Depois veio a mesa.',['Você montou um palco inteiro sentad@ numa cadeira de praia.',8000]),
+ fogo:spP('Controle do fogo','🔥','#f0641e',9,4,4,2,'Você cria e apaga chamas com as mãos.','O termômetro marcou 61 graus e derreteu.',['Você virou atração de churrascaria: picanha no ponto, sem carvão.',6000]),
+ gelo:spP('Controle do gelo','❄️','#59c3ec',7,7,6,4,'Você congela o ar com um gesto.','O soro congelou no cano. O quarto amanheceu com neve.',['Uma peixaria do Mercadão contratou você no verão. A conta de luz caiu pela metade.',6500]),
+ raio:spP('Corpo elétrico','🌩️','#ffd23f',9,4,5,3,'Você guarda eletricidade e solta em forma de raio.','Todas as lâmpadas do andar acenderam quando você espirrou.',['Você abasteceu um hospital durante um apagão. O prefeito mandou flores e um cheque.',8500]),
+ regen:spP('Regeneração','💚','#3fae63',4,9,6,5,'O seu corpo se refaz sozinho.','Os pontos caíram antes de a médica terminar de costurar.',['Você doou sangue toda semana. O laboratório pagou o táxi, o lanche e a pesquisa.',7000]),
+ pedra:spP('Pele de pedra','🗿','#8b8578',7,10,7,1,'A sua pele endurece como granito.','A agulha entortou. A segunda também.',['Você testou coletes à prova de balas. Vestindo os coletes, na maioria das vezes.',9000]),
+ telet:spP('Teletransporte','🌌','#7a4de0',6,6,9,9,'Você some daqui e aparece ali.','Você pensou em casa e apareceu na cozinha, de avental hospitalar.',['Você levou um documento de Manaus a Porto Alegre em um segundo. Cobrou por quilômetro.',12000]),
+ tempo:spP('Parar o tempo','⏱️','#c9a24a',8,7,9,8,'Por oito segundos, só você se mexe.','A gota do soro parou no ar. O relógio também.',['Você foi árbitr@ de vídeo sem vídeo. Ninguém reclamou de impedimento.',10000]),
+ forma:spP('Metamorfose','🎭','#d65a9a',4,5,4,10,'Você fica igual a qualquer pessoa que já tenha tocado.','No espelho do banheiro, estava o rosto do médico.',['Você fez os sete papéis de uma peça. O elenco inteiro ganhou prêmio.',8000]),
+ planta:spP('Controle das plantas','🌿','#4f9a3a',6,6,6,6,'O mato cresce onde você manda.','O vasinho da recepção já estava no terceiro andar.',['Você recuperou uma fazenda seca em um fim de semana. Teve colheita na segunda.',8500]),
+ bicho:spP('Falar com animais','🦜','#e09a2b',4,4,7,7,'Você entende os bichos, e eles têm muita opinião.','O pombo da janela pediu para você parar de roncar.',['Você resolveu a depressão de um papagaio de madame. Era saudade do síndico.',5500]),
+ som:spP('Grito sônico','📢','#e0574a',8,4,3,1,'A sua voz quebra concreto.','Você bocejou e trincou as janelas do quarteirão.',['Você implodiu um prédio condenado com um "bom dia" bem dado.',9000]),
+ campo:spP('Campo de força','🔵','#3f7be0',5,10,9,4,'Você cria uma barreira que nada atravessa.','O armário caiu em cima de você e parou a um palmo.',['Você protegeu um show ao ar livre da tempestade. Ninguém se molhou.',9000]),
+ magne:spP('Magnetismo','🧲','#c0392b',8,7,7,3,'Todo metal obedece a você.','Os talheres do refeitório grudaram na parede do seu quarto.',['Você separou o lixo de um ferro-velho inteiro em quinze minutos.',7500]),
+ visao:spP('Ver o futuro','🔮','#8e6bd8',4,8,8,7,'Você vê o que vai acontecer, alguns segundos ou alguns anos antes.','Você disse "saúde" e, três segundos depois, a enfermeira espirrou.',['Você avisou uma construtora sobre um muro que ia cair. Caiu. Pagaram em dobro.',10000]),
+ chorume:spP('Suor de chorume','🤢','#7d8b2a',4,3,1,0,'Você sua um caldo verde que lembra caminhão de lixo em janeiro.','O lençol foi incinerado. O colchão pediu demissão.',['Uma empresa de adubo comprou a sua camiseta. Só a camiseta.',1500],1),
+ dentes:spP('Dentes a mais','🦷','#e8dcc0',3,4,0,1,'Nascem dentes onde não deviam: cotovelo, joelho, atrás da orelha.','O dentista contou 58 na boca e parou no ombro.',['A fada do dente mandou um advogado. Fizeram um acordo.',1200],1),
+ arroto:spP('Arroto corrosivo','🫧','#a8c430',6,2,0,0,'Você arrota um gás que derrete portão.','A maçaneta sumiu. A visita também.',['Você desentupiu o encanamento de um condomínio. Pagaram para você não voltar.',2500],1),
+ vidro:spP('Pele transparente','🫀','#e79a8f',1,2,1,3,'A sua pele ficou transparente. Dá para ver o almoço descendo.','A turma de medicina aplaudiu. Você não.',['Você posou, imóvel, para uma aula de anatomia. Pediram para respirar mais devagar.',3000],1),
+ olhos:spP('Olhos nas mãos','👁️','#7fb8d8',2,5,4,4,'Um olho em cada palma. E eles choram com cebola.','Você bateu palmas de susto e enxergou estrelas.',['Você trabalhou de vigia. Só não podia usar luva.',2200],1),
+ unhas:spP('Unhas sem freio','💅','#d9b36a',5,3,2,1,'As suas unhas crescem dois metros por dia.','De manhã, elas já tinham chegado ao corredor.',['Você podou a cerca viva da rua inteira, coçando.',1800],1),
+ moscas:spP('Ímã de insetos','🪰','#5b6b3a',4,3,1,0,'Moscas, baratas e mariposas seguem você como uma procissão.','O quarto escureceu ao meio-dia. Eram elas.',['Uma dedetizadora contratou você como isca. Passou meia hora numa caçamba.',2600],1),
+ solta:spP('Corpo desmontável','🦿','#c98a6b',3,5,3,5,'Os seus braços e pernas se soltam sozinhos, e nem sempre avisam.','Você se levantou da cama. A perna esquerda preferiu ficar.',['Você foi dublê num filme de zumbi. Economizaram na maquiagem.',4000],1),
+ pelos:spP('Pelos com vontade própria','🧔','#6b4a35',4,5,2,1,'Um pelo grosso cresce no corpo todo e faz tranças enquanto você dorme.','A enfermeira penteou você por engano.',['Você vendeu lã para uma cooperativa. Não contou a origem.',2000],1),
+ lesma:spP('Espirro de lesmas','🐌','#9a8f5a',2,2,0,0,'Quando você espirra, saem lesmas. Vivas e ofendidas.','Foram sete. Uma delas voltou.',['Um restaurante francês fez uma proposta. Você aceitou e nunca mais jantou lá.',2800],1)
+};
+// força de 1 a 5; m é o detalhe da morte, que escolhe a cena final
+const spV=(n,i,c,f,x,g,sg,m)=>({n,i,c,f,x,g,sg,m});
+const SP_VIL={
+ cupim:spV('Capitão Cupim','🪵','#9a6b3a',1,'Devora móveis, portas e a paciência do síndico.','cuspiu serragem quente','derrubou o telhado','sob os escombros'),
+ cobrador:spV('O Cobrador','💼','#4a5a6a',1,'Cobra dívidas que as pessoas ainda nem fizeram.','arremessou uma maleta de moedas','cobrou juros com um soco','derrotad@ por um supervilão'),
+ baronesa:spV('Baronesa Chorume','🗑️','#6f7d2a',2,'Comanda o lixo da cidade, e a cidade produz muito.','jogou uma onda de entulho','soltou o caminhão inteiro','sob os escombros'),
+ apagao:spV('Doutor Apagão','💡','#e0b52a',2,'Rouba a energia de bairros inteiros.','lançou uma descarga','descarregou uma usina','atingid@ por um raio'),
+ enxame:spV('Madame Enxame','🐝','#d99a1a',2,'Vinte mil abelhas e nenhuma misericórdia.','mandou as abelhas','escureceu o céu','derrotad@ por um supervilão'),
+ vidraca:spV('Vidraça','🪟','#8fd0e0',3,'Transforma cada janela numa arma.','lançou estilhaços','explodiu a fachada','atingid@ por um raio'),
+ ferrugem:spV('General Ferrugem','⚙️','#b0522a',3,'Desmancha metal com o toque. Pontes, inclusive.','lançou uma viga','derrubou a ponte','segurando um prédio'),
+ mare:spV('Maré Morta','🌊','#2a7a9a',3,'O mar recua quando ela chega. Depois volta.','ergueu uma onda','trouxe o mar','segurando uma onda'),
+ colec:spV('O Colecionador','🧿','#7a4a9a',3,'Coleciona poderes. O seu é o próximo da lista.','usou um poder roubado','usou três poderes de uma vez','derrotad@ por um supervilão'),
+ tremor:spV('Tremor','🌋','#c0492a',4,'Pisa forte. A escala Richter ouve.','abriu o chão','fez a avenida inteira ruir','segurando um prédio'),
+ zero:spV('Zero Absoluto','🧊','#6fc6f0',4,'Congelou o Lago Paranoá em pleno agosto.','soprou uma nevasca','parou o ar','congelad@ em combate'),
+ pandem:spV('Pandemônio','👹','#a02a3a',4,'Ninguém sabe quem é. Nem ele.','atacou de todos os lados','partiu-se em nove','derrotad@ por um supervilão'),
+ eclipse:spV('Eclipse','🌑','#3a3357',5,'Apaga o sol por alguns minutos, e gosta.','lançou uma lança de sombra','apagou o céu','levando uma bomba para longe'),
+ ultimo:spV('O Último Dia','☄️','#e0451a',5,'Já marcou a data do fim do mundo. Duas vezes.','puxou um meteoro','puxou o céu inteiro','levando uma bomba para longe')
+};
+const SP_HER={
+ guara:spV('Lobo-Guará','🐺','#d9692a',2,'O herói do Cerrado.','atacou em corrida','uivou, e o chão tremeu','derrotad@ por heróis'),
+ iara:spV('Iara de Aço','🧜','#2aa0a0',3,'Protege os rios desde antes da era.','lançou um jato de água','ergueu o rio','derrotad@ por heróis'),
+ cruzeiro:spV('Cruzeiro do Sul','✨','#4a7ae0',4,'O rosto da Liga. E do cereal matinal.','desceu em voo','brilhou como cinco estrelas','derrotad@ por heróis'),
+ bandeir:spV('Dona Justiça','⚖️','#c9a24a',5,'Aposentada, 71 anos. Ninguém nunca venceu.','puxou a sua orelha','deu o sermão completo','derrotad@ por heróis')
+};
+const spIni=k=>SP_VIL[k]||SP_HER[k],SP_MAX=10,SP_BASE=[['Quarto com a porta trancada',0],['Porão alugado',25000],['Galpão com computadores',180000],['Caverna atrás de uma cachoeira',900000]];
+const novoSup=()=>({era:0,nunca:0,vil:{},ale:0,pod:null,desde:0,dom:0,lado:'',nome:'',cor:'',pub:0,sus:0,fama:0,medo:0,mis:0,salvos:0,vit:0,der:0,liga:0,nem:null,base:0,ori:[],ev:[],a:{y:0,n:0},hist:[],cic:0});
+const spOn=()=>!!P.sup?.pod,spPw=()=>SPOD[P.sup?.pod],spAba=()=>!!(P.sup&&(P.sup.era||P.sup.pod)),spFeitas=()=>P.sup.a.y===year()?P.sup.a.n:0;
+// sorteio próprio, para não mudar a sequência aleatória do resto do jogo
+const spSorte=(p,sal=1)=>{let h=((P.seed||1)^Math.imul(year()*31+sal,2654435761))>>>0;h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return ((h^h>>>16)>>>0)/4294967296<p};
+const spHist=x=>{const h=P.sup.hist;h.push([year(),x]);if(h.length>16)h.shift()};
+const spSoltos=()=>Object.entries(P.sup.vil).filter(([,v])=>v==='solto').map(x=>x[0]);
+const spTitulo=()=>{const s=P.sup;return !s?.pod?'':s.lado==='heroi'?A('Super-herói','Super-heroína')+(s.nome?' · '+s.nome:''):s.lado==='vilao'?A('Supervilão','Supervilã')+(s.nome?' · '+s.nome:''):'Vida normal, poder escondido'};
+// toda morte por aqui passa pelo mesmo lugar, para a causa escolher a cena certa
+function spMorre(det){const s=P.sup,d=bcG(det);die((/despertar|máquina|controle/.test(d)?'um acidente com superpoderes, ':!s.pod?'um ataque de supervilão, ':s.lado==='vilao'?'ferimentos de supervilania, ':A('ferimentos de super-herói, ','ferimentos de super-heroína, '))+d);return ''}
+function spFere(n,det){S('sau',-n);S('fel',-3);if(P.s.sau<=0){spMorre(det);return false}return true}
+// opções com os efeitos próprios: fa fama, me medo, dm domínio, sv pessoas salvas, su suspeita sobre a identidade, mo morte
+const spOps=(ops,o={})=>bcOps(ops,{mot:'Superpoderes',tx:x=>x,...o,mais:e=>{const s=P.sup;if(e.fa)s.fama=cl(s.fama+e.fa);if(e.me)s.medo=cl(s.medo+e.me);if(e.dm)s.dom=cl(s.dom+e.dm);if(e.su)s.sus=cl(s.sus+e.su);if(e.sv)s.salvos+=e.sv;if(e.la)s.lado=e.la;if(e.fere)spFere(e.fere,e.det||'fora de controle');if(e.mo&&P.vivo)spMorre(e.mo)}}).map(([l,f,d])=>[l,()=>{const r=f();return P.vivo?r:''},d]);
+// ----- a era dos vilões: começa sozinha, com ou sem heróis -----
+function spComecaEra(motivo){
+  const s=P.sup;if(s.era)return false;s.era=year();s.ale=35;
+  for(const k of ['cupim','cobrador','apagao','baronesa'])s.vil[k]='solto';s.vil[pick21(['ferrugem','mare','tremor','zero'])]='solto';
+  spHist('A era dos supervilões começa');log(`💥 ${year()}: os primeiros supervilões apareceram no mundo${motivo?', '+motivo:''}. Ainda não havia nenhum herói para enfrentar.`,B);S('fel',-3);return true;
+}
+function spDiaDoClarao(){
+  spComecaEra('na noite do Clarão');
+  bcAsk('Super · 💥 A noite do Clarão','Um clarão verde cruzou o céu e durou quatro segundos. De manhã, um homem comeu a porta de um banco no Recife e uma mulher apagou metade de Curitiba com um estalo de dedos. Os jornais procuram uma palavra e só acham uma: supervilões. Heróis, por enquanto, nenhum.',spOps([
+    ['Reforçar as trancas de casa',{f:-1,m:-150},'O chaveiro cobrou o triplo. Disse que era a lei da oferta e da procura.'],
+    ['Acompanhar tudo no jornal',{i:2},'Você decorou o nome dos cinco. Já tem até figurinha deles na banca.'],
+    ['Sair para ver o céu na noite seguinte',{f:2},'Nada de clarão. Só o vizinho, também de pijama, também olhando.']]));
+}
+function spNovoVilao(){const s=P.sup,L=Object.keys(SP_VIL).filter(k=>!s.vil[k]);if(!L.length)return '';const k=pick21(L);s.vil[k]='solto';return k}
+const SP_NOTICIA=['{v} parou o trânsito da Marginal por nove horas. Ninguém notou diferença nas três primeiras.','{v} invadiu uma sessão do Congresso. Foi {v} quem saiu constrangido.','{v} roubou o cofre de um banco inteiro. O banco também.','{v} deixou três bairros sem água. A prefeitura culpou a estiagem.','{v} tomou uma emissora por quarenta minutos e reclamou da própria foto.','{v} exigiu um feriado com o próprio nome. O comércio ficou dividido.','{v} destruiu um viaduto que ainda não tinha sido inaugurado.','{v} fez reféns num shopping e acabou esperando na fila da praça de alimentação.'];
+// ----- 14 acidentes de origem: a última escolha de cada um é a perigosa -----
+const SPOR=[
+ ['sirius','⚛️ O acelerador de partículas','Numa visita ao laboratório de luz síncrotron de Campinas, um alarme toca. Um painel ficou aberto, e o seu crachá caiu bem ali dentro.',[['Chamar um técnico',{i:1},'O técnico pescou o crachá com uma vareta. Usava três pares de luvas.'],['Sair com o grupo',{f:1},'Lá fora, serviram suco e bolacha.']],'Esticar o braço e pegar o crachá','O feixe ligou no mesmo segundo. Um túnel de 518 metros acendeu por dentro, com você no meio.'],
+ ['meteoro','☄️ A pedra no quintal','Uma pedra do tamanho de uma melancia caiu no quintal. Está quente, pulsa em azul e zumbe em sol maior.',[['Ligar para a universidade',{i:2,m:800},'Vieram três astrônomos e uma caminhonete. Deixaram uma ajuda de custo.'],['Cobrir com a bacia da roupa',{f:1},'O zumbido parou. A bacia sumiu.']],'Encostar a mão na pedra','A pedra se abriu como uma fruta. A explosão jogou você, a cerca e o varal por cima de três casas.'],
+ ['raio','🌩️ A subestação','A tempestade derrubou um cabo sobre a subestação do bairro. Há um cachorro preso do outro lado da grade.',[['Chamar os bombeiros',{f:2},'O cachorro saiu abanando o rabo. O bombeiro também.'],['Distrair o cachorro com um pão',{f:1},'Ele deu a volta sozinho. Queria o pão.']],'Pular a grade e correr até ele','O raio caiu exatamente quando você alcançou a coleira. Todo o bairro se apagou em volta de você.'],
+ ['cubatao','🏭 O tanque sem tampa','Uma passarela enferrujada passa sobre um tanque roxo numa fábrica abandonada de Cubatão. Alguém gritou lá do outro lado.',[['Dar a volta por fora',{f:1},'Era um rádio ligado. Do outro lado não havia ninguém.'],['Avisar a polícia ambiental',{i:1},'A fábrica foi interditada, trinta anos depois de fechar.']],'Atravessar a passarela correndo','A passarela cedeu. O tanque era fundo, e o líquido roxo não era tinta.'],
+ ['caverna','🦇 O bicho da caverna','Num passeio pela serra, um bicho que não está em livro nenhum encara você no fundo da caverna. Tem seis olhos e parece com frio.',[['Recuar devagar',{f:1},'Ele também recuou devagar. Respeito mútuo.'],['Tirar uma foto de longe',{i:2},'A foto saiu tremida. Um zoólogo chorou mesmo assim.']],'Oferecer a mão para ele cheirar','Ele cheirou. Depois mordeu. A caverna desabou com o grito, e a mordida brilhava no escuro.'],
+ ['soro','💉 O voluntário 13','Uma clínica paga bem para testar um "energético de longa duração". O termo de consentimento tem noventa páginas, e a 87 está rasgada.',[['Perguntar pela página 87',{i:2},'A recepcionista recolheu a prancheta e desejou bom dia.'],['Recusar',{f:1},'Uma semana depois, a clínica já era uma loja de colchões.']],'Assinar e estender o braço','O frasco era o errado. Os monitores estouraram um por um, e o prédio foi evacuado com você dentro.'],
+ ['capsula','🔷 O brilho no ferro-velho','No ferro-velho, uma cápsula de chumbo brilha azul por uma fresta. O dono quer se livrar dela por uma merreca.',[['Isolar a área e ligar para a CNEN',{i:3,f:3},'Você salvou o bairro inteiro sem ter poder nenhum. O brilho era material radioativo.'],['Ir embora na hora',{f:1},'À noite, uma equipe de roupa branca fechou a rua. Você fez bem.']],'Abrir para ver o que brilha','A luz atravessou as suas mãos, a parede e a casa ao lado. Interditaram dois quarteirões.'],
+ ['mascara','🗿 A máscara do naufrágio','A maré baixa revelou um naufrágio antigo. Entre os destroços há uma máscara de pedra com o tamanho exato do seu rosto.',[['Avisar o museu',{i:2,f:2},'Ela está numa vitrine. A plaquinha tem o seu nome escrito errado.'],['Devolver ao mar',{f:2},'O mar aceitou depressa demais.']],'Experimentar a máscara','Ela fechou atrás da sua cabeça. O mar subiu dez metros em volta de você e ferveu.'],
+ ['ataque','🦹 No meio do ataque','Um vilão recém-chegado testa uma arma no centro da cidade. O raio está carregando, e há uma criança parada no meio da rua.',[['Gritar para a criança correr',{f:3},'Ela correu. O raio acertou um ponto de ônibus vazio.'],['Se esconder na farmácia',{f:-2},'Você saiu de lá com um antiácido e um peso na consciência.']],'Entrar na frente do raio','O raio acertou em cheio. Quando a poeira baixou, havia uma cratera, e você no fundo dela.'],
+ ['reator','☢️ Turno da noite em Angra','Numa visita noturna à usina, uma válvula emperra. A equipe corre, e a alavanca manual está logo ao seu lado.',[['Sair correndo com todos',{f:-1},'A equipe resolveu em quatro minutos. Você já estava em Paraty.'],['Gritar onde fica a alavanca',{f:3,i:1},'Um engenheiro puxou, a sirene parou e você ganhou um boné.']],'Puxar a alavanca com as próprias mãos','O vapor azul saiu todo em cima de você. O reator parou. Você continuou brilhando.'],
+ ['aquario','🪼 A água-viva abissal','O aquário recebeu uma criatura do fundo do mar. O vidro está rachando bem na sua frente.',[['Avisar o segurança',{f:2},'Evacuaram a tempo. O peixe-boi agradeceu do jeito dele.'],['Filmar a rachadura de longe',{f:1,seg:900},'O vídeo foi parar no jornal da noite.']],'Segurar o vidro com o corpo','O vidro venceu. Trinta mil litros e uma água-viva do tamanho de um carro passaram por você.'],
+ ['metro','🚇 A estação que não existe','O metrô parou numa estação sem nome. A porta abriu sozinha. Lá dentro toca a música preferida da sua infância.',[['Ficar no vagão',{f:1},'A porta fechou. O mapa nunca mostrou aquela parada.'],['Puxar o freio de emergência',{m:-300},'Levou uma multa e uma bronca. A estação já tinha sumido.']],'Descer na estação','A plataforma dobrou como papel. Você passou onze segundos ali, e lá fora passaram três dias.'],
+ ['chip','🤖 O implante de graça','Um laboratório oferece um implante que "melhora a memória". Está em fase de testes, e o robô cirurgião tem uma gambiarra com fita isolante.',[['Pedir para ver os resultados',{i:2},'Dos nove voluntários, oito não lembravam de ter participado.'],['Dizer que não',{f:1},'Você já esquece as coisas de graça.']],'Deitar na mesa de cirurgia','O robô entrou em curto no meio da operação. O laboratório inteiro virou uma antena, e você, a ponta dela.'],
+ ['foguete','🚀 O lançamento em Alcântara','A contagem está em quarenta segundos, e um passarinho fez ninho perto do bocal do foguete.',[['Avisar o controle',{f:3,i:1},'Adiaram o lançamento. O passarinho virou mascote da missão.'],['Assistir do lugar marcado',{f:3},'O foguete subiu. O ninho já estava vazio desde cedo.']],'Correr até o ninho','Você salvou o ninho. A contagem não parou, e o fogo do foguete passou por cima de você.']
+];
+function spOrigem(id){
+  const s=P.sup,e=SPOR.find(x=>x[0]===id)||pick21(SPOR.filter(x=>!s.ori.includes(x[0])&&(x[0]!=='ataque'||s.era)&&(!['soro','reator','chip'].includes(x[0])||P.age>=18)));
+  if(!e||s.pod)return false;s.ori.push(e[0]);
+  bcAsk('Super · '+e[1],bcG(e[2]),[...spOps(e[3]),[bcG(e[4])+' · risco de morte',()=>spAcidente(e)]]);return true;
+}
+function spAcidente(e){
+  const v=r21();log(`${maiusc(e[1].replace(/^\P{L}+/u,''))}: ${bcG(e[5])}`,B);
+  if(v<.06&&P.age>=16){spMorre('antes de o poder despertar');return ''}
+  if(v<.15){if(!spFere(rnd21(14,26),'antes de o poder despertar'))return '';return [bcG(e[5])+' Você sobreviveu, passou meses no hospital e saiu de lá sem poder nenhum. Só com a conta.',B]}
+  if(!spFere(Math.min(P.s.sau-4,rnd21(10,22)),'antes de o poder despertar'))return '';
+  spGanhar(null,bcG(e[5]));return '';
+}
+function spGanhar(k,antes=''){
+  const s=P.sup,L=Object.keys(SPOD).filter(x=>x!==s.pod);k=SPOD[k]?k:pick21(L);const p=SPOD[k];
+  s.pod=k;s.desde=year();s.dom=rnd21(8,20);s.cor=p.c;if(p.r){S('apa',-25);S('fel',-8)}else S('fel',10);
+  spHist('Ganhou o poder: '+p.n);log(`${p.i} Você ganhou um poder: ${p.n}. ${bcG(p.x)}`,p.r?B:G);if(!s.era)spComecaEra('no mesmo dia do seu acidente');
+  spRevela(k,antes,()=>{
+    bcAsk('Super · '+p.i+' E agora?',`${antes?antes+' ':''}${bcG(p.ac)} O poder é este: ${p.n.toLowerCase()}. ${bcG(p.x)}${p.r?' Não é o que as revistas em quadrinhos prometeram.':''}`,[
+      [p.r?'Ajudar as pessoas mesmo assim':'Usar o poder para ajudar as pessoas',()=>{s.lado='heroi';spNome();return ''}],
+      ['Usar o poder em benefício próprio, custe o que custar',()=>{s.lado='vilao';s.medo=10;spNome();return ''}],
+      ['Esconder de todo mundo e tentar viver normalmente',()=>{s.lado='oculto';return p.r?'Você comprou cinco casacos compridos e parou de atender à porta.':'Só você sabe. Por enquanto.'}]]);
+  });
+}
+const SP_NOMES={voo:['Asa-Delta','Urubu-Rei','Carcará'],forca:['Mamute','Muralha','Guindaste'],veloc:['Expresso','Vira-Vento','Corisco'],invis:['Ninguém','Neblina','Vulto'],telep:['Mente Aberta','Sussurro','Antena'],telec:['Maestro','Fio Solto','Ímpeto'],fogo:['Fagulha','Brasa','Labareda'],gelo:['Geada','Friagem','Granizo'],raio:['Trovoada','Curto','Faísca'],regen:['Sete Vidas','Fênix do Brejo','Casca Nova'],pedra:['Pão de Açúcar','Granito','Pedra Noventa'],telet:['Atalho','Pisca','Já Fui'],tempo:['Ampulheta','Meio Segundo','Pausa'],forma:['Mil Caras','Espelho','Camaleão'],planta:['Ipê','Raiz','Mata Fechada'],bicho:['Onça Parda','Matilha','Curupira'],som:['Berrante','Alto-Falante','Eco'],campo:['Redoma','Escudo','Bolha'],magne:['Polo Norte','Bússola','Ferro Velho'],visao:['Véspera','Amanhã','Profecia'],chorume:['Chorumão','Verão no Lixão','O Caldo'],dentes:['Dentadura','Mordida Extra','Siso'],arroto:['Azia','Refluxo','Gás Natural'],vidro:['Raio X','Vitrine','Aquário Humano'],olhos:['Palmas Pra Ver','Mão Boba','Colírio'],unhas:['Alicate','Garra Longa','Manicure Final'],moscas:['Zum-Zum','Lamparina','Fim de Feira'],solta:['Quebra-Cabeça','Peça Solta','Desmonte'],pelos:['Tapete','Cobertor','Pente Fino'],lesma:['Atchim','Rastro','Gastrópode']};
+function spNome(){
+  const s=P.sup,L=SP_NOMES[s.pod]||['Sem Nome'];
+  bcAsk('Super · 🦸 Um nome para o mundo','Ninguém vai chamar você pelo nome do RG. Qual vai ser?',[...L,'O Povo Decide'].map(x=>[x,()=>{s.nome=x==='O Povo Decide'?pick21(['Aquele Lá','Zé do Clarão','A Coisa da Marginal','Super Não Sei Quem']):x;
+    bcAsk('Super · 🧵 O uniforme','A costureira do bairro jurou segredo. De que cor?',[['Vermelho','#d9342b'],['Azul','#2f62d9'],['Preto','#26262e'],['Verde e amarelo','#1d9a4a'],['A cor do poder',spPw().c]].map(([n,c])=>[n,()=>{s.cor=c;return [`${s.nome} existe. A capa ficou presa na porta do táxi, mas existe.`,G]}]));return ''}]));
+}
+// a revelação do poder em tela cheia
+function spRevela(k,antes,fim){
+  if(!podeMinigame())return fim();const p=SPOD[k];
+  const el=mzTela('hb hb-rev'+(p.r?' ruim':''),`<div class="hb-luz" style="--c:${p.c}"></div><div class="hb-eu">${meAv('transparent')}</div><div class="hb-pod">${p.i}</div><small>${p.r?'Deu ruim':'Um novo poder'}</small><h2>${esc(p.n)}</h2><p>${esc(bcG(p.x))}</p><div class="hb-at">${[['Ataque',p.a],['Defesa',p.d],['Resgate',p.s],['Discrição',p.f]].map(([n,v])=>`<span>${n}<i><em style="width:${v*10}%;background:${p.c}"></em></i></span>`).join('')}</div><button class="pk-g" data-a="ok">Continuar</button>`);
+  tocar(p.r?'cs_copo':'conquista');vibrar(p.r?[80,40,80]:[30,50,120]);if(!p.r)confete(18,[p.i,'✨']);
+  el.addEventListener('click',ev=>{if(ev.target.closest('[data-a=ok]'))el.sair(fim)});el.querySelector('button').focus();return el;
+}
+// ----- a batalha: regras puras, sem tela, para o jogo e para os testes -----
+const spVida=f=>Math.round(72+f*18+f*f*11);
+function spLuta(k){
+  const s=P.sup,p=spPw(),v=spIni(k),f=v.f,b=s.liga?4:0;
+  const hp=Math.round(52+P.s.sau*.42+p.d*4.5+s.dom*.22+s.base*3);
+  return {k,hp,hpM:hp,v:spVida(f),vM:spVida(f),atk:7+p.a*1.25+s.dom*.11+b,def:p.d,res:p.s,vat:8+f*4.1,en:2,civ:24,civM:24,t:0,int:'ataque',carga:0,fim:'',txt:''};
+}
+const SP_INT={ataque:['⚔️','vai atacar'],carga:['💢','está juntando força: defenda-se ou interrompa'],refem:['🆘','vai atingir as pessoas em volta'],golpao:['☠️','vai soltar o golpe mais forte']};
+function spTurno(L,ac,q=.5,r=r21){ // ac: golpe, poder, defesa, civis; q: precisão de 0 a 1
+  if(L.fim)return L;const p=spPw(),v=spIni(L.k);L.t++;let d=0,tx='';
+  if(ac==='poder'&&L.en<=0)ac='golpe';
+  if(ac==='golpe'){d=L.atk*(.55+q*.75);tx=q>.75?'Golpe certeiro!':q<.25?'O golpe passou raspando.':'Você acertou.';if(q>.75)L.en=Math.min(3,L.en+1)}
+  if(ac==='poder'){L.en--;d=L.atk*(1.15+q*1.2);tx=`${p.i} ${p.n}: ${q>.7?'em cheio!':q<.25?'escapou do controle.':'funcionou.'}`;if(L.int==='golpao'&&q>.45){L.int='tonto';tx+=' O golpe foi interrompido!'}}
+  if(ac==='defesa'){L.en=Math.min(3,L.en+1);tx='Você se protegeu e recuperou energia.'}
+  if(ac==='civis'){const n=Math.min(L.civ,Math.round(3+L.res*.6));L.salvos=(L.salvos||0)+n;tx=`Você tirou ${n} pessoas do caminho.`}
+  L.v=Math.max(0,Math.round(L.v-d));L.dano=Math.round(d);L.lev=0;
+  if(L.v<=0){L.fim='vitoria';L.txt=tx+` ${v.n} caiu!`;return L}
+  let a=0;const pr=ac==='defesa'?.24:1;
+  if(L.int==='ataque'){a=L.vat*(.8+r()*.4)*pr;tx+=` ${v.n} ${v.g}.`}
+  if(L.int==='golpao'){a=L.vat*2.5*pr;tx+=` ${v.n} ${v.sg}!`}
+  if(L.int==='refem'){if(ac==='civis')tx+=' Ninguém ficou ferido.';else{const n=Math.min(L.civ,4+v.f);L.civ-=n;tx+=` ${v.n} atingiu ${n} pessoas.`}a=L.vat*.35*pr}
+  if(L.int==='tonto')tx+=` ${v.n} perdeu a vez.`;
+  a=Math.round(a*(1-L.def*.042));L.hp=Math.max(0,L.hp-a);L.lev=a;L.txt=tx;
+  if(L.hp<=0){L.fim='derrota';return L}
+  if(L.int==='carga')L.int='golpao';else{const x=r();L.int=x<.22+v.f*.015?'carga':x<.45&&L.civ>0?'refem':'ataque'}
+  if(L.t>=30)L.fim='empate';return L;
+}
+function spFimLuta(L){ // aplica o resultado na vida
+  const s=P.sup,v=spIni(L.k),her=!!SP_HER[L.k],hero=s.lado!=='vilao',sal=(L.salvos||0);s.mis++;s.salvos+=hero?sal:0;s.dom=cl(s.dom+4);
+  const perd=Math.round((1-L.hp/L.hpM)*18),bom=L.civ/L.civM;
+  if(L.fim==='vitoria'){
+    s.vit++;if(!spFere(Math.min(perd,P.s.sau-5),v.m))return '';
+    if(!her){s.vil[L.k]='preso';s.ale=cl(s.ale-6-v.f*2)}if(s.nem===L.k)s.nem=null;
+    let din=0;if(hero){s.fama=cl(s.fama+Math.round((2+v.f*2.4)*(.5+bom*.6)));if(s.pub){din=v.f*6000;M(din,'Homenagens e patrocínios')}}else{s.medo=cl(s.medo+4+v.f*2);din=v.f*9000;M(din,'Domínio do território')}
+    S('fel',6);spHist(`Venceu ${v.n}`);tocar('conquista');confete(22,['💥',spPw().i,'⭐']);
+    return [`${v.n} foi derrotad@ em ${L.t} rodadas.`.replace('derrotad@',/^(Dona|Madame|Baronesa|Iara|Maré|Vidraça)/.test(v.n)?'derrotada':'derrotado')+(hero?` ${bom>=.99?'Ninguém ficou ferido.':bom>.5?'Houve feridos, e a cidade agradeceu mesmo assim.':'A cidade ficou muito ferida.'}`:' O bairro agora obedece a você.')+(din?` Rendeu ${R$(din)}.`:''),bom>.4||!hero?G:B];
+  }
+  s.der++;s.nem=L.k;s.ale=cl(s.ale+5);spHist(`Perdeu para ${v.n}`);
+  if(L.fim==='derrota'&&ch21(cl(.05+v.f*.035-(spPw().d>=9?.06:0),.02,.3))){spMorre(v.m);return ''}
+  if(!spFere(Math.min(rnd21(12,22),P.s.sau-3),v.m))return '';
+  if(!hero&&her&&P.age>=18&&ch21(.5)){const a=rnd21(2,6);S('fel',-10);s.medo=cl(s.medo-15);return spPrende(a)}
+  s.fama=cl(s.fama-3);return [L.fim==='fuga'?`Você recuou. ${v.n} riu alto o bastante para sair no jornal.`:`${v.n} venceu. Você acordou no hospital, com o uniforme rasgado e ${v.n} jurando voltar.`,B];
+}
+function spPrende(anos){const s=P.sup;spHist(`Prisão: ${anos} anos`);recolherPrisao(anos,'supervilania');return [`A Liga entregou você à Justiça: ${anos} anos de prisão, com um colar que bloqueia poderes.`,B]}
+function spAuto(k){const L=spLuta(k),d=.2+P.sup.dom/160;while(!L.fim){const q=cl(d+r21()*.55,0,1),a=L.int==='refem'&&P.sup.lado!=='vilao'?'civis':L.int==='golpao'?(L.en>0&&q>.45?'poder':'defesa'):L.en>1?'poder':'golpe';spTurno(L,a,q)}return L}
+function spEnfrentar(k){
+  const s=P.sup;if(!spOn()||!spIni(k))return false;
+  if(!podeMinigame()){const r=spFimLuta(spAuto(k));if(P.vivo&&r){log(...r);mostrarResultado(...r)}return true}
+  const L=spLuta(k),v=spIni(k),p=spPw(),hero=s.lado!=='vilao';
+  const el=mzTela('hb',`<header class="mz-top"><button class="mz-x" data-a="foge" aria-label="Recuar">✕</button><div class="mz-tit"><b>${esc(s.nome||nomeCurto(P.nome))} × ${esc(v.n)}</b><small>${esc(v.x)}</small></div></header>
+  <main class="hb-ar" style="--c:${v.c}"><div class="hb-pre" aria-hidden="true"></div><div class="hb-lado hb-a" id="hbA"><div class="hb-capa" style="background:${s.cor||p.c}"></div>${meAv('transparent')}<i>${p.i}</i></div><div class="hb-lado hb-v" id="hbV"><b>${v.i}</b></div><div class="hb-dn" id="hbD" aria-hidden="true"></div>
+  <div class="hb-vida"><span>${esc(s.nome||'Você')}</span><i><em id="hbH" style="background:#4ade80"></em></i></div><div class="hb-vida v"><span>${esc(v.n)}</span><i><em id="hbW" style="background:${v.c}"></em></i></div></main>
+  <section class="hb-pn"><p class="hb-int" id="hbI"></p><p class="hb-tx" id="hbT" aria-live="polite">Escolha o que fazer.</p><div class="hb-inf" id="hbF"></div><div class="tw-tm" id="hbB" hidden><em style="left:42%;width:16%"></em><i id="hbM"></i></div><div class="hb-bt" id="hbO"></div></section><div class="pk-cap" id="hbC" hidden></div>`),q=z=>el.querySelector('#'+z);
+  let ac='',pos=0,raf=0,ant=0,dir=1;
+  const desenha=()=>{q('hbH').style.width=L.hp/L.hpM*100+'%';q('hbW').style.width=L.v/L.vM*100+'%';const i=SP_INT[L.int]||['💫','está sem equilíbrio'];q('hbI').textContent=`${i[0]} ${v.n} ${i[1]}`;q('hbI').className='hb-int '+L.int;q('hbF').innerHTML=`<span>${'⚡'.repeat(L.en)}${'·'.repeat(3-L.en)} energia</span><span>👥 ${L.civ} pessoas na área</span>`;q('hbB').hidden=!ac;
+    q('hbO').innerHTML=ac?'<button class="pk-g" data-a="ja">Agora!</button>':`<button data-b="golpe">👊 Golpe</button><button data-b="poder" ${L.en?'':'disabled'}>${p.i} ${esc(p.n)}</button><button data-b="defesa">🛡️ Defender</button><button data-b="civis">🆘 ${hero?'Salvar pessoas':'Afastar as pessoas'}</button>`};
+  const fim=()=>{cancelAnimationFrame(raf);const c=q('hbC');c.hidden=false;const ok=L.fim==='vitoria';tocar(ok?'conquista':'cs_queda');c.innerHTML=`<div class="pk-carta"><div class="pk-emo">${ok?'🏅':L.fim==='fuga'?'💨':'💥'}</div><h3>${ok?'Vitória!':L.fim==='fuga'?'Você recuou':L.fim==='empate'?'Empate':'Derrota'}</h3><p>${esc(L.txt)}</p><button class="pk-g" data-a="ok">Continuar</button></div>`;c.querySelector('button').focus()};
+  const joga=(a,pr)=>{ac='';const v0=L.v;spTurno(L,a,pr,Math.random);q('hbT').textContent=L.txt;const at=q(L.dano?'hbA':'hbV');for(const z of ['hbA','hbV'])q(z).classList.remove('bate','leva');void el.offsetWidth;if(L.dano){q('hbA').classList.add('bate');q('hbV').classList.add('leva')}if(L.lev)q('hbA').classList.add('leva');q('hbD').innerHTML=(v0-L.v?`<b class="v">−${v0-L.v}</b>`:'')+(L.lev?`<b>−${L.lev}</b>`:'');tocar(L.dano?'impacto':L.lev?'ruim':'toque');if(L.lev>18)vibrar([40,30,60]);desenha();if(L.fim)setTimeout(fim,650)};
+  const loop=n=>{if(!el.isConnected||!ac)return;const dt=Math.min(.05,(n-ant)/1000||0);ant=n;pos+=dir*dt*(1.05+v.f*.13-s.dom*.004);if(pos>1){pos=1;dir=-1}if(pos<0){pos=0;dir=1}q('hbM').style.left=pos*100+'%';raf=requestAnimationFrame(loop)};
+  const mira=()=>cl(1-Math.max(0,Math.abs(pos-.5)-.04)*2.3,0,1);
+  el.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a,o=b.dataset.b;
+    if(a==='ok'){el.sair(()=>{const r=spFimLuta(L);if(P.vivo&&r){log(...r);mostrarResultado(...r)}render();save()});return}
+    if(L.fim)return;if(a==='foge'){L.fim='fuga';L.txt='Às vezes, viver mais um dia é a melhor estratégia.';ac='';return fim()}
+    if(a==='ja'){cancelAnimationFrame(raf);return joga(ac,mira())}
+    if(o==='golpe'||o==='poder'){ac=o;pos=0;dir=1;ant=performance.now();desenha();raf=requestAnimationFrame(loop);q('hbO').querySelector('button').focus()}else if(o)joga(o,1)});
+  desenha();tocar('cs_sirene');el.sp={L,joga};return el;
+}
+// ----- patrulha: situações de herói. As que podem matar dizem isso no botão -----
+const SPPAT=[
+ ['predio','🏢 O prédio condenado','Um prédio de nove andares está cedendo. Ainda há gente no sexto.',[['Segurar a coluna até todos saírem · risco de morte',{fa:12,sv:31,fere:14,det:'segurando um prédio',f:8},'Trinta e uma pessoas desceram. A última fez questão de voltar para buscar o gato.',.88,{mo:'segurando um prédio'},''],['Tirar as pessoas uma a uma',{fa:6,sv:12,s:-3},'Doze viagens. O prédio esperou a última.'],['Chamar os bombeiros e isolar a rua',{fa:2,sv:5},'Nem todo resgate precisa de capa.']]],
+ ['bomba','💣 Quarenta segundos','Uma bomba no metrô, e o relógio marca quarenta segundos. Ninguém sabe desarmar.',[['Levar a bomba para longe · risco de morte',{fa:14,sv:200,fere:12,det:'levando uma bomba para longe',f:8},'O céu acendeu às três da tarde. Duzentas pessoas foram para casa.',.86,{mo:'levando uma bomba para longe'},''],['Esvaziar a estação',{fa:7,sv:60},'Saíram todos. A estação ficou fechada por um ano.'],['Cortar o fio azul',{fa:9,sv:90},'Era o azul.',.6,{fere:18,det:'levando uma bomba para longe',fa:-2},'Era o vermelho. A explosão foi pequena, e as suas sobrancelhas, a vítima.']]],
+ ['onda','🌊 A barragem','A barragem trincou, e a cidade fica logo abaixo.',[['Segurar a água com o corpo · risco de morte',{fa:14,sv:400,fere:14,det:'segurando uma onda',f:8},'Você aguentou onze minutos. Foi o tempo de a cidade subir o morro.',.87,{mo:'segurando uma onda'},''],['Avisar casa por casa',{fa:8,sv:150},'Uma senhora só aceitou sair depois de desligar o feijão.'],['Abrir um canal para desviar a água',{fa:9,sv:120,dm:2},'A plantação de um deputado foi embora. Ninguém reclamou, fora ele.']]],
+ ['gato','🐈 O chamado da Dona Lurdes','O gato está na árvore. De novo.',[['Subir e buscar',{fa:2,f:4,sv:1},'Ganhou um arranhão e um pote de doce de abóbora.'],['Negociar com o gato',{f:3},'Ele desceu quando quis, como sempre.']]],
+ ['onibus','🚌 Sem freio na serra','Um ônibus escolar desce a serra sem freio.',[['Entrar na frente e parar',{fa:11,sv:38,s:-6},'Parou a um palmo do barranco. As crianças pediram para ir de novo.'],['Esvaziar pela porta de trás, em movimento',{fa:9,sv:38,s:-3,dm:2},'Trinta e oito crianças e o motorista, que saiu por último.']]],
+ ['avião','✈️ O motor em chamas','Um avião perdeu os dois motores sobre a baía.',[['Guiar o avião até a pista',{fa:13,sv:140,s:-8},'O pouso foi duro. Os aplausos também.',.8,{fa:6,sv:120,s:-14,f:-4},'Caiu na água. Quase todos saíram nadando. Você ainda pensa no "quase".'],['Dar cobertura ao pouso na água',{fa:8,sv:130},'O piloto fez a parte dele. Você fez a sua.']]],
+ ['foto','📸 A selfie no meio do assalto','Um assalto a banco, e metade dos reféns pede foto com você.',[['Resolver primeiro, foto depois',{fa:6,sv:20},'O assaltante também quis foto.'],['Fazer a foto usando os bandidos de fundo',{fa:8,f:3,seg:5000},'A imagem do ano. Um deles saiu de olho fechado.']]],
+ ['incendio','🔥 O incêndio no mercado','O Mercadão pega fogo. Lá dentro há gente, e muito pastel.',[['Entrar pelo telhado',{fa:9,sv:17,s:-6},'Dezessete pessoas, dois papagaios e uma mortadela.'],['Abrir caminho para os bombeiros',{fa:5,sv:25},'O trabalho em equipe rendeu mais.']]],
+ ['menino','🧒 O menino com a capa de toalha','Um menino pulou do muro porque queria voar como você.',[['Pegar no ar e conversar',{fa:5,f:6,sv:1},'Vocês combinaram que ele voa quando for adulto. E de avião.'],['Ensinar primeiros socorros à rua inteira',{fa:6,f:4,i:1},'Dois meses depois, um deles salvou a avó.']]],
+ ['trem','🚆 Os trilhos sabotados','O trem das 18h vem lotado, e faltam oito metros de trilho.',[['Servir de ponte · risco de morte',{fa:14,sv:900,fere:15,det:'segurando um trem',f:9},'O trem passou por cima das suas costas. Ninguém derramou o café.',.88,{mo:'segurando um trem'},''],['Correr à frente e avisar o maquinista',{fa:8,sv:900},'Parou a doze metros do buraco.']]]
+];
+const SPCRI=[
+ ['banco','🏦 O cofre do banco','O maior cofre da cidade tem uma porta de quatro toneladas e um vigia dormindo.',[['Levar tudo',{m:180000,me:10,su:12},'O vigia acordou com o silêncio. O cofre não estava mais lá.',.75,{me:4,su:20,s:-8},'O alarme era ligado direto na Liga. Você saiu com um saco de moedas de cinco centavos.'],['Levar só a gaveta do gerente',{m:35000,me:3,su:4},'Havia dinheiro e uma carta de amor. Você devolveu a carta.']]],
+ ['chantagem','📺 O pronunciamento','Você tomou o sinal de todas as TVs do país. Está no ar.',[['Exigir um resgate pela cidade',{m:300000,me:14,su:10,f:3},'Pagaram em parcelas. O país é assim.',.6,{me:6,su:14,f:-3},'O sinal caiu na hora da ameaça. Viram só você ajeitando a máscara.'],['Contar os podres dos poderosos',{fa:8,me:4,f:6},'Três ministros pediram demissão. Fizeram camisetas suas.']]],
+ ['museu','🖼️ O leilão','Um leilão de joias, seguranças de terno e uma claraboia aberta.',[['Descer pela claraboia',{m:120000,me:7,su:8},'Saiu com o colar e um canapé.',.72,{su:16,s:-6,f:-4},'A claraboia estava recém-pintada. Você deixou pegadas até em casa.'],['Dar lances com dinheiro falso',{m:60000,me:4,su:5},'Arrematou um vaso. Vendeu o vaso. O dono comprou de volta.']]],
+ ['ilha','🏝️ A base com o seu rosto','Todo vilão que se preze tem uma ilha. Um corretor achou uma.',[['Comprar com o dinheiro dos outros',{m:-90000,me:16,f:7},'A ilha tem vulcão, heliponto e problema de esgoto.'],['Achar brega',{f:2},'Você continua no galpão. Tem mais metrô.']]],
+ ['capanga','🥷 Recursos humanos','Quarenta pessoas querem ser seus capangas. Pedem vale-transporte.',[['Contratar com carteira assinada',{m:-40000,me:12},'São os capangas mais leais do mercado.'],['Prometer participação nos roubos',{me:8,su:6},'Metade trabalha. A outra metade abriu um sindicato.']]]
+];
+// ----- a vida com poder: [id, título, texto, opções, condição (h herói, v vilão, o escondido, r poder ruim, g poder bom)] -----
+const SPEV=[
+ ['mae','👵 A família desconfia','Encontraram o seu uniforme na máquina de lavar, no ciclo delicado.',[['Contar a verdade',{f:8,su:4},'Silêncio. Depois um abraço. Depois: "e a capa, passo com vapor?"'],['Dizer que é fantasia de carnaval',{f:-2},'"Em agosto?" Aceitaram. Por enquanto.']],'hv'],
+ ['jornal','📰 A repórter chegou perto','Uma repórter juntou horários, fotos e o seu tênis. Ela sabe.',[['Pedir segredo e dar uma entrevista',{fa:8,su:-15},'Ela guardou o seu nome. A matéria ganhou prêmio.'],['Negar tudo, suando',{su:15,f:-3},'O suor não ajudou.'],['Assumir a identidade em rede nacional',{fa:15,su:40,f:4},'O seu nome está em todo lugar. Inclusive no portão, em spray.']],'hv'],
+ ['treino','🌪️ O poder saiu de controle','O poder disparou enquanto você dormia. Metade da rua não tem mais muro.',[['Pedir desculpa e reconstruir',{m:-9000,f:3,dm:6},'Os vizinhos ajudaram. O muro novo é até mais bonito.'],['Treinar no deserto até dominar',{dm:14,f:-2},'Três semanas sem ver ninguém. O poder agora espera você mandar.'],['Forçar o poder ao limite · risco de morte',{dm:26,s:-8},'Você foi até o fundo e voltou. O poder não assusta mais.',.86,{mo:'fora de controle'},'']],''],
+ ['patro','🥫 Contrato de patrocínio','Uma marca de sardinha quer o seu rosto na lata.',[['Assinar',{m:60000,fa:3},'A sardinha esgotou. A piada pronta também.'],['Recusar',{fa:4,f:2},'"Herói não vende peixe." A frase vendeu camiseta.'],['Doar o cachê para uma escola',{fa:10,f:6},'A quadra coberta tem a forma da lata.']],'h'],
+ ['processo','⚖️ Conta do estrago','A prefeitura mandou a conta da última batalha: 14 postes, 3 carros e um chafariz.',[['Pagar',{m:-22000,fa:6},'O chafariz novo tem o seu busto. Ficou com o nariz errado.'],['Contestar na Justiça',{i:2,fa:-3},'O juiz era fã. O recurso, não.',.5,{m:-30000,f:-4},'Perdeu com juros, correção e um sermão.']],'h'],
+ ['imita','🎭 O imitador','Alguém com um uniforme igual ao seu anda cobrando por fotos.',[['Desmascarar em público',{fa:5,f:3},'Era o Sandro, da padaria. Muito fã, pouco juízo.'],['Contratar como dublê',{m:-4000,su:-12},'Agora você consegue ir ao dentista durante uma patrulha.']],'hv'],
+ ['amor','💘 Metade da verdade','Alguém que você ama reclama que você some toda noite de lua cheia. E das outras.',[['Mostrar o poder',{f:9,su:5},'"Eu achava que era outra pessoa." Riram até amanhecer.'],['Inventar um curso noturno',{f:-3},'Agora você precisa do diploma.'],['Se afastar para proteger',{f:-8,su:-8},'Dói mais do que qualquer supervilão.']],'hvo'],
+ ['escola','🎒 Dia do herói','Uma escola convidou você para falar sobre coragem.',[['Falar do medo',{fa:6,f:6},'"Coragem é ir com medo." Uma menina anotou.'],['Fazer uma demonstração',{fa:7,f:4,m:-1200},'Aplaudiram de pé. Você pagou o teto.']],'h'],
+ ['governo','🏛️ O projeto do governo','Um homem de terno cinza oferece salário, seguro de vida e uma coleira eletrônica.',[['Aceitar sem a coleira',{m:90000,fa:3},'Negociaram por seis horas. A coleira virou crachá.',.6,{f:-5,su:10},'Eles não gostam de "não". Agora estacionam um furgão na sua rua.'],['Recusar',{f:3},'Ele deixou um cartão sem nome, sem telefone e sem graça.'],['Vazar o projeto para a imprensa',{fa:9,su:8,i:1},'O homem de terno cinza foi transferido para o Acre.']],''],
+ ['trai','🗡️ A armadilha','O pedido de socorro veio de um galpão vazio. A porta fechou sozinha.',[['Lutar para sair · risco de morte',{fa:8,dm:5,s:-10},'Eram doze. Você saiu andando. Eles, não.',.87,{mo:'numa armadilha'},''],['Fingir que caiu e esperar',{i:2,dm:2},'Eles vieram conferir. Foi o erro deles.'],['Chamar reforço',{fa:2},'A Liga chegou em quatro minutos e reclamou do endereço.']],'h'],
+ ['doente','🏥 O pedido impossível','Uma mãe pede que você cure o filho dela. O seu poder não faz isso.',[['Dizer a verdade e ficar com eles',{f:4,fa:5},'Você visitou o menino toda quinta. Ele melhorou, por mérito dos médicos.'],['Pagar o tratamento',{m:-35000,f:9,fa:6},'Ele quer ser médico. Ou pirata.']],'h'],
+ ['ex','🦹 A proposta do vilão','Um supervilão convida você para jantar. "Sem golpes. Só negócios."',[['Ouvir a proposta e gravar tudo',{fa:8,i:2},'A gravação deu vinte anos de cadeia e uma receita de risoto.'],['Aceitar a parceria',{la:'vilao',me:20,m:150000,fa:-30},'Você apertou a mão dele. Amanhã a cidade vai saber de que lado você está.'],['Virar a mesa',{fa:5,f:3},'Uma pena. O risoto era bom.']],'h'],
+ ['conver','🕊️ A chance de mudar','Uma criança que você assustou no mês passado deixou um bilhete: "eu acho que você é bom".',[['Largar a vilania',{la:'heroi',fa:10,me:-40,f:12},'A primeira patrulha foi estranha. Pediram desculpa por correr de você.'],['Guardar o bilhete e seguir roubando',{f:-4},'O bilhete está na carteira. Pesa.'],['Queimar o bilhete',{me:6,f:-7},'Queimou devagar.']],'v'],
+ ['capang','🍕 A rebelião dos capangas','Os capangas querem pizza de sexta e plano de saúde.',[['Dar tudo',{m:-25000,me:6},'Nunca trabalharam tão felizes contra a lei.'],['Demitir todos',{me:-8,su:10},'Um deles abriu um canal contando os seus segredos.']],'v'],
+ ['cheiro','😷 Expulsão educada','O restaurante pediu que você se retirasse. Os outros clientes já tinham ido.',[['Sair de cabeça erguida',{f:-3},'O garçom abriu a porta de longe, com um rodo.'],['Processar por discriminação',{m:15000,i:1},'Ganhou. A audiência foi ao ar livre.'],['Usar o poder ali mesmo',{me:6,f:4},'O restaurante mudou de ramo.']],'r'],
+ ['circo','🎪 O circo ligou','Um circo de curiosidades oferece um camarim com o seu nome.',[['Aceitar uma temporada',{m:45000,f:-4,fa:4},'Casa cheia. Você ficou amig@ da mulher barbada, que é contadora.'],['Recusar',{f:3},'Você é uma pessoa, não uma atração. Disse isso ao espelho também.']],'r'],
+ ['grupo','🫂 Anônimos e esquisitos','Existe um grupo de apoio para quem ganhou poderes ruins. Reúnem-se numa garagem.',[['Ir à reunião',{f:12,dm:5},'O homem que solta faísca pelo umbigo é ótimo contador de piadas.'],['Fundar uma equipe com eles',{fa:12,f:8},'A Liga dos Escrotos salvou um shopping. Fedia, mas salvou.'],['Não se misturar',{f:-5},'Você passou em frente e ouviu as risadas.']],'r'],
+ ['medic','🧪 A pomada milagrosa','Um médico promete tirar o seu poder com uma pomada caríssima.',[['Comprar',{m:-6000,f:-3},'Era hidratante. A pele ficou ótima. O resto, igual.'],['Denunciar o charlatão',{i:2,f:3},'Ele vendia a mesma pomada para calvície.']],'r'],
+ ['uso','🦸 O pior poder do mundo salvou o dia','O vilão ameaçava a praça inteira. O seu poder nojento era a única coisa que ele não esperava.',[['Usar com tudo',{fa:20,f:14,sv:300},'Ele se rendeu chorando. A praça aplaudiu com o nariz tapado.'],['Ter vergonha e se esconder',{f:-7},'Alguém resolveu. Podia ter sido você.']],'r'],
+ ['vizinho','🏘️ O vizinho sabe','O vizinho viu tudo pela janela. Ele quer que você mude um sofá de lugar. Todo sábado.',[['Mudar o sofá',{f:1,su:-6},'Agora ele está em dúvida sobre a geladeira.'],['Negar',{su:9},'Ele tem um vídeo. E um grupo no zap.']],'o'],
+ ['escond','🤐 O acidente na sua frente','Um andaime despenca sobre uma calçada cheia. Só você pode impedir, e todo mundo vai ver.',[['Usar o poder',{la:'heroi',fa:14,su:20,sv:11,f:9},'Onze pessoas em pé, olhando para você. Uma delas começou a bater palmas.'],['Gritar para correrem',{f:-4},'Nove correram. Você ainda sonha com as outras duas, que estão bem, mas mancam.']],'o'],
+ ['liga','🛡️ A carta da Liga','Um envelope com um selo do Cruzeiro do Sul: a Liga quer conhecer você.',[['Aceitar o convite',{fa:8,f:8,dm:6},'A sede tem uma mesa enorme e um banheiro só.'],['Continuar por conta própria',{fa:2,dm:4},'"A porta fica aberta", disseram. É automática.']],'h'],
+ ['meteoro','☄️ O asteroide','Um asteroide do tamanho de um estádio vem em direção à Terra. Faltam cinco horas.',[['Subir e empurrar · risco de morte',{fa:30,sv:100000,fere:18,det:'empurrando um asteroide',f:16},'Ele passou a quarenta mil quilômetros. A Terra inteira ficou na janela.',.72,{mo:'empurrando um asteroide'},''],['Ajudar os cientistas com o cálculo',{fa:10,i:4,sv:100000},'Um foguete, um desvio de três graus e muito café.'],['Rezar',{f:-2},'Alguém resolveu. Ninguém sabe quem.']],'h'],
+ ['museu','🗽 A estátua','A cidade quer fazer uma estátua sua. O orçamento deu para bronze ou para semelhança.',[['Bronze',{fa:6,f:4},'Parece um tio seu. Os pombos aprovaram.'],['Pedir uma creche no lugar',{fa:12,f:7},'A Creche Municipal tem o seu símbolo no portão.']],'h']
+];
+const SPCIV=[
+ ['praca','🦹 {v} na praça','{v} apareceu na praça onde você almoça. A polícia se escondeu atrás de um carrinho de pipoca.',[['Correr com todo mundo',{s:-1},'Você perdeu um sapato e ganhou uma história.'],['Ajudar quem caiu',{f:4,s:-4},'Você puxou três pessoas para trás de um muro. Uma era o prefeito.'],['Filmar de perto · risco de morte',{seg:9000,f:2,m:1500},'O vídeo rodou o mundo.',.93,{mo:'filmando de perto demais'},'']]],
+ ['predio2','🏚️ Preso no elevador','{v} derrubou a energia do bairro, e você está num elevador entre o nono e o décimo andar.',[['Esperar com calma',{f:-1},'Quatro horas, onze pessoas e uma pizza que alguém dividiu.'],['Sair pelo teto',{f:2,s:-5},'Deu certo. O joelho discorda.']]],
+ ['refem','🎭 Refém na lotérica','{v} fez reféns na lotérica. Você estava conferindo a Mega.',[['Conversar com {v}',{f:3,i:1},'Era solidão. Também era assalto, mas principalmente solidão.'],['Fugir pelos fundos',{s:-3},'Você saiu com o bilhete. Não foi premiado.'],['Reagir · risco de morte',{f:8,seg:3000},'Um golpe de guarda-chuva entrou para a história.',.85,{mo:'reagindo a um supervilão'},'']]],
+ ['casa','🏠 A batalha passou pela sua rua','{v} e a polícia brigaram na sua rua. A sua casa ficou sem uma parede.',[['Acionar o seguro',{m:-3000},'A apólice tem uma cláusula de "atos de supervilania". Letra miúda, claro.'],['Abrigar os vizinhos',{f:5,m:-600},'Dormiram dezenove pessoas na sala. Com vista para a rua.'],['Colocar uma lona e seguir a vida',{f:-3},'Choveu na mesma noite. A lona tinha um furo, bem em cima da cama.']]],
+ ['voto','🗳️ {v} candidato','{v} lançou candidatura e lidera as pesquisas.',[['Fazer campanha contra',{i:1,f:2},'Perdeu por pouco. Prometeu destruir o resultado.'],['Rir',{f:2},'Ficou em segundo lugar. Ninguém mais riu.']]],
+ ['abrigo','🛟 Voluntário no abrigo','{v} destruiu um bairro, e o ginásio virou abrigo.',[['Passar o mês ajudando',{f:7,s:-2},'Você aprendeu o nome de quarenta crianças.'],['Doar roupa e comida',{m:-400,f:3},'O caminhão saiu cheio.']]],
+ ['album','🃏 O álbum de figurinhas','Virou febre o álbum dos supervilões. {v} é a mais rara.',[['Gastar até completar',{m:-900,f:6},'Completou. Veio um pôster e um arrependimento.'],['Trocar na pracinha',{f:4},'Um senhor de 80 anos trocou três repetidas por uma história da guerra.']]]
+];
+const spVale=(c,s=P.sup)=>{const p=spPw();return !c||(c.includes('h')&&s.lado==='heroi')||(c.includes('v')&&s.lado==='vilao')||(c.includes('o')&&s.lado==='oculto')||(c.includes('r')&&p.r)};
+function spEvento(){
+  const s=P.sup,L=SPEV.filter(e=>!s.ev.includes(e[0])&&spVale(e[4])&&(e[0]!=='meteoro'||s.fama>=45)&&(e[0]!=='liga'||!s.liga&&s.fama>=20)&&(e[0]!=='trai'||P.age>=16));
+  if(!L.length){s.ev=s.ev.slice(-5);return false}const e=pick21(L);s.ev.push(e[0]);if(s.ev.length>17)s.ev.shift();
+  const ops=spOps(e[3]);if(e[0]==='liga'){const f=ops[0][1];ops[0][1]=()=>{s.liga=year();return f()}}if(e[0]==='jornal'){const f=ops[2][1];ops[2][1]=()=>{s.pub=1;return f()}}
+  bcAsk('Super · '+e[1],bcG(e[2]),ops);return true;
+}
+function spCivil(){const s=P.sup,L=spSoltos();if(!L.length)return false;const v=SP_VIL[pick21(L)].n,e=pick21(SPCIV),t=x=>x.replaceAll('{v}',v);bcAsk('Super · '+t(e[1]),bcG(t(e[2])),spOps(e[3],{tx:t}));return true}
+function anoSuper(){
+  const s=P.sup;if(!s||!P.vivo||emCativeiro()||estaPreso())return;
+  if(!s.era&&!s.nunca&&year()>=2027&&!invEmCurso()&&spSorte(.005,7)){spDiaDoClarao();return}
+  if(!s.pod&&P.age>=10&&P.age<=80&&spSorte(s.era?.11:.018,11)&&s.ori.length<SPOR.length){spOrigem();return}
+  if(s.era){
+    if(spSorte(.3,13)){const k=spNovoVilao();if(k)log(`Surgiu mais um supervilão: ${SP_VIL[k].n}. ${SP_VIL[k].x}`,B)}
+    for(const k in s.vil)if(s.vil[k]==='preso'&&ch21(.09)){s.vil[k]='solto';log(`${SP_VIL[k].n} fugiu da prisão de segurança máxima. Pela porta.`,B)}
+    const L=spSoltos();s.ale=cl(s.ale+Math.round(L.length*.8)-4);
+    if(L.length&&spSorte(.55,17))log('📰 '+pick21(SP_NOTICIA).replaceAll('{v}',SP_VIL[pick21(L)].n),'');
+  }
+  if(s.pod){
+    const p=spPw();s.cic++;if(p.r){S('fel',-1);if(p.n!=='Olhos nas mãos')S('apa',-1)}if(s.pod==='regen')S('sau',8);if(s.pod==='pedra')S('sau',2);
+    if(s.pub&&s.lado==='heroi'&&s.fama>=15){const v=Math.round(s.fama*s.fama*22);M(v,'Licenciamento da imagem de herói');log(`Bonecos, lancheiras e um pão de forma com o seu rosto: ${R$(v)} no ano.`,G)}
+    if(s.lado==='heroi')s.fama=cl(s.fama-3);if(s.lado==='vilao'&&s.sus>=70&&P.age>=18&&ch21(.35)){log(...spPrende(rnd21(3,8)));s.sus=20;return}
+    if(s.lado==='heroi'&&s.era&&s.nem&&s.vil[s.nem]==='solto'&&spSorte(.4,19)){const v=SP_VIL[s.nem];bcAsk('Super · ⚔️ A revanche',`${v.n} deixou um recado no letreiro da cidade: hoje, na praça central. Só vocês dois.`,[['Ir até a praça',()=>{spEnfrentar(s.nem);return ''}],['Não cair na provocação',()=>{s.fama=cl(s.fama-2);return `${v.n} esperou, tirou uma foto e foi embora.`}]]);return}
+    if(spSorte(.62,23))spEvento();
+  }else if(s.era&&P.age>=6&&spSorte(.16,29))spCivil();
+}
+// ----- a aba Poderes -----
+function spMotivo(){const s=P.sup;if(estaPreso()||emCativeiro())return 'Não dá agora';if(spFeitas()>=SP_MAX)return `Limite de ${SP_MAX} ações por ano`;if(P.s.sau<15)return 'Recupere a saúde antes';return ''}
+function renderSuper(){
+  const s=P.sup,p=spPw(),L=spSoltos();let h='';
+  if(!p){
+    h+=`<div class="pol-hero" style="--pc:#5b2ea6"><div class="pol-ico">💥</div><div><b>A era dos supervilões</b><small>${L.length} à solta · desde ${s.era}</small></div></div><div class="pol-meters">${uiBarra('Alerta nas cidades',Math.round(s.ale),'linear-gradient(90deg,#f59e0b,#b91c1c)','🚨')}</div><p class="relmuted">Você é uma pessoa comum num mundo que ficou perigoso. Poderes nascem de acidentes, e acidentes não avisam.</p>`;
+    h+=uiBtn('sp:cacar','🧪 Procurar um acidente','Boatos de laboratórios, meteoros e coisas que brilham · perigoso',P.age<14?'A partir dos 14 anos':s.cac===year()?'Uma vez por ano':s.ori.length>=SPOR.length?'Você já tentou de tudo':'')+uiBtn('sp:abrigo','🛟 Ajudar as vítimas dos ataques','Felicidade +',s.abr===year()?'Uma vez por ano':'');
+  }else{
+    const mot=spMotivo();
+    h+=`<div class="pol-hero" style="--pc:${esc(s.cor||p.c)}"><div class="pol-ico">${p.i}</div><div><b>${esc(s.nome||p.n)}</b><small>${esc(spTitulo().split(' · ')[0])} · ${esc(p.n)}</small></div></div><p class="relmuted">${esc(bcG(p.x))}</p>`;
+    h+=`<div class="pol-meters">${uiBarra('Domínio do poder',Math.round(s.dom),`linear-gradient(90deg,${p.c},#312e81)`,'🎯')}${s.lado==='vilao'?uiBarra('Medo que você causa',Math.round(s.medo),'linear-gradient(90deg,#f87171,#7f1d1d)','😱'):uiBarra('Fama de herói',Math.round(s.fama),'linear-gradient(90deg,#fde047,#ca8a04)','⭐')}${uiBarra(s.lado==='vilao'?'Cerco da polícia':'Suspeita sobre a identidade',Math.round(s.pub?100:s.sus),'linear-gradient(90deg,#94a3b8,#334155)','🕵️')}${s.era?uiBarra('Alerta nas cidades',Math.round(s.ale),'linear-gradient(90deg,#f59e0b,#b91c1c)','🚨'):''}</div>`;
+    h+=uiFatos([['Ações no ano',`${spFeitas()} de ${SP_MAX}`],['Pessoas salvas',fmtNum(s.salvos)],['Batalhas',`${s.vit} vitórias · ${s.der} derrotas`],['Base',SP_BASE[s.base][0]],...(s.liga?[['Equipe','Liga do Cruzeiro do Sul']]:[]),...(s.nem?[['Inimigo jurado',spIni(s.nem).n]]:[])]);
+    h+='<h5>Agir</h5>'+uiBtn('sp:treino','🎯 Treinar o poder','Domínio + · saúde −',mot||(s.dom>=100?'Domínio completo':''));
+    if(s.lado==='heroi')h+=uiBtn('sp:patrulha','🌃 Sair em patrulha','Uma situação para resolver',mot);
+    if(s.lado==='vilao')h+=uiBtn('sp:crime','💼 Planejar um grande golpe','Dinheiro e medo · aumenta o cerco',mot||(P.age<16?'A partir dos 16 anos':''));
+    h+=uiBtn('sp:bico','💰 Ganhar dinheiro com o poder','Trabalho honesto, na medida do possível',s.bic===year()?'Uma vez por ano':mot);
+    if(s.lado!=='oculto'&&P.age>=14){
+      h+=`<h5>${s.lado==='vilao'?'Heróis e rivais':'Supervilões à solta'}</h5>`;const E=[...(s.lado==='vilao'&&s.era?Object.keys(SP_HER):[]),...L].sort((a,b)=>spIni(a).f-spIni(b).f);
+      h+=E.map(k=>{const v=spIni(k);return uiBtn('sp:luta:'+k,`${v.i} ${v.n}`,`Força ${'★'.repeat(v.f)}${'☆'.repeat(5-v.f)} · ${v.x}`,mot)}).join('')||'<p class="relmuted">Ninguém à solta. A cidade dormiu bem.</p>';
+    }
+    h+='<h5>Vida dupla</h5>';
+    if(s.lado==='heroi'&&!s.pub)h+=uiBtn('sp:pub','📣 Revelar a identidade','Rende dinheiro com a imagem · não tem volta','');
+    if(SP_BASE[s.base+1])h+=uiBtn('sp:base',`🏰 ${SP_BASE[s.base+1][0]}`,`${R$(SP_BASE[s.base+1][1])} · mais resistência nas batalhas`,temSaldo(SP_BASE[s.base+1][1])?'':'Custa '+R$(SP_BASE[s.base+1][1]));
+    if(s.lado!=='heroi')h+=uiBtn('sp:lado:heroi','🦸 Usar o poder para o bem','Vira herói','');
+    if(s.lado!=='vilao')h+=uiBtn('sp:lado:vilao','🦹 Passar para o lado dos vilões','Perde a fama de herói','');
+    if(s.lado!=='oculto')h+=uiBtn('sp:lado:oculto','🧥 Pendurar o uniforme','O poder fica, a vida pública acaba','');
+    h+=uiBtn('sp:troca','🧬 Repetir o acidente','Pode trocar o poder, tirar o poder ou matar você',P.age<18?'A partir dos 18 anos':s.tro&&year()-s.tro<3?`Só de novo em ${s.tro+3}`:mot);
+  }
+  const pre=Object.keys(s.vil).filter(k=>s.vil[k]==='preso');if(!p&&L.length)h+='<h5>Procurados</h5>'+uiFatos(L.map(k=>[SP_VIL[k].i+' '+SP_VIL[k].n,SP_VIL[k].x]));
+  if(pre.length)h+='<h5>Presos</h5>'+uiFatos(pre.map(k=>[SP_VIL[k].i+' '+SP_VIL[k].n,'Segurança máxima']));
+  if(s.hist.length)h+='<h5>Memória</h5>'+uiFatos(s.hist.slice().reverse().slice(0,8));
+  return h;
+}
+function executarSuper(k){
+  const [,a,b]=k.split(':'),s=P.sup;if(!P?.vivo||open||P.episodio||!spAba()||estaPreso()||emCativeiro())return false;
+  const fim=(...r)=>{if(r.length&&P.vivo){log(...r);mostrarResultado(...r)}render();renderSheet();save();return true};
+  const gasta=()=>{if(s.a.y!==year())s.a={y:year(),n:0};s.a.n++};
+  if(a==='cacar'){if(s.pod||P.age<14||s.cac===year()||s.ori.length>=SPOR.length)return false;s.cac=year();closeSheet();spOrigem();render();save();return true}
+  if(a==='abrigo'){if(s.pod||s.abr===year())return false;s.abr=year();S('fel',5);return fim('Você distribuiu cobertor, sopa e conversa. Ninguém ali tem poder, e todo mundo ajudou.',G)}
+  if(!s.pod)return false;const p=spPw(),mot=spMotivo();
+  if(a==='pub'){if(s.lado!=='heroi'||s.pub)return false;s.pub=1;s.fama=cl(s.fama+12);if(P.social?.ativo)ganharSeguidores(40000);return fim(`"${s.nome||p.n} sou eu." O telefone não parou mais, e o carteiro pediu autógrafo.`,G)}
+  if(a==='base'){const x=SP_BASE[s.base+1];if(!x||!temSaldo(x[1]))return false;M(-x[1],x[0]);s.base++;return fim(`Base nova: ${x[0].toLowerCase()}. O wi-fi é ruim, mas o eco é ótimo.`,G)}
+  if(a==='lado'){if(!['heroi','vilao','oculto'].includes(b)||s.lado===b)return false;const de=s.lado;s.lado=b;if(b==='vilao'){s.fama=0;s.medo=Math.max(s.medo,10);s.liga=0}if(b==='heroi')s.medo=0;if(b==='oculto')s.liga=0;spHist({heroi:'Virou herói',vilao:'Virou vilão',oculto:'Pendurou o uniforme'}[b]);if(b!=='oculto'&&!s.nome){closeSheet();spNome();render();save();return true}return fim(b==='heroi'?(de==='vilao'?'A cidade ainda desconfia. Você vai ter que provar.':'A capa saiu do armário.'):b==='vilao'?'A partir de hoje, as pessoas atravessam a rua.':'Você guardou o uniforme numa caixa com naftalina.',b==='vilao'?B:G)}
+  if(mot)return false;
+  if(a==='treino'){if(s.dom>=100)return false;gasta();const g=Math.max(2,Math.round(11*(1-s.dom/115)));s.dom=cl(s.dom+g);if(!spFere(2,'fora de controle'))return fim();return fim(pick21([`Horas de treino num galpão vazio. Agora ele não tem mais janelas.`,`Você errou menos do que ontem.`,p.r?'Treinar isto não é bonito de ver. Mas funciona.':'O poder começou a responder antes de você pensar.'])+` Domínio em ${Math.round(s.dom)}%.`,G)}
+  if(a==='patrulha'){if(s.lado!=='heroi')return false;gasta();closeSheet();const L=SPPAT.filter(x=>x[0]!==s.ulp),e=pick21(L);s.ulp=e[0];const pr=p.r?-.06:p.s>=8?.05:0;bcAsk('Super · '+e[1],bcG(e[2]),spOps(e[3].map(o=>o.length>3?[...o.slice(0,3),cl(o[3]+pr+s.dom/900,0,.97),...o.slice(4)]:o)));s.mis++;s.dom=cl(s.dom+2);render();save();return true}
+  if(a==='crime'){if(s.lado!=='vilao'||P.age<16)return false;gasta();closeSheet();const e=pick21(SPCRI.filter(x=>x[0]!==s.ulc));s.ulc=e[0];bcAsk('Super · '+e[1],bcG(e[2]),spOps(e[3]));render();save();return true}
+  if(a==='bico'){if(s.bic===year())return false;s.bic=year();gasta();const v=Math.round(p.tr[1]*(.6+s.dom/80));M(v,'Trabalho com o poder');if(!s.pub)s.sus=cl(s.sus+4);return fim(`${bcG(p.tr[0])} Rendeu ${R$(v)}.`,G)}
+  if(a==='luta'){if(!spIni(b)||SP_VIL[b]&&s.vil[b]!=='solto'||s.lado==='oculto'||SP_HER[b]&&s.lado!=='vilao'||P.age<14)return false;gasta();closeSheet();spEnfrentar(b);render();save();return true}
+  if(a==='troca'){if(P.age<18||s.tro&&year()-s.tro<3)return false;gasta();closeSheet();bcAsk('Super · 🧬 Repetir o acidente','Um cientista proscrito refez as contas e o aparelho. "Desta vez eu apertei os parafusos", ele garante. Você pode sair com outro poder, sem nenhum ou não sair.',[['Entrar na máquina · risco de morte',()=>{s.tro=year();const v=r21();if(v<.12){spMorre('numa máquina clandestina');return ''}if(!spFere(Math.min(18,P.s.sau-4),'numa máquina clandestina'))return '';if(v<.3){const n=p.n;s.pod=null;s.lado='';s.dom=0;s.nome='';s.liga=0;if(p.r)S('apa',20);spHist('Perdeu o poder: '+n);return [`A máquina apagou. ${n}: nunca mais. ${p.r?'Você chorou de alívio no espelho.':'Você nunca tinha reparado em como o mundo é quieto.'}`,p.r?G:B]}if(p.r)S('apa',18);spGanhar(null,'A máquina roncou, engasgou e abriu a porta.');return ''}],['Voltar para casa',()=>'Você deixou o cientista falando com os parafusos.']]);render();save();return true}
+  return false;
+}
+
 // ---------- voltar no tempo (0.45) ----------
 // A cada virada de ano o jogo guarda uma cópia do estado de antes de avançar. O botão escondido da ficha
 // restaura essa cópia (com outro sorteio, para o ano não se repetir igualzinho).
@@ -25206,6 +25653,7 @@ function migrate(p){
   p.prisao??={restantes:0,foragido:false,entradas:0,cumpridos:0,tentativas:0,fugas:0,disciplina:55,convivencia:50,historico:[]};
   p.seed??=(Math.random()*4294967296)>>>0||1;
   p.sequencia??=0;
+  p.sup={...novoSup(),...(p.sup||{})};
   p.versao=2;
   p.livro??=[];
   p.caixaCent??=cent(Math.max(0,p.m||0));
@@ -25341,6 +25789,8 @@ registrarEstadoHud({id:'foragido',pri:60,nome:'Foragido(a)',ico:'🚨',ok:()=>!!
 // 0.34: temas de carreira. Valem só quando nenhum estado de crise (preso, guerra, internado...) está ativo
 registrarEstadoHud({id:'treinador',pri:55,nome:'Treinador',ico:'🧢',tema:true,ok:()=>!!P.tec?.ativo,
   cores:paleta(['#d5e2dc','#07120e'],['#e0ece6','#10211a'],['#f4faf7','#0c1a14'],['#a9c5b9','#27493b'],'#0f5132','#052e1c','#facc15','#a16207',['#064e3b','#a7f3d0'],'rgba(6,78,59,.10)')});
+registrarEstadoHud({id:'super',pri:53,nome:'Superpoderes',ico:'🦸',tema:true,ok:()=>!!P.sup?.pod&&P.sup.lado!=='oculto',
+  cores:paleta(['#dcdcf2','#0a0a1a'],['#e7e7f8','#191a38'],['#f8f8fe','#12132a'],['#b9b9dd','#33356a'],'#4338ca','#272264','#fbbf24','#b45309',['#312e81','#c7d2fe'],'rgba(67,56,202,.10)')});
 registrarEstadoHud({id:'comentarista',pri:54,nome:'Comentarista',ico:'🎙️',tema:true,ok:()=>!!P.com?.ativo,
   cores:paleta(['#e6dcef','#0e0714'],['#eee4f6','#1d1029'],['#fbf7fe','#160d1f'],['#cdb9de','#3b2552'],'#7e22ce','#4c1d95','#fb7185','#e11d48',['#4c1d95','#e9d5ff'],'rgba(126,34,206,.09)')});
 registrarEstadoHud({id:'futebol',pri:50,nome:'Futebol',ico:'⚽',tema:true,ok:()=>naFut(),
