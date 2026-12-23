@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.53</title>
+<title>Vida Brasileira — 0.54</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -297,6 +297,24 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 .mini-msg{margin:0;min-height:38px;font-size:14px}.mini-msg.ok{color:#15803d;font-weight:800}.mini-msg.no{color:#c2410c;font-weight:700}
 .mini-bt{border:0;border-radius:12px;background:#15803d;color:#fff;padding:13px;font:800 16px Rubik,system-ui;cursor:pointer}.mini-bt:disabled{opacity:.6}
 .subtabs{display:flex;gap:8px;margin:0 0 14px}.subtabs:has(button:nth-child(5)){display:grid;grid-template-columns:repeat(12,1fr)}.subtabs:has(button:nth-child(5)) button{grid-column:span 3;min-width:0;white-space:nowrap;font-size:13px;padding:11px 2px}.subtabs:has(button:nth-child(5)) button:nth-child(n+5){grid-column:span 4}.subtabs button{flex:1;padding:11px 8px;border-radius:14px;border:0;font:800 14px Rubik,system-ui;background:light-dark(#eef2f7,#1f2b27);color:var(--ink);cursor:pointer}.subtabs button[aria-pressed=true]{background:linear-gradient(135deg,#3b82f6,#0ea5e9);color:#fff;box-shadow:0 6px 16px rgba(14,165,233,.3)}
+/* 0.54: pesca */
+.mz.pk{--mf:#0c1f22;--mp:#12302f;--mp2:#1b4140;--ml:#2b5a57;--mt:#eafaf5;--ms:#9fc4bd;--am:#ffc94d}
+.mz.pk .mz-top{background:linear-gradient(#17413f,#103130)}.pk h4{margin:16px 0 8px;font:800 15px Rubik,system-ui}
+.pk-abas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px max(8px,calc((100% - 760px)/2));background:#0a1a1c}.mz .pk-abas button{min-height:42px;border-radius:10px;font-weight:700;font-size:12.5px;color:var(--ms);padding:0 2px}.mz .pk-abas button[aria-pressed=true]{background:var(--mp2);color:var(--am)}
+.mz.pk .mz-esc button[aria-pressed=true]{background:#17403a}.mz.pk .mz-chip.on{background:#3d3a14}
+.pk-av{margin:8px 0;padding:9px 12px;border-radius:10px;background:#4a3310;color:#ffe2a8;font-size:13.5px}
+.pk-alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.pk-alb div{background:var(--mp);border-radius:12px;padding:8px;text-align:center}.pk-alb canvas{width:100%;height:auto}.pk-alb b,.pk-alb small{display:block;font-size:13px;line-height:1.2}.pk-alb small{color:var(--ms);font-size:11px;margin-top:2px}.pk-alb .nao{opacity:.6}
+.pk-hist p{margin:0;padding:9px 0;border-bottom:1px solid var(--ml)}
+.pk-jogo{touch-action:none}.pk-jogo canvas#pkV{position:absolute;inset:0;width:100%;height:100%}
+.pk-hud{position:relative;display:flex;gap:10px;align-items:center;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:linear-gradient(#0009,#0000);text-shadow:0 1px 3px #000}.pk-hud div{flex:1;min-width:0}.pk-hud b,.pk-hud small{display:block}.pk-hud b{font:800 16px/1.2 Rubik,system-ui}.pk-hud small{font-size:12px;opacity:.95}.pk-hud span{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.pk-ten{position:relative;width:min(92%,460px);margin:4px auto;padding:8px 12px;border-radius:14px;background:#06181ad9}.pk-ten small{display:block;font-size:12px;font-weight:600}.pk-ten div{position:relative;height:16px;margin:4px 0;border-radius:9px;background:#000a;overflow:hidden}.pk-ten i{position:absolute;inset:0 auto 0 0;background:#34d399;border-radius:9px}.pk-ten em{position:absolute;left:14%;width:70%;top:0;bottom:0;border:solid #fff7;border-width:0 2px;z-index:1}.pk-ten.ama i{background:#fbbf24}.pk-ten.ver i{background:#ef4444}.pk-ten.ver{box-shadow:0 0 0 3px #ef4444}.pk-ten.fro i{background:#60a5fa}
+.pk-msg{position:relative;margin:auto auto 6px;max-width:min(92%,460px);padding:7px 14px;border-radius:14px;background:#04161ad0;text-align:center;font-weight:600;font-size:14.5px}.pk-msg:empty{display:none}.pk-msg.ok{background:#0f5132;color:#d1fae5}.pk-msg.no{background:#7a1f14;color:#ffe4dc}
+.pk-ctl{position:relative;display:grid;grid-template-columns:66px 1fr 66px;gap:8px;padding:10px max(12px,calc((100% - 520px)/2)) max(14px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#000a)}.pk-ctl:empty{display:none}
+.mz .pk-g{min-height:64px;border-radius:18px;background:#ffc94d;color:#2a1c00;font-weight:800;font-size:18px;box-shadow:0 4px 0 #9a6a00;touch-action:none}.pk-g small{display:block;font-weight:600;font-size:12px}.pk-g:only-child{grid-column:1/-1}.mz .pk-g.ap{transform:translateY(3px);box-shadow:0 1px 0 #9a6a00}.mz .pk-g.fis.ja{background:#ff5a3c;color:#fff;box-shadow:0 4px 0 #8b1d0a;animation:pkPulsa .25s infinite alternate}@keyframes pkPulsa{to{transform:scale(1.04)}}
+.mz .pk-l{min-height:64px;border-radius:18px;background:#0a2b2ee6;border:2px solid #ffffff40;font-size:20px;font-weight:800;touch-action:none}.pk-l small{display:block;font-size:11px;font-weight:600}.mz .pk-l.ap{background:#1f6f66}
+.mz .pk-r{min-height:42px;border-radius:12px;background:#0a2b2ee6;border:1px solid #ffffff40;font-weight:700;padding:0 10px}.pk-ctl .pk-r{grid-column:1/-1}
+.pk-cap{position:absolute;inset:0;display:grid;place-items:center;background:#02110fb8;padding:16px;overflow:auto}.pk-cap[hidden]{display:none}.pk-carta{width:min(400px,100%);display:grid;gap:8px;padding:16px;border-radius:20px;background:linear-gradient(#174642,#0f2f2e);text-align:center;box-shadow:0 20px 50px #000a}.pk-carta canvas{width:100%;height:auto}.pk-carta h3{margin:0;font:800 23px/1.15 Rubik,system-ui}.pk-carta p{margin:0}.pk-emo{font-size:60px;line-height:1.1}.pk-num{display:flex;gap:18px;justify-content:center}.pk-num b{font:800 20px Rubik,system-ui;color:var(--am)}.pk-selo{justify-self:center;padding:3px 12px;border-radius:9px;background:#34d399;color:#04271b;font-weight:800;font-size:13px}.pk-selo.tr{background:#ffc94d}.pk-duo{display:flex;flex-wrap:wrap;gap:8px}.pk-duo button{flex:1 1 100px}
+@media(prefers-reduced-motion:reduce){.mz .pk-g.fis.ja{animation:none}}
 /* 0.44: navegação do MMA e das artes marciais */
 .subtabs.mmanav:has(button:nth-child(5)){grid-template-columns:repeat(3,1fr)}.subtabs.mmanav:has(button:nth-child(5)) button,.subtabs.mmanav:has(button:nth-child(5)) button:nth-child(n+5){grid-column:span 1;font-size:12.5px;padding:10px 2px;overflow:hidden;text-overflow:ellipsis}
 /* ===== interface 0.12: coluna única, abas embaixo e listas em linhas ===== */
@@ -824,7 +842,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.53</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.54</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -852,7 +870,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.53</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.54</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -2178,10 +2196,10 @@ const CAT_EV=[
 function infoEvento(t,x){
   let tag='',titulo=String(t),m;
   if((m=titulo.match(/^Aos (\d+) anos?\s+[—-]\s+(.*)$/))){tag='Aos '+m[1]+(m[1]==='1'?' ano':' anos');titulo=m[2]}
-  else if((m=titulo.match(/^(Prisão|Internação|Eleição|Campanha|Guerra|Regime|Atentado|Invasão|Carreira|Fé)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
+  else if((m=titulo.match(/^(Prisão|Internação|Eleição|Campanha|Guerra|Regime|Atentado|Invasão|Carreira|Fé|Uber|Praia|Pesca)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
   let emoji='';const em=titulo.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200d\p{Extended_Pictographic})*)\s*/u);
   if(em){emoji=em[1];titulo=titulo.slice(em[0].length)}
-  const esp={Guerra:['guerra','🪖'],Regime:['politica','👑'],Atentado:['atentado','🕯️'],Invasão:['invasao','👽'],Carreira:['carreira','💼'],Fé:['vida','🙏']}[tag];
+  const esp={Guerra:['guerra','🪖'],Regime:['politica','👑'],Atentado:['atentado','🕯️'],Invasão:['invasao','👽'],Carreira:['carreira','💼'],Fé:['vida','🙏'],Uber:['carreira','🚗'],Praia:['lazer','🏖️'],Pesca:['lazer','🎣']}[tag];
   if(esp)return{tag,titulo,ico:emoji||esp[1],cat:esp[0]};
   const c=CAT_EV.find(e=>e[0].test(titulo))||CAT_EV.find(e=>e[0].test(String(x||'')));
   return{tag:c?c[1]:(tag||'Decisão'),titulo,ico:emoji||(c?c[2]:'✨'),cat:c?c[3]:'vida'};
@@ -3139,11 +3157,11 @@ function candidatosAlvoNordeste(e){
 }
 function exigeAlvoConhecido(e){return ['mae','par','amigo','familia','criancaFamilia'].includes(e.alvo)}
 function elegivelNordeste(e,eleitoral=false){
-  const uf=ufNordeste(),idade=P.age,interior=P.cid.startsWith('interior');
+  const uf=ufNordeste(),idade=P.age,interior=P.cid.startsWith('interior'),litoral=noLitoral();
   if(!uf||!P.vivo||e.eleitoral!==eleitoral||idade<e.idade[0]||idade>e.idade[1])return false;
   if(e.uf!=='NE'&&e.uf!==uf)return false;
   if(eleitoral&&(!eleicaoEmCurso()||(uf==='BA'&&e.uf==='NE')))return false;
-  if(e.local==='capital'&&interior||e.local==='interior'&&!interior)return false;
+  if(e.local==='capital'&&(interior||litoral)||e.local==='interior'&&!interior)return false;
   if((e.requisito==='estudo'||e.requisito==='trabalhoEstudo')&&!(P.sch||P.fac))return false;
   if((e.requisito==='trabalho'||e.requisito==='trabalhoEstudo')&&!P.job&&!P.biz)return false;
   const ultimo=P.eventosNordeste[e.id];
@@ -3338,10 +3356,10 @@ const EVENTOS_SUDESTE=[
 ];
 function ufSudeste(){return P.reg==='SE'?UF_SUD[P.uf]:null}
 function elegivelSudeste(e){
-  const uf=ufSudeste(),interior=P.cid.startsWith('interior');
+  const uf=ufSudeste(),interior=P.cid.startsWith('interior'),litoral=noLitoral();
   if(!uf||!P.vivo||P.age<e.idade[0]||P.age>e.idade[1])return false;
   if(e.uf!=='SUD'&&e.uf!==uf)return false;
-  if(e.local==='capital'&&interior||e.local==='interior'&&!interior)return false;
+  if(e.local==='capital'&&(interior||litoral)||e.local==='interior'&&!interior)return false;
   if(e.requisito==='estudo'&&!(P.sch||P.fac))return false;
   if(e.requisito==='trabalho'&&!P.job&&!P.biz)return false;
   if(e.requisito==='redes'&&!P.social?.ativo)return false;
@@ -9792,7 +9810,8 @@ function escolherEstado(fuga=false,fkFuga=null,motivo=null,voluntaria=false){
       dialogoPrioritario('Qual estado?',`Estados do ${r.nome}.`,[
         ...r.uf.map((u,i)=>[`${u[0]} · ${u[1]}${aviso(rk,u[0])}`,()=>{
           dialogoPrioritario('Capital ou interior?',`Em ${u[0]}, você quer morar onde?`,[
-            [`Na capital, ${u[1]}`,()=>{const res=mudarEstado(rk,i,true,fuga,fkFuga);return fuga?posFuga(res,rk,u[0],fkFuga,motivo):res},rk===P.reg&&u[0]===P.uf&&!P.cid.startsWith('interior')],
+            [`Na capital, ${u[1]}`,()=>{const res=mudarEstado(rk,i,true,fuga,fkFuga);return fuga?posFuga(res,rk,u[0],fkFuga,motivo):res},rk===P.reg&&u[0]===P.uf&&P.cid===u[1]],
+            ...(LITORAL[u[0]]?[[`🏖️ No litoral, em ${LITORAL[u[0]]}`,()=>{const res=mudarEstado(rk,i,LITORAL[u[0]],fuga,fkFuga);return fuga?posFuga(res,rk,u[0],fkFuga,motivo):res},rk===P.reg&&u[0]===P.uf&&P.cid===LITORAL[u[0]]]]:[]),
             [`No interior de ${u[0]}`,()=>{const res=mudarEstado(rk,i,false,fuga,fkFuga);return fuga?posFuga(res,rk,u[0],fkFuga,motivo):res},rk===P.reg&&u[0]===P.uf&&P.cid.startsWith('interior')]
           ]);return ''}]),
       ]);return ''}]),
@@ -9802,7 +9821,7 @@ function escolherEstado(fuga=false,fkFuga=null,motivo=null,voluntaria=false){
 function mudarEstado(rk,i,capital,fuga=false,fkFuga=null,transferencia=false){
   const r=REG[rk],[uf,cap]=r.uf[i],antes=P.uf,cidAntes=P.cid;
   M(-Math.min(Math.max(0,P.m),fuga?2000:5000),'Mudança de estado');
-  P.reg=rk;P.uf=uf;P.cid=capital?cap:'interior de '+uf;
+  P.reg=rk;P.uf=uf;P.cid=typeof capital==='string'?capital:capital?cap:'interior de '+uf;
   const L=[];
   if(naFarda()&&uf!==antes){const c=corpAtual();if(c.esfera==='estadual'){sairFarda('Mudança de estado');L.push(`pediu exoneração da ${c.s}, que é estadual`)}else if(!transferencia)L.push(`foi remov${A('ido','ida')} para a ${c.quartel} de lá, na mesma ${c.s}`)}
   if(P.job&&!P.job.pol&&!P.job.farda&&!P.job.fut){const n=P.job.n;sairEmprego('Mudança de estado');L.push(`deixou o emprego de ${n}`)}
@@ -9819,7 +9838,7 @@ function mudarEstado(rk,i,capital,fuga=false,fkFuga=null,transferencia=false){
     if(c.jurado&&faccaoPresente(c.jurado))L.push(`cuidado: a ${FACCOES[c.jurado].s} também está lá`);
   }
   S('fel',fuga?-4:rnd(2,6));
-  return [`${fuga?'Fuga':'Mudança'}: você saiu de ${cidAntes.startsWith('interior')?'o '+cidAntes:cidAntes} (${antes}) e foi morar ${capital?'em '+cap:'no interior de '+uf}, ${r.nome}. ${r.g}!${L.length?' Você '+L.join(', ')+'.':''}`,fuga?B:G];
+  return [`${fuga?'Fuga':'Mudança'}: você saiu de ${cidAntes.startsWith('interior')?'o '+cidAntes:cidAntes} (${antes}) e foi morar ${capital?'em '+P.cid:'no interior de '+uf}, ${r.nome}. ${r.g}!${L.length?' Você '+L.join(', ')+'.':''}`,fuga?B:G];
 }
 // ---------- tela ----------
 function renderCrime(){
@@ -19083,6 +19102,7 @@ function ACTS(){
   if(r.tipico)add(r.rotulo,'tipico',r.tipico[0],r.tipico[1],a>=5,r.tipico[2]);
   add(r.rotulo,'mus','Ouvir e dançar música da terra',r.mus.join(', '),a>=3,()=>{const f=pick(r.mus);S('fel',4);return`Ano embalado por ${f}.`});
   add('Lazer','passeio','Passeio no fim de semana','R$ 80',a>=12&&temSaldo(80),()=>{M(-80,'Passeio');S('fel',6);return'Foi passear e a previsão de chuva acertou bem no meio do passeio.'});
+  add('Lazer','m21:pesca','🎣 Pescar','Rio, mar, mangue e pesque-pague · '+pkFeitas()+' de '+PK_MAX_ANO+' pescarias no ano',a>=5,()=>'');
   add('Lazer','via','Viajar para outra região','R$ 3.000',a>=18&&P.m>=3000,()=>{ask('Para onde?','Escolha a região da viagem.',Object.entries(REG).filter(([k])=>k!==P.reg).map(([k,x])=>[x.nome,()=>{M(-3000);S('fel',rnd(7,11));return[`Você viajou para o ${x.nome}: comeu ${pick(x.comida)}, curtiu ${pick(x.festa)} e voltou falando "${x.g}".`,G]}]));return''});
   add('Lazer','mudar','Mudar de estado',bloqueioMudanca()||'R$ 5.000 · recomeçar a vida em outro estado',!bloqueioMudanca(),()=>{escolherEstado();return ''});
   add('Lazer','bal','Sair para a balada','R$ 200',a>=18&&a<60&&P.m>=200,()=>{M(-200);S('fel',5);if(chance(.15)){S('sau',-3);return['Ressaca de dois dias.',B]}return'Noite boa, voltou de app às 5 da manhã.'});
@@ -19545,7 +19565,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(invFront())return'Na linha de frente contra os invasores';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(rlgTitulo())return rlgTitulo();if(muAtivo()&&P.mus.obras.length&&(P.mus.fama>=10||!P.sch&&!P.fac&&P.age>=18))return muTitulo()+' · '+MZ_EST[P.mus.est].n;if(P.ps?.ativo)return psNome();if(P.porno?.ativo)return pnAtor();if(P.of?.ativo)return A('Criador de conteúdo (OnlyFans)','Criadora de conteúdo (OnlyFans)');if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(noCM())return gradCM()+' · '+P.mil.cm.n;if(P.fac?.inst)return'Engenharia no '+P.fac.inst;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(invFront())return'Na linha de frente contra os invasores';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(rlgTitulo())return rlgTitulo();if(muAtivo()&&P.mus.obras.length&&(P.mus.fama>=10||!P.sch&&!P.fac&&P.age>=18))return muTitulo()+' · '+MZ_EST[P.mus.est].n;if(P.uber?.ativo&&P.uber.reg!=='bico'&&!P.fac)return 'Motorista de Uber';if(P.amb?.regime)return 'Ambulante na praia';if(P.ps?.ativo)return psNome();if(P.porno?.ativo)return pnAtor();if(P.of?.ativo)return A('Criador de conteúdo (OnlyFans)','Criadora de conteúdo (OnlyFans)');if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(noCM())return gradCM()+' · '+P.mil.cm.n;if(P.fac?.inst)return'Engenharia no '+P.fac.inst;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -21117,10 +21137,11 @@ function renderSheet(reset=false){
     if(atvAba==='fe'&&!estaPreso()&&P.fe&&P.age>=5)h+=renderRlg();
     else list(ACTS().filter(x=>estaPreso()||P.age<5||x.grp!=='Fé e comunidade'||x.k==='m21:fe-abrir'));
   }
-  if(carreiraAba==='ps'&&P.age<18||carreiraAba==='inv'&&!invEmCurso()&&!P.inv?.desfecho)carreiraAba='trab';
-  if(sheet==='c')h+=`<div class="subtabs" role="tablist">${invEmCurso()||P.inv?.desfecho?`<button data-k="carr:inv" aria-pressed="${carreiraAba==='inv'}">👽 Invasão</button>`:''}<button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}${P.age>=6||P.ator?`<button data-k="carr:ator" aria-pressed="${carreiraAba==='ator'}">🎭 Ator</button>`:''}${P.age>=8||P.mus?`<button data-k="carr:mus" aria-pressed="${carreiraAba==='mus'}">🎵 Música</button>`:''}${P.age>=4||P.jj||P.mma||P.artes?`<button data-k="carr:mma" aria-pressed="${carreiraAba==='mma'}">🥊 MMA</button>`:''}${P.age>=18?`<button data-k="carr:ps" aria-pressed="${carreiraAba==='ps'}">🌹 Prostituição</button>`:''}</div>`;
+  if(carreiraAba==='ps'&&P.age<18||carreiraAba==='bico'&&P.age<7||carreiraAba==='inv'&&!invEmCurso()&&!P.inv?.desfecho)carreiraAba='trab';
+  if(sheet==='c')h+=`<div class="subtabs" role="tablist">${invEmCurso()||P.inv?.desfecho?`<button data-k="carr:inv" aria-pressed="${carreiraAba==='inv'}">👽 Invasão</button>`:''}<button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}${P.age>=6||P.ator?`<button data-k="carr:ator" aria-pressed="${carreiraAba==='ator'}">🎭 Ator</button>`:''}${P.age>=8||P.mus?`<button data-k="carr:mus" aria-pressed="${carreiraAba==='mus'}">🎵 Música</button>`:''}${P.age>=4||P.jj||P.mma||P.artes?`<button data-k="carr:mma" aria-pressed="${carreiraAba==='mma'}">🥊 MMA</button>`:''}${P.age>=7?`<button data-k="carr:bico" aria-pressed="${carreiraAba==='bico'}">🚗 Bicos</button>`:''}${P.age>=18?`<button data-k="carr:ps" aria-pressed="${carreiraAba==='ps'}">🌹 Prostituição</button>`:''}</div>`;
   if(sheet==='c'&&carreiraAba==='inv')h+=renderInvasao();
   if(sheet==='c'&&carreiraAba==='ps')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para trabalhar com isso.</p>':renderPS();
+  if(sheet==='c'&&carreiraAba==='bico')h+=estaPreso()?'<p class="relmuted">Na prisão não há praia nem volante.</p>':renderBicos();
   if(sheet==='c'&&carreiraAba==='tec')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para dirigir um clube.</p>':renderTec();
   if(sheet==='c'&&carreiraAba==='com')h+=estaPreso()?'<p class="relmuted">Na prisão não há microfone.</p>':renderCom();
   if(sheet==='c'&&carreiraAba==='ator')h+=estaPreso()?'<p class="relmuted">Na prisão não há palco nem câmeras.</p>':renderAtor();
@@ -21160,7 +21181,7 @@ function renderSheet(reset=false){
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
-  if(k.startsWith('carr:')){const a=k.slice(5);if(a==='jj'){mmaAba='bjj';carreiraAba='mma'}else if(a==='porno'){psAba='porno';carreiraAba='ps'}else if(a==='of'){psAba='of';carreiraAba='ps'}else if(a==='ps'){psAba='pro';carreiraAba='ps'}else carreiraAba=['pol','crime','mil','fut','tec','com','ator','mus','mma','ps','inv'].includes(a)?a:'trab';renderSheet(true);return true}
+  if(k.startsWith('carr:')){const a=k.slice(5);if(a==='jj'){mmaAba='bjj';carreiraAba='mma'}else if(a==='porno'){psAba='porno';carreiraAba='ps'}else if(a==='of'){psAba='of';carreiraAba='ps'}else if(a==='ps'){psAba='pro';carreiraAba='ps'}else carreiraAba=['pol','crime','mil','fut','tec','com','ator','mus','mma','ps','inv','bico'].includes(a)?a:'trab';renderSheet(true);return true}
   if(k.startsWith('ativ:')||k==='m21:fe-abrir'){atvAba=k==='ativ:ger'?'ger':'fe';renderSheet(true);return true}
   if(k.startsWith('cre:aba:'))return executarRlg(k);
   if(emCativeiro()&&k.startsWith('cat:'))return executarCativeiro(k);
@@ -21186,6 +21207,8 @@ function executarAcao(k){
   if(k.startsWith('mus:'))return executarMusica(k);
   if(k.startsWith('jj:'))return executarJJ(k);
   if(k.startsWith('mma:')||k.startsWith('art:'))return executarMMA(k);
+  if(k==='m21:pesca')return abrirPesca();
+  if(k.startsWith('bico:')||k==='m21:bico-ing')return executarBico(k);
   if(k.startsWith('cre:'))return executarRlg(k);
   if(k.startsWith('int:'))return executarIntimo(k);
   if(k.startsWith('idn:'))return executarIdentidade(k);
@@ -22170,6 +22193,7 @@ function anoLote021(){
   anoVicios();if(!P.vivo)return;
   anoFe();
   const evR=anoRlg();if(!P.vivo)return;
+  anoUber();anoAmb();
   if(!estaPreso())anoGravidezAdolescente();
   anoAtipicos();
   atualizarCansaco();
@@ -23257,6 +23281,798 @@ const EV_TENTA=[
  eR('t_obra','A nota da reforma','O pedreiro sugeriu uma nota de R$ 40 mil para uma obra de R$ 22 mil. "A gente racha a diferença."',[['Trocar de pedreiro',{re:4,tr:3},'O novo fez por R$ 20 mil e sobrou tinta.'],['Aceitar',{$:9000,tc:-18000,cor:13,sus:12,sujo:9000},'A parede ficou boa. A planilha, não.'],['Pôr as notas no mural',{re:7,tr:6},'O mural virou o lugar mais lido da casa.']],{tp:1,idade:18}),
  eR('t_fama','O empresário da fé','Um agente quer transformar você em marca: livro, cruzeiro, perfume.',[['Aceitar só o livro, com renda para a obra',{tc:15000,re:4,seg:6000},'O livro vendeu bem. O capítulo sobre humildade foi o mais curto.'],['Aceitar tudo',{$:60000,cor:14,seg:30000,re:-6},'O perfume se chama "Devoção". Cheira a baunilha e arrependimento.'],['Recusar',{f:4,re:3},'Ele deixou o cartão. Você usou como marcador de página.']],{of:2,idade:18})
 ];
+
+// ===== Bicos (0.54): motorista de Uber e ambulante na praia =====
+// efeitos: m dinheiro, st estrelas da corrida (1 a 5), f felicidade, s saúde, i inteligência, k estado do carro, seg seguidores, x experiência
+const bcG=s=>String(s).replace(/@/g,o_a());
+// sem a opção de briga que o jogo acrescenta sozinho: aqui as escolhas já estão fechadas
+const bcAsk=(t,x,ch)=>ask(t,x,ch,false,{});
+// a próxima janela só é montada depois da escolha, para mostrar nota e estoque atualizados
+const bcSeg=(ops,dep)=>ops.map(([l,f,d])=>[l,()=>{const r=f();dep?.();return r},d]);
+const bcNome=g=>pick21(NM[g]);
+function bcEf(e,o){
+  if(!e)return;
+  if(e.m){M(e.m,o.mot);o.din=(o.din||0)+e.m}
+  if(e.f)S('fel',e.f);if(e.s)S('sau',e.s);if(e.i)S('int',e.i);if(e.a)S('apa',e.a);
+  if(e.seg&&P.social?.ativo)ganharSeguidores(e.seg);
+  if(e.x&&o.xp)o.xp(e.x);if(e.st&&o.st)o.st(e.st);
+  if(e.k&&P.uber?.carro==='proprio'&&P.ativos.carro)P.ativos.carro.condicao=cl(P.ativos.carro.condicao+e.k);
+}
+// opção: [rótulo, efeito, texto, chance, efeito se falhar, texto se falhar]
+const bcOps=(ops,o)=>ops.map(([l,ef,t,p,ef2,t2])=>[bcG(o.tx(l)),()=>{const ok=p===undefined||ch21(p),e=ok?ef:ef2;bcEf(e,o);const s=(e?.m||0)+(e?.f||0)*8+((e?.st||4)-3.5)*4+(e?.s||0)*8;return [bcG(o.tx(ok?t:t2)),ok&&s>=0?G:s<-6?B:'']},()=>!!(ef?.m<0&&!temSaldo(-ef.m))]);
+
+// ---------- Uber ----------
+const UB_CARRO={alugado:{n:'Carro alugado',c:2350},proprio:{n:'Carro próprio',c:0}};
+const UB_REG={bico:['Nas horas vagas',13,'Umas 13 horas por semana'],meio:['Meio período',28,'Umas 28 horas por semana'],integral:['O dia inteiro',52,'Umas 52 horas por semana, sem outro emprego']};
+const UB_CAT={x:['UberX',1],comfort:['Uber Comfort',1.28],black:['Uber Black',1.75]};
+const UB_HORA={manha:['🌅 Pico da manhã','Gente atrasada, café e mau humor',1.1],tarde:['☀️ Tarde','Movimento calmo, consultas e mercado',.85],rush:['🚦 Fim do expediente','Trânsito parado e preço dinâmico',1.25],noite:['🌃 Noite','Restaurantes, encontros e shows',1.15],madrugada:['🌙 Madrugada','Baladas, risco e dinâmico alto',1.5]};
+const ubE=()=>P.uber;
+const ubFmt=n=>n.toFixed(2).replace('.',',');
+function ubNota(st){const u=P.uber,w=Math.min(60,u.av);u.nota=cl((u.nota*w+st)/(w+1),1,5);u.av++}
+const ubCats=()=>{const u=P.uber,c=P.ativos.carro;return ['x',...(u&&u.nota>=4.8&&u.viagens>=300&&(u.carro==='alugado'||c?.condicao>=55)?['comfort']:[]),...(u&&u.nota>=4.88&&u.viagens>=900&&u.carro==='proprio'&&c?.condicao>=70&&c.valorCent>=6000000?['black']:[])]};
+function ubBloq(){
+  if(P.age<18)return 'A partir dos 18 anos, com CNH';
+  if(P.age>75)return 'O app não aceita mais o seu cadastro nessa idade';
+  if(estaPreso()||emCativeiro())return 'Não dá para dirigir agora';
+  if(P.justica?.condenacoes)return 'O app recusou: antecedentes criminais';
+  if(P.uber?.ban===year()||P.uber?.ban>year())return `Conta bloqueada até ${P.uber.ban+1}`;
+  return '';
+}
+function ubIniciar(){
+  if(ubBloq()||P.uber?.ativo)return false;
+  const abre=(carro)=>{M(-290,'CNH com atividade remunerada');P.uber={nota:5,av:6,viagens:0,ganho:0,vistos:[],lanches:0,hist:[],desde:year(),...(P.uber||{}),ativo:true,carro,reg:'bico',cat:'x'};if(P.uber.nota<4.6)P.uber.nota=4.75;log('Você virou motorista de Uber. A primeira corrida foi de três quarteirões e nota 5.',G);return ['Cadastro aprovado. Foto no perfil, bala no console e o app tocando.',G]};
+  bcAsk('🚗 Dirigir de Uber','O app pede CNH com a observação de atividade remunerada (R$ 290), carro em ordem e a ficha limpa. Com que carro você vai rodar?',[
+    ['Com o meu carro',()=>abre('proprio'),()=>!P.bens.carro||!temSaldo(290)],
+    [`Alugar um carro por aplicativo (${R$(2350)} por mês, descontados dos ganhos)`,()=>abre('alugado'),()=>!temSaldo(290)],
+    ['Agora não',()=>'']]);return true;
+}
+function ubRenda(meses=12){ // bruto, combustível e aluguel, por mês de regime
+  const u=P.uber,h=UB_REG[u.reg][1],br=h*4.33*31*UB_CAT[u.cat][1]*(.78+(u.nota-4)*.24)*(P.reg==='SE'?1.08:1),gas=h*4.33*9.5,al=u.carro==='alugado'?(u.reg==='bico'?.45:u.reg==='meio'?.75:1)*2350:h*4.33*2.1;
+  return {br:Math.round(br*meses),gas:Math.round(gas*meses),al:Math.round(al*meses),liq:Math.round((br-gas-al)*meses)};
+}
+// p: M ou F, gênero do passageiro; h: horários em que acontece; t: 'b' bom, 'r' ruim, 'n' neutro; {p} vira o nome
+const UBEV=[
+ ['silencio','n','M','🤫 Modo silencioso','{p} marcou "prefiro viajar em silêncio" e entrou falando sem parar.',[['Lembrar da opção com humor',{st:5,f:2},'"É que hoje eu precisava." Ele contou a semana inteira e ainda deu cinco estrelas.',.7,{st:3},'Ele fechou a cara e olhou pela janela até o fim.'],['Só ouvir',{st:5,f:-1},'Você não disse uma palavra. Para ele, foi a melhor conversa do mês.'],['Fingir que não entendeu e ligar o rádio',{st:3},'Ele aumentou a voz. Você aumentou o rádio. Empate.']]],
+ ['bala','b','F','🍬 A bala do console','{p} pegou uma bala, depois outra, depois encheu a mão e o bolso.',[['Oferecer o pote inteiro',{st:5,m:-12,f:2},'Ela riu, devolveu metade e deixou R$ 5 de gorjeta moral: um elogio no app.'],['Comentar que é uma por pessoa',{st:3},'O silêncio até o destino foi amargo, apesar das balas.'],['Não dizer nada',{st:5},'Bala é investimento. A avaliação falou em "motorista generos@".']]],
+ ['endereco','n','M','📍 O ponto errado','{p} ligou: "tô na frente da padaria". São três padarias na rua, e nenhuma é a dele.',[['Dar mais uma volta no quarteirão',{st:5,k:-1},'Você achou {p} na frente de uma farmácia. "Eu falei padaria? Era farmácia."'],['Pedir uma foto do lugar',{st:5,i:1},'A foto mostrava o seu próprio carro ao fundo. Resolvido.'],['Esperar e cobrar a taxa',{m:7,st:2},'Taxa recebida, amizade perdida.']]],
+ ['parto','b','F','👶 A bolsa estourou','{p} entrou com a mão na barriga: "Moç@, vai ter que ser rápido." O banco já está molhado.',[['Ligar o alerta e correr para a maternidade',{st:5,f:9,seg:900},'Você chegou em onze minutos. O menino nasceu na porta e quase ganhou o seu nome.',.85,{st:5,f:10,s:-1},'Não deu tempo: o bebê nasceu no banco de trás, com o SAMU no viva-voz e você segurando o casaco. Todos bem.'],['Chamar o SAMU e esperar junto',{st:5,f:4},'A ambulância chegou rápido. Você segurou a mão dela o tempo todo.'],['Pensar primeiro na limpeza do banco',{st:1,f:-3,m:-180},'Ela nunca vai esquecer. Você também não, por outros motivos.']]],
+ ['vomito','r','M','🤢 Cor de abacate','{p} saiu da balada verde. No segundo quebra-molas, ele avisou: "acho que..."',[['Encostar na hora e abrir a porta',{st:4,f:1},'A calçada recebeu o que era do banco. Vitória.',.75,{st:2,m:-190,f:-4,k:-3},'Tarde demais. Lavagem completa: R$ 190.'],['Oferecer a sacolinha do kit',{st:5,f:2},'Você tem sacolinha. Você é profissional.'],['Acelerar para terminar logo',{st:2,m:-190,f:-5,k:-3},'Cada curva foi uma decisão ruim.']],{h:'noite madrugada'}],
+ ['celular','b','F','📱 Celular no banco','{p} desceu e deixou o celular. Ele está tocando: "Mãe ❤️".',[['Atender e combinar a devolução',{st:5,f:4,m:40},'A mãe agradeceu, a filha chorou de alívio, e você ganhou R$ 40 e um pedaço de bolo.'],['Levar na central do app',{st:4},'Protocolo aberto. Seis e-mails depois, o celular voltou para a dona.'],['Vender o celular',{m:450,st:1,f:-3},'Você vendeu o aparelho. Dormiu mal por duas semanas.',.55,{st:1,m:-1200,f:-7},'O rastreador levou a dona até a sua porta, com a polícia. Você devolveu e pagou um acordo.']]],
+ ['carteira','n','M','💼 Pasta com dinheiro','{p}, de terno, esqueceu uma pasta. Dentro, R$ 9.000 em notas e um contrato.',[['Devolver tudo',{st:5,f:7,m:500},'Ele contou as notas, viu que estava certo e ficou sem palavras. Depois achou R$ 500 e um cartão de visitas.'],['Devolver e avisar que contou',{st:5,f:4,m:200},'"Gosto de gente organizada", disse ele.'],['Dizer que não viu nada',{m:9000,st:1,f:-6},'O dinheiro ficou. O peso também.',.4,{m:-3000,st:1,f:-9},'A câmera do prédio viu a pasta entrar no carro e não sair. O advogado dele foi educado e caro.']]],
+ ['politica','r','M','🗳️ O analista político','{p} quer saber em quem você votou. A pergunta veio com o dedo em riste.',[['"O voto é secreto e o trânsito é público."',{st:5,i:1},'Ele riu e mudou para futebol, que é quase tão perigoso.'],['Concordar com tudo',{st:5,f:-2},'Você concordou com três ideias que se contradizem.'],['Debater de verdade',{st:2,f:2},'Quarenta minutos depois, ninguém mudou de ideia, e o destino tinha passado.',.5,{st:5,i:2},'Contra todas as leis da física, foi uma conversa boa.']]],
+ ['pastor','b','M','🙏 Uma oração na porta','{p} pediu para orar pelo seu carro antes de descer.',[['Aceitar de coração',{st:5,f:4},'Ele orou pelo carro, pela sua família e pelo pneu traseiro, que estava mesmo careca.'],['Aceitar com o próximo passageiro esperando',{st:5,f:1},'Amém dito em 40 segundos. Eficiência celestial.'],['Agradecer e recusar',{st:4},'Ele entendeu e orou em silêncio, da calçada.']]],
+ ['crush','b','F','💘 A corrida que não acaba','{p} riu de todas as suas piadas. Na porta do prédio, ela demorou para descer.',[['Desejar boa noite e ser profissional',{st:5,f:1},'Ela sorriu: "Raridade." Cinco estrelas e um elogio.'],['Comentar que a conversa foi a melhor da semana',{st:5,f:4},'"A minha também." Ela desceu devagar. O app não guarda telefone, só lembrança.'],['Pedir o número',{st:1,f:-3},'Ela fechou o sorriso e denunciou. Dentro do carro, quem dirige tem de saber onde é a linha.']]],
+ ['casalbriga','r','F','💔 Briga no banco de trás','{p} e o namorado entraram em silêncio. Aos 200 metros, ela perguntou: "Quem é Jéssica?"',[['Aumentar o rádio discretamente',{st:5,f:2},'Tocou "Evidências". Os três cantaram. Jéssica foi esquecida por quatro minutos.'],['Virar testemunha quando pedirem a sua opinião',{st:2,f:1},'"Você acha normal?" Não havia resposta certa. Você achou a pior.'],['Parar o carro até se acalmarem',{st:4,i:1},'Eles respiraram. Ela seguiu viagem, ele seguiu a pé.']]],
+ ['caronapet','b','F','🐕 Um caramelo no carro','{p} está com um vira-lata caramelo no colo e olhar de quem implora.',[['Aceitar na hora',{st:5,f:5,k:-1},'O caramelo colocou a cabeça para fora e fez a cidade inteira sorrir. O banco agora tem pelo eterno.'],['Aceitar com uma toalha no banco',{st:5,f:3},'Toalha de guerra em ação. Zero pelo, cinco estrelas.'],['Recusar',{st:2,f:-2},'O caramelo ficou olhando o seu carro ir embora. Você sonhou com isso.']]],
+ ['galinha','n','M','🐔 Passageira de penas','{p} abriu a porta com uma galinha debaixo do braço: "Ela é calma."',[['Levar os dois',{st:5,f:5},'Ela era calma. Botou um ovo na Avenida Brasil. O ovo ficou de gorjeta.',.6,{st:4,f:2,m:-90,k:-1},'Ela não era calma. Você dirigiu com uma galinha no painel.'],['Só no porta-malas, com ventilação',{st:4},'Porta-malas entreaberto, galinha satisfeita, dono desconfiado.'],['Recusar com educação',{st:3},'"Vou de ônibus então, ele aceita."']]],
+ ['gorjeta','b','M','💸 Troco para quê?','{p} fechou a corrida de R$ 14 e deixou R$ 50 de gorjeta no app.',[['Mandar um agradecimento',{st:5,m:50,f:4},'Ele respondeu: "Meu pai rodou de táxi por trinta anos."'],['Achar que foi engano e avisar',{st:5,m:50,f:6},'"Não foi engano, não. Boa sorte aí." Você precisou de um minuto para seguir.']]],
+ ['multa','r','M','📸 O flash','{p} está atrasado para a entrevista de emprego e pede para você "dar um jeitinho" no farol.',[['Manter a lei e achar outro caminho',{st:5,i:1},'O caminho pela rua de trás salvou seis minutos. Ele conseguiu a vaga e avisou no app.',.65,{st:3},'Chegou dez minutos atrasado. O trânsito não perguntou o motivo.'],['Furar o farol',{st:5,m:-293,f:-2},'Ele chegou na hora. A multa também: gravíssima, R$ 293 e sete pontos.',.5,{st:5},'Passou sem flash e sem susto. Sorte não é estratégia.']],{h:'manha tarde rush'}],
+ ['blitz','n','M','🚓 Blitz na avenida','A polícia parou o carro. No banco de trás, {p} ficou pálido e guardou algo na mochila.',[['Entregar os documentos com calma',{st:4},'Tudo em ordem. {p} suspirou alto demais: era só medo de polícia.',.8,{st:2,f:-6},'Encontraram droga na mochila dele. Você passou quatro horas na delegacia explicando que só dirige.'],['Perguntar o que tem na mochila',{st:3,i:1},'Era um hamster. Ele não sabia se podia. Podia.'],['Dar meia-volta',{st:1,f:-8,m:-880},'Péssima ideia. Todos os policiais do Brasil acham isso suspeito. Multa e sermão.']],{h:'noite madrugada'}],
+ ['assalto','r','M','🔫 Muda o destino','No meio da corrida, {p} mostrou uma arma: "Perdeu. Desce do carro."',[['Entregar tudo e descer devagar',{f:-10,m:-600,k:-8},'Levaram o celular e o dinheiro. O carro apareceu dois dias depois, sem o som. Você está viv@, e é isso que conta.'],['Conversar com calma e pedir os documentos',{f:-7,m:-200},'Ele pegou o dinheiro, devolveu a carteira e pediu desculpa. O mundo é estranho.',.6,{f:-10,s:-12,m:-600},'Ele se irritou e deu uma coronhada. Seis pontos na testa.'],['Reagir',{f:-4,s:-6},'Você conseguiu correr e gritar. Foi sorte, e todo mundo disse isso a você.',.3,{s:-34,f:-14,m:-900},'Foi um tiro na perna e três meses parad@. Nada naquele carro valia isso.']],{h:'noite madrugada',w:.6}],
+ ['botaopanico','r','M','🆘 Um caminho estranho','{p} muda o destino pela terceira vez, sempre para uma rua mais escura.',[['Parar num posto iluminado e encerrar',{st:3,f:1},'Você perdeu a corrida e ganhou uma noite normal.'],['Usar o botão de segurança do app',{st:3,i:1},'A central ligou no viva-voz. {p} desceu na esquina seguinte sem reclamar.'],['Seguir a rota dele',{st:5,m:35},'Era só a casa da avó, no fim de uma rua sem poste. Ela mandou bolo.',.6,{f:-8,m:-400},'No beco, mais dois esperavam. Levaram o celular e o seu sossego.']],{h:'noite madrugada'}],
+ ['idosa','b','F','👵 Dona do banco da frente','Dona {p}, 82 anos, não sabe usar o app. O neto pediu a corrida, e ela quer companhia até a porta do banco.',[['Descer e acompanhar até o caixa',{st:5,f:7},'Você evitou que um "moço simpático" ajudasse com a senha dela. A senhora fez questão de pagar um café.'],['Esperar no carro',{st:5,f:2,m:8},'Ela voltou com o dinheiro da feira e uma história de 1961.'],['Deixar na esquina',{st:2,f:-3},'O neto viu pelo mapa e escreveu uma avaliação longa.']],{h:'manha tarde'}],
+ ['escola','b','F','🎒 Atrasadas para a prova','{p} e a filha estão atrasadas para o ENEM. O portão fecha em catorze minutos.',[['Conhecer um atalho',{st:5,f:6},'O portão fechava quando a menina passou. Ela acenou para você de dentro. Meses depois, a mãe avisou: passou.',.7,{st:4,f:-4},'O portão fechou na cara dela. Vocês três ficaram em silêncio no carro.'],['Ir pelo caminho do aplicativo',{st:4,f:1},'Deu, com quarenta segundos de sobra e zero unhas.',.5,{st:3,f:-4},'O aplicativo não sabia da feira na rua.']],{h:'manha tarde'}],
+ ['noiva','b','F','👰 A noiva no banco de trás','O carro alugado quebrou. {p} entrou com três metros de véu e o rímel ameaçado.',[['Ligar o pisca e buzinar até a igreja',{st:5,f:7,m:100,seg:1200},'Você entrou na foto oficial. O padre atrasou mais do que ela.'],['Dirigir devagar para não amassar o vestido',{st:5,f:4,m:60},'O vestido chegou perfeito, e o noivo, desesperado.'],['Perguntar se ela tem certeza',{st:5,f:5},'Ela pensou um quarteirão inteiro. "Tenho." E você ganhou um convite.',.7,{st:3,f:3},'Ela pensou... e pediu para ir ao aeroporto.']]],
+ ['fujao','r','M','🏃 Correu sem pagar','A corrida era em dinheiro. No semáforo, {p} abriu a porta e sumiu na multidão.',[['Registrar no app',{m:18,st:4},'O app devolveu o valor em cinco dias úteis e quarenta e três perguntas.'],['Correr atrás',{f:-2,s:-3},'Ele era mais jovem e motivado. Você achou só o chinelo dele.',.75,{m:22,f:4},'Ele tropeçou num cachorro. Pagou, pediu desculpa e pediu o chinelo de volta.'],['Deixar para lá',{f:-1},'Você pensou em como deve estar a vida de alguém que foge de R$ 18.']]],
+ ['pixfalso','r','M','🧾 O comprovante','{p} mostrou o comprovante do Pix. O seu banco ainda não apitou.',[['Esperar cair antes de liberar a porta',{st:4,m:24},'Misteriosamente, o Pix de verdade caiu dez segundos depois.'],['Olhar o comprovante com atenção',{st:4,m:24,i:1},'"Agendado para 2031." Boa tentativa.'],['Confiar',{st:5,m:24},'Caiu quando você virou a esquina.',.4,{st:5,m:-24,f:-3},'O comprovante era uma obra de ficção.']]],
+ ['faria','n','M','💼 O podcast ambulante','{p} entrou em ligação: "Vamos dar um deep dive no pipeline." Ele quer que você "reveja o seu mindset".',[['Perguntar o que ele vende',{st:5,i:1,f:2},'Ele pensou bastante. Não soube responder. Ficou reflexivo até o destino.'],['Anotar as dicas',{st:5,i:1},'Você anotou "acordar às 4h47". Você já acorda às 4h.'],['Dizer que o seu mindset é a gasolina',{st:4,f:3},'Ele riu e postou a frase como se fosse dele.']],{h:'manha rush'}],
+ ['coach','r','M','🚀 Oportunidade única','{p} oferece uma renda extra: "Você só precisa trazer três amigos."',[['Recusar com um sorriso',{st:4},'Ele deixou um cartão mesmo assim. O cartão tinha uma pirâmide de verdade no logo.'],['Investir R$ 500',{m:-500,f:-3},'O grupo do WhatsApp sumiu na quinta-feira.',.9,{m:700,f:3},'Você saiu antes de todo mundo. Alguém ficou com o prejuízo.'],['Explicar para ele que é pirâmide',{st:3,i:1,f:2},'Ele ficou quieto. Desceu do carro ligando para a mãe: "Não deposita ainda."']]],
+ ['famoso','b','F','🌟 Parece alguém','A passageira está de boné e óculos escuros às nove da noite. A voz é igual à de uma cantora famosa.',[['Fingir que não reconheceu',{st:5,m:80,f:4},'"Obrigada por não falar nada." Ela deixou R$ 80 e um áudio cantando parabéns para a sua mãe.'],['Pedir uma foto',{st:4,f:5,seg:2500},'Ela topou. A foto rendeu mais do que a semana.',.6,{st:2,f:-2},'Não era ela. Era a prima, que ouve isso todo dia.'],['Colocar a música dela para tocar',{st:5,f:6},'Ela cantou junto. O sinal abriu, e ninguém buzinou.']],{h:'noite madrugada'}],
+ ['turista','b','M','🧳 Gringo no aeroporto','{p} desembarcou com três malas e nenhuma palavra em português.',[['Fazer um passeio pela orla ou pelo centro',{st:5,m:120,f:5},'"Best driver Brazil!" Ele pagou por fora e quis saber o nome de cada comida de rua.'],['Usar o tradutor do celular',{st:5,i:1,m:20},'O tradutor disse que você era "um motorista de batata". Ficaram amigos.'],['Dar uma volta maior para render',{st:3,m:45,f:-2},'Ele não percebeu. Você percebeu.',.55,{st:1,m:-60},'Ele acompanhava tudo pelo mapa. O app devolveu o dinheiro dele e tirou o seu.']]],
+ ['futebol','n','M','⚽ Dia de clássico','{p} entrou enrolado na bandeira do rival do seu time.',[['Torcer junto por educação',{st:5,f:-2},'Você cantou o hino do inimigo. Ninguém precisa saber.'],['Provocar com carinho',{st:5,f:4},'Quarenta minutos de provocação e risada. O futebol deu certo hoje.',.7,{st:1,f:-1},'O time dele tinha acabado de ser eliminado.'],['Colocar o jogo no rádio',{st:5,f:3},'Saiu gol. O carro inteiro balançou.']]],
+ ['crianca','n','F','🍼 Choro em dó maior','O bebê de {p} chora desde que a porta fechou. Ela está exausta.',[['Cantar uma música de ninar',{st:5,f:5},'O bebê parou, olhou para você e dormiu. A mãe quase dormiu também.',.7,{st:5,f:1},'O bebê chorou mais alto. Mas a mãe riu pela primeira vez no dia.'],['Dirigir mais devagar',{st:5,f:2},'O balanço do carro resolveu. Ela pediu mais uma volta no quarteirão.'],['Aumentar o rádio',{st:2},'Agora são dois barulhos.']]],
+ ['cadeirinha','r','F','🚸 Sem cadeirinha','{p} quer levar o filho de 3 anos no colo, sem cadeirinha. "É pertinho."',[['Recusar e explicar',{st:3,i:1,f:1},'Ela reclamou. Uma semana depois, mandou mensagem: comprou a cadeirinha.'],['Usar a cadeirinha que você guarda no porta-malas',{st:5,f:4},'Você é a única pessoa da cidade com uma. Virou favorit@ dela.'],['Levar assim mesmo',{st:5,f:-2},'Deu tudo certo, e você suou a corrida inteira.',.8,{st:3,m:-293,f:-4},'A fiscalização parou o carro: multa gravíssima.']]],
+ ['cheiro','r','M','🧴 O perfume','{p} passou o vidro inteiro. Os vidros do carro embaçaram de almíscar.',[['Abrir as janelas "para tomar um ar"',{st:4},'Estava chovendo. Os dois fingiram que era normal.'],['Prender a respiração',{st:5,s:-1},'Onze minutos. Você viu a sua infância.'],['Elogiar e perguntar a marca',{st:5,f:2},'Ele borrifou mais um pouco em agradecimento.']]],
+ ['chule','r','M','🦶 Pé no painel','{p} tirou o tênis, colocou o pé no painel e suspirou de alívio.',[['Pedir para tirar o pé',{st:3},'Ele tirou. O cheiro ficou mais dois passageiros.'],['Brecar "sem querer"',{st:2,f:3},'O pé voltou para o chão com a velocidade da luz.'],['Aguentar',{st:5,f:-3},'O arbre mágico pediu demissão.']]],
+ ['fumante','r','F','🚬 Só um trago','{p} acendeu um cigarro sem perguntar.',[['Pedir para apagar',{st:3},'Ela apagou, com uma tosse de protesto.'],['Encostar e esperar ela fumar fora',{st:5,f:1},'Cinco minutos de calçada, uma boa história e o banco sem cheiro.'],['Deixar',{st:5,s:-1,k:-1},'O próximo passageiro deu três estrelas: "cheiro de bingo".']]],
+ ['trabalhador','b','M','🧱 Fim do turno dobrado','{p} saiu da obra coberto de cimento e parou antes de entrar: "Posso sujar o banco?"',[['"Entra, o banco lava."',{st:5,f:5,k:-1},'Ele dormiu em dois minutos. Você desligou o rádio e foi pelo caminho sem buraco.'],['Estender um pano',{st:5,f:3},'Ele agradeceu três vezes por um pano.'],['Recusar',{st:1,f:-5},'Ele disse "tranquilo" e continuou andando. Não foi tranquilo para você.']],{h:'rush noite'}],
+ ['hospital','b','F','🏥 A caminho do hospital','{p} recebeu uma ligação ruim. Ela não consegue dizer o endereço inteiro.',[['Achar o hospital e ir sem falar nada',{st:5,f:4},'Você deixou {p} na porta certa e não encerrou a corrida: levou uma água até ela.'],['Não cobrar a corrida',{st:5,m:-22,f:7},'Ela nem percebeu. Mês que vem, vai perceber e escrever.'],['Perguntar o que houve',{st:5,f:2},'Ela contou. Falar ajudou. Você ouviu até o portão.']]],
+ ['velorio','n','M','⚰️ Uma corrida quieta','{p} pediu para ir ao cemitério com um violão no colo. "Meu pai gostava de Cartola."',[['Pedir para ouvir uma',{st:5,f:6},'Ele tocou "O Mundo é um Moinho" no sinal vermelho. Ninguém buzinou.'],['Respeitar o silêncio',{st:5,f:2},'Ele agradeceu pelo silêncio com um aperto no ombro.'],['Contar uma piada para animar',{st:3,f:-1},'Você descobriu que existe hora para tudo.',.7,{st:5,f:4},'Ele gargalhou. "Meu pai ia adorar essa."']]],
+ ['ex','n','F','👀 Destino conhecido','Você reconheceu o endereço de {p}: é o prédio de alguém que você já amou.',[['Dirigir como se nada fosse',{st:5,f:-1},'Você reparou que trocaram o portão. Só isso. Quase só isso.'],['Contar para a passageira',{st:5,f:3},'"Ele ainda mora aí e está careca", disse {p}. Cinco estrelas para ela.'],['Tocar o interfone',{f:-4,st:3},'Atendeu uma voz nova. Você disse que era engano.']]],
+ ['mudanca','n','M','🛋️ É só uma malinha','{p} está na calçada com um colchão, uma geladeira pequena e uma samambaia.',[['Levar só a samambaia e indicar um frete',{st:5,f:3},'A samambaia viajou no banco da frente, de cinto.'],['Tentar levar tudo',{st:5,m:60,k:-6},'O colchão foi no teto, com a mão dos dois segurando.',.55,{st:3,k:-10,m:-250},'O colchão voou na marginal. O para-choque de alguém também.'],['Cancelar',{st:3},'"Mas é uma geladeira pequena!"']]],
+ ['compra','n','F','🛒 Compra do mês','{p} saiu do atacadão com dois carrinhos e um sorriso amarelo.',[['Ajudar a carregar tudo',{st:5,f:3,s:1,m:10},'Trinta e duas sacolas. Ela separou um pacote de café para você.'],['Abrir o porta-malas e esperar',{st:4},'Ela carregou sozinha, lembrando de cada degrau.'],['Cobrar por sacola',{st:1,m:15},'Lucro de R$ 15 e um textão no grupo do bairro.']]],
+ ['peixe','r','M','🐟 Sacola que pinga','{p} vem da feira. A sacola de peixe está pingando no tapete.',[['Pôr a sacola no porta-malas, com jornal',{st:5,i:1},'Jornal velho: o melhor equipamento do motorista brasileiro.'],['Não perceber',{st:5,m:-120,f:-4},'O carro cheirou a corvina até o dia 14.'],['Pedir a receita',{st:5,f:3},'Moqueca. Você anotou no verso de uma multa.']]],
+ ['formigas','r','M','🐜 A denúncia do banco','{p} deu um pulo: "Tem formiga aqui!" As balas do console viraram uma colônia.',[['Pedir desculpa e limpar na hora',{st:4,m:-30},'Ele ajudou com o lenço. Trabalho em equipe.'],['Dizer que são de estimação',{st:4,f:3},'Ele deu um nome para uma delas.',.5,{st:2},'Ele não achou graça. As formigas também não.'],['Dedetizar o carro',{st:3,m:-140,k:2},'O carro ficou parado um dia, e as formigas, para sempre.']]],
+ ['pneu','r','M','🛞 Pneu no chão','Buraco, estouro, silêncio. {p} tem um voo em uma hora.',[['Trocar o pneu em tempo recorde',{st:5,s:1,f:3,m:-60},'Doze minutos. {p} segurou a lanterna e disse que foi o melhor pit stop da vida dele.',.7,{st:3,m:-180,f:-3},'O estepe também estava murcho. Outro motorista levou {p}.'],['Chamar outro carro para ele',{st:5,m:-210},'Ele não perdeu o voo. Você perdeu a tarde na borracharia.'],['Pedir ajuda ao borracheiro da esquina, que torce pelo seu time',{st:4,f:3},'Ele remendou de graça e ainda deu carona para {p} na moto.',.6,{st:2,f:-2},'Ele torcia pelo outro. {p} foi embora a pé, com a mala no asfalto.']]],
+ ['enchente','r','F','🌧️ A rua virou rio','A água está subindo na avenida. {p} pergunta se o carro passa.',[['Esperar no alto do posto',{st:5,i:1},'Vocês comeram coxinha e viram um sofá passar boiando.'],['Encarar a água',{st:5,m:40},'Passou, com o coração na boca e o tapete molhado.',.35,{st:3,m:-3800,k:-30,f:-9},'O motor bebeu água. Vocês saíram pela janela, e a conta foi de R$ 3.800.'],['Voltar pela contramão com o pisca ligado',{st:4,f:-1},'Todo mundo fez igual. Ninguém se orgulha.']],{h:'tarde rush noite'}],
+ ['dinamico','n','M','📈 Dinâmico 2.9x','A cidade ficou vermelha no mapa. {p} reclama do preço como se fosse você quem decidisse.',[['Mostrar quanto fica para você',{st:5,i:1},'Ele olhou a tela, fez a conta e pediu desculpa.'],['Dizer que é a lei da oferta e da procura',{st:2,m:30},'Tecnicamente certo. Socialmente, duas estrelas.'],['Sugerir esperar vinte minutos',{st:5,f:2},'O preço caiu, e ele pediu você de novo.']],{h:'rush noite madrugada'}],
+ ['maps','n','F','🗺️ A voz do mapa','O aplicativo mandou virar à direita. {p} diz: "Pela esquerda é mais rápido, eu moro aqui há 30 anos."',[['Obedecer à passageira',{st:5,f:2},'Pela esquerda era mesmo mais rápido. E tinha uma padaria.',.75,{st:4},'A rua fechou em 2009. Ela não sabia.'],['Obedecer ao mapa',{st:3},'Ela ficou narrando cada minuto perdido.'],['Tirar par ou ímpar',{st:5,f:3},'Ela ganhou. Os dois chegaram rindo.']]],
+ ['favela','n','M','⛰️ O app não sobe','O destino de {p} fica no alto do morro, e o app avisa "área de risco". Ele diz: "Relaxa, eu desço com você depois."',[['Subir com o vidro aberto e o farol baixo',{st:5,f:4,m:15},'No alto, a vista mais bonita da cidade e um churrasco começando. Você saiu com um espetinho.'],['Deixar no pé do morro',{st:3},'Ele subiu a pé com as compras. É a rotina dele, e foi a sua escolha.'],['Cancelar pelo endereço',{st:2,f:-2},'Mais uma pessoa que desistiu, pensou {p}.']]],
+ ['denuncia','r','M','📝 Uma denúncia falsa','O app suspendeu a sua conta por 24 horas: {p} alegou que você "dirigia dançando".',[['Mandar o vídeo da câmera interna',{st:5,f:2,i:1},'O vídeo mostrou você imóvel e ele dançando. Conta liberada.'],['Reclamar com o suporte',{f:-3},'"Entendemos a sua frustração." O robô não entendeu.'],['Admitir que dançou um pouco',{st:4,f:4},'Era pagode. O atendente também teria dançado.']]],
+ ['aniversario','b','F','🎂 O bolo no colo','{p} leva um bolo de três andares. Cada lombada é uma ameaça.',[['Dirigir a 20 por hora',{st:5,f:4,m:20},'O bolo chegou inteiro. Você ganhou uma fatia e um chapéu de festa.'],['Dirigir normal',{st:4},'O terceiro andar escorregou, mas o creme cobriu o crime.',.5,{st:1,f:-3,k:-2},'O bolo virou tapete. Quarenta crianças esperavam.']]],
+ ['musico','b','M','🎸 Carona para o show','{p} toca numa banda e está sem dinheiro para voltar. Ele propõe pagar com ingresso.',[['Aceitar o ingresso',{f:6,st:5},'Você foi ao show. Eles dedicaram uma música "para a pessoa do Uber".'],['Cobrar normal',{st:4,m:26},'Ele pagou em moedas de R$ 1. Muitas moedas.'],['Dar a corrida de presente',{st:5,f:4,m:-26},'Anos depois, você vai dizer que conheceu {p} antes da fama.']],{h:'noite madrugada'}],
+ ['universit','n','F','🎓 Oito em um carro de cinco','{p} e mais sete amigas querem entrar juntas depois da festa da faculdade.',[['Só quatro, com cinto',{st:4,i:1},'As outras quatro acharam um amigo seu de volante. Todo mundo chegou.'],['"Cabe, é só apertar"',{st:5,m:30,f:2,k:-3},'Você viu cotovelos em lugares impossíveis.',.6,{st:3,m:-293,f:-3},'A viatura contou uma por uma. Demorou.'],['Cantar com elas até a república',{st:5,f:5},'Quatro no carro, quatro no viva-voz. O melhor karaokê do ano.']],{h:'madrugada noite'}],
+ ['terapia','b','M','🛋️ Terapia expressa','{p} perguntou: "Você já sentiu que está vivendo a vida errada?" São oito da manhã.',[['Parar para um café e conversar',{st:5,f:5,m:-14},'Dois pães na chapa depois, ele decidiu ligar para o irmão.'],['Responder com sinceridade',{st:5,f:2,i:1},'Você falou coisas que nem sabia que pensava.'],['Dizer que isso é só fome',{st:5,f:3},'Era fome. Em parte.']],{h:'manha tarde'}],
+ ['cerveja','r','M','🍺 Ele quer dirigir','{p} está bêbado e insiste: "Deixa eu dirigir um pouquinho, eu era piloto."',[['Trancar as portas e contar piadas',{st:5,f:2},'Ele dormiu antes do fim da terceira. Você levou até o elevador.'],['Pedir que ele seja o copiloto',{st:5,f:4},'Ele narrou a corrida inteira como se fosse Interlagos.'],['Deixar dar uma volta no estacionamento',{st:5,k:-9,m:-700,f:-4},'Uma pilastra. Tinha uma pilastra.']],{h:'noite madrugada'}],
+ ['calor','r','F','🥵 Ar no máximo','O ar-condicionado morreu às duas da tarde. {p} já está se abanando com a nota fiscal.',[['Janelas abertas e um picolé para cada',{st:5,m:-10,f:3},'Picolé de limão. Cinco estrelas geladas.'],['Consertar logo depois',{st:3,m:-420,k:4},'R$ 420, e o verão ficou possível.'],['Dizer que é sauna inclusa',{st:4,f:2},'Ela riu e derreteu.',.6,{st:2},'Ela só derreteu.']],{h:'tarde rush'}],
+ ['radar','n','M','🕵️ O fiscal de estrelas','{p} avisou, ao entrar: "Eu avalio com rigor. Ninguém ganha cinco comigo."',[['Caprichar em tudo',{st:4},'Quatro estrelas. "Faltou emoção", escreveu ele. Você emoldurou a frase.'],['Dirigir como sempre',{st:5,f:3},'Cinco. "Finalmente alguém que não tentou me agradar."',.5,{st:3},'Três. "Correto."'],['Avisar que você também avalia',{st:4,f:3},'Os dois se olharam pelo retrovisor. Respeito mútuo.']]],
+ ['perseg','r','M','🎬 "Siga aquele carro!"','{p} entrou correndo e disse a frase que você esperou a vida inteira para ouvir.',[['Seguir com cuidado',{st:5,f:7,m:40},'Era a mala dele, no táxi errado. Vocês recuperaram a mala e comemoraram como no cinema.'],['Perguntar se é legal',{st:4,i:1},'"É a minha sogra, ela esqueceu os remédios." Tudo certo.'],['Acelerar de verdade',{st:5,f:5,m:-195,k:-4},'Você perdeu o carro, um retrovisor e R$ 195. Valeu cada centavo.']]],
+ ['influ','n','F','🤳 Gravando story','{p} filma tudo e pergunta: "Posso te marcar?"',[['Mandar um beijo para a câmera',{st:5,f:3,seg:1800},'O vídeo teve cem mil visualizações. O seu dente estava com couve.'],['Pedir para não aparecer',{st:4},'Ela cobriu o seu rosto com um emoji de batata.'],['Fazer propaganda do próprio serviço',{st:5,m:60,seg:500},'Três seguidoras dela pediram corrida fixa para o aeroporto.']]],
+ ['assedio','r','M','😶 Mão no ombro','{p} fez comentários sobre o seu corpo e colocou a mão no seu ombro.',[['Parar num lugar movimentado e mandar descer',{f:-3,st:3},'Você registrou no app e na delegacia. Ele foi banido.'],['Avisar que o carro grava áudio e vídeo',{f:-2,st:3},'A mão voltou na hora. A corrida terminou em silêncio, e a denúncia foi feita.'],['Aguentar até o fim',{f:-8,st:5},'Você passou a noite pensando no que poderia ter dito. A culpa não foi sua.']],{h:'noite madrugada'}],
+ ['violencia','r','F','🚨 "Não para o carro"','{p} entrou chorando, com um homem batendo no vidro: "Não para, por favor."',[['Arrancar e levar até a Delegacia da Mulher',{st:5,f:4},'Você esperou com ela até o amanhecer. Ela tem uma irmã em outra cidade. Vai ficar bem.'],['Ligar para o 190 dirigindo',{st:5,f:3},'A viatura encontrou vocês no caminho. O homem foi preso.'],['Pedir que ela desça para não se envolver',{st:1,f:-14},'Ela desceu. Você nunca soube o que aconteceu, e isso é o que mais pesa.']],{h:'noite madrugada',w:.7}],
+ ['racismo','r','F','✊ Um comentário nojento','{p} fez um comentário racista sobre o entregador ao lado e esperou você rir.',[['Encerrar a corrida ali mesmo',{st:1,f:5},'Ela desceu no meio da avenida, sob protestos. A sua nota caiu um pouco. A sua cabeça, não.'],['Dizer que isso é crime',{st:2,f:3,i:1},'"Era brincadeira." Você repetiu a frase dela em voz alta. Não teve graça.'],['Ficar em silêncio',{st:5,f:-5},'Cinco estrelas que você preferia não ter.']]],
+ ['objetoestr','n','M','📦 Uma caixa que faz tique','{p} quer mandar só uma caixa, sem ir junto. A caixa faz tique-taque.',[['Perguntar o que é',{st:5,f:2},'Um relógio cuco. Ele cantou no meio do túnel e quase matou você do coração.'],['Recusar: só levo gente',{st:3,i:1},'Regras são regras. O cuco foi de ônibus.'],['Levar sem perguntar',{st:5,m:30},'Entregue. Você nunca saberá.',.85,{f:-9,m:-300},'Era contrabando, e a polícia estava no destino. Uma tarde inteira explicando.']]],
+ ['sono','r','F','😴 Pálpebras pesadas','Décima hora no volante. {p} perguntou se você está bem: o carro saiu da faixa.',[['Parar, lavar o rosto e desligar o app',{st:5,s:3,f:2},'Você dormiu doze horas. Ninguém morreu. Foi um bom dia.'],['Tomar três cafés e seguir',{st:4,m:30,s:-3},'O coração batia no ritmo da seta.',.7,{st:1,s:-16,k:-25,m:-1500,f:-8},'Você piscou por dois segundos. O poste não piscou.'],['Pedir que ela converse com você',{st:5,f:2},'Ela contou a vida inteira. Você chegou acordad@ e emocionad@.']],{h:'madrugada noite manha'}],
+ ['colega','b','M','🚕 Outro motorista','{p} também roda no app. O carro dele quebrou hoje.',[['Trocar dicas',{st:5,i:2,x:3},'Ele mostrou onde ficar às 17h40 e qual posto tem café de graça.'],['Dar a corrida de graça',{st:5,f:5,m:-15},'"Um dia eu devolvo." E um dia ele devolveu: trouxe gasolina quando você ficou na estrada.'],['Reclamar do app juntos',{st:5,f:3},'Meia hora de reclamação. Saíram os dois renovados.']]],
+ ['greve','n','M','📢 Paralisação','{p} é do sindicato: "Amanhã ninguém liga o app. E você?"',[['Participar',{f:3,m:-150,i:1},'Buzinaço na avenida. O app subiu a tarifa mínima em alguns centavos históricos.'],['Trabalhar com o dinâmico alto',{m:240,f:-2},'Dia de faturamento recorde e de olhares feios no posto.'],['Ficar em casa dormindo',{f:3,s:2},'Tecnicamente, você participou.']]],
+ ['pedagio','n','F','🌉 Corrida para outra cidade','{p} quer ir a 180 km daqui. "Eu pago a volta também."',[['Aceitar',{st:5,m:310,f:3},'Estrada livre, playlist boa e pastel na beira da rodovia.',.85,{st:4,m:90,f:-2},'Ela esqueceu de falar dos cinco pedágios.'],['Combinar por fora do app',{m:380,st:4},'Deu certo, sem seguro e sem registro.',.7,{m:-90,f:-5},'Ela desceu, disse que ia buscar o dinheiro e não voltou.'],['Recusar',{st:4},'Você preferiu dormir na sua cama.']]],
+ ['cego','b','M','🦯 Cão-guia a bordo','{p} é cego e está com o cão-guia. O motorista anterior cancelou ao ver o cachorro.',[['Abrir a porta e descrever o carro',{st:5,f:6},'O cão se deitou aos pés dele. {p} contou que conhece a cidade pelo som das esquinas.'],['Aceitar sem comentar nada',{st:5,f:2},'O cão-guia é um direito garantido por lei. Foi só uma corrida, como tinha de ser.'],['Cancelar também',{st:1,m:-500,f:-6},'É ilegal. A multa chegou, e a vergonha também.']]],
+ ['cadeirante','b','F','♿ A cadeira no porta-malas','{p} usa cadeira de rodas e pergunta se cabe. O porta-malas está cheio.',[['Esvaziar o porta-malas na calçada',{st:5,f:4,s:1},'Ela ensinou o jeito certo de desmontar. Quarenta segundos. Agora você sabe.'],['Pôr a cadeira no banco da frente',{st:5,f:3},'A cadeira viajou de copiloto.'],['Dizer que não cabe',{st:1,f:-4},'Ela já ouviu isso quatro vezes hoje.']]],
+ ['chefeubr','n','M','👔 O seu ex-chefe','O passageiro é {p}, que um dia demitiu você. Ele ainda não olhou para cima.',[['Cumprimentar com um sorriso',{st:5,f:4},'"Você parece bem." E você está. Isso doeu mais nele do que qualquer resposta.'],['Tocar "Vou Festejar" bem alto',{st:3,f:7},'"Chora, não vou ligar..." Ele reconheceu a voz no refrão.'],['Fingir que não o conhece',{st:5},'Ele desceu sem saber. Você contou para todo mundo.']],{min:80}],
+ ['pedreb','n','M','🧨 Pegadinha','{p} entrou fantasiado de fantasma às três da manhã, em frente ao cemitério.',[['Perguntar para qual túmulo vai',{st:5,f:5,seg:1500},'Ele quebrou o personagem e gargalhou. A pegadinha virou sobre você ser imune ao medo.'],['Gritar',{st:5,f:2,seg:2200},'O seu grito virou toque de celular.'],['Sair correndo e deixar o carro',{st:4,f:-1,k:-2},'O fantasma teve de puxar o freio de mão.']],{h:'madrugada'}],
+ ['joao','b','F','🥟 Clientela fiel','{p} vende salgado e pede você todo dia às cinco da manhã. Hoje ela trouxe uma proposta: corrida fixa.',[['Fechar por mês',{st:5,m:260,f:4,x:2},'Corrida certa, coxinha quente e bom-dia garantido.'],['Continuar pelo app',{st:5,f:2},'Ela entendeu, e a coxinha continuou vindo.'],['Pedir pagamento em salgado',{st:5,f:5,s:-1},'O melhor contrato da sua vida. O colesterol discorda.']],{h:'manha',min:50}],
+ ['chave','n','M','🔑 Trancado para fora','{p} chegou em casa e está sem chave. Chove. Ele pergunta se pode esperar no carro.',[['Esperar com ele',{st:5,f:4,m:15},'Vocês dividiram um pacote de biscoito e a senha do Wi-Fi do vizinho.'],['Levar até um chaveiro 24 horas',{st:5,m:22,f:2},'O chaveiro abriu a porta em nove segundos. {p} decidiu trocar a fechadura.'],['Desejar boa sorte',{st:3,f:-1},'Pelo retrovisor, você viu {p} abrir um guarda-chuva quebrado.']],{h:'noite madrugada'}]
+];
+const UB_LANCHES=['um X-tudo com ovo escorrendo','uma pizza de calabresa inteira','um balde de frango frito','um combo de hambúrguer com batata','quatro pastéis de feira','um açaí de 700 ml','uma caixa de esfihas quentes','uma marmita com torresmo','um cachorro-quente com purê','uma sacola de coxinhas'];
+// o evento extra: um lanche entrou no carro
+function ubLanche(o,depois){
+  const u=P.uber,g=pick21(['M','F']),n=bcNome(g),l=pick21(UB_LANCHES),e=g==='F'?'ela':'ele',ladrao=u.lanches,fama=ladrao>=4;
+  const guarda=(ok,t)=>{if(ok)u.lanches++;return t};
+  bcAsk('Uber · 🍔 O cheiro do lanche',bcG(`${n} entrou com ${l}. O carro inteiro cheira a felicidade, e a sua última refeição foi às seis da manhã.${fama?' No grupo dos passageiros, já existe um aviso sobre "uma pessoa que rouba lanche".':ladrao?` Você já roubou ${ladrao} lanche${ladrao>1?'s':''} neste emprego.`:''}`),bcSeg([
+    ['Roubar um pedacinho no sinal vermelho',()=>{if(ch21(fama?.45:.72)){S('fel',4);S('sau',1);ubNota(5);return guarda(1,[`${maiusc(e)} estava no celular. Você mastigou sem mexer a boca, uma técnica que só motorista conhece.`,G])}ubNota(1);S('fel',-3);return [`O retrovisor mostra os dois lados. ${n} viu a sua mão dentro da sacola. Uma estrela: "roubou minha batata".`,B]}],
+    ['Roubar o lanche inteiro',()=>{
+      const jeito=pick21(['desceu para abrir o portão','dormiu com a cabeça no vidro','foi sacar dinheiro no caixa eletrônico']);
+      if(ch21(fama?.25:.48)){S('fel',8);S('sau',-1);u.lanches++;ubNota(ch21(.5)?1:4);log(`Você roubou o lanche de ${n}: ${l}.`,'');return [`${n} ${jeito}, e você foi embora com o lanche. Comeu tudo num posto, com as luzes apagadas. Estava divino. A culpa chegou junto com o refrigerante.`,G]}
+      ubNota(1);S('fel',-6);const v=rnd21(60,140);M(-v,'Lanche devolvido com juros');u.adv=(u.adv||0)+1;if(P.social?.ativo)ganharSeguidores(1500);
+      return [`${n} filmou tudo. O vídeo "ME ROUBARAM ${l.replace(/^(um|uma|quatro) /,'').split(' ')[0].toUpperCase()} NO UBER" passou de um milhão de visualizações. Você devolveu o valor, ${R$(v)}, e levou uma advertência.`,B]}],
+    ['Frear forte e "salvar" o que cair',()=>{if(ch21(.5)){S('fel',5);ubNota(3);u.lanches++;return [`Uma parte voou para o banco da frente. "Nossa, desculpa, foi um cachorro." Não havia cachorro. Havia lanche.`,G]}ubNota(1);bcEf({m:-90,k:-2,f:-4},{mot:'Limpeza do carro'});return ['O molho pintou o teto. Lavagem de R$ 90, e nem uma mordida.',B]}],
+    ['Pedir um pedaço, na sinceridade',()=>{if(ch21(.66)){S('fel',6);ubNota(5);return [`${n} dividiu ao meio sem pensar. "Comer sozinh${g==='F'?'a':'o'} é triste." Comeram ouvindo rádio.`,G]}ubNota(4);S('fel',-1);return [`${n} abraçou a sacola e disse "é para a minha mãe". Os dois sabiam que não era.`,'']}],
+    ['Engolir a vontade e dirigir',()=>{S('fel',-2);ubNota(5);const v=ch21(.3);if(v){S('fel',6);return [`Na porta, ${e} deixou um pacote no banco: "Você olhou tanto pelo retrovisor que eu comprei dois."`,G]}return ['Cinco estrelas e um ronco de estômago que valeu por uma buzina.','']}]
+  ],depois));
+}
+function ubSorteia(hora,risco,usados){
+  const u=P.uber,L=UBEV.filter(([id,,,,,,c])=>!usados.includes(id)&&(!c?.h||c.h.split(' ').includes(hora))&&(!c?.min||u.viagens>=c.min)).map(e=>[e,(e[6]?.w||1)*(u.vistos.includes(e[0])?.12:1)*(e[1]==='r'?.55+risco*1.5:e[1]==='b'?1.45-risco:1)]);
+  let x=r21()*L.reduce((a,b)=>a+b[1],0);for(const [e,w] of L){if(x<w)return e;x-=w}return L[0][0];
+}
+const UB_LUG=['Centro','Rodoviária','Shopping','Aeroporto','Hospital','Universidade','Zona Norte','Zona Sul','Mercado Municipal','Estádio','Bairro novo','Fórum','Distrito industrial','Parque','Orla'];
+function ubEvento(ev,o,depois){
+  const [id,,g,t,x,ops]=ev,n=bcNome(g),tx=s=>s.replace(/\{p\}/g,n),u=P.uber;
+  u.vistos=u.vistos.filter(k=>k!==id);u.vistos.push(id);if(u.vistos.length>46)u.vistos.shift();
+  bcAsk('Uber · '+t,bcG(tx(x)),bcSeg(bcOps(ops,{...o,tx,mot:'Corrida de Uber',st:ubNota,xp:n=>{u.viagens+=n}}),depois));
+}
+const UB_MAX=6;
+const ubTurnos=()=>P.uber?.ano===year()?P.uber.turnos:0;
+function ubTurno(hora){
+  const u=P.uber;if(!u?.ativo||ubBloq()||ubTurnos()>=UB_MAX)return false;
+  if(u.carro==='proprio'&&!P.ativos.carro)return false;
+  if(u.ano!==year()){u.ano=year();u.turnos=0}u.turnos++;
+  const s={hora,n:0,tot:0,ids:[],lanche:false,tx:x=>x,ini:P.caixaCent};
+  const mult=UB_HORA[hora][2]*UB_CAT[u.cat][1];
+  const corrida=()=>{
+    if(!P?.vivo||!P.uber?.ativo)return;
+    if(s.n>=3)return fim();
+    s.n++;
+    const of=[...Array(3)].map(()=>{const km=rnd21(2,24),nt=Math.round((ch21(.24)?4+r21()*.62:4.62+r21()*.38)*100)/100,din=ch21(.3)?1.2+r21()*.9:1,de=pick21(UB_LUG),pa=pick21(UB_LUG.filter(z=>z!==de));return {km,nt,din,de,pa,v:Math.round((5+km*1.95)*mult*din)}});
+    bcAsk(`Uber · 📱 Corrida ${s.n} de 3 · ${UB_HORA[hora][0].replace(/^\S+ /,'')}`,`O app tocou. Nota ${ubFmt(u.nota)} no perfil. Qual corrida você aceita? Passageiro com nota baixa costuma dar mais história.`,[
+      ...of.map(z=>[`${R$(z.v)} · ${z.km} km · ${z.de} → ${z.pa} · ⭐ ${ubFmt(z.nt)}${z.din>1.2?' · ⚡ '+z.din.toFixed(1).replace('.',',')+'x':''}`,()=>{
+        s.tot+=z.v;M(z.v,'Corrida de Uber');u.viagens++;
+        const lanche=!s.lanche&&ch21(u.lanchou===undefined?.5:.17);
+        if(lanche){s.lanche=true;u.lanchou=1;ubLanche(s,corrida)}else{const ev=ubSorteia(hora,cl((4.98-z.nt)/.5,0,1),s.ids);s.ids.push(ev[0]);ubEvento(ev,s,corrida)}
+        return ''}]),
+      ['Desligar o app e ir para casa',()=>{s.n--;s.cedo=true;fim();return ''}]]);
+  };
+  const fim=()=>bcAsk('Uber · 🏁 Fim da semana no volante','Você somou as corridas da semana, o posto e o lava-rápido.',[['Ver o resultado',()=>{
+    const extra=s.cedo?rnd21(40,120):Math.round(rnd21(380,640)*mult),gas=Math.round(extra*.32+s.tot*.2),al=u.carro==='alugado'?Math.round(2350/12):0;
+    M(extra-gas-al,'Semana de Uber');const v=s.cedo?rnd21(4,10):rnd21(26,44);u.viagens+=v;for(let i=0;i<5;i++)ubNota(ch21(.93)?5:4);
+    if(u.carro==='proprio'&&P.ativos.carro)P.ativos.carro.condicao=cl(P.ativos.carro.condicao-1);
+    const t=s.tot+extra-gas-al;u.ganho+=t;S('sau',-(hora==='madrugada'?2:1));
+    u.hist.push([year(),`${UB_HORA[hora][0]} · ${R$(t)}`]);if(u.hist.length>12)u.hist.shift();
+    return [`${v+s.n} corridas, ${R$(t)} limpos depois do combustível${al?' e do aluguel do carro':''}. Nota atual: ${ubFmt(u.nota)}.${ubPunir()}`,t>0?G:B]}]]);
+  corrida();return true;
+}
+function ubPunir(){
+  const u=P.uber;if(!u?.ativo)return '';
+  if((u.adv||0)>=3||u.nota<4.45){u.ativo=false;u.ban=year()+1;u.adv=0;u.nota=4.75;u.av=20;log('A sua conta de motorista foi desativada pelo app.',B);return ' O app desativou a sua conta. Dá para tentar de novo em dois anos.'}
+  return u.nota<4.62?' O app avisou: nota abaixo de 4,60 derruba a conta.':'';
+}
+function anoUber(){
+  const u=P.uber;if(!u?.ativo)return;
+  if(estaPreso()||emCativeiro()||ubBloq()||emGuerra()||invFront()){if(estaPreso()||P.justica?.condenacoes){u.ativo=false;log('A conta de motorista foi encerrada pelo app.',B)}return}
+  if(u.carro==='proprio'&&!P.ativos.carro){u.carro='alugado';log('Sem carro próprio, você passou a rodar com carro alugado.')}
+  if(u.reg==='integral'&&P.job){u.reg='bico'}
+  if(!ubCats().includes(u.cat))u.cat='x';
+  const r=ubRenda(12),v=UB_REG[u.reg][1]*52*1.7;M(r.liq,'Uber: ganhos do ano');u.ganho+=r.liq;u.viagens+=Math.round(v);
+  if(u.reg==='integral'){S('sau',-3);S('fel',-1);P.diasContribuicao+=365;P.wy=Math.floor(P.diasContribuicao/365)}
+  if(u.carro==='proprio'&&P.ativos.carro)P.ativos.carro.condicao=cl(P.ativos.carro.condicao-(u.reg==='bico'?2:u.reg==='meio'?5:9));
+  u.nota=cl(u.nota+(4.86-u.nota)*.35+(r21()-.5)*.07,1,5);u.av=Math.max(u.av,40);if(u.adv)u.adv--;
+  log(`Um ano de Uber (${UB_REG[u.reg][0].toLowerCase()}): ${fmtNum(Math.round(v))} corridas, nota ${ubFmt(u.nota)}, ${R$(r.liq)} depois de combustível e ${u.carro==='alugado'?'aluguel':'manutenção'}.`,r.liq>0?G:B);
+  if(ch21(.55)&&!Q.some(q=>/lanche/.test(q.t)))ch21(.2)?ubLanche({}):ubEvento(ubSorteia(pick21(Object.keys(UB_HORA)),r21(),[]),{});
+}
+
+// ---------- ambulante na praia ----------
+// capitais com praia e as cidades de litoral dos estados em que a capital não tem mar
+const PRAIAS={Salvador:['Porto da Barra','Itapuã','Farol da Barra'],Recife:['Boa Viagem','Pina'],Fortaleza:['Praia do Futuro','Iracema'],'São Luís':['Calhau','Ponta d\'Areia'],'João Pessoa':['Tambaú','Cabo Branco'],Natal:['Ponta Negra','Praia do Meio'],'Maceió':['Pajuçara','Ponta Verde'],Aracaju:['Atalaia','Aruana'],'Rio de Janeiro':['Copacabana','Ipanema','Leme'],'Vitória':['Camburi','Curva da Jurema'],'Florianópolis':['Jurerê','Barra da Lagoa','Campeche'],'Belém':['Praia do Farol, em Mosqueiro'],Manaus:['Ponta Negra, no rio Negro'],Palmas:['Praia da Graciosa'],Santos:['Gonzaga','José Menino'],Torres:['Praia Grande','Praia da Guarita'],Matinhos:['Caiobá','Praia Brava'],'Parnaíba':['Pedra do Sal'],'Salinópolis':['Praia do Atalaia']};
+const LITORAL={'São Paulo':'Santos','Rio Grande do Sul':'Torres','Paraná':'Matinhos','Piauí':'Parnaíba','Pará':'Salinópolis'};
+const praiasDaqui=()=>PRAIAS[P?.cid]||[];
+const noLitoral=()=>Object.values(LITORAL).includes(P?.cid);
+const temPraia=()=>praiasDaqui().length>0;
+// emoji, nome, custo, preço, idade mínima, efeito do sol (−1 vende no frio, 1 vende no calor), apelo para gringos
+const AMB_PROD={picole:['🍦','Picolé',1.5,6,7,1,1],milho:['🌽','Milho cozido',2,9,7,0,1],mate:['🧉','Mate gelado e biscoito de polvilho',3,11,7,1,1.1],coco:['🥥','Água de coco',4,12,7,1,1.5],pulseira:['📿','Pulseiras e colares',3,15,7,0,1.7],bolinho:['🥮','Bolinho e salgado da família',2,8,7,0,.8],queijo:['🧀','Queijo coalho na brasa',4,14,14,0,1.5],acai:['🍧','Açaí no copo',6,18,14,1,1.6],oculos:['🕶️','Óculos de sol',11,35,14,1,1.1],canga:['🏖️','Cangas estampadas',18,55,14,.5,1.8],camarao:['🍤','Espetinho de camarão',7,20,16,0,1.4],caipi:['🍹','Caipirinha',6,22,18,1,2]};
+const AMB_EQ=[['Cesta de palha',14,0,'O começo de toda história'],['Isopor com alça',26,120,'Gelado por mais tempo'],['Carrinho com guarda-sol',48,1400,'Rodas, sombra e placa pintada à mão'],['Barraca com alvará',85,9500,'Cadeiras, cliente fixo e renda o ano todo',18],['Quiosque na orla',150,78000,'Cozinha, equipe e som ao vivo',21]];
+const AMB_GRINGO=[['argentino','🇦🇷','M','F','Buenas, ¿cuánto sale?',.45],['americana','🇺🇸','F','M','Oh my God, how much is it?',.95],['francês','🇫🇷','M','F','C\'est combien, s\'il vous plaît?',.75],['alemã','🇩🇪','F','M','Entschuldigung, was kostet das?',.8],['italiano','🇮🇹','M','F','Quanto costa, amico?',.65],['inglesa','🇬🇧','F','M','Sorry, how much would that be?',.9],['holandês','🇳🇱','M','F','Hoeveel kost dat?',.7],['chilena','🇨🇱','F','M','¿Cuánto vale, po?',.5],['japonês','🇯🇵','M','F','Sumimasen... ikura desu ka?',.92],['israelense','🇮🇱','M','F','How much? No, no. Real price.',.35]];
+const AMB_BR=[['Família de farofa','Isopor, caixa de som e onze pessoas embaixo de um guarda-sol.',5,.9],['Casal apaixonado','Eles pedem um só, com dois canudos.',2,1.05],['Turma do futevôlei','Todos sem camisa e sem carteira. O dinheiro está com "o Digão".',4,.95],['Avó com quatro netos','Os quatro querem. Ela pergunta o preço antes de sorrir.',4,.85],['Influenciadora em ensaio','Ela quer um para a foto e pergunta se "rola permuta".',1,1.3],['Salva-vidas de folga','Cliente de todo dia, conhece o seu nome.',2,1],['Excursão de Minas','Um ônibus inteiro viu o mar pela primeira vez.',9,1],['Moço da caixinha de som','Ele compra se você dançar o refrão.',2,1],['Senhora do bingo','Protetor branco no nariz, dinheiro trocado na bolsinha.',1,1],['Surfista atrasado','"Fiado até segunda?"',1,.9]];
+const ambE=()=>P.amb??={xp:0,eq:0,lic:0,ing:0,ano:0,dias:0,ganho:0,gr:0,vistos:[],regime:0};
+const AMB_MAX=8;
+const ambDias=()=>P.amb?.ano===year()?P.amb.dias:0;
+const ambNv=()=>Math.min(10,1+Math.floor(Math.sqrt((P.amb?.xp||0)/9)));
+function ambBloq(){
+  if(P.age<7)return 'A partir dos 7 anos';
+  if(!temPraia())return `${P.cid.startsWith('interior')?'No '+P.cid:'Em '+P.cid} não tem praia`;
+  if(estaPreso()||emCativeiro())return 'Não dá para ir à praia agora';
+  if(ambDias()>=AMB_MAX)return 'Você já trabalhou bastante na praia este ano';
+  return '';
+}
+const AMB_EV=[
+ ['fiscal','🚨 O rapa','A fiscalização da prefeitura vem pela areia, recolhendo mercadoria.',()=>P.amb.lic===year()||P.age<18?[[P.age<18?'Ficar ao lado do adulto que trabalha com você':'Mostrar a licença',{f:2},P.age<18?'Sua família mostrou os papéis. O fiscal comprou um e pediu desculpa pelo susto.':'Documento em dia. O fiscal comprou um para o calor.']]:[['Correr com a mercadoria',{s:1,f:2},'Você conhece cada barraca desta praia. Eles não.',.55,{m:-160,f:-5},'Areia fofa e pressa não combinam. Levaram tudo.'],['Conversar e assumir o erro',{m:-80,f:-1},'Multa leve e uma orientação sobre a licença.'],['Pedir ajuda aos banhistas',{f:5},'"Deixa trabalhar!" A praia inteira ficou de pé. O fiscal foi embora vaiado.',.5,{m:-160,f:-3},'Aplaudiram você, e levaram o isopor.']]],
+ ['afoga','🌊 Alguém se afogando','Um menino está além da arrebentação, com os braços para cima.',()=>[['Gritar e correr até o salva-vidas',{f:8,seg:600},'O salva-vidas entrou em segundos. A mãe abraçou você e comprou tudo o que tinha no isopor.'],P.age>=16?['Jogar o isopor vazio como boia',{f:9,m:-20,s:-1},'O menino se agarrou no isopor até o socorro chegar. O isopor virou relíquia.']:['Mostrar o lugar exato com o braço',{f:7},'O seu braço apontando fez diferença de segundos.']]],
+ ['chuva','⛈️ Pé-d\'água','O céu caiu sem avisar. A praia inteira corre para a marquise.',()=>[['Vender embaixo da marquise',{m:70,f:3},'Público preso e com fome. Você vendeu mais em vinte minutos do que na manhã toda.'],['Proteger a mercadoria',{f:1},'Tudo seco, menos você.'],['Dançar na chuva',{f:6,s:-1},'O dia foi embora, mas ninguém daquela praia vai esquecer.']]],
+ ['concorr','😤 O dono do pedaço','Outro ambulante parou na sua frente: "Aqui eu vendo há vinte anos."',()=>[['Pedir desculpa e perguntar onde pode',{f:2,x:3},'Ele amoleceu, dividiu a praia em duas e ainda ensinou a dobrar canga.'],['Propor vender juntos',{m:60,f:4,x:4},'Ele grita, você entrega. Dupla sertaneja da areia.',.65,{f:-1},'"Sócio só na mega-sena."'],['Bater de frente',{f:1},'Ele recuou resmungando.',.4,{f:-5,m:-50},'A disputa espalhou a mercadoria toda na areia.']]],
+ ['crianca','🧒 Criança perdida','Uma menina de uns quatro anos chora sozinha perto da sua cesta.',()=>[['Bater palmas até a praia inteira bater junto',{f:9},'É a tradição: a praia bate palma, e a mãe aparece correndo. Todos choraram um pouco.'],['Levar ao posto do salva-vidas',{f:5},'Pulseirinha, água e, em dez minutos, a família.']]],
+ ['arrastao','🏃 Correria na areia','Gritos, gente correndo e barracas caindo.',()=>[['Esconder o dinheiro na areia',{f:2},'Você enterrou a caixinha e sentou em cima. Ninguém percebeu.',.8,{m:-120,f:-5},'Você nunca mais achou o lugar exato.'],['Abrigar as pessoas na sua barraca',{f:5,s:-1},'Oito desconhecidos, um guarda-sol e muita história para contar.'],['Correr também',{f:-2,m:-60},'Metade da mercadoria ficou para trás.']]],
+ ['tartaruga','🐢 Ninho de tartaruga','Na sua ponta da praia, filhotes de tartaruga estão saindo da areia.',()=>[['Isolar o caminho e chamar o Tamar',{f:9,i:1,seg:700},'Cento e doze filhotes chegaram ao mar. Você contou um por um.'],['Cobrar para tirarem foto',{m:80,f:-4},'Rendeu, e um biólogo olhou para você de um jeito que doeu.']]],
+ ['dolar','💵 Uma nota estranha','Um turista pagou com uma nota de 100 dólares e pediu troco em real.',()=>[['Conferir contra o sol',{m:90,i:1},'Verdadeira. Você fez um câmbio digno de banco.',.6,{f:1,i:1},'Falsa. "Sorry, my friend", disse ele, já correndo.'],['Aceitar na hora',{m:160,f:3},'Era de verdade, e o câmbio foi todo seu.',.5,{m:-130,f:-5},'O presidente da nota estava sorrindo. Presidentes não sorriem em nota.'],['Só aceitar real ou Pix',{m:20},'Ele foi ao calçadão, trocou e voltou.']]],
+ ['ressaca','🌊 Ressaca','O mar avançou e levou guarda-sóis, chinelos e o seu ponto.',()=>[['Resgatar as coisas dos banhistas',{f:4,m:50},'Você devolveu nove chinelos. Oito donos compraram alguma coisa.'],['Salvar a sua mercadoria primeiro',{f:1},'Nada perdido. Um guarda-sol passou voando sobre a sua cabeça.']]],
+ ['tv','📺 Reportagem de verão','A equipe do jornal quer mostrar "personagens da praia".',()=>[['Fazer o seu grito de venda ao vivo',{f:7,seg:3500,m:90},'O bordão virou figurinha. No dia seguinte, pediram para repetir.'],['Falar do trabalho duro',{f:4,seg:900,i:1},'O repórter baixou o microfone e ficou ouvindo.'],['Fugir da câmera',{f:0},'Apareceu só o seu isopor, com legenda.']]],
+ ['cachorro','🐕 O ladrão de quatro patas','Um caramelo abocanhou a mercadoria e parou para ver se você vinha atrás.',()=>[['Correr atrás dele',{f:5,s:2},'Vocês correram a praia inteira. Ele ganhou, e agora aparece todo dia.'],['Dar mais um pedaço',{f:6},'Você contratou um segurança.']]],
+ ['calote','🏃‍♂️ Comeu e correu','Um rapaz comeu, disse "já volto" e entrou no mar.',()=>[['Sentar na toalha dele e esperar',{m:25,f:4},'Ele teve de sair uma hora. Enrugado e envergonhado, pagou dobrado.'],['Deixar para lá',{f:-2},'O mar levou o cliente e o lucro.'],['Pedir ajuda ao salva-vidas',{m:15,f:2},'O apito mais bonito que você já ouviu.']]],
+ ['conselho','👩‍💼 O Conselho Tutelar','Uma conselheira perguntou se você está na escola e quem é o adulto responsável.',()=>[['Mostrar que está com a família e estudando',{f:2,i:1},'Ela anotou tudo, conversou com calma e lembrou: praia, só depois da aula e perto de um adulto.'],['Mentir a idade',{f:-3},'Ela não acreditou. Sua família recebeu uma visita e uma orientação séria.']],{max:15}],
+ ['sol','🥵 Quarenta graus','A areia queima, a vista escurece, e ainda falta metade da praia.',()=>[['Parar na sombra e beber água',{s:2,f:2},'Meia hora de sombra. O corpo agradeceu.'],['Continuar',{m:60,s:-4},'Vendeu tudo e chegou em casa tremendo de insolação.']]],
+ ['musica','🎶 O refrão da venda','Você inventou uma musiquinha para vender. Um grupo começou a cantar junto.',()=>[['Cantar mais alto',{f:7,m:70,seg:900},'A praia inteira cantou. Você vendeu até o guardanapo.'],['Fazer uma versão em inglês',{f:5,m:90,x:2},'"Hello, my friend, it\'s cold and it\'s good!" Os gringos filmaram tudo.']]],
+ ['casamento','💍 Pedido na areia','Um rapaz quer esconder a aliança na sua mercadoria.',()=>[['Entrar no plano',{f:8,m:120},'Ela disse sim. Você quase engasgou de emoção, e ela, com a aliança.'],['Sugerir uma ideia mais segura',{f:6,m:60,i:1},'A aliança veio amarrada no guarda-sol. Ninguém precisou de médico.']]]
+];
+function ambCliente(s,depois){
+  const e=P.amb,p=AMB_PROD[s.prod],gringo=ch21(cl(.2+ambNv()*.012+(['Copacabana','Ipanema','Porto da Barra','Ponta Negra','Praia do Futuro','Jurerê'].includes(s.praia)?.16:0),.1,.5));
+  const vende=(q,pr,t,c=G)=>{q=Math.min(q,s.est);s.est-=q;const v=Math.round(q*pr*100)/100;s.tot+=v;s.vend+=q;M(v,'Venda na praia');return [`${t} ${q} vendido${q>1?'s':''}, ${R$(v)}.`,c]};
+  const nao=t=>[t,''];
+  if(gringo){
+    const [nac,fl,g,,fala,gen]=pick21(AMB_GRINGO),dic={M:'Ele',F:'Ela'}[g],q=1+Math.floor(r21()*3),app=p[6],caro=p[3]*2.2*Math.sqrt(app),abuso=p[3]*4.5*app;s.gr++;
+    const pc=(mult)=>cl((mult===1?.97:mult===2?.52+gen*.38:.06+gen*.42)+(e.ing*.05)+(P.s.int-50)/500,.05,.97);
+    bcAsk(`Praia · ${fl} Gringo na área`,`Turista ${nac}, chapéu novo e nariz vermelho. "${fala}" ${dic} aponta para ${p[1].toLowerCase()}. Você tem ${s.est} no estoque.`,bcSeg([
+      [`Preço de brasileiro: ${R$(p[3])}`,()=>{e.xp+=1;S('fel',2);const gor=ch21(.35)?Math.round(p[3]*1.5):0;if(gor){M(gor,'Gorjeta');s.tot+=gor}return vende(q+(ch21(.4)?1:0),p[3],`Preço justo e sorriso largo.${gor?' Veio até gorjeta de '+R$(gor)+'.':''}`)}],
+      [`Preço de gringo: ${R$(Math.round(caro))}`,()=>{if(ch21(pc(2))){e.gr++;e.xp+=2;return vende(q,Math.round(caro),pick21(['"Very good price!" Você concordou com convicção.','Pagou sem piscar e pediu uma foto com você.','Achou barato. Você fingiu que estava fazendo um favor.']))}return nao(`${dic} apontou para a placa do vizinho, com o preço de brasileiro. Constrangimento internacional.`)}],
+      [`Enfiar a faca: ${R$(Math.round(abuso))}`,()=>{if(ch21(pc(3))){e.gr++;e.xp+=2;return vende(1+(ch21(.3)?1:0),Math.round(abuso),`${dic} converteu para a moeda de casa, sorriu e pagou.`)}if(ch21(.3)){S('fel',-2);return [`${dic} chamou a guia, a guia chamou o fiscal, e você precisou explicar a tabela de preços.`,B]}return nao('A risada foi alta e em outro idioma.')}],
+      ['Arriscar no idioma e montar um combo',()=>{const sab=e.ing+(P.s.int>65?1:0);if(ch21(cl(.35+sab*.13,.2,.92))){e.xp+=3;e.gr++;if(e.ing<5&&ch21(.5))e.ing++;return vende(q+2,Math.round(p[3]*1.9),`Entre mímica e três palavras certas, ${dic.toLowerCase()} levou para o grupo inteiro.`)}if(e.ing<5&&ch21(.35))e.ing++;S('fel',2);return nao('Você ofereceu "very delicious cow". Todos riram, ninguém comprou, e você aprendeu uma palavra nova.')}]
+    ],depois));
+  }else{
+    const [n,t,q0,wt]=pick21(AMB_BR),q=Math.max(1,Math.round(q0*(.55+r21()*.6))),sol=1+s.cl*p[5]*.3;
+    bcAsk(`Praia · ⛱️ ${n}`,`${t} Olham para ${p[1].toLowerCase()}. Você tem ${s.est} no estoque.`,bcSeg([
+      [`Oferecer por ${R$(p[3])}`,()=>{e.xp+=1;return ch21(cl(.74*wt*sol,.2,.95))?vende(q,p[3],pick21(['Venda limpa.','Dinheiro trocado, coisa rara.','"Volta mais tarde!"'])):nao(pick21(['"Já almoçamos, obrigada."','"Na volta, tá?" Não teve volta.','O preço foi comparado com o de 2004.']))}],
+      [`Promoção: leve mais por ${R$(Math.round(p[3]*.75))} cada`,()=>{e.xp+=1;return ch21(cl(.9*sol,.3,.97))?vende(q+rnd21(1,3),Math.round(p[3]*.75),'Promoção é uma palavra mágica.'):nao('Nem de graça. A caixa térmica deles estava cheia.')}],
+      ['Fazer graça antes do preço',()=>{if(ch21(cl(.42+P.s.apa/400+ambNv()*.03,.3,.85))){e.xp+=2;S('fel',2);return vende(q+1,Math.round(p[3]*1.2),pick21(['Você cantou, rebolou e entregou com troco.','A piada era velha, e o seu jeito, novo.','Riram tanto que nem perguntaram o preço.']))}S('fel',-1);return nao('A piada morreu na areia, sem sombra.')}],
+      ['Passar reto',()=>nao('Você guardou a voz para a próxima barraca.')]
+    ],depois));
+  }
+}
+function ambDia(prod){
+  const e=ambE(),p=AMB_PROD[prod];if(!p||ambBloq()||P.age<p[4])return false;
+  const cap=AMB_EQ[e.eq][1],custo=Math.round(cap*p[2]),fiado=!temSaldo(custo);
+  if(P.age>=16&&!fiado)M(-custo,'Mercadoria para a praia');
+  if(e.ano!==year()){e.ano=year();e.dias=0}e.dias++;
+  const clima=pick21([[1,'Sol de rachar e praia lotada'],[1,'Céu azul e mar calmo'],[0,'Nublado, mas quente'],[-1,'Vento frio e pouca gente'],[1,'Feriado: não cabe um guarda-sol']]);
+  const s={prod,est:cap,ini:cap,tot:0,vend:0,gr:0,cl:clima[0],praia:pick21(praiasDaqui()),k:0};
+  let n=0;const total=5;
+  bcAsk(`Praia · ${p[0]} Dia de praia: ${s.praia}`,`${clima[1]}. Você tem ${cap} unidades de ${p[1].toLowerCase()} em: ${AMB_EQ[e.eq][0].toLowerCase()}. ${P.age<16?'Alguém da sua família trabalha na barraca ao lado, de olho em você. ':''}Vai começar a caminhada na areia.`,[[`Gritar "${{picole:'Olha o picolé!',milho:'Milho quentinho!',mate:'Olha o mate!',coco:'Coco gelado!',pulseira:'Pulseirinha da sorte!',bolinho:'Salgado da mamãe!',queijo:'Queijo coalho na brasa!',acai:'Açaí do bom!',oculos:'Óculos escuro, freguesia!',canga:'Olha a canga!',camarao:'Camarão no espeto!',caipi:'Caipirinha gelada!'}[prod]}"`,()=>{passo();return ''}]]);
+  const passo=()=>{
+    if(!P?.vivo)return;
+    if(n>=total||s.est<=0)return fim();n++;
+    if(n===3){const L=AMB_EV.filter(([id,,,,c])=>(!c?.max||P.age<=c.max)&&!e.vistos.slice(-8).includes(id)),ev=pick21(L);e.vistos.push(ev[0]);if(e.vistos.length>12)e.vistos.shift();const o={mot:'Praia',tx:x=>x,xp:v=>{e.xp+=v}};bcAsk('Praia · '+ev[1],bcG(ev[2]),bcSeg(bcOps(ev[3](),o),segue));return}
+    ambCliente(s,segue);
+  };
+  const segue=()=>bcAsk('Praia · 🚶 Pela areia',`Estoque: ${s.est} de ${s.ini}. Caixa do dia: ${R$(Math.round(s.tot))}.`,[[n>=total?'Voltar para casa':'Continuar andando',()=>{passo();return ''}],...(n<total?[['Encerrar por hoje',()=>{fim();return ''}]]:[])]);
+  const fim=()=>{
+    const resto=Math.min(s.est,Math.round(s.est*(.25+ambNv()*.04+(s.cl>0?.18:0)))),v=Math.round(resto*p[3]*.9);if(v)M(v,'Venda na praia');s.tot+=v;s.vend+=resto;
+    const luc=Math.round(s.tot-(P.age>=16&&!fiado?custo:0));e.ganho+=Math.max(0,luc);e.xp+=2;S('fel',2);S('sau',s.cl>0&&ch21(.3)?-1:1);
+    const r=[`Dia em ${s.praia}: ${s.vend} de ${s.ini} vendidos${s.gr?`, com ${s.gr} gringo${s.gr>1?'s':''} no caminho`:''}. ${luc>=0?'Lucro':'Prejuízo'} de ${R$(Math.abs(luc))}${P.age<16?', guardado no seu cofrinho':''}.`,luc>=0?G:B];
+    log(...r);mostrarResultado(...r)};
+  return true;
+}
+function ambRenda(){const e=P.amb;if(!e||!temPraia())return 0;return (e.eq===4?5600:e.eq===3?1500:0)*12+(e.regime?[900,1200,1700,2300,1400][e.eq]*12:0)}
+function anoAmb(){
+  const e=P.amb;if(!e||estaPreso()||emCativeiro())return;
+  if(e.regime&&(P.job||!temPraia()||P.age<16)){e.regime=0;log('Você deixou de trabalhar o ano todo na praia.')}
+  if(!temPraia()){if(e.eq>=3){const v=Math.round(AMB_EQ[e.eq][2]*.6);M(v,'Venda do ponto na praia');log(`Longe do mar, você vendeu a sua ${e.eq===4?'parte no quiosque':'barraca'} por ${R$(v)}.`);e.eq=2}return}
+  const base=ambRenda();if(!base)return;
+  const v=Math.round(base*(.8+r21()*.45)*(1+ambNv()*.02));M(v,'Ganhos na praia');e.ganho+=v;if(e.regime){S('sau',-1);P.diasContribuicao+=365;P.wy=Math.floor(P.diasContribuicao/365)}
+  log(`O verão ${v>base*1.05?'lotou a areia':'foi como sempre'}: ${R$(v)} no ano com ${e.eq>=3?AMB_EQ[e.eq][0].toLowerCase():'a venda na praia'}.`,G);
+}
+
+// ---------- a aba Bicos ----------
+let bicoAba='uber';
+function renderBicos(){
+  let h='';const ub=P.uber,am=P.amb;
+  if(P.age<18&&bicoAba==='uber')bicoAba='praia';
+  if(P.age>=18)h+=`<div class="subtabs dentro" role="tablist"><button data-k="bico:aba:uber" aria-pressed="${bicoAba==='uber'}">🚗 Uber</button><button data-k="bico:aba:praia" aria-pressed="${bicoAba==='praia'}">🏖️ Praia</button></div>`;
+  if(bicoAba==='uber'){
+    const b=ubBloq();
+    if(!ub?.ativo){
+      h+=`<div class="pol-hero" style="--pc:#111827"><div class="pol-ico">🚗</div><div><b>Motorista de Uber</b><small>${ub?`Você já fez ${fmtNum(ub.viagens)} corridas`:'O seu horário, o seu carro, a sua nota'}</small></div></div><p class="relmuted">Dirija nas horas vagas ou o dia inteiro. Escolha as corridas, cuide da nota e aguente as histórias do banco de trás. Nota baixa derruba a conta.</p>`+uiBtn('bico:ub:comecar','🚗 Virar motorista de Uber','R$ 290 de documentação · carro próprio ou alugado',b||(!temSaldo(290)?'Custa R$ 290':''));
+      return h}
+    const r=ubRenda(1),cheio=ubTurnos()>=UB_MAX?`Limite de ${UB_MAX} semanas por ano`:'';
+    h+=`<div class="pol-hero" style="--pc:#111827"><div class="pol-ico">🚗</div><div><b>⭐ ${ubFmt(ub.nota)} · ${UB_CAT[ub.cat][0]}</b><small>${fmtNum(ub.viagens)} corridas · ${UB_CARRO[ub.carro].n} · desde ${ub.desde}</small></div></div>`;
+    h+=uiFatos([['Ritmo',UB_REG[ub.reg][0]],['Ganho por mês, limpo',R$(r.liq)],['Combustível',R$(r.gas)+'/mês'],[ub.carro==='alugado'?'Aluguel do carro':'Manutenção',R$(r.al)+'/mês'],...(ub.carro==='proprio'&&P.ativos.carro?[['Estado do carro',P.ativos.carro.condicao+'%']]:[]),['Total ganho no app',R$(ub.ganho)],...(ub.lanches?[['Lanches roubados',String(ub.lanches)]]:[]),...(ub.adv?[['Advertências',ub.adv+' de 3']]:[])]);
+    h+=`<h5>Rodar uma semana · ${ubTurnos()} de ${UB_MAX} no ano</h5>`+Object.entries(UB_HORA).map(([k,[n,d]])=>uiBtn('bico:ub:rodar:'+k,n,d,b||cheio)).join('');
+    h+='<h5>Ritmo de trabalho no ano</h5>'+Object.entries(UB_REG).map(([k,[n,,d]])=>uiBtn('bico:ub:reg:'+k,(ub.reg===k?'✅ ':'🕒 ')+n,d,ub.reg===k?'Ritmo atual':k==='integral'&&P.job?'Saia do emprego antes':'')).join('');
+    h+='<h5>Categoria e carro</h5>'+Object.entries(UB_CAT).map(([k,[n,m]])=>uiBtn('bico:ub:cat:'+k,(ub.cat===k?'✅ ':'🏷️ ')+n,`Paga ${Math.round((m-1)*100)}% a mais`.replace('Paga 0% a mais','Categoria de entrada'),ub.cat===k?'Categoria atual':ubCats().includes(k)?'':k==='comfort'?'Exige nota 4,80, 300 corridas e carro conservado':'Exige nota 4,88, 900 corridas e carro próprio de R$ 60 mil ou mais')).join('');
+    h+=ub.carro==='alugado'?uiBtn('bico:ub:carro','🔁 Passar para o carro próprio','Fim do aluguel',P.bens.carro?'':'Compre um carro em Patrimônio'):uiBtn('bico:ub:carro','🔁 Passar para um carro alugado',`${R$(2350)}/mês · poupa o seu carro`,'')+uiBtn('bico:ub:revisao','🔧 Revisão completa','R$ 900 · +25% no estado do carro',!P.ativos.carro?'Sem carro':P.ativos.carro.condicao>=95?'O carro está ótimo':!temSaldo(900)?'Custa R$ 900':'');
+    h+=uiBtn('bico:ub:sair','🚪 Desligar o app de vez','Encerrar a conta de motorista','');
+    if(ub.hist.length)h+='<h5>Últimas semanas</h5>'+uiFatos(ub.hist.slice().reverse().slice(0,8));
+    return h;
+  }
+  const b=ambBloq(),e=am||{eq:0,lic:0,ing:0,ganho:0,gr:0,xp:0,regime:0};
+  h+=`<div class="pol-hero" style="--pc:#0e7490"><div class="pol-ico">🏖️</div><div><b>Vendas na praia</b><small>${temPraia()?praiasDaqui().join(', '):'Só para quem mora em lugar com praia'}</small></div></div>`;
+  if(!temPraia()){h+=`<p class="relmuted">Você mora ${P.cid.startsWith('interior')?'no '+esc(P.cid):'em '+esc(P.cid)}, onde não tem praia. ${P.age>=18?'Em Atividades, use "Mudar de estado" e escolha uma cidade de praia.':'Quem sabe um dia, de mudança.'}</p>`;return h}
+  h+=uiFatos([['Experiência','Nível '+ambNv()],['Equipamento',AMB_EQ[e.eq][0]+' · '+AMB_EQ[e.eq][1]+' unidades'],['Idas à praia no ano',ambDias()+' de '+AMB_MAX],['Línguas de turista',['Só mímica','Olá e obrigado','Preço e troco','Vende em três idiomas','Conversa com qualquer um','Poliglota da areia'][e.ing]],['Gringos que pagaram mais caro',String(e.gr)],['Lucro total',R$(e.ganho)]]);
+  h+='<h5>O que vender hoje</h5>'+Object.entries(AMB_PROD).filter(([,p])=>P.age>=p[4]).map(([k,p])=>uiBtn('bico:pr:ir:'+k,`${p[0]} ${p[1]}`,`${R$(p[3])} cada · mercadoria ${P.age<16?'por conta da família':R$(Math.round(AMB_EQ[e.eq][1]*p[2]))}${p[6]>=1.5?' · gringo adora':''}`,b)).join('');
+  if(P.age<18)h+='<p class="relmuted">Outros produtos aparecem conforme você cresce. Criança só ajuda perto da família e fora do horário da escola.</p>';
+  const px=AMB_EQ[e.eq+1];
+  h+='<h5>Crescer na areia</h5>'+(px?uiBtn('bico:pr:eq','🛒 '+px[0],`${R$(px[2])} · ${px[1]} unidades · ${px[3]}`,P.age<(px[4]||7)?`A partir dos ${px[4]} anos`:(px[4]&&e.lic!==year())?'Exige a licença do ano':!temSaldo(px[2])?'Custa '+R$(px[2]):''):uiFatos([['Quiosque','O topo da orla']]));
+  if(P.age>=18)h+=uiBtn('bico:pr:lic','📄 Licença de ambulante','R$ 240 por ano · sem ela, o rapa leva tudo',e.lic===year()?'Em dia':!temSaldo(240)?'Custa R$ 240':'');
+  if(P.age>=10)h+=uiBtn('m21:bico-ing','🗣️ Aprender frases para turista','Vender mais caro e com simpatia · '+(P.age<18?'grátis, no celular da família':'R$ 80'),e.ing>=5?'Você já fala com todo mundo':e.estudo===year()?'Uma vez por ano':P.age>=18&&!temSaldo(80)?'Custa R$ 80':'');
+  if(P.age>=16)h+=uiBtn('bico:pr:reg',e.regime?'✅ Parar de trabalhar o ano todo':'☀️ Viver da praia','Renda fixa no ano, de sol a sol',!e.regime&&P.job?'Você já tem um emprego':'');
+  return h;
+}
+function executarBico(k){
+  const [,a,b,c]=k.split(':');if(!P?.vivo||open||P.episodio||estaPreso()||emCativeiro())return false;
+  const fim=(...r)=>{if(r.length){log(...r);mostrarResultado(...r)}render();renderSheet();save();return true};
+  if(k==='m21:bico-ing'){const e=ambE();if(e.ing>=5||e.estudo===year()||P.age<10)return false;if(P.age>=18){if(!temSaldo(80))return false;M(-80,'Aula de idiomas')}e.estudo=year();e.ing++;S('int',1);return fim('Você decorou "good price", "muy rico" e "c\'est délicieux". A praia ficou internacional.',G)}
+  if(a==='aba'){bicoAba=b;renderSheet(true);return true}
+  if(a==='ub'){
+    if(b==='comecar'){const r=ubIniciar();render();return r}
+    const u=P.uber;if(!u?.ativo)return false;
+    if(b==='rodar'){if(!UB_HORA[c])return false;const r=ubTurno(c);if(r){closeSheet();render();save()}return r}
+    if(b==='reg'){if(!UB_REG[c]||u.reg===c||c==='integral'&&P.job)return false;u.reg=c;return fim()}
+    if(b==='cat'){if(!ubCats().includes(c))return false;u.cat=c;return fim()}
+    if(b==='carro'){if(u.carro==='alugado'){if(!P.bens.carro)return false;u.carro='proprio'}else u.carro='alugado';if(!ubCats().includes(u.cat))u.cat='x';return fim()}
+    if(b==='revisao'){const x=P.ativos.carro;if(!x||x.condicao>=95||!temSaldo(900))return false;M(-900,'Revisão do carro');x.condicao=cl(x.condicao+25);return fim('Óleo, freio, pneus e um cheirinho novo. O carro agradeceu na primeira ladeira.',G)}
+    if(b==='sair'){u.ativo=false;return fim(`Você desligou o app depois de ${fmtNum(u.viagens)} corridas. O silêncio no carro foi estranho.`)}
+    return false}
+  if(a==='pr'){
+    if(ambBloq()&&b==='ir')return false;const e=ambE();
+    if(b==='ir'){const r=ambDia(c);if(r){closeSheet();render();save()}return r}
+    if(b==='eq'){const x=AMB_EQ[e.eq+1];if(!x||!temPraia()||P.age<(x[4]||7)||x[4]&&e.lic!==year()||!temSaldo(x[2]))return false;M(-x[2],x[0]);e.eq++;S('fel',4+e.eq);return fim(`${x[0]}: ${x[3].toLowerCase()}. Agora cabem ${x[1]} unidades.`,G)}
+    if(b==='lic'){if(P.age<18||e.lic===year()||!temSaldo(240))return false;M(-240,'Licença de ambulante');e.lic=year();return fim('Licença plastificada, pendurada no pescoço com orgulho.',G)}
+    if(b==='reg'){if(!e.regime&&(P.job||P.age<16||!temPraia()))return false;e.regime=e.regime?0:1;return fim(e.regime?'Você agora vive da praia: protetor, chapéu e o mar como escritório.':'Você voltou a vender só de vez em quando.')}
+  }
+  return false;
+}
+
+// ===== Pesca (0.54): lugares, espécies e regras reais, com um minijogo de arremesso, isca, fisgada e briga =====
+// Pesos, preços e tamanhos mínimos são aproximados: a regra de verdade muda por bacia e por estado.
+const PK_ISCAS={minhoca:['🪱','Minhoca',0],massa:['🌽','Milho e massa',6],camarao:['🦐','Camarão vivo',28],peixinho:['🐟','Lambari vivo',22],sardinha:['🔪','Sardinha em pedaços',16],fruta:['🫐','Frutinha e coquinho',8],superficie:['🎏','Isca artificial de superfície',35],meiaagua:['🪝','Isca artificial de meia-água',35]};
+// nome, peso mínimo, peso máximo, dificuldade (1 a 10), frequência, profundidade (0 superfície, 1 meio, 2 fundo), iscas, horas (0 noite, 1 amanhecer, 2 dia, 3 entardecer), R$/kg, cm mínimo, forma, cores, extras
+const pkS=(n,a,b,dif,w,pf,isc,hr,rs,cm,fo,c1,c2,x)=>({n,a,b,dif,w,pf,isc:isc.split(' '),hr,rs,cm,fo,c1,c2,...x});
+const PK_ESP={
+ tilapia:pkS('Tilápia',.3,3,2,10,1,'massa minhoca',[2,3],14,0,'redondo','#8d9aa5','#d9dfe3'),
+ lambari:pkS('Lambari',.02,.09,1,12,0,'minhoca massa',[1,2],18,0,'fino','#c9ced1','#e6b84d'),
+ traira:pkS('Traíra',.4,4,4,8,2,'peixinho superficie',[0,3,1],16,30,'fino','#4a4233','#8c7a55',{salto:1}),
+ pacu:pkS('Pacu',.8,9,5,7,1,'fruta massa',[2,3],20,45,'redondo','#4d5560','#d9a441',{nat:1}),
+ tambaqui:pkS('Tambaqui',1.5,28,7,6,1,'fruta massa',[2,1],22,55,'redondo','#2f3b2e','#9aa66a',{nat:1}),
+ carpa:pkS('Carpa',.8,14,5,5,2,'massa minhoca',[2,3],12,0,'redondo','#9a7b3f','#e3c27a'),
+ pintado:pkS('Pintado',3,45,8,4,2,'peixinho minhoca',[0,3],34,85,'couro','#8f949a','#e9e6dc',{nat:1}),
+ cachara:pkS('Cachara',2,22,7,5,2,'peixinho minhoca',[0,3],32,80,'couro','#777d84','#ece7d8',{nat:1}),
+ jau:pkS('Jaú',5,90,9,2,2,'peixinho sardinha',[0],26,95,'couro','#5b5138','#b9a675',{nat:1}),
+ dourado:pkS('Dourado',1.5,24,8,5,0,'meiaagua peixinho superficie',[1,3],38,65,'longo','#d99a1c','#f6d36b',{salto:1,nat:1}),
+ piraputanga:pkS('Piraputanga',.4,3,4,7,0,'fruta massa meiaagua',[1,2],24,30,'longo','#c9b27a','#d94f3b',{salto:1,nat:1}),
+ piavucu:pkS('Piauçu',.6,6,4,7,2,'massa minhoca',[2],18,40,'longo','#9c9482','#5a5248',{nat:1}),
+ piranha:pkS('Piranha-vermelha',.2,1.8,3,9,1,'sardinha peixinho',[2,3],10,0,'redondo','#5c6470','#d8412f'),
+ piranhapreta:pkS('Piranha-preta',.4,4,5,6,1,'sardinha peixinho',[2,3],12,0,'redondo','#23272c','#7c2d2d'),
+ tucuacu:pkS('Tucunaré-açu',2,12.5,8,6,0,'superficie meiaagua peixinho',[1,2],30,50,'longo','#7d8a2e','#f0b429',{salto:1}),
+ tucuazul:pkS('Tucunaré-azul',.8,6,6,7,0,'superficie meiaagua peixinho',[1,2,3],28,35,'longo','#3f7f86','#e9b63c',{salto:1}),
+ tucuama:pkS('Tucunaré-amarelo',.5,3.5,5,8,0,'superficie meiaagua peixinho',[1,2,3],26,30,'longo','#b59a2f','#f2d050',{salto:1}),
+ pirarara:pkS('Pirarara',5,60,9,3,2,'sardinha peixinho',[0,3],20,90,'couro','#2f3136','#e2552f',{nat:1}),
+ piraiba:pkS('Piraíba',15,150,10,1,2,'sardinha peixinho',[0],24,100,'couro','#7d8a94','#e5e8ea',{nat:1}),
+ aruana:pkS('Aruanã',1,5,6,5,0,'superficie peixinho',[1,3],26,44,'fino','#b9c4c9','#e8b8c6',{salto:1}),
+ matrinxa:pkS('Matrinxã',.6,5,5,6,0,'fruta meiaagua',[1,2],24,35,'longo','#b7ad95','#d95f3a',{salto:1,nat:1}),
+ jaraqui:pkS('Jaraqui',.3,1.6,2,9,2,'massa minhoca',[2],16,20,'longo','#a9b0b3','#e6b23c',{nat:1}),
+ pirarucu:pkS('Pirarucu',20,170,10,1.2,1,'peixinho sardinha',[2,3],36,150,'longo','#4b5b52','#c0392b',{manejo:1}),
+ bicuda:pkS('Bicuda',.8,5,6,5,0,'superficie meiaagua',[1,2],18,60,'bico','#a9a48c','#d8543a',{salto:1}),
+ cachorra:pkS('Cachorra',1.5,14,7,4,1,'meiaagua peixinho',[1,3],16,60,'fino','#c3cbd1','#8794a0',{salto:1}),
+ corvina:pkS('Corvina de água doce',.5,5,3,8,2,'peixinho camarao',[2,0],20,25,'longo','#c8cdd2','#eef1f3'),
+ curimata:pkS('Curimatã',.6,6,4,8,2,'massa',[2],14,35,'longo','#a6aaa5','#cfc7a8',{nat:1}),
+ piau:pkS('Piau',.3,3,3,9,2,'massa minhoca',[2],16,25,'longo','#b1a88a','#3d3a33',{nat:1}),
+ surubim:pkS('Surubim do São Francisco',3,50,8,2.5,2,'peixinho',[0,3],36,80,'couro','#8b8f8a','#efe8d2',{nat:1}),
+ bass:pkS('Black bass',.5,4,5,5,1,'meiaagua superficie minhoca',[1,3],0,0,'longo','#4c6b3b','#d8dcb8',{salto:1}),
+ mandi:pkS('Mandi',.15,1.2,2,8,2,'minhoca',[0,3],12,18,'couro','#8a7f5e','#e5d9a6'),
+ jundia:pkS('Jundiá',.4,6,4,7,2,'minhoca sardinha',[0,3],16,30,'couro','#6b6b5a','#d5cfb0',{nat:1}),
+ piapara:pkS('Piapara',.5,5,4,7,2,'massa',[2,1],18,40,'longo','#b8b39c','#4f4a40',{nat:1}),
+ truta:pkS('Truta-arco-íris',.25,2.5,4,5,1,'minhoca meiaagua',[1,2],38,0,'longo','#7f9a86','#e07a8b',{salto:1}),
+ betara:pkS('Betara (papa-terra)',.2,1.4,2,11,2,'camarao minhoca',[1,2,3],16,20,'longo','#b4b8b2','#e4e2d5'),
+ pampo:pkS('Pampo',.4,3.5,5,7,1,'camarao',[2,1],26,0,'redondo','#9fb3bf','#e8c34a'),
+ bagre:pkS('Bagre-amarelo',.4,5,3,8,2,'sardinha camarao',[0,3],12,40,'couro','#8a8061','#e0cf8f'),
+ robalo:pkS('Robalo-flecha',.8,20,7,4,1,'camarao meiaagua peixinho',[1,3,0],55,45,'longo','#9fa9a3','#e7ddb0',{salto:1}),
+ robalop:pkS('Robalo-peva',.4,4.5,5,6,1,'camarao meiaagua',[1,3],45,30,'longo','#a5a78e','#e9e0b4'),
+ tainha:pkS('Tainha',.6,6,4,6,0,'massa',[1,2],18,35,'longo','#8e9aa3','#dfe5e8',{salto:1}),
+ raia:pkS('Raia-manteiga',2,30,7,2,2,'sardinha camarao',[0,3],14,0,'raia','#7c6a52','#cbb896',{solta:1}),
+ anchova:pkS('Anchova',.5,8,6,7,0,'meiaagua sardinha',[1,3],22,35,'longo','#4d7186','#cfdde4',{salto:1}),
+ garoupa:pkS('Garoupa-verdadeira',2,30,8,2.5,2,'sardinha peixinho',[2,1],70,47,'redondo','#6b4a35','#c9a27e'),
+ sargo:pkS('Sargo-de-dente',.4,5,4,8,2,'camarao',[2],28,0,'redondo','#9aa3a6','#3a3f45'),
+ badejo:pkS('Badejo',2,35,8,2.5,2,'peixinho sardinha',[1,2],60,45,'longo','#5a5147','#a08f78'),
+ xareu:pkS('Xaréu',1.5,20,8,5,0,'meiaagua superficie sardinha',[1,3],14,0,'redondo','#7d8d99','#e6cf73'),
+ caranha:pkS('Caranha',2,30,8,3,2,'sardinha camarao',[0,3],30,0,'redondo','#7a4a3f','#c58b72'),
+ carapeba:pkS('Carapeba',.2,1.4,2,9,1,'camarao massa',[2],24,20,'redondo','#c5ccd0','#eef2f4'),
+ baiacu:pkS('Baiacu',.1,1.5,2,6,1,'camarao sardinha',[2,1],0,0,'redondo','#8d8a4c','#f1efe0',{toxico:1}),
+ douradomar:pkS('Dourado-do-mar',2,24,8,6,0,'meiaagua peixinho superficie',[2,1],30,0,'longo','#1f9e89','#f2c230',{salto:1}),
+ atum:pkS('Atum-amarelo',5,90,10,2,1,'meiaagua sardinha',[1,2],55,0,'longo','#23406b','#e9d25a'),
+ olhodeboi:pkS('Olho-de-boi',4,50,9,3,2,'peixinho sardinha',[2,1],45,0,'longo','#5e7480','#e3c55b'),
+ cavala:pkS('Cavala-verdadeira',2,28,8,5,0,'meiaagua sardinha',[1,2],32,0,'bico','#54707f','#dbe5ea',{salto:1}),
+ barracuda:pkS('Barracuda',2,25,7,5,0,'meiaagua superficie',[1,2],10,0,'bico','#8fa3ab','#e4ebee',{salto:1}),
+ agulhao:pkS('Agulhão-vela',15,50,9,1.6,0,'meiaagua peixinho',[2],0,0,'bico','#1e3a78','#6fa0d9',{salto:1,solta:1}),
+ marlim:pkS('Marlim-azul',60,380,10,.7,0,'meiaagua',[2],0,0,'bico','#16305e','#8fb6dd',{salto:1,solta:1}),
+ mero:pkS('Mero',30,250,10,.8,2,'sardinha peixinho',[2,0],0,0,'redondo','#6a5a3a','#b59d63',{proib:1})
+};
+const PK_NE_LIT=['Bahia','Pernambuco','Ceará','Maranhão','Paraíba','Rio Grande do Norte','Alagoas','Sergipe','Piauí'],PK_LIT=[...PK_NE_LIT,'Rio de Janeiro','São Paulo','Espírito Santo','Santa Catarina','Paraná','Rio Grande do Sul','Pará','Amapá'];
+const PK_LOCAIS={
+ pesqueiro:{n:'Pesque-pague do bairro',ico:'🏕️',d:'Lagoa cheia, banquinho e porção de fritas',custo:60,fundo:'sitio',agua:['#4c8a6b','#173d33'],esp:'tilapia pacu tambaqui carpa traira piavucu',livre:1},
+ rio:{n:'Rio perto de casa',ico:'🏞️',d:'Barranco, sombra e a vara do seu avô',custo:0,fundo:'mata',agua:['#6f8f57','#2a3a24'],esp:'lambari mandi traira piau curimata jundia'},
+ amazonia:{n:'Igapó e rios da Amazônia',ico:'🌳',d:'Água escura, galhada e tucunaré explodindo na superfície',custo:180,viagem:4200,reg:['N'],fundo:'mata',agua:['#5c4a2b','#1a120a'],esp:'tucuacu tambaqui pirarara piranhapreta aruana matrinxa jaraqui piraiba pirarucu cachara'},
+ pantanal:{n:'Rio Paraguai, no Pantanal',ico:'🐊',d:'Dourado, pintado e jacaré olhando para o seu lanche',custo:220,viagem:3200,uf:['Mato Grosso','Mato Grosso do Sul'],fundo:'pantanal',agua:['#8a7a4a','#332a17'],esp:'dourado pintado cachara pacu piraputanga piavucu piranha jau'},
+ araguaia:{n:'Rio Araguaia',ico:'🏝️',d:'Praias de areia branca e peixe grande no canal',custo:160,viagem:2600,uf:['Goiás','Tocantins','Mato Grosso','Pará'],fundo:'mata',agua:['#7d9a78','#24402f'],esp:'tucuazul pirarara piraiba bicuda cachorra corvina matrinxa piranha'},
+ acude:{n:'Açude do sertão',ico:'🌵',d:'Sol de rachar, jangadinha e tucunaré no pé da pedra',custo:20,reg:['NE'],fundo:'sertao',agua:['#7fa0a0','#2d4a4a'],esp:'tucuama traira curimata tilapia piau corvina'},
+ sfco:{n:'Rio São Francisco',ico:'🚣',d:'O Velho Chico, os cânions e o surubim',custo:80,uf:['Bahia','Pernambuco','Alagoas','Sergipe','Minas Gerais'],fundo:'canion',agua:['#5f9a8f','#1d4640'],esp:'surubim curimata piau traira corvina tucuama dourado'},
+ represa:{n:'Represa',ico:'🛶',d:'Paliteiro de árvores submersas e tucunaré-azul',custo:90,reg:['SE','CO','S'],fundo:'serra',agua:['#4f8f9a','#173f4a'],esp:'tucuazul traira corvina lambari mandi piapara bass tilapia'},
+ riosul:{n:'Rio Uruguai',ico:'🧉',d:'Chimarrão, dourado e corredeira',custo:90,uf:['Rio Grande do Sul','Santa Catarina','Paraná'],fundo:'serra',agua:['#7a8a6a','#2b3828'],esp:'dourado jundia piapara traira curimata pintado'},
+ serra:{n:'Riacho de truta na serra',ico:'🏔️',d:'Água gelada e silêncio',custo:140,uf:['Santa Catarina','Rio Grande do Sul','Minas Gerais','São Paulo','Rio de Janeiro'],fundo:'serra',agua:['#7fb3b8','#2b5a62'],esp:'truta lambari jundia'},
+ praia:{n:'Beira da praia',ico:'🏖️',d:'Vara fincada na areia e o mar batendo no joelho',custo:15,mar:1,uf:PK_LIT,fundo:'mar',agua:['#3f9fae','#155a6e'],esp:'betara pampo bagre robalop carapeba raia tainha baiacu'},
+ mangue:{n:'Mangue e boca de rio',ico:'🦀',d:'Raízes, caranguejo e robalo escondido',custo:70,mar:1,uf:PK_LIT,fundo:'mangue',agua:['#6d8a5e','#28381f'],esp:'robalo robalop caranha carapeba tainha bagre baiacu'},
+ costao:{n:'Costão de pedra',ico:'🪨',d:'Onda, limo e garoupa na toca. Use colete',custo:20,mar:1,idade:12,uf:['Rio de Janeiro','São Paulo','Espírito Santo','Santa Catarina','Paraná','Bahia','Pernambuco','Rio Grande do Norte'],fundo:'mar',agua:['#2f86a0','#0d3f57'],esp:'anchova garoupa sargo badejo xareu robalo baiacu'},
+ altomar:{n:'Alto-mar, de barco',ico:'🚤',d:'Vinte milhas da costa, só azul para todo lado',custo:950,mar:1,idade:14,uf:PK_LIT,fundo:'azul',agua:['#1c6fa8','#062a52'],esp:'douradomar atum olhodeboi cavala barracuda agulhao marlim mero xareu'}
+};
+for(const x of Object.values(PK_LOCAIS))x.esp=x.esp.split(' ');
+const PK_VARAS=[['Vara de bambu',1.2,0,'Aprendeu com ela quem ensinou você'],['Molinete de fibra de vidro',1.7,320,'Aguenta peixe de até uns 10 quilos sem drama'],['Carretilha de carbono',2.25,1450,'Leve, sensível e forte'],['Conjunto de pesca pesada',2.9,5400,'Para pirarara, pirarucu e peixe de mar aberto']];
+const PK_LINHAS=[['Náilon comum',1,0],['Multifilamento',1.18,190],['Fluorocarbono com líder de aço',1.34,460]];
+const PK_EXTRAS={sonar:['📡 Sonar portátil',900,'Mostra o nome dos peixes que passam perto da isca'],caiaque:['🛶 Caiaque de pesca',3400,'Arremessos mais longos e pontos melhores: peixes maiores'],colete:['🦺 Colete e protetor solar',160,'Evita acidente, insolação e bronca da sua mãe']};
+const PK_TIT=['Aprendiz de pescador','Molhador de minhoca','Pescador de fim de semana','Pescador de respeito','Mestre do barranco','Caçador de troféus','Guia de pesca','Pescador esportivo de elite','Capitão das águas','Lenda da pescaria'];
+const PK_CLIMA=[['☀️','Sol firme',1],['⛅','Nublado',1.25],['🌧️','Chuva fina',1.35],['🌬️','Vento forte',.75]];
+const pkE=()=>P.pesca??={xp:0,vara:0,linha:0,ex:{},lic:0,alb:{},saidas:0,ano:0,feitas:0,hist:[],lixo:0,trof:0};
+const pkNv=()=>Math.min(10,1+Math.floor(Math.sqrt((P.pesca?.xp||0)/22)));
+const pkTit=()=>{const t=PK_TIT[pkNv()-1];return P.g==='F'?t.replace('Pescador','Pescadora').replace('Molhador','Molhadora').replace('Mestre','Mestra').replace('Caçador','Caçadora').replace('Capitão','Capitã'):t};
+const PK_MAX_ANO=5;
+const pkFeitas=()=>P.pesca?.ano===year()?P.pesca.feitas:0;
+const pkPerto=l=>!!(l.livre||(!l.reg&&!l.uf)||l.reg?.includes(P.reg)||l.uf?.includes(P.uf));
+function pkLocais(){return Object.entries(PK_LOCAIS).filter(([,l])=>pkPerto(l)||l.viagem).map(([k,l])=>({k,...l,viaja:!pkPerto(l)}))}
+function pkBloqueio(l){
+  if(P.age<(l.idade||5))return 'A partir dos '+(l.idade||5)+' anos';
+  if(l.viaja&&P.age<18)return 'É longe de casa: só a partir dos 18 anos';
+  const c=P.age>=18?(l.viaja?l.viagem:l.custo):0;return c&&!temSaldo(c)?'Custa '+R$(c):'';
+}
+const pkCm=(sp,kg)=>Math.round((sp.fo==='couro'?44:sp.fo==='redondo'?33:sp.fo==='bico'?50:sp.fo==='raia'?34:41)*Math.cbrt(kg));
+// sorteia um peixe pelo lugar, pela isca, pela hora e pelo clima
+function pkSortear(loc,isca,hr,clima,r,bonus=0){
+  const L=PK_LOCAIS[loc].esp.map(k=>{const s=PK_ESP[k];return [k,s.w*(s.isc.includes(isca)?1:.13)*(s.hr.includes(hr)?1.25:.7)*(s.dif>=8?1+bonus*.09:1)]});
+  let x=r()*L.reduce((a,b)=>a+b[1],0),k=L[0][0];for(const [q,w] of L){if(x<w){k=q;break}x-=w}
+  const s=PK_ESP[k],f=Math.pow(r(),2.7-Math.min(1.1,bonus*.09)),kg=s.a+(s.b-s.a)*f;
+  return {k,kg:Math.max(.02,Math.round(kg*100)/100),f};
+}
+const pkInteresse=(k,isca,hr,clima)=>{const s=PK_ESP[k];return (s.isc.includes(isca)?1:.16)*(s.hr.includes(hr)?1.2:.7)*PK_CLIMA[clima][2]};
+// ----- a briga: física simples, sem desenho, para jogar e para testar -----
+function pkForca(peixe,vara,linha,nv){const s=PK_ESP[peixe.k];return cl(s.dif*(.55+.6*peixe.f)/(PK_VARAS[vara][1]*PK_LINHAS[linha][1]*2.05)*(1.06-nv*.03),.22,2.6)}
+const pkBriga=(dist,rel,salta)=>({d:dist,T:35,fo:1,dir:0,tDir:.6,burst:0,tb:.4,salto:0,over:0,folga:0,t:0,rel,salta,fim:''});
+function pkPasso(s,dt,puxa,lado,r){
+  if(s.fim)return s;s.t+=dt;
+  if((s.tDir-=dt)<=0){s.dir=r()<.18?0:r()<.5?-1:1;s.tDir=.9+r()*1.7}
+  if((s.tb-=dt)<=0){s.burst=!s.burst&&r()<.3+.45*s.fo?1:0;s.tb=s.burst?.7+r()*1.1:.9+r()*1.5}
+  if(s.salto>0)s.salto-=dt;else if(s.salta&&s.d>3&&r()<dt*.15*(.3+s.fo)){s.salto=1;s.saltos=(s.saltos||0)+1}
+  const f=s.rel*(.3+.7*s.fo)*(s.burst?1.4:.75),c=!lado||!s.dir?0:lado===-s.dir?1:-1;
+  const alvo=puxa?36+f*46-c*13+(s.salto>0?46:0):8+f*30-c*3;
+  s.T=cl(s.T+(alvo-s.T)*Math.min(1,dt*(puxa?3.1:4.6)),0,125);
+  s.d+=puxa?-dt*Math.max(-1.2,(2.5-f*1.35+c*.7)):dt*f*1.9;
+  s.fo=cl(s.fo-dt*(.026+(puxa?.034:0)+(c>0?.045:0)+s.T/3400)/(.45+s.rel*.62),.06,1);
+  s.over=s.T>=100?s.over+dt:Math.max(0,s.over-dt*1.4);
+  s.folga=s.T<8?s.folga+dt:Math.max(0,s.folga-dt*2);
+  if(s.salto>0&&puxa&&s.T>72&&r()<dt*.8)s.fim='salto';
+  else if(s.over>.5||s.d>70)s.fim='quebrou';
+  else if(s.folga>1.9||s.t>120)s.fim='escapou';
+  else if(s.d<=.5)s.fim='ok';
+  return s;
+}
+// quem pesca sozinho: usado na pescaria tranquila e nos testes
+function pkRobo(s,r,hab=.8){let t=0,lado=0;while(!s.fim&&t++<4000){const at=r()<hab;if(at)lado=-s.dir;const puxa=s.T<(at?76:90)&&!(s.salto>0&&at);pkPasso(s,.05,puxa,lado,r)}return s.fim||'escapou'}
+const PK_LIXO=[['👢','uma bota esquerda','A direita deve estar com outro pescador.'],['🛍️','uma sacola plástica','Uma a menos no rio.'],['🛞','um pneu careca','Brigou mais do que muito peixe.'],['📱','um celular antigo','Ainda tinha 12% de bateria. Mentira. Mas seria uma boa história.'],['🩲','uma cueca','Você preferiu não pensar na história dela.'],['🍾','uma garrafa com um bilhete','"Se achou isto, me liga." O número tinha sete dígitos.'],['🪑','uma cadeira de praia','Funciona. Você passou o resto do dia sentado nela.'],['🚲','meia bicicleta','A outra metade continua lá.']];
+const PK_BICHO={doce:[['🐢','Um tracajá veio na linha','Tirar o anzol com cuidado e soltar'],['🐊','Um jacaré pegou a isca','Cortar a linha e recuar devagar'],['🐬','Um boto levou a isca embora','Recolher tudo e esperar ele passar']],mar:[['🐢','Uma tartaruga marinha se enroscou na linha','Soltar com cuidado e avisar o Projeto Tamar'],['🐦','Um atobá mergulhou na sua isca','Cobrir a cabeça dele, tirar o anzol e soltar'],['🦀','Um siri agarrou o camarão e não larga','Negociar com o siri']]};
+// ----- depois da captura -----
+const pkMesPiracema=m=>[11,12,1,2].includes(m);
+function pkRegra(peixe,sai){
+  const s=PK_ESP[peixe.k],cm=pkCm(s,peixe.kg);
+  if(s.proib)return ['proibido','Espécie ameaçada: a captura do mero é proibida no Brasil. Solte na hora.'];
+  if(s.solta)return ['solta','Peixe de soltura: fotografe e devolva.'];
+  if(s.manejo&&sai.loc==='amazonia')return ['manejo','Pirarucu só pode sair da água em área de manejo. Aqui, a regra é soltar.'];
+  if(sai.loc!=='pesqueiro'&&!PK_LOCAIS[sai.loc].mar&&s.nat&&pkMesPiracema(sai.mes))return ['defeso','Piracema: de novembro a fevereiro, os nativos sobem o rio para desovar. Solte.'];
+  if(sai.loc!=='pesqueiro'&&s.cm&&cm<s.cm)return ['pequeno',`Abaixo do tamanho mínimo: ${s.cm} cm. Este tem ${cm}.`];
+  return ['',''];
+}
+function pkRegistrar(peixe,sai){
+  const e=pkE(),s=PK_ESP[peixe.k],a=e.alb[peixe.k],novo=!a,rec=!a||peixe.kg>a.max;
+  e.alb[peixe.k]={n:(a?.n||0)+1,max:Math.max(a?.max||0,peixe.kg)};
+  const trof=peixe.f>=.62&&s.dif>=5;if(trof)e.trof++;
+  const xp=Math.round((3+s.dif*1.6+peixe.f*10)*(novo?1.6:1));e.xp+=xp;sai.xp+=xp;sai.peixes.push({k:peixe.k,kg:peixe.kg});
+  return {novo,rec:rec&&!novo,trof,xp,cm:pkCm(s,peixe.kg)};
+}
+function pkDestino(peixe,sai,acao){
+  const s=PK_ESP[peixe.k],[reg]=pkRegra(peixe,sai),e=pkE();
+  if(acao==='soltar'){sai.soltos++;sai.xp+=2;e.xp+=2;return `Você segurou o ${s.n.toLowerCase()} na água até ele bater o rabo e sumir.`}
+  if(acao==='foto'){sai.soltos++;sai.fotos++;if(P.social?.ativo)sai.seg+=Math.round(120+peixe.f*2600*(s.dif/6));return `Foto tirada, peixe na água. ${peixe.f>.6?'Ninguém vai dizer que é mentira.':'Com o braço esticado, ele parece o dobro.'}`}
+  if(reg&&r21()<.38){const m=700+Math.round(peixe.kg*20);sai.multa+=P.age>=18?m:0;return P.age>=18?`A fiscalização ambiental encostou o barco. Peixe apreendido e multa de ${R$(m)}.`:`O fiscal explicou, com paciência, por que aquele peixe tinha de voltar para a água. Você ficou vermelh${o_a()} até a orelha.`}
+  if(reg)sai.ilegal++;
+  if(s.toxico){return 'Baiacu tem veneno mortal. O pescador ao lado gritou, e você devolveu o bicho inchado de raiva.'}
+  if(acao==='levar'){sai.comida+=peixe.kg;return `${s.n} na caixa de gelo. ${pick21(['Vai virar moqueca.','Vai ser frito, com limão e farinha.','Sua família já acendeu a brasa.'])}`}
+  const v=Math.round(Math.min(peixe.kg,60)*s.rs);sai.venda+=v;return v?`A peixaria pagou ${R$(v)}.`:'Ninguém quis comprar. Virou isca.';
+}
+function pkFechar(sai){
+  const e=pkE(),n=sai.peixes.length,l=PK_LOCAIS[sai.loc],kg=sai.peixes.reduce((a,b)=>a+b.kg,0);
+  if(sai.multa)M(-sai.multa,'Multa por pesca irregular');
+  if(sai.venda)M(sai.venda,'Venda de peixe');
+  if(sai.seg&&P.social?.ativo)ganharSeguidores(sai.seg);
+  S('fel',Math.min(12,4+n+(sai.novos?2:0)));S('sau',1);
+  let ex='';
+  if(!e.ex.colete&&['praia','costao','altomar'].includes(sai.loc)&&ch21(.2)){S('sau',-3);ex=' A queimadura de sol durou uma semana.'}
+  if(sai.cia){const q=sai.cia;efeitoRel(q,'Pescaria',7+Math.min(4,n),5,0,4);ex+=` ${nomeCurto(q.n)} ${pick21(['contou a mesma história três vezes, e você riu nas três','levou o lanche e esqueceu a água','quase caiu na água tentando ajudar','ficou em silêncio do seu lado, e foi o melhor do dia'])}.`}
+  if(sai.comida>0)ex+=` ${sai.comida>=4?'A vizinhança inteira comeu peixe':'Teve peixe no jantar'}.`;
+  const maior=[...sai.peixes].sort((a,b)=>b.kg-a.kg)[0];
+  e.hist.push({ano:year(),loc:sai.loc,n,kg:Math.round(kg*10)/10,m:maior?.k||null,mk:maior?.kg||0});if(e.hist.length>30)e.hist.shift();
+  const r=[n?`Pescaria em ${l.n}: ${n} peixe${n>1?'s':''}, ${String(Math.round(kg*10)/10).replace('.',',')} kg no total. O maior foi ${PK_ESP[maior.k].n.toLowerCase()} de ${pkKg(maior.kg)}.${sai.soltos?` ${sai.soltos} de volta para a água.`:''}${ex}`:`Pescaria em ${l.n}: nenhum peixe, muito vento e uma paz que não se compra.${ex}`,sai.multa?B:G];
+  log(...r);
+  if(sai.torneio)return pkPremio(sai,kg);
+  if(maior&&P.age>=6&&ch21(.55)){bcAsk('Pesca · 🎣 História de pescador',`Na segunda-feira, perguntaram o tamanho do ${PK_ESP[maior.k].n.toLowerCase()}. Ele pesava ${pkKg(maior.kg)}.`,[
+    ['Dizer a verdade',()=>{S('fel',1);return ['Ninguém acreditou mesmo assim.','']}],
+    ['Abrir um pouco mais os braços',()=>{S('fel',4);return [`"Uns ${Math.round(maior.kg*2.4+1)} quilos." Todo mundo assobiou. É a tradição.`,G]}],
+    ['Dizer que o maior escapou',()=>{S('fel',5);return ['"Vocês não viram o outro." A mesa inteira suspirou junto.',G]}]])}
+  mostrarResultado(...r);return r;
+}
+const pkKg=k=>(k<1?Math.round(k*1000)+' g':String(Math.round(k*10)/10).replace('.',',')+' kg');
+function pkNovaSaida(loc,isca,hora,cia,torneio){return {loc,isca,hora,cia,torneio,mes:rnd21(1,12),clima:Math.floor(r21()*4),lances:0,max:torneio?5:6,peixes:[],soltos:0,fotos:0,seg:0,multa:0,ilegal:0,comida:0,venda:0,novos:0,xp:0}}
+const pkHr=min=>{const h=(min/60)%24;return h<4.6||h>=18.8?0:h<7.6?1:h<16.2?2:3};
+function pkComecar(loc,isca,ini,cia,torneio,auto){
+  const l={...PK_LOCAIS[loc],viaja:!pkPerto(PK_LOCAIS[loc])},e=pkE();
+  if(P.age>=18){const c=(l.viaja?l.viagem:l.custo)+PK_ISCAS[isca][2]*2;if(c)M(-c,'Pescaria')}
+  if(torneio){e.torneio=year();M(-180,'Inscrição no torneio')}
+  if(e.ano!==year()){e.ano=year();e.feitas=0}if(!torneio)e.feitas++;e.saidas++;
+  const sai=pkNovaSaida(loc,isca,ini,cia,torneio);
+  if(auto||!podeMinigame())return pkAuto(sai);
+  pkJogar(sai);return true;
+}
+function pkAuto(sai){
+  const e=pkE(),nv=pkNv();let min=sai.hora*60;
+  for(;sai.lances<sai.max;sai.lances++,min+=50){
+    if(!ch21(cl(.35+nv*.035,.3,.75)))continue;
+    if(ch21(.08)){e.lixo++;continue}
+    const p=pkSortear(sai.loc,sai.isca,pkHr(min),sai.clima,r21,nv+(e.ex.caiaque?2:0)),s=PK_ESP[p.k];
+    if(pkRobo(pkBriga(rnd21(10,24),pkForca(p,e.vara,e.linha,nv),!!s.salto),r21,.55+nv*.03)!=='ok')continue;
+    const x=pkRegistrar(p,sai);if(x.novo)sai.novos++;
+    pkDestino(p,sai,pkRegra(p,sai)[0]||s.toxico?'soltar':sai.torneio?'soltar':'levar');
+  }
+  pkFechar(sai);return true;
+}
+function pkPremio(sai,kg){
+  const e=pkE(),l=PK_LOCAIS[sai.loc],media=l.esp.reduce((a,k)=>a+PK_ESP[k].a+(PK_ESP[k].b-PK_ESP[k].a)*.14,0)/l.esp.length,riv=[...Array(23)].map(()=>media*(1+r21()*4.4)).sort((a,b)=>b-a),pos=1+riv.filter(x=>x>kg).length,pr=[14000,6000,2500][pos-1]||0;
+  if(pr){M(pr,'Prêmio de torneio de pesca');S('fel',10);e.xp+=30;tocar('conquista')}
+  const r=[`Torneio de pesca esportiva em ${l.n}: ${String(Math.round(kg*10)/10).replace('.',',')} kg e ${pos}º lugar entre 24 barcos. ${pr?`Troféu e ${R$(pr)}.`:'O vencedor também contou que o maior dele escapou.'}`,pr?G:''];
+  e.hist.push({ano:year(),loc:sai.loc,torneio:pos});log(...r);mostrarResultado(...r);return r;
+}
+
+// ----- a cabana: escolher lugar, isca, hora, companhia e equipamento -----
+const pkCia=()=>[...P.pais,...P.avos||[],...(P.par?[P.par]:[]),...P.fil,...(P.irmaos||[]),...P.amigos].filter(n=>n&&n.vivo!==false&&n.n&&(n.a??20)>=4).slice(0,8);
+function abrirPesca(){
+  if(!P?.vivo||estaPreso()||emCativeiro()||P.age<5)return false;
+  const e=pkE();
+  if(!podeMinigame()){ // sem tela animada: escolhas por texto
+    if(pkFeitas()>=PK_MAX_ANO)return false;
+    bcAsk('Pesca · 🎣 Pescar','Onde vai ser?',[...pkLocais().map(l=>[`${l.ico} ${l.n}`,()=>{pkComecar(l.k,PK_ESP[l.esp[0]].isc[0],5,null,false,true);return ''},()=>!!pkBloqueio(l)]),['Voltar',()=>'']]);return true}
+  let aba='ir',loc=null,isca='minhoca',ini=5,cia=null;
+  const el=mzTela('pk',`<header class="mz-top"><button class="mz-x" data-a="sair" aria-label="Voltar">✕</button><div class="mz-tit"><b>Cabana de pesca</b><small id="pkS"></small></div></header><nav class="pk-abas" id="pkA"></nav><main class="mz-corpo" id="pkC"></main>`),q=s=>el.querySelector(s);
+  const btn=(a,t,d,m,on)=>`<button data-a="${a}" ${m?'disabled':''} aria-pressed="${!!on}"><b>${t}</b><small>${esc(m||d||'')}</small></button>`;
+  const tela=()=>{
+    q('#pkS').textContent=`${pkTit()} · nível ${pkNv()} · ${pkFeitas()} de ${PK_MAX_ANO} pescarias no ano`;
+    q('#pkA').innerHTML=[['ir','🎣 Pescar'],['loja','🧰 Equipamento'],['alb','📖 Álbum'],['hist','🏆 Histórias']].map(([k,n])=>`<button data-a="aba:${k}" aria-pressed="${aba===k}">${n}</button>`).join('');
+    let h='';
+    if(aba==='ir'){
+      const cheio=pkFeitas()>=PK_MAX_ANO;
+      if(cheio)h+='<p class="pk-av">Você já pescou bastante este ano. Os peixes pediram uma folga.</p>';
+      h+='<h4>1. O lugar</h4><div class="mz-esc">'+pkLocais().map(l=>btn('loc:'+l.k,`${l.ico} ${l.n}`,`${l.d} · ${P.age<18?'com a família':l.viaja?'viagem '+R$(l.viagem):l.custo?R$(l.custo):'grátis'}`,pkBloqueio(l),loc===l.k)).join('')+'</div>';
+      if(loc){
+        const L=PK_LOCAIS[loc];
+        h+=`<h4>2. A isca</h4><p class="mz-ok">Por aqui dá: ${L.esp.map(k=>pkE().alb[k]?`<b>${esc(PK_ESP[k].n)}</b>`:esc(PK_ESP[k].n)).join(', ')}.</p><div class="mz-linha">${Object.entries(PK_ISCAS).filter(([k])=>L.esp.some(s=>PK_ESP[s].isc.includes(k))).map(([k,[i,n,c]])=>`<button class="mz-chip ${isca===k?'on':''}" data-a="isca:${k}">${i} ${n}<small>${c?R$(c*2):'grátis'}</small></button>`).join('')}</div>`;
+        h+=`<h4>3. A hora</h4><div class="mz-linha">${[[5,'🌅 Cinco da manhã'],[9,'☀️ Nove da manhã'],[15,'🌇 Três da tarde'],[20,'🌙 Oito da noite']].map(([v,n])=>`<button class="mz-chip ${ini===v?'on':''}" data-a="hora:${v}">${n}</button>`).join('')}</div>`;
+        h+=`<h4>4. A companhia</h4><div class="mz-linha"><button class="mz-chip ${cia?'':'on'}" data-a="cia:-1">${P.age<12?'A família':'Ninguém, só o rio'}</button>${pkCia().map((n,i)=>`<button class="mz-chip ${cia===n?'on':''}" data-a="cia:${i}">${esc(nomeCurto(n.n))}<small>${esc(n.papel||n.vinculo||'')}</small></button>`).join('')}</div>`;
+        const m=pkBloqueio({...L,viaja:!pkPerto(L)});
+        h+=`<div class="mz-linha"><button class="mz-g ok" data-a="ir" ${m||cheio?'disabled':''}>Ir pescar</button><button class="mz-g" data-a="auto" ${m||cheio?'disabled':''}>Pescaria tranquila (automática)</button></div>`;
+        const tm=P.age<16?'A partir dos 16 anos':pkNv()<3?'Exige nível 3':e.torneio===year()?'Um por ano':m||(!temSaldo(180)?'Custa R$ 180':'');
+        h+=`<div class="mz-linha"><button class="mz-g" data-a="torneio" ${tm?'disabled':''}>🏆 Torneio de pesca esportiva · R$ 180${tm?' · '+tm:''}</button></div>`;
+      }else h+='<p class="mz-ok">Escolha um lugar para ver as iscas e os horários.</p>';
+    }
+    if(aba==='loja'){
+      h+='<h4>Vara</h4><div class="mz-esc">'+PK_VARAS.map(([n,p,c,d],i)=>btn('vara:'+i,(i===e.vara?'✓ ':'')+n,`${d}${c&&i>e.vara?' · '+R$(c):''}`,i<=e.vara?(i<e.vara?'Você já tem uma melhor':''):P.age<18&&c>400?'Caro demais para a sua mesada':!temSaldo(c)?'Custa '+R$(c):'',i===e.vara)).join('')+'</div>';
+      h+='<h4>Linha</h4><div class="mz-esc">'+PK_LINHAS.map(([n,p,c],i)=>btn('linha:'+i,(i===e.linha?'✓ ':'')+n,`Resistência ${Math.round(p*100)}%${c&&i>e.linha?' · '+R$(c):''}`,i<=e.linha?(i<e.linha?'Você já tem uma melhor':''):!temSaldo(c)?'Custa '+R$(c):'',i===e.linha)).join('')+'</div>';
+      h+='<h4>Extras</h4><div class="mz-esc">'+Object.entries(PK_EXTRAS).map(([k,[n,c,d]])=>btn('ex:'+k,n,d+(e.ex[k]?'':' · '+R$(c)),e.ex[k]?'Você já tem':!temSaldo(c)?'Custa '+R$(c):'',e.ex[k])).join('')+'</div>';
+      h+=`<h4>Papelada</h4><div class="mz-esc">${btn('lic','📄 Licença de pesca amadora','R$ 60 por ano · obrigatória para adultos fora do pesque-pague',P.age<18?'Menores não precisam':e.lic===year()?'Em dia':!temSaldo(60)?'Custa R$ 60':'',e.lic===year())}</div>`;
+    }
+    if(aba==='alb'){
+      const ks=Object.keys(PK_ESP);h+=`<p class="mz-ok">${Object.keys(e.alb).length} de ${ks.length} espécies. O que você ainda não pegou aparece como sombra.</p><div class="pk-alb">${ks.map(k=>{const a=e.alb[k];return `<div class="${a?'':'nao'}"><canvas width="150" height="74" data-p="${k}"></canvas><b>${a?esc(PK_ESP[k].n):'???'}</b><small>${a?`${a.n}× · recorde ${pkKg(a.max)}`:Object.values(PK_LOCAIS).find(l=>l.esp.includes(k)).n}</small></div>`}).join('')}</div>`;
+    }
+    if(aba==='hist')h+=(e.hist.length?'<div class="pk-hist">'+e.hist.slice().reverse().map(x=>`<p><b>${x.ano}</b> ${PK_LOCAIS[x.loc].ico} ${esc(PK_LOCAIS[x.loc].n)}: ${x.torneio?`${x.torneio}º lugar no torneio`:x.n?`${x.n} peixe${x.n>1?'s':''}, maior: ${esc(PK_ESP[x.m].n.toLowerCase())} de ${pkKg(x.mk)}`:'só paisagem'}</p>`).join('')+'</div>':'<p class="mz-ok">Nenhuma história ainda. Nem verdadeira, nem inventada.</p>')+`<p class="mz-ok">Troféus: ${e.trof} · Lixo retirado da água: ${e.lixo}</p>`;
+    q('#pkC').innerHTML=h;
+    for(const c of el.querySelectorAll('canvas[data-p]')){const k=c.dataset.p,x=c.getContext('2d');pkPeixe(x,75,37,k==='marlim'||PK_ESP[k].fo==='bico'?112:96,PK_ESP[k],-1,0,!e.alb[k])}
+  };
+  const partir=(auto,torneio)=>el.sair(()=>{const multaLic=P.age>=18&&loc!=='pesqueiro'&&e.lic!==year()&&ch21(.16);if(multaLic){M(-320,'Multa: pesca sem licença');log('A fiscalização pediu a licença de pesca amadora, e você não tinha. Multa de R$ 320.',B)}pkComecar(loc,isca,ini,cia,torneio,auto);render();save()});
+  el.addEventListener('click',ev=>{
+    const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const [a,x]=b.dataset.a.split(':');tocar('toque');
+    if(a==='sair')return el.sair(()=>{render();save()});
+    if(a==='aba')aba=x;
+    if(a==='loc'){loc=x;const op=Object.keys(PK_ISCAS).filter(k=>PK_LOCAIS[x].esp.some(s=>PK_ESP[s].isc.includes(k)));if(!op.includes(isca))isca=op[0]}
+    if(a==='isca')isca=x;if(a==='hora')ini=+x;if(a==='cia')cia=+x<0?null:pkCia()[+x];
+    if(a==='vara'&&+x>e.vara){M(-PK_VARAS[x][2],'Vara de pesca');e.vara=+x}
+    if(a==='linha'&&+x>e.linha){M(-PK_LINHAS[x][2],'Linha de pesca');e.linha=+x}
+    if(a==='ex'){M(-PK_EXTRAS[x][1],PK_EXTRAS[x][0].slice(3));e.ex[x]=1}
+    if(a==='lic'){M(-60,'Licença de pesca');e.lic=year()}
+    if(a==='ir')return partir(false);if(a==='auto')return partir(true);if(a==='torneio')return partir(false,true);
+    tela();
+  });
+  tela();return true;
+}
+
+// ----- desenho -----
+function pkPeixe(c,x,y,L,s,dir,t,sombra){
+  const h=L*({longo:.3,redondo:.5,couro:.24,fino:.2,bico:.2,raia:.62}[s.fo]),a=sombra?'#0b1a1f':s.c1,b=sombra?'#0b1a1f':s.c2,rab=Math.sin(t*9)*h*.22;
+  c.save();c.translate(x,y);c.scale(dir<0?-1:1,1);
+  const g=c.createLinearGradient(0,-h/2,0,h/2);g.addColorStop(0,a);g.addColorStop(.55,a);g.addColorStop(1,b);c.fillStyle=g;
+  if(s.fo==='raia'){c.beginPath();c.moveTo(L*.42,0);c.quadraticCurveTo(0,-h*.75,-L*.3,0);c.quadraticCurveTo(0,h*.75,L*.42,0);c.fill();c.strokeStyle=a;c.lineWidth=2;c.beginPath();c.moveTo(-L*.28,0);c.quadraticCurveTo(-L*.42,rab,-L*.62,rab*.4);c.stroke();c.restore();return}
+  c.beginPath();c.moveTo(-L*.34,0);c.lineTo(-L*.52,-h*.42+rab);c.quadraticCurveTo(-L*.45,rab*.6,-L*.52,h*.42+rab);c.closePath();c.fill(); // cauda
+  c.beginPath();c.moveTo(L*.5,0);c.bezierCurveTo(L*.3,-h*.62,-L*.1,-h*.6,-L*.38,-h*.08);c.lineTo(-L*.38,h*.08);c.bezierCurveTo(-L*.1,h*.6,L*.3,h*.55,L*.5,0);c.fill();
+  c.beginPath();c.moveTo(L*.16,-h*.42);c.quadraticCurveTo(0,-h*(s.fo==='bico'?1.35:.86),-L*.2,-h*.3);c.closePath();c.fill();
+  c.beginPath();c.moveTo(L*.08,h*.34);c.lineTo(-L*.04,h*.72);c.lineTo(-L*.1,h*.3);c.closePath();c.fill();
+  if(s.fo==='bico'){c.beginPath();c.moveTo(L*.44,-h*.12);c.lineTo(L*.74,-h*.02);c.lineTo(L*.44,h*.1);c.closePath();c.fill()}
+  if(s.fo==='couro'){c.strokeStyle=a;c.lineWidth=Math.max(1,L*.012);for(const q of [-1,1]){c.beginPath();c.moveTo(L*.45,h*.05*q);c.quadraticCurveTo(L*.62,h*.35*q,L*.58+rab*.4,h*.75*q);c.stroke()}}
+  if(!sombra){
+    c.globalAlpha=.32;c.fillStyle='#000';
+    if(s.fo==='longo')for(let i=0;i<3;i++)c.fillRect(L*(.12-i*.14),-h*.42,L*.035,h*.55);
+    if(s.fo==='couro')for(let i=0;i<9;i++){c.beginPath();c.arc(L*(.22-i*.06),-h*.12+(i%3)*h*.11,L*.014,0,7);c.fill()}
+    c.globalAlpha=1;c.fillStyle='#fff';c.beginPath();c.arc(L*.35,-h*.09,Math.max(1.6,L*.028),0,7);c.fill();c.fillStyle='#111';c.beginPath();c.arc(L*.357,-h*.09,Math.max(.9,L*.015),0,7);c.fill();
+    c.strokeStyle='#0004';c.lineWidth=1;c.beginPath();c.arc(L*.24,0,h*.3,-1,1);c.stroke();
+  }
+  c.restore();
+}
+const pkMix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((v,i)=>Math.round(v+(q[i]-v)*t)).join(',')+')'};
+const PK_CEU=[[0,'#0b1430','#1b2a4a'],[4.6,'#1c2350','#5a4a78'],[6,'#5f7fb8','#ffb37a'],[8.5,'#58a6dd','#cfeaf5'],[15.5,'#4f9fd8','#dff1f2'],[17.4,'#6a6fb0','#ff9a5c'],[18.8,'#2a2a5a','#c0587a'],[20,'#0b1430','#1b2a4a'],[24,'#0b1430','#1b2a4a']];
+function pkCenario(c,W,H,Y,hora,sai,t){
+  let i=0;while(i<PK_CEU.length-2&&hora>=PK_CEU[i+1][0])i++;const [h0,a0,b0]=PK_CEU[i],[h1,a1,b1]=PK_CEU[i+1],u=(hora-h0)/(h1-h0),nub=sai.clima===1||sai.clima===2?.35:0;
+  const hex=(x,y)=>pkMix(x,y,u),g=c.createLinearGradient(0,0,0,Y);g.addColorStop(0,hex(a0,a1));g.addColorStop(1,hex(b0,b1));c.fillStyle=g;c.fillRect(0,0,W,Y);
+  const noite=hora<5||hora>18.9,sol=(hora-5.2)/13.2;
+  if(noite){c.fillStyle='#fff';for(let k=0;k<46;k++){c.globalAlpha=.35+.5*Math.abs(Math.sin(t*.8+k));c.fillRect((k*97)%W,(k*53)%(Y*.7),1.6,1.6)}c.globalAlpha=1;c.fillStyle='#f3f0dc';c.beginPath();c.arc(W*.76,Y*.24,Math.min(W,H)*.045,0,7);c.fill();c.fillStyle='#f3f0dc1c';c.beginPath();c.arc(W*.76,Y*.24,Math.min(W,H)*.09,0,7);c.fill()}
+  else{const sx=W*(.12+sol*.8),sy=Y*(.92-Math.sin(Math.PI*cl(sol,0,1))*.72);c.fillStyle='#ffe9a833';c.beginPath();c.arc(sx,sy,Math.min(W,H)*.11,0,7);c.fill();c.fillStyle='#fff3c4';c.beginPath();c.arc(sx,sy,Math.min(W,H)*.045,0,7);c.fill()}
+  if(nub){c.fillStyle=`rgba(90,105,120,${nub})`;c.fillRect(0,0,W,Y)}
+  c.fillStyle=noite?'#ffffff14':'#ffffffb0';for(let k=0;k<4;k++){const nx=((k*W*.31+t*(5+k*2)*(sai.clima===3?5:1))%(W*1.3))-W*.15,ny=Y*(.14+.13*k);c.beginPath();c.ellipse(nx,ny,W*.09,Y*.035,0,0,7);c.ellipse(nx+W*.05,ny-Y*.025,W*.055,Y*.035,0,0,7);c.fill()}
+  // o fundo de cada lugar
+  const f=PK_LOCAIS[sai.loc].fundo,esc=noite?.72:hora<6.5||hora>17.3?.4:.08,som=x=>pkMix(x,'#0a1220',esc),morro=(alt,cor,fr,fa)=>{c.fillStyle=som(cor);c.beginPath();c.moveTo(0,Y);for(let x=0;x<=W;x+=8)c.lineTo(x,Y-alt*(.55+.45*Math.sin(x/W*fr+fa)));c.lineTo(W,Y);c.fill()};
+  if(f==='serra'||f==='canion'){morro(Y*.42,f==='canion'?'#b5704a':'#5d7f8a',7,1);morro(Y*.26,f==='canion'?'#94573a':'#3f6a4d',11,2)}
+  if(f==='sertao'){morro(Y*.18,'#b98a54',6,.5);c.strokeStyle=som('#4b6b3a');c.lineWidth=W*.012;c.lineCap='round';for(const [x,e] of [[.62,1],[.8,.7],[.92,1.2]]){c.beginPath();c.moveTo(W*x,Y);c.lineTo(W*x,Y-Y*.2*e);c.moveTo(W*x,Y-Y*.09*e);c.lineTo(W*x+W*.03*e,Y-Y*.09*e);c.lineTo(W*x+W*.03*e,Y-Y*.15*e);c.stroke()}}
+  if(['mata','pantanal','sitio','mangue'].includes(f)){morro(Y*(f==='pantanal'?.12:.2),'#3f6b46',9,0);for(let k=0;k<(f==='mata'?16:8);k++){const x=W*(.34+k*(f==='mata'?.043:.085)),r=Y*(.07+.035*((k*7)%4)/3)*(f==='mangue'?.75:1);c.fillStyle=som('#4a3424');c.fillRect(x-2,Y-r*1.7,4,r*1.7);c.fillStyle=som(['#2f6b3a','#3a7d45','#27592f'][k%3]);c.beginPath();c.arc(x,Y-r*1.9,r,0,7);c.arc(x+r*.7,Y-r*1.6,r*.75,0,7);c.fill();if(f==='mangue'){c.strokeStyle=som('#5a4530');c.lineWidth=2;for(const q of [-9,-4,5,10]){c.beginPath();c.moveTo(x,Y-r*.8);c.quadraticCurveTo(x+q,Y-r*.7,x+q*1.3,Y);c.stroke()}}}}
+  if(f==='mar'){morro(Y*.16,'#4d7a6a',4,2.4);c.fillStyle=som('#7a6a5a');c.beginPath();c.ellipse(W*.93,Y,W*.12,Y*.12,0,Math.PI,0);c.fill()}
+  if(f==='azul'){c.fillStyle=som('#dfe7ea');const bx=W*.82+Math.sin(t*.2)*8;c.beginPath();c.moveTo(bx,Y-3);c.lineTo(bx+34,Y-3);c.lineTo(bx+28,Y+3);c.lineTo(bx+5,Y+3);c.fill()}
+  // aves
+  c.strokeStyle=noite?'#0000':'#222b';c.lineWidth=1.5;for(let k=0;k<3;k++){const x=(t*18+k*60)%(W+80)-40,y=Y*(.3+.08*k)+Math.sin(t*2+k)*4,b=Math.sin(t*8+k)*4;c.beginPath();c.moveTo(x-7,y-b);c.quadraticCurveTo(x,y+2,x+7,y-b);c.stroke()}
+  // água, vista de lado
+  const [w0,w1]=PK_LOCAIS[sai.loc].agua,gg=c.createLinearGradient(0,Y,0,H);gg.addColorStop(0,pkMix(w0,'#050a14',esc*.9));gg.addColorStop(1,pkMix(w1,'#020409',esc*.7));c.fillStyle=gg;c.fillRect(0,Y,W,H-Y);
+  if(!noite){c.globalAlpha=.07;c.fillStyle='#fff';for(let k=0;k<5;k++){const x=W*(.15+k*.2)+Math.sin(t*.3+k)*20;c.beginPath();c.moveTo(x,Y);c.lineTo(x+26,Y);c.lineTo(x-20,H);c.lineTo(x-80,H);c.fill()}c.globalAlpha=1}
+  c.fillStyle=pkMix(w1,'#000000',.45);c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=10)c.lineTo(x,H-(H-Y)*(.07+.03*Math.sin(x*.03)));c.lineTo(W,H);c.fill();
+  c.strokeStyle=pkMix('#4f8a4a','#04120a',esc);c.lineWidth=3;for(let k=0;k<11;k++){const x=W*(.05+k*.095);c.beginPath();c.moveTo(x,H-(H-Y)*.06);c.quadraticCurveTo(x+Math.sin(t+k)*9,H-(H-Y)*(.14+.03*(k%3)),x+Math.sin(t*1.2+k)*14,H-(H-Y)*(.2+.05*(k%4)));c.stroke()}
+  c.strokeStyle='#ffffff55';c.lineWidth=2;c.beginPath();for(let x=0;x<=W;x+=6){const y=Y+Math.sin(x*.045+t*2)*2+Math.sin(x*.02-t*1.3)*(sai.clima===3?4:2);x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+  if(sai.clima===2){c.strokeStyle='#cfe3ee66';c.lineWidth=1;c.beginPath();for(let k=0;k<70;k++){const x=(k*37+t*60)%W,y=(k*61+t*520)%Y;c.moveTo(x,y);c.lineTo(x-3,y+10)}c.stroke()}
+  // pescador e píer
+  const px=W*.13;c.fillStyle='#5b4230';if(f==='azul'){c.fillStyle='#e8edf0';c.beginPath();c.moveTo(0,Y-H*.045);c.lineTo(W*.25,Y-H*.045);c.lineTo(W*.21,Y+H*.03);c.lineTo(0,Y+H*.03);c.fill()}else{c.fillRect(0,Y-H*.03,W*.23,H*.016);c.fillRect(W*.05,Y-H*.03,5,H*.12);c.fillRect(W*.19,Y-H*.03,5,H*.12)}
+  const py=Y-H*.03,e=H*.13;c.fillStyle='#24384f';c.fillRect(px-e*.12,py-e*.42,e*.1,e*.42);c.fillRect(px+e*.03,py-e*.42,e*.1,e*.42);c.fillStyle=P.look?.sh||'#1d9a63';c.beginPath();c.roundRect?.(px-e*.17,py-e*.86,e*.34,e*.48,e*.08);c.fill();c.fillStyle='#b97a50';c.beginPath();c.arc(px,py-e*1.0,e*.15,0,7);c.fill();c.fillStyle='#d9b45b';c.fillRect(px-e*.27,py-e*1.1,e*.54,e*.05);c.fillRect(px-e*.14,py-e*1.22,e*.28,e*.13);
+  c.strokeStyle='#b97a50';c.lineWidth=e*.075;c.lineCap='round';c.beginPath();c.moveTo(px-e*.08,py-e*.72);c.quadraticCurveTo(px+e*.12,py-e*.52,px+e*.3,py-e*.66);c.stroke();
+  return {mx:px+e*.3,my:py-e*.66};
+}
+Object.assign(SONS,{
+  pk_vara(){ruido(0,.28,{vol:.09,de:2600,ate:700});tom(320,0,.22,{vol:.03,slide:260})},
+  pk_agua(){ruido(0,.32,{vol:.13,de:900,ate:240});tom(210,.02,.16,{vol:.06,slide:-90})},
+  pk_beli(){tom(520,0,.05,{tipo:'triangle',vol:.07})},
+  pk_morde(){tom(240,0,.18,{tipo:'triangle',vol:.16,slide:-120});ruido(0,.24,{vol:.13,de:1100,ate:260});tom(880,.05,.09,{vol:.08})},
+  pk_catraca(){ruido(0,.03,{vol:.07,de:3200,ate:2200})},
+  pk_corta(){tom(1500,0,.12,{tipo:'sawtooth',vol:.08,slide:-900});ruido(0,.12,{vol:.1,de:3000,ate:900})},
+  pk_salto(){ruido(0,.5,{vol:.17,de:1500,ate:300});tom(160,0,.25,{vol:.08,slide:110})}
+});
+// ----- o minijogo -----
+function pkJogar(sai){
+  const e=pkE(),nv=pkNv(),r=Math.random;
+  const el=mzTela('pk pk-jogo',`<canvas id="pkV" aria-label="Rio, vara e peixes"></canvas>
+   <header class="pk-hud"><button class="mz-x" data-a="fim" aria-label="Encerrar a pescaria">✕</button><div><b id="pkL"></b><small id="pkI"></small></div><span id="pkQ"></span></header>
+   <div class="pk-ten" id="pkT" hidden><small>Tensão da linha</small><div><em></em><i></i></div><small id="pkD"></small></div>
+   <p class="pk-msg" id="pkM" aria-live="polite"></p>
+   <div class="pk-ctl" id="pkB"></div><div class="pk-cap" id="pkF" hidden></div>`),q=s=>el.querySelector(s),cv=q('#pkV'),c=cv.getContext('2d');
+  let W=0,H=0,Y=0,raf=0,t0=0,t=0,fase='mira',forca=0,carga=false,isca={x:0,y:0,m:0,alvo:.5},voo=0,peixes=[],b=null,atual=null,segura=false,lado=0,msgT=0,ondas=[],min=sai.hora*60,cat=0,espera=0,prox=null,aviso='';
+  const redu=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const medir=()=>{const d=Math.min(2,devicePixelRatio||1);W=el.clientWidth;H=el.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);Y=H*.4};medir();addEventListener('resize',medir);
+  const xD=m=>W*.24+Math.min(1,m/38)*W*.7,msg=(x,cls='')=>{const p=q('#pkM');p.textContent=x;p.className='pk-msg '+cls;msgT=t};
+  const onda=(x,n=1)=>{for(let i=0;i<n;i++)ondas.push({x,r:2+i*6,a:.8})};
+  const hud=()=>{q('#pkL').textContent=PK_LOCAIS[sai.loc].n+(sai.torneio?' · Torneio':'');q('#pkI').textContent=`${String(Math.floor(min/60)%24).padStart(2,'0')}h${String(Math.floor(min%60)).padStart(2,'0')} · ${PK_CLIMA[sai.clima][0]} ${PK_CLIMA[sai.clima][1]} · ${PK_ISCAS[sai.isca][0]} ${PK_ISCAS[sai.isca][1]}`;q('#pkQ').innerHTML=`🎣 ${sai.max-sai.lances} <br>🐟 ${sai.peixes.length}`};
+  const ctl=()=>{
+    q('#pkB').innerHTML=fase==='mira'?'<button class="pk-g" data-h="arr">Segure para arremessar<small>Solte para lançar. Mais força, mais longe</small></button>':
+     fase==='agua'?'<button class="pk-l" data-a="sobe" aria-label="Subir a isca">▲<small>Subir</small></button><button class="pk-g fis" data-a="fisgar">Fisgar!<small>Só quando a boia afundar</small></button><button class="pk-l" data-a="desce" aria-label="Descer a isca">▼<small>Descer</small></button><button class="pk-r" data-a="recolher">Recolher e lançar de novo</button>':
+     fase==='briga'?'<button class="pk-l" data-h="esq" aria-label="Vara para a esquerda">◀<small>Vara</small></button><button class="pk-g" data-h="puxa">Recolher<small>Segure. Solte no vermelho</small></button><button class="pk-l" data-h="dir" aria-label="Vara para a direita">▶<small>Vara</small></button>':'';
+    q('#pkT').hidden=fase!=='briga'};
+  const cardume=()=>{const n=sai.loc==='altomar'?6:7;peixes=[...Array(n)].map((_,i)=>{const p=pkSortear(sai.loc,sai.isca,pkHr(min),sai.clima,r,nv+(e.ex.caiaque?2:0)+(isca.m>26?1.5:0)),s=PK_ESP[p.k];const pf=[.14,.42,.72][s.pf]+(r()-.5)*.14;return {...p,s,x:W*(.3+r()*.66),y:Y+(H-Y)*pf*.8+14,v:(r()<.5?-1:1)*(14+r()*22),est:'nada',t:r()*4,L:cl(18+Math.cbrt(p.kg)*30,16,W*.3)}})};
+  const mira=()=>{if(sai.lances>=sai.max)return acabar();fase='mira';forca=0;carga=false;atual=null;b=null;peixes.length||cardume();msg(sai.lances?'Isca no anzol. Vamos de novo.':sai.mes&&pkMesPiracema(sai.mes)&&!PK_LOCAIS[sai.loc].mar&&sai.loc!=='pesqueiro'?'É época de piracema: peixe nativo volta para a água.':'O rio está quieto. Segure o botão e solte para lançar.');if(PK_LOCAIS[sai.loc].mar&&!sai.lances)msg('O mar está chamando. Segure o botão e solte para lançar.');hud();ctl()};
+  const lancar=()=>{if(fase!=='mira'||!carga)return;carga=false;msg('');const m=5+forca*(e.ex.caiaque?33:27);fase='voo';voo=0;isca={x:0,y:0,m,alvo:.42,p:0};sai.lances++;min+=22+r()*24;tocar('pk_vara');cardume();hud();ctl();espera=0};
+  const cair=()=>{fase='agua';isca.p=0;onda(xD(isca.m),3);tocar('pk_agua');vibrar(12);for(const p of peixes)if(Math.abs(p.x-xD(isca.m))<40&&r()<.5){p.est='foge';p.t=2}prox=r()<.085?(r()<.72?'lixo':'bicho'):null;msg('A isca desce. Ajuste a fundura com ▲ e ▼ e espere.');ctl()};
+  const vazio=(x,cls)=>{fase='pausa';ctl();msg(x,cls);setTimeout(()=>{if(el.isConnected)mira()},1700)};
+  const fisgar=()=>{
+    if(fase!=='agua')return;const m=peixes.find(p=>p.est==='mordeu');
+    if(!m){const q0=peixes.find(p=>p.est==='belisca');if(q0){q0.est='foge';q0.t=3;msg('Cedo demais! Ele só estava beliscando.','no');vibrar(30)}else msg('Você puxou a linha no susto. Nada.');return}
+    if(prox==='lixo'){const L=pick(PK_LIXO);e.lixo++;e.xp+=2;prox=null;peixes=[];return vazio(`${L[0]} Você pescou ${L[1]}. ${L[2]}`)}
+    if(prox==='bicho'){prox=null;const L=pick(PK_BICHO[PK_LOCAIS[sai.loc].mar?'mar':'doce']);return bicho(L)}
+    atual=m;m.est='fisgado';b=pkBriga(Math.max(9,isca.m),pkForca(m,e.vara,e.linha,nv),!!m.s.salto);fase='briga';segura=false;lado=0;peixes=peixes.filter(p=>p===m||((p.est='foge'),(p.t=3),true));tocar('impacto');vibrar([30,40,60]);msg('Fisgou! Segure para recolher e leve a vara para o lado contrário do peixe.','ok');ctl()};
+  const bicho=L=>{fase='cap';ctl();const f=q('#pkF');f.hidden=false;f.innerHTML=`<div class="pk-carta"><div class="pk-emo">${L[0]}</div><h3>${L[1]}</h3><p>Não é peixe, e não pode ficar.</p><button class="pk-g" data-a="bom">${L[2]}</button><button class="pk-r" data-a="ruim">Puxar a linha com força</button></div>`};
+  const capturar=()=>{
+    const p={k:atual.k,kg:atual.kg,f:atual.f},x=pkRegistrar(p,sai),s=PK_ESP[p.k],[reg,txt]=pkRegra(p,sai);if(x.novo)sai.novos++;
+    fase='cap';ctl();hud();tocar(x.trof||x.novo?'conquista':'bom');vibrar([20,40,80]);if(x.trof)confete(18,['🐟','🎣','⭐','💧']);
+    const f=q('#pkF');f.hidden=false;f.innerHTML=`<div class="pk-carta">${x.novo?'<span class="pk-selo">Espécie nova no álbum</span>':x.rec?'<span class="pk-selo">Novo recorde</span>':''}${x.trof?'<span class="pk-selo tr">Troféu</span>':''}<canvas id="pkP" width="320" height="150"></canvas><h3>${esc(s.n)}</h3><p class="pk-num"><b>${pkKg(p.kg)}</b><b>${x.cm} cm</b></p>${txt?`<p class="pk-av">${esc(txt)}</p>`:''}
+     <button class="pk-g" data-a="foto">📸 Foto e soltar</button><div class="pk-duo"><button class="pk-r" data-a="soltar">💧 Soltar</button>${sai.torneio?'':`<button class="pk-r" data-a="levar">🍽️ Levar para casa</button>${P.age>=14?'<button class="pk-r" data-a="vender">💰 Vender</button>':''}`}</div></div>`;
+    pkPeixe(q('#pkP').getContext('2d'),s.fo==='bico'?140:160,75,s.fo==='bico'?190:215,s,1,0,false)};
+  const acabar=()=>{if(fase==='acabou')return;fase='acabou';ctl();cancelAnimationFrame(raf);removeEventListener('resize',medir);document.removeEventListener('keydown',tk,true);document.removeEventListener('keyup',tu,true);el.sair(()=>{pkFechar(sai);render();save()})};
+  const passo=dt=>{
+    t+=dt;if(!redu)for(const o of ondas){o.r+=dt*38;o.a-=dt*.9}ondas=ondas.filter(o=>o.a>0);
+    if(fase==='mira'&&carga)forca=(1-Math.cos((t-t0)*2.3))/2;
+    if(fase==='voo'&&(voo+=dt/.75)>=1)cair();
+    for(const p of peixes){
+      p.t-=dt;
+      if(p===atual)continue;
+      if(p.est==='foge'){p.x+=Math.sign(p.v)*190*dt;if(p.t<=0&&(p.x<-60||p.x>W+60)){p.est='nada';p.x=p.x<0?W+40:-40;p.t=2}continue}
+      if(p.est==='nada'){p.x+=p.v*dt;p.y+=Math.sin(t+p.kg)*4*dt;if(p.x<W*.22)p.v=Math.abs(p.v);if(p.x>W*.98)p.v=-Math.abs(p.v)}
+      if(fase!=='agua')continue;
+      const ix=xD(isca.m),iy=isca.y,dx=ix-p.x,dy=iy-p.y;
+      if(p.est==='nada'&&!peixes.some(o=>['vem','belisca','mordeu'].includes(o.est))&&Math.abs(dy)<(H-Y)*.24&&Math.abs(dx)<W*.45&&r()<dt*.5*pkInteresse(p.k,sai.isca,pkHr(min),sai.clima)*(1+nv*.05+espera*.03)){p.est='vem'}
+      if(p.est==='vem'){const d=Math.hypot(dx,dy)||1,v=52+p.s.dif*5;p.v=dx>=0?Math.abs(p.v):-Math.abs(p.v);p.x+=dx/d*v*dt;p.y+=dy/d*v*dt;if(Math.abs(dy)>(H-Y)*.4)p.est='nada';if(d<p.L*.5+5){p.est='belisca';p.n=Math.floor(r()*3.2);p.t=.35+r()*.8}}
+      if(p.est==='belisca'&&p.t<=0){if(p.n-->0){isca.b=1;onda(ix);tocar('pk_beli');vibrar(8);p.t=.45+r()*.9;if(aviso!=='b'){msg('Tem peixe mexendo... espere a boia afundar!');aviso='b'}}else{p.est='mordeu';p.t=.75+nv*.045+(p.s.dif<4?.25:0);tocar('pk_morde');vibrar([50,30,50]);msg('A boia afundou! FISGUE!','ok');q('.pk-g.fis')?.classList.add('ja')}}
+      if(p.est==='mordeu'&&p.t<=0){p.est='foge';p.t=3;q('.pk-g.fis')?.classList.remove('ja');msg(r()<.5?'Ele levou a isca e foi embora rindo.':'Tarde demais. Sentiu o anzol e cuspiu.','no');if(r()<.5){vazio('A isca se foi. Hora de colocar outra.','no');return}}
+    }
+    if(fase==='agua'){espera+=dt;isca.p+=(isca.alvo-isca.p)*Math.min(1,dt*1.5);isca.y=Y+(H-Y)*(.05+isca.p*.75);isca.b=Math.max(0,(isca.b||0)-dt*3);if(espera>26&&msgT<t-7)msg('Nada por aqui? Mude a fundura ou recolha e lance em outro ponto.')}
+    if(fase==='briga'){
+      const antes=b.salto;pkPasso(b,dt,segura,lado,r);if(b.salto>0&&antes<=0){tocar('pk_salto');onda(xD(b.d),4);msg('SALTOU! Solte o botão até ele cair!','no')}
+      if(segura&&(cat-=dt)<=0){tocar('pk_catraca');cat=.11}
+      atual.x+=(xD(b.d)+b.dir*22-atual.x)*Math.min(1,dt*4);const alvoY=b.salto>0?Y-Math.sin((1-b.salto)*Math.PI)*H*.13:Y+(H-Y)*(.12+.45*Math.min(1,b.d/26));atual.y+=(alvoY-atual.y)*Math.min(1,dt*(b.salto>0?11:3));if(b.dir)atual.v=b.dir*30;
+      const T=q('#pkT');T.querySelector('i').style.width=Math.min(100,b.T)+'%';T.className='pk-ten '+(b.T>86?'ver':b.T<14?'fro':b.T>66?'ama':'');q('#pkD').textContent=`${b.d.toFixed(0)} m · fôlego ${Math.round(b.fo*100)}%${b.dir?` · foi para a ${b.dir<0?'esquerda: use ▶':'direita: use ◀'}`:''}`;
+      if(b.T>90&&segura&&t%.3<.02)vibrar(15);
+      if(b.fim){const f=b.fim;if(f==='ok')capturar();else{tocar(f==='quebrou'?'pk_corta':'ruim');peixes=[];vazio({quebrou:'TEC! A linha arrebentou.'+(b.rel>1.1?' Peixe demais para este equipamento.':' Solte o botão quando ficar vermelho.'),salto:'Ele saltou, sacudiu a cabeça e cuspiu o anzol.',escapou:'A linha ficou frouxa, e ele escapou.'}[f],'no')}}
+    }
+  };
+  const desenhar=()=>{
+    const mao=pkCenario(c,W,H,Y,(min/60)%24,sai,t);
+    for(const p of peixes){const vivo=p===atual,per=p.est!=='nada'&&p.est!=='foge';c.globalAlpha=vivo?1:per?.75:.4;pkPeixe(c,p.x,p.y,p.L,p.s,p.v,t+p.kg,!vivo);c.globalAlpha=1;if(e.ex.sonar&&!vivo&&fase==='agua'&&Math.abs(p.x-xD(isca.m))<W*.3){c.fillStyle='#d6fbe6';c.font='600 11px Rubik,system-ui';c.textAlign='center';c.fillText(p.s.n,p.x,p.y-p.L*.32-5)}}
+    // vara, linha e boia
+    const cur=fase==='briga'?b.T/100:0,rec=fase==='mira'&&carga?-forca*.5:fase==='voo'?.35*(1-voo):0,ang=-.95+rec+cur*.5+lado*.12*(fase==='briga'),Lv=H*.21,vx=mao.mx+Math.cos(ang)*Lv,vy=mao.my+Math.sin(ang)*Lv+cur*H*.06;
+    c.strokeStyle='#3b2618';c.lineWidth=3.2;c.lineCap='round';c.beginPath();c.moveTo(mao.mx,mao.my);c.quadraticCurveTo(mao.mx+Math.cos(ang-.25)*Lv*.6,mao.my+Math.sin(ang-.25)*Lv*.6,vx,vy);c.stroke();
+    c.strokeStyle=fase==='briga'&&b.T>86?'#ff6b5e':'#ffffffb0';c.lineWidth=1.2;c.beginPath();c.moveTo(vx,vy);
+    if(fase==='voo'){const x=vx+(xD(isca.m)-vx)*voo,y=vy+(Y-vy)*voo-Math.sin(voo*Math.PI)*H*.16;c.quadraticCurveTo((vx+x)/2,Math.min(vy,y)-12,x,y);c.stroke();c.fillStyle='#e8412f';c.beginPath();c.arc(x,y,4,0,7);c.fill()}
+    else if(fase==='agua'||fase==='pausa'&&isca.y){const x=xD(isca.m),af=peixes.some(p=>p.est==='mordeu')?15:(isca.b||0)*5,yb=Y+Math.sin(t*2.4)*2+af;c.quadraticCurveTo((vx+x)/2,Y-6,x,yb-6);c.stroke();if(fase==='agua'){c.strokeStyle='#ffffff66';c.beginPath();c.moveTo(x,yb);c.lineTo(x,isca.y);c.stroke();c.font='15px system-ui';c.textAlign='center';c.fillText(PK_ISCAS[sai.isca][0],x,isca.y+7)}c.fillStyle='#e8412f';c.beginPath();c.arc(x,yb,6.5,Math.PI,0);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x,yb,6.5,0,Math.PI);c.fill()}
+    else if(fase==='briga'){c.lineTo(atual.x+(atual.v>0?1:-1)*atual.L*.45,atual.y);c.stroke()}
+    else{c.lineTo(vx+2,vy+H*.08);c.stroke()}
+    c.lineWidth=1.5;for(const o of ondas){c.strokeStyle=`rgba(255,255,255,${o.a})`;c.beginPath();c.ellipse(o.x,Y,o.r,o.r*.28,0,0,7);c.stroke()}
+    if(fase==='mira'){const bw=Math.min(300,W*.7),bx=(W-bw)/2,by=H*.62;c.fillStyle='#0008';c.beginPath();c.roundRect?.(bx-3,by-3,bw+6,20,10);c.fill();const g=c.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,'#60a5fa');g.addColorStop(.6,'#facc15');g.addColorStop(1,'#ef4444');c.fillStyle=g;c.fillRect(bx,by,bw*forca,14);c.fillStyle='#fff';c.font='600 12px Rubik,system-ui';c.textAlign='center';c.fillText(`${Math.round(5+forca*(e.ex.caiaque?33:27))} metros`,W/2,by+34)}
+  };
+  let ant=0;const loop=now=>{if(!el.isConnected)return;const dt=Math.min(.05,(now-ant)/1000||0);ant=now;if(!document.hidden){passo(dt);if(fase==='acabou')return;desenhar()}raf=requestAnimationFrame(loop)};
+  const seg=(h,on)=>{if(h==='arr'){if(on&&fase==='mira'){carga=true;t0=t}else if(!on)lancar()}if(h==='puxa')segura=on;if(h==='esq')lado=on?-1:lado<0?0:lado;if(h==='dir')lado=on?1:lado>0?0:lado};
+  let press=null;
+  el.addEventListener('pointerdown',ev=>{const b0=ev.target.closest('[data-h]');if(!b0)return;ev.preventDefault();press??={};press[ev.pointerId]=b0.dataset.h;try{b0.setPointerCapture(ev.pointerId)}catch(x){}b0.classList.add('ap');seg(b0.dataset.h,true)});
+  const solta=ev=>{const h=press?.[ev.pointerId];if(!h)return;delete press[ev.pointerId];el.querySelector(`[data-h="${h}"]`)?.classList.remove('ap');seg(h,false)};
+  el.addEventListener('pointerup',solta);el.addEventListener('pointercancel',solta);el.addEventListener('contextmenu',ev=>ev.preventDefault());
+  el.addEventListener('click',ev=>{
+    const a=ev.target.closest('[data-a]')?.dataset.a;if(!a)return;
+    if(a==='fim')return acabar();if(a==='fisgar')return fisgar();
+    if(a==='sobe')isca.alvo=cl(isca.alvo-.17,.02,1);if(a==='desce')isca.alvo=cl(isca.alvo+.17,.02,1);
+    if(a==='recolher'&&fase==='agua')return mira();
+    if(fase!=='cap')return;
+    if(a==='bom'||a==='ruim'){q('#pkF').hidden=true;if(a==='bom'){e.xp+=4;S('fel',2)}else S('fel',-3);peixes=[];return vazio(a==='bom'?'Tudo certo. Cada um para o seu lado.':'A linha arrebentou, e o bicho sumiu machucado. Não foi bonito.',a==='bom'?'ok':'no')}
+    if(['foto','soltar','levar','vender'].includes(a)){const x=pkDestino({k:atual.k,kg:atual.kg,f:atual.f},sai,a);q('#pkF').hidden=true;peixes=[];vazio(x,/multa|fiscal/.test(x)?'no':'ok')}
+  });
+  const tk=ev=>{const k=ev.key;if(!el.isConnected)return;if(k==='Escape'){ev.preventDefault();return acabar()}if(ev.repeat){if([' ','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k))ev.preventDefault();return}
+    if(fase==='cap')return;
+    if(k===' '||k==='Enter'){ev.preventDefault();if(fase==='mira')seg('arr',true);else if(fase==='agua')fisgar();else if(fase==='briga')seg('puxa',true)}
+    if(k==='ArrowLeft'){ev.preventDefault();seg('esq',true)}if(k==='ArrowRight'){ev.preventDefault();seg('dir',true)}if(k==='ArrowUp'&&fase==='agua')isca.alvo=cl(isca.alvo-.17,.02,1);if(k==='ArrowDown'&&fase==='agua')isca.alvo=cl(isca.alvo+.17,.02,1)};
+  const tu=ev=>{const k=ev.key;if(k===' '||k==='Enter'){if(fase==='mira')seg('arr',false);seg('puxa',false)}if(k==='ArrowLeft')seg('esq',false);if(k==='ArrowRight')seg('dir',false)};
+  document.addEventListener('keydown',tk,true);document.addEventListener('keyup',tu,true);
+  mira();raf=requestAnimationFrame(loop);
+  el.pk={estado:()=>({fase,b,peixes,sai,isca}),fisgar,passo}; // usado para conferir a tela
+}
 
 // ---------- voltar no tempo (0.45) ----------
 // A cada virada de ano o jogo guarda uma cópia do estado de antes de avançar. O botão escondido da ficha
