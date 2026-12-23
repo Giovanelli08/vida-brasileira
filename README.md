@@ -4,6 +4,17 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.60 — O casarão assombrado
+
+- **🏚️ Casarão à venda:** em Bens, a partir dos 18 anos, por 12% do preço de um imóvel. Ele conta como moradia.
+- **Noites com lanterna:** seis cômodos no escuro, com objetos para examinar. O medidor esquenta perto da pista. A lanterna gasta, e os sustos tiram coragem. São três noites por ano.
+- **Sótão e porão** abrem com duas e com quatro pistas.
+- **Sessão:** com quatro pistas, três perguntas sobre quem é, como partiu e o que espera. Errou, só no ano seguinte.
+- **Seis histórias**, uma delas com um fantasma suspeito.
+- **O fantasma pode ser um personagem seu que já morreu**, com o rosto, os momentos e a causa da morte dele. Esses dados ficam só no aparelho. Menores de 18 e mortes delicadas nunca entram.
+- **Finais:** ajudar a partir, convidar para ficar, abrir para visitas ou expulsar. Cada um muda o valor da casa e os anos seguintes.
+- O casarão passa para o filho que continua a vida.
+
 ## Versão 0.59 — O filme da vida
 
 - **🎬 Filme da vida:** ao morrer, o jogo monta um curta com os momentos marcantes do diário. O botão aparece depois da cena final e na janela de fim de vida.

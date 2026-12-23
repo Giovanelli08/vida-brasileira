@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.59</title>
+<title>Vida Brasileira — 0.60</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -840,6 +840,21 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 @keyframes csEcg{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes csFaixa{from{opacity:.55}to{opacity:1}}
 @keyframes csBrilho{from{opacity:.5}to{opacity:1}}
+/* 0.60: o casarão assombrado */
+.mz.as{--mf:#0b0c16;--mp:#171a2b;--mp2:#222744;--ml:#353c63;--mt:#e9ecfa;--ms:#a3abcc;--am:#a9d4ff}.as .mz-top{background:linear-gradient(#20233c,#14172a)}
+.as-c{flex:1;min-height:0;overflow:auto;display:grid;align-content:start;gap:12px;padding:12px max(12px,calc((100% - 720px)/2)) max(18px,env(safe-area-inset-bottom))}.as-c[hidden]{display:none}
+.as-f{border-radius:18px;overflow:hidden;justify-self:center;width:min(100%,calc(min(38vh,300px)*1.2));height:min(38vh,300px);background:#060a1c}.as-f svg{width:100%;height:100%;display:block}.as-f.alta{width:min(100%,calc(min(50vh,430px)*.95));height:min(50vh,430px)}
+.as p{margin:0}.as h3{margin:0;font:800 17px/1.25 Rubik,system-ui}.as-q{color:var(--ms)}
+.as-g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mz .as-g button,.mz .as-ops button{min-height:56px;padding:8px 12px;border-radius:14px;background:var(--mp2);border:1px solid var(--ml);color:var(--mt);text-align:left;font:700 14px/1.25 Rubik,system-ui}.as-g button small,.as-ops button small{display:block;font-weight:500;color:var(--ms);font-size:12.5px;margin-top:2px}.as button:disabled{opacity:.5}.as button:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.as-ops{display:grid;gap:8px}.mz .as-ops button.ok,.mz .as-g button.ok{background:var(--am);border-color:var(--am);color:#0d1730}.as-ops button.ok small{color:#2b3d63}
+.as-pi{display:grid;gap:8px;padding:0;margin:0;list-style:none}.as-pi li{padding:10px 12px;border-radius:12px;background:var(--mp);border-left:3px solid var(--am)}.as-pi li.nao{border-color:var(--ml);color:var(--ms)}.as-pi b{display:block;font-size:12.5px;color:var(--ms)}
+.as-n{flex:1;min-height:0;display:flex;flex-direction:column}.as-n[hidden]{display:none}.as-pal{position:relative;flex:1;min-height:0;overflow:hidden;background:#000;touch-action:none;cursor:none;outline:0}.as-qd{position:absolute;left:50%;top:50%;translate:-50% -50%}.as-qd>svg,.as-vu,.as-esc{position:absolute;inset:0;width:100%;height:100%}
+.as-esc{inset:-60vmax;width:auto;height:auto;pointer-events:none;background:radial-gradient(circle var(--r,110px) at calc(60vmax + var(--x,50%)) calc(60vmax + var(--y,50%)),#ffe9b010 0 42%,#04050dcc 82%,#020309f8 100%)}.as-n.fraca .as-esc{animation:asFal 1.1s steps(2) infinite}@keyframes asFal{50%{opacity:.86;filter:brightness(.4)}}
+.as-vu{pointer-events:none;opacity:0;transition:opacity .35s}.as-vu.on{opacity:1}.as-vu svg{width:100%;height:100%}.as-n.treme .as-qd{animation:asTre .3s 3}@keyframes asTre{25%{transform:translate(6px,-4px)}75%{transform:translate(-6px,3px)}}
+.as-pn{display:grid;gap:8px;padding:10px max(12px,calc((100% - 720px)/2)) max(12px,env(safe-area-inset-bottom));background:var(--mp)}.as-md{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12.5px;font-weight:700}.as-md i{display:block;height:8px;margin-top:4px;border-radius:9px;background:#0008;overflow:hidden}.as-md em{display:block;height:100%;border-radius:9px;background:var(--am);transition:width .3s}.as-md .co em{background:#ff9d7a}.as-md .qt em{background:#ffd45e}
+.as-tx{min-height:2.8em;text-align:center;display:grid;place-content:center}.as-bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mz .as-bt button{min-height:50px;border-radius:14px;background:var(--mp2);border:1px solid var(--ml);color:var(--mt);font:700 14px Rubik,system-ui}.mz .as-bt .resp{grid-column:1/-1;background:#ff9d7a;border-color:#ff9d7a;color:#33120a;font-size:17px}
+.as .pk-cap{background:#03040cd9;z-index:3}.as .pk-carta{background:linear-gradient(#252b4a,#171b31);color:var(--mt)}
+@media(prefers-reduced-motion:reduce){.as-n.fraca .as-esc,.as-n.treme .as-qd{animation:none}}
 /* 0.59: o filme da vida */
 #cenaFx.filme .cs-topo{min-height:46px}#cenaFx.filme .cs-topo small{color:#ffd98a}#cenaFx.filme .cs-topo b{font-size:22px}
 #cenaFx.filme .cs-prog{gap:4px;min-width:0}#cenaFx.filme .cs-prog i{min-width:2px}
@@ -918,7 +933,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.59</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.60</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -946,7 +961,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.59</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.60</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -5337,7 +5352,7 @@ const EXPERIENCIAS=[
 ];
 const itemLuxo=id=>LUXO.find(x=>x.id===id);
 const luxoDono=()=>P.luxo||[];
-const temCasaPropria=()=>!!(P.bens.casa||luxoDono().some(x=>itemLuxo(x.id)?.moradia));
+const temCasaPropria=()=>!!(P.bens.casa||P.casarao?.on||luxoDono().some(x=>itemLuxo(x.id)?.moradia));
 const valorLuxoCent=()=>luxoDono().reduce((t,x)=>t+x.valorCent,0);
 function comprarLuxo(id){
   const it=itemLuxo(id),cat=CATS_LUXO[it?.cat];
@@ -18134,6 +18149,7 @@ function ageUp(){
   if(emCativeiro())return anoCativeiro(anterior);
   anoFuturo();
   anoLuxo();
+  anoCasarao();
   anoRedes();
   if(!estaPreso())anoIntimo();
   anoNanismo();anoPS();anoPorno();anoOF();if(!P.vivo)return;
@@ -18335,6 +18351,7 @@ function die(c){
   const mor=explicarMorte(c);P.morte={idade:P.age,ano:year(),causa:mor.causa,porque:mor.porque};
   log(`Você faleceu aos ${P.age} anos, de ${mor.causa}. ${mor.porque}`,B);
   const ob=`${P.nome} (${P.ano0??ANO0}–${year()})\nCausa da morte: ${mor.causa}.\n${mor.porque}\n\nNasceu ${P.cid.startsWith('interior')?'no ':'em '}${P.cid}, ${R().nome}, numa família de classe ${CLS[P.cls].n.toLowerCase()}.\n\nEscolaridade: ${ED[P.ed]}${P.cur?' em '+P.cur:''}\nÚltima ocupação: ${P.apos?'aposentad'+o_a():P.job?P.job.n:'nenhuma'}\nFilhos: ${P.fil.length}\nPatrimônio deixado: ${R$(tot)}\nFelicidade no fim da vida: ${P.s.fel}%${P.flags.boi?`\nTorcia para o boi ${P.flags.boi}.`:''}${P.flags.pet?`\nNunca esqueceu ${P.flags.pet}.`:''}`;
+  try{almaGuarda()}catch(e){}
   escolhaFimDeVida(ob);
   render();save();
   CENA.passar(P.morte.causa);
@@ -19297,7 +19314,42 @@ const CENA=(()=>{
   const parAntigo=()=>{const a=FI.age,L=[P.par,...(P.exRelacoes||[])].filter(x=>x&&x.look);return L.find(x=>FI.t&&FI.t.includes(String(x.n).split(' ')[0]))||L[0]||{g:P.g==='F'?'M':'F',a:P.age}};
   // desenha um quadro como se a pessoa tivesse a idade e a aparência daquele ano
   function quadroFilme(m){FI={age:m.a,look:m.look||P.look,t:m.t||''};try{return desenhar({arte:()=>(FCENA[m.c]||FCENA.bom)(m)})}finally{FI=null}}
-  return {R,chave,passar,planos,desenhar,REGRAS,epitafio,FCENA,quadroFilme,aberta:()=>!!ativa};
+  // ===== o casarão (0.60): cômodos, fachada e fantasma. A escuridão e a lanterna ficam por cima, no CSS =====
+  const AZUL='#bfe0ff',vulto=(h,o=.86)=>{const k=id(),g=id(),m=id();DEFS.push(`<filter id="${k}" x="-30%" y="-30%" width="160%" height="160%"><feColorMatrix values=".22 .3 .16 0 .2  .26 .38 .2 0 .26  .3 .42 .3 0 .36  0 0 0 1 0"/></filter><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="${m}" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="400"><rect width="360" height="400" fill="url(#${g})"/></mask>`);return boia(`<g mask="url(#${m})" opacity="${o}"><g filter="url(#${k})">${h}</g></g>`,8,2.4)};
+  const almaFig=(f,x,y,s,o={})=>gente(x,y,s,{L:f.L,g:f.g,cor:f.cor,age:f.age,mood:42,...o}),semRosto=(f,x,y,s,o)=>sombra(almaFig(f,x,y,s,o),AZUL);
+  const teia=(x,y,s=1,r=0)=>em(x,y,Li('M0 0L44 4M0 0L34 26M0 0L6 44M14 1C16 8 12 14 2 15M28 3C30 16 22 26 4 29','#d9dbe6',1,.55),s,r),racha=(x,y,s=1)=>em(x,y,Li('M0 0L8 16L2 26L12 44L6 60','#1c1620',2,.6),s);
+  const movel=(x,y,w,h,c,n=2)=>re(x,y,w,h,c,1,4)+re(x,y,w,6,mixCor(c,.25,'#fff'),1,3)+rep(n,i=>re(x+6,nAv(y+12+i*(h-14)/n),w-12,nAv((h-14)/n-6),mixCor(c,.22,'#000000'),1,3)+ci(x+w/2,nAv(y+12+(i+.5)*(h-14)/n-3),3,'#d8b45c'))+re(x+4,y+h,7,9,mixCor(c,.4,'#000000'))+re(x+w-11,y+h,7,9,mixCor(c,.4,'#000000'));
+  const moldura=(x,y,w,h,m='')=>re(x-6,y-6,w+12,h+12,'#8c6a34',1,3)+re(x,y,w,h,'#3b3140')+m;
+  const CASA={
+    sala:()=>parede('#5d4a5e','#3f3348','#4a3224')+rep(9,i=>re(-20+i*46,-20,12,340,'#ffffff',.035))+janela(222,48,84,112,'noite',lua(270,82,13))+cortina(212,40,30,170,'#7a3140')+em(316,40,cortina(0,0,30,170,'#7a3140'),1,0,-1)+moldura(58,56,62,78,sombra(busto(89,89,.46,{L:{t:1,h:'social',hc:'#111111',sh:'#111111',c:'social',hat:'nenhum',acc:[]},g:'M',age:50,cor:'Parda'}),'#1d1822'))+racha(150,20)+teia(-2,0,1.5)
+      +movel(28,226,86,92,'#5a3826',2)+em(70,226,re(-20,-34,40,32,'#7a4f2c',1,10)+ci(0,-18,9,'#d9b26a')+rep(3,i=>re(-14,nAv(-29+i*2),28,1,'#3a2416')))+em(196,352,F('M-52 0V-44C-52-62 52-62 52-44V0Z','#6a3a44')+re(-62,-30,18,34,'#7c4650',1,8)+re(44,-30,18,34,'#7c4650',1,8)+re(-42,-28,84,16,'#8a525c',1,7))+em(312,340,re(-24,-160,48,160,'#4a2e1e',1,4)+ci(0,-128,18,'#efe3c2')+Li('M0-128V-140M0-128L8-124','#2a1c14',2)+re(-14,-98,28,74,'#24160e',1,3)+boia(Li('M0-96V-54','#d8b45c',2)+ci(0,-48,8,'#d8b45c'),0,1.1,0,4)),
+    cozinha:()=>parede('#5f6a5c','#444d46','#3c3630')+rep(12,i=>rep(4,j=>re(-10+i*32,170+j*32,30,30,(i+j)%2?'#c9c6b4':'#8f9a90',.5)))+janela(232,40,74,86,'noite')+em(80,300,re(-50,-86,100,86,'#d9d3c0',1,5)+re(-42,-62,84,52,'#2a2622',1,5)+rep(4,i=>ci(-34+i*22,-74,4,'#2a2622'))+ov(-22,-90,18,4,'#22201e')+ov(24,-90,18,4,'#22201e')+F('M-40-92V-114H-6V-92Z','#a9afb4')+Li('M-42-112H-4','#e8ebee',4))+em(312,300,re(-32,-140,64,140,'#b9c4be',1,8)+re(-32,-90,64,3,'#7d8a84')+re(20,-122,4,22,'#6a7570',1,2)+re(20,-78,4,28,'#6a7570',1,2))
+      +em(190,372,re(-66,-52,132,10,'#7a5233',1,3)+Li('M-54-42V0M54-42V0','#5a3a22',8)+ov(-26,-56,20,5,'#efe9da')+ov(28,-56,20,5,'#efe9da')+vela(0,-52,.7))+em(150,130,re(-44,0,88,8,'#6a4a30')+rep(4,i=>re(-38+i*21,-24,15,24,['#c56b4a','#d9b26a','#7f9a6a','#a9afb4'][i],1,3)))+teia(362,0,1.4,90),
+    quarto:()=>parede('#4a4767','#34324c','#3e2c26')+rep(8,i=>rep(5,j=>ci(12+i*48+(j%2)*24,24+j*58,4,'#ffffff',.06)))+janela(38,50,78,104,'noite')+cortina(28,42,28,150,'#4d5f86')+em(230,336,re(-96,-128,12,128,'#4a2f20',1,4)+re(84,-88,12,88,'#4a2f20',1,4)+re(-88,-54,176,42,'#d9d4c6',1,8)+F('M-40-56C0-68 60-62 88-52V-12H-40Z','#7a6a94')+re(-84,-72,50,24,'#f1ede1',1,10)+re(-88,-12,176,10,'#4a2f20'))+moldura(196,70,54,54,Li('M206 112L222 90L234 104L244 96','#9aa7c4',3))+em(330,300,movel(-30,-100,60,96,'#5e4030',3))
+      +em(62,366,Li('M-30 0C-10 8 14 8 34-2','#5a3a22',5)+re(-20,-44,40,8,'#7a5233',1,3)+re(-22,-104,8,62,'#7a5233',1,3)+Li('M-18-96H-18M-14-36V-2M14-36V-2M-18-70H10V-44','#7a5233',5))+teia(-2,0,1.2)+racha(300,14),
+    banheiro:()=>parede('#6f8a8c','#4d6468','#5a6466')+rep(13,i=>rep(9,j=>re(-14+i*30,100+j*26,28,24,'#dfeae8',(i*3+j)%5?.13:.05)))+moldura(140,48,82,100,re(140,48,82,100,'#8fa9b4')+F('M150 58L176 58L150 104Z','#fff',.25)+Li('M212 60L196 88L204 96L188 130','#e8f2f5',1.6,.8))+em(181,250,F('M-46-40H46C44-14 26-6 12-6V60H-12V-6C-26-6-44-14-46-40Z','#eef3f2')+Li('M0-42V-58C0-66 14-66 14-56','#a9b4ba',5))+em(302,350,F('M-66-62H66C64-16 52 0 34 0H-34C-52 0-64-16-66-62Z','#eef3f2')+re(-70,-68,140,9,'#fff',1,4)+Li('M-40 0V10M40 0V10','#b8954a',7))+re(240,70,8,212,'#a9b4ba')+cortina(248,76,70,190,'#9fb8a4')
+      +em(58,350,re(-26,-92,52,34,'#eef3f2',1,5)+ov(0,-40,28,14,'#fff')+F('M-22-38C-20-10-12 0-12 0H12C12 0 20-10 22-38Z','#dfe6e4'))+em(60,150,re(-26,-34,52,58,'#e9efee',1,4)+re(-3,-24,6,22,'#c0392b')+re(-11,-16,22,6,'#c0392b'))+teia(362,0,1.2,90),
+    sotao:()=>re(-60,-60,480,520,grad(['#2c2220','#4a3830','#2b1f1a']))+rep(7,i=>Li(`M${180} -40L${-90+i*90} 330`,'#1e1614',7,.7))+re(-60,322,480,140,'#5a4030')+rep(6,i=>re(-60,328+i*14,480,2,'#2b1d14',.6))+em(180,92,ci(0,0,40,'#6a5040')+ci(0,0,32,grad(CEU.noite))+Li('M-32 0H32M0-32V32','#6a5040',4))
+      +em(70,344,re(-46,-58,92,58,'#7a4f2c',1,5)+F('M-46-58C-40-80 40-80 46-58Z','#8f6238')+re(-46,-40,92,5,'#3a2516')+re(-7,-46,14,16,'#d8b45c',1,2))+em(292,344,re(-40,-46,80,46,'#a98458',1,2)+Li('M0-46V0M-40-24H40','#7f5f3c',2)+re(-30,-84,60,38,'#b8936a',1,2)+tx(0,-60,'FRÁGIL',10,'#5a3c24'))+em(182,346,Li('M0 0V-60M-20 2L0-14L20 2','#5a3a22',6)+F('M-24-60C-30-90-20-116 0-118C20-116 30-90 24-60C16-50-16-50-24-60Z','#c9a98a')+Li('M0-118V-130','#5a3a22',5))+em(246,250,re(-26,-34,52,44,'#4a5a6a',1,3)+re(-20,-28,40,30,'#8aa0ae'))+teia(-2,120,2)+teia(362,110,1.8,90),
+    porao:()=>re(-60,-60,480,520,grad(['#22262c','#30343a','#17191d']))+rep(9,j=>rep(8,i=>re(-20+i*52-(j%2)*24,-10+j*37,49,34,'#ffffff',(i*5+j*3)%7?.045:.09)))+re(-60,318,480,142,'#25211e')+em(306,330,rep(7,i=>re(-70+i*14,-20-i*30,90,8,'#6a4a30',1,2))+Li('M-66-14L36-214','#4a3220',6))+em(66,344,re(-40,-110,80,110,'#4a4038',1,4)+rep(3,j=>re(-36,-80+j*34,72,5,'#6d5c4a')+rep(4,i=>em(-26+i*17,-80+j*34,re(-5,-18,10,18,['#5f7f5a','#7a3f3a','#a9a28a'][(i+j)%3],.9,3)+re(-3,-23,6,6,'#8a6a42')))))+em(182,362,re(-44,-70,88,70,'#3a3f44',1,6)+re(-30,-54,60,40,'#14161a',1,5)+luz(0,-32,34,'#ff7a2a',.35)+Li('M0-70V-250','#4a5056',12))
+      +em(150,110,pisca(luz(0,8,50,'#ffd98a',.5),1.7,0,.2,1)+Li('M0-130V0','#111',2)+ci(0,8,8,'#ffe9b0'))+em(262,372,re(-26,-34,52,34,'#6a4a30',1,3)+Li('M-26-34L26 0M26-34L-26 0','#4a3220',3))+teia(-2,0,2),
+    fachada:(o={})=>cam(ceu(o.dia?'tarde':'noite')+(o.dia?'':lua(296,66,24))+nuvem(80,70,1.2,'#8d93b8',.25)+F('M-60 320C40 292 320 292 420 320V460H-60Z',o.dia?'#4a5a3a':'#1a2030')+em(180,334,re(-104,-150,208,150,o.dia?'#a88f78':'#4a4158')+F('M-122-148L-60-214H60L122-148Z',o.dia?'#6a3f34':'#2a2136')+F('M-34-186L0-250L34-186Z',o.dia?'#6a3f34':'#2a2136')+re(-26,-190,52,46,o.dia?'#a88f78':'#4a4158')+re(70,-232,18,50,'#3a2c3a')+[[-80,-128,'sotao0'],[-20,-128,'x'],[44,-128,'y'],[-80,-64,'a'],[44,-64,'b']].map(([x,y],i)=>re(x,y,36,42,'#d9cfc0',1,2)+re(x+4,y+4,28,34,i===(o.luz??1)?'#ffd27a':'#141626')+Li(`M${x+18} ${y+4}V${y+38}M${x+4} ${y+21}H${x+32}`,'#d9cfc0',2)).join('')+ci(0,-172,13,(o.luz??1)===9?'#ffd27a':'#141626')+re(-20,-60,38,60,'#3a231a',1,3)+ci(10,-28,3,'#d8b45c')+re(-34,-4,66,8,'#7a6a5a')+racha(-60,-150)+racha(84,-110,.8))
+      +rep(12,i=>re(-10+i*34,330,6,44,'#14141c')+F(`M${-12+i*34} 330l5-10l5 10Z`,'#14141c'))+re(-20,344,400,5,'#14141c')+em(40,340,Li('M0 0C-6-50 8-80-4-130M-2-70L-34-104M0-90L26-124M-3-110L-20-140','#14101a',8))+(o.placa?em(296,372,re(-3,-46,6,46,'#6a4a30')+re(-40,-78,80,34,'#f1ece0',1,3)+tx(0,-56,'VENDE-SE',13,'#b5402a'),1,-6):''),{s:1.05}),
+    vulto:o=>vulto(semRosto(o.f,180,398,1.75,{pose:o.pose||'pe'})),
+    sessao:o=>cam(parede('#2a2238','#171222','#1d1410')+luz(180,150,190,o.rosto?'#bfe0ff':'#6a5aa8',.4)+vulto(o.rosto?almaFig(o.f,180,300,1.72,{mood:o.mood??55}):semRosto(o.f,180,300,1.72),.95)+em(180,392,ov(0,-46,150,30,'#3a2418')+ov(0,-52,150,30,'#5a3a26'))+vela(70,336,1)+vela(290,336,1)+vela(180,350,.8)+poeira('#bfe0ff',14),{s:1.06}),
+    farsa:o=>cam(CASA.sala()+gente(150,394,1.6,{L:o.f.L,g:o.f.g,cor:o.f.cor,age:o.f.age,mood:20,pose:'alto'})+em(262,390,F('M-44 0C-50-60-36-120 0-120C36-120 50-60 44 0L30-10L16 0L0-10L-16 0L-30-10Z','#f1f0ea')+ov(-13,-84,7,10,'#1a1622')+ov(13,-84,7,10,'#1a1622')),{s:1.05})
+  };
+  // pontos que dá para examinar em cada cômodo: [x, y, nome, comentário]
+  const CASA_PT={
+    sala:[[89,96,'Retrato na parede','Os olhos do retrato acompanham você. É só a perspectiva. Provavelmente.'],[70,205,'Rádio de madeira','O botão gira sozinho até uma estação que não existe.'],[70,276,'Cômoda','Um baralho sem o quatro de copas e uma lista de compras de 1974.'],[196,326,'Sofá','Quarenta centavos e uma dentadura. Você devolve a dentadura.'],[312,250,'Relógio de pêndulo','Está parado às três e sete. Você confere o celular: três e sete.']],
+    cozinha:[[60,206,'Panela no fogão','A panela está vazia e morna.'],[84,262,'Forno','Um bolo de fubá petrificado. Ainda parece melhor do que o seu.'],[150,120,'Potes na prateleira','Sal, açúcar, café e um pote com a etiqueta "não".'],[190,318,'Mesa','Alguém deixou migalhas. As migalhas formam uma seta para a porta.'],[312,222,'Geladeira','Está desligada. A luz de dentro acende mesmo assim.']],
+    quarto:[[77,100,'Janela','Do lado de fora, no vidro do segundo andar, há marca de mão.'],[223,97,'Quadro torto','Você endireita. Ele entorta de novo.'],[170,276,'Travesseiro','Está quente de um lado só.'],[250,300,'Colcha','A cama range antes de você encostar nela.'],[330,248,'Gaveteiro','Meias. Só pés esquerdos.']],
+    banheiro:[[181,98,'Espelho rachado','O seu reflexo pisca um pouco depois de você.'],[181,226,'Pia','A torneira pinga no ritmo de um samba.'],[60,148,'Armário de remédios','Um remédio vencido desde o Plano Cruzado.'],[58,300,'Vaso','A descarga funciona. Isso, sim, é sobrenatural.'],[302,320,'Banheira','Há um patinho de borracha. Ele olha para outro lado.']],
+    sotao:[[70,316,'Baú','Fantasias de carnaval, todas do mesmo tamanho.'],[180,92,'Janela redonda','A lua aparece. Quando você olha de novo, ela está mais perto.'],[182,262,'Manequim','Ele estava de frente para a parede. Agora não está.'],[246,238,'Televisão velha','Chuvisco. No meio do chuvisco, a sua sala.'],[292,300,'Caixas','Enfeites de Natal embolados. Este é o verdadeiro terror.']],
+    porao:[[66,280,'Prateleira de vidros','Conserva de pequi, 1968. Ainda não abriu porque ninguém teve coragem.'],[182,328,'Caldeira','Ela respira. Caldeiras não respiram.'],[150,116,'Lâmpada','Balança sem vento nenhum.'],[262,355,'Caixote','Pregos, um martelo e um bilhete: "boa sorte".'],[300,210,'Debaixo da escada','O décimo terceiro degrau não estava aqui quando você desceu.']]
+  };
+  const quadroCasa=(k,o)=>desenhar({arte:()=>CASA[k](o)});
+  return {R,chave,passar,planos,desenhar,REGRAS,epitafio,FCENA,quadroFilme,CASA,CASA_PT,quadroCasa,aberta:()=>!!ativa};
 })();
 // ao trocar de plano ou pular, o som do plano anterior não fica sobrando
 function calarCena(){
@@ -19503,6 +19555,7 @@ function assumirFilho(id){
     linhagem:[...(v.linhagem||[]),{n:v.nome,nasc:v.ano0??ANO0,morte:ano,causa:v.morte?.causa||''}]};
   if(idade>=18)novo.flags.pres18=1;
   if(f.nanismo)novo.nanismo=true;
+  if(v.casarao?.on)novo.casarao=JSON.parse(JSON.stringify(v.casarao));
   novo.inv=herdarInvasao(v.inv);
   if(v.clima)novo.clima={...novoClima(),...JSON.parse(JSON.stringify(v.clima))};
   if(v.nuc?.ativo){const c=v.nuc.cid&&JSON.parse(JSON.stringify(v.nuc.cid));if(c&&idade<16&&c.gov==='voce'){c.gov='outro';c.volta=ano+16-idade}novo.nuc={...novoNuc(),...JSON.parse(JSON.stringify(v.nuc)),cid:c,latas:Math.floor(v.nuc.latas*.7),agua:Math.max(8,v.nuc.agua),com:Math.max(8,v.nuc.com),mal:Math.round(v.nuc.mal*.3),mor:50,fins:[],a:{y:0,n:0}};novo.sch=null}
@@ -20112,6 +20165,8 @@ function PAT(){
   const add=(k,t,sub,ok,fn,motivo='',grp='Comprar e morar')=>L.push({grp,k,t,sub,ok,fn,motivo});
   armasItens(add,a);
   if(P.casaP&&a>=18)add('sai','Sair da casa dos pais',`Aluguel de ${R$(R().alug)} por mês`,true,()=>{P.casaP=0;S('fel',6);return'Seu primeiro canto. Miojo na janta.'});
+  if(assOn())add('m21:casarao','🏚️ Entrar no casarão',P.casarao.fim?'Mistério resolvido · '+P.casarao.end:`${assQtd()} de 6 pistas · ${assNoites()} de ${ASS_MAX} noites no ano`,!assBloqueio(),()=>'',assBloqueio());
+  else if(a>=18)add('m21:casarao','🏚️ Casarão à venda',`${R$(casaPreco())} · barato demais para o tamanho`,!assBloqueio(),()=>'',assBloqueio());
   const itens=[['moto','Moto',16000],['carro','Carro popular',78000],['casa','Imóvel',R().casa],['equip','Computador',3000]];
   for(const [tipo,nome,preco] of itens){
     const bem=P.ativos[tipo],motivo=a<18?'Idade mínima: 18':!temSaldo(preco)?'Saldo insuficiente':'';
@@ -21744,7 +21799,7 @@ function renderSheet(reset=false){
     if(P.historicoCarreira.length){h+='<h5>Histórico profissional</h5>'+facts(P.historicoCarreira.slice(-8).map(e=>[e.ano+' · '+esc(e.tipo),e.cargo]))}
   }
   if(sheet==='p'){
-    h+=facts([['Moradia',P.bens.casa?'Casa própria':luxoDono().find(x=>itemLuxo(x.id).moradia)?itemLuxo(luxoDono().find(x=>itemLuxo(x.id).moradia).id).n:P.casaP?'Com a família':'Aluguel'],...(luxoDono().length?[['Bens de luxo',luxoDono().length+' · '+R$(reais(valorLuxoCent()))]]:[]),['Caixa',R$(P.m)],['Patrimônio líquido',R$(reais(patrimonio()))],['Dívida total',R$(reais(totalDividas()))],...Object.values(P.ativos).flatMap(b=>[[esc(b.tipo)+' · '+b.condicao+'% · '+esc(b.id),R$(reais(b.valorCent))],['Proprietário',b.proprietario],['Preço pago',b.pagoCent===null?'Não registrado':R$(reais(b.pagoCent))],['Manutenção anual',R$(reais(b.custoCent))]]),...P.div.map(d=>['Dívida: '+esc(d.n),R$(reais(d.sCent))])]);
+    h+=facts([['Moradia',P.bens.casa?'Casa própria':P.casarao?.on?'Casarão'+(P.casarao.fim&&P.casarao.fim!=='amigo'?'':' assombrado'):luxoDono().find(x=>itemLuxo(x.id).moradia)?itemLuxo(luxoDono().find(x=>itemLuxo(x.id).moradia).id).n:P.casaP?'Com a família':'Aluguel'],...(luxoDono().length?[['Bens de luxo',luxoDono().length+' · '+R$(reais(valorLuxoCent()))]]:[]),['Caixa',R$(P.m)],['Patrimônio líquido',R$(reais(patrimonio()))],['Dívida total',R$(reais(totalDividas()))],...Object.values(P.ativos).flatMap(b=>[[esc(b.tipo)+' · '+b.condicao+'% · '+esc(b.id),R$(reais(b.valorCent))],['Proprietário',b.proprietario],['Preço pago',b.pagoCent===null?'Não registrado':R$(reais(b.pagoCent))],['Manutenção anual',R$(reais(b.custoCent))]]),...P.div.map(d=>['Dívida: '+esc(d.n),R$(reais(d.sCent))])]);
     list([...PAT(),...PATLUXO()]);
     if(P.livro.length){h+='<h5>Livro-caixa (últimos lançamentos)</h5>'+facts(P.livro.slice(-10).reverse().map(x=>[esc(x.motivo)+' · '+x.ano+'/'+x.dia,R$(reais(x.valorCent))]))}
   }
@@ -21793,6 +21848,7 @@ function executarAcao(k){
   if(k.startsWith('mus:'))return executarMusica(k);
   if(k.startsWith('jj:'))return executarJJ(k);
   if(k.startsWith('mma:')||k.startsWith('art:'))return executarMMA(k);
+  if(k==='m21:casarao')return abrirCasarao();
   if(k==='m21:pesca')return abrirPesca();
   if(k==='m21:xadrez')return abrirXadrez();
   if(k.startsWith('sp:'))return executarSuper(k);
@@ -26514,6 +26570,215 @@ function toStart(){P=null;voltaLimpar();aplicarEstadoHud();ultimaVista=null;ulti
 $('newb').onclick=()=>{if(open||!P)return;if(!P.vivo&&herdeirosVivos().length){escolhaFimDeVida('Quem continua a história da família?');return}ask('Começar uma nova vida','A vida atual será substituída. Quer continuar?',[
   ['Continuar jogando',()=>''],['Começar nova vida',()=>{Q.length=0;toStart();return''}]
 ])};
+// ---------- 0.60: o casarão assombrado ----------
+// Quem assombra é uma das histórias abaixo ou um personagem seu que já morreu (guardado só neste aparelho).
+const ASS_COM={sala:['🛋️','Sala',0],cozinha:['🍳','Cozinha',0],quarto:['🛏️','Quarto',0],banheiro:['🛁','Banheiro',0],sotao:['🕸️','Sótão',2],porao:['🕯️','Porão',4]},ASS_ORD=Object.keys(ASS_COM),ASS_MAX=3,ASS_MIN=4;
+const ASS_END=['Rua das Acácias, 13','Ladeira do Sino, 88','Travessa do Sossego, 7','Rua da Alfândega Velha, 301','Beco do Alecrim, 45','Rua Dona Eulália, 1'];
+const assL=(h,hc,sh,c='social',o={})=>({t:1,h,hc,sh,c,hat:'nenhum',acc:[],...o});
+const ASS_HIST=[
+ {id:'carta',n:'Carmela Bastos',c1:'a costureira',g:'F',cor:'Parda',age:63,L:assL('coque','#3a2418','#7a4a6a','vestido',{acc:['oculos']}),per:'1898–1961',boato:'Dizem que uma máquina de costura trabalha sozinha depois da meia-noite.',pi:{
+  sala:'O retrato de um rapaz com uma mala. Atrás, a lápis: "Toninho, indo para Brasília. Abril de 1958."',
+  cozinha:'Dois pratos na mesa. Um está gasto de tanto uso. O outro nunca saiu do lugar.',
+  quarto:'Uma máquina de costura e um paletó de homem quase pronto. Falta só a manga esquerda.',
+  banheiro:'Um frasco de remédio para o coração, de 1961, ainda cheio. A receita está em nome de Carmela Bastos, costureira.',
+  sotao:'Um maço de cartas que ela mandou para o filho. Todas voltaram: "endereço não encontrado".',
+  porao:'Uma carta que escorregou por uma fresta do assoalho e nunca foi aberta. Remetente: Antônio Bastos, Brasília.'},
+  pg:[['Quem está nesta casa?',['Carmela, a costureira','Toninho, o rapaz da mala','Uma inquilina que não pagou']],['Como foi que partiu?',['Do coração','Num incêndio','Numa queda da escada']],['O que ainda espera?',['Uma carta que já chegou','O dinheiro do aluguel','Vingança contra o filho']]],
+  fala:'"Três anos escutando o portão, e a carta estava debaixo dos meus pés." Você lê em voz alta: "Mãe, arrumei serviço e uma casa com quintal. Vem morar comigo."',
+  livre:'A máquina costurou a manga que faltava e parou. De manhã, o paletó estava dobrado na cadeira, exatamente do seu tamanho.',amigo:'Carmela resolveu ficar mais um pouco. As suas roupas nunca mais perderam um botão.'},
+ {id:'radio',n:'Valdir Moreira',c1:'o locutor',g:'M',cor:'Preta',age:38,L:assL('social','#1d1410','#3b4a6b','social',{b:'bigode'}),per:'1912–1950',boato:'Um rádio fora da tomada narra o mesmo jogo toda noite. Ninguém nunca ouviu o final.',pi:{
+  sala:'Um rádio de válvula. O fio está cortado, e o aparelho está quente.',
+  cozinha:'Onze tampinhas arrumadas em formação de ataque. A do goleiro está virada para baixo.',
+  quarto:'Um crachá da Rádio Farol: Valdir Moreira, locutor esportivo.',
+  banheiro:'Folhas de rascunho com o mesmo grito, ensaiado dezenas de vezes: "O Brasil é campeão do mundo!"',
+  sotao:'Um ingresso sem uso: Maracanã, 16 de julho de 1950. Ele narrou de casa e deu o lugar ao irmão.',
+  porao:'O atestado: 16 de julho de 1950, fim da tarde. Causa: coração. Ao lado, o microfone.'},
+  pg:[['Quem está nesta casa?',['Valdir, o locutor','O goleiro da seleção','Um técnico de rádio']],['Como foi que partiu?',['Do coração, no fim do jogo','Num choque do aparelho','Numa briga de torcida']],['O que ainda espera?',['Narrar um título do Brasil','Receber o salário atrasado','Que alguém desligue o rádio']]],
+  fala:'"Dois a um. Eu não soube o que dizer, e nunca mais disse nada." Você conta de 1958. Depois, de 62, de 70, de 94 e de 2002. Ele pede para você repetir a de 70.',
+  livre:'O rádio ligou sozinho. A voz dele narrou cinco títulos seguidos, sem respirar, e saiu do ar com um "boa noite, Brasil".',amigo:'Valdir ficou. Agora ele narra você lavando a louça.'},
+ {id:'poco',n:'Anselmo Prado',c1:'o farmacêutico',g:'M',cor:'Branca',age:61,L:assL('calvicie','#6b4a2b','#f4f1e8','social',{b:'curta',acc:['oculos']}),per:'1871–1932',boato:'Um farmacêutico teria envenenado a rua inteira em 1932. A água da casa ainda tem gosto de ferro.',pi:{
+  sala:'Um jornal de 1932: "Farmacêutico é acusado de envenenar onze vizinhos".',
+  cozinha:'Um filtro de barro com um bilhete: "Não bebam do poço. Fervam tudo. Dr. Anselmo."',
+  quarto:'Um caderno de receitas. Ao lado de cada nome, a mesma anotação: "não pôde pagar, não cobrei".',
+  banheiro:'Vidros com água do poço, datados e numerados. O último ficou preto.',
+  sotao:'Uma carta ao delegado, nunca enviada: "O veneno vem do curtume. Eu tenho as provas."',
+  porao:'Um colchão, um lampião e dias riscados na parede. Ele se escondeu aqui e bebeu da mesma água.'},
+  pg:[['Quem está nesta casa?',['Anselmo, o farmacêutico','O dono do curtume','O delegado']],['Como foi que partiu?',['Da água contaminada','Nas mãos dos vizinhos','De velhice']],['O que ainda espera?',['Limpar o próprio nome','Envenenar mais alguém','Vender a farmácia']]],
+  fala:'"Eu avisei casa por casa. Ninguém escuta quem já foi condenado." As provas continuam no vidro número onze.',
+  livre:'Você levou os vidros ao jornal da cidade. Um mês depois, a rua ganhou o nome dele, e a água perdeu o gosto de ferro.',amigo:'Anselmo ficou. Ele deixa bilhetes na geladeira: "beba mais água". Desta vez, você obedece.'},
+ {id:'valsa',n:'Olímpia Sarmento',c1:'a pianista',g:'F',cor:'Branca',age:76,L:assL('coquebaixo','#8a8a92','#5a1f2e','vestido',{acc:['perola']}),per:'1901–1977',boato:'Um piano toca a mesma valsa toda noite e para sempre na mesma nota.',pi:{
+  sala:'Um teclado de piano coberto por um lençol. No pó das teclas, dez marcas de dedo recentes.',
+  cozinha:'Um bule para duas xícaras, com uma gravação: "Olímpia e Judite, 1929".',
+  quarto:'Um vestido de concerto. No bolso, o convite da estreia da "Valsa para Judite". Está carimbado: cancelada.',
+  banheiro:'Algodão e cera. Ela estava ficando surda e não contou para ninguém.',
+  sotao:'A partitura da valsa. A última página só diz: "o final é dela". Junto, uma notícia: pianista morre dormindo, aos 76 anos.',
+  porao:'Um disco de gravação caseira de 1930. Na etiqueta: "Judite toca o final".'},
+  pg:[['Quem está nesta casa?',['Olímpia, a pianista','Judite, a da xícara','Uma aluna de piano']],['Como foi que partiu?',['Dormindo, de velhice','Num acidente de bonde','De gripe, em 1918']],['O que ainda espera?',['Ouvir o final da valsa','Um pedido de desculpas da crítica','Afinar o piano']]],
+  fala:'"Ela foi embora com o final na cabeça. Eu tentei escrever quarenta e sete vezes." Você tira o disco da capa. As mãos dela tremem.',
+  livre:'Você pôs o disco para tocar, e o piano acompanhou. As duas terminaram juntas. A tampa fechou devagar.',amigo:'Olímpia ficou e dá aula de piano às terças, queira você ou não.'},
+ {id:'linha',n:'Firmino Lobato',c1:'os gêmeos Firmino e Faustino',g:'M',cor:'Parda',age:69,L:assL('social','#3a2418','#8b5a3c','xadrez',{b:'bigode'}),per:'1920–1989',boato:'Duas vozes discutem de madrugada sobre quem esqueceu a luz acesa.',pi:{
+  sala:'Uma linha de tinta branca corta o chão ao meio, atravessa o tapete e sobe pela parede.',
+  cozinha:'Dois saleiros, dois bules, duas toalhas. Em cada um, um nome: Firmino e Faustino.',
+  quarto:'Meia foto, rasgada: um menino num cavalo, abraçado a um braço que é de outra pessoa.',
+  banheiro:'Um bilhete na descarga: "Faustino, faz trinta anos. Você podia ao menos apertar."',
+  sotao:'Dois testamentos. Cada um deixa a sua metade da casa para o outro.',
+  porao:'Uma notícia de 1989: "Gêmeos morrem na mesma noite de frio, cada um no seu lado da casa".'},
+  pg:[['Quem está nesta casa?',['Firmino e Faustino, os gêmeos','O pintor da linha','Um casal separado']],['Como foi que partiu?',['De frio, na mesma noite','Num duelo','Num acidente a cavalo']],['O que ainda espera?',['Que alguém peça desculpa primeiro','Que a casa seja vendida','Uma linha mais reta']]],
+  fala:'"Foi ele que começou." "Foi ele." Você lê os dois testamentos em voz alta. Por um bom tempo, ninguém diz nada.',
+  livre:'A linha branca sumiu do chão. Na mesa, a foto apareceu inteira, colada com fita.',amigo:'Os dois ficaram. Eles quase não brigam mais: agora discordam juntos, de você.'},
+ {id:'farsa',vivo:1,n:'Nivaldo Prates',c1:'o corretor',g:'M',cor:'Branca',age:47,L:assL('topete','#1d1410','#2f6fe4','social',{b:'cavanhaque'}),per:'vivíssimo',boato:'Três compradores já desistiram. O corretor jura que o problema é a energia do lugar.',pi:{
+  sala:'Uma caixinha de som sem fio atrás da cortina. Ainda está pareada com um celular.',
+  cozinha:'Um lençol com dois furos, lavado com amaciante.',
+  quarto:'Um fio de nylon amarrado na cadeira. Ele sai pela janela e dá no jardim.',
+  banheiro:'Um frasco de "sangue" sabor morango. Validade: mês que vem.',
+  sotao:'Um cronograma de sustos com horário de almoço e um cartão: Nivaldo Prates, corretor de imóveis.',
+  porao:'Uma proposta de compra desta casa pela metade do preço, já preenchida, em nome da cunhada dele.'},
+  pg:[['Quem está nesta casa?',['Nivaldo, o corretor','Um barão do café','Uma noiva abandonada']],['Como foi que partiu?',['Não partiu: está vivo','Num baile, de susto','Na guerra']],['O que quer de você?',['A casa pela metade do preço','Uma missa','O seu lençol']]],
+  fala:'"E eu teria conseguido", diz Nivaldo, tirando o lençol, "se não fosse essa sua lanterna".',
+  livre:'Nivaldo devolveu o dinheiro de três compradores e pagou uma indenização a você. Ele pediu recibo.',amigo:'Você deixou passar. No Natal, Nivaldo mandou uma cesta e um lençol novo, sem furos.'}
+];
+// ----- as almas: quem já morreu nas suas vidas anteriores -----
+const ALMA_KEY='vida-br-almas';
+function almasLer(){try{const v=JSON.parse(localStorage.getItem(ALMA_KEY)||'[]');return Array.isArray(v)?v.filter(a=>a&&a.n&&a.L&&TONE[a.cor]&&a.age>=18&&Array.isArray(a.m)):[]}catch(e){return []}}
+function almasGravar(v){try{localStorage.setItem(ALMA_KEY,JSON.stringify(v.slice(-8)))}catch(e){}}
+function almaGuarda(){
+  if(!P||P.vivo||P.age<18||filSobrio())return null;
+  const ms=filmeRoteiro().slice(2,-2).filter(m=>m.t.length>24),q=Math.min(4,ms.length),m=Array.from({length:q},(_,i)=>ms[Math.floor((i+.5)*ms.length/q)]).map(x=>[x.y,x.t]);
+  const pr=[P.par,...(P.fil||[]),...(P.pais||[])].filter(x=>x&&x.n&&!x.ausente)[0];
+  const a={n:P.nome,g:P.g,cor:P.cor,L:JSON.parse(JSON.stringify(P.look)),age:P.age,nasc:P.ano0??ANO0,morte:year(),causa:P.morte?.causa||'causas naturais',job:P.job?.n||(P.apos?'aposentad'+o_a():''),cid:P.cid,am:pr?pr.n.split(' ')[0]:'',m};
+  almasGravar([...almasLer().filter(x=>x.n!==a.n||x.nasc!==a.nasc),a]);return a;
+}
+function assDaAlma(a){
+  const f=a.n.split(' ')[0],o=a.g==='F'?'a':'o',meu=(P.pais||[]).find(p=>p.n===a.n),cedo=a.morte>year(),pg=(i,z)=>a.m[i]?`Uma página de diário, de ${a.m[i][0]}. Ela fala com alguém: "${a.m[i][1]}"`:z;
+  const nomes=[...NM[a.g]].filter(x=>x!==f),h=filHash(a.n+a.nasc),x1=nomes[h%nomes.length],x2=nomes[(h+3)%nomes.length]===x1?nomes[(h+4)%nomes.length]:nomes[(h+3)%nomes.length],cs=['uma queda da escada','um raio','causas nunca explicadas','um duelo'].filter(c=>c!==a.causa);
+  return {id:'alma',alma:1,n:a.n,c1:meu?(a.g==='F'?'a sua mãe':'o seu pai'):'uma vida que você já viveu',g:a.g,cor:a.cor,age:a.age,L:a.L,per:`${a.nasc}–${a.morte}`,boato:'Ninguém sabe quem morou aqui. Os vizinhos dizem que a casa parece esperar por você.',pi:{
+    sala:`Um retrato virado para a parede. O rosto está coberto de pó, mas você conhece esse jeito de sorrir. Atrás, só uma inicial: "${f[0]}., ${a.nasc}".`,
+    cozinha:pg(0,`Uma lista de compras com a letra igual à sua. No fim: "não esquecer de viver".`),
+    quarto:pg(1,`Uma agenda em branco. Só um dia está marcado: ${a.nasc}, "o começo".`),
+    banheiro:a.am?`No vapor do espelho, alguém escreveu: "saudade, ${a.am}". A letra é de ${f}.`:`No vapor do espelho, alguém escreveu: "${f} esteve aqui".`,
+    sotao:pg(2,`Uma mala com roupas que você tem certeza de já ter escolhido.`)+(a.job?` Dentro, um crachá: ${a.job}.`:''),
+    porao:`Uma certidão: ${a.n}, ${a.age} anos. Causa: ${a.causa}. Ano: ${a.morte}.${cedo?' Esse ano ainda não chegou.':''}`},
+    pg:[['Quem está nesta casa?',[a.n,`${x1} ${a.n.split(' ').slice(1).join(' ')}`,`${x2} ${a.n.split(' ').slice(1).join(' ')}`]],['Como foi que partiu?',[a.causa,cs[h%cs.length],cs[(h+1)%cs.length]].map(c=>c.charAt(0).toUpperCase()+c.slice(1))],['O que ainda espera?',['Que alguém lembre da história','Um tesouro enterrado no quintal','Que você vá embora']]],
+    fala:meu?`"Você cresceu." ${f} olha para você como olhava da porta do quarto. "Eu só queria saber se tinha dado certo." Você conta tudo, até de manhã.`:`"Você demorou", diz ${f}. "Fui eu que vivi, mas era você quem escolhia. Eu só queria saber se você ainda lembra."${cedo?' Você pergunta sobre a data. "Casa velha não sabe contar o tempo."':''}`,
+    livre:`Você contou a vida de ${f} do começo ao fim, em voz alta. No último capítulo, a cadeira estava vazia, e a casa inteira cheirava a café.`,amigo:`${f} ficou. Às vezes, antes de uma decisão difícil, você sente uma mão no ombro. É a de quem já passou por isso.`};
+}
+// ----- regras -----
+const casaPreco=()=>Math.round(R().casa*.12/1000)*1000,assOn=()=>!!P?.casarao?.on;
+const assFant=()=>{const c=P.casarao;return c.id==='alma'&&c.alma?assDaAlma(c.alma):ASS_HIST.find(x=>x.id===c.id)||ASS_HIST[0]};
+const assQtd=()=>ASS_ORD.filter(k=>P.casarao.pi[k]).length,assNoites=()=>{const n=P.casarao.nt;return n.y===year()?n.k:0};
+const casaValor=()=>{const f=P.casarao.fim;return Math.round(f?R().casa*({livre:.5,expulso:.42,tour:.34,amigo:.2}[f]||.2):P.casarao.preco*.8)};
+function assProxima(){
+  const c=P.casarao||{},fei=c.fei||[],al=almasLer().filter(a=>!a.u&&a.n!==P.nome).pop();if(al&&!fei.includes('alma'))return {id:'alma',alma:al};
+  const l=ASS_HIST.filter(h=>!fei.includes(h.id));return l.length?{id:l[filHash((P.seed||1)+':'+fei.length)%l.length].id}:null;
+}
+function assBloqueio(){
+  if(!P?.vivo)return 'Indisponível';if(estaPreso()||emCativeiro())return 'Você não pode sair agora';if(noErmo())return 'Neste mundo, todas as casas são assombradas';if(P.age<18)return 'A partir dos 18 anos';
+  if(!assOn()){if((P.casarao?.prox||0)>year())return `O próximo casarão aparece em ${P.casarao.prox}`;if(!assProxima())return 'Não sobrou casa assombrada na cidade';if(!temSaldo(casaPreco()))return 'Saldo insuficiente'}return '';
+}
+function comprarCasarao(){
+  if(assOn()||assBloqueio())return '';const p=casaPreco(),x=assProxima(),fei=P.casarao?.fei||[];
+  M(-p,'Compra do casarão');P.casarao={on:1,ano:year(),preco:p,id:x.id,alma:x.alma||null,fei,sd:filHash((P.seed||1)+':casa:'+fei.length),pi:{},nt:{y:0,k:0},erro:0,fim:'',end:ASS_END[fei.length%ASS_END.length]};P.casaP=0;
+  return [`Você comprou o casarão da ${P.casarao.end} por ${R$(p)}. ${assFant().boato}`,G];
+}
+function venderCasarao(){
+  if(!assOn())return '';const c=P.casarao,v=casaValor(),f=c.fim;M(v,'Venda do casarão');P.casarao={on:0,fei:[...new Set([...(c.fei||[]),c.id])],prox:year()+(f?6:3)};
+  return [f?`Casarão vendido por ${R$(v)}. ${f==='amigo'?'O novo dono foi avisado. Ele achou que era brincadeira.':'O anúncio dizia: "ótima energia".'}`:`Você vendeu o casarão por ${R$(v)}, com fantasma e tudo.`,f?G:B];
+}
+const assNova=()=>({bat:100,cor:cl(48+P.s.fel*.18+(P.habilidades?.disciplina||0)*.16,30,85),ach:[],ex:0,su:0,fim:''});
+const assPonto=k=>filHash(P.casarao.sd+k)%5,assAberto=k=>assQtd()>=ASS_COM[k][2];
+// examinar um ponto do cômodo: gasta bateria e pode render a pista ou um comentário
+function assExamina(X,k,i){
+  if(X.fim)return null;const pt=CENA.CASA_PT[k][i],f=assFant();X.bat=Math.max(0,X.bat-4);X.ex++;let r;
+  if(!P.casarao.pi[k]&&i===assPonto(k)){P.casarao.pi[k]=year();X.ach.push(k);X.cor=cl(X.cor+8);r={t:'pista',n:pt[2],x:f.pi[k]}}else r={t:'nada',n:pt[2],x:pt[3]};
+  if(X.ach.length>=3)X.fim='manha';else if(X.bat<=0)X.fim='bateria';return r;
+}
+function assSusto(X,resp){if(X.fim)return;X.su++;X.cor=Math.max(0,X.cor-(resp?5:17));if(X.cor<=0)X.fim='medo'}
+function assComeca(){const c=P.casarao;if(assNoites()>=ASS_MAX||c.fim)return null;c.nt={y:year(),k:assNoites()+1};return assNova()}
+function assTermina(X){
+  const n=X.ach.length,q=assQtd();S('fel',n?Math.min(4,n+1):-2);if(X.fim==='medo')S('fel',-3);
+  const pq={manha:'O dia nasceu.',bateria:'A lanterna apagou, e você achou a saída pelo tato.',medo:'Você saiu correndo e deixou um chinelo para trás.'}[X.fim]||'Você trancou a porta e foi dormir. De luz acesa.';
+  return [`Noite no casarão: ${n?n+(n>1?' pistas novas':' pista nova'):'nenhuma pista'}. ${pq}${q>=ASS_MIN?' Você já sabe o bastante para uma sessão.':''}`,n?G:B];
+}
+// versão em texto, para quem não tem a tela animada
+function assAuto(r=r21){const X=assComeca();if(!X)return '';for(const k of ASS_ORD){if(X.fim||P.casarao.pi[k]||!assAberto(k))continue;if(r()<.62)assExamina(X,k,assPonto(k));else assSusto(X,r()<.5);X.bat=Math.max(0,X.bat-24);if(X.bat<=0)X.fim||='bateria'}return assTermina(X)}
+const assOpcoes=i=>{const o=assFant().pg[i][1],h=filHash(P.casarao.sd+':q'+i)%3;return [0,1,2].map(j=>(j+h)%3).map(j=>[o[j],j===0])};
+function assSessao(resp){ // resp: três verdadeiros ou falsos
+  const c=P.casarao;if(c.fim||assQtd()<ASS_MIN||c.erro===year())return false;if(resp.length===3&&resp.every(Boolean)){c.sabe=year();return true}c.erro=year();S('fel',-4);return false;
+}
+const assFins=()=>{const f=assFant(),n=f.n.split(' ')[0];return f.vivo?[['livre','🚔','Denunciar o corretor','Ele responde pelo golpe e indeniza você'],['tour','🎟️','Contratar Nivaldo como fantasma','Visitas pagas, com sustos no horário'],['amigo','🤝','Deixar passar','Ele promete se comportar']]:[['livre','🕊️','Ajudar a partir','Cumprir o que faltava'],['amigo','🏠','Convidar para ficar','A casa continua assombrada, mas por gente boa'],['tour','🎟️','Abrir a casa para visitas',`Renda todo ano. ${n} não vai gostar`],['expulso','📿','Expulsar à força','Resolve hoje. Pesa depois']]};
+function assEscolhe(k){
+  const c=P.casarao,f=assFant();if(!c.sabe||c.fim||!assFins().some(x=>x[0]===k))return '';c.fim=k;c.fimAno=year();const n=f.n.split(' ')[0];
+  if(f.alma){const v=almasLer(),a=v.find(x=>x.n===f.n&&x.nasc===c.alma.nasc);if(a){a.u=1;almasGravar(v)}}
+  if(k==='livre'){S('fel',14);if(f.vivo)M(18000,'Indenização do corretor');return [f.livre,G]}
+  if(k==='amigo'){S('fel',10);return [f.amigo,G]}
+  if(k==='tour'){S('fel',4);return [f.vivo?'Nivaldo assinou a carteira de trabalho. Cargo: assombração. As visitas começam no ano que vem.':`Você pendurou uma placa: "Conheça ${n}, ${f.c1}". As visitas começam no ano que vem.`,G]}
+  S('fel',-8);return [`A casa ficou em silêncio. ${n} saiu pela porta da frente, com uma mala, sem olhar para trás.`,B];
+}
+const ASS_SUST=['Alguém sussurrou o seu nome. O nome completo.','A porta atrás de você fechou devagar, com educação.','Passos no andar de cima. A casa não tem ninguém no andar de cima.','Uma mão gelada ajeitou a sua gola.','A lanterna iluminou dois pés. Só os pés.','Uma cadeira se afastou, como quem oferece o lugar.','Alguém riu no escuro. Era a sua risada.','O chão rangeu em volta de você, em círculo.'];
+const ASS_ANO=[['Os talheres apareceram arrumados por tamanho.',1],['Às três da manhã, todas as torneiras abriram juntas.',-2],['A televisão ligou sozinha num canal de vendas. Chegaram duas facas pelo correio.',1],['Você acordou com a coberta dobrada no pé da cama.',-2],['O vizinho perguntou quem é a pessoa que acena da sua janela.',-3],['Alguém terminou as suas palavras cruzadas. À caneta.',1],['As luzes piscaram a noite inteira. A conta veio normal.',-1],['O gato do vizinho senta na sua sala e olha para um canto vazio, encantado.',0]];
+const ASS_AMI=['{n} apagou o fogão que você esqueceu ligado.','{n} espantou um ladrão. Ele deixou a mochila e um pedido de desculpas.','{n} mudou os móveis de lugar. Ficou melhor.','{n} assistiu a uma novela inteira com você e chorou no último capítulo.','{n} escondeu as suas chaves até você ligar para a família.','Num dia ruim, o café apareceu pronto. {n} não disse nada.','{n} assombrou só a visita chata.','{n} aprendeu a usar a assistente de voz. As duas não se dão.'];
+function anoCasarao(){
+  if(noErmo())return;const c=P.casarao;
+  if(!assOn()){if(P.age>=24&&!P.flags.casaraoViu&&!assBloqueio()&&!P.episodio&&filHash((P.seed||1)+':placa:'+P.age)%100<9){P.flags.casaraoViu=1;ask('Casarão · 🏚️ Uma placa torta',`Um casarão da cidade está à venda por ${R$(casaPreco())}. É barato demais. O corretor não quis entrar com você.`,[['Comprar mesmo assim',()=>comprarCasarao()],['Passar reto',()=>'Você atravessou a rua. A cortina do segundo andar se mexeu.']])}return}
+  const f=assFant(),n=f.n.split(' ')[0];
+  if(c.fim==='tour'){const v=Math.round((14000+r21()*16000)/100)*100;M(v,'Visitas ao casarão');if(!f.vivo&&r21()<.2){S('fel',-4);log(`Casarão: ${n} entrou em greve no meio de uma visita guiada. Ainda assim, você recebeu ${R$(v)}.`,B)}else log(`Casarão: as visitas renderam ${R$(v)} no ano.`,G);return}
+  if(c.fim==='amigo'){if(!f.vivo&&r21()<.6){S('fel',3);log('Casarão: '+ASS_AMI[Math.floor(r21()*ASS_AMI.length)].replace('{n}',n),G)}return}
+  if(c.fim==='expulso'){if(year()-c.fimAno<4&&r21()<.4){S('fel',-2);log('Casarão: a casa está quieta. Quieta demais.',B)}return}
+  if(!c.fim&&r21()<.65){const e=ASS_ANO[Math.floor(r21()*ASS_ANO.length)];S('fel',e[1]);log('Casarão: '+e[0],e[1]<0?B:'')}
+}
+// ----- telas -----
+function abrirCasarao(){
+  const b=assBloqueio();if(b){if(P?.vivo)mostrarResultado(b+'.',B);return false}
+  if(!assOn()){bcAsk('Casarão · 🏚️ '+R$(casaPreco()),'O preço é uma fração do que vale. O corretor fala rápido, sorri muito e não larga a maçaneta.',[['Comprar o casarão',()=>comprarCasarao()],['Pensar melhor',()=>'']]);return true}
+  if(!podeMinigame())return assTexto();return assTela();
+}
+function assTexto(){
+  const c=P.casarao,f=assFant(),q=assQtd(),op=[];
+  if(!c.fim){op.push([`Passar a noite · ${assNoites()} de ${ASS_MAX} no ano`,()=>assAuto(),()=>assNoites()>=ASS_MAX||q>=6]);if(c.sabe)for(const x of assFins())op.push([x[1]+' '+x[2],()=>assEscolhe(x[0])]);else op.push(['Fazer a sessão',()=>{const perg=(i,r)=>{ask('Casarão · 🕯️ Sessão',f.pg[i][0],assOpcoes(i).map(([t,ok])=>[t,()=>{const R2=[...r,ok];if(i<2){perg(i+1,R2);return ''}return assSessao(R2)?[f.fala,G]:['As velas se apagaram todas juntas. Alguma resposta estava errada.',B]}]));};perg(0,[]);return ''},()=>q<ASS_MIN||c.erro===year()])}
+  op.push([`Vender por ${R$(casaValor())}`,()=>venderCasarao()],['Voltar',()=>'']);
+  bcAsk('Casarão · '+c.end,(c.fim?f[c.fim]||'A casa está em paz.':f.boato)+ASS_ORD.filter(k=>c.pi[k]).map(k=>`\n\n${ASS_COM[k][1]}: ${f.pi[k]}`).join(''),op);return true;
+}
+function assTela(){
+  const c=P.casarao,f=assFant(),el=mzTela('as',`<header class="mz-top"><button class="mz-x" data-a="sair" aria-label="Sair do casarão">✕</button><div class="mz-tit"><b>Casarão da ${esc(c.end)}</b><small id="asS"></small></div></header><main class="as-c" id="asC"></main>
+  <section class="as-n" id="asN" hidden><div class="as-pal" id="asP" tabindex="0" role="application" aria-label="Cômodo escuro. Use as setas para mover a lanterna e Enter para examinar."><div class="as-qd" id="asQ"></div></div><div class="as-pn"><div class="as-md"><span>Lanterna<i><em id="asB"></em></i></span><span class="co">Coragem<i><em id="asO"></em></i></span><span class="qt"><span id="asQt">Frio</span><i><em id="asT"></em></i></span></div><p class="as-tx" id="asX" aria-live="polite"></p><div class="as-bt" id="asE"></div></div></section><div class="pk-cap" id="asK" hidden></div>`),q=s=>el.querySelector('#'+s);
+  let X=null,com=null,x=180,y=200,parado=true,vulto=0,prox=8,resp=false,rel=0,fimT=0,ouv=0,quizz=[];
+  const bot=(a,t,d,off,ok)=>`<button data-a="${a}" ${off?'disabled':''} class="${ok?'ok':''}">${t}${d?`<small>${esc(d)}</small>`:''}</button>`;
+  const quadro=(k,o)=>{try{return CENA.quadroCasa(k,{f,...o})}catch(e){return ''}};
+  const cab=()=>{q('asS').textContent=X?`${ASS_COM[com]?.[1]||'Corredor'} · ${X.ach.length} de 3 pistas nesta noite`:c.fim?'Mistério resolvido':`${assQtd()} de 6 pistas · ${ASS_MAX-assNoites()} noite${ASS_MAX-assNoites()===1?'':'s'} no ano`};
+  const mostra=n=>{q('asC').hidden=n;q('asN').hidden=!n};
+  const comodos=()=>ASS_ORD.map(k=>{const [i,n]=ASS_COM[k],ab=assAberto(k),ok=!!c.pi[k];return bot('com:'+k,`${i} ${n}`,ok?'Pista encontrada':ab?'Ainda não sei nada daqui':k==='sotao'?'Trancado: a chave está em algum cômodo':'Trancado por dentro',!ab||(!X&&assNoites()>=ASS_MAX))}).join('');
+  const mapa=()=>{mostra(false);parado=true;cab();const n=assQtd(),semN=assNoites()>=ASS_MAX,er=c.erro===year();
+    if(c.fim){q('asC').innerHTML=`<div class="as-f alta">${c.fim==='amigo'&&!f.vivo?quadro('sessao',{rosto:1,mood:90}):quadro('fachada',{dia:1,luz:0})}</div><h3>${esc(f.n)} · ${esc(f.per)}</h3><p>${esc(f[c.fim]||(c.fim==='tour'?'A casa recebe visitas nos fins de semana.':'A casa está vazia.'))}</p><div class="as-ops">${bot('vende',`Vender por ${R$(casaValor())}`,'')}${bot('sair','Voltar','')}</div>`;return}
+    q('asC').innerHTML=`<div class="as-f">${quadro('fachada',{luz:n?n-1:9})}</div><p>${esc(X?'O corredor está escuro. Para onde agora?':f.boato)}</p><div class="as-g">${comodos()}</div>${X?`<div class="as-ops">${bot('fimnoite','Ir dormir','Encerra a noite e guarda as pistas')}</div>`:`${semN?'<p class="as-q">Você já passou três noites em claro. A casa espera até o ano que vem.</p>':''}<div class="as-ops">${c.sabe?bot('fala',`👻 Falar com ${esc(f.n.split(' ')[0])}`,'Decidir o que fazer',0,1):bot('sessao','🕯️ Fazer a sessão',n<ASS_MIN?`Faltam ${ASS_MIN-n} pista${ASS_MIN-n===1?'':'s'}`:er?'Você errou. Tente de novo no ano que vem':'Dizer em voz alta o que você descobriu',n<ASS_MIN||er,n>=ASS_MIN&&!er)}${bot('diario','📓 Pistas',`${n} de 6`,!n)}${bot('vende',`Desistir e vender por ${R$(casaValor())}`,'')}</div>`}`};
+  const diario=(v='mapa')=>{mostra(false);q('asC').innerHTML=`<h3>Pistas</h3><ul class="as-pi">${ASS_ORD.map(k=>c.pi[k]?`<li><b>${ASS_COM[k][1]}</b>${esc(f.pi[k])}</li>`:`<li class="nao"><b>${ASS_COM[k][1]}</b>Nada por enquanto.</li>`).join('')}</ul><div class="as-ops">${bot(v,'Voltar','')}</div>`;q('asC').scrollTop=0};
+  const carta=(emo,t,p,a,b)=>{parado=true;const k=q('asK');k.hidden=false;k.innerHTML=`<div class="pk-carta"><div class="pk-emo">${emo}</div><h3>${esc(t)}</h3><p>${esc(p)}</p><button class="pk-g" data-a="${a}">${b}</button></div>`;k.querySelector('button').focus()};
+  const med=()=>{if(!X)return;q('asB').style.width=X.bat+'%';q('asO').style.width=X.cor+'%';q('asN').classList.toggle('fraca',X.bat<26);
+    let t='Silêncio',w=0;if(!c.pi[com]){const p=CENA.CASA_PT[com][assPonto(com)],d=Math.hypot(p[0]-x,p[1]-y);[t,w]=d<44?['Aqui!',100]:d<96?['Quente',70]:d<165?['Morno',40]:['Frio',14]}if(q('asQt').textContent!==t){q('asQt').textContent=t;if(t==='Aqui!')tocar('cs_cintila')}q('asT').style.width=w+'%'};
+  const luz=()=>{x=cl(x,0,360);y=cl(y,0,400);const Q2=q('asQ'),w=Q2.offsetWidth||360;Q2.style.setProperty('--x',x/360*w+'px');Q2.style.setProperty('--y',y/400*(Q2.offsetHeight||400)+'px');Q2.style.setProperty('--r',w*.34+'px');med()};
+  const tam=()=>{const p=q('asP'),s=Math.max(Math.min(p.clientWidth/360,p.clientHeight/400),.4);q('asQ').style.width=360*s+'px';q('asQ').style.height=400*s+'px';luz()};
+  const botoes=()=>{q('asE').innerHTML=vulto&&!resp?'<button data-a="respira" class="resp">🫁 Respirar fundo</button>':`<button data-a="exam">🔍 Examinar aqui</button><button data-a="corredor">🚪 Voltar ao corredor</button>`};
+  const entra=k=>{if(!X){X=assComeca();if(!X)return mapa()}com=k;x=180;y=200;mostra(true);q('asQ').innerHTML=quadro(k)+'<div class="as-esc"></div><div class="as-vu" id="asV"></div>';q('asX').textContent=c.pi[k]?'Você já achou a pista daqui. O resto é só poeira. Talvez.':'Mova a lanterna. Quando ela esquentar, examine.';vulto=0;resp=false;prox=6+Math.random()*7;botoes();cab();tam();parado=false;tocar('cs_porta');tocar('cs_vento');q('asP').focus()};
+  const acaba=()=>{parado=true;const X2=X;X=null;clearTimeout(fimT);const r=assTermina(X2);log(...r);tocar(X2.fim==='medo'?'cs_queda':'cs_passaro');render();save();carta(X2.fim==='medo'?'🏃':X2.fim==='bateria'?'🔦':'🌅',X2.fim==='medo'?'Coragem tem limite':'Fim da noite',r[0],'mapa','Continuar')};
+  const exam=()=>{if(parado||vulto||!X)return;const ps=CENA.CASA_PT[com];let m=-1,dm=46;ps.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<dm){dm=d;m=i}});if(m<0){q('asX').textContent='Só parede e poeira.';X.bat=Math.max(0,X.bat-1);med();return}
+    const r=assExamina(X,com,m);med();cab();if(r.t==='pista'){tocar('cs_sino');vibrar([20,40,20]);save();carta('🔎',r.n,r.x,X.fim?'acaba':'segue',X.fim?'Amanheceu':'Guardar a pista')}else{tocar('toque');q('asX').textContent=`${r.n}: ${r.x}`;prox-=1.6;if(X.fim)acaba()}};
+  const susto=()=>{vulto=2.6;resp=false;const v=q('asV');v.style.transform=`translate(${(cl(x,96,264)-180)/3.6}%,0)`;v.innerHTML=f.vivo&&assQtd()>3?quadro('vulto',{pose:'alto'}):quadro('vulto',{pose:Math.random()<.4?'alto':'pe'});v.classList.add('on');q('asN').classList.add('treme');q('asX').textContent=ASS_SUST[Math.floor(Math.random()*ASS_SUST.length)];tocar(['cs_radio','cs_queda','cs_trovao'][Math.floor(Math.random()*3)]);tocar('cs_coracao');vibrar([60,40,90]);botoes();q('asE').querySelector('button').focus()};
+  const calma=()=>{const r=resp;vulto=0;assSusto(X,r);q('asV')?.classList.remove('on');q('asN').classList.remove('treme');prox=9+Math.random()*8;resp=false;botoes();med();if(X.fim)return acaba();q('asX').textContent=r?'Você respirou, e o vulto se desfez.':'O susto levou um bom pedaço da sua coragem.';q('asP').focus()};
+  const passo=()=>{if(!el.isConnected)return clearInterval(rel);if(parado||!X||document.hidden)return;const d=.2;if(vulto){vulto-=d;if(vulto<=0||resp)calma();return}X.bat=Math.max(0,X.bat-d*1.35);if(X.bat<=0){X.fim='bateria';return acaba()}prox-=d;if(prox<=0)return susto();if((ouv+=d)>9){ouv=0;tocar(['cs_passos','cs_vento','cs_tique'][Math.floor(Math.random()*3)])}med()};
+  const sessao=()=>{mostra(false);const i=quizz.length;q('asC').innerHTML=`<div class="as-f">${quadro('sessao',{})}</div><p class="as-q">Pergunta ${i+1} de 3</p><h3>${esc(f.pg[i][0])}</h3><div class="as-ops">${assOpcoes(i).map(([t],j)=>bot('resp:'+j,esc(t),'')).join('')}</div><ul class="as-pi">${ASS_ORD.filter(k=>c.pi[k]).map(k=>`<li><b>${ASS_COM[k][1]}</b>${esc(f.pi[k])}</li>`).join('')}</ul>`;q('asC').scrollTop=0};
+  const fala=()=>{mostra(false);q('asC').innerHTML=`<div class="as-f alta">${f.vivo?quadro('farsa'):quadro('sessao',{rosto:1})}</div><h3>${esc(f.n)}, ${esc(f.c1)} · ${esc(f.per)}</h3><p>${esc(f.fala)}</p><div class="as-ops">${assFins().map(([k,i,t,d])=>bot('fim:'+k,`${i} ${t}`,d)).join('')}</div>`;q('asC').scrollTop=0;cab()};
+  const feito=r=>{if(r){log(...r);mostrarResultado(...r)}render();save()};
+  const A={sair(){if(X){const X2=X;X=null;const r=assTermina(X2);return el.sair(()=>feito(r))}el.sair(()=>{render();save()})},segue(){q('asK').hidden=true;parado=false;q('asX').textContent='A pista está guardada. A casa sabe que você achou.';cab();med();q('asP').focus()},acaba(){q('asK').hidden=true;acaba()},mapa(){q('asK').hidden=true;mapa()},corredor(){if(!vulto){parado=true;mapa()}},fimnoite(){X.fim='';acaba()},exam,respira(){resp=true;tocar('cs_ar')},diario(){diario()},sessao(){quizz=[];calarCena();tocar('cs_caixinha');sessao()},fala,vende(){el.sair(()=>feito(venderCasarao()))}};
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const [a,v]=b.dataset.a.split(':');
+    if(a==='com')return entra(v);if(a==='fim'){const r=assEscolhe(v);tocar(v==='livre'?'cs_final':'abrir');log(...r);render();save();mapa();q('asC').scrollTop=0;return}
+    if(a==='resp'){quizz.push(assOpcoes(quizz.length)[+v][1]);if(quizz.length<3)return sessao();if(assSessao(quizz)){tocar('cs_cintila');log(f.vivo?'Casarão: o fantasma era o corretor.':`Casarão: você descobriu a história de ${f.n}.`,'r '+G);save();return fala()}tocar('cs_trovao');save();return carta('🕯️','As velas se apagaram','Alguma resposta estava errada. A casa pede respeito e um ano de espera. Releia as pistas.','mapa','Continuar')}
+    A[a]?.(b)});
+  const pal=q('asP'),pos=(e,dy)=>{const r=q('asQ').getBoundingClientRect();x=(e.clientX-r.left)/r.width*360;y=(e.clientY-r.top)/r.height*400-dy;luz()};let ini=null;
+  pal.addEventListener('pointermove',e=>{if(!parado)pos(e,e.pointerType==='touch'?46:0)});pal.addEventListener('pointerdown',e=>{ini=[e.clientX,e.clientY,Date.now()];try{pal.setPointerCapture(e.pointerId)}catch(z){}});
+  pal.addEventListener('pointerup',e=>{if(!ini||parado)return;const curto=Math.hypot(e.clientX-ini[0],e.clientY-ini[1])<9&&Date.now()-ini[2]<350;ini=null;if(curto){pos(e,0);exam()}});
+  pal.addEventListener('keydown',e=>{const m={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key];if(parado)return;if(m){e.preventDefault();x+=m[0];y+=m[1];luz()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();exam()}});
+  if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if(com&&!q('asN').hidden)tam()}).observe(pal);
+  rel=setInterval(passo,200);mapa();el.as={entra,exam,susto,ver:()=>({X,x,y,vulto,com}),mover:(a,b)=>{x=a;y=b;luz()}};return el;
+}
 function migrate(p){
   const legado=p.versao!==2;
   p.used??=[];
