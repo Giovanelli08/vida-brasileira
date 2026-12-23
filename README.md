@@ -4,6 +4,8 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+O ícone da aba (`favicon.svg` e versões em PNG e ICO) é o botão de avançar o ano: losango amarelo no círculo verde, com o + no meio.
+
 ## Versão 0.65 — Astronauta
 
 - **🚀 Carreira completa:** começa aos 6 anos, com luneta e olimpíada de astronomia, passa por inglês, aulas de voo, mergulho, laboratório e mestrado, e chega à NASA pela cidadania americana ou pela vaga brasileira.
