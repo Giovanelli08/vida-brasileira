@@ -4,6 +4,16 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.62 — Romance com o fantasma
+
+- **Romance no casarão:** depois de resolver o mistério, dá para convidar o fantasma para jantar. Vale também para quem já escolheu deixar o fantasma ficar.
+- **Seis momentos a dois:** conversar, jantar, dançar, beijar, provocar e transar, com escolha de lugar e de papel e corte de cena. São até quatro momentos por ano.
+- **Namoro e casamento:** cada fantasma responde ao pedido do próprio jeito. O casamento é no casarão, e o cartório não aceita.
+- **Consequências:** quem já tem alguém pode ser descoberto. Quem some por muito tempo perde o afeto. Com a idade, vem a conversa sobre partir.
+- **Nivaldo**, o falso fantasma, está vivo e vira um contato em Relações.
+- O filme da vida ganha uma cena depois dos créditos para quem amou um fantasma.
+- Só entre adultos e nunca com alguém da família.
+
 ## Versão 0.61 — Vidas que travavam
 
 - **Travas corrigidas:** técnico de futebol ou comentarista que perdia o emprego no mesmo ano ainda recebia pergunta sobre o contrato, e a janela ficava aberta sem responder. O mesmo acontecia com um evento de colega de trabalho e com propostas da carreira adulta.
