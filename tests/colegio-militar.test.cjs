@@ -45,7 +45,7 @@ function jogo({ age = 15, g = 'F', cls = 1, int = 60, seed = 7, sch = 'pública'
   };
   return { ...api, mc, clicar, responder, p, el: id => elements.get(id) };
 }
-const fechar = (j, n = 40) => { let i = 0; while (j.Q.length && i++ < n) { const b = j.mc().filter(b => !b.disabled && !/nova vida/i.test(b.textContent)).at(-1); if (!b) break; b.onclick(); } };
+const fechar = (j, n = 40) => { let i = 0; while (j.Q.length && i++ < n) { const b = j.mc().filter(b => !b.disabled && !/nova vida|rever a cena/i.test(b.textContent)).at(-1); if (!b) break; b.onclick(); } };
 const encher = (p, v = 100) => { p.mil = { prep: { mat: v, fis: v, qui: v, por: v, ing: v, hum: v }, cm: null, formado: null, hist: [], ev: {} }; };
 
 test('catálogo: os concursos famosos existem e cada um leva a um posto certo', () => {

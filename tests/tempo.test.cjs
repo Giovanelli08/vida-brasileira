@@ -447,6 +447,7 @@ test('nascimento, menus e viradas reais em todas as regiões',()=>{
     j.configurar({reg,cls:2,nome:'Personagem de teste'});
     j.born();
     const p=j.personagem();
+    p.nuc.calma=99; // aqui interessa a vida comum; a guerra nuclear tem os testes dela
     assert.equal(p.age,0);
     assert.equal(p.pais.length,2);
     for(let i=0;i<55&&p.vivo;i++){
