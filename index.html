@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.60</title>
+<title>Vida Brasileira — 0.61</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -933,7 +933,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.60</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.61</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -961,7 +961,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.60</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.61</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -2216,6 +2216,8 @@ function animarBarras(box){
   const ir=()=>barras.forEach(i=>{i.style.width=i.dataset.to+'%'});
   typeof requestAnimationFrame==='function'?requestAnimationFrame(()=>requestAnimationFrame(ir)):ir();
 }
+// 0.61: se uma escolha der erro por dentro, a vida segue em vez de travar com a janela aberta
+function falhaEscolha(e){try{console.error('Vida Brasileira:',e)}catch(z){}return ['Algo não saiu como planejado, mas a vida seguiu em frente.','']}
 function next(){
   // minijogo em tela cheia: a fila espera e o lance da partida continua na frente dela
   if(pausaFila>0){open=true;$('modal').hidden=true;return}
@@ -2224,7 +2226,7 @@ function next(){
     $('modal').hidden=true;
     $('game').inert=false;$('start').inert=false;
     if(P?.vivo&&P.episodio){render();save();abrirEpisodio();return}
-    finalizarRelatorio();
+    try{finalizarRelatorio()}catch(e){if(P?.ultimoRelatorio)P.ultimoRelatorio.pendente=false;falhaEscolha(e)}
     render();save();
     if(aplicarAtualizacao.pendente)aplicarAtualizacao();
     return;
@@ -2233,10 +2235,11 @@ function next(){
   const mv=$('mv');mv.innerHTML=q.vis||'';mv.hidden=!q.vis;animarBarras(mv);
   const mc=$('mc');mc.className='ch'+(q.grid?' grid':'')+(q.mapa?' mapa':'');mc.style.gridTemplateColumns=q.mapa?`repeat(${q.mapa},minmax(0,1fr))`:'';mc.innerHTML='';
   q.ch.forEach(([l,fn,dis,ico,cls])=>{l=generoTexto(l);const b=document.createElement('button');if(q.mapa&&cls!=='largo'){b.innerHTML=ico||'';b.title=l;b.setAttribute?.('aria-label',l);}else if(ico){b.innerHTML=ico;b.append(l)}else b.textContent=l;if(cls)b.className=cls;b.disabled=typeof dis==='function'?!!dis():!!dis;if(!q.grid&&!q.mapa&&!ico){const em=l.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200d\p{Extended_Pictographic}\uFE0F?)*)\s+/u);if(em){b.dataset.emo=em[1];b.textContent=l.slice(em[0].length)}else b.dataset.emo=iconeOpcao(l,inf.cat)}
-    b.onclick=()=>{if(Q[0]!==q||b.disabled||(typeof dis==='function'&&dis()))return;b.disabled=true;Q.shift();emClique=true;let r;try{r=fn&&fn()}finally{emClique=false}if(r){if(q.t.startsWith('Aos '))log(q.x);const[t,c]=Array.isArray(r)?r:[r];log(t,'r '+(c||''));mostrarResultado(t,c)}next()};mc.append(b)});
+    b.onclick=()=>{if(Q[0]!==q||b.disabled||(typeof dis==='function'&&dis()))return;b.disabled=true;Q.shift();emClique=true;let r;try{r=fn&&fn()}catch(e){r=falhaEscolha(e)}finally{emClique=false}if(r){if(q.t.startsWith('Aos '))log(q.x);const[t,c]=Array.isArray(r)?r:[r];log(t,'r '+(c||''));mostrarResultado(t,c)}next()};mc.append(b)});
   const sp=$('msurp'),livres=q.ch.filter(c=>!(typeof c[2]==='function'?c[2]():c[2])).length;
   sp.hidden=!(!q.grid&&/^Aos \d+/.test(q.t)&&livres>1);
   sp.onclick=()=>{const bs=Array.from(mc.children).filter(b=>!b.disabled);if(bs.length){tocar('dado');pick(bs).onclick()}};
+  if(!q.jogo&&!livres){const b=document.createElement('button');b.textContent='Continuar';b.onclick=()=>{if(Q[0]!==q)return;Q.shift();next()};mc.append(b)}
   $('modal').hidden=false;tocar('abrir');mc.querySelector('button:not(:disabled)')?.focus();
   if(q.jogo)q.jogo(mc,r=>{if(Q[0]!==q)return;Q.shift();if(r){const[t,c]=Array.isArray(r)?r:[r];log(t,'r '+(c||''));mostrarResultado(t,c)}next()});
 }
@@ -4972,7 +4975,7 @@ const EVENTOS_TRAICAO=[
   {id:'credito-roubado',a:[20,70],ok:()=>!!P.job&&!P.job.pol&&!P.job.farda&&!P.job.fut,t:()=>'Um colega apresentou o seu trabalho como se fosse dele, e a chefia elogiou só ele.',c:[
     ['Falar com o colega',()=>{if(chance(.5)){S('fel',2);return ['O colega assumiu o erro e corrigiu na frente da chefia.',G]}S('fel',-3);return ['O colega negou tudo e ficou de cara fechada.',B]}],
     ['Levar o caso à chefia',()=>{if(chance(.55)){P.desempenho=cl(P.desempenho+8);return ['A chefia reconheceu o seu trabalho. A promoção ficou mais perto.',G]}P.desempenho=cl(P.desempenho-4);return ['A chefia achou o assunto "pequeno" e você ficou com fama de reclamão.',B]}],
-    ['Engolir seco e registrar tudo daqui para frente',()=>{habilidade(P.job.trilha,2);return 'Aprendeu a documentar as próprias entregas.'}]]},
+    ['Engolir seco e registrar tudo daqui para frente',()=>{if(P.job)habilidade(P.job.trilha,2);return 'Aprendeu a documentar as próprias entregas.'}]]},
   {id:'socio',a:[22,70],ok:()=>!!P.biz,t:()=>`Seu sócio fez retiradas estranhas do caixa de ${P.biz.n}.`,c:[
     ['Exigir a prestação de contas',()=>{if(chance(.5)){M(4000,'Devolução do sócio');return ['O sócio devolveu o dinheiro e prometeu que foi um erro.',G]}M(-6000,'Prejuízo com o sócio');return ['O desvio era maior do que parecia. Você absorveu o prejuízo.',B]}],
     ['Dissolver a sociedade',()=>{M(-3000,'Fim da sociedade');S('fel',-3);return ['Foi caro e doloroso, mas você ficou com o controle do negócio.',B]}],
@@ -13593,8 +13596,8 @@ function contratoTec(prox){
   const novoSal=Math.round(sal*(1+(rc.ok?.18:.05)+(rc.camp?.titulo?.15:0))/100)*100,anos=rnd(1,3);
   const t=`Seu contrato com o ${c.n} terminou. ${T.dir>=55?'A diretoria quer renovar':'A diretoria hesita'}, com ${R$(novoSal)}/mês por ${anos} ano(s).`;
   dlg('📝 Fim de contrato',t,[
-    ['Renovar com o clube',()=>{T.contrato={fim:year()+anos-1,sal:novoSal,ini:year()};P.job.sal=novoSal;registrarTec('Renovação',`${c.n} até ${T.contrato.fim}`);prox();return `Contrato renovado até ${T.contrato.fim}.`},()=>T.dir<40],
-    ['Pedir aumento e mais verba',()=>{if(chance(.45+(T.dir-50)/150)){const s2=Math.round(novoSal*1.25/100)*100;T.contrato={fim:year()+anos-1,sal:s2,ini:year()};P.job.sal=s2;T.orc=Math.round(T.orc*1.3);prox();return ['A diretoria topou o aumento e liberou mais verba.',G]}T.dir=cl(T.dir-8);const s2=Math.round(sal*1.02/100)*100;T.contrato={fim:year()+1,sal:s2,ini:year()};P.job.sal=s2;prox();return ['A diretoria não gostou da pressão e só renovou por um ano, sem aumento.',B]},()=>T.dir<50],
+    ['Renovar com o clube',()=>{T.contrato={fim:year()+anos-1,sal:novoSal,ini:year()};if(P.job?.tec)P.job.sal=novoSal;registrarTec('Renovação',`${c.n} até ${T.contrato.fim}`);prox();return `Contrato renovado até ${T.contrato.fim}.`},()=>T.dir<40],
+    ['Pedir aumento e mais verba',()=>{if(chance(.45+(T.dir-50)/150)){const s2=Math.round(novoSal*1.25/100)*100;T.contrato={fim:year()+anos-1,sal:s2,ini:year()};if(P.job?.tec)P.job.sal=s2;T.orc=Math.round(T.orc*1.3);prox();return ['A diretoria topou o aumento e liberou mais verba.',G]}T.dir=cl(T.dir-8);const s2=Math.round(sal*1.02/100)*100;T.contrato={fim:year()+1,sal:s2,ini:year()};if(P.job?.tec)P.job.sal=s2;prox();return ['A diretoria não gostou da pressão e só renovou por um ano, sem aumento.',B]},()=>T.dir<50],
     ['Não renovar e procurar outro clube',()=>{sairEmprego('Fim de contrato');T.clube=null;T.contrato=null;T.elenco=[];T.temp=null;registrarTec('Saída',`${c.n} · fim de contrato`);ofertasTec(prox,false,false);return ''}]
   ]);
 }
@@ -14248,8 +14251,8 @@ evC('erro-ao-vivo','trab','🙈 Você erra ao vivo',()=>`Você chamou o zagueiro
   ['Ignorar e seguir a transmissão',{cred:-3,aud:-1},'O erro ficou pairando e a internet continuou cobrando.']
 ]);
 evC('convite-concorrente','trab','📺 Convite de uma emissora rival',()=>(P.com.rival=P.com.rival&&P.com.rival!==P.com.emp?P.com.rival:empDe(P.com.nivel,P.com.emp),`${P.com.rival} ofereceu um salário maior pelo mesmo cargo e quer anunciar você como contratação de peso.`),[
-  ['Aceitar a proposta',()=>{const C=P.com,s=Math.round(C.sal*1.2/100)*100;C.sal=s;C.emp=C.rival||empDe(C.nivel,C.emp);C.rival='';P.job.sal=s;P.job.n=CARGOS_COM[C.nivel].n+' · '+C.emp;C.cred=cl(C.cred-1);registrarCom('Troca de emissora',C.emp+' · '+R$(s));return `Você trocou para a ${C.emp} e passou a ganhar ${R$(s)}/mês.`}],
-  ['Usar a oferta para pedir aumento',()=>{if(chance(.5)){P.com.sal=Math.round(P.com.sal*1.15/100)*100;P.job.sal=P.com.sal;return ['A emissora cobriu a oferta e deu 15% de aumento.',G]}P.com.cred=cl(P.com.cred-1);return ['A emissora não gostou da pressão e não mexeu no salário.',B]}],
+  ['Aceitar a proposta',()=>{const C=P.com,s=Math.round(C.sal*1.2/100)*100;C.sal=s;C.emp=C.rival||empDe(C.nivel,C.emp);C.rival='';if(P.job?.com){P.job.sal=s;P.job.n=CARGOS_COM[C.nivel].n+' · '+C.emp}C.cred=cl(C.cred-1);registrarCom('Troca de emissora',C.emp+' · '+R$(s));return `Você trocou para a ${C.emp} e passou a ganhar ${R$(s)}/mês.`}],
+  ['Usar a oferta para pedir aumento',()=>{if(chance(.5)){P.com.sal=Math.round(P.com.sal*1.15/100)*100;if(P.job?.com)P.job.sal=P.com.sal;return ['A emissora cobriu a oferta e deu 15% de aumento.',G]}P.com.cred=cl(P.com.cred-1);return ['A emissora não gostou da pressão e não mexeu no salário.',B]}],
   ['Recusar, a casa é aqui',{cred:2,fel:2},'A lealdade foi bem recebida pela direção.']
 ]);
 evC('direcao-polemica','trab','🔥 A direção pede mais polêmica',()=>`O diretor do programa quer que você exagere nas críticas para a audiência subir. Segundo ele, "consenso não dá ibope".`,[
@@ -14978,10 +14981,17 @@ function eventoFut(){
 }
 
 // ---------- virada do ano ----------
+// quem perdeu o emprego no meio do ano (prisão, demissão, outro cargo) também perde o clube ou a emissora
+function acertaVinculo(){
+  const T=P.tec,C=P.com;
+  if(T&&(T.clube||T.sel)&&!P.job?.tec){registrarTec('Saída',(T.sel?'Seleção':CLUBES[T.clube]?.n||'Clube')+' · fim do vínculo');T.clube=null;T.sel=false;T.contrato=null;T.elenco=[];T.temp=null;log('O clube contratou outra pessoa para o seu lugar no banco.',B)}
+  if(C?.ativo&&!P.job?.com){registrarCom('Saída',(C.emp||'Emissora')+' · fim do vínculo');C.ativo=false;if(P.fut)P.fut.posCarreira='livre';log('A emissora colocou outra pessoa no seu microfone.',B)}
+}
 function anoFutebol(){
   if(temNanismo()&&!P.fut?.ativo&&!P.tec?.ativo&&!P.com?.ativo)return;
   const f=P.fut;if(!f||f.anoFeito===year())return;
   f.anoFeito=year();
+  acertaVinculo();
   if(P.age===10&&!f.ativo&&!f.flags.oferta10){
     f.flags.oferta10=1;
     ask('⚽ Futebol de base','No campinho da escola você chamou a atenção do professor de educação física. Um clube da região abriu uma peneira para meninos da sua idade.',[
@@ -15363,7 +15373,8 @@ function pnSair(motivo='Saída'){
 }
 // ----- gravações -----
 function pnPropostas(){
-  const p=P.porno,ab=Object.keys(PN_ESTUDIOS).filter(k=>p.fama>=PN_ESTUDIOS[k].min&&(!p.contrato||p.contrato.est===k)),l=[];
+  const p=P.porno,ab=Object.keys(PN_ESTUDIOS).filter(k=>p.contrato?p.contrato.est===k:p.fama>=PN_ESTUDIOS[k].min),l=[];
+  if(!ab.length)ab.push(Object.keys(PN_ESTUDIOS)[0]);
   for(const tipo of embaralhar(Object.keys(PN_TIPOS)).slice(0,3)){
     const est=pick(ab.slice(-3)),e=PN_ESTUDIOS[est],alerta=chance((100-e.etica)/140);
     l.push({est,tipo,alerta,cache:Math.round(e.cache*(.7+p.fama/90)*rnd(85,125)/100*(p.contrato?1.25:1)*(alerta?1.35:1)/100)*100,titulo:pick(PN_TIPOS[tipo].t)});
@@ -18043,12 +18054,21 @@ function abrirEpisodio(){
 }
 
 // ---------- envelhecer ----------
+function viraAno(){
+  const a=P.age;
+  try{return ageUp()}catch(e){
+    falhaEscolha(e);if(!P?.vivo||P.age!==a)return '';
+    // o erro veio antes de o ano virar: vira o ano assim mesmo
+    P.age++;P.used=[];P.tempo=novoTempo();P.intervalos=P.job?[{diaInicio:1,diaFim:null,anualCent:cent((P.job.sal||0)*13),cargo:P.job.n,trilha:P.job.trilha}]:[];newYear();return '';
+  }
+}
 function confirmarAno(){
+  if(open&&!pausaFila&&$('modal').hidden){open=false;if(Q.length)return next()}
   if(!P?.vivo||open||P.episodio||P.reality)return;
-  const p=previsao();
-  const resumo=P.age<17?'':`\nReceitas previstas: ${R$(p.receita)} · Despesas: ${R$(p.despesa)}.\nCaixa previsto: ${R$(P.m+p.receita-p.despesa)}.`;
+  let p=null;try{p=previsao()}catch(e){falhaEscolha(e)}
+  const resumo=P.age<17||!p?'':`\nReceitas previstas: ${R$(p.receita)} · Despesas: ${R$(p.despesa)}.\nCaixa previsto: ${R$(P.m+p.receita-p.despesa)}.`;
   ask('Avançar um ano',`Você vai completar ${P.age+1} ${P.age===0?'ano':'anos'} em ${year()+1}.`+resumo,[
-    ['Avançar um ano',ageUp],['Continuar neste ano',()=>{}]
+    ['Avançar um ano',viraAno],['Continuar neste ano',()=>{}]
   ]);
 }
 
@@ -26565,7 +26585,19 @@ function efeitoInvasao(){
 }
 
 // ---------- salvar ----------
-function save(){try{if(P)localStorage.setItem('vida-br',JSON.stringify(P))}catch(e){}}
+let semEspaco=false;
+function save(){
+  if(!P)return;let j;try{j=JSON.stringify(P)}catch(e){return}
+  try{voltaPilha()}catch(e){}
+  while(true){
+    try{localStorage.setItem('vida-br',j);semEspaco=false;return}
+    catch(e){
+      if(VOLTA?.length){VOLTA.shift();try{if(VOLTA.length)localStorage.setItem('vida-br-volta2',JSON.stringify(VOLTA));else voltaLimpar()}catch(z){voltaLimpar()}continue}
+      if(!semEspaco){semEspaco=true;try{mostrarResultado('O navegador não está deixando salvar. Se você fechar o jogo agora, volta para o último ano salvo. Saia do modo anônimo ou libere espaço.','')}catch(z){}}
+      return;
+    }
+  }
+}
 function toStart(){P=null;voltaLimpar();aplicarEstadoHud();ultimaVista=null;ultimoLog='';closeSheet();try{localStorage.removeItem('vida-br')}catch(e){}show('start');sortearNascimento();preview()}
 $('newb').onclick=()=>{if(open||!P)return;if(!P.vivo&&herdeirosVivos().length){escolhaFimDeVida('Quem continua a história da família?');return}ask('Começar uma nova vida','A vida atual será substituída. Quer continuar?',[
   ['Continuar jogando',()=>''],['Começar nova vida',()=>{Q.length=0;toStart();return''}]
@@ -26790,6 +26822,8 @@ function migrate(p){
   for(const x of p.familia||[])for(const k of ['papel','vinculo'])if(/^Avó (?:mat|pat)erno$/.test(x[k]||''))x[k]=x[k].replace(/o$/,'a');
   p.nuc={...novoNuc(),...(p.nuc||{})};p.clima={...novoClima(),...(p.clima||{})};p.futuro={...novoFuturo(),...(p.futuro||{})};
   p.versao=2;
+  if(p.episodio&&!EPISODIOS[p.episodio])p.episodio=null;
+  if(p.reality&&!REALITIES[p.reality.id])p.reality=null;
   p.livro??=[];
   p.caixaCent??=cent(Math.max(0,p.m||0));
   p.div??=[];
