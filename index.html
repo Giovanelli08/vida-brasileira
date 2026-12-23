@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.56</title>
+<title>Vida Brasileira — 0.57</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -345,6 +345,10 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 .tw-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tw-cat button{min-width:0;padding:10px;border-radius:12px;border:2px solid var(--linha);background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}.tw-cat button[aria-pressed=true]{border-color:#7c4dcc;background:light-dark(#f1eafc,#2a1f3d)}.tw-cat button:disabled{opacity:.5}.tw-cat b,.tw-cat small{display:block}.tw-cat b{font:700 14px/1.2 Rubik,system-ui}.tw-cat small{font-size:11.5px;color:var(--mu);margin-top:2px}
 @media(max-width:760px){.xz-m{grid-template-columns:minmax(0,1fr);padding:8px 10px}.xz-j{width:100%}.xz-n ol{max-height:92px;min-height:44px}.xz-n .tw-chat{height:150px}.tw-m{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)}.tw-top .mz-tit b{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.mz .tw-alvo{animation:none}.tw-al{transition:none}}
+/* 0.57: ranking do UFC */
+.ufc-cats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.ufc-cats button{padding:8px 12px;min-height:40px;border:1px solid #991b1b55;border-radius:20px;background:none;color:inherit;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}.ufc-cats [aria-pressed=true]{background:#991b1b;color:#fff}
+.ufc-rk{display:grid;gap:5px}.ufc-l{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,currentColor 5%,transparent)}.ufc-l>i{font:800 18px/1 Rubik,system-ui;text-align:center;font-style:normal}.ufc-l b{display:block;font-size:14.5px}.ufc-l small{display:block;opacity:.8;font-size:12px}.ufc-l .pq{opacity:.65}.ufc-l.camp{outline:2px solid #d4a017}.ufc-l.eu{background:#991b1b;color:#fff}
+.ufc-l button{min-height:42px;padding:0 13px;border:0;border-radius:11px;background:#991b1b;color:#fff;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}.ufc-l button:disabled{background:#8888;cursor:default}
 /* 0.56: superpoderes */
 .mz.hb{--mf:#0d1020;--mp2:#232a4a;--ml:#3b4470;--mt:#f2f4ff;--ms:#aab3d8;--am:#ffd23f}.mz.hb .mz-top{background:linear-gradient(#26305c,#161c38)}
 .hb-ar{position:relative;flex:1;min-height:220px;overflow:hidden;background:radial-gradient(circle at 78% 45%,color-mix(in srgb,var(--c) 55%,transparent),transparent 48%),linear-gradient(#1a2148,#46325e 62%,#b3586a)}
@@ -887,7 +891,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.56</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.57</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -915,7 +919,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.56</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.57</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -8718,7 +8722,7 @@ function mmaBloqueioLuta(org){
 }
 function mmaTituloLiberado(){
   const m=P.mma;
-  return !!(m&&m.contrato&&!m.campeao&&m.rankPos!=null&&m.rankPos<=4&&m.seq>=2);
+  return !!(m&&m.contrato&&!m.campeao&&m.rankPos!=null&&(m.rankPos<=4&&m.seq>=2||m.rankPos===1&&m.seq>=1));
 }
 const mmaRankNome=m=>m.campeao?'Campeão do UFC':m.rankPos!=null?(m.rankPos===0?'Campeão':'#'+m.rankPos+' do ranking do UFC'):m.contrato?'Sem ranking no UFC':'';
 // bolsa em reais
@@ -8736,7 +8740,8 @@ function mmaBolsa(org,ctx){
 }
 // ---------- camp e pré-luta ----------
 function mmaMontarLuta(org,ctx,rankOp){
-  const m=P.mma,op=mmaAdversario(org,rankOp);
+  const m=P.mma,alvo=ctx.alvo&&ufcLista().find(f=>f.id===ctx.alvo),op=alvo?ufcOponente(alvo,rankOp):mmaAdversario(org,rankOp);
+  if(alvo?.raiva){alvo.raiva=0;for(const k in op.dom)op.dom[k]=cl(op.dom[k]+3)}
   const rounds=ctx.titulo||ctx.defesa?5:org.ufc&&m.rankPos!=null&&m.rankPos<=5&&chance(.3)?5:org.rounds;
   return {org,op,rounds,tempo:org.t===0?3:5,ctx,rd:1,passo:0,pos:'pe',rp:[0,0],dr:[0,0],pts:[0,0],dano:[0,0],fad:[0,0],mom:0,cards:[[0,0],[0,0],[0,0]],relato:[],fim:null,bonus:{str:0,wr:0,gr:0}};
 }
@@ -8745,13 +8750,11 @@ function mmaIniciar(org,ctx={}){
   if(!(ctx.titulo||ctx.defesa)&&mmaBloqueioLuta(org))return false;
   let rankOp;
   if(org.ufc){
-    if(ctx.titulo){rankOp=0}
-    else if(ctx.defesa){rankOp=rnd(1,3)}
-    else{
-      const p=m.rankPos;
-      if(p==null)rankOp=chance(.55)?null:rnd(11,15);
-      else{rankOp=cl(p+rnd(-3,3),1,15);if(rankOp===p)rankOp=Math.min(15,p+1)}
-    }
+    // 0.57: os adversários saem do ranking, que é o mesmo da tela
+    if(ctx.titulo)ctx={...ctx,alvo:ufcNaPos(0).id};
+    else if(ctx.defesa)ctx={...ctx,alvo:ctx.alvo||ufcNaPos(rnd21(1,3)).id};
+    else if(!ctx.alvo&&(m.rankPos!=null||ch21(.5)))ctx={...ctx,alvo:ufcSorteia()?.f.id};
+    rankOp=ctx.alvo?ufcRankDe(ctx.alvo):null;
   }
   const lt=mmaMontarLuta(org,ctx,rankOp),op=lt.op,rounds=lt.rounds,tempo=lt.tempo;
   const cr=org.camp,F=mmaForca();
@@ -8994,16 +8997,7 @@ function mmaFimLuta(lt,res){
   if(org.ufc){
     m.ufcLutas++;
     if(m.contrato)m.contrato.lutas--;
-    const r=lt.op.rank;
-    if(lt.ctx.titulo&&v){m.campeao=true;m.rankPos=0;m.defesas=0;m.cinturoes.push({ano:year(),cat:m.cat});m.titulos.push({ano:year(),n:'Campeão do UFC · '+m.cat});m.fama=cl(m.fama+14);txt+='Você é o novo campeão do UFC! '}
-    else if(lt.ctx.defesa){if(v){m.defesas++;m.fama=cl(m.fama+3);txt+='Cinturão defendido ('+m.defesas+'ª defesa). '}else{m.campeao=false;m.rankPos=1;txt+='Você perdeu o cinturão. '}}
-    else if(v){
-      if(m.rankPos==null){m.rankPos=r!=null?Math.min(15,r+rnd(0,1)):(m.ufcLutas>=3?15:null)}
-      else{m.rankPos=r!=null&&r<m.rankPos?Math.max(1,r+rnd(0,1)):Math.max(1,m.rankPos-rnd(0,1))}
-    }else if(!emp){
-      if(m.rankPos!=null){m.rankPos+=rnd(1,3);if(m.rankPos>15)m.rankPos=null}
-    }
-    if(m.rankPos!=null&&!m.campeao)txt+='Ranking: #'+m.rankPos+'. ';
+    txt+=ufcResultado(lt,v,emp);
   }
   // marcos
   if(t>m.tierMax&&(v||emp)){m.tierMax=t;mmaReg('Marco','Chegou a '+MMA_TIER_NOME[t].toLowerCase());log('Você chegou ao nível '+MMA_TIER_NOME[t].toLowerCase()+' do MMA.',G)}
@@ -9087,6 +9081,7 @@ function anoMMA(){
   const m=P.mma;if(!m)return;
   m.usos={};
   if(m.aposentado)return;
+  ufcAno();
   if(m.parou){m.cond=cl(m.cond-3);m.int=cl(m.int-1);return}
   const g=mmaGym(),R=JJ_RITMOS[m.ritmo];
   const mens=P.age>=18?g.mens*12*R.custo:0;
@@ -9109,22 +9104,124 @@ function anoMMA(){
   if(P.age>=48){m.aposentado=true;mmaReg('Aposentadoria','Aposentou-se aos '+P.age+' anos')}
 }
 
+// ---------- ranking do UFC (0.57): 16 rivais fixos por categoria, o campeão e os 15 da lista ----------
+const UFC_BR=['🇧🇷',['Rafael','Diego','Wallace','Caio','Renan','Jailton','Vinícius'],['Jéssica','Amanda','Taila','Bruna','Karine','Luana'],['Moreira','Santana','Nunes','Ferraz','Barbosa','Teixeira','do Vale']];
+const UFC_NOMES={Brasil:UFC_BR,'Estados Unidos':['🇺🇸',['Tyler','Marcus','Cody','Jamal','Bryce'],['Kayla','Tracy','Miranda','Casey'],['Hawkins','Reed','Sullivan','Coleman','Briggs']],'Rússia':['🇷🇺',['Ruslan','Timur','Zaur','Shamil','Murad'],['Irina','Yana','Darya','Liliya'],['Magomedov','Aliev','Gadzhiev','Omarov','Volkov']],Inglaterra:['🇬🇧',['Leon','Callum','Nathan','Jack'],['Molly','Ellie','Grace','Lucy'],['Whitfield','Ashcroft','Barnes','Holloway']],'Japão':['🇯🇵',['Kenta','Ryo','Daiki','Hiroshi'],['Mizuki','Rina','Ayaka','Kanna'],['Tanabe','Kuroda','Ishikawa','Mori']],'Austrália':['🇦🇺',['Jake','Lachlan','Tai','Cooper'],['Jess','Tahlia','Bec','Chelsea'],['Mitchell','Walker','Tuala','Harding']],'Geórgia':['🇬🇪',['Giorgi','Luka','Levan','Irakli'],['Nino','Tamar','Mariam','Liana'],['Beridze','Kapanadze','Lomidze','Gelashvili']],'México':['🇲🇽',['Diego','Emiliano','Santiago','Raúl'],['Ximena','Valeria','Regina','Alexa'],['Quintero','Salcedo','Villaseñor','Ocampo']],Irlanda:['🇮🇪',['Conall','Sean','Declan','Ronan'],['Aoife','Sinéad','Niamh','Ciara'],['Doyle','Brennan','Gallagher','Keane']],'Nigéria':['🇳🇬',['Emeka','Tunde','Chidi','Femi'],['Ngozi','Amara','Folake','Zainab'],['Okafor','Adeyemi','Balogun','Eze']],'Polônia':['🇵🇱',['Mateusz','Kacper','Marcin','Jan'],['Agnieszka','Karolina','Zofia','Marta'],['Kowalczyk','Zieliński','Wójcik','Nowicki']],'Coreia do Sul':['🇰🇷',['Min-jun','Seung-ho','Dong-hyun','Tae-woo'],['Ji-yeon','Seo-yun','Ha-na','Yu-jin'],['Kang','Choi','Jung','Yoon']]};
+const ufcEst=e=>P.g==='F'&&{trocador:'trocadora',lutador:'lutadora de quedas',completo:'lutadora completa'}[e]||MMA_ESTILOS[e].n;
+const ufcNome=(pais,g)=>{const N=UFC_NOMES[pais];return pick21(N[g==='F'?2:1])+' '+pick21(N[3])};
+function ufcNovo(rank,usados){ // rank 0 é o campeão; os nomes não se repetem na categoria
+  const pais=ch21(.3)?'Brasil':pick21(Object.keys(UFC_NOMES)),estilo=pick21(Object.keys(MMA_ESTILOS));let nome=ufcNome(pais,P.g);
+  for(let i=0;i<20&&usados.has(nome);i++)nome=ufcNome(pais,P.g);usados.add(nome);
+  const v=rnd21(11,17)+Math.round((16-rank)*.5);P.mma.nid=(P.mma.nid||0)+1;
+  return {id:'u'+P.mma.nid,nome,ap:ch21(.6)?pick21(MMA_APELIDOS):'',pais,estilo,s:rank===0?rnd21(90,95):Math.round(66+(16-rank)*1.55)+rnd21(-2,2),a:rnd21(23,34),v,d:rnd21(rank?1:0,rank>8?5:3),q:rnd21(48,80),fin:rnd21(35,85),euV:0,euD:0};
+}
+function ufcLista(cat=P.mma.cat){const R=P.mma.rks??={};if(!R[cat]){const u=new Set();R[cat]=Array.from({length:16},(_,i)=>ufcNovo(i,u))}return R[cat]}
+// a sua posição fica em rankPos; a lista guarda só os rivais, e quem está abaixo de você desce uma casa
+function ufcQuadro(cat=P.mma.cat){
+  const m=P.mma,L=ufcLista(cat),meu=cat===m.cat&&m.contrato?(m.campeao?0:m.rankPos):null;
+  const T=L.map(f=>({f}));if(meu!=null)T.splice(meu,0,{eu:true});return T.slice(0,16).map((x,r)=>({...x,r}));
+}
+const ufcRankDe=id=>ufcQuadro().find(x=>x.f?.id===id)?.r;
+const ufcNaPos=r=>ufcQuadro()[r]?.f;
+function ufcOponente(f,r){
+  const E=MMA_ESTILOS[f.estilo],k=(x,i)=>cl(f.s+x+((f.q*7+i*13)%7)-3);
+  return {id:f.id,nome:f.nome.split(' ')[0]+(f.ap?' “'+f.ap+'” ':' ')+f.nome.split(' ').slice(1).join(' '),pais:f.pais,skill:f.s,estilo:f.estilo,estiloN:ufcEst(f.estilo),dom:{str:k(E.str,1),wr:k(E.wr,2),gr:k(E.gr,3)},cond:cl(f.s*.9+(f.q%9)-2),queixo:f.q,v:f.v,d:f.d,rank:r??null,equipe:'Equipe própria'};
+}
+// a organização marca de preferência quem está acima, para a vitória valer alguma coisa
+function ufcSorteia(){const p=P.mma.rankPos,L=ufcQuadro().filter(x=>x.f&&x.r>0&&(p==null?x.r>=11:x.r>=p-4&&x.r<=p+2)),A=L.filter(x=>p!=null&&x.r<p);return pick21(A.length&&ch21(.7)?A:L)}
+function ufcResultado(lt,v,emp){ // devolve o texto da nova posição
+  const m=P.mma,r=lt.op.rank,p0=m.rankPos,L=ufcLista(),f=L.find(x=>x.id===lt.op.id);let txt='';
+  if(f&&!emp){if(v){f.d++;f.euV++}else{f.v++;f.euD++}}
+  if(lt.ctx.titulo&&v){m.campeao=true;m.rankPos=0;m.defesas=0;m.cinturoes.push({ano:year(),cat:m.cat});m.titulos.push({ano:year(),n:'Campeão do UFC · '+m.cat});m.fama=cl(m.fama+14);return 'Você é '+A('o novo campeão','a nova campeã')+' do UFC! '}
+  if(lt.ctx.defesa){
+    if(v){m.defesas++;m.fama=cl(m.fama+3);return 'Cinturão defendido ('+m.defesas+'ª defesa). '}
+    if(emp)return 'Empate: o cinturão continua com você. ';
+    m.campeao=false;m.rankPos=1;if(f){L.splice(L.indexOf(f),1);L.unshift(f)}return 'Você perdeu o cinturão e agora é #1 do ranking. ';
+  }
+  if(v){
+    if(p0==null)m.rankPos=r!=null&&r>0?r:m.ufcLutas>=2?15:null;
+    else m.rankPos=r!=null&&r>0&&r<p0?r:Math.max(1,p0-1);
+  }else if(!emp&&p0!=null){m.rankPos=p0+(r!=null&&r>p0?Math.min(3,r-p0):1);if(m.rankPos>15)m.rankPos=null}
+  const p=m.rankPos;
+  if(p==null)txt=p0!=null?'Você saiu do top 15. ':v?'Mais uma vitória e você entra no ranking. ':'';
+  else txt=p0==null?`Você entrou no ranking: #${p}. `:p<p0?`Ranking: subiu de #${p0} para #${p}. `:p>p0?`Ranking: caiu de #${p0} para #${p}. `:`Ranking: #${p}. `;
+  if(p!=null&&mmaTituloLiberado())txt+='A disputa do cinturão está liberada. ';
+  return txt;
+}
+function ufcAno(){ // o resto da categoria também luta, envelhece e se aposenta
+  const m=P.mma;for(const cat in m.rks||{}){
+    const L=m.rks[cat],u=new Set(L.map(f=>f.nome)),minha=cat===m.cat&&m.contrato,camp=L[0].id;
+    for(let i=L.length-1;i>0;i--)if(ch21(i===1?(minha&&m.campeao?.3:.22):.34)){const a=L[i],b=L[i-1];[L[i],L[i-1]]=[b,a];a.v++;b.d++}
+    for(const f of L){f.a++;if(ch21(.5))f.v++;f.s=cl(f.s+(f.a<29?1:f.a>35?-2:0),60,96)}
+    for(let i=L.length-1;i>=0;i--)if(L[i].a>=37&&ch21(.4)||L[i].a>=41){const f=L.splice(i,1)[0];L.push(ufcNovo(15,u));if(minha&&i<6)log(`UFC: ${f.nome} se aposentou aos ${f.a} anos, e a fila andou no ${cat.toLowerCase()}.`)}
+    L.forEach((f,i)=>{const alvo=i?Math.round(66+(16-i)*1.55):92;f.s=Math.round(f.s+(alvo-f.s)*.4)});
+    if(minha&&!m.campeao&&L[0].id!==camp)log(`UFC: ${L[0].nome} (${L[0].pais}) é ${A('o novo campeão','a nova campeã')} do ${cat.toLowerCase()}.`);
+  }
+}
+// ---------- desafios ----------
+const UFC_MAX_DESAFIO=4,ufcAlcance=()=>P.mma.fama>=60?8:P.mma.fama>=35?6:5;
+const ufcRecusou=f=>P.mma.nao?.y===year()&&P.mma.nao.l.includes(f.id);
+function ufcBloqueio(x){
+  const m=P.mma,f=x.f,camp=m.campeao;if(!f)return 'É você';if(!m.contrato)return 'Exige contrato com o UFC';
+  const b=mmaBloqueioLuta({...MMA_ORG.ufc,ufc:0,t:4});if(b)return b;
+  if(camp)return x.r>5?'A defesa é contra alguém do top 5':'';
+  if(x.r===0)return mmaTituloLiberado()?'':'Exige top 4 e 2 vitórias seguidas, ou ser #1 com 1 vitória';
+  if(ufcRecusou(f))return 'Recusou neste ano';if(mmaUsos('desafio')>=UFC_MAX_DESAFIO)return `Limite de ${UFC_MAX_DESAFIO} desafios por ano`;
+  if(m.rankPos==null)return x.r<11?'Sem ranking, só do #11 ao #15':'';
+  return m.rankPos-x.r>ufcAlcance()?`Só até ${ufcAlcance()} posições acima`:'';
+}
+function ufcChance(x,tom=0){const m=P.mma,p=m.rankPos??16,dif=p-x.r;return cl(.78-Math.max(0,dif-1)*.1+m.seq*.05+m.fama*.003+tom+(dif<0?.15:0)+(x.f.euV>x.f.euD?.1:0),.15,.97)}
+function ufcDesafiar(id){
+  const m=P.mma;if(!m||m.aposentado)return false;const x=ufcQuadro().find(z=>z.f?.id===id);if(!x||ufcBloqueio(x))return false;
+  const f=x.f,org=MMA_ORG.ufc,h=f.euV+f.euD?` Entre vocês: ${mmaPl(f.euV,'vitória sua','vitórias suas')} e ${mmaPl(f.euD,'derrota','derrotas')}.`:'';
+  if(m.campeao)return mmaIniciar(org,{defesa:1,alvo:id});if(x.r===0)return mmaIniciar(org,{titulo:1});
+  const tenta=tom=>{
+    mmaGastar('desafio');
+    if(ch21(ufcChance(x,tom?.14:0))){if(tom){m.fama=cl(m.fama+1.5);f.raiva=1}log(`Desafio aceito: ${f.nome}, #${x.r} do ${m.cat.toLowerCase()}.`,G);mmaIniciar(org,{alvo:id});return ''}
+    if(m.nao?.y!==year())m.nao={y:year(),l:[]};m.nao.l.push(id);if(tom)m.fama=cl(m.fama+1);
+    return [pick21([`${f.nome} disse que só luta com quem está acima.`,`O empresário de ${f.nome} pediu "um nome maior".`,`${f.nome} alegou uma lesão no dedinho. Foi visto numa balada no mesmo dia.`])+(tom?' A torcida ficou do seu lado.':'')+' Você pode desafiar outra pessoa.',''];
+  };
+  ask('🥊 Desafio · #'+x.r+' '+f.nome,`${f.pais} · cartel ${f.v}-${f.d} · ${ufcEst(f.estilo)}.${h} Se vencer, você ${m.rankPos==null||x.r<m.rankPos?'assume a posição #'+x.r:'sobe uma posição'}. Como você chama para a luta?`,[
+    [`Pedir a luta com respeito · chance de ${Math.round(ufcChance(x)*100)}%`,()=>tenta(0)],
+    [`Provocar no microfone · chance de ${Math.round(ufcChance(x,.14)*100)}%, mas ${P.g==='F'?'ela':'ele'} vem com raiva`,()=>tenta(1)],
+    ['Deixar para depois',()=>'']],false,{});
+  return true;
+}
+// ---------- a tela do ranking ----------
+let ufcVer='';
+function renderUFC(){
+  const m=P.mma,C=mmaClasses().map(c=>c[0]);if(!C.includes(ufcVer))ufcVer=m.cat;const minha=ufcVer===m.cat,Q0=ufcQuadro(ufcVer);
+  let h=`<div class="pol-hero" style="--pc:#991b1b"><div class="pol-ico">🏆</div><div><b>Ranking do UFC</b><small>${esc(ufcVer)} · ${year()}</small></div></div><div class="ufc-cats">${C.map((c,i)=>`<button data-k="mma:vercat:${i}" aria-pressed="${c===ufcVer}">${esc(c.replace('Peso ',''))}</button>`).join('')}</div>`;
+  if(minha){
+    const p=m.rankPos;h+=uiFatos([['A sua posição',!m.contrato?'Sem contrato com o UFC':mmaRankNome(m)],['Lutas neste ano',`${mmaLutasAno()} de ${MMA_MAX_LUTAS}`],['Desafios neste ano',`${mmaUsos('desafio')} de ${UFC_MAX_DESAFIO}`],['Disputa do cinturão',m.campeao?`Com você · ${mmaPl(m.defesas,'defesa','defesas')}`:!m.contrato?'Precisa de contrato':mmaTituloLiberado()?'Liberada: desafie quem tem o cinturão':p==null?'Entre no top 15 primeiro':p===1?'Falta 1 vitória':p<=4?`Faltam ${2-Math.min(2,m.seq)} vitórias seguidas`:'Chegue ao top 4']]);
+    h+='<p class="relmuted">Vencer alguém acima de você dá a posição dessa pessoa. Vencer alguém abaixo sobe uma posição.</p>';
+  }else h+='<p class="relmuted">Você está vendo outra categoria. Os desafios valem só na sua.</p>';
+  h+='<div class="ufc-rk">'+Q0.map(x=>{const nr=x.r===0?'👑':x.r;
+    if(x.eu)return `<div class="ufc-l eu"><i>${nr}</i><div><b>${esc(nomeCurto(P.nome))} (você)</b><small>${m.cartel.v}-${m.cartel.d}${m.cartel.e?'-'+m.cartel.e:''} · ${mmaPl(m.seq,'vitória seguida','vitórias seguidas')}</small></div></div>`;
+    const f=x.f,bl=minha&&!m.aposentado?ufcBloqueio(x):'',hh=f.euV+f.euD?` · contra você: ${f.euD}-${f.euV}`:'';
+    return `<div class="ufc-l${x.r===0?' camp':''}"><i>${nr}</i><div><b>${UFC_NOMES[f.pais][0]} ${esc(f.nome)}</b><small>${f.v}-${f.d} · ${esc(ufcEst(f.estilo))} · ${f.a} anos${hh}</small>${bl&&m.contrato&&!mmaBloqueioLuta({...MMA_ORG.ufc,ufc:0,t:4})?`<small class="pq">${esc(bl)}</small>`:''}</div>${minha&&!m.aposentado?`<button data-k="mma:desafiar:${f.id}" ${bl?'disabled':''} aria-label="${m.campeao?'Defender contra':'Desafiar'} ${esc(f.nome)}">${m.campeao?'Defender':x.r===0?'Cinturão':'Desafiar'}</button>`:''}</div>`}).join('')+'</div>';
+  if(minha&&!m.aposentado){const b=m.contrato?mmaBloqueioLuta({...MMA_ORG.ufc,ufc:0,t:4}):'Exige contrato com o UFC';if(b)h+=`<p class="relmuted">Desafios indisponíveis agora: ${esc(b.toLowerCase())}.</p>`}
+  return h;
+}
+
 // ---------- telas do MMA e das artes ----------
 let mmaAba='mma';
 const mmaPl=(n,s,p)=>n+' '+(n===1?s:p);
 const MMA_DOM_N={str:'Trocação',wr:'Quedas',gr:'Chão'};
 function mmaNav(){
-  const itens=[['mma','🥊 MMA']];
+  const itens=[['mma','🥊 MMA']];if(P.mma)itens.push(['ufc','📊 Ranking']);
   if(P.age>=4||P.jj)itens.push(['bjj','🥋 Jiu-Jitsu']);
   for(const a of ARTES)if(P.age>=a.minAge-1||artS(a.id))itens.push([a.id,a.ico+' '+a.n.replace(' (Luta Olímpica)','').replace(' Esportiva','')]);
   return `<div class="subtabs mmanav" role="tablist">${itens.map(([k,t])=>`<button data-k="mma:aba:${k}" aria-pressed="${mmaAba===k}">${esc(t)}</button>`).join('')}</div>`;
 }
 function renderMMA(){
   if(temNanismo())return AVISO_NANISMO.luta;
-  if(mmaAba!=='mma'&&mmaAba!=='bjj'&&!ARTE_ID[mmaAba])mmaAba='mma';
+  if(mmaAba==='ufc'&&!P.mma)mmaAba='mma';
+  if(!['mma','bjj','ufc'].includes(mmaAba)&&!ARTE_ID[mmaAba])mmaAba='mma';
   let h=mmaNav();
   if(mmaAba==='mma')return h+renderMMAHome();
   if(mmaAba==='bjj')return h+renderJJ();
+  if(mmaAba==='ufc')return h+renderUFC();
   return h+renderArte(mmaAba);
 }
 function artFaixaHtml(a,st){
@@ -9173,13 +9270,14 @@ function renderMMAHome(){
     h+=uiBtn('mma:ritmo','Mudar o ritmo de treino','Atual: '+JJ_RITMOS[m.ritmo].n+' · carga total '+artCarga()+'/'+MMA_CARGA,'');
     h+=uiBtn('mma:pausar',m.parou?'Voltar a treinar':'Pausar os treinos','','');
     h+='<h5>🏆 Lutas</h5>';
+    h+=uiBtn('mma:aba:ufc','📊 Ver o ranking e desafiar',m.contrato?mmaRankNome(m):'Os 15 melhores e quem tem o cinturão','');
     h+=`<p class="relmuted">${MMA_MAX_LUTAS-mmaLutasAno()} luta(s) restante(s) neste ano. O resultado depende do que você treinou nas artes marciais: quem só sabe trocar é derrubado, quem só sabe o chão leva soco no caminho.</p>`;
     if(m.campeao)h+=uiBtn('mma:defesa','Defender o cinturão do UFC','Luta de 5 rounds contra um desafiante do top 3 · defesas: '+m.defesas,mmaBloqueioLuta({...MMA_ORG.ufc,ufc:0,t:4}));
     else if(mmaTituloLiberado())h+=uiBtn('mma:titulo','Disputar o cinturão do UFC ('+m.cat.toLowerCase()+')','Você ganhou a chance: luta de 5 rounds contra o campeão',mmaBloqueioLuta({...MMA_ORG.ufc,ufc:0,t:4}));
     for(const o of MMA_ORGS){
       if(o.t===0&&m.pro)continue;
       const bl=mmaBloqueioLuta(o);
-      const sub=o.ufc?(m.contrato?'Luta do card, contra um rival do seu ranking · '+R$(o.viagem)+' de viagem':'Assine contrato: vença o Contender Series, o Jungle Fight ou acumule cartel')
+      const sub=o.ufc?(m.contrato?'O UFC escolhe o adversário; para escolher, use o ranking · '+R$(o.viagem)+' de viagem':'Assine contrato: vença o Contender Series, o Jungle Fight ou acumule cartel')
         :`${o.d} · ${o.mes}${o.bolsa[1]?' · bolsa '+R$(o.bolsa[0])+' a '+R$(o.bolsa[1]):''}${o.viagem?' · viagem '+R$(o.viagem):''}`;
       h+=uiBtn('mma:lutar:'+o.id,(o.t===0?'Lutar: ':'Lutar no ')+o.n,sub,bl);
     }
@@ -9268,6 +9366,8 @@ function executarMMA(k){
       case'ritmo':return mmaRitmo();
       case'pausar':return mmaPausar();
       case'lutar':return MMA_ORG[id]?mmaIniciar(MMA_ORG[id]):false;
+      case'vercat':ufcVer=mmaClasses()[+id]?.[0]||'';renderSheet();return true;
+      case'desafiar':return ufcDesafiar(id);
       case'titulo':return mmaTitulo(false);
       case'defesa':return mmaTitulo(true);
       case'trocar':return mmaTrocar(id);
