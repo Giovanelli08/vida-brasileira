@@ -4,6 +4,17 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.65 — Astronauta
+
+- **🚀 Carreira completa:** começa aos 6 anos, com luneta e olimpíada de astronomia, passa por inglês, aulas de voo, mergulho, laboratório e mestrado, e chega à NASA pela cidadania americana ou pela vaga brasileira.
+- **Seleção:** currículo, prova técnica, exames, dinâmica de grupo e entrevista. Quem reprova pode tentar de novo.
+- **Treinamento:** oito módulos em dois anos, até o broche de prata.
+- **Seis minigames:** decolagem, acoplagem, pouso, caminhada espacial, reentrada e centrífuga, com botões na tela ou teclado.
+- **Cinco missões:** estação, Lua, base lunar, Marte e a Porta, com tripulação, checagem de lançamento, ossos, radiação e emblemas.
+- **Galáxia:** 30 sistemas, 12 tipos de mundo, 14 povos com conversas, presentes e tratados, criaturas geradas para cada vida, ruínas e um Conselho.
+- **Eventos:** 60 antes do espaço, 62 depois, 40 a bordo e 18 na superfície de outros mundos.
+- Três cursos novos (Física, Astronomia e Engenharia Aeroespacial), seis cenas de despedida e uma cena no filme da vida.
+
 ## Versão 0.64 — Golpes e vilões
 
 - **🥋 150 golpes:** cada um dos 30 poderes ganhou cinco golpes próprios, com nome, texto, animação e som. Os dez poderes ruins também.
