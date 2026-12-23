@@ -4,6 +4,16 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.59 — O filme da vida
+
+- **🎬 Filme da vida:** ao morrer, o jogo monta um curta com os momentos marcantes do diário. O botão aparece depois da cena final e na janela de fim de vida.
+- **Cenas da época:** 48 quadros desenhados com a idade, a aparência, a família e a região da pessoa. A partir desta versão, o jogo guarda o visual de cada fase da vida.
+- **Trilha própria:** cada vida tem um tema de quatro notas, que volta em outros tons conforme a cena.
+- **Título, gênero, elenco, números, críticas** e uma cena depois dos créditos, que muda conforme a história.
+- **Salvar vídeo e cartaz:** o vídeo sai em pé, no formato dos stories, e o cartaz sai em PNG. Tudo é feito no aparelho e nada é enviado.
+- **Cuidado:** assuntos de violência sofrida, sexo e recaída ficam só no diário. Em mortes de crianças e outras mortes delicadas, o filme não faz piada.
+- Correção: "escondenda quem você é" virou "escondendo quem você é".
+
 ## Versão 0.58 — Guerra nuclear, aquecimento global e máquina do tempo
 
 - **☢️ Guerra nuclear** (evento muito raro, a partir de 2029): primeiro vem a tensão entre as potências, que pode esfriar. Se as bombas caírem, só entra no abrigo quem é rico, influente, tem cargo ou é da família de alguém assim. O resto tenta sobreviver do lado de fora.
