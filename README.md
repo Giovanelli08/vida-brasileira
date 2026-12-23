@@ -4,6 +4,15 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.64 — Golpes e vilões
+
+- **🥋 150 golpes:** cada um dos 30 poderes ganhou cinco golpes próprios, com nome, texto, animação e som. Os dez poderes ruins também.
+- **Efeitos:** dano alto, atordoar, dano contínuo, enfraquecer, quebrar a guarda, proteger, curar, salvar pessoas e recuperar energia.
+- **Domínio:** o primeiro golpe vem com o poder, e os outros chegam com 15%, 35%, 60% e 85% de domínio. O quinto é o supremo. Usar um golpe em batalha rende até três estrelas de prática.
+- **Sala de treino:** dá para ver qualquer golpe em ação contra o João-Bobo, sem gastar ação do ano.
+- **🦹 Vilões com aparência:** os 14 supervilões e os 4 heróis rivais têm corpo, figurino e ataques animados. O personagem luta de corpo inteiro, com a capa e a cor escolhidas.
+- Retratos nas listas, cartazes de procurados e presos, e ilustração nos encontros com vilões.
+
 ## Versão 0.63 — Pets
 
 - **397 raças de cachorro e 85 de gato**, cada uma desenhada com corpo, orelha, rabo, pelo e pelagem próprios. A lista segue a FCI e as principais associações de gatos, com as raças brasileiras. O catálogo tem busca, filtro de porte e escolha de pelagem.
