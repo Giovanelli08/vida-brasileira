@@ -4,6 +4,13 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.61 — Vidas que travavam
+
+- **Travas corrigidas:** técnico de futebol ou comentarista que perdia o emprego no mesmo ano ainda recebia pergunta sobre o contrato, e a janela ficava aberta sem responder. O mesmo acontecia com um evento de colega de trabalho e com propostas da carreira adulta.
+- **Erro não trava mais:** se uma escolha falhar por dentro, a vida segue. Uma pergunta sem opção livre ganha "Continuar", e o ano sempre vira.
+- **Salvar sempre:** se o navegador ficar sem espaço, o jogo apaga primeiro as cópias da volta no tempo. Se ainda assim não der, ele avisa.
+- Quem perde o emprego também perde o clube ou a emissora.
+
 ## Versão 0.60 — O casarão assombrado
 
 - **🏚️ Casarão à venda:** em Bens, a partir dos 18 anos, por 12% do preço de um imóvel. Ele conta como moradia.
