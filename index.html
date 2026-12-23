@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.54</title>
+<title>Vida Brasileira — 0.55</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -315,6 +315,36 @@ body{background:var(--bg) radial-gradient(1200px 500px at 0% 0%,light-dark(rgba(
 .mz .pk-r{min-height:42px;border-radius:12px;background:#0a2b2ee6;border:1px solid #ffffff40;font-weight:700;padding:0 10px}.pk-ctl .pk-r{grid-column:1/-1}
 .pk-cap{position:absolute;inset:0;display:grid;place-items:center;background:#02110fb8;padding:16px;overflow:auto}.pk-cap[hidden]{display:none}.pk-carta{width:min(400px,100%);display:grid;gap:8px;padding:16px;border-radius:20px;background:linear-gradient(#174642,#0f2f2e);text-align:center;box-shadow:0 20px 50px #000a}.pk-carta canvas{width:100%;height:auto}.pk-carta h3{margin:0;font:800 23px/1.15 Rubik,system-ui}.pk-carta p{margin:0}.pk-emo{font-size:60px;line-height:1.1}.pk-num{display:flex;gap:18px;justify-content:center}.pk-num b{font:800 20px Rubik,system-ui;color:var(--am)}.pk-selo{justify-self:center;padding:3px 12px;border-radius:9px;background:#34d399;color:#04271b;font-weight:800;font-size:13px}.pk-selo.tr{background:#ffc94d}.pk-duo{display:flex;flex-wrap:wrap;gap:8px}.pk-duo button{flex:1 1 100px}
 @media(prefers-reduced-motion:reduce){.mz .pk-g.fis.ja{animation:none}}
+/* 0.55: xadrez e Twitch */
+.mz.xz{--mf:#1f1a17;--mp2:#3a302a;--am:#e8c07a}.mz.xz .mz-top{background:linear-gradient(#3d3029,#2a211c)}
+.xz-m{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px;padding:12px max(12px,calc((100% - 940px)/2));align-content:start}
+.xz-j{width:min(100%,calc(100dvh - 250px));min-width:min(100%,300px);margin:auto;display:grid;gap:7px}.xz-l{display:flex;gap:8px;align-items:center;min-height:24px;font-size:14px}.xz-l small{color:var(--ms)}.xz-l span{margin-left:auto;font-size:15px;letter-spacing:-3px;color:var(--ms);white-space:nowrap}
+.xz-t{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-radius:8px;overflow:hidden;box-shadow:0 0 0 5px #5b4331,0 12px 34px #000a}
+.mz .xz-t button{position:relative;aspect-ratio:1;padding:0;border-radius:0;min-width:0;display:grid;place-items:center;overflow:hidden}.mz .xz-t .cl{background:#ecd9b6}.mz .xz-t .es{background:#a9754f}.mz .xz-t .ult{background:#d8c25c}.mz .xz-t .sel{background:#7fb069}.mz .xz-t .xq{background:radial-gradient(#ff4b3a 20%,#c9302c)}
+.mz svg.b,.mz svg.p{width:90%;height:90%;pointer-events:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1.5px 1px #0005)}svg.b{fill:#fffdf6;stroke:#2b1d12}svg.p{fill:#2a201b;stroke:#120b07}svg.b .l,svg.p .l{fill:none;stroke-width:1.5}svg.p .l{stroke:#cdbba3}svg.b .o{fill:#2b1d12}svg.p .o{fill:#e9dcc6;stroke:none}svg.b .c,svg.p .c{fill:none;stroke-width:2.6}
+.xz-t small,.xz-t em{position:absolute;font:700 10px/1 Rubik,system-ui;color:#5b3a22b0;pointer-events:none}.xz-t small{top:3px;left:3px}.xz-t em{right:3px;bottom:2px}.xz-t .es small,.xz-t .es em{color:#ffe9cbb8}
+.xz-t .pode::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#1f3d1fa0}.xz-t .cap::after{content:"";position:absolute;inset:4%;border-radius:50%;border:4px solid #1f3d1fa8}
+.xz-msg{margin:0;min-height:22px;text-align:center;font-weight:600}.xz-b{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.mz .xz-b button{flex:1 1 90px;min-height:42px;padding:0 8px;border-radius:10px;background:var(--mp2);font-weight:700;font-size:13px}
+.xz-n{display:flex;flex-direction:column;gap:10px;min-height:0}.xz-n ol{margin:0;padding:8px 8px 8px 34px;max-height:240px;min-height:60px;overflow:auto;background:#0004;border-radius:10px;font-size:13.5px;line-height:1.7}.xz-live .xz-n ol{max-height:120px}.xz-n .tw-chat{height:260px;border-radius:10px}.mz .xz-pr{height:72px;display:grid;place-items:center;background:#c79b6d}.mz.xz .pk-carta{background:linear-gradient(#4a392f,#2a211c)}.mz.xz .pk-r{background:#5b4638}.mz.xz .pk-r.xz-pr{background:#c79b6d}.mz.tw .pk-r{background:#6441a5}
+.mz.tw{--mf:#0e0e10;--mp:#18181b;--mp2:#26262c;--ml:#3a3a44;--mt:#efeff1;--ms:#adadb8;--am:#a970ff}
+.tw-top{display:flex;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(12px,calc((100% - 1100px)/2)) 8px;background:#18181b}.tw-on{padding:3px 7px;border-radius:5px;background:#eb0400;font-weight:800;font-size:11px;white-space:nowrap}.tw-vi{font-weight:700;font-size:13px;color:#ff8280;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw-bar{display:flex;gap:8px;align-items:center;padding:5px max(12px,calc((100% - 1100px)/2));background:#18181b;font-size:12px;font-weight:700;color:var(--ms)}.tw-bar i{flex:1;height:9px;border-radius:5px;background:#000;overflow:hidden}.tw-bar em{display:block;height:100%;width:30%;background:linear-gradient(90deg,#6441a5,#a970ff,#ff75e6);transition:width .3s}
+.tw-m{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 320px;width:100%;max-width:1100px;margin:auto}.tw-game{position:relative;overflow:hidden;background:#000;min-height:0;touch-action:none}.tw-game canvas{position:absolute;inset:0;width:100%;height:100%}
+.tw-chat{overflow:auto;padding:8px 10px;background:#18181b;font-size:13.5px;line-height:1.35;min-height:0}.tw-chat p{margin:0;padding:3px 4px;border-radius:5px;overflow-wrap:anywhere}.tw-chat .sis{color:#c8a6ff}.tw-chat .des{background:#4b2f7a}.tw-chat .eu{background:#2f2f38}
+.tw-area{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px 12px}.tw-area p{margin:0;padding:5px 14px;border-radius:9px;background:#000b;font:800 16px/1.25 Rubik,system-ui;text-align:center}.tw-area:has(.tw-alvo) p{position:absolute;top:8px}.tw-area .ok{color:#7dffb0;font-size:21px}.tw-area .no{color:#ffb0a6}
+.mz .tw-alvo{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(#fff 0 14%,#eb0400 15% 38%,#fff 39% 60%,#eb0400 61%);box-shadow:0 0 0 3px #0008,0 0 18px #eb0400;animation:twPop .16s}@keyframes twPop{from{transform:scale(.3)}}
+.tw-seq{display:flex;gap:6px}.tw-seq b{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:#000b;border:2px solid #fff5;font:800 19px Rubik,system-ui}.tw-seq .ok{background:#15803d}.tw-seq .ag{border-color:#ffd23f;box-shadow:0 0 12px #ffd23f}
+.tw-tec{display:grid;grid-template-columns:repeat(4,58px);gap:8px}.mz .tw-tec button{height:58px;border-radius:12px;background:#6441a5;font:800 22px Rubik,system-ui;box-shadow:0 4px 0 #3b2468}.mz .tw-tec button:active{transform:translateY(3px);box-shadow:none}
+.tw-tm{position:relative;width:min(86%,420px);height:30px;border-radius:10px;background:#000b;border:2px solid #fff6;overflow:hidden}.tw-tm em{position:absolute;top:0;bottom:0;background:#22c55e}.tw-tm i{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff}.mz.tw .pk-g{background:#a970ff;color:#14071f;box-shadow:0 4px 0 #5b2ea6;padding:0 30px;min-height:56px}
+.tw-mem{display:grid;grid-template-columns:repeat(3,56px);gap:7px}.mz .tw-mem button{height:56px;border-radius:12px;background:#2f2f3bd9;border:2px solid #fff5}.mz .tw-mem button:disabled{opacity:1}.mz .tw-mem .on{background:#ffd23f;box-shadow:0 0 18px #ffd23f}.mz .tw-mem .ok{background:#22c55e}
+.tw-cam{position:absolute;right:8px;bottom:8px;width:74px;height:74px;border-radius:10px;overflow:hidden;border:2px solid #a970ff;background:#2a1b45}.tw-cam svg{width:100%;height:100%}
+.tw-al{position:absolute;top:48px;left:50%;transform:translate(-50%,-14px);opacity:0;pointer-events:none;padding:7px 16px;border-radius:10px;background:#a970ff;color:#14071f;font-weight:800;white-space:nowrap;transition:transform .25s,opacity .25s;z-index:2}.tw-al.on{transform:translate(-50%,0);opacity:1}.tw-al:empty{display:none}
+.tw-p{min-height:62px;padding:8px max(12px,calc((100% - 1100px)/2)) max(8px,env(safe-area-inset-bottom));background:#18181b;border-top:1px solid #000}.tw-ac{display:flex;gap:7px}.mz .tw-ac button,.mz .tw-perg button{flex:1;min-height:44px;padding:4px 8px;border-radius:10px;background:var(--mp2);font-weight:700;font-size:13px}
+.tw-perg p{margin:0 0 6px;font-size:14px}.tw-perg div{display:flex;flex-wrap:wrap;gap:6px}.mz .tw-perg button{flex:1 1 130px;background:#6441a5}.tw-perg i{display:block;height:4px;margin-top:7px;background:#000;border-radius:2px}.tw-perg em{display:block;height:100%;width:100%;background:#ffd23f;border-radius:2px}
+.mz.tw .pk-carta{background:linear-gradient(#2b1d47,#18121f)}.tw-num{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tw-num div{padding:8px;border-radius:10px;background:#0005}.tw-num b,.tw-num small{display:block}.tw-num b{font:800 18px Rubik,system-ui}.tw-num small{color:var(--ms);font-size:12px}.tw-nota{padding:7px 10px;border-radius:9px;background:#6441a570;font-size:13.5px}
+.tw-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tw-cat button{min-width:0;padding:10px;border-radius:12px;border:2px solid var(--linha);background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}.tw-cat button[aria-pressed=true]{border-color:#7c4dcc;background:light-dark(#f1eafc,#2a1f3d)}.tw-cat button:disabled{opacity:.5}.tw-cat b,.tw-cat small{display:block}.tw-cat b{font:700 14px/1.2 Rubik,system-ui}.tw-cat small{font-size:11.5px;color:var(--mu);margin-top:2px}
+@media(max-width:760px){.xz-m{grid-template-columns:minmax(0,1fr);padding:8px 10px}.xz-j{width:100%}.xz-n ol{max-height:92px;min-height:44px}.xz-n .tw-chat{height:150px}.tw-m{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)}.tw-top .mz-tit b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.mz .tw-alvo{animation:none}.tw-al{transition:none}}
 /* 0.44: navegação do MMA e das artes marciais */
 .subtabs.mmanav:has(button:nth-child(5)){grid-template-columns:repeat(3,1fr)}.subtabs.mmanav:has(button:nth-child(5)) button,.subtabs.mmanav:has(button:nth-child(5)) button:nth-child(n+5){grid-column:span 1;font-size:12.5px;padding:10px 2px;overflow:hidden;text-overflow:ellipsis}
 /* ===== interface 0.12: coluna única, abas embaixo e listas em linhas ===== */
@@ -842,7 +872,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.54</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.55</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -870,7 +900,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.54</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.55</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -2196,10 +2226,10 @@ const CAT_EV=[
 function infoEvento(t,x){
   let tag='',titulo=String(t),m;
   if((m=titulo.match(/^Aos (\d+) anos?\s+[—-]\s+(.*)$/))){tag='Aos '+m[1]+(m[1]==='1'?' ano':' anos');titulo=m[2]}
-  else if((m=titulo.match(/^(Prisão|Internação|Eleição|Campanha|Guerra|Regime|Atentado|Invasão|Carreira|Fé|Uber|Praia|Pesca)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
+  else if((m=titulo.match(/^(Prisão|Internação|Eleição|Campanha|Guerra|Regime|Atentado|Invasão|Carreira|Fé|Uber|Praia|Pesca|Twitch|Xadrez)\s+[·—-]\s+(.*)$/))){tag=m[1];titulo=m[2]}
   let emoji='';const em=titulo.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200d\p{Extended_Pictographic})*)\s*/u);
   if(em){emoji=em[1];titulo=titulo.slice(em[0].length)}
-  const esp={Guerra:['guerra','🪖'],Regime:['politica','👑'],Atentado:['atentado','🕯️'],Invasão:['invasao','👽'],Carreira:['carreira','💼'],Fé:['vida','🙏'],Uber:['carreira','🚗'],Praia:['lazer','🏖️'],Pesca:['lazer','🎣']}[tag];
+  const esp={Guerra:['guerra','🪖'],Regime:['politica','👑'],Atentado:['atentado','🕯️'],Invasão:['invasao','👽'],Carreira:['carreira','💼'],Fé:['vida','🙏'],Uber:['carreira','🚗'],Praia:['lazer','🏖️'],Pesca:['lazer','🎣'],Twitch:['social','💜'],Xadrez:['lazer','♟️']}[tag];
   if(esp)return{tag,titulo,ico:emoji||esp[1],cat:esp[0]};
   const c=CAT_EV.find(e=>e[0].test(titulo))||CAT_EV.find(e=>e[0].test(String(x||'')));
   return{tag:c?c[1]:(tag||'Decisão'),titulo,ico:emoji||(c?c[2]:'✨'),cat:c?c[3]:'vida'};
@@ -3414,6 +3444,7 @@ const REDES={
   foto:{n:'Instagram',d:'Fotos e stories',cor:'#e8467c'},
   curto:{n:'TikTok',d:'Vídeos curtos',cor:'#17a3a3'},
   longo:{n:'YouTube',d:'Vídeos longos e lives',cor:'#e04848'},
+  twitch:{n:'Twitch',d:'Lives de jogos',cor:'#7c4dcc'}, // nasce quando o canal é criado (0.55)
   ringue:{n:'X',d:'Clipes de luta, bastidores e resenha',cor:'#c4221c'} // só existe para quem tem fama nas lutas (0.46)
 };
 const NICHOS={
@@ -3738,11 +3769,11 @@ function anoRedes(){
   if(ganhoAno>0){M(ganhoAno,'Redes sociais');s.ganhoTotal+=ganhoAno;log(`As redes sociais renderam ${R$(ganhoAno)} no ano`+(vibe||tela||ring?` (monetização: ${R$(vibe+tela+ring)})`:'')+'.',G)}
   s.ganhoAno=ganhoAno;
   const antes=totalSeg(),fator=postsAno===0?.85:postsAno<3?.95:.99;
-  for(const k of Object.keys(s.redes))s.redes[k]=Math.round(s.redes[k]*fator);
+  for(const k of Object.keys(s.redes))if(k!=='twitch')s.redes[k]=Math.round(s.redes[k]*fator);
   if(postsAno===0&&antes>=1000)log(`Sem postar no ano, seus perfis perderam ${fmtNum(antes-totalSeg())} seguidores.`,B);
   if(s.falsos>0&&chance(.35)){const f=Math.min(s.falsos,s.redes.foto);s.redes.foto-=f;s.falsos=0;s.reputacao=cl(s.reputacao-8);log(`O Instagram removeu contas falsas: ${fmtNum(f)} seguidores comprados sumiram e a história vazou.`,B)}
   s.reputacao=cl(s.reputacao+(s.reputacao<60?2:s.reputacao>85?-1:0));
-  s.viewsAno={foto:0,curto:0,longo:0,...(s.redes.ringue!=null?{ringue:0}:{})};s.propostas=[];
+  s.viewsAno={foto:0,curto:0,longo:0,...(s.redes.ringue!=null?{ringue:0}:{}),...(s.redes.twitch!=null?{twitch:0}:{})};s.propostas=[];
   s.hist.push({ano:year()-1,seg:totalSeg(),ganho:ganhoAno+rendaProdutos(),posts:postsAno});if(s.hist.length>12)s.hist.shift();
   if(segIni||s.hist.length>1)log(`Balanço de ${year()-1} nas redes: ${postsAno} posts, ${totalSeg()>=segIni?'+':''}${fmtNum(totalSeg()-segIni)} seguidores (total ${fmtNum(totalSeg())}).`,totalSeg()>=segIni?G:B);
   s.freq={ano:year(),n:0};
@@ -4082,7 +4113,7 @@ function renderRedes(){
     h+=`<div class="relsummary"><div><b>${fmtNum(t)}</b><small>Seguidores</small></div><div><b>${s.reputacao}%</b><small>Reputação</small></div><div><b>${R$(s.ganhoAno)}</b><small>Ganho no último ano</small></div></div>`;
     h+=`<div class="facts">${[['Nível',nivelFama(t)+(t>=100000?' · verificado':'')],...(muPosta()?[['Perfil',muArroba()]]:[]),['Nicho',ni.n],['Equipamento',EQUIPAMENTOS[s.equipamento].n],['Posts que viralizaram',String(s.virais)],['Total ganho nas redes',R$(s.ganhoTotal)],...(s.cancelamentos?[['Cancelamentos',String(s.cancelamentos)]]:[])].map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
     h+='<div class="net-grid">'+Object.entries(REDES).filter(([k])=>s.redes[k]!=null).map(([k,r])=>{
-      const mon=k==='curto'?(s.redes[k]>=10000?'Monetizado':'Monetiza com 10 mil'):k==='longo'?(s.redes[k]>=1000?'Monetizado':'Monetiza com 1 mil'):k==='ringue'?(s.redes[k]>=5000?'Monetizado':'Monetiza com 5 mil'):'Ganha com publis';
+      const mon=k==='curto'?(s.redes[k]>=10000?'Monetizado':'Monetiza com 10 mil'):k==='longo'?(s.redes[k]>=1000?'Monetizado':'Monetiza com 1 mil'):k==='twitch'?(P.tw?.par?'Parceria ativa':P.tw?.afi?'Canal afiliado':'Afiliação com 50 seguidores'):k==='ringue'?(s.redes[k]>=5000?'Monetizado':'Monetiza com 5 mil'):'Ganha com publis';
       return `<div class="net" style="--net:${r.cor}"><span>${esc(r.n)}</span><b>${fmtNum(s.redes[k])}</b><small>${esc(r.d)} · ${esc(mon)}</small></div>`}).join('')+'</div>';
     h+='<h5>Postar</h5>'+Object.entries(FORMATOS).filter(([k,f])=>s.redes[f.rede]!=null).map(([k,f])=>btn('soc:post:'+k,f.n,(k==='treta'?'Alcance enorme, mas a reputação cai':k==='live'?'Recebe Pix do público':k==='colab'?'Cresce com o público de outro criador':REDES[f.rede].d)+' · '+postsFormato(k)+'/'+MAX_POSTS_FORMATO+' no ano',bloqueioPost(k))).join('');
     h+='<h5>Patrocínios</h5>';
@@ -4104,6 +4135,7 @@ function renderRedes(){
     h+=btn('soc:detox','Fazer um detox digital','Felicidade +8 · perde alguns seguidores',bloqueioTempo('detox'));
     h+=btn('soc:falsos','Comprar 10 mil seguidores falsos','R$ 200 · as plataformas podem descobrir',temSaldo(200)?'':'Saldo insuficiente: R$ 200');
   }
+  if(P.age>=13)h+='<h5>Lives de jogos</h5>'+btn('soc:twitch',P.tw?.ativo?'💜 Abrir o seu canal na Twitch':'💜 Criar um canal na Twitch',P.tw?.ativo?P.tw.nome+' · '+fmtNum(s.redes.twitch||0)+' seguidores':'Jogos reais, chat ao vivo, inscritos e campeonatos','');
   h+='<h5>Realities</h5>';
   for(const [k,r] of Object.entries(REALITIES)){
     const motivo=motivoReality(k);
@@ -4118,6 +4150,7 @@ function renderRedes(){
 function executarSocial(k){
   const [,acao,arg]=k.split(':'),s=P.social;
   if(acao==='criar'){if(s.ativo||P.age<13)return false;criarContas();return true}
+  if(acao==='twitch'){if(P.age<13)return false;carreiraAba='tw';sheet=null;openSheet('c');return true}
   if(acao==='inscrever')return inscreverReality(arg);
   if(!s.ativo)return false;
   if(acao==='post'){
@@ -19103,6 +19136,7 @@ function ACTS(){
   add(r.rotulo,'mus','Ouvir e dançar música da terra',r.mus.join(', '),a>=3,()=>{const f=pick(r.mus);S('fel',4);return`Ano embalado por ${f}.`});
   add('Lazer','passeio','Passeio no fim de semana','R$ 80',a>=12&&temSaldo(80),()=>{M(-80,'Passeio');S('fel',6);return'Foi passear e a previsão de chuva acertou bem no meio do passeio.'});
   add('Lazer','m21:pesca','🎣 Pescar','Rio, mar, mangue e pesque-pague · '+pkFeitas()+' de '+PK_MAX_ANO+' pescarias no ano',a>=5,()=>'');
+  add('Lazer','m21:xadrez','♟️ Jogar xadrez',a>=6?`Tabuleiro completo · rating ${P.xadrez?.elo||'inicial'}`:'A partir dos 6 anos',a>=6,()=>'');
   add('Lazer','via','Viajar para outra região','R$ 3.000',a>=18&&P.m>=3000,()=>{ask('Para onde?','Escolha a região da viagem.',Object.entries(REG).filter(([k])=>k!==P.reg).map(([k,x])=>[x.nome,()=>{M(-3000);S('fel',rnd(7,11));return[`Você viajou para o ${x.nome}: comeu ${pick(x.comida)}, curtiu ${pick(x.festa)} e voltou falando "${x.g}".`,G]}]));return''});
   add('Lazer','mudar','Mudar de estado',bloqueioMudanca()||'R$ 5.000 · recomeçar a vida em outro estado',!bloqueioMudanca(),()=>{escolherEstado();return ''});
   add('Lazer','bal','Sair para a balada','R$ 200',a>=18&&a<60&&P.m>=200,()=>{M(-200);S('fel',5);if(chance(.15)){S('sau',-3);return['Ressaca de dois dias.',B]}return'Noite boa, voltou de app às 5 da manhã.'});
@@ -19565,7 +19599,7 @@ function PAT(){
 // ---------- render ----------
 const ICO={fel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01"/>',sau:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',int:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',apa:'<path d="m12 3 2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>'};
 const BARS=[['fel','Felicidade','#f5b400'],['sau','Saúde','#e04848'],['int','Inteligência','#2f6fe4'],['apa','Aparência','#7b4fe0']];
-function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(invFront())return'Na linha de frente contra os invasores';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(rlgTitulo())return rlgTitulo();if(muAtivo()&&P.mus.obras.length&&(P.mus.fama>=10||!P.sch&&!P.fac&&P.age>=18))return muTitulo()+' · '+MZ_EST[P.mus.est].n;if(P.uber?.ativo&&P.uber.reg!=='bico'&&!P.fac)return 'Motorista de Uber';if(P.amb?.regime)return 'Ambulante na praia';if(P.ps?.ativo)return psNome();if(P.porno?.ativo)return pnAtor();if(P.of?.ativo)return A('Criador de conteúdo (OnlyFans)','Criadora de conteúdo (OnlyFans)');if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(noCM())return gradCM()+' · '+P.mil.cm.n;if(P.fac?.inst)return'Engenharia no '+P.fac.inst;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
+function occ(){if(!P.vivo)return'Falecid'+o_a();if(emCativeiro())return textoCativeiro();if(estaPreso())return P.prisao.internado?'Em internação · '+P.prisao.restantes+' ano(s) de medida':'Na prisão · '+P.prisao.restantes+' ano(s) restantes';if(invFront())return'Na linha de frente contra os invasores';if(P.reality)return'Participando do '+REALITIES[P.reality.id].n;if(P.apos)return'Aposentad'+o_a();if(P.fut?.nivel==='base'&&P.fut.clube)return'Base do '+CLUBES[P.fut.clube].n+' ('+P.fut.cat+')';if(P.job)return cargoExibido(P.job);if(rlgTitulo())return rlgTitulo();if(muAtivo()&&P.mus.obras.length&&(P.mus.fama>=10||!P.sch&&!P.fac&&P.age>=18))return muTitulo()+' · '+MZ_EST[P.mus.est].n;if(P.tw?.ativo&&(P.tw.par||twSeg()>=20000)&&!P.fac)return 'Streamer';if(P.uber?.ativo&&P.uber.reg!=='bico'&&!P.fac)return 'Motorista de Uber';if(P.amb?.regime)return 'Ambulante na praia';if(P.ps?.ativo)return psNome();if(P.porno?.ativo)return pnAtor();if(P.of?.ativo)return A('Criador de conteúdo (OnlyFans)','Criadora de conteúdo (OnlyFans)');if(P.social?.ativo&&totalSeg()>=100000&&!P.fac)return A('Influenciador digital','Influenciadora digital');if(P.biz&&!P.fac)return A('Empreendedor','Empreendedora');if(noCM())return gradCM()+' · '+P.mil.cm.n;if(P.fac?.inst)return'Engenharia no '+P.fac.inst;if(P.fac)return`Faculdade de ${P.fac.c}`;if(P.sch)return`Escola ${P.sch}`;if(P.age<6)return'Criança';return'Sem ocupação'}
 let ultimaVista=null,ultimoLog='',ultimoAnoVista=null;
 function renderDiary(){
   const el=$('log'),ultimo=P.log.at(-1),assinatura=P.log.length+':'+ultimo?.a+':'+ultimo?.l?.length;
@@ -21137,10 +21171,11 @@ function renderSheet(reset=false){
     if(atvAba==='fe'&&!estaPreso()&&P.fe&&P.age>=5)h+=renderRlg();
     else list(ACTS().filter(x=>estaPreso()||P.age<5||x.grp!=='Fé e comunidade'||x.k==='m21:fe-abrir'));
   }
-  if(carreiraAba==='ps'&&P.age<18||carreiraAba==='bico'&&P.age<7||carreiraAba==='inv'&&!invEmCurso()&&!P.inv?.desfecho)carreiraAba='trab';
-  if(sheet==='c')h+=`<div class="subtabs" role="tablist">${invEmCurso()||P.inv?.desfecho?`<button data-k="carr:inv" aria-pressed="${carreiraAba==='inv'}">👽 Invasão</button>`:''}<button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}${P.age>=6||P.ator?`<button data-k="carr:ator" aria-pressed="${carreiraAba==='ator'}">🎭 Ator</button>`:''}${P.age>=8||P.mus?`<button data-k="carr:mus" aria-pressed="${carreiraAba==='mus'}">🎵 Música</button>`:''}${P.age>=4||P.jj||P.mma||P.artes?`<button data-k="carr:mma" aria-pressed="${carreiraAba==='mma'}">🥊 MMA</button>`:''}${P.age>=7?`<button data-k="carr:bico" aria-pressed="${carreiraAba==='bico'}">🚗 Bicos</button>`:''}${P.age>=18?`<button data-k="carr:ps" aria-pressed="${carreiraAba==='ps'}">🌹 Prostituição</button>`:''}</div>`;
+  if(carreiraAba==='ps'&&P.age<18||carreiraAba==='bico'&&P.age<7||carreiraAba==='tw'&&P.age<13||carreiraAba==='inv'&&!invEmCurso()&&!P.inv?.desfecho)carreiraAba='trab';
+  if(sheet==='c')h+=`<div class="subtabs" role="tablist">${invEmCurso()||P.inv?.desfecho?`<button data-k="carr:inv" aria-pressed="${carreiraAba==='inv'}">👽 Invasão</button>`:''}<button data-k="carr:trab" aria-pressed="${carreiraAba==='trab'}">💼 Trabalho</button><button data-k="carr:pol" aria-pressed="${carreiraAba==='pol'}">🏛️ Política</button><button data-k="carr:crime" aria-pressed="${carreiraAba==='crime'}">🌃 Crime</button><button data-k="carr:mil" aria-pressed="${carreiraAba==='mil'}">🎖️ Militar</button><button data-k="carr:fut" aria-pressed="${carreiraAba==='fut'}">⚽ Futebol</button>${P.age>=18||P.fut?.nivel==='aposentado'||P.tec?.ativo||P.com?.ativo?`<button data-k="carr:tec" aria-pressed="${carreiraAba==='tec'}">🧢 Treinador</button><button data-k="carr:com" aria-pressed="${carreiraAba==='com'}">🎙️ Comentarista</button>`:''}${P.age>=6||P.ator?`<button data-k="carr:ator" aria-pressed="${carreiraAba==='ator'}">🎭 Ator</button>`:''}${P.age>=8||P.mus?`<button data-k="carr:mus" aria-pressed="${carreiraAba==='mus'}">🎵 Música</button>`:''}${P.age>=4||P.jj||P.mma||P.artes?`<button data-k="carr:mma" aria-pressed="${carreiraAba==='mma'}">🥊 MMA</button>`:''}${P.age>=7?`<button data-k="carr:bico" aria-pressed="${carreiraAba==='bico'}">🚗 Bicos</button>`:''}${P.age>=13?`<button data-k="carr:tw" aria-pressed="${carreiraAba==='tw'}">💜 Twitch</button>`:''}${P.age>=18?`<button data-k="carr:ps" aria-pressed="${carreiraAba==='ps'}">🌹 Prostituição</button>`:''}</div>`;
   if(sheet==='c'&&carreiraAba==='inv')h+=renderInvasao();
   if(sheet==='c'&&carreiraAba==='ps')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para trabalhar com isso.</p>':renderPS();
+  if(sheet==='c'&&carreiraAba==='tw')h+=estaPreso()?'<p class="relmuted">Na prisão não há live. O chat vai esperar.</p>':renderTwitch();
   if(sheet==='c'&&carreiraAba==='bico')h+=estaPreso()?'<p class="relmuted">Na prisão não há praia nem volante.</p>':renderBicos();
   if(sheet==='c'&&carreiraAba==='tec')h+=estaPreso()?'<p class="relmuted">Na prisão não dá para dirigir um clube.</p>':renderTec();
   if(sheet==='c'&&carreiraAba==='com')h+=estaPreso()?'<p class="relmuted">Na prisão não há microfone.</p>':renderCom();
@@ -21181,7 +21216,7 @@ function renderSheet(reset=false){
 }
 function executarAcao(k){
   if(!P?.vivo||open||P.episodio)return false;
-  if(k.startsWith('carr:')){const a=k.slice(5);if(a==='jj'){mmaAba='bjj';carreiraAba='mma'}else if(a==='porno'){psAba='porno';carreiraAba='ps'}else if(a==='of'){psAba='of';carreiraAba='ps'}else if(a==='ps'){psAba='pro';carreiraAba='ps'}else carreiraAba=['pol','crime','mil','fut','tec','com','ator','mus','mma','ps','inv','bico'].includes(a)?a:'trab';renderSheet(true);return true}
+  if(k.startsWith('carr:')){const a=k.slice(5);if(a==='jj'){mmaAba='bjj';carreiraAba='mma'}else if(a==='porno'){psAba='porno';carreiraAba='ps'}else if(a==='of'){psAba='of';carreiraAba='ps'}else if(a==='ps'){psAba='pro';carreiraAba='ps'}else carreiraAba=['pol','crime','mil','fut','tec','com','ator','mus','mma','ps','inv','bico','tw'].includes(a)?a:'trab';renderSheet(true);return true}
   if(k.startsWith('ativ:')||k==='m21:fe-abrir'){atvAba=k==='ativ:ger'?'ger':'fe';renderSheet(true);return true}
   if(k.startsWith('cre:aba:'))return executarRlg(k);
   if(emCativeiro()&&k.startsWith('cat:'))return executarCativeiro(k);
@@ -21208,6 +21243,8 @@ function executarAcao(k){
   if(k.startsWith('jj:'))return executarJJ(k);
   if(k.startsWith('mma:')||k.startsWith('art:'))return executarMMA(k);
   if(k==='m21:pesca')return abrirPesca();
+  if(k==='m21:xadrez')return abrirXadrez();
+  if(k.startsWith('tw:')||k.startsWith('m21:tw-'))return executarTwitch(k);
   if(k.startsWith('bico:')||k==='m21:bico-ing')return executarBico(k);
   if(k.startsWith('cre:'))return executarRlg(k);
   if(k.startsWith('int:'))return executarIntimo(k);
@@ -22193,7 +22230,7 @@ function anoLote021(){
   anoVicios();if(!P.vivo)return;
   anoFe();
   const evR=anoRlg();if(!P.vivo)return;
-  anoUber();anoAmb();
+  anoUber();anoAmb();anoTwitch();
   if(!estaPreso())anoGravidezAdolescente();
   anoAtipicos();
   atualizarCansaco();
@@ -23295,7 +23332,7 @@ function bcEf(e,o){
   if(e.m){M(e.m,o.mot);o.din=(o.din||0)+e.m}
   if(e.f)S('fel',e.f);if(e.s)S('sau',e.s);if(e.i)S('int',e.i);if(e.a)S('apa',e.a);
   if(e.seg&&P.social?.ativo)ganharSeguidores(e.seg);
-  if(e.x&&o.xp)o.xp(e.x);if(e.st&&o.st)o.st(e.st);
+  if(e.x&&o.xp)o.xp(e.x);if(e.st&&o.st)o.st(e.st);o.mais?.(e);
   if(e.k&&P.uber?.carro==='proprio'&&P.ativos.carro)P.ativos.carro.condicao=cl(P.ativos.carro.condicao+e.k);
 }
 // opção: [rótulo, efeito, texto, chance, efeito se falhar, texto se falhar]
@@ -24072,6 +24109,562 @@ function pkJogar(sai){
   document.addEventListener('keydown',tk,true);document.addEventListener('keyup',tu,true);
   mira();raf=requestAnimationFrame(loop);
   el.pk={estado:()=>({fase,b,peixes,sai,isca}),fisgar,passo}; // usado para conferir a tela
+}
+
+// ===== Xadrez (0.55): regras completas, adversário que pensa, rating e torneios =====
+// tabuleiro 0x88: casa = fileira*16 + coluna; peças positivas são brancas (1 peão, 2 cavalo, 3 bispo, 4 torre, 5 dama, 6 rei)
+const XZ_INI='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const XZ_VAL=[0,100,320,330,500,900,0],XZ_PASSO={2:[31,33,14,18,-31,-33,-14,-18],3:[15,17,-15,-17],4:[1,-1,16,-16],5:[15,17,-15,-17,1,-1,16,-16],6:[15,17,-15,-17,1,-1,16,-16]};
+// bônus por casa, da fileira 8 para a 1, do ponto de vista das brancas
+const XZ_PST=[null,
+ [0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0],
+ [-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50],
+ [-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20],
+ [0,0,0,0,0,0,0,0,5,10,10,10,10,10,10,5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,0,0,0,5,5,0,0,0],
+ [-20,-10,-10,-5,-5,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,5,5,5,0,-10,-5,0,5,5,5,5,0,-5,0,0,5,5,5,5,0,-5,-10,5,5,5,5,5,0,-10,-10,0,5,0,0,0,0,-10,-20,-10,-10,-5,-5,-10,-10,-20],
+ [-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20]];
+const XZ_REIF=[-50,-40,-30,-20,-20,-30,-40,-50,-30,-20,-10,0,0,-10,-20,-30,-30,-10,20,30,30,20,-10,-30,-30,-10,30,40,40,30,-10,-30,-30,-10,30,40,40,30,-10,-30,-30,-10,20,30,30,20,-10,-30,-30,-30,0,0,0,0,-30,-30,-50,-30,-30,-30,-30,-30,-30,-50];
+const xzCasa=n=>(+n[1]-1)*16+'abcdefgh'.indexOf(n[0]),xzNome=c=>'abcdefgh'[c&7]+((c>>4)+1);
+function xzNovo(fen=XZ_INI){
+  const [p,t,c,e,h]=fen.split(' '),b=new Int8Array(128),k={1:4,'-1':116};let r=7,f=0;
+  for(const x of p){if(x==='/'){r--;f=0}else if(+x)f+=+x;else{const v=' pnbrqk'.indexOf(x.toLowerCase()),l=x===x.toUpperCase()?1:-1;b[r*16+f]=v*l;if(v===6)k[l]=r*16+f;f++}}
+  const s={b,t:t==='b'?-1:1,k,c:(c.includes('K')?1:0)|(c.includes('Q')?2:0)|(c.includes('k')?4:0)|(c.includes('q')?8:0),e:e&&e!=='-'?xzCasa(e):-1,h:+h||0,u:[],pos:[]};s.pos.push(xzChave(s));return s;
+}
+const xzChave=s=>{let o='';for(let r=0;r<8;r++)for(let f=0;f<8;f++)o+=String.fromCharCode(71+s.b[r*16+f]);return o+(s.t>0?'w':'b')+s.c+(s.e<0?'':s.e)};
+function xzAtacada(s,c,l){ // a casa c é atacada pelo lado l?
+  const b=s.b;
+  for(const d of [15,17]){const q=c-d*l;if(!(q&0x88)&&b[q]===l)return true}
+  for(const d of XZ_PASSO[2]){const q=c+d;if(!(q&0x88)&&b[q]===2*l)return true}
+  for(let i=0;i<8;i++){const d=XZ_PASSO[5][i];let q=c+d,n=0;while(!(q&0x88)){const p=b[q];if(p){const a=p*l;if(a===5||a===(i<4?3:4)||(!n&&a===6))return true;break}q+=d;n++}}
+  return false;
+}
+const xzXeque=(s,l=s.t)=>xzAtacada(s,s.k[l],-l);
+function xzGera(s,so){
+  const L=[],b=s.b,t=s.t,poe=(f,to,p,c,x=0)=>{if(p===1&&(to>>4)===(t>0?7:0))for(const q of so?[5]:[5,4,3,2])L.push({f,t:to,p,c,x,q});else L.push({f,t:to,p,c,x,q:0})};
+  for(let c=0;c<120;c++){
+    if(c&0x88)continue;const p=b[c]*t;if(p<=0)continue;
+    if(p===1){
+      const q=c+16*t;
+      if(!(q&0x88)&&!b[q]&&(!so||(q>>4)===(t>0?7:0))){poe(c,q,1,0);if(!so&&(c>>4)===(t>0?1:6)&&!b[q+16*t])poe(c,q+16*t,1,0,3)}
+      for(const d of [15,17]){const z=c+d*t;if(z&0x88)continue;if(b[z]*t<0)poe(c,z,1,b[z]);else if(z===s.e)poe(c,z,1,-t,1)}
+    }else for(const d of XZ_PASSO[p]){
+      let q=c+d;while(!(q&0x88)){if(!b[q]){if(!so)poe(c,q,p,0)}else{if(b[q]*t<0)poe(c,q,p,b[q]);break}if(p===2||p===6)break;q+=d}
+    }
+  }
+  if(!so){const r=t>0?0:112,o=t>0?1:4;
+    if(s.k[t]===r+4&&!xzAtacada(s,r+4,-t)){
+      if(s.c&o&&!b[r+5]&&!b[r+6]&&b[r+7]===4*t&&!xzAtacada(s,r+5,-t)&&!xzAtacada(s,r+6,-t))L.push({f:r+4,t:r+6,p:6,c:0,x:2,q:0});
+      if(s.c&o*2&&!b[r+3]&&!b[r+2]&&!b[r+1]&&b[r]===4*t&&!xzAtacada(s,r+3,-t)&&!xzAtacada(s,r+2,-t))L.push({f:r+4,t:r+2,p:6,c:0,x:2,q:0})}}
+  return L;
+}
+const xzMasc=c=>c===0?2:c===7?1:c===4?3:c===112?8:c===119?4:c===116?12:0;
+function xzFaz(s,m){
+  const b=s.b,t=s.t;s.u.push([s.c,s.e,s.h]);
+  b[m.f]=0;b[m.t]=(m.q||m.p)*t;if(m.x===1)b[m.t-16*t]=0;
+  if(m.p===6){s.k[t]=m.t;if(m.x===2){const d=m.t>m.f;b[d?m.t+1:m.t-2]=0;b[d?m.t-1:m.t+1]=4*t}}
+  s.c&=~(xzMasc(m.f)|xzMasc(m.t));s.e=m.x===3?m.f+16*t:-1;s.h=m.p===1||m.c?0:s.h+1;s.t=-t;
+}
+function xzDesfaz(s,m){
+  const b=s.b,t=-s.t;[s.c,s.e,s.h]=s.u.pop();s.t=t;b[m.f]=m.p*t;b[m.t]=m.x===1?0:m.c;if(m.x===1)b[m.t-16*t]=m.c;
+  if(m.p===6){s.k[t]=m.f;if(m.x===2){const d=m.t>m.f;b[d?m.t+1:m.t-2]=4*t;b[d?m.t-1:m.t+1]=0}}
+}
+function xzLegais(s){const t=s.t;return xzGera(s).filter(m=>{xzFaz(s,m);const ok=!xzXeque(s,t);xzDesfaz(s,m);return ok})}
+const xzJoga=(s,m)=>{xzFaz(s,m);s.pos.push(xzChave(s))},xzVolta=(s,m)=>{s.pos.pop();xzDesfaz(s,m)};
+function xzFim(s){
+  if(!xzLegais(s).length)return xzXeque(s)?'mate':'afogado';
+  if(s.h>=100)return '50';if(s.pos.filter(x=>x===s.pos.at(-1)).length>=3)return 'repet';
+  const r=[];for(let c=0;c<120;c++)if(!(c&0x88)&&s.b[c]&&Math.abs(s.b[c])!==6)r.push([Math.abs(s.b[c]),((c>>4)+c)&1]);
+  if(!r.length||r.length===1&&(r[0][0]===2||r[0][0]===3)||r.every(x=>x[0]===3&&x[1]===r[0][1]))return 'material';
+  return '';
+}
+function xzAval(s){
+  let v=0,mat=0;const b=s.b,re=[];
+  for(let c=0;c<120;c++){if(c&0x88)continue;const p=b[c];if(!p)continue;const a=p>0?p:-p,l=p>0?1:-1;if(a===6){re.push([c,l]);continue}if(a>1)mat+=XZ_VAL[a];v+=l*(XZ_VAL[a]+XZ_PST[a][(l>0?7-(c>>4):c>>4)*8+(c&7)])}
+  for(const [c,l] of re)v+=l*(mat<2600?XZ_REIF:XZ_PST[6])[(l>0?7-(c>>4):c>>4)*8+(c&7)];
+  return v*s.t;
+}
+const xzOrdem=(L,h)=>L.sort((a,b)=>(b===h)-(a===h)||(b.c?XZ_VAL[Math.abs(b.c)]*10-XZ_VAL[b.p]:0)+(b.q?900:0)-(a.c?XZ_VAL[Math.abs(a.c)]*10-XZ_VAL[a.p]:0)-(a.q?900:0));
+function xzQuieta(s,a,b,o,d=0){
+  if(++o.n>o.max)return 0;const v=xzAval(s);if(v>=b||d>6)return v;if(v>a)a=v;const t=s.t;
+  for(const m of xzOrdem(xzGera(s,true))){xzFaz(s,m);if(xzXeque(s,t)){xzDesfaz(s,m);continue}const x=-xzQuieta(s,-b,-a,o,d+1);xzDesfaz(s,m);if(x>=b)return x;if(x>a)a=x}
+  return a;
+}
+function xzBusca(s,p,a,b,o,d=0){
+  if(o.n>o.max)return 0;if(s.h>=100)return 0;const xq=xzXeque(s);if(xq&&d<12)p++;if(p<=0)return xzQuieta(s,a,b,o);o.n++;
+  let leg=0;const t=s.t;
+  for(const m of xzOrdem(xzGera(s))){xzFaz(s,m);if(xzXeque(s,t)){xzDesfaz(s,m);continue}leg++;const x=-xzBusca(s,p-1,-b,-a,o,d+1);xzDesfaz(s,m);if(x>=b)return x;if(x>a)a=x}
+  return leg?a:xq?-90000+d:0;
+}
+// força do adversário: profundidade da conta e erro humano, em centésimos de peão
+const xzForca=elo=>({p:elo<700?1:elo<1300?2:elo<1900?3:4,erro:Math.max(0,Math.round((2150-elo)*.13)),susto:cl((1500-elo)/4200,0,.28),max:elo<1300?12000:elo<1900?60000:150000});
+function xzPensa(s,elo,r=Math.random){
+  const f=xzForca(elo),L=xzLegais(s);if(!L.length)return null;if(r()<f.susto)return L[Math.floor(r()*L.length)];
+  const o={n:0,max:f.max},N=L.map(m=>({m,v:0}));let ult=null;
+  for(let p=1;p<=f.p;p++){
+    if(ult)N.sort((x,y)=>y.v-x.v);let ok=true;
+    for(const z of N){xzFaz(s,z.m);const rep=s.pos.includes(xzChave(s));const v=rep?-15:-xzBusca(s,p-1,-99999,99999,o);xzDesfaz(s,z.m);if(o.n>o.max){ok=false;break}z.t=v}
+    if(!ok&&p>1)break;for(const z of N)z.v=z.t;ult=p;
+  }
+  let me=null,mv=-1e9;for(const z of N){const v=z.v+(f.erro?(r()-.5)*2*f.erro:r()*4);if(v>mv){mv=v;me=z.m}}
+  return me;
+}
+// notação em português: R rei, D dama, T torre, B bispo, C cavalo
+function xzSan(s,m){
+  if(m.x===2)return xzFimSan(s,m,m.t>m.f?'O-O':'O-O-O');
+  const L=' PCBTDR',a=L[m.p];let t='';
+  if(m.p===1)t=(m.c?'abcdefgh'[m.f&7]+'x':'')+xzNome(m.t)+(m.q?'='+L[m.q]:'');
+  else{const o=xzLegais(s).filter(x=>x.p===m.p&&x.t===m.t&&x.f!==m.f);t=a+(o.length?o.some(x=>(x.f&7)===(m.f&7))?(o.some(x=>x.f>>4===m.f>>4)?xzNome(m.f):String((m.f>>4)+1)):'abcdefgh'[m.f&7]:'')+(m.c?'x':'')+xzNome(m.t)}
+  return xzFimSan(s,m,t);
+}
+function xzFimSan(s,m,t){xzFaz(s,m);const x=xzXeque(s),n=xzLegais(s).length;xzDesfaz(s,m);return t+(x?n?'+':'#':'')}
+
+// ----- vida de enxadrista -----
+const XZ_ADV=[['praca','👴','Seu Osvaldo, da praça',900,'Joga há 50 anos na mesma mesa de concreto','rapida'],['escola','🎒','Clube da escola',650,'Um colega que decorou o pastorzinho',''],['clube','♟️','Clube de xadrez da cidade',1350,'Relógio, silêncio e café requentado',''],['hustler','🚬','Jogador do Largo',1650,'Joga valendo dinheiro e fala o tempo todo','aposta'],['mestre','🧠','Simultânea com um mestre',2150,'Ele enfrenta trinta pessoas ao mesmo tempo','']];
+const XZ_TITS=[[0,'Iniciante'],[800,'Mexe as peças'],[1000,'Jogador de praça'],[1300,'Jogador de clube'],[1600,'Enxadrista forte'],[1900,'Candidato a mestre'],[2150,'Mestre FIDE'],[2350,'Mestre Internacional'],[2500,'Grande Mestre']];
+const xzE=()=>P.xadrez??={elo:Math.round(420+P.s.int*4),v:0,e:0,d:0,anos:{},pts:0,hist:[],pico:0,torneio:0,tit:[]};
+const xzTit=(e=P.xadrez?.elo||0)=>{const t=[...XZ_TITS].reverse().find(x=>e>=x[0])[1];return P.g==='F'?t.replace('Jogador','Jogadora').replace('Candidato','Candidata').replace('Mestre Inter','Mestra Inter').replace('Grande Mestre','Grande Mestra').replace('Mestre FIDE','Mestra FIDE'):t};
+const xzEsp=(a,b)=>1/(1+Math.pow(10,(b-a)/400));
+const XZ_MAX=20,xzFeitas=()=>P.xadrez?.anos?.a===year()?P.xadrez.anos.n:0;
+function xzResultado(adv,r,o={}){ // r: 1 vitória, .5 empate, 0 derrota
+  const x=xzE(),k=x.v+x.e+x.d<20?40:24,d=o.treino?0:Math.round(k*(r-xzEsp(x.elo,adv.elo)));
+  if(x.anos.a!==year())x.anos={a:year(),n:0};if(!o.torneio)x.anos.n++;
+  const antes=xzTit(x.elo);x.elo=Math.max(100,x.elo+d);x.pico=Math.max(x.pico,x.elo);r===1?x.v++:r===0?x.d++:x.e++;
+  S('int',ch21(.5)?1:0);S('fel',r===1?4:r===.5?1:-1);if(adv.npc)efeitoRel(adv.npc,'Partida de xadrez',5,3,0,0);
+  let ex='';if(adv.aposta){M(r===1?adv.aposta:r===0?-adv.aposta:0,'Aposta no xadrez');if(r!==.5)ex=` ${r===1?'Você embolsou':'Lá se foram'} ${R$(adv.aposta)}.`}
+  const dep=xzTit(x.elo);if(dep!==antes&&d>0&&x.elo>=x.pico&&!x.tit.includes(dep)){x.tit.push(dep);ex+=` Novo patamar: ${dep}.`;tocar('conquista')}
+  x.hist.push([year(),`${r===1?'Vitória':r===0?'Derrota':'Empate'} contra ${adv.n} · ${x.elo}`]);if(x.hist.length>14)x.hist.shift();
+  const t=[`${r===1?'Vitória':r===0?'Derrota':'Empate'} contra ${adv.n}${o.como?' '+o.como:''}. Rating ${x.elo}${d?` (${d>0?'+':''}${d})`:''}.${ex}`,r===1?G:r===0?B:''];
+  log(...t);return t;
+}
+function xzAdvs(){
+  const cas=[...P.pais,...P.avos||[],...(P.par?[P.par]:[]),...P.fil,...(P.irmaos||[]),...P.amigos].filter(n=>n&&n.vivo!==false&&n.n&&(n.a??20)>=5).slice(0,8).map((n,i)=>({k:'npc'+i,ico:'👪',n:nomeCurto(n.n),d:n.papel||n.vinculo||'Amizade',elo:450+(String(n.n).split('').reduce((a,c)=>a+c.charCodeAt(0),0)*37%900),npc:n}));
+  const x=xzE(),on={k:'online',ico:'💻',n:pick21(['cavalo_manco','TorreDePisa','rainha_do_gambito','peao_nervoso','BispoSemFe','xequeZe','DamaDoLago','roque_n_roll'])+rnd21(10,99),d:'Chess.com · alguém do seu nível',elo:cl(x.elo+rnd21(-90,110),250,2600)};
+  return [...(P.age>=8?[on]:[]),...XZ_ADV.filter(a=>a[0]==='escola'?P.age>=7&&P.age<18:a[0]==='praca'?P.age>=6:P.age>=(a[0]==='hustler'?18:10)).map(a=>({k:a[0],ico:a[1],n:a[2],d:a[4],elo:a[3],...(a[5]==='aposta'?{aposta:100}:{})})),...cas];
+}
+// partida sem tela: decide pela diferença de rating
+function xzSimula(adv,o={}){const e=xzEsp(xzE().elo,adv.elo),emp=.16,r=r21(),v=r<e*(1-emp)?1:r<e*(1-emp)+emp?.5:0;return xzResultado(adv,v,{...o,como:v===1?'por xeque-mate':v===0?'por xeque-mate':'por repetição'})}
+function xzTorneio(){
+  const x=xzE();if(x.torneio===year()||P.age<8)return false;const custo=P.age>=18?120:0;if(custo&&!temSaldo(custo))return false;if(custo)M(-custo,'Inscrição no torneio de xadrez');x.torneio=year();
+  const nivel=x.elo<1100?['Festival escolar e amador',700,0]:x.elo<1600?['Aberto da cidade',1250,1500]:x.elo<2100?['Campeonato Estadual',1750,6000]:x.elo<2400?['Campeonato Brasileiro',2200,30000]:['Torneio internacional de Grandes Mestres',2520,120000];
+  const T={nivel,pts:0,rod:0,adv:null};
+  const rodada=()=>{
+    if(!P?.vivo)return;T.rod++;if(T.rod>4)return fim();
+    T.adv={n:nomeCurto(pick21(NM[pick21(['M','F'])])+' '+pick21(SOB)),elo:Math.round(nivel[1]+rnd21(-160,120)+T.rod*45)};
+    ask(`Xadrez · ♟️ ${nivel[0]} · rodada ${T.rod} de 4`,`Mesa ${rnd21(1,40)}. ${T.adv.n}, rating ${T.adv.elo}, já apertou a sua mão. Você tem ${String(T.pts).replace('.',',')} ponto${T.pts===1?'':'s'}.`,[
+      ...(podeMinigame()?[['Jogar a partida no tabuleiro',()=>{abrirPartida(T.adv,{torneio:true},r=>{T.pts+=r;rodada()});return ''}]]:[]),
+      ['Resolver sem o tabuleiro',()=>{const a=x.v,e=x.e,t=xzSimula(T.adv,{torneio:true});T.pts+=x.v>a?1:x.e>e?.5:0;rodada();return t}]],false,{});
+  };
+  const fim=()=>{const pos=T.pts>=4?1:T.pts>=3.5?2:T.pts>=3?3:T.pts>=2?rnd21(4,12):rnd21(13,40),pr=Math.round(nivel[2]*({1:1,2:.5,3:.25}[pos]||0));if(pr)M(pr,'Prêmio de xadrez');S('fel',pos<=3?8:1);if(pos===1){tocar('conquista');x.titulos=(x.titulos||0)+1}const t=[`${nivel[0]}: ${String(T.pts).replace('.',',')} de 4 pontos e ${pos}º lugar.${pr?` Prêmio de ${R$(pr)}.`:pos<=3?' Medalha no peito.':''}`,pos<=3?G:''];x.hist.push([year(),`${nivel[0]} · ${pos}º lugar`]);log(...t);mostrarResultado(...t);render();save()};
+  rodada();return true;
+}
+
+const XZ_GL=['','♟','♞','♝','♜','♛','♚'];
+// peças desenhadas aqui, para ficarem iguais em qualquer aparelho
+const XZ_SVG=['','<circle cx="22.5" cy="13.5" r="6"/><path d="M19 20h7q1 8 6 13v4H13v-4q5-5 6-13z"/>','<path d="M14 37h19q1-12-3-19-3-6-10-8l-2-4-2 5q-6 4-8 13l4 3 5-4 4-1q-1 5-5 8-3 3-2 7z"/><circle class="o" cx="18" cy="16" r="1.3"/>','<circle cx="22.5" cy="8" r="2.6"/><path d="M22.5 11q8 7 7 14-2 3-4 4l4 5v3h-14v-3l4-5q-2-1-4-4-1-7 7-14z"/><path class="l" d="M22.5 16v7M19.5 19.5h6"/>','<path d="M12 8h5v4h3.5V8h4v4H28V8h5v9l-3 3v11l4 3v3H11v-3l4-3V20l-3-3z"/><path class="l" d="M15 20h15M15 31h15"/>','<path d="M9 14l7 9 1.500-13 5 12 5-12L29 23l7-9-3.500 17 1 6h-22l1-6z"/><circle cx="9" cy="12.500" r="2"/><circle cx="17.500" cy="8.500" r="2"/><circle cx="27.500" cy="8.500" r="2"/><circle cx="36" cy="12.500" r="2"/><path class="l" d="M13 31h19"/>','<path class="c" d="M22.5 4v9M18.500 7.500h8"/><path d="M22.5 12q4 0 4 5 8-4 10 2 1 6-5 11v7h-18v-7q-6-5-5-11 2-6 10-2 0-5 4-5z"/><path class="l" d="M13.500 30.500h18"/>'];
+const xzPeca=(a,cor)=>`<svg viewBox="4 1 37 39" class="${cor}" aria-hidden="true">${XZ_SVG[a]}</svg>`;
+// tela da partida; o.chat liga o chat da Twitch ao lado
+function abrirPartida(adv,o={},fim){
+  const x=xzE(),s=xzNovo(),cor=o.cor||(Math.random()<.5?1:-1),el=mzTela('xz'+(o.chat?' xz-live':''),`<header class="mz-top"><button class="mz-x" data-a="sair" aria-label="Desistir e sair">✕</button><div class="mz-tit"><b>${esc(adv.n)}</b><small>rating ${adv.elo}${adv.aposta?' · valendo '+R$(adv.aposta):''}${o.chat?' · 🔴 ao vivo':''}</small></div><button class="mz-b" data-a="vira" aria-label="Virar o tabuleiro">🔃</button></header>
+  <main class="xz-m"><div class="xz-j"><div class="xz-l" id="xzA"></div><div class="xz-t" id="xzT" role="grid" aria-label="Tabuleiro de xadrez"></div><div class="xz-l" id="xzV"></div><p class="xz-msg" id="xzM" aria-live="polite"></p><div class="xz-b" id="xzB"></div></div><aside class="xz-n"><ol id="xzN"></ol>${o.chat?'<div class="tw-chat" id="xzC"></div>':''}</aside></main><div class="pk-cap" id="xzF" hidden></div>`),q=k=>el.querySelector('#'+k);
+  let vista=cor,sel=-1,leg=xzLegais(s),hist=[],sans=[],acabou=false,pensando=false,pedido=0,dicas=0;
+  const cap=l=>{const n={};for(let c=0;c<120;c++)if(!(c&0x88)&&s.b[c]*l>0)n[s.b[c]*l]=(n[s.b[c]*l]||0)+1;return [5,4,3,2,1].map(p=>XZ_GL[p].concat('\uFE0E').repeat(Math.max(0,({5:1,4:2,3:2,2:2,1:8}[p])-(n[p]||0)))).join('')};
+  const des=()=>{
+    const u=hist.at(-1),xq=xzXeque(s)?s.k[s.t]:-1,al=new Set(sel<0?[]:leg.filter(m=>m.f===sel).map(m=>m.t));let h='';
+    for(let i=0;i<8;i++)for(let j=0;j<8;j++){const r=vista>0?7-i:i,f=vista>0?j:7-j,c=r*16+f,p=s.b[c],a=Math.abs(p),nm=a?['','peão','cavalo','bispo','torre','dama','rei'][a]+(p>0?' branco':' preto'):'vazia';
+      h+=`<button role="gridcell" data-c="${c}" class="${(r+f)%2?'cl':'es'}${c===sel?' sel':''}${u&&(u.f===c||u.t===c)?' ult':''}${c===xq?' xq':''}${al.has(c)?p?' cap':' pode':''}" aria-label="${xzNome(c)}, ${nm}">${a?xzPeca(a,p>0?'b':'p'):''}${j===0?`<small>${r+1}</small>`:''}${i===7?`<em>${'abcdefgh'[f]}</em>`:''}</button>`}
+    q('xzT').innerHTML=h;const lin=(l,n,e)=>`<b>${esc(n)}</b> <small>${e}</small><span>${cap(-l)}</span>`;
+    q('xzA').innerHTML=lin(-vista,vista===cor?adv.n:'Você',vista===cor?adv.elo:x.elo);q('xzV').innerHTML=lin(vista,vista===cor?'Você':adv.n,vista===cor?x.elo:adv.elo);
+    let n='';for(let i=0;i<sans.length;i+=2)n+=`<li>${sans[i]} ${sans[i+1]||''}</li>`;q('xzN').innerHTML=n;q('xzN').scrollTop=1e6;
+    q('xzB').innerHTML=acabou?'':`${o.torneio||adv.aposta?'':`<button data-a="volta" ${hist.length<2||pensando?'disabled':''}>↶ Voltar lance</button><button data-a="dica" ${pensando||s.t!==cor?'disabled':''}>💡 Dica</button>`}<button data-a="empate" ${pensando||hist.length<16||pedido>hist.length-10?'disabled':''}>½ Empate</button><button data-a="desiste">🏳️ Desistir</button>`;
+  };
+  const msg=t=>{q('xzM').textContent=t};
+  const fecha=(r,como)=>{
+    if(acabou)return;acabou=true;sel=-1;des();tocar(r===1?'conquista':r===0?'ruim':'neutro');if(r===1)confete(18,['♟️','👑','✨']);const f=q('xzF');f.hidden=false;
+    f.innerHTML=`<div class="pk-carta"><div class="pk-emo">${r===1?'👑':r===0?'🏳️':'🤝'}</div><h3>${r===1?'Vitória':r===0?'Derrota':'Empate'}</h3><p>${esc(como)}</p><button class="pk-g" data-a="ok">Continuar</button><button class="pk-r" data-a="ver">Ver a posição final</button></div>`;el.res=[r,como]};
+  const checa=()=>{const f=xzFim(s);if(!f)return false;fecha(f==='mate'?(s.t===cor?0:1):.5,{mate:'por xeque-mate',afogado:'por afogamento','50':'pela regra dos 50 lances',repet:'por repetição de posições',material:'por falta de material'}[f]);return true};
+  const joga=m=>{const n=xzSan(s,m);sans.push(n);xzJoga(s,m);hist.push(m);sel=-1;leg=xzLegais(s);tocar(m.c?'impacto':'toque');if(o.chat)o.chat(q('xzC'),{m,meu:s.t!==cor,xeque:xzXeque(s),san:n,av:xzAval(s)*(s.t===cor?1:-1)});des();return checa()};
+  const vez=()=>{if(acabou)return;if(s.t===cor)return msg(xzXeque(s)?'Xeque! Proteja o seu rei.':'Sua vez.');pensando=true;des();msg(`${adv.n.split(',')[0]} está pensando...`);setTimeout(()=>{if(acabou||!el.isConnected)return;const m=xzPensa(s,adv.elo);pensando=false;if(!joga(m))vez()},380+Math.random()*500)};
+  const promove=op=>{const f=q('xzF');f.hidden=false;f.innerHTML=`<div class="pk-carta"><h3>Promover o peão</h3><div class="pk-duo">${op.map(m=>`<button class="pk-r xz-pr" data-p="${m.q}" aria-label="${['','','cavalo','bispo','torre','dama'][m.q]}">${xzPeca(m.q,cor>0?'b':'p')}</button>`).join('')}</div></div>`;el.pro=op};
+  el.addEventListener('click',ev=>{
+    const c=ev.target.closest('[data-c]'),a=ev.target.closest('[data-a]')?.dataset.a,p=ev.target.closest('[data-p]');
+    if(p&&el.pro){const m=el.pro.find(z=>z.q===+p.dataset.p);el.pro=null;q('xzF').hidden=true;if(!joga(m))vez();return}
+    if(c&&!acabou&&!pensando&&s.t===cor){const k=+c.dataset.c,op=sel<0?[]:leg.filter(m=>m.f===sel&&m.t===k);if(op.length>1)return promove(op);if(op.length){if(!joga(op[0]))vez();return}sel=s.b[k]*cor>0&&k!==sel?k:-1;des();el.querySelector(`[data-c="${k}"]`)?.focus();return}
+    if(a==='vira'){vista=-vista;des()}
+    if(a==='volta'&&hist.length>1&&!pensando&&!acabou){for(let i=0;i<2;i++){xzVolta(s,hist.pop());sans.pop()}sel=-1;leg=xzLegais(s);des();vez()}
+    if(a==='dica'&&!pensando&&!acabou&&s.t===cor){const m=xzPensa(s,2200);dicas++;sel=m.f;des();msg(`Que tal ${xzSan(s,m)}?`)}
+    if(a==='empate'&&!pensando&&!acabou){pedido=hist.length;if(xzAval(s)*(s.t===cor?-1:1)<60&&Math.random()<.7)fecha(.5,'por acordo');else{msg('Proposta recusada: "Vamos até o fim."');des()}}
+    if(a==='desiste'||a==='sair'&&!acabou)return fecha(hist.length<2?.5:0,hist.length<2?'antes de começar':'por desistência');
+    if(a==='ver')q('xzF').hidden=true,msg('Fim de jogo. Toque no ✕ para sair.');
+    if((a==='ok'||a==='sair')&&acabou){const [r,como]=el.res;el.sair(()=>{const t=xzResultado(adv,r,{torneio:o.torneio,treino:dicas>2,como});mostrarResultado(...t);fim?.(r,hist.length);render();save()})}
+  });
+  el.addEventListener('keydown',ev=>{const c=ev.target.closest?.('[data-c]'),d={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[1,0],ArrowDown:[-1,0]}[ev.key];if(!c||!d)return;ev.preventDefault();const n=+c.dataset.c+vista*(d[0]*16+d[1]);el.querySelector(`[data-c="${n}"]`)?.focus()});
+  el.xz={s,joga,vez,cor,legais:()=>leg};des();vez();return el;
+}
+function abrirXadrez(){
+  if(!P?.vivo||P.age<6||estaPreso()||emCativeiro())return false;
+  const x=xzE(),A=xzAdvs(),cheio=xzFeitas()>=XZ_MAX;
+  const vai=(a,live)=>{if(podeMinigame())abrirPartida(a,live?{chat:twChatXadrez}:{},live?(r,n)=>twLiveXadrez(r,n):undefined);else{const t=xzSimula(a);mostrarResultado(...t)}return ''};
+  ask('Xadrez · ♟️ Uma partida de xadrez',`${xzTit()} · rating ${x.elo}\n${x.v} vitórias, ${x.e} empates e ${x.d} derrotas · ${xzFeitas()} de ${XZ_MAX} partidas no ano\nContra quem?`,[
+    ...A.map(a=>[`${a.ico} ${a.n} · ${a.elo}${a.aposta?' · valendo '+R$(a.aposta):''}`,()=>vai(a),()=>cheio||a.aposta&&!temSaldo(a.aposta)]),
+    ...(podeMinigame()&&P.tw?.ativo?[['🔴 Jogar online ao vivo na Twitch',()=>vai(A[0],true),()=>cheio||!!twBloq()]]:[]),
+    ...(P.age>=8?[[`🏆 Torneio do ano${P.age>=18?' · '+R$(120):''}`,()=>{xzTorneio();return ''},()=>x.torneio===year()||P.age>=18&&!temSaldo(120)]]:[]),
+    ['Guardar o tabuleiro',()=>'']],false,{});return true;
+}
+
+// ===== Twitch (0.55): streamer de jogos, com live jogável, chat, inscritos, setup, comunidade e campeonatos =====
+// nome, gênero, desafio (mira, combo, tempo, memoria), público 0 a 100, concorrência 0 a 100, idade indicativa, preço, competitivo
+const twJ=(n,g,q,pub,con,id,pr,cp)=>({n,g,q,pub,con,id,pr,cp});
+const TW_JOGOS={
+ lol:twJ('League of Legends','MOBA','combo',96,94,12,0,1),valorant:twJ('VALORANT','FPS tático','mira',93,92,14,0,1),cs2:twJ('Counter-Strike 2','FPS tático','mira',92,90,16,0,1),freefire:twJ('Free Fire','Battle royale','mira',84,80,12,0,1),
+ fortnite:twJ('Fortnite','Battle royale','mira',82,86,12,0,1),warzone:twJ('Call of Duty: Warzone','Battle royale','mira',78,82,18,0,1),apex:twJ('Apex Legends','Battle royale','mira',64,70,16,0,1),pubg:twJ('PUBG: Battlegrounds','Battle royale','mira',60,62,16,0,1),
+ r6:twJ('Rainbow Six Siege','FPS tático','mira',66,62,18,60,1),overwatch:twJ('Overwatch 2','FPS de heróis','mira',58,66,12,0,1),dota:twJ('Dota 2','MOBA','combo',70,74,12,0,1),rivals:twJ('Marvel Rivals','FPS de heróis','mira',72,70,12,0,1),
+ gtarp:twJ('GTA V Roleplay','Roleplay','memoria',95,88,18,80,0),minecraft:twJ('Minecraft','Sandbox','memoria',88,90,10,99,0),roblox:twJ('Roblox','Sandbox','memoria',70,78,12,0,0),terraria:twJ('Terraria','Sandbox','memoria',42,34,12,33,0),
+ eafc:twJ('EA Sports FC','Futebol','tempo',86,84,0,299,1),efootball:twJ('eFootball','Futebol','tempo',50,40,0,0,1),bomba:twJ('Bomba Patch','Futebol','tempo',56,12,0,15,0),rocket:twJ('Rocket League','Carros e bola','tempo',58,58,0,0,1),
+ forza:twJ('Forza Horizon 5','Corrida','tempo',46,42,0,249,0),gt7:twJ('Gran Turismo 7','Corrida','tempo',38,30,0,299,1),ets:twJ('Euro Truck Simulator 2','Simulação','memoria',44,22,0,60,0),
+ sf6:twJ('Street Fighter 6','Luta','combo',50,36,12,249,1),mk1:twJ('Mortal Kombat 1','Luta','combo',52,42,18,279,1),tekken:twJ('Tekken 8','Luta','combo',44,32,14,299,1),kof:twJ('The King of Fighters 2002','Luta','combo',36,8,12,20,1),
+ elden:twJ('Elden Ring','Soulslike','tempo',80,68,16,229,0),darksouls:twJ('Dark Souls III','Soulslike','tempo',54,38,16,159,0),sekiro:twJ('Sekiro: Shadows Die Twice','Soulslike','tempo',50,34,18,199,0),silksong:twJ('Hollow Knight: Silksong','Metroidvania','tempo',66,46,10,60,0),cuphead:twJ('Cuphead','Plataforma','tempo',46,26,10,37,0),
+ mario64:twJ('Super Mario 64','Speedrun','tempo',48,20,0,60,0),zelda:twJ('Zelda: Tears of the Kingdom','Aventura','memoria',62,46,10,349,0),pokemon:twJ('Pokémon Legends: Z-A','RPG','combo',62,48,0,349,0),
+ re4:twJ('Resident Evil 4','Terror','mira',64,44,18,159,0),phasmo:twJ('Phasmophobia','Terror','memoria',56,34,14,45,0),outlast:twJ('Outlast','Terror','tempo',46,24,18,40,0),dbd:twJ('Dead by Daylight','Terror','tempo',62,52,18,40,0),fnaf:twJ('Five Nights at Freddy\'s','Terror','memoria',50,30,12,15,0),
+ rdr2:twJ('Red Dead Redemption 2','Aventura','mira',62,44,18,299,0),witcher:twJ('The Witcher 3','RPG','combo',52,36,18,129,0),tlou:twJ('The Last of Us','Aventura','mira',60,40,18,249,0),gow:twJ('God of War Ragnarök','Aventura','combo',58,40,18,299,0),bg3:twJ('Baldur\'s Gate 3','RPG','memoria',58,42,18,199,0),
+ stardew:twJ('Stardew Valley','Fazenda','memoria',50,24,0,25,0),sims:twJ('The Sims 4','Simulação','memoria',56,36,12,0,0),amongus:twJ('Among Us','Festa','memoria',54,40,10,18,0),fallguys:twJ('Fall Guys','Festa','tempo',42,36,0,0,0),
+ tibia:twJ('Tibia','MMORPG','combo',44,16,12,0,0),ragnarok:twJ('Ragnarök Online','MMORPG','combo',36,12,12,0,0),wow:twJ('World of Warcraft','MMORPG','combo',60,54,12,79,1),
+ xadrez:twJ('Chess.com','Xadrez','memoria',52,28,0,0,1),conversa:twJ('Só na conversa','Papo','memoria',90,94,0,0,0)
+};
+const TW_SETUP={pc:['🖥️','Computador',[['PC da família',0],['PC gamer usado',2800],['PC gamer com placa de vídeo boa',8500],['Dois PCs: um joga, outro transmite',26000]]],cam:['📷','Câmera',[['Sem câmera',0],['Webcam Full HD',320],['Câmera mirrorless',5200]]],mic:['🎙️','Microfone',[['Fone do celular',0],['Microfone USB',290],['Microfone profissional com braço',2400]]],net:['📶','Internet',[['Wi-Fi do vizinho',0],['Fibra de 500 mega',900],['Dois links de fibra e nobreak',3600]]],sala:['💡','Cenário',[['Parede do quarto',0],['Luz de LED e cadeira gamer',1500],['Estúdio com isolamento acústico',18000]]]};
+const TW_ROT={nada:['Sem rotina',0,'Só as lives que você abrir'],leve:['Três noites por semana',14,'Ritmo leve, cabe junto com escola e trabalho'],diaria:['Todo dia, 5 horas',34,'O público cresce, o cansaço também'],insana:['Doze horas por dia',72,'Cresce muito e cobra caro da saúde']};
+const TW_ORG=[['Time da lan house',0,0],['Los Grandes',18000,20000],['RED Canids',45000,60000],['Vivo Keyd Stars',70000,120000],['paiN Gaming',110000,300000],['Fluxo',120000,500000],['FURIA',180000,900000],['LOUD',200000,1500000]];
+const TW_MAX=10;
+const twE=()=>P.tw,twSeg=()=>P.social?.redes?.twitch||0;
+const twNovo=nome=>({ativo:true,nome,desde:year(),cari:Math.round(12+(P.s.apa+P.s.int)*.12),com:60,cans:0,subs:0,afi:0,par:0,str:0,hab:{},hor:{},comp:{},set:{pc:0,cam:0,mic:0,net:0,sala:0},mods:0,rot:'nada',a:{y:0,n:0},vis:[],hist:[],ganho:0,pico:0,clipes:0,media:0,org:0,exc:0,tits:[],ed:0});
+const twFeitas=()=>P.tw?.a?.y===year()?P.tw.a.n:0;
+const twQual=()=>{const s=P.tw.set;return cl(8+s.pc*9+s.cam*10+s.mic*11+s.net*9+s.sala*8,0,100)};
+function twBloq(){
+  if(P.age<13)return 'A Twitch só aceita contas a partir dos 13 anos';
+  if(estaPreso()||emCativeiro())return 'Não dá para transmitir agora';
+  if(!P.tw?.ativo)return 'Crie um canal antes';
+  if(P.tw.ban>=year())return `Canal suspenso até ${P.tw.ban+1}`;
+  if(P.tw.cans>=92)return 'Exaustão: descanse antes da próxima live';
+  if(twFeitas()>=TW_MAX)return `Limite de ${TW_MAX} lives especiais por ano`;
+  return '';
+}
+const twOnda=k=>{let h=2166136261;for(const c of k+year())h=Math.imul(h^c.charCodeAt(0),16777619);h=Math.imul(h^h>>>15,2246822507);h^=h>>>13;return .72+((h>>>0)%1000)/1000*.68};
+const twNvTit=()=>{const s=twSeg();return s>=5e6?'Lenda da Twitch':s>=1e6?A('Fenômeno das lives','Fenômeno das lives'):s>=2e5?A('Parceiro gigante','Parceira gigante'):P.tw?.par?A('Parceiro da Twitch','Parceira da Twitch'):P.tw?.afi?A('Afiliado','Afiliada'):s>=50?'Canal em crescimento':'Transmitindo para o primo'};
+function twCriar(){
+  if(P.age<13||P.tw?.ativo||estaPreso()||emCativeiro())return false;
+  const p=P.nome.split(' ')[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),n=()=>pick21(['{p}zera','o{p}','{p}tv','{p}_gg','{p}noob','sr{p}','{p}xd','{p}playz','{p}na_live','{p}do_bug','capivara{p}','{p}lagado']).replace('sr{p}',P.g==='F'?'sra{p}':'sr{p}').replace(/^o\{p\}$/,A('o{p}','a{p}')).replace('{p}',p)+(ch21(.4)?rnd21(2,99):'');
+  const L=[...new Set([n(),n(),n(),n(),n()])].slice(0,4);
+  const abre=x=>{
+    const s=P.social;if(!s.ativo){s.ativo=true;s.nicho='games';for(const k of ['foto','curto','longo'])s.redes[k]=rnd21(20,90)}
+    if(P.tw){P.tw.ativo=true;P.tw.nome=x}else P.tw=twNovo(x);s.redes.twitch=Math.max(s.redes.twitch||0,rnd21(3,14));s.viewsAno.twitch=0;
+    log(`Você criou o canal twitch.tv/${x}. O primeiro espectador foi você, no celular.`,G);return [`O canal ${x} está no ar. Falta só alguém assistir.`,G]};
+  ask('Twitch · 💜 Criar um canal','Todo mundo começou transmitindo para zero pessoas. Qual vai ser o nome do canal?',[...L.map(x=>[x,()=>abre(x)]),['Deixar para depois',()=>'']],false,{});return true;
+}
+// ----- contas da live: a mesma regra serve para a live jogada, a simulada e a do ano -----
+function twPublico(k){ // espectadores médios que o canal consegue neste jogo
+  const t=P.tw,j=TW_JOGOS[k],seg=twSeg(),hab=t.hab[k]||0;
+  const fiel=Math.pow(seg,.80)*.11*(.55+t.com/110)*(.6+t.cari/125),desc=(j.pub/100)*(1.35-j.con/100)*(6+Math.pow(seg+30,.42)*2.2);
+  return Math.max(1,(fiel+desc)*twOnda(k)*(.62+twQual()/170)*(.75+hab/260)*(t.exc?1.08:1));
+}
+function twFecha(k,perf,hype,o={}){ // perf e hype de 0 a 1; devolve o resumo e aplica
+  const t=P.tw,j=TW_JOGOS[k],s=P.social,seg0=twSeg(),b=twPublico(k),me=Math.max(1,Math.round(b*(.6+hype*.75+perf*.2))),pico=Math.max(me,Math.round(me*(1.3+hype*.9)));
+  const conv=(.10+hype*.22+perf*.06)*(1+(t.cari-40)/220),nov=Math.round(Math.max(1,pico*conv*(seg0<2000?3.8:seg0<50000?2.7:seg0<1e6?1.7:.8)));
+  const novos=ganharSeguidores(nov,'twitch');s.viewsAno.twitch=(s.viewsAno.twitch||0)+pico*4;
+  let subs=0,bits=0,doa=Math.round(o.doa||0);
+  if(t.afi){subs=Math.round(me*(.05+hype*.09)*(t.com/70)*(.5+twOnda(k)*.5));bits=Math.round(me*(.16+hype*.5))}
+  doa+=Math.round(me*(.05+hype*.16)*(.7+r21()*.6));
+  const ads=t.afi?Math.round(me*.07*(t.par?1.6:1)):0,din=Math.round(subs*(t.par?5.4:4.1)+bits*.27+ads+doa);
+  t.subs=Math.round(t.subs*.94+subs);if(din)M(din,'Live na Twitch');t.ganho+=din;s.ganhoTotal+=din;s.ganhoAno+=din;
+  t.hab[k]=Math.min(100,(t.hab[k]||0)+Math.max(1,Math.round((3+perf*5)*(1-(t.hab[k]||0)/115))));t.hor[k]=(t.hor[k]||0)+rnd21(4,7);
+  t.cari=cl(t.cari+(hype>.6?1.6:hype>.35?.8:.2)*(t.cari>70?.5:1));t.com=cl(t.com+(o.tox?-o.tox:1));t.cans=cl(t.cans+(o.cans??rnd21(6,11)));
+  const rec=pico>t.pico;t.pico=Math.max(t.pico,pico);t.media=Math.round(t.media?t.media*.7+me*.3:me);
+  let clipe='';if(ch21(cl(.05+hype*.2+(t.ed?.07:0),0,.4))){t.clipes++;const g=Math.round((60+twSeg()*.05)*(1+r21()*2));ganharSeguidores(g,'curto');ganharSeguidores(Math.round(g*.4),'twitch');clipe=pick21([`Um clipe seu gritando com ${j.n} correu o TikTok.`,'O clipe do susto virou figurinha de WhatsApp.','Um corte da live passou de um milhão de visualizações.','A cadeira caindo ao vivo virou meme.'])}
+  S('fel',hype>.55?4:hype>.3?2:-1);
+  const mar=twMarcos();t.hist.push([year(),`${j.n} · pico ${fmtNum(pico)} · ${R$(din)}`]);if(t.hist.length>14)t.hist.shift();
+  return {me,pico,novos,subs,bits,doa,ads,din,rec,clipe,mar,k};
+}
+function twMarcos(){
+  const t=P.tw,s=twSeg(),L=[];
+  if(!t.afi&&s>=50&&t.media>=3){t.afi=year();L.push('A Twitch mandou o convite de Afiliado: inscrições, bits e emotes liberados.');S('fel',6)}
+  if(!t.par&&t.afi&&s>=10000&&t.media>=75){t.par=year();L.push('Selo roxo: você virou '+A('Parceiro','Parceira')+' da Twitch.');S('fel',10)}
+  let topo='';for(const [n,x] of [[1000,'mil'],[10000,'10 mil'],[100000,'100 mil'],[1e6,'1 milhão de'],[5e6,'5 milhões de']])if(s>=n&&!t.tits.includes(n)){t.tits.push(n);topo=x}
+  if(topo)L.push(`${maiusc(topo)} seguidores na Twitch.`);
+  for(const x of L)log(x,G);if(L.length)tocar('conquista');return L;
+}
+const twResumo=r=>[`Live de ${TW_JOGOS[r.k].n}: média de ${fmtNum(r.me)}, pico de ${fmtNum(r.pico)}${r.rec?' (recorde)':''}, ${r.novos>=0?'+':''}${fmtNum(r.novos)} seguidores${r.subs?`, ${fmtNum(r.subs)} inscrições`:''} e ${R$(r.din)}.${r.clipe?' '+r.clipe:''}${r.mar.length?' '+r.mar.join(' '):''}`,G];
+function twRodar(k,auto,tit){
+  const j=TW_JOGOS[k],t=P.tw;if(!j||twBloq()||P.age<j.id||!twTem(k))return false;
+  if(t.a.y!==year())t.a={y:year(),n:0};t.a.n++;
+  if(!auto&&podeMinigame()){twLive(k,tit);return true}
+  const h=(t.hab[k]||0)/100,r=twFecha(k,cl(.25+h*.5+r21()*.3,0,1),cl(.2+t.cari/220+r21()*.4,0,1));const x=twResumo(r);log(...x);mostrarResultado(...x);twDepois();return true;
+}
+function twDepois(){const t=P.tw;if(!P.vivo||!t?.ativo)return;if(ch21(.5))twEvento()}
+const twTem=k=>!TW_JOGOS[k].pr||!!P.tw?.jog?.[k];
+// xadrez transmitido: a partida é real, o chat reage a cada lance
+function twLiveXadrez(r,n){if(twBloq())return;const t=P.tw;if(t.a.y!==year())t.a={y:year(),n:0};t.a.n++;const x=twResumo(twFecha('xadrez',r===1?.9:r===.5?.6:.3,cl(.25+Math.min(n,60)/110+(r===1?.25:0),0,1)));log(...x);mostrarResultado(...x)}
+
+// ----- chat -----
+const TW_NOMES=['capivara_tilt','xX_Gabriel_Xx','dona_cida_gamer','pao_de_queijo_br','LagDoVizinho','tio_do_zap','MatadorDeMinion','anabolizada_123','cafe_sem_acucar','primo_do_ney','naotenhopc','ProPlayerDeOnibus','mae_do_streamer','JuninhoClips','rexpeita_a_tia','bug_no_sistema','cade_o_som','BrenoGG','larissa_uwu','zeca_paredao','gato_no_teclado','vovo_headshot','farofa_com_banana','LuizaMain','perdi_o_busao','queijo_coalho','SrPicole','teclado_mecanico','duda_plays','ACordaPedrinho','cachorro_caramelo','vlw_flws','noob_saibot_br','moderador_cansado'];
+const TW_CORES=['#ff7f50','#9acd32','#1e90ff','#ff69b4','#00ff7f','#daa520','#b980ff','#5fd3ff','#ff5c5c','#f2d13e'];
+const TW_FALA={
+ ok:['KEKW','PogChamp','LUL','jogou MUITO','que isso meu casal','CLIPA CLIPA CLIPA','aaaaaaaaa','insano','melhor streamer br','respeita','joga demais','GG','EZ Clap','tá maluco','humilhou','meu deus do céu','isso foi skill','postura de elite','nem eu esperava','🔥🔥🔥'],
+ no:['F','F no chat','KEKW que isso','vergonha alheia','a mãe tá chamando','desinstala','minha vó joga melhor','tiltou','era só pular','não tankei','skill issue','LUL LUL','sad','que fase','hoje não é dia','culpa do lag né','ResidentSleeper','mas foi por pouco'],
+ cal:['oi chat','cheguei agora o que aconteceu','salve do Acre','boa noite família','qual o seu setup?','joga com a gente','manda salve pra minha mãe','primeira vez na live','tá frio aí?','jantando e assistindo','alguém viu meu gato','aumenta o som do jogo','que música é essa','faz enquete','tô no trabalho escondido','saudade dessa live','volta com o jogo antigo','1 real de pix','bebeu água hoje?','lag','o som tá ótimo','amo essa live']};
+// perguntas que aparecem no chat durante a live: [tipo, texto, [[resposta, hype, toxicidade, carisma, texto]...]]
+const TW_PERG=[
+ ['💬','manda um salve pra minha mãe, ela tá do meu lado',[['Mandar um salve caprichado',7,0,1,'A mãe mandou um áudio. Você tocou ao vivo.'],['"Salve pra mãe de todo mundo!"',5,0,0,'O chat virou um festival de mães.']]],
+ ['💬','você joga mal demais mano',[['"E mesmo assim você tá aqui"',9,0,1,'O chat explodiu. Até ele riu.'],['Banir',2,2,0,'Silêncio breve no chat.'],['Concordar e pedir dicas',6,0,1,'Ele deu três dicas. Uma funcionou.']]],
+ ['🗯️','(ofensa preconceituosa contra outra pessoa do chat)',[['Banir na hora e explicar por quê',7,0,2,'A comunidade aplaudiu. É para isso que serve o botão.'],['Fingir que não viu',-10,6,-2,'O chat inteiro viu que você viu.']]],
+ ['💬','qual foi a sua pior derrota?',[['Contar a história com drama',8,0,1,'Quinze minutos de história e nenhum arrependimento.'],['"A próxima"',5,0,0,'Honestidade é tudo.']]],
+ ['💸','Doação de R$ 20: "fala BISCOITO DE POLVILHO três vezes rápido"',[['Aceitar o desafio',10,0,1,'"Pisloito de bolvilho." Virou emote.',20],['Agradecer e seguir jogando',3,0,0,'Obrigado e bola para a frente.',20]]],
+ ['💸','Doação de R$ 5: "foi o que sobrou do almoço, você me ajudou num dia ruim"',[['Parar o jogo e agradecer de verdade',11,0,2,'O chat encheu de corações. Você respirou fundo.',5],['Devolver a doação e agradecer',10,0,2,'"Compra um pastel." O chat inteiro doou o pastel.',0]]],
+ ['💸','Doação de R$ 200: "divulga meu site de apostas aí"',[['Recusar ao vivo e devolver',9,0,2,'"Aqui não." Aplausos em forma de emote.',0],['Divulgar',-6,8,-3,'O dinheiro entrou, a confiança saiu.',200]]],
+ ['🧠','era só ter ido pela esquerda, qualquer um sabe',[['Ir pela esquerda',6,0,0,'Era um buraco. O chat não parou de rir.'],['Ativar o modo "sem dica"',4,0,0,'O silêncio dos sabichões foi lindo.'],['"Então vem jogar você"',7,1,1,'Ele veio. Perdeu em nove segundos.']]],
+ ['💬','você tá bem? parece cansad@',[['Falar a verdade e beber uma água',8,-1,2,'Trezentas pessoas beberam água junto.'],['"Tô ótimo", com olheiras',1,0,-1,'Ninguém acreditou.']]],
+ ['🎁','CapivaraTilt deu 5 inscrições de presente!',[['Gritar o nome e fazer a dancinha',12,0,1,'A dancinha saiu torta. Perfeita.',15],['Agradecer com calma',5,0,0,'Elegância também rende.',15]]],
+ ['💬','seu som tá baixo / seu som tá alto (as duas mensagens ao mesmo tempo)',[['Fazer uma enquete',6,0,0,'Deu 50% a 50%. A democracia é linda.'],['Não mexer em nada e dizer "e agora?"',9,0,1,'"Agora sim!", disseram os dois.']]],
+ ['💬','vc namora?',[['"Só com o jogo, e ele me trata mal"',8,0,1,'O chat adotou a causa.'],['Mudar de assunto com classe',4,0,0,'A sua vida é sua.']]],
+ ['🕵️','spoiler: no final o mascarado é o ir...',[['Banir antes da última letra',8,0,1,'Reflexo de campeão. O chat respirou.'],['Tampar os ouvidos e gritar LALALA',9,0,1,'Clipe do mês.']]],
+ ['💬','joga com inscrito hoje?',[['Montar a sala agora',9,0,2,'O inscrito tremia tanto que errou o próprio nome.'],['Prometer para sexta',3,0,0,'Printaram a promessa.']]],
+ ['🧒','tenho 9 anos e gosto muito da sua live',[['Limpar o linguajar e explicar a idade mínima',6,-2,2,'Você sugeriu ver com um adulto. O chat elogiou.'],['Ignorar',-3,1,0,'Alguém reparou no silêncio.']]],
+ ['📢','RAID! Um canal amigo chegou com a galera inteira',[['Receber todo mundo com festa',13,0,1,'Você explicou quem é, o que joga e por que grita.'],['Continuar concentrad@ no jogo',2,0,-1,'Metade foi embora em um minuto.']]],
+ ['💬','o vizinho tá batendo na parede né',[['Baixar a voz e narrar sussurrando',10,-1,1,'A live virou ASMR de emergência. Fez sucesso.'],['Gritar mais alto',5,2,0,'O vizinho entrou no chat. Era o LagDoVizinho.']]],
+ ['💬','quando sai vídeo novo no YouTube?',[['"Amanhã"',4,0,0,'Você disse isso no mês passado.'],['Mostrar os bastidores da edição',7,0,1,'Eles descobriram a pasta "final_final_agoravai".']]],
+ ['🍕','a pizza chegou, a gente ouviu a campainha',[['Comer ao vivo e dar nota',9,0,1,'Nota 8. O entregador entrou no chat.'],['Deixar esfriar pelo conteúdo',5,0,0,'Sacrifício reconhecido.']]],
+ ['💬','acho que você tá usando hack',[['Compartilhar a tela inteira',8,0,1,'Só acharam 84 abas abertas.'],['Levar como elogio',8,0,1,'"Obrigad@, é o meu primeiro."']]]
+];
+const TW_LET=['Q','W','E','R'];
+// ----- a live -----
+function twLive(k,tit){
+  const t=P.tw,j=TW_JOGOS[k],r=Math.random,hab=t.hab[k]||0,base=Math.max(1,Math.round(twPublico(k)*.8));
+  const el=mzTela('tw',`<header class="tw-top"><button class="mz-x" data-a="fim" aria-label="Encerrar a live">✕</button><div class="mz-tit"><b>${esc(tit||'LIVE ON')}</b><small>${esc(t.nome)} · ${esc(j.n)}</small></div><span class="tw-on">AO VIVO</span><span class="tw-vi" id="twV"></span></header>
+  <div class="tw-bar"><span>Hype</span><i><em id="twH"></em></i><span id="twR"></span></div>
+  <main class="tw-m"><section class="tw-game" id="twG"><canvas id="twK" aria-hidden="true"></canvas><div class="tw-area" id="twA"></div>${t.set.cam?`<div class="tw-cam" aria-hidden="true">${typeof meAv==='function'?meAv('#6441a5'):''}</div>`:''}<div class="tw-al" id="twL" aria-live="polite"></div></section><section class="tw-chat" id="twC" aria-label="Chat"></section></main><div class="tw-p" id="twP"></div><div class="pk-cap" id="twF" hidden></div>`),q=s=>el.querySelector('#'+s),cv=q('twK'),c=cv.getContext('2d');
+  let W=0,H=0,raf=0,tt=0,hype=.32,vi=base*.55,rod=0,ac=0,tot=0,fase='pausa',des=null,pr=null,prx=6,tox=0,doa=0,cari=0,fala=0,al=0,part=[],cansa=0,usadas=[],acabou=false,pubs=0,subsN=0;
+  const TOT=6,dur=1+hab/140;
+  const medir=()=>{const g=q('twG'),d=Math.min(2,devicePixelRatio||1);W=g.clientWidth;H=g.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};medir();addEventListener('resize',medir);
+  const chat=(n,x,cls='')=>twChatLinha(q('twC'),n,x,cls),solta=(tp,n=1)=>{for(let i=0;i<n;i++)chat(pick(TW_NOMES),pick(TW_FALA[tp]))};
+  const alerta=x=>{q('twL').textContent=x;q('twL').classList.add('on');al=2.6};
+  const mexe=(d,tx)=>{hype=cl(hype+d,0,1);if(tx)alerta(tx)};
+  const hud=()=>{q('twV').textContent='👁 '+fmtNum(Math.round(vi));q('twH').style.width=hype*100+'%';q('twR').textContent=`Jogada ${Math.min(rod,TOT)}/${TOT}`};
+  const explode=(x,y,cor,n=14)=>{for(let i=0;i<n;i++)part.push({x,y,vx:(r()-.5)*260,vy:(r()-.5)*260-60,a:1,cor})};
+  // --- desafios de gameplay ---
+  const nova=()=>{
+    if(rod>=TOT)return fim();rod++;tot++;fase='jogo';const A=q('twA');A.innerHTML='';
+    if(j.q==='mira'){des={q:'mira',n:0,m:5+(rod>3?1:0),t:(6.4-rod*.28)*dur};A.innerHTML='<p>Acerte os alvos!</p>';alvo()}
+    if(j.q==='combo'){const m=4+(rod>2?1:0)+(rod>4?1:0);des={q:'combo',i:0,s:[...Array(m)].map(()=>pick(TW_LET)),t:(5.6-rod*.18)*dur};combo()}
+    if(j.q==='tempo'){des={q:'tempo',n:0,ok:0,m:3,p:0,v:.72+rod*.09,z:.2+r()*.55,l:.17*dur,t:12};tempo()}
+    if(j.q==='memoria'){const m=3+(rod>1?1:0)+(rod>3?1:0);des={q:'memoria',i:0,s:[...Array(m)].map(()=>Math.floor(r()*9)),t:99,ver:0,vt:.7};for(let i=1;i<m;i++)while(des.s[i]===des.s[i-1])des.s[i]=Math.floor(r()*9);mem()}
+    hud()};
+  const alvo=()=>{const A=q('twA');A.querySelector('button')?.remove();const b=document.createElement('button');b.className='tw-alvo';b.dataset.g='alvo';b.setAttribute('aria-label','Alvo');b.style.left=10+r()*78+'%';b.style.top=20+r()*64+'%';A.append(b)};
+  const combo=()=>{q('twA').innerHTML=`<p>Aperte na ordem!</p><div class="tw-seq">${des.s.map((x,i)=>`<b class="${i<des.i?'ok':i===des.i?'ag':''}">${x}</b>`).join('')}</div><div class="tw-tec">${TW_LET.map(x=>`<button data-g="${x}">${x}</button>`).join('')}</div>`};
+  const tempo=()=>{q('twA').innerHTML=`<p>${{Futebol:'Bata na bola na hora certa!',Corrida:'Troque a marcha no verde!',Terror:'Prenda a respiração na hora certa!'}[j.g]||'Desvie no momento exato!'} ${des.n}/${des.m}</p><div class="tw-tm"><em style="left:${des.z*100}%;width:${des.l*100}%"></em><i id="twI"></i></div><button class="pk-g" data-g="agora">Agora!</button>`};
+  const mem=()=>{q('twA').innerHTML=`<p>${des.ver<des.s.length*2?'Decore a sequência...':'Agora repita!'}</p><div class="tw-mem">${[...Array(9)].map((_,i)=>`<button data-g="${i}" ${des.ver<des.s.length*2?'disabled':''} class="${des.ver%2===1&&des.s[(des.ver-1)/2]===i&&des.ver<des.s.length*2?'on':''}" aria-label="Casa ${i+1}"></button>`).join('')}</div>`};
+  const fecha=ok=>{
+    if(fase!=='jogo')return;fase='pausa';prx=2.6;des=null;q('twA').innerHTML=`<p class="${ok?'ok':'no'}">${ok?pick(['JOGADA LIMPA!','QUE LANCE!','ABSURDO!','O CHAT FICOU MALUCO!']):pick(['Não foi dessa vez...','F.','O jogo ganhou essa.','Era para ser épico.'])}</p>`;
+    if(ok){ac++;mexe(.11);solta('ok',4);tocar('bom');vibrar(25);explode(W/2,H/2,'#a970ff',22)}else{mexe(-.06);solta('no',4);tocar('ruim');explode(W/2,H/2,'#ff5c5c',10)}hud()};
+  const toca=g=>{
+    if(fase!=='jogo'||!des)return;
+    if(des.q==='mira'&&g==='alvo'){des.n++;tocar('impacto');if(des.n>=des.m)return fecha(true);alvo()}
+    if(des.q==='combo'&&TW_LET.includes(g)){if(g===des.s[des.i]){des.i++;tocar('toque');if(des.i>=des.s.length)return fecha(true);combo()}else fecha(false)}
+    if(des.q==='tempo'&&g==='agora'){const ok=des.p>=des.z&&des.p<=des.z+des.l;des.n++;if(ok){des.ok++;tocar('impacto');explode(W/2,H*.5,'#4ade80',8)}else tocar('ruim');if(des.n>=des.m)return fecha(des.ok>=2);des.z=.1+r()*.68;tempo()}
+    if(des.q==='memoria'&&des.ver>=des.s.length*2&&g!==''){if(+g===des.s[des.i]){des.i++;tocar('toque');el.querySelector(`.tw-mem [data-g="${g}"]`)?.classList.add('ok');if(des.i>=des.s.length)return fecha(true)}else fecha(false)}};
+  // --- chat que pede resposta ---
+  const pergunta=()=>{const L=TW_PERG.map((_,i)=>i).filter(i=>!usadas.includes(i)&&(P.age>=18||!/apostas|namora/.test(TW_PERG[i][1])));const i=pick(L);usadas.push(i);const x=TW_PERG[i];pr={x,t:11,n:pick(TW_NOMES)};chat(pr.n,generoTexto(x[1]),'des');
+    q('twP').innerHTML=`<div class="tw-perg"><p><b>${x[0]} ${esc(pr.n)}</b> ${esc(generoTexto(x[1]))}</p><div>${x[2].map((o,z)=>`<button data-r="${z}">${esc(generoTexto(o[0]))}</button>`).join('')}</div><i><em></em></i></div>`;tocar('pip')};
+  const responde=z=>{const o=pr.x[2][z];pr=null;q('twP').innerHTML='';mexe(o[1]/100*1.15);tox+=o[2];cari+=o[3];if(o[5])doa+=o[5];chat(t.nome,generoTexto(o[4]),'eu');solta(o[1]>=6?'ok':o[1]<0?'no':'cal',3);alerta(o[5]?`+ ${R$(o[5])}`:o[1]>=9?'Hype subindo!':'');if(o[1]<0)tocar('ruim')};
+  const anuncio=()=>{if(pubs>=2||!t.afi||fase==='fim')return;pubs++;doa+=Math.round(vi*.03)+2;mexe(-.05);vi*=.94;chat('sistema','Intervalo comercial de 30 segundos','sis');solta('no',2);ctl()};
+  const ctl=()=>{if(pr)return;q('twP').innerHTML=`<div class="tw-ac"><button data-a="agua">💧 Beber água</button>${t.afi?`<button data-a="ads" ${pubs>=2?'disabled':''}>📺 Anúncio</button>`:''}<button data-a="salve">👋 Mandar salve</button></div>`};
+  let salve=0,agua=0;
+  const fim=()=>{
+    if(acabou)return;acabou=true;fase='fim';q('twL').className='tw-al';q('twP').innerHTML='';q('twA').innerHTML='';const f=q('twF');
+    const perf=tot?ac/Math.max(TOT*.75,tot):.2,h=cl(hype*(rod>=TOT?1:.4+rod/TOT*.6),0,1);t.cari=cl(t.cari+cari*.35);const x=twFecha(k,cl(perf,0,1),h,{tox,doa,cans:rnd21(6,11)-agua*2});el.x=x;
+    const amigos=['capivara_tilt','duda_plays','JuninhoClips','LuizaMain'].filter(n=>n!==t.nome);
+    f.hidden=false;f.innerHTML=`<div class="pk-carta tw-fim"><h3>Fim de live</h3><p>${ac} de ${tot} jogadas certas · hype ${Math.round(h*100)}%</p><div class="tw-num"><div><b>${fmtNum(x.pico)}</b><small>pico${x.rec?' · recorde':''}</small></div><div><b>${fmtNum(x.me)}</b><small>média</small></div><div><b>+${fmtNum(Math.max(0,x.novos))}</b><small>seguidores</small></div><div><b>${R$(x.din)}</b><small>ganhos</small></div>${t.afi?`<div><b>${fmtNum(x.subs)}</b><small>inscrições</small></div><div><b>${fmtNum(x.bits)}</b><small>bits</small></div>`:''}</div>${[x.clipe,...x.mar].filter(Boolean).map(z=>`<p class="tw-nota">${esc(z)}</p>`).join('')}<p>Para quem você manda a raid?</p><div class="pk-duo">${amigos.slice(0,2).map(n=>`<button class="pk-r" data-a="raid">${n}</button>`).join('')}<button class="pk-r" data-a="ok">Só desligar</button></div></div>`;hud()};
+  const sair=raid=>{cancelAnimationFrame(raf);removeEventListener('resize',medir);document.removeEventListener('keydown',tk,true);el.sair(()=>{if(raid){t.com=cl(t.com+3);t.raids=(t.raids||0)+1}const z=twResumo(el.x);log(...z);twDepois();render();save()})};
+  const passo=dt=>{
+    if(acabou)return;tt+=dt;if(al>0&&(al-=dt)<=0)q('twL').classList.remove('on');
+    const alv=base*(.5+hype*1.25)*(1+Math.min(1,tt/50)*.25);vi+=(alv-vi)*Math.min(1,dt*.35);hype=cl(hype-dt*.0042,0,1);
+    if((fala-=dt)<=0){fala=cl(1.9-Math.log10(vi+1)*.36,.32,2)*(.6+r()*.8);solta('cal')}
+    if(t.afi&&r()<dt*.035*(.4+hype)){subsN++;const n=pick(TW_NOMES);alerta(`💜 ${n} se inscreveu!`);chat('sistema',`${n} se inscreveu com o plano 1`,'sis');mexe(.02)}
+    if(fase==='jogo'&&des){
+      des.t-=dt;if(des.q==='tempo'){des.p=(1-Math.cos(tt*des.v*4))/2;const i=q('twI');if(i)i.style.left=des.p*100+'%'}
+      if(des.q==='memoria'&&des.ver<des.s.length*2&&(des.vt-=dt)<=0){des.ver++;des.vt=des.ver%2?.46*dur:.2;if(des.ver>=des.s.length*2)des.t=7*dur;mem()}
+      if(des.t<=0)fecha(false)}
+    if(pr){pr.t-=dt;const e=q('twP').querySelector('em');if(e)e.style.width=Math.max(0,pr.t/11*100)+'%';if(pr.t<=0){pr=null;q('twP').innerHTML='';mexe(-.04);chat(pick(TW_NOMES),'ignorou kkkkk')}}
+    else if(!q('twP').firstChild)ctl();
+    if(fase==='pausa'&&(prx-=dt)<=0){if(!pr&&rod>0&&rod<TOT&&usadas.length<rod&&fase!=='espera'){pergunta();prx=4.5}else if(!pr)nova();else prx=1}
+    for(const p of part){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;p.a-=dt*1.4}part=part.filter(p=>p.a>0);hud()};
+  const desenha=()=>twCena(c,W,H,tt,j,hype,part);
+  let ant=0;const loop=n=>{if(!el.isConnected)return;const dt=Math.min(.05,(n-ant)/1000||0);ant=n;if(!document.hidden){passo(dt);desenha()}raf=requestAnimationFrame(loop)};
+  el.addEventListener('pointerdown',ev=>{const g=ev.target.closest('[data-g]');if(g&&!g.disabled){ev.preventDefault();toca(g.dataset.g)}});
+  el.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(ev.detail===0&&b.dataset.g!==undefined&&!b.disabled)return toca(b.dataset.g);
+    if(b.dataset.r!==undefined&&pr)return responde(+b.dataset.r);
+    if(a==='fim')return acabou?sair():fim();if(a==='ok')return sair();if(a==='raid')return sair(true);if(a==='ads')return anuncio();
+    if(a==='agua'){if(agua<2){agua++;chat('sistema','hora da água: o chat bebeu junto 💧','sis');mexe(.015);S('sau',1)}else chat(pick(TW_NOMES),'vai virar peixe')}
+    if(a==='salve'){if(tt-salve>8||!salve){salve=tt;chat(t.nome,`salve, ${pick(TW_NOMES)}!`,'eu');mexe(.02);solta('cal',2)}else chat(pick(TW_NOMES),'calma com os salves')}});
+  const tk=ev=>{const x=ev.key.length===1?ev.key.toUpperCase():ev.key;if(TW_LET.includes(x)){toca(x)}else if(ev.key===' '&&des?.q==='tempo'){ev.preventDefault();if(!ev.repeat)toca('agora')}else if(/^[1-9]$/.test(ev.key)&&des?.q==='memoria')toca(String(+ev.key-1))};
+  document.addEventListener('keydown',tk,true);
+  chat('sistema','A live começou. Bem-vindos ao canal!','sis');solta('cal',3);alerta('Você está AO VIVO');tocar('cs_radio');prx=2.5;hud();ctl();raf=requestAnimationFrame(loop);
+  el.tw={passo,toca,responde,estado:()=>({fase,des,rod,hype,ac,pr,vi,acabou})};return el;
+}
+function twChatLinha(cx,n,x,cls=''){
+  if(!cx)return;const p=document.createElement('p'),h=[...n].reduce((a,c)=>a+c.charCodeAt(0),0);if(cls)p.className=cls;p.innerHTML=cls==='sis'?`<em>${esc(x)}</em>`:`<b style="color:${TW_CORES[h%TW_CORES.length]}">${esc(n)}</b>: ${esc(x)}`;cx.append(p);while(cx.children.length>70)cx.firstChild.remove();cx.scrollTop=1e6;
+}
+function twChatXadrez(cx,{m,meu,xeque,san,av}){
+  const f=xeque?['XEQUE','PogChamp','corre rei','aaaa']:m.c?['TOMOU','F pela peça','troca boa?','KEKW']:av>250?['tá ganho','engine confirmou','postura','aula']:av<-250?['e agora?','sad','ainda dá','isso é gambito né']:['interessante','eu jogaria '+pick(['Cf3','d4','h4 sempre','a dama']),'teoria','não entendi nada mas gostei','quanto tempo tem no relógio?'];
+  twChatLinha(cx,pick(TW_NOMES),(meu&&Math.random()<.3?san+'?! ':'')+pick(f));if(Math.random()<.5)twChatLinha(cx,pick(TW_NOMES),pick(TW_FALA.cal));
+}
+// cenário abstrato de cada gênero, sem copiar a arte dos jogos
+function twCena(c,W,H,t,j,hy,part){
+  const g=j.g,f=(a,b)=>{const x=c.createLinearGradient(0,0,0,H);x.addColorStop(0,a);x.addColorStop(1,b);c.fillStyle=x;c.fillRect(0,0,W,H)};
+  if(/Battle|FPS|Aventura/.test(g)){f(g==='Aventura'?'#c98b5a':'#7fa7c4','#3b4a3f');c.fillStyle='#2d3b34';for(let i=0;i<9;i++){const x=((i*W*.17-t*24)%(W*1.4)+W*1.4)%(W*1.4)-W*.2,h=H*(.2+.12*((i*5)%4));c.fillRect(x,H*.72-h,W*.11,h)}c.fillStyle='#4c5a43';c.fillRect(0,H*.72,W,H);c.strokeStyle='#ffffff90';c.lineWidth=2;c.beginPath();c.moveTo(W/2-10,H/2);c.lineTo(W/2+10,H/2);c.moveTo(W/2,H/2-10);c.lineTo(W/2,H/2+10);c.stroke();c.fillStyle='#20262b';c.beginPath();c.moveTo(W*.62,H);c.lineTo(W*.7,H*.74+Math.sin(t*6)*3);c.lineTo(W*.76,H*.74+Math.sin(t*6)*3);c.lineTo(W*.86,H);c.fill()}
+  else if(/MOBA|RPG|MMO/.test(g)){f('#24452f','#16301f');c.strokeStyle='#7a6a4a';c.lineWidth=H*.13;c.beginPath();c.moveTo(0,H);c.lineTo(W,0);c.stroke();for(let i=0;i<12;i++){const l=i%2,a=(t*.05+i/12)%1,x=l?W*a:W*(1-a),y=H-x/W*H;c.fillStyle=l?'#5aa9ff':'#ff6b5e';c.beginPath();c.arc(x+(i%3-1)*8,y+(i%4-1)*7,4.5,0,7);c.fill()}c.strokeStyle='#fff7';c.lineWidth=2;c.beginPath();c.arc(W*.5+Math.cos(t)*26,H*.5+Math.sin(t*1.3)*18,12+Math.sin(t*4)*3,0,7);c.stroke()}
+  else if(/Futebol|bola/.test(g)){for(let i=0;i<8;i++){c.fillStyle=i%2?'#3d9157':'#35824c';c.fillRect(i*W/8,0,W/8+1,H)}c.strokeStyle='#ffffffb0';c.lineWidth=2;c.strokeRect(8,8,W-16,H-16);c.beginPath();c.moveTo(W/2,8);c.lineTo(W/2,H-8);c.arc(W/2,H/2,H*.17,0,7);c.stroke();for(let i=0;i<14;i++){c.fillStyle=i%2?'#ffd23f':'#e8412f';c.beginPath();c.arc(W*(.1+.8*((i*37%100)/100))+Math.sin(t+i)*16,H*(.14+.72*((i*61%100)/100))+Math.cos(t*1.2+i)*12,6,0,7);c.fill()}c.fillStyle='#fff';c.beginPath();c.arc(W*(.5+.36*Math.sin(t*.9)),H*(.5+.3*Math.sin(t*1.4)),4.5,0,7);c.fill()}
+  else if(g==='Corrida'||j.n.includes('Truck')){f('#77b5e0','#2f5a3a');c.fillStyle='#3c3f45';c.beginPath();c.moveTo(W*.44,H*.42);c.lineTo(W*.56,H*.42);c.lineTo(W*.98,H);c.lineTo(W*.02,H);c.fill();c.fillStyle='#fff';for(let i=0;i<7;i++){const a=((i/7+t*.55)%1),y=H*(.42+.58*a*a);c.fillRect(W/2-a*5,y,a*10,a*22)}c.fillStyle='#d6312b';c.beginPath();c.roundRect?.(W/2-26+Math.sin(t*1.7)*22,H*.78,52,26,8);c.fill()}
+  else if(/Souls|Terror|Metroid|Plataforma/.test(g)){f(g==='Terror'?'#0a0d14':'#2b2233','#0b0a10');c.fillStyle='#0008';for(let i=0;i<6;i++){c.fillRect(W*i/6+8,H*.1,W*.05,H*.7)}const r=H*.13;c.fillStyle='#1c1622';c.beginPath();c.arc(W*.66+Math.sin(t*.8)*18,H*.5,r*1.7,0,7);c.fill();c.fillStyle='#ff5030';for(const d of [-1,1]){c.beginPath();c.arc(W*.66+Math.sin(t*.8)*18+d*r*.55,H*.46,4+Math.sin(t*5)*1.4,0,7);c.fill()}c.fillStyle='#d8d2c0';c.beginPath();c.arc(W*.3,H*.7,9,0,7);c.fill();c.fillRect(W*.3-6,H*.72,12,24);c.strokeStyle='#ffc65a';c.lineWidth=3;c.beginPath();c.moveTo(W*.3+8,H*.8);c.lineTo(W*.3+26,H*.68+Math.sin(t*5)*8);c.stroke();const l=c.createRadialGradient(W*.3,H*.72,8,W*.3,H*.72,H*.6);l.addColorStop(0,'#ffb04a30');l.addColorStop(1,'#0009');c.fillStyle=l;c.fillRect(0,0,W,H)}
+  else if(g==='Luta'){f('#4b2a5e','#1d1226');c.fillStyle='#2b1a36';c.fillRect(0,H*.8,W,H);for(const [x,d,k] of [[.36,1,'#4aa3ff'],[.64,-1,'#ff5b4a']]){const px=W*x+Math.sin(t*2.4+d)*12,py=H*.8;c.fillStyle=k;c.beginPath();c.arc(px,py-H*.38,H*.055,0,7);c.fill();c.fillRect(px-H*.045,py-H*.33,H*.09,H*.18);c.fillRect(px-H*.045,py-H*.15,H*.03,H*.15);c.fillRect(px+H*.015,py-H*.15,H*.03,H*.15);c.fillRect(px,py-H*.3+Math.sin(t*7+d)*4,d*H*.16,H*.03)}c.fillStyle='#0007';c.fillRect(10,10,W-20,12);c.fillStyle='#ffd23f';c.fillRect(10,10,(W/2-24)*(.5+hy*.5),12);c.fillStyle='#ff5b4a';c.fillRect(W/2+14,10,(W/2-24)*(1-hy*.7),12)}
+  else if(g==='Xadrez'){for(let y=0;y<8;y++)for(let x=0;x<14;x++){c.fillStyle=(x+y)%2?'#4d7a54':'#e6ebd3';c.fillRect(x*W/14,y*H/8,W/14+1,H/8+1)}c.fillStyle='#111';c.font=`${H*.15}px serif`;c.textAlign='center';['♜','♞','♛','♚','♟'].forEach((p,i)=>c.fillText(p+'\uFE0E',W*(.15+i*.17),H*(.35+.3*(i%2))+Math.sin(t+i)*5))}
+  else if(g==='Papo'){f('#4a2c7a','#1c1030');for(let i=0;i<16;i++){c.fillStyle=`hsla(${260+i*9},80%,65%,.22)`;c.beginPath();c.arc((i*71+t*12)%(W+60)-30,H*(.1+.8*((i*37%100)/100)),14+(i%4)*7,0,7);c.fill()}}
+  else{f('#8fd0ee','#6fbf5f');const b=H/9;for(let x=0;x<W/b+1;x++){const h=3+Math.round(1.4*Math.sin(x*.6)+Math.sin(x*1.7));for(let y=0;y<h;y++){c.fillStyle=y===h-1?'#5da33f':y>h-3?'#8a5f3a':'#7d7f86';c.fillRect(x*b,H-(y+1)*b,b-1,b-1)}}c.fillStyle='#ffe27a';c.fillRect(W*.8,H*.1,b*1.2,b*1.2);const px=W*.45+Math.sin(t*.8)*W*.2;c.fillStyle='#3b6fd4';c.fillRect(px,H*.42+Math.abs(Math.sin(t*4))*-8,b*.7,b*1.2);c.fillStyle='#d9a27a';c.fillRect(px,H*.42-b*.6+Math.abs(Math.sin(t*4))*-8,b*.7,b*.6)}
+  for(const p of part){c.globalAlpha=Math.max(0,p.a);c.fillStyle=p.cor;c.fillRect(p.x,p.y,5,5)}c.globalAlpha=1;
+}
+// ----- situações do canal: [id, título, texto, [[rótulo, efeito, texto, chance, efeito 2, texto 2]], condição] -----
+// sg % de seguidores, cr carisma, cm comunidade, bn cansaço, sb % de inscritos, st advertência; m, f, s, i como nos bicos
+const TWEV=[
+ ['mic','🎙️ Microfone aberto','Você saiu para o banheiro e esqueceu o microfone ligado. Duas mil pessoas ouviram a descarga e a cantoria.',[['Voltar e agradecer a plateia',{f:5,sg:4,cr:3},'"Bis!", pediu o chat. A música virou o tema do canal.'],['Fingir que nada aconteceu',{f:-2,sg:2},'O clipe já estava no TikTok antes de você sentar.']]],
+ ['mae','👵 A família entrou na live','Alguém da sua casa abriu a porta ao vivo: "Tem louça na pia desde ontem!"',[['Lavar a louça ao vivo',{f:5,sg:5,cr:3},'"Louça gameplay" teve mais público do que o jogo.'],['Apresentar para o chat',{f:6,cm:6},'O chat pediu para trocar de streamer.'],['Fechar a porta',{sg:1,f:-2},'A louça continua lá.']]],
+ ['queda','🔌 A luz caiu','No momento mais importante da partida, a energia da rua inteira acabou.',[['Continuar pelo celular, no escuro',{sg:3,cr:3,f:2},'Uma vela, uma história de terror e o chat inteiro acordado.'],['Avisar nas redes e dormir',{bn:-12,s:2},'Oito horas de sono: conteúdo raro.']]],
+ ['hater','😠 Um hater dedicado','A mesma conta comenta todo dia, há três meses, que você deveria desistir.',[['Ler o comentário com voz dramática',{cr:4,cm:4,f:3},'Virou quadro fixo. O hater começou a caprichar no texto.'],['Bloquear e não falar disso',{f:2,bn:-3},'Menos um. O silêncio é ótimo.'],['Responder com raiva',{cm:-6,f:-4,sg:1},'Quarenta minutos de live dedicados a uma pessoa que não merecia dois.']]],
+ ['swat','🚨 Trote perigoso','Alguém descobriu o seu endereço e fez uma denúncia falsa. A polícia bateu à porta durante a live.',[['Desligar, explicar e registrar ocorrência',{f:-4,cm:5,i:1},'O autor foi identificado. Você trocou de endereço e de hábitos.'],['Continuar transmitindo',{sg:7,f:-7,cm:-3},'Deu audiência, e muita gente percebeu que não devia ter dado.']],{min:2000}],
+ ['dmca','🎵 Direitos autorais','A Twitch avisou: tocou música protegida em 14 vídeos do canal.',[['Apagar os vídeos e usar trilha liberada',{i:1,f:-1},'O canal ficou limpo. A sua playlist agora é de elevador.'],['Contratar músicas de artistas independentes',{m:-600,cm:6,sg:2},'Uma banda pequena ganhou público, e você, uma trilha só sua.'],['Ignorar o aviso',{st:1,f:-3},'Advertência no canal.']]],
+ ['bet','🎰 A casa de apostas','Uma casa de apostas oferece muito dinheiro para você jogar caça-níqueis ao vivo com saldo falso.',[['Recusar e contar ao público como funciona',{cm:10,cr:3,sg:4,f:5},'O vídeo "quanto me ofereceram para enganar você" foi o mais visto do ano.'],['Aceitar',{m:40000,cm:-22,cr:-5,sg:-4,f:-6},'O dinheiro caiu rápido. As mensagens de quem perdeu o salário também.']],{min:5000,id:18}],
+ ['burn','🥵 Sem vontade','Você sentou na cadeira, abriu o jogo e sentiu um nada enorme.',[['Tirar duas semanas de férias',{bn:-35,f:7,sg:-2,s:4},'O público esperou. Quem gosta de você espera.'],['Fazer uma live contando a verdade',{bn:-10,cm:10,cr:3,f:3},'Outros streamers entraram para dizer que sentem o mesmo.'],['Ligar a live no automático',{bn:12,f:-5,sg:1},'O corpo estava lá.']]],
+ ['crianca','🧸 O fã de sete anos','Um menino apareceu no portão com um desenho seu. Ele cruzou a cidade com a mãe.',[['Receber, tirar foto e jogar uma partida',{f:9,cm:4},'Ele ganhou. Você deixou, mas nem precisava.'],['Mandar um vídeo e proteger o endereço',{f:4,i:1},'Carinho e segurança cabem na mesma mensagem.']],{min:3000}],
+ ['colab','🤝 Convite de um canal gigante','Um streamer com dez vezes o seu público chamou você para uma live em dupla.',[['Aceitar e ser você mesm@',{sg:18,cr:4,f:5},'A química foi imediata. O público dele perguntou quando tem de novo.',.75,{sg:4,f:-2},'Nervosismo, silêncio e uma piada que ninguém entendeu. Mesmo assim, valeu.'],['Preparar piadas por uma semana',{sg:12,bn:6,cr:2},'Funcionou, com cara de ensaiado.'],['Recusar por medo',{f:-3},'Você assistiu à live dele com outra pessoa no seu lugar.']]],
+ ['subathon','⏳ Maratona de inscrições','Cada inscrição soma um minuto à live. O relógio já marca 31 horas.',[['Dormir ao vivo, com a câmera ligada',{sg:12,sb:40,bn:22,s:-4,f:3},'Oito mil pessoas viram você roncar. Doze pagaram para tocar um galo no alto-falante.'],['Encerrar em 48 horas',{sg:8,sb:20,bn:10,f:4},'Você parou enquanto ainda era divertido.'],['Ir até o relógio zerar',{sg:20,sb:80,bn:45,s:-14,f:-4},'Nove dias. O corpo mandou a conta depois.']],{min:3000}],
+ ['solid','❤️ Maratona solidária','O hospital do câncer infantil da região precisa de doações. O chat sugeriu uma live.',[['Fazer 24 horas de live beneficente',{f:12,cm:14,sg:8,bn:14},'R$ 86 mil arrecadados, transmitidos centavo por centavo. Você chorou às quatro da manhã.'],['Doar uma parte dos seus ganhos',{m:-1500,f:6,cm:4},'Doação feita e recibo mostrado.']],{min:1000}],
+ ['fraude','🤖 Espectadores falsos','Um serviço oferece mil robôs assistindo à sua live por R$ 300 ao mês.',[['Recusar',{cm:2,i:1},'Zero é um número honesto.'],['Contratar',{m:-300,sg:6,cr:-3},'Os números subiram, e o chat continuou em silêncio.',.5,{m:-300,st:1,sg:-8,f:-6},'A Twitch percebeu. Advertência e seguidores removidos.']]],
+ ['emote','😂 Emote novo','A comunidade quer votar no próximo emote do canal.',[['A sua cara de susto',{cm:7,sb:8,f:3},'Está em todos os chats do Brasil. Inclusive no do seu dentista.'],['Uma capivara de fone',{cm:8,sb:10,f:4},'A capivara ficou mais famosa do que você.'],['O logotipo do canal',{cm:1},'Bonito. Ninguém usa.']],{afi:1}],
+ ['mod','🛡️ O moderador cansado','O seu moderador mais antigo trabalha de graça há dois anos e pediu para conversar.',[['Pagar um valor mensal',{m:-900,cm:10,f:3},'Ele ficou sem palavras e baniu três robôs de alegria.'],['Agradecer e dar um cargo especial',{cm:3},'Uma espadinha verde ao lado do nome. Por enquanto, bastou.'],['Dizer que ele pode sair',{cm:-12,f:-3},'Ele saiu. O chat virou terra sem lei em quatro dias.']]],
+ ['vazou','📱 Print vazado','Um print de uma conversa sua, fora de contexto, está circulando.',[['Mostrar a conversa inteira',{cm:5,cr:2,i:1},'O contexto mudou tudo. Quem acusou apagou o post.'],['Pedir desculpa pelo que cabia',{cm:7,f:-1},'Sem "se alguém se ofendeu". Funcionou.'],['Sumir por um mês',{sg:-6,bn:-15,f:-3},'Quando você voltou, já era outra pessoa na fogueira.']],{min:2000}],
+ ['jogo','🎮 Um estúdio brasileiro','Um estúdio indie com quatro pessoas pede para você testar o jogo delas. Não há dinheiro.',[['Fazer uma live inteira do jogo',{sg:3,cm:7,f:6,i:1},'As vendas pagaram um ano de trabalho do estúdio. O seu nome está nos créditos.'],['Testar fora da live e mandar sugestões',{i:2,cm:2},'Elas corrigiram onze bugs. Você achou nove.'],['Cobrar cachê',{m:800,cm:-4},'Pagaram, com o dinheiro do aluguel. Você soube depois.']]],
+ ['nda','📦 Acesso antecipado','Uma grande produtora mandou um jogo que só sai daqui a um mês. Há um contrato de sigilo.',[['Cumprir o contrato',{sg:9,m:2500,cr:2},'No dia do lançamento, você já era especialista.'],['Mostrar cinco minutinhos',{sg:12,m:-12000,st:1,f:-7},'Cinco minutinhos de processo.']],{min:8000}],
+ ['gato','🐈 O gato no teclado','Um gato entrou pela janela, subiu na mesa e comprou um item de R$ 200 no jogo.',[['Adotar e dar um cargo no canal',{f:8,cm:8,sg:5},'Moderador felino. Já baniu um patrocinador.'],['Procurar o dono',{f:4,cm:4},'Era da vizinha. Agora são duas audiências.']]],
+ ['rage','🖱️ O mouse voou','Depois da nona derrota, o mouse atravessou o quarto.',[['Rir de si e colar com fita',{cr:3,sg:3,f:2,m:-15},'O mouse remendado virou símbolo do canal.'],['Gritar com o chat',{cm:-8,f:-4,sg:2},'O clipe correu. Não do jeito bom.'],['Encerrar e respirar',{bn:-8,f:1},'Perder também é parte do trabalho.']]],
+ ['imposto','🧾 A Receita bateu','Doações, inscrições e publis: a contadora perguntou se você declarou tudo.',[['Regularizar',{m:-1800,i:2,f:-1},'Doeu, mas agora você dorme.'],['Deixar para lá',{f:-1},'Ninguém percebeu, por enquanto.',.45,{m:-7500,f:-8},'Malha fina, multa e uma planilha triste.']],{min:3000,id:18}],
+ ['escola','🎒 Virou assunto na escola','A sala inteira descobriu o seu canal. Metade quer participar, metade ri.',[['Convidar a turma para jogar',{cm:6,f:6,sg:3},'A live da turma teve lag, gritos e a melhor nota de interação do ano.'],['Transmitir só depois da lição',{i:2,f:2},'A sua média subiu. O chat cobra o boletim.'],['Matar aula para transmitir',{sg:4,i:-3,f:-2},'A diretora também tem Twitch.']],{max:17}],
+ ['bug','🐛 O bug do século','Você atravessou o chão do jogo e foi parar atrás do cenário, ao vivo.',[['Explorar o vazio',{sg:8,cr:3,f:5},'Você achou uma sala secreta com uma mensagem de um programador de 2011.'],['Reportar à desenvolvedora',{i:1,m:300,cm:2},'Agradeceram com uma skin e R$ 300.']]],
+ ['susto','😱 O grito','O susto foi tão grande que a cadeira virou e o seu fone foi parar no ventilador.',[['Voltar engatinhando para a câmera',{sg:7,cr:3,f:3},'A comunidade fez um remix.'],['Fingir costume',{sg:2,cr:1},'O replay em câmera lenta não ajudou.']]],
+ ['ex','💬 Alguém do passado no chat','Uma pessoa que fez mal a você no colégio entrou na live e elogiou o canal.',[['Agradecer e seguir',{f:3,cr:2},'Não precisou de discurso. Você já tinha ganhado.'],['Contar a história sem citar nomes',{cm:7,f:4},'O chat ficou em silêncio, depois encheu de histórias parecidas.'],['Expulsar',{f:3},'O botão mais satisfatório do teclado.']]],
+ ['premio','🏆 Indicação a prêmio','O seu canal foi indicado a revelação do ano numa premiação de streamers.',[['Fazer campanha com a comunidade',{sg:10,cm:6,f:8},'Vocês ganharam. O discurso agradeceu ao LagDoVizinho.',.5,{sg:5,f:2},'Não levou, mas o tapete roxo foi real.'],['Ir pela comida',{f:5},'Os canapés eram ótimos.']],{min:20000}],
+ ['stalker','👁️ Fã demais','Uma pessoa manda duzentas mensagens por dia e descobriu o nome da sua rua.',[['Guardar provas e procurar a polícia',{f:-2,i:1,cm:2},'Medida protetiva concedida. Perseguição é crime.'],['Conversar com a pessoa',{f:-5,bn:8},'Piorou.'],['Reforçar a segurança e tirar dados da internet',{m:-700,f:1},'O seu endereço sumiu das buscas.']],{min:5000}],
+ ['doacao','💸 Doação de R$ 5.000','Um doador anônimo mandou R$ 5.000. Dez minutos depois, a mãe dele ligou: ele tem 11 anos.',[['Devolver tudo na hora',{cm:12,f:7,sg:5},'A história foi parar no jornal, e a mãe virou inscrita.'],['Ficar com o dinheiro',{m:5000,cm:-20,f:-9,st:1},'O estorno veio com processo e manchete.',.3,{m:-3500,cm:-25,f:-10,st:1},'O estorno veio com processo e manchete. O dinheiro foi e levou mais.']],{min:1000}],
+ ['reencontro','🎧 A voz do outro lado','No jogo, o parceiro aleatório tem a voz igual à de um amigo de infância. É ele.',[['Chamar para jogar toda semana',{f:9,cm:4},'A dupla voltou, com vinte anos de atraso e a mesma mira ruim.'],['Contar ao vivo quem ele é',{f:6,sg:3},'O chat chorou. Vocês fingiram que era alergia.']],{idmin:20}],
+ ['tos','⚠️ Roupa, palavra, limite','Um gesto seu na live foi denunciado por quebrar as regras da plataforma.',[['Rever a live e recorrer com calma',{i:1},'A denúncia foi arquivada.',.7,{st:1,f:-3},'Mantiveram a advertência.'],['Debochar da plataforma',{sg:3,st:1},'Rendeu clipe e rendeu advertência.']]]
+];
+const twOps=o=>({mot:'Twitch',tx:x=>x,...o,mais:e=>{const t=P.tw;if(!t)return;if(e.sg){const b=Math.max(40,twSeg());e.sg>0?ganharSeguidores(Math.round(b*e.sg/100+8),'twitch'):ganharSeguidores(-Math.round(b*-e.sg/100),'twitch')}if(e.cr)t.cari=cl(t.cari+e.cr);if(e.cm)t.com=cl(t.com+e.cm);if(e.bn)t.cans=cl(t.cans+e.bn);if(e.sb)t.subs=Math.round(t.subs*(1+e.sb/100)+2);if(e.st)twStrike()}});
+function twStrike(){const t=P.tw;t.str++;if(t.str>=3){t.str=0;t.ban=year();t.com=cl(t.com-10);log('A Twitch suspendeu o seu canal até o ano que vem: três advertências.',B)}}
+function twEvento(){
+  const t=P.tw,s=twSeg(),L=TWEV.filter(([id,,,,c])=>!t.vis.includes(id)&&(!c?.min||s>=c.min)&&(!c?.id||P.age>=c.id)&&(!c?.max||P.age<=c.max)&&(!c?.idmin||P.age>=c.idmin)&&(!c?.afi||t.afi));
+  if(!L.length){t.vis=t.vis.slice(-6);return false}const e=pick21(L);t.vis.push(e[0]);if(t.vis.length>20)t.vis.shift();
+  bcAsk('Twitch · '+e[1],bcG(e[2]),bcOps(e[3],twOps()));return true;
+}
+// ----- campeonatos -----
+const TW_TORN=[['Copa da lan house',12,0,600],['Seletiva online nacional',40,150,6000],['Campeonato brasileiro',66,0,45000],['Mundial, com arena lotada',86,0,400000]];
+function twTorneio(k,n){
+  const t=P.tw,j=TW_JOGOS[k],x=TW_TORN[n],h=t.hab[k]||0;if(!j?.cp||!x||P.age<j.id||t.torn===year()||h<x[1]-8||x[2]&&!temSaldo(x[2])||twBloq()&&!/Limite/.test(twBloq())||!twTem(k))return false;
+  t.torn=year();if(x[2])M(-x[2],'Inscrição em campeonato');let f=0,p=cl(.5+(h-x[1]-10)/90+(t.org?.06:0),.15,.88);const F=['Quartas de final','Semifinal','Grande final'];
+  const fase=()=>{
+    if(!P?.vivo)return;const adv=pick21(['Os Lagados','Tropa do Mouse Pad','Capivaras Esports','Ping 200','Senta e Chora GG','Dedo Nervoso','Sem Mira FC']);
+    const op=(l,d,ok,no)=>[l,()=>{const v=ch21(cl(p+d,.08,.93));if(!v){fim();return [no,B]}f++;if(f>=3)fim();else fase();return [ok,G]}];
+    bcAsk('Twitch · 🎮 '+F[f],`${x[0]} de ${j.n}. Do outro lado: ${adv}. O placar está empatado, e a torcida grita o seu nick.`,[op('Jogar no seguro',.03,'Paciência venceu a pressa. Vocês passaram.','Seguro demais: o adversário tomou o mapa inteiro.'),op('Arriscar a jogada ensaiada',ch21(.5)?.12:-.1,'A jogada que vocês treinaram às três da manhã deu certo no telão.','A jogada deu certo no treino. Só no treino.'),op('Provocar no microfone',P.tw.cari>55?.09:-.12,'Eles se perderam na provocação, e vocês não.','A provocação acordou o gigante.')])};
+  const fim=()=>{const pr=Math.round(x[3]*[.05,.12,.4,1][f]*(t.org?.8:1));if(pr)M(pr,'Premiação de campeonato');t.hab[k]=Math.min(100,h+4);ganharSeguidores(Math.round((n+1)*(f+1)*(n===3?9000:n===2?1500:150)),'twitch');S('fel',f>=3?12:f>=2?4:-1);if(f>=3){t.tacas=(t.tacas||0)+1;tocar('conquista');confete(26,['🏆','🎮','💜'])}
+    const y=[`${x[0]} de ${j.n}: ${f>=3?A('campeão','campeã'):f===2?'vice':f===1?'semifinal':'fora nas quartas'}.${pr?` Prêmio de ${R$(pr)}.`:''}`,f>=2?G:''];log(...y);t.hist.push([year(),`${x[0]} · ${j.n} · ${f>=3?'🏆 título':f===2?'vice':'eliminação'}`]);mostrarResultado(...y);render();save()};
+  fase();return true;
+}
+function twJuntar(n){const t=P.tw,o=TW_ORG[n],m=Math.max(0,...Object.values(t.hab));if(!o||n<=t.org||P.age<16||twSeg()<o[2]&&m<60+n*5)return false;t.org=n;const y=[`Você assinou com a organização ${o[0]}${o[1]?`, por ${R$(o[1])} por ano`:''}. Camisa, treino e cobrança.`,G];log(...y);S('fel',7);mostrarResultado(...y);return true}
+// ----- virada do ano -----
+function anoTwitch(){
+  const t=P.tw;if(!t?.ativo)return;const s=P.social;s.redes.twitch??=0;
+  if(t.str&&ch21(.5))t.str--;if(estaPreso()||emCativeiro()){const p=Math.round(twSeg()*.12);ganharSeguidores(-p,'twitch');t.subs=Math.round(t.subs*.3);return}
+  const h=TW_ROT[t.rot][1];let din=0;
+  if(h&&!(t.ban>=year())){
+    const fav=Object.entries(t.hor).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(k=>twTem(k)&&P.age>=TW_JOGOS[k].id)[0]||'conversa',me=Math.round(twPublico(fav)*(.7+r21()*.35)*(t.cans>75?.7:1));
+    const cres=Math.round((20+Math.pow(me,.93)*(h/6)*(.6+t.cari/110))*(.8+r21()*.5)*(twSeg()>3e6?.35:twSeg()>5e5?.6:1));ganharSeguidores(cres,'twitch');t.media=Math.round(t.media?(t.media+me)/2:me);
+    const mes=t.afi?me*(h/20)*((t.par?3.4:2.1)*(t.com/65)):0;din=Math.round(mes*12*.42+me*h*.55);t.subs=t.afi?Math.round(me*(h/20)*.5):0;
+    t.hab[fav]=Math.min(100,(t.hab[fav]||0)+Math.round(h/9));t.hor[fav]=(t.hor[fav]||0)+h*52;t.cans=cl(t.cans+({leve:2,diaria:14,insana:42}[t.rot])-10);
+    if(t.rot==='insana'){S('sau',-6);S('fel',-3)}else if(t.rot==='diaria')S('sau',-1);
+  }else{t.cans=cl(t.cans-40);if(!t.a||t.a.y!==year()-1){const p=Math.round(twSeg()*.08);if(p>5)ganharSeguidores(-p,'twitch');t.subs=Math.round(t.subs*.4)}}
+  if(t.org){din+=TW_ORG[t.org][1]}if(t.exc>0){din+=t.excV;if(--t.exc===0)log('O contrato de exclusividade com a Twitch terminou.')}
+  const g=(t.mods?t.mods*3600:0)+(t.ed?14400:0);if(g){if(temSaldo(g))M(-g,'Equipe do canal');else{t.mods=0;t.ed=0;log('Sem dinheiro, a equipe do canal parou de trabalhar.',B)}}
+  t.com=cl(t.com+(t.mods?t.mods*2:-3));
+  if(din){M(din,'Twitch: ganhos do ano');t.ganho+=din;s.ganhoTotal+=din;s.ganhoAno+=din}
+  if(h||din)log(`Twitch: ${fmtNum(twSeg())} seguidores, média de ${fmtNum(t.media)} espectadores${din?` e ${R$(din)} no ano`:''}.`,G);
+  twMarcos();
+  if(t.par&&!t.exc&&twSeg()>=150000&&ch21(.35)&&P.age>=18){const v=Math.round(Math.min(9e6,twSeg()*(.5+r21()*.7)));bcAsk('Twitch · ✍️ Contrato de exclusividade',`A Twitch oferece ${R$(v)} por ano, durante três anos, para você transmitir só lá.`,[['Assinar',()=>{t.exc=3;t.excV=v;S('fel',8);return [`Contrato assinado: três anos de roxo e ${R$(v)} por ano.`,G]}],['Pedir 40% a mais',()=>{if(ch21(.45)){t.exc=3;t.excV=Math.round(v*1.4);S('fel',10);return [`"Fechado." ${R$(t.excV)} por ano.`,G]}return ['Eles retiraram a proposta com um e-mail muito educado.',B]}],['Ficar livre',()=>{t.com=cl(t.com+3);return 'Você preferiu poder escolher onde transmitir.'}]])}
+  else if(ch21(.4))twEvento();
+}
+// ----- a aba Twitch -----
+let twAba='live',twSel=null;
+function renderTwitch(){
+  const t=P.tw;let h='';
+  if(!t?.ativo){h+=`<div class="pol-hero" style="--pc:#6441a5"><div class="pol-ico">💜</div><div><b>Twitch</b><small>${t?`Canal ${esc(t.nome)} desligado · ${fmtNum(twSeg())} seguidores`:'De zero espectadores a uma arena lotada'}</small></div></div><p class="relmuted">Abra um canal, escolha entre ${Object.keys(TW_JOGOS).length} categorias com jogos reais e transmita de verdade: jogue os desafios, responda ao chat e segure o hype. Depois vêm afiliação, parceria, campeonatos e contratos.</p>`;
+    return h+uiBtn('tw:criar',t?'💜 Religar o canal':'💜 Criar um canal na Twitch','Grátis · a partir dos 13 anos',P.age<13?'A partir dos 13 anos':'')}
+  const mot=twBloq(),s=twSeg();
+  h+=`<div class="pol-hero" style="--pc:#6441a5"><div class="pol-ico">💜</div><div><b>${esc(t.nome)}</b><small>${twNvTit()} · ${fmtNum(s)} seguidores${t.org?' · '+TW_ORG[t.org][0]:''}</small></div></div>`;
+  h+=`<div class="subtabs dentro" role="tablist">${[['live','🔴 Live'],['setup','🖥️ Setup'],['comp','🏆 Copas'],['canal','📊 Canal']].map(([k,n])=>`<button data-k="tw:aba:${k}" aria-pressed="${twAba===k}">${n}</button>`).join('')}</div>`;
+  if(twAba==='live'){
+    h+=`<div class="pol-meters">${uiBarra('Carisma',Math.round(t.cari),'linear-gradient(90deg,#a970ff,#6441a5)','✨')}${uiBarra('Comunidade',Math.round(t.com),'linear-gradient(90deg,#4ade80,#15803d)','💬')}${uiBarra('Qualidade da live',twQual(),'linear-gradient(90deg,#38bdf8,#0369a1)','📡')}${uiBarra('Cansaço',Math.round(t.cans),'linear-gradient(90deg,#fb923c,#b91c1c)','🥱')}</div>`;
+    if(!t.afi)h+=`<p class="relmuted">Afiliação: 50 seguidores (você tem ${fmtNum(s)}) e média de 3 espectadores (a sua é ${t.media}).</p>`;else if(!t.par)h+=`<p class="relmuted">Parceria: 10 mil seguidores (você tem ${fmtNum(s)}) e média de 75 espectadores (a sua é ${fmtNum(t.media)}).</p>`;
+    if(twSel&&(!TW_JOGOS[twSel]||!twTem(twSel)))twSel=null;
+    if(twSel){const j=TW_JOGOS[twSel];h+=`<h5>Transmitir ${esc(j.n)} · ${twFeitas()} de ${TW_MAX} no ano</h5>`+uiBtn('tw:on','🔴 Começar a live','Você joga, o chat reage',mot)+uiBtn('tw:auto','🎬 Live automática','Pula o minijogo e usa a sua habilidade',mot)}else h+='<h5>Escolha uma categoria</h5>';
+    const L=Object.entries(TW_JOGOS).filter(([,j])=>P.age>=j.id).sort((a,b)=>(!!t.hor[b[0]]-!!t.hor[a[0]])||twPublico(b[0])-twPublico(a[0]));
+    h+='<div class="tw-cat">'+L.map(([k,j])=>{const on=twOnda(k),tem=twTem(k);return `<button data-k="tw:jogo:${k}" aria-pressed="${twSel===k}" ${!tem&&!temSaldo(j.pr)?'disabled':''}><b>${esc(j.n)}</b><small>${j.g} · ${on>1.22?'🔥 em alta':on<.85?'🧊 em baixa':'estável'}</small><small>${tem?`cerca de ${fmtNum(Math.round(twPublico(k)))} assistindo${t.hab[k]?` · habilidade ${t.hab[k]}`:''}`:`🛒 comprar por ${R$(j.pr)}`}</small></button>`}).join('')+'</div>';
+    if(L.length<Object.keys(TW_JOGOS).length)h+='<p class="relmuted">Os jogos que faltam têm classificação indicativa acima da sua idade.</p>';
+  }
+  if(twAba==='setup'){
+    for(const [k,[i,n,L]] of Object.entries(TW_SETUP)){const a=t.set[k],p=L[a+1];h+=uiBtn('tw:set:'+k,`${i} ${n}: ${L[a][0]}`,p?`Trocar por ${p[0].toLowerCase()} · ${R$(p[1])}`:'O melhor que existe',p?temSaldo(p[1])?'':'Custa '+R$(p[1]):'O melhor que existe')}
+    h+='<h5>Equipe do canal</h5>'+uiBtn('tw:mod','🛡️ Contratar moderação',`${t.mods} de 3 · ${R$(3600)} por ano · protege a comunidade`,t.mods>=3?'Equipe completa':s<500?'Exige 500 seguidores':'')+(t.mods?uiBtn('tw:mod-','🛡️ Dispensar um moderador','Economiza '+R$(3600)+' por ano',''):'')+uiBtn('tw:ed',t.ed?'✂️ Dispensar o editor de clipes':'✂️ Contratar editor de clipes',`${R$(14400)} por ano · mais chance de clipe viral`,!t.ed&&s<3000?'Exige 3 mil seguidores':'');
+    h+='<h5>Cuidar de você</h5>'+uiBtn('m21:tw-ferias','🌴 Tirar férias das lives','Cansaço −45 · perde alguns seguidores',t.fer===year()?'Uma vez por ano':t.cans<15?'Você está descansad'+o_a():'');
+  }
+  if(twAba==='comp'){
+    const L=Object.entries(TW_JOGOS).filter(([k,j])=>j.cp&&P.age>=j.id&&twTem(k)).sort((a,b)=>(t.hab[b[0]]||0)-(t.hab[a[0]]||0)),k=twSel&&TW_JOGOS[twSel]?.cp&&P.age>=TW_JOGOS[twSel].id&&twTem(twSel)?twSel:L[0]?.[0];
+    h+=uiFatos([['Organização',TW_ORG[t.org][0]],['Títulos',String(t.tacas||0)],['Jogo',k?`${TW_JOGOS[k].n} · habilidade ${t.hab[k]||0}`:'—']]);
+    h+='<h5>Trocar de jogo</h5><div class="tw-cat">'+L.slice(0,8).map(([z,j])=>`<button data-k="tw:jogo:${z}" aria-pressed="${z===k}"><b>${esc(j.n)}</b><small>habilidade ${t.hab[z]||0}</small></button>`).join('')+'</div>';
+    h+='<h5>Preparação</h5>'+uiBtn('m21:tw-treino:'+k,'🎯 Treinar '+(k?TW_JOGOS[k].n:''),'Habilidade + · cansaço +',(t.tr?.y===year()?t.tr.n:0)>=4?'Quatro treinos por ano':t.cans>=90?'Você precisa descansar':'');
+    h+='<h5>Campeonatos · um por ano</h5>'+TW_TORN.map((x,n)=>uiBtn(`tw:torn:${k}:${n}`,'🏆 '+x[0],`Prêmio de até ${R$(x[3])}${x[2]?' · inscrição '+R$(x[2]):''}`,t.torn===year()?'Você já competiu este ano':(t.hab[k]||0)<x[1]-8?`Exige habilidade ${x[1]-8}`:x[2]&&!temSaldo(x[2])?'Custa '+R$(x[2]):'')).join('');
+    h+='<h5>Organizações</h5>'+TW_ORG.map((o,n)=>n>t.org&&n<=t.org+3?uiBtn('tw:org:'+n,'🎽 '+o[0],`${R$(o[1])} por ano`,P.age<16?'A partir dos 16 anos':twSeg()<o[2]&&Math.max(0,...Object.values(t.hab))<60+n*5?`Exige ${fmtNum(o[2])} seguidores ou habilidade ${60+n*5}`:''):'').join('');
+  }
+  if(twAba==='canal'){
+    h+=uiFatos([['Seguidores',fmtNum(s)],['Inscritos',t.afi?fmtNum(t.subs):'Só para afiliados'],['Média de espectadores',fmtNum(t.media)],['Recorde de pico',fmtNum(t.pico)],['Clipes virais',String(t.clipes)],['Raids enviadas',String(t.raids||0)],['Ganho total',R$(t.ganho)],['Advertências',t.str+' de 3'],...(t.exc?[['Exclusividade',`${R$(t.excV)} por ano · faltam ${t.exc} ano(s)`]]:[])]);
+    h+='<h5>Rotina do ano</h5>'+Object.entries(TW_ROT).map(([k,[n,,d]])=>uiBtn('tw:rot:'+k,(t.rot===k?'✅ ':'📅 ')+n,d,t.rot===k?'Rotina atual':k==='insana'&&(P.age<18||P.job)?P.age<18?'Só para adultos':'Não cabe junto com o emprego':'')).join('');
+    if(t.hist.length)h+='<h5>Últimas transmissões</h5>'+uiFatos(t.hist.slice().reverse().slice(0,10));
+    h+=uiBtn('tw:sair','🔌 Encerrar o canal','Dá para religar depois','');
+  }
+  return h;
+}
+function executarTwitch(k){
+  const [,a,b,c]=k.split(':');if(!P?.vivo||open||P.episodio||estaPreso()||emCativeiro())return false;
+  const fim=(...r)=>{if(r.length){log(...r);mostrarResultado(...r)}render();renderSheet();save();return true};
+  if(a==='criar'){const r=twCriar();return r}
+  const t=P.tw;if(!t?.ativo)return false;
+  if(a==='aba'){twAba=['live','setup','comp','canal'].includes(b)?b:'live';renderSheet(true);return true}
+  if(a==='jogo'){const j=TW_JOGOS[b];if(!j||P.age<j.id)return false;if(!twTem(b)){if(!temSaldo(j.pr))return false;M(-j.pr,'Jogo: '+j.n);(t.jog??={})[b]=1;tocar('moeda')}twSel=b;renderSheet(true);save();return true}
+  if(a==='on'||a==='auto'){
+    if(!twSel||twBloq())return false;if(a==='auto'||!podeMinigame()){const r=twRodar(twSel,true);if(r){render();renderSheet();save()}return r}
+    const j=TW_JOGOS[twSel];closeSheet();bcAsk('Twitch · 🔴 Título da live',`Categoria: ${j.n}. O título é a vitrine.`,[...new Set([`${j.n} ATÉ GANHAR (vai demorar)`,'LIVE ON 🔴 !pix !insta !tristeza',pick21(['SE EU PERDER, RASPO A SOBRANCELHA','hoje sem gritar (mentira)','jogando com inscritos, tenham pena','minha mãe tá assistindo, comportem-se','a volta dos que não foram'])])].map(x=>[x,()=>{twRodar(twSel,false,x);return ''}]));return true}
+  if(a==='set'){const x=TW_SETUP[b],p=x?.[2][t.set[b]+1];if(!p||!temSaldo(p[1]))return false;M(-p[1],p[0]);t.set[b]++;return fim(`Setup novo: ${p[0].toLowerCase()}. A live ficou com outra cara.`,G)}
+  if(a==='mod'){if(t.mods>=3||twSeg()<500)return false;t.mods++;t.com=cl(t.com+4);return fim('Mais um moderador na equipe. Os robôs já sentiram.',G)}
+  if(a==='mod-'){if(!t.mods)return false;t.mods--;return fim()}
+  if(a==='ed'){if(!t.ed&&twSeg()<3000)return false;t.ed=t.ed?0:1;return fim()}
+  if(a==='tw-ferias'){if(t.fer===year()||t.cans<15)return false;t.fer=year();t.cans=cl(t.cans-45);S('fel',7);S('sau',3);ganharSeguidores(-Math.round(twSeg()*.015),'twitch');return fim('Duas semanas sem câmera. Você redescobriu o sol e quem mora com você.',G)}
+  if(a==='tw-treino'){if(!TW_JOGOS[b]||!twTem(b)||P.age<TW_JOGOS[b].id||t.cans>=90)return false;if(t.tr?.y!==year())t.tr={y:year(),n:0};if(t.tr.n>=4)return false;t.tr.n++;const g=Math.max(1,Math.round(9*(1-(t.hab[b]||0)/108)));t.hab[b]=Math.min(100,(t.hab[b]||0)+g);t.cans=cl(t.cans+7);return fim(`Treino de ${TW_JOGOS[b].n}: habilidade ${t.hab[b]}.`,G)}
+  if(a==='torn'){const r=twTorneio(b,+c);if(r){closeSheet();render();save()}return r}
+  if(a==='org'){const r=twJuntar(+b);if(r){render();renderSheet();save()}return r}
+  if(a==='rot'){if(!TW_ROT[b]||t.rot===b||b==='insana'&&(P.age<18||P.job))return false;t.rot=b;return fim()}
+  if(a==='sair'){t.ativo=false;t.rot='nada';return fim(`O canal ${t.nome} saiu do ar. O último a sair do chat escreveu "vlw flws".`)}
+  return false;
 }
 
 // ---------- voltar no tempo (0.45) ----------

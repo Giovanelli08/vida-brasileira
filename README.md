@@ -4,6 +4,14 @@ Simulador de vida focado no Brasil. Você escolhe cor ou raça, gênero e a apar
 
 No ar em: https://vida-brasileira-alpha.vercel.app
 
+## Versão 0.55 — Twitch e xadrez
+
+- **💜 Twitch** (Carreira > Twitch ou Redes, a partir dos 13 anos): uma rede social nova, com canal, seguidores e inscritos próprios. São 54 categorias, quase todas com jogos reais, cada uma com público, concorrência, preço, classificação indicativa e fases de alta e de baixa.
+- **🔴 Live jogável:** seis jogadas por transmissão, com desafios de mira, sequência, tempo e memória conforme o gênero do jogo. O chat corre ao vivo, faz 20 perguntas diferentes e reage às respostas. Hype, doações, anúncios, inscrições, raid e clipes virais entram na conta. Também há live automática.
+- **📈 Carreira de streamer:** afiliação, parceria, setup em cinco partes, rotina do ano, cansaço, moderação, editor de clipes, treino, quatro níveis de campeonato, organizações, contrato de exclusividade, advertências com suspensão e 30 situações.
+- **♟️ Xadrez** (Atividades > Lazer, a partir dos 6 anos): tabuleiro com as regras completas, incluindo roque, en passant, promoção, afogamento e repetição. Os adversários têm forças diferentes, e há rating, títulos, dica, voltar lance e torneio. Dá para transmitir a partida na Twitch.
+- Os valores pagos pela Twitch e pelas organizações são fictícios.
+
 ## Versão 0.54 — Pesca, Uber e praia
 
 - **🎣 Pesca** (Atividades > Lazer, a partir dos 5 anos): um minijogo com arremesso, fundura da isca, boia que afunda na mordida, fisgada no tempo certo e briga com tensão da linha, vara para os lados e saltos. São 57 espécies e 14 lugares: Amazônia, Pantanal, Araguaia, São Francisco, açude, represa, mangue, costão, alto-mar e outros. Há oito iscas, hora do dia, clima, varas, linhas, sonar, caiaque, álbum com recordes, companhia da família, torneio e pescaria automática. Piracema, tamanho mínimo, espécies protegidas e licença contam.
