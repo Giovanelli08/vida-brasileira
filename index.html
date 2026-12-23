@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.61</title>
+<title>Vida Brasileira — 0.62</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -853,6 +853,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 .as-vu{pointer-events:none;opacity:0;transition:opacity .35s}.as-vu.on{opacity:1}.as-vu svg{width:100%;height:100%}.as-n.treme .as-qd{animation:asTre .3s 3}@keyframes asTre{25%{transform:translate(6px,-4px)}75%{transform:translate(-6px,3px)}}
 .as-pn{display:grid;gap:8px;padding:10px max(12px,calc((100% - 720px)/2)) max(12px,env(safe-area-inset-bottom));background:var(--mp)}.as-md{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12.5px;font-weight:700}.as-md i{display:block;height:8px;margin-top:4px;border-radius:9px;background:#0008;overflow:hidden}.as-md em{display:block;height:100%;border-radius:9px;background:var(--am);transition:width .3s}.as-md .co em{background:#ff9d7a}.as-md .qt em{background:#ffd45e}
 .as-tx{min-height:2.8em;text-align:center;display:grid;place-content:center}.as-bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mz .as-bt button{min-height:50px;border-radius:14px;background:var(--mp2);border:1px solid var(--ml);color:var(--mt);font:700 14px Rubik,system-ui}.mz .as-bt .resp{grid-column:1/-1;background:#ff9d7a;border-color:#ff9d7a;color:#33120a;font-size:17px}
+.as-rom{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:linear-gradient(100deg,#4a2140,#2b2350)}.as-rom i{height:10px;border-radius:9px;background:#0006;overflow:hidden}.as-rom em{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff6f91,#ffc3d3)}.as-rom small{color:#e5c9dc}
 .as .pk-cap{background:#03040cd9;z-index:3}.as .pk-carta{background:linear-gradient(#252b4a,#171b31);color:var(--mt)}
 @media(prefers-reduced-motion:reduce){.as-n.fraca .as-esc,.as-n.treme .as-qd{animation:none}}
 /* 0.59: o filme da vida */
@@ -933,7 +934,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.61</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.62</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
     <div class="q"><h2><b>2</b>Região de nascimento</h2><p>Escolha a região ou deixe o Brasil sortear. O estado, a cidade e a classe social da família são sempre sorteados.</p><div class="chips" id="qreg"></div></div>
@@ -961,7 +962,7 @@ body[data-estado=farda]{--lado:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.61</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.62</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -19328,6 +19329,7 @@ const CENA=(()=>{
     posFilho:m=>cam(terra('aurora')+pessoa(m.quem,180,394,1.4,{mood:80,age:m.quem?.a})+em(236,250,foto(0,0,.7,{mood:85,r:8}))),
     posChave:()=>cam(palco('#0f1f4a','#04060f')+foco('#7dd3fc',.8)+boia(em(180,220,luz(0,0,120,'#7dd3fc',.9)+ci(0,-34,24,'#ffd23f')+ci(0,-34,12,'#0f1f4a')+re(-5,-12,10,70,'#ffd23f')+re(5,36,18,9,'#ffd23f')+re(5,50,13,8,'#ffd23f')),8,1.4)+sobe('#7dd3fc',18)),
     posCapa:()=>cam(ceu('madrugada')+estrelas(40,200)+predios(360,'#10152e','#ffcf7a')+Li('M250 352V250','#23262f',5)+em(250,262,`<g class="csband">${F('M0-10C40-24 60 6 96-8C90 20 70 40 60 62C40 44 20 60 0 46Z','#e8516e')}</g>`)),
+    posCasal:m=>cam(CASA.sala()+luz(180,240,180,'#bfe0ff',.45)+vulto(gente(116,396,1.5,{mood:95}),.95)+(m.f?vulto(almaFig(m.f,246,396,1.5,{mood:95}),.95):'')+poeira('#bfe0ff',16),{s:1.05}),
     posBebe:()=>cam(ceu('madrugada')+estrelas(50,200)+lua()+predios(330,'#141a38','#ffcf7a',{escuro:1})+em(180,330,re(-60,-150,120,150,'#2a3358')+rep(3,j=>rep(3,i=>re(-44+i*34,-136+j*40,20,24,j===1&&i===1?'#ffe9a0':'#1a2040',1,2)))+pisca(luz(0,-84,54,'#ffe9a0',1),1.6,0,.5,1))+chao(330,'#171a2b','#0b0d18'))
   };
   const florzinha=(x,y,i)=>em(x,y,rep(5,k=>em(0,0,ov(0,-6,4,6,['#ffffff','#ffd0dc','#ffe08a'][i%3]),1,k*72))+ci(0,0,3.4,'#ffc93a')),capaFoto=()=>`<g class="cscapa" style="opacity:0;animation:csClarao 1.4s ease-out 1.6s both">${re(-60,-60,480,520,'#fff')}</g>`;
@@ -19357,6 +19359,8 @@ const CENA=(()=>{
       +rep(12,i=>re(-10+i*34,330,6,44,'#14141c')+F(`M${-12+i*34} 330l5-10l5 10Z`,'#14141c'))+re(-20,344,400,5,'#14141c')+em(40,340,Li('M0 0C-6-50 8-80-4-130M-2-70L-34-104M0-90L26-124M-3-110L-20-140','#14101a',8))+(o.placa?em(296,372,re(-3,-46,6,46,'#6a4a30')+re(-40,-78,80,34,'#f1ece0',1,3)+tx(0,-56,'VENDE-SE',13,'#b5402a'),1,-6):''),{s:1.05}),
     vulto:o=>vulto(semRosto(o.f,180,398,1.75,{pose:o.pose||'pe'})),
     sessao:o=>cam(parede('#2a2238','#171222','#1d1410')+luz(180,150,190,o.rosto?'#bfe0ff':'#6a5aa8',.4)+vulto(o.rosto?almaFig(o.f,180,300,1.72,{mood:o.mood??55}):semRosto(o.f,180,300,1.72),.95)+em(180,392,ov(0,-46,150,30,'#3a2418')+ov(0,-52,150,30,'#5a3a26'))+vela(70,336,1)+vela(290,336,1)+vela(180,350,.8)+poeira('#bfe0ff',14),{s:1.06}),
+    // casal na sala: a pessoa de um lado, o fantasma do outro
+    casal:o=>cam(parede('#4b2c4a','#2a1830','#24130f')+janela(134,40,92,100,'noite',lua(196,76,14))+cortina(120,30,30,150,'#8a2f4a')+em(240,30,cortina(0,0,30,150,'#8a2f4a'),1,0,-1)+luz(180,220,190,'#ff8fb0',.35)+gente(108,392,1.45,{mood:95})+vulto(almaFig(o.f,252,392,1.45,{mood:95}),.95)+(o.casado?rep(7,i=>flor(38+i*47,398,.7,i%2?'#ffd1dc':'#fff3f7'))+Li('M60 60C120 20 240 20 300 60','#6fae7a',6)+rep(9,i=>ci(60+i*30,60-Math.round(Math.sin(i/8*Math.PI)*30),7,i%2?'#ffd1dc':'#fff')):vela(180,398,.9))+boia(rep(o.nv>=80?5:o.nv>=45?3:1,i=>em(180+(i-1)*20*(i%2?1:-1),190-i*26,F('M0 8C-14-2-10-14-4-13C-1-13 0-9 0-8C0-9 1-13 4-13C10-14 14-2 0 8Z','#ff6f91',.9),1.1-i*.1)),8,2.2),{s:1.05}),
     farsa:o=>cam(CASA.sala()+gente(150,394,1.6,{L:o.f.L,g:o.f.g,cor:o.f.cor,age:o.f.age,mood:20,pose:'alto'})+em(262,390,F('M-44 0C-50-60-36-120 0-120C36-120 50-60 44 0L30-10L16 0L0-10L-16 0L-30-10Z','#f1f0ea')+ov(-13,-84,7,10,'#1a1622')+ov(13,-84,7,10,'#1a1622')),{s:1.05})
   };
   // pontos que dá para examinar em cada cômodo: [x, y, nome, comentário]
@@ -19397,7 +19401,7 @@ const FILME_TIPOS=[
   ['amigos',/amig[oa]s?\b|resenha|turma/i,3,'amigos','feliz',1],['escola',/pré-escola|ensino fundamental|escola|professor|recreio/i,3,'escola','suave',1],['quintal',/brincadeira|bicicleta|pipa|parque|quintal/i,3,'quintal','feliz',1]
 ];
 // rotina, contas e avisos não viram cena; assuntos íntimos ou de violência sofrida ficam só no diário
-const FILME_FORA=/\?$|^Resumo|^Fechamento|^Parcela|^Conta pendente|^Boletim|^Sem |^Rebanho|^Mais um|^Surgiu mais|controle em dia|sem tratamento|não passou na prova|📰|📍|seleção caiu|undefined|Nada mudou|em atraso|afinidade|^Audiência|^A eleição|venceu as eleições|de saúde\b|^Foi uma despedida|primeiros supervilões|à beira da guerra|programação da cidade|sem grandes (?:mudanças|transtornos)|como sempre|de costume/i;
+const FILME_FORA=/\?$|^Resumo|^Fechamento|^Parcela|^Conta pendente|^Boletim|^Sem |^Rebanho|^Mais um|^Surgiu mais|controle em dia|sem tratamento|não passou na prova|📰|📍|seleção caiu|undefined|Nada mudou|em atraso|afinidade|^Audiência|^A eleição|venceu as eleições|de saúde\b|^Foi uma despedida|primeiros supervilões|à beira da guerra|programação da cidade|sem grandes (?:mudanças|transtornos)|como sempre|de costume|^A dois:/i;
 const FILME_NUNCA=/abus(?:o|ad|ou)|estupr|assédi|molest|suicíd|automutil|tirar a própria|sexo|sexual|transa|aborto|cativeiro|traficad|overdose|recaída/i;
 const filHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1540483477);return (h^h>>>15)>>>0};
 const filPick=(l,s)=>l[filHash(P.nome+s)%l.length];
@@ -19433,12 +19437,12 @@ function filmeFicha(){
   const gen=P.nuc?.ativo||tem('bombas')?'Pós-apocalíptico':P.sup?.pod?(P.sup.lado==='vilao'?'Supervilão':'Super-herói'):P.pol?.cargo||tem('politica')?'Drama político':tem('alien')?'Ficção científica':tem('guerra')||P.farda?.corp?'Drama de guerra':tem('prisao')||P.crime?.faccao?'Policial':tem('luta')||tem('taca')?'Drama esportivo':tem('palco')||tem('live')?'Biografia musical':tem('casorio')||tem('amor')?'Romance':P.age<13?'Curta-metragem':'Comédia dramática';
   const T={'Pós-apocalíptico':[`${n} e o Último Verão`,'Uma Lata para Dois','Depois do Clarão'],'Super-herói':[`${n}: Sem Capa`,'O Poder de Voltar para Casa',`A Cidade de ${n}`],'Supervilão':[`${n}: O Outro Lado`,'Ninguém Nasce Vilão'],'Drama político':['O Peso da Faixa',`Excelência, ${n}`,'Fora da Ordem do Dia'],'Ficção científica':['O Ano das Naves',`${n} Contra o Céu`],'Drama de guerra':['O Que a Farda Não Conta',`Cabo, Meu Nome É ${n}`,'Volta Antes da Chuva'],'Policial':['Ficha Limpa, Ficha Suja','O Endereço Errado',`Procura-se ${n}`],'Drama esportivo':['No Último Minuto',`${n} Não Joga a Toalha`,'Prorrogação'],'Biografia musical':[`${n}, Ao Vivo`,'O Bis',`Todo Mundo Conhece ${n}`],'Romance':['Fica Mais Um Pouco','Duas Escovas de Dente',`Com Amor, ${n}`],'Curta-metragem':[`Pequena Estrela: ${n}`,`O Quintal de ${n}`],'Comédia dramática':['Só Mais Cinco Minutos',`Era Uma Vez ${n}`,'Café com Pão e Boleto','A Vida É Fila']}[gen];
   const pr=x=>String(x?.n||'').split(' ')[0],mae=(P.pais||[]).find(x=>x.g==='F'),pai=(P.pais||[]).find(x=>x.g!=='F'),viv=x=>x&&x.vivo!==false;
-  const el=[[P.nome,'no papel da própria vida'],...(mae?[[mae.n,'Mãe']]:[]),...(pai?[[pai.n,'Pai']]:[]),...(P.par?[[P.par.n,P.par.cas?'Grande amor':'Par romântico']]:[]),...(P.fil||[]).slice(0,6).map(f=>[f.n,f.g==='F'?'Filha':'Filho']),...(P.familia||[]).filter(x=>/Irm/.test(x.papel||'')).slice(0,3).map(x=>[x.n,x.papel]),...(P.amigos||[]).slice(0,3).map(x=>[x.n,'Amizade de sempre'])];
+  const el=[[P.nome,'no papel da própria vida'],...(mae?[[mae.n,'Mãe']]:[]),...(pai?[[pai.n,'Pai']]:[]),...(P.par?[[P.par.n,P.par.cas?'Grande amor':'Par romântico']]:[]),...(romNamora()?[[assFant().n,'Amor do outro lado']]:[]),...(P.fil||[]).slice(0,6).map(f=>[f.n,f.g==='F'?'Filha':'Filho']),...(P.familia||[]).filter(x=>/Irm/.test(x.papel||'')).slice(0,3).map(x=>[x.n,x.papel]),...(P.amigos||[]).slice(0,3).map(x=>[x.n,'Amizade de sempre'])];
   const num=[[P.age===0?'—':String(P.age),P.age===1?'ano vivido':'anos vividos'],[String((P.log||[]).reduce((s,y)=>s+y.l.length,0)),'linhas no diário'],[String((P.fil||[]).length),(P.fil||[]).length===1?'filho':'filhos'],[String((P.amigos||[]).length),(P.amigos||[]).length===1?'amizade no fim':'amizades no fim']];
   const est=Math.max(3,Math.min(5,3+(P.s.fel>=60?.5:0)+((P.fil||[]).length?.5:0)+(R0.length>=13?.5:0)+(P.age>=70?.5:0)));
   const quem=[P.par,...(P.fil||[]),mae,pai].filter(viv)[0],crit=so?[]:[[filPick(['Chorei no trailer e ri no velório.','Tem mais reviravolta que novela das nove.','O roteiro é absurdo. Aconteceu tudo.','Saí do cinema e liguei para a minha mãe.'],'c1'),'Gazeta do Sofá'],[filPick(['O final é previsível. O caminho, não.','Faltou orçamento e sobrou coração.','A cena do pão de queijo merecia um prêmio.'],'c2'),'Revista Meia-Entrada'],...(quem?[['Eu estava lá. Foi melhor ao vivo.',pr(quem)+(quem===mae?', mãe':quem===pai?', pai':'')]]:[])];
   const bicho=(P.log||[]).some(y=>y.l.some(x=>/caramelo/i.test(x[0]))),notas=so?['Com carinho, para quem ficou.']:['Baseado em decisões reais. Algumas, péssimas.',...(bicho?['O caramelo fez todas as próprias cenas.']:[]),...(P.bens&&P.m<0?['O orçamento estourou.']:[]),'Nenhum boleto foi pago durante as filmagens.'];
-  const h=(P.fil||[]).find(viv),pos=P.futuro?.chave&&!so?{c:'posChave',t:'Numa gaveta, uma chave vibra. A data gravada nela ainda não chegou.'}:h&&h.look?{c:'posFilho',quem:h,t:`${pr(h)} guardou a foto no bolso. A história continua.`}:P.sup?.pod&&P.sup.lado==='heroi'?{c:'posCapa',t:'Alguém deixou a capa no telhado. De manhã, ela não estava mais lá.'}:{c:'posBebe',t:'Em algum prédio da cidade, uma luz acende. Alguém acaba de nascer.'};
+  const gh=romNamora()&&!so?assFant():null,h=(P.fil||[]).find(viv),pos=gh?{c:'posCasal',f:{n:gh.n,L:gh.L,g:gh.g,cor:gh.cor,age:gh.age},t:`No casarão, dois pratos na mesa. Desta vez, ninguém precisa esperar ${pr(gh)} aparecer.`}:P.futuro?.chave&&!so?{c:'posChave',t:'Numa gaveta, uma chave vibra. A data gravada nela ainda não chegou.'}:h&&h.look?{c:'posFilho',quem:h,t:`${pr(h)} guardou a foto no bolso. A história continua.`}:P.sup?.pod&&P.sup.lado==='heroi'?{c:'posCapa',t:'Alguém deixou a capa no telhado. De manhã, ela não estava mais lá.'}:{c:'posBebe',t:'Em algum prédio da cidade, uma luz acende. Alguém acaba de nascer.'};
   return {tit:filPick(T,'tit'),gen,est,el,num,crit,notas,so,planos:R0,pos:{...pos,a:P.age,h:'paz',d:6,look:P.look},de:P.ano0??ANO0,ate:P.morte?.ano??year(),nome:P.nome};
 }
 const filEstrelas=n=>'★'.repeat(Math.floor(n))+(n%1?'½':'');
@@ -19575,7 +19579,7 @@ function assumirFilho(id){
     linhagem:[...(v.linhagem||[]),{n:v.nome,nasc:v.ano0??ANO0,morte:ano,causa:v.morte?.causa||''}]};
   if(idade>=18)novo.flags.pres18=1;
   if(f.nanismo)novo.nanismo=true;
-  if(v.casarao?.on)novo.casarao=JSON.parse(JSON.stringify(v.casarao));
+  if(v.casarao?.on){novo.casarao=JSON.parse(JSON.stringify(v.casarao));if(novo.casarao.rom||novo.casarao.fam){novo.casarao.rom=null;novo.casarao.fam=1}}
   novo.inv=herdarInvasao(v.inv);
   if(v.clima)novo.clima={...novoClima(),...JSON.parse(JSON.stringify(v.clima))};
   if(v.nuc?.ativo){const c=v.nuc.cid&&JSON.parse(JSON.stringify(v.nuc.cid));if(c&&idade<16&&c.gov==='voce'){c.gov='outro';c.volta=ano+16-idade}novo.nuc={...novoNuc(),...JSON.parse(JSON.stringify(v.nuc)),cid:c,latas:Math.floor(v.nuc.latas*.7),agua:Math.max(8,v.nuc.agua),com:Math.max(8,v.nuc.com),mal:Math.round(v.nuc.mal*.3),mor:50,fins:[],a:{y:0,n:0}};novo.sch=null}
@@ -26713,8 +26717,8 @@ function comprarCasarao(){
   return [`Você comprou o casarão da ${P.casarao.end} por ${R$(p)}. ${assFant().boato}`,G];
 }
 function venderCasarao(){
-  if(!assOn())return '';const c=P.casarao,v=casaValor(),f=c.fim;M(v,'Venda do casarão');P.casarao={on:0,fei:[...new Set([...(c.fei||[]),c.id])],prox:year()+(f?6:3)};
-  return [f?`Casarão vendido por ${R$(v)}. ${f==='amigo'?'O novo dono foi avisado. Ele achou que era brincadeira.':'O anúncio dizia: "ótima energia".'}`:`Você vendeu o casarão por ${R$(v)}, com fantasma e tudo.`,f?G:B];
+  if(!assOn())return '';const c=P.casarao,v=casaValor(),f=c.fim,am=romOn()?assFant().n.split(' ')[0]:'';M(v,'Venda do casarão');P.casarao={on:0,fei:[...new Set([...(c.fei||[]),c.id])],prox:year()+(f?6:3)};
+  if(am)S('fel',-10);return [am?`Você vendeu o casarão por ${R$(v)}. ${am} ficou no portão, vendo você ir embora.`:f?`Casarão vendido por ${R$(v)}. ${f==='amigo'?'O novo dono foi avisado. Ele achou que era brincadeira.':'O anúncio dizia: "ótima energia".'}`:`Você vendeu o casarão por ${R$(v)}, com fantasma e tudo.`,f&&!am?G:B];
 }
 const assNova=()=>({bat:100,cor:cl(48+P.s.fel*.18+(P.habilidades?.disciplina||0)*.16,30,85),ach:[],ex:0,su:0,fim:''});
 const assPonto=k=>filHash(P.casarao.sd+k)%5,assAberto=k=>assQtd()>=ASS_COM[k][2];
@@ -26737,9 +26741,9 @@ const assOpcoes=i=>{const o=assFant().pg[i][1],h=filHash(P.casarao.sd+':q'+i)%3;
 function assSessao(resp){ // resp: três verdadeiros ou falsos
   const c=P.casarao;if(c.fim||assQtd()<ASS_MIN||c.erro===year())return false;if(resp.length===3&&resp.every(Boolean)){c.sabe=year();return true}c.erro=year();S('fel',-4);return false;
 }
-const assFins=()=>{const f=assFant(),n=f.n.split(' ')[0];return f.vivo?[['livre','🚔','Denunciar o corretor','Ele responde pelo golpe e indeniza você'],['tour','🎟️','Contratar Nivaldo como fantasma','Visitas pagas, com sustos no horário'],['amigo','🤝','Deixar passar','Ele promete se comportar']]:[['livre','🕊️','Ajudar a partir','Cumprir o que faltava'],['amigo','🏠','Convidar para ficar','A casa continua assombrada, mas por gente boa'],['tour','🎟️','Abrir a casa para visitas',`Renda todo ano. ${n} não vai gostar`],['expulso','📿','Expulsar à força','Resolve hoje. Pesa depois']]};
+const assFins=()=>{const f=assFant(),n=f.n.split(' ')[0];return f.vivo?[['livre','🚔','Denunciar o corretor','Ele responde pelo golpe e indeniza você'],['tour','🎟️','Contratar Nivaldo como fantasma','Visitas pagas, com sustos no horário'],['amigo','🤝','Deixar passar','Ele promete se comportar'],['romance','💘','Convidar para jantar, sem lençol','Nivaldo está vivo: vira um contato em Relações']]:[['livre','🕊️','Ajudar a partir','Cumprir o que faltava'],['amigo','🏠','Convidar para ficar','A casa continua assombrada, mas por gente boa'],...(romBloqueio()?[]:[['romance','💘','Convidar para jantar',`Romance com ${n}. O resto acontece com o tempo`]]),['tour','🎟️','Abrir a casa para visitas',`Renda todo ano. ${n} não vai gostar`],['expulso','📿','Expulsar à força','Resolve hoje. Pesa depois']]};
 function assEscolhe(k){
-  const c=P.casarao,f=assFant();if(!c.sabe||c.fim||!assFins().some(x=>x[0]===k))return '';c.fim=k;c.fimAno=year();const n=f.n.split(' ')[0];
+  const c=P.casarao,f=assFant();if(!c.sabe||c.fim||!assFins().some(x=>x[0]===k))return '';if(k==='romance')return f.vivo?romNivaldo():romComeca();c.fim=k;c.fimAno=year();const n=f.n.split(' ')[0];
   if(f.alma){const v=almasLer(),a=v.find(x=>x.n===f.n&&x.nasc===c.alma.nasc);if(a){a.u=1;almasGravar(v)}}
   if(k==='livre'){S('fel',14);if(f.vivo)M(18000,'Indenização do corretor');return [f.livre,G]}
   if(k==='amigo'){S('fel',10);return [f.amigo,G]}
@@ -26754,11 +26758,97 @@ function anoCasarao(){
   if(!assOn()){if(P.age>=24&&!P.flags.casaraoViu&&!assBloqueio()&&!P.episodio&&filHash((P.seed||1)+':placa:'+P.age)%100<9){P.flags.casaraoViu=1;ask('Casarão · 🏚️ Uma placa torta',`Um casarão da cidade está à venda por ${R$(casaPreco())}. É barato demais. O corretor não quis entrar com você.`,[['Comprar mesmo assim',()=>comprarCasarao()],['Passar reto',()=>'Você atravessou a rua. A cortina do segundo andar se mexeu.']])}return}
   const f=assFant(),n=f.n.split(' ')[0];
   if(c.fim==='tour'){const v=Math.round((14000+r21()*16000)/100)*100;M(v,'Visitas ao casarão');if(!f.vivo&&r21()<.2){S('fel',-4);log(`Casarão: ${n} entrou em greve no meio de uma visita guiada. Ainda assim, você recebeu ${R$(v)}.`,B)}else log(`Casarão: as visitas renderam ${R$(v)} no ano.`,G);return}
-  if(c.fim==='amigo'){if(!f.vivo&&r21()<.6){S('fel',3);log('Casarão: '+ASS_AMI[Math.floor(r21()*ASS_AMI.length)].replace('{n}',n),G)}return}
+  if(c.fim==='amigo'){if(romAno())return;if(!f.vivo&&r21()<.6){S('fel',3);log('Casarão: '+ASS_AMI[Math.floor(r21()*ASS_AMI.length)].replace('{n}',n),G)}return}
   if(c.fim==='expulso'){if(year()-c.fimAno<4&&r21()<.4){S('fel',-2);log('Casarão: a casa está quieta. Quieta demais.',B)}return}
   if(!c.fim&&r21()<.65){const e=ASS_ANO[Math.floor(r21()*ASS_ANO.length)];S('fel',e[1]);log('Casarão: '+e[0],e[1]<0?B:'')}
 }
 // ----- telas -----
+// ----- romance com o fantasma (0.62): só entre adultos e nunca com alguém da família -----
+// e: encontros; s: resposta ao pedido de namoro; c: o casamento
+const ASS_ROM={
+ carta:{e:['Carmela pôs os dois pratos na mesa. Desta vez, o segundo foi usado.','Ela tirou as suas medidas para um paletó. Demorou bem mais do que o necessário.','Vocês leram as cartas antigas no degrau da porta. Ela riu das próprias vírgulas.'],s:'"Eu esperei uma carta a vida inteira", disse Carmela. "Ninguém me avisou que ia chegar gente."',c:'Carmela costurou as duas roupas do casamento. A sua ficou perfeita. A dela brilhava no escuro.'},
+ radio:{e:['Valdir narrou o jantar inteiro: "Olha o garfo! Vai levando! É do macarrão!"','O rádio tocou um samba de 1948, e ele tirou você para dançar sem encostar no chão.','Vocês viram a final de 1958 na internet. Ele segurou a sua mão, e ela gelou até o cotovelo.'],s:'Valdir ficou mudo por onze segundos. Depois, o rádio gritou sozinho: "É campeão!"',c:'Valdir narrou o próprio casamento ao vivo. No "sim", a voz dele falhou pela segunda vez na história.'},
+ poco:{e:['Anselmo preparou um chá e explicou cada folha. Você não ouviu nenhuma palavra. Estava olhando para ele.','Ele receitou "duas risadas, de oito em oito horas" e assinou embaixo.','Vocês plantaram ervas no quintal. As dele nasceram durante a noite.'],s:'"Sintomas claros", disse Anselmo, com a mão no peito. "Pena que o meu coração já não bate. Mas lembra como era."',c:'Anselmo trocou os votos por uma receita: "uso contínuo, sem data para acabar".'},
+ valsa:{e:['Olímpia tocou a noite inteira. No fim, pediu para você virar a última página.','Ela ensinou uma valsa para você. Os seus pés erraram. Os dela atravessaram os seus.','Vocês ouviram o vento no telhado. Ela disse que era um dó sustenido. Era.'],s:'Olímpia não respondeu. Sentou ao piano e tocou uma música que não existia até aquele minuto. Tinha o seu nome.',c:'O piano tocou a marcha sozinho. Olímpia corrigiu o andamento no meio da cerimônia.'},
+ linha:{e:['Firmino arrumou a mesa para dois. Faustino apareceu com a própria cadeira.','Vocês foram ver as estrelas do telhado. A voz do irmão veio do outro lado: "Ele ronca".','Firmino apagou um pedaço da linha branca do chão, só para você passar.'],s:'"Aceita logo, que eu não aguento mais o assunto", gritou Faustino, da outra metade da casa.',c:'Faustino foi o padrinho. Chorou primeiro e pôs a culpa na poeira.'},
+ alma:{e:['{n} já sabia o seu prato preferido. Era o mesmo.','Vocês trocaram lembranças até de manhã. Algumas eram a mesma, vista de dois lados.','{n} contou uma piada, e você riu antes do final.'],s:'"Eu sempre tive bom gosto", disse {n}. "Só não sabia que ia demorar outra vida."',c:'{n} segurou a sua mão diante do espelho. Pela primeira vez, apareceram duas pessoas no reflexo.'}
+};
+const ASS_ROM_N=['Quase desconhecidos','Olhares no corredor','Clima no ar','Coração batendo por dois','Um só mundo'];
+const romOn=()=>{const c=P?.casarao;return !!(c?.on&&c.fim==='amigo'&&c.rom?.f)},romNamora=()=>romOn()&&P.casarao.rom.f>=2,romTx=t=>t.replace(/\{n\}/g,assFant().n.split(' ')[0]);
+function romBloqueio(){
+  const c=P?.casarao;if(!c?.on)return 'Você não tem o casarão';const f=assFant(),n=f.n.split(' ')[0];
+  if(P.age<18||f.age<18)return 'Só entre adultos';
+  if(c.fam||f.alma&&([...(P.pais||[]),...(P.familia||[]),...(P.fil||[]),...(P.netos||[])].some(x=>x.n===f.n)||(P.linhagem||[]).some(x=>x.n===f.n)))return 'Vocês são da mesma família';
+  if(c.romFim&&year()-c.romFim<3)return `${n} precisa de um tempo, até ${c.romFim+3}`;return '';
+}
+const romUsos=()=>{const u=P.casarao.rom.u;return u.y===year()?u.n:0},ROM_MAX=4;
+function romGasta(){const r=P.casarao.rom;r.u={y:year(),n:romUsos()+1};r.ult=year()}
+const romSobe=v=>{const r=P.casarao.rom;r.nv=cl(Math.round(r.nv+v))};
+function romComeca(){
+  const c=P.casarao;if(romBloqueio()||c.rom?.f||!(c.fim==='amigo'||c.sabe&&!c.fim)||assFant().vivo)return '';
+  if(!c.fim)assEscolhe('amigo');c.rom={f:1,nv:18,ini:year(),ult:year(),u:{y:year(),n:1},e:1};S('fel',5);const f=assFant();
+  return ['Você acendeu uma vela e fez o convite em voz alta. '+romTx(ASS_ROM[f.id].e[0]),G];
+}
+// Nivaldo está vivo: vira um contato comum, e o romance segue pelas Relações
+function romNivaldo(){
+  const c=P.casarao,f=assFant();if(!f.vivo||!c.sabe||c.fim||P.age<18)return '';assEscolhe('amigo');
+  const n=npcFamilia(f.g,f.age,'Conhecido(a)',f.n);n.look={...n.look,...f.L};n.cor=f.cor;n.prof='Corretor de imóveis';n.vinculo='Conhecido(a)';n.papel='Conhecido(a)';n.status='Solteiro(a)';n.disponivel=true;P.conhecidos.push(n);n.rel=66;n.confianca=46;n.romance=48;registrarRelacao(n,'Jantar no casarão');
+  return ['Nivaldo veio jantar de camisa passada e sem lençol. Ele agora está nos seus contatos, em Relações.',G];
+}
+const ROM_ACOES=[
+ ['conversa','🌙','Conversar até tarde','Afeto +',()=>{const n=assFant().n.split(' ')[0];romSobe(rnd21(8,13));S('fel',3);return [pick21([`${n} contou uma história que ninguém ouvia há muito tempo.`,`Vocês falaram até o sol nascer. ${n} foi ficando transparente, sem parar de sorrir.`,`${n} perguntou como foi o seu dia. E ouviu a resposta inteira.`]),G]}],
+ ['encontro','🕯️','Jantar à luz de velas','R$ 120 · afeto ++',()=>{const r=P.casarao.rom,e=ASS_ROM[assFant().id].e;M(-120,'Jantar no casarão');romSobe(rnd21(12,18));S('fel',5);return [romTx(e[r.e++%e.length]),G]},()=>temSaldo(120)?'':'Saldo insuficiente'],
+ ['danca','💃','Dançar na sala','Afeto + · às vezes, um vexame',()=>{const n=assFant().n.split(' ')[0];if(r21()<.2){romSobe(4);S('fel',2);return [`${n} girou você e atravessou o sofá. Vocês riram até doer.`,'']}romSobe(rnd21(10,15));S('fel',4);return [`O rádio ligou sozinho. ${n} dançou a um dedo do chão, e você também, por um instante.`,G]}],
+ ['beijo','💋','Beijar','Afeto + · precisa de um clima',()=>{const n=assFant().n.split(' ')[0];romSobe(rnd21(8,13));S('fel',4);return [pick21([`Foi como encostar num sorvete e num raio ao mesmo tempo. ${n} pediu outro.`,`O beijo de ${n} embaçou todas as janelas da casa.`,`${n} fechou os olhos e atravessou você sem querer. A segunda tentativa valeu por dez.`]),G]},()=>P.casarao.rom.nv>=25?'':'Ainda falta clima'],
+ ['provoca','🪞','Provocar no espelho','Afeto + · brincadeira a dois',()=>{const n=assFant().n.split(' ')[0];if(r21()<.2){romSobe(3);return [`Você caprichou na pose. ${n} estava no outro cômodo. O vizinho, não.`,'']}romSobe(rnd21(7,12));S('fel',4);return [pick21([`${n} escreveu no vapor do espelho o que pretendia fazer mais tarde. Você apagou depressa, com calor.`,`Um botão da sua roupa abriu sozinho. Depois, outro. ${n} jurou que era o vento.`]),G]},()=>P.casarao.rom.nv>=30?'':'Ainda falta clima'],
+ ['noite','🔥','Transar','Escolha o lugar e o jeito',null,()=>P.casarao.rom.f>=2||P.casarao.rom.nv>=35?'':'Ainda falta clima']
+];
+function romAcao(k){
+  if(!romOn()||romBloqueio())return '';const a=ROM_ACOES.find(x=>x[0]===k);if(!a||romUsos()>=ROM_MAX||a[5]?.())return '';if(k==='noite')return romNoite();romGasta();return a[4]();
+}
+// transar: lugar, papel e corte de cena, como nos outros casais do jogo. Fantasma não engravida nem passa nada
+const ROM_LUGARES=[['quarto','🛏️','No quarto','Os lençóis levitaram e ficaram lá até de manhã.'],['banheira','🛁','Na banheira','A água ferveu e gelou três vezes. O patinho de borracha pediu demissão.'],['sotao','🕸️','No sótão','As caixas de Natal acenderam sozinhas, todas no mesmo ritmo.'],['sala','🛋️','No sofá da sala','O relógio parado voltou a andar. Rápido demais.']];
+function romNoite(){
+  const c=P.casarao,f=assFant(),q=f.n.split(' ')[0],np=c.rom.np??={id:'fantasma:'+f.n,n:f.n,g:f.g};
+  if(P.age<18||f.age<18)return '';
+  ask('Casarão · 🔥 Clima com '+q,`${q} apagou as luzes sem tocar no interruptor. Onde vai ser?`,[...ROM_LUGARES.map(([k,i,n,x])=>[i+' '+n,()=>{escolherPapel(np,()=>{const r=romConsuma(np,x);if(r){log(...r);mostrarResultado(...r)}});return ''}]),['Ficar só nos beijos',()=>{romGasta();romSobe(4);S('fel',2);return ['Ficou nos beijos, e tudo bem.','']}]]);
+  return '';
+}
+function romConsuma(np,x){
+  if(!romOn()||romUsos()>=ROM_MAX)return '';romGasta();const r=P.casarao.rom,q=np.n.split(' ')[0],[b,t]=encaixePapel(np);r.noites=(r.noites||0)+1;P.intimo.noites++;if(P.par)r.tr=year();
+  if(r21()<.14){romSobe(5);S('fel',3);return [`A dois: no melhor momento, ${q} se empolgou e atravessou o chão. Voltou rindo, com teia de aranha no cabelo.${t}`,'']}
+  romSobe(rnd21(10,15)+b*2);S('fel',8+b);return [`A dois: ${x}${t} `+pick21([`Os vizinhos reclamaram do barulho. Só dava para ouvir uma pessoa.`,`De manhã, você acordou com arrepios. Dos bons.`,`${q} ficou visível por uma hora inteira depois. Nunca tinha acontecido.`]),G];
+}
+const romMotPedido=()=>{const r=P.casarao.rom;return r.f!==1?'Vocês já namoram':r.nv<45?'O clima ainda não chegou lá':r.neg===year()?'Já houve um pedido neste ano':''};
+function romPedir(){
+  if(!romOn()||romMotPedido())return '';const r=P.casarao.rom,f=assFant();
+  if(r21()<.94-(r.nv<55?.14:0)){r.f=2;r.nam=year();romSobe(8);S('fel',12);return [romTx(ASS_ROM[f.id].s)+' Vocês estão namorando.','r '+G]}
+  r.neg=year();romSobe(-8);S('fel',-3);return [`${f.n.split(' ')[0]} sumiu pela parede, de vergonha. Voltou três dias depois, com flores do próprio túmulo.`,B];
+}
+const romMotCasar=()=>{const r=P.casarao.rom;return r.f===3?'Vocês já se casaram':r.f<2?'Vocês ainda não namoram':P.par?`Você está com ${P.par.n.split(' ')[0]}`:r.nv<80?'Falta um pouco mais de afeto':r.nam===year()?'Namorem pelo menos um ano':!temSaldo(3000)?'Saldo insuficiente':''};
+function romCasar(){
+  if(!romOn()||romMotCasar())return '';const r=P.casarao.rom,f=assFant();M(-3000,'Casamento no casarão');r.f=3;r.cas=year();romSobe(15);S('fel',18);
+  return [romTx(ASS_ROM[f.id].c)+' O cartório devolveu os papéis: faltava comprovante de vida.','r '+G];
+}
+function romFim(){
+  if(!romOn())return '';const c=P.casarao,n=assFant().n.split(' ')[0],cas=c.rom.f===3;c.rom=null;c.romFim=year();S('fel',-8);
+  return [`${cas?'Vocês se separaram':'Vocês terminaram'}. ${n} continua na casa, mas agora bate na porta antes de atravessar.`,B];
+}
+const ROM_ANO=['{n} escreveu "bom dia" no vapor do espelho, todos os dias do ano.','{n} aprendeu a mandar mensagem. Todas chegam às 3h07.','{n} esquentou o seu lado da cama. Com um cobertor, porque sozinho não dá.','Você apresentou {n} à visita. A visita elogiou "a corrente de ar simpática".','{n} deixou flores na mesa. Ninguém no bairro vende aquela flor desde 1950.','{n} ficou ao seu lado na noite em que você não conseguia dormir.','Vocês tiraram uma foto. Só você saiu. Está na sala, num porta-retratos para dois.','{n} teve ciúme do aspirador de pó. Passou.'];
+function romAno(){ // devolve true quando já contou alguma coisa neste ano
+  if(!romOn())return false;const c=P.casarao,r=c.rom,f=assFant(),n=f.n.split(' ')[0];
+  if(romBloqueio()){c.rom=null;return false}
+  if(year()-r.ult>1)romSobe(-12);
+  if(r.nv<10&&r.f>=2){const x=romFim();log('Casarão: '+x[0],B);return true}
+  if(P.par&&P.par.vivo!==false&&(r.f>=2||r.tr>=year()-1)&&r21()<.4){const p=P.par,q=p.n.split(' ')[0];ask('Casarão · 💔 Três é demais',`${q} encontrou dois pratos na mesa do casarão e uma carta de amor sem assinatura. ${n} está parado no corredor, meio transparente.`.replace('parado',f.g==='F'?'parada':'parado'),[
+    ['Contar a verdade',()=>{if(r21()<.35){efeitoRel(p,'A verdade sobre o casarão',2,4,0);return [`${q} olhou para o corredor, acenou e disse: "Pelo menos não gasta com comida".`,G]}efeitoRel(p,'Traição no casarão',-22,-25,-6,-15);return [`${q} não sabe o que dói mais: a traição ou a concorrência não ter corpo.`,B]}],
+    [`Terminar com ${n}`,()=>{const x=romFim();efeitoRel(p,'Escolheu ficar',4,2,2);return x}],
+    ['Dizer que é um projeto de teatro',()=>{if(r21()<.5)return [`${q} acreditou. ${n} ficou uma semana sem falar com você.`,''];efeitoRel(p,'Mentira no casarão',-14,-20,-4,-8);return [`${n} derrubou um vaso no meio da frase. A mentira acabou ali.`,B]}]]);return true}
+  if(r.nam&&!r.vida&&P.age>=60&&year()-r.nam>=8){r.vida=1;ask('Casarão · 🌅 O tempo de cada um',`${n} não muda, e você muda. Uma noite, ${f.g==='F'?'ela':'ele'} pergunta se está roubando a sua vida.`,[
+    ['Dizer que a vida é sua, e o amor também',()=>{romSobe(20);S('fel',10);return [`${n} nunca mais perguntou. Mas passou a deixar a janela aberta de manhã, para você ver a rua.`,G]}],
+    [`Deixar ${n} partir`,()=>{c.rom=null;c.fim='livre';c.fimAno=year();S('fel',6);return [`Vocês se despediram na porta. ${n} atravessou a rua, virou, acenou e virou luz. A casa ficou leve. Você também.`,G]}]]);return true}
+  if(r21()<.8){S('fel',r.f>=2?4:2);log('Casarão: '+romTx(ROM_ANO[Math.floor(r21()*ROM_ANO.length)]),G);return true}return false;
+}
 function abrirCasarao(){
   const b=assBloqueio();if(b){if(P?.vivo)mostrarResultado(b+'.',B);return false}
   if(!assOn()){bcAsk('Casarão · 🏚️ '+R$(casaPreco()),'O preço é uma fração do que vale. O corretor fala rápido, sorri muito e não larga a maçaneta.',[['Comprar o casarão',()=>comprarCasarao()],['Pensar melhor',()=>'']]);return true}
@@ -26767,6 +26857,7 @@ function abrirCasarao(){
 function assTexto(){
   const c=P.casarao,f=assFant(),q=assQtd(),op=[];
   if(!c.fim){op.push([`Passar a noite · ${assNoites()} de ${ASS_MAX} no ano`,()=>assAuto(),()=>assNoites()>=ASS_MAX||q>=6]);if(c.sabe)for(const x of assFins())op.push([x[1]+' '+x[2],()=>assEscolhe(x[0])]);else op.push(['Fazer a sessão',()=>{const perg=(i,r)=>{ask('Casarão · 🕯️ Sessão',f.pg[i][0],assOpcoes(i).map(([t,ok])=>[t,()=>{const R2=[...r,ok];if(i<2){perg(i+1,R2);return ''}return assSessao(R2)?[f.fala,G]:['As velas se apagaram todas juntas. Alguma resposta estava errada.',B]}]));};perg(0,[]);return ''},()=>q<ASS_MIN||c.erro===year()])}
+  if(c.fim==='amigo'&&!f.vivo){if(romOn()){for(const a of ROM_ACOES)op.push([a[1]+' '+a[2],()=>romAcao(a[0]),()=>romUsos()>=ROM_MAX||!!a[5]?.()]);op.push(['💍 Pedir em namoro',()=>romPedir(),()=>!!romMotPedido()],['💒 Casar',()=>romCasar(),()=>!!romMotCasar()],['Terminar',()=>{bcAsk('Casarão · 💔 Terminar?','O romance acaba, mas o fantasma continua na casa.',[['Terminar mesmo',()=>romFim()],['Voltar',()=>'']]);return ''}])}else op.push(['💘 Convidar para jantar',()=>romComeca(),()=>!!romBloqueio()])}
   op.push([`Vender por ${R$(casaValor())}`,()=>venderCasarao()],['Voltar',()=>'']);
   bcAsk('Casarão · '+c.end,(c.fim?f[c.fim]||'A casa está em paz.':f.boato)+ASS_ORD.filter(k=>c.pi[k]).map(k=>`\n\n${ASS_COM[k][1]}: ${f.pi[k]}`).join(''),op);return true;
 }
@@ -26780,8 +26871,11 @@ function assTela(){
   const mostra=n=>{q('asC').hidden=n;q('asN').hidden=!n};
   const comodos=()=>ASS_ORD.map(k=>{const [i,n]=ASS_COM[k],ab=assAberto(k),ok=!!c.pi[k];return bot('com:'+k,`${i} ${n}`,ok?'Pista encontrada':ab?'Ainda não sei nada daqui':k==='sotao'?'Trancado: a chave está em algum cômodo':'Trancado por dentro',!ab||(!X&&assNoites()>=ASS_MAX))}).join('');
   const mapa=()=>{mostra(false);parado=true;cab();const n=assQtd(),semN=assNoites()>=ASS_MAX,er=c.erro===year();
-    if(c.fim){q('asC').innerHTML=`<div class="as-f alta">${c.fim==='amigo'&&!f.vivo?quadro('sessao',{rosto:1,mood:90}):quadro('fachada',{dia:1,luz:0})}</div><h3>${esc(f.n)} · ${esc(f.per)}</h3><p>${esc(f[c.fim]||(c.fim==='tour'?'A casa recebe visitas nos fins de semana.':'A casa está vazia.'))}</p><div class="as-ops">${bot('vende',`Vender por ${R$(casaValor())}`,'')}${bot('sair','Voltar','')}</div>`;return}
+    if(c.fim){q('asC').innerHTML=`<div class="as-f alta">${romOn()?quadro('casal',{nv:c.rom.nv,casado:c.rom.f===3}):c.fim==='amigo'&&!f.vivo?quadro('sessao',{rosto:1,mood:90}):quadro('fachada',{dia:1,luz:0})}</div><h3>${esc(f.n)} · ${esc(f.per)}</h3><p>${esc(f[c.fim]||(c.fim==='tour'?'A casa recebe visitas nos fins de semana.':'A casa está vazia.'))}</p>${romHtml()}<div class="as-ops">${bot('vende',`Vender por ${R$(casaValor())}`,'')}${bot('sair','Voltar','')}</div>`;return}
     q('asC').innerHTML=`<div class="as-f">${quadro('fachada',{luz:n?n-1:9})}</div><p>${esc(X?'O corredor está escuro. Para onde agora?':f.boato)}</p><div class="as-g">${comodos()}</div>${X?`<div class="as-ops">${bot('fimnoite','Ir dormir','Encerra a noite e guarda as pistas')}</div>`:`${semN?'<p class="as-q">Você já passou três noites em claro. A casa espera até o ano que vem.</p>':''}<div class="as-ops">${c.sabe?bot('fala',`👻 Falar com ${esc(f.n.split(' ')[0])}`,'Decidir o que fazer',0,1):bot('sessao','🕯️ Fazer a sessão',n<ASS_MIN?`Faltam ${ASS_MIN-n} pista${ASS_MIN-n===1?'':'s'}`:er?'Você errou. Tente de novo no ano que vem':'Dizer em voz alta o que você descobriu',n<ASS_MIN||er,n>=ASS_MIN&&!er)}${bot('diario','📓 Pistas',`${n} de 6`,!n)}${bot('vende',`Desistir e vender por ${R$(casaValor())}`,'')}</div>`}`};
+  const romHtml=()=>{if(c.fim!=='amigo'||f.vivo)return '';const n=f.n.split(' ')[0],bl=romBloqueio();if(!romOn())return `<div class="as-ops">${bot('romini','💘 Convidar para jantar',bl||`Romance com ${n}`,!!bl,!bl)}</div>`;
+    const r=c.rom,us=romUsos(),pe=romMotPedido(),ca=romMotCasar();return `<div class="as-rom"><b>${['','💞 Ficando','❤️ Namoro','💍 Casamento'][r.f]} · ${ASS_ROM_N[Math.min(4,Math.floor(r.nv/20))]}</b><i role="img" aria-label="Afeto ${r.nv}%"><em style="width:${r.nv}%"></em></i><small>${us} de ${ROM_MAX} momentos no ano</small></div><div class="as-g">${ROM_ACOES.map(a=>{const m=a[5]?.();return bot('rom:'+a[0],a[1]+' '+a[2],m||a[3],us>=ROM_MAX||!!m)}).join('')}</div><div class="as-ops">${r.f===1?bot('rompede','💌 Pedir em namoro',pe||`${n} pode dizer sim`,!!pe,!pe):r.f===2?bot('romcasa','💒 Casar no casarão',ca||'R$ 3.000 · cerimônia à meia-noite',!!ca,!ca):''}${bot('romfim',r.f===3?'Pedir a separação':'Terminar','')}</div>`};
+  const romFeito=x=>{if(!x)return;log(...x);tocar(x[1]===B?'ruim':'cs_cintila');render();save();mapa();q('asC').scrollTop=0;carta(x[1]===B?'💔':'💞',f.n.split(' ')[0],x[0],'mapa','Continuar')};
   const diario=(v='mapa')=>{mostra(false);q('asC').innerHTML=`<h3>Pistas</h3><ul class="as-pi">${ASS_ORD.map(k=>c.pi[k]?`<li><b>${ASS_COM[k][1]}</b>${esc(f.pi[k])}</li>`:`<li class="nao"><b>${ASS_COM[k][1]}</b>Nada por enquanto.</li>`).join('')}</ul><div class="as-ops">${bot(v,'Voltar','')}</div>`;q('asC').scrollTop=0};
   const carta=(emo,t,p,a,b)=>{parado=true;const k=q('asK');k.hidden=false;k.innerHTML=`<div class="pk-carta"><div class="pk-emo">${emo}</div><h3>${esc(t)}</h3><p>${esc(p)}</p><button class="pk-g" data-a="${a}">${b}</button></div>`;k.querySelector('button').focus()};
   const med=()=>{if(!X)return;q('asB').style.width=X.bat+'%';q('asO').style.width=X.cor+'%';q('asN').classList.toggle('fraca',X.bat<26);
@@ -26799,8 +26893,9 @@ function assTela(){
   const sessao=()=>{mostra(false);const i=quizz.length;q('asC').innerHTML=`<div class="as-f">${quadro('sessao',{})}</div><p class="as-q">Pergunta ${i+1} de 3</p><h3>${esc(f.pg[i][0])}</h3><div class="as-ops">${assOpcoes(i).map(([t],j)=>bot('resp:'+j,esc(t),'')).join('')}</div><ul class="as-pi">${ASS_ORD.filter(k=>c.pi[k]).map(k=>`<li><b>${ASS_COM[k][1]}</b>${esc(f.pi[k])}</li>`).join('')}</ul>`;q('asC').scrollTop=0};
   const fala=()=>{mostra(false);q('asC').innerHTML=`<div class="as-f alta">${f.vivo?quadro('farsa'):quadro('sessao',{rosto:1})}</div><h3>${esc(f.n)}, ${esc(f.c1)} · ${esc(f.per)}</h3><p>${esc(f.fala)}</p><div class="as-ops">${assFins().map(([k,i,t,d])=>bot('fim:'+k,`${i} ${t}`,d)).join('')}</div>`;q('asC').scrollTop=0;cab()};
   const feito=r=>{if(r){log(...r);mostrarResultado(...r)}render();save()};
-  const A={sair(){if(X){const X2=X;X=null;const r=assTermina(X2);return el.sair(()=>feito(r))}el.sair(()=>{render();save()})},segue(){q('asK').hidden=true;parado=false;q('asX').textContent='A pista está guardada. A casa sabe que você achou.';cab();med();q('asP').focus()},acaba(){q('asK').hidden=true;acaba()},mapa(){q('asK').hidden=true;mapa()},corredor(){if(!vulto){parado=true;mapa()}},fimnoite(){X.fim='';acaba()},exam,respira(){resp=true;tocar('cs_ar')},diario(){diario()},sessao(){quizz=[];calarCena();tocar('cs_caixinha');sessao()},fala,vende(){el.sair(()=>feito(venderCasarao()))}};
+  const A={sair(){if(X){const X2=X;X=null;const r=assTermina(X2);return el.sair(()=>feito(r))}el.sair(()=>{render();save()})},segue(){q('asK').hidden=true;parado=false;q('asX').textContent='A pista está guardada. A casa sabe que você achou.';cab();med();q('asP').focus()},acaba(){q('asK').hidden=true;acaba()},mapa(){q('asK').hidden=true;mapa()},corredor(){if(!vulto){parado=true;mapa()}},fimnoite(){X.fim='';acaba()},exam,respira(){resp=true;tocar('cs_ar')},diario(){diario()},sessao(){quizz=[];calarCena();tocar('cs_caixinha');sessao()},fala,romini(){romFeito(romComeca())},rompede(){romFeito(romPedir())},romcasa(){romFeito(romCasar())},romfim(b){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para confirmar';return}romFeito(romFim())},vende(){el.sair(()=>feito(venderCasarao()))}};
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const [a,v]=b.dataset.a.split(':');
+    if(a==='rom'){if(v==='noite')return el.sair(()=>romAcao('noite'));return romFeito(romAcao(v))}
     if(a==='com')return entra(v);if(a==='fim'){const r=assEscolhe(v);tocar(v==='livre'?'cs_final':'abrir');log(...r);render();save();mapa();q('asC').scrollTop=0;return}
     if(a==='resp'){quizz.push(assOpcoes(quizz.length)[+v][1]);if(quizz.length<3)return sessao();if(assSessao(quizz)){tocar('cs_cintila');log(f.vivo?'Casarão: o fantasma era o corretor.':`Casarão: você descobriu a história de ${f.n}.`,'r '+G);save();return fala()}tocar('cs_trovao');save();return carta('🕯️','As velas se apagaram','Alguma resposta estava errada. A casa pede respeito e um ano de espera. Releia as pistas.','mapa','Continuar')}
     A[a]?.(b)});
