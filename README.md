@@ -6,6 +6,18 @@ No ar em: https://vida-brasileira-alpha.vercel.app
 
 O ícone da aba (`favicon.svg` e versões em PNG e ICO) é o botão de avançar o ano: losango amarelo no círculo verde, com o + no meio.
 
+## Versão 0.66 — Automobilismo
+
+- **🏎️ Carreira completa:** fica em Carreira → Corridas. Começa no kart, aos 6 anos, e sobe por Fórmula 4, Fórmula 3 e Fórmula 2 até a Fórmula 1, com superlicença de 40 pontos. Quem começa mais velho entra pelo turismo, pelas motos ou pelo rali.
+- **25 categorias:** kart, fórmulas, IndyCar, Fórmula E, Stock Car, Copa Truck, três divisões da NASCAR, SuperBike Brasil, Moto3, Moto2, MotoGP, motocross, rali e Mundial de Endurance.
+- **Marcas reais:** equipes, montadoras, patrocinadores, academias e pistas têm nomes reais. Pilotos e funcionários são inventados.
+- **Fim de semana de corrida:** acerto do carro, classificação, largada, decisões pelo rádio, pit stop, bandeirada, pódio e entrevista. Também dá para simular uma etapa ou o ano inteiro.
+- **Minigames:** corrida ao volante com nove tipos de veículo, largada com cinco luzes, pit stop, arrancada, drift, rali com navegador e painel de reflexo, com botões na tela ou teclado.
+- **Dez provas avulsas:** Daytona 500, Indianápolis, Le Mans, Dakar, Sertões, Ilha de Man, Pikes Peak e outras. Mônaco, Indianápolis e Le Mans formam a tríplice coroa.
+- **Vida de piloto:** mercado de vagas, contratos, patrocínios, treinos, rival, companheiro de equipe, engenheiro, lesões, pintura do capacete e pista livre.
+- **Depois da pista:** comentarista ou dono de equipe.
+- **Eventos:** 130 na vida e 40 pelo rádio. Quatro cenas de despedida e uma cena no filme da vida.
+
 ## Versão 0.65 — Astronauta
 
 - **🚀 Carreira completa:** começa aos 6 anos, com luneta e olimpíada de astronomia, passa por inglês, aulas de voo, mergulho, laboratório e mestrado, e chega à NASA pela cidadania americana ou pela vaga brasileira.
