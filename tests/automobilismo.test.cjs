@@ -115,7 +115,7 @@ test('dono de equipe, comentarista, aposentadoria, prisão e save antigo', () =>
 });
 
 test('vidas inteiras: o ano sempre vira e o save não quebra', () => {
-  for (let s = 0; s < 4; s++) { const j = jogo({ age: 8, seed: 900 + s * 13, g: s % 2 ? 'F' : 'M', m: 40000, extra: { ...H, cls: 3 } }), p = j.personagem(); pil(j, 'on'); let n = 0;
+  for (let s = 0; s < 4; s++) { const j = jogo({ age: 8, seed: 900 + s * 13, g: s % 2 ? 'F' : 'M', m: 40000, extra: { ...H, cls: 3, cy: { ult: { acid: 9999 } } /* sem o acidente que leva a 2167 */ } }), p = j.personagem(); pil(j, 'on'); let n = 0;
     while (p.vivo && p.age < 60 && n++ < 60) { const a0 = p.age; for (const t of ['sim', 'fis', 'pne', 'psi']) pil(j, 'tr:' + t); pil(j, 'pat'); if (!p.au.ct) pil(j, 'merc'); if (n % 2) { pil(j, 'abre'); pil(j, 'simt'); } lib(j); p.episodio = null; if (!p.vivo) break; j.ageUp(); let g = 0; while (j.Q.length && p.vivo && g++ < 60) { const q = j.Q.shift(), L = livres(q); assert.ok(L.length, q.t); L[(n + g) % L.length][1](); } lib(j); assert.ok(!p.vivo || p.age === a0 + 1, 'ano preso em ' + a0); assert.doesNotMatch(JSON.stringify(p.au), /NaN|undefined|null,"on"/); }
     assert.ok(p.au.camp.length > 3 || !p.vivo, 'correu'); }
 });
