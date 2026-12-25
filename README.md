@@ -6,6 +6,22 @@ No ar em: https://vida-brasileira-alpha.vercel.app
 
 O ícone da aba (`favicon.svg` e versões em PNG e ICO) é o botão de avançar o ano: losango amarelo no círculo verde, com o + no meio.
 
+## Versão 0.67 — Cyberpinga 2167
+
+Super update da herança genética: uma paródia brasileira de cyberpunk, com nomes, história e arte próprios.
+
+- **📅 Ano de início:** na criação dá para nascer em 2026, 2060, 2100, 2167 ou em qualquer ano até 2300. Outra opção começa aos 22 anos, já no acidente que leva a 2167.
+- **❄️ Acidente, coma e gelo:** uma batida gravíssima pode acontecer em qualquer vida adulta. Você reage, e depois escolhe entre lutar no hospital ou aceitar o gelo e acordar no futuro com a mesma idade, sem a família de antes e com uma conta a pagar. Também dá para chegar a 2167 pelos filhos.
+- **👁️ O despertar:** uma cena interativa em primeira pessoa. Você pisca até enxergar, mexe os dedos, responde à enfermeira, senta na cama e abre a persiana. Dá para pular.
+- **🌀 Ciberpsicose:** um medidor novo na tela. Implantes criam um piso, e a violência faz subir. Terapia, gente por perto e o Interiorzão fazem baixar. Em 90% vem a crise, com a MaxTreta na porta.
+- **🦾 Corpo e arsenal:** 24 implantes em oito partes do corpo, com três níveis, 24 armas (seis delas únicas) e oito veículos.
+- **🏴 Gangues:** dez gangues e sete bairros. Dá para entrar em uma e subir de cargo, ou fundar a sua: nome, símbolo, cor, filosofia, recrutas, arsenal, sede, caixa e guerra por território.
+- **⚡ Quick time events:** cinco tipos (toque, sequência, martelo, segurar e desvio), no toque ou no teclado, com modo calmo e botão para resolver sem jogar.
+- **🎯 Trabalho:** nove ofícios de rua, oito firmas com carreira até a presidência e nove tipos de contrato, com jeitos diferentes de cumprir.
+- **💻 Minigames:** invasão de rede por turnos, arena com seis lutadores e racha.
+- **🗝️ A Gaveta 52:** história de oito capítulos e cinco finais. Se você morrer no meio, a família continua do mesmo capítulo.
+- **Eventos:** mais de 85, com cenas de despedida próprias. Implantes, armas, crime e gangues desta parte abrem aos 18 anos.
+
 ## Versão 0.66 — Automobilismo
 
 - **🏎️ Carreira completa:** fica em Carreira → Corridas. Começa no kart, aos 6 anos, e sobe por Fórmula 4, Fórmula 3 e Fórmula 2 até a Fórmula 1, com superlicença de 40 pontos. Quem começa mais velho entra pelo turismo, pelas motos ou pelo rali.
