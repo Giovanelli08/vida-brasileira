@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vida Brasileira — 0.67</title>
+<title>Vida Brasileira — 0.68</title>
 <meta name="claude:search" content="Simulador de vida focado no Brasil, em formato de app: crie o personagem escolhendo região, estado, classe social, cor ou raça, cabelo, barba e tom de pele, e viva ano a ano. Diário da vida no centro, barras de felicidade, saúde, inteligência e aparência, e botões redondos para carreira, bens, relações, atividades e envelhecer. Eventos das culturas regionais como São João, Parintins, Carnaval, CTG e Pantanal, ENEM com cotas, concursos e INSS.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
@@ -1098,7 +1098,7 @@ body[data-estado=cyber2167] .yr p.good{color:#c0a5ff}
 <body>
 
 <section id="start">
-  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.67</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
+  <div class="hero"><div class="creation-top"><div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.68</span></div><button class="theme-btn" id="somStart" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeStart" aria-label="Alterar tema">Tema</button></div><h1>Comece sua história.</h1><p>Você escolhe quem vai ser e a região onde nasce. O Brasil sorteia o estado e a família.</p></div>
   <div class="panel">
     <div class="q"><h2><b>1</b>Ano de início</h2><p id="qanod"></p><div class="chips" id="qano"></div><div class="row cy-ini"><label for="qanon">Outro ano (2026 a 2300)</label><input id="qanon" type="number" inputmode="numeric" min="2026" max="2300" step="1"></div></div>
     <div class="q"><h2><b>2</b>Cor ou raça</h2><p>Categorias do IBGE. Muda a aparência e alguns acontecimentos da vida, como a Lei de Cotas e situações de racismo.</p><div class="chips" id="qcor"></div><div class="sub2">Tom de pele</div><div class="chips" id="qtone"></div></div>
@@ -1127,7 +1127,7 @@ body[data-estado=cyber2167] .yr p.good{color:#c0a5ff}
 
 <section id="game" data-view="d" hidden>
   <header class="appbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.67</span></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><strong>Vida Brasileira</strong><span class="ver" title="Versão do jogo">v0.68</span></div>
     <div class="appdate" id="headerYear"></div>
     <div class="headtools"><button class="theme-btn" id="cyTop" hidden>⚡ 2167</button><button class="theme-btn" id="fameTop" hidden>📣 Fama</button><button class="theme-btn" id="somGame" aria-label="Ligar ou desligar o som">🔊</button><button class="theme-btn" id="themeGame" aria-label="Alterar tema">Tema</button><button class="menu" id="newb">Nova vida</button></div>
   </header>
@@ -28473,21 +28473,21 @@ function auPasso(g,dt,T){
   // vácuo: colado em quem está na frente
   g.vac=0;for(const c of g.car){const d=c.z-g.z;if(d>1.4&&d<11&&Math.abs(c.x-g.x)<.42)g.vac=Math.max(g.vac,1-d/12)}
   const bo=T.f&&g.en>0;g.bo=bo;if(bo)g.en=Math.max(0,g.en-.3*dt);else g.en=Math.min(1,g.en+(g.vac?.09:.03)*dt+(T.b?.12*dt:0));
-  const top=(1+(bo?.085:0)+g.vac*(g.oval?.075:.045)-g.dano*.0011-(1-(o.pneu??100)/100)*.045)*(fora?(o.v==='rali'||o.v==='cross'?.7:.5):1);
+  const top=(1+(bo?.085:0)+g.vac*(g.oval?.075:.045)-g.dano*.0011-(1-(o.pneu??100)/100)*.045)*(fora?(o.v==='rali'||o.v==='cross'?.7:o.vol?.62:.5):1);
   let fre=T.b?1:0;if(g.ass&&!fre){const lim=g.vp[seg(g.z+2)]*(.955+g.hab*.03);if(g.v>lim+.012)fre=Math.min(1,(g.v-lim)*16)}g.fre=fre;
-  if(fre)g.v=Math.max(.2,g.v-.98*fre*dt);else if(g.v<top)g.v+=V.ac*(1.12-g.v/top)*dt*(bo?1.35:1);else g.v-=(g.v-top)*(fora?2.6:1.1)*dt;
-  const s=(T.d?1:0)-(T.e?1:0);g.vx+=(s*2.25*(.35+.65*g.v)*(fora?.7:1)-g.vx)*Math.min(1,dt*9);
-  const cen=k*g.v*g.v/(V.ab*g.ad)*1.28;g.x+=(g.vx-cen)*dt;g.inc+=(s*.62+k*9*g.v-g.inc)*Math.min(1,dt*7);g.gi+=k*g.v*V.vm*dt;
-  g.der=Math.abs(cen)>1.5&&g.v>.4;if(g.der&&Math.random()<dt*5)tocar('au_pneu');
-  const lim=muro?1.16:2.1;if(Math.abs(g.x)>lim){g.x=Math.sign(g.x)*(lim-.02);if(muro){const b=g.oval?5:9;if(!g.enc){g.dano+=b*g.v;g.v*=g.oval?.86:.62;g.sh=.5;tocar('ax_bate');vibrar(80);g.msg='No muro!';g.mt=1}g.enc=.7}else g.v*=1-1.6*dt}g.enc=Math.max(0,(g.enc||0)-dt);
-  if(fora&&!muro&&g.v>.45){g.sh=Math.max(g.sh,.12);if((o.v==='moto'||o.v==='cross')&&g.v>.62&&Math.random()<dt*.35&&!g.cai){g.cai=1.7;g.dano+=22;g.msg='Queda!';g.mt=1.4;tocar('ax_bate')}}
+  if(fre)g.v=Math.max(.2,g.v-.98*fre*dt);else if(g.v<top)g.v+=V.ac*(1.12-g.v/top)*dt*(bo?1.35:1);else g.v-=(g.v-top)*(fora?o.vol?1.5:2.6:1.1)*dt;
+  const s=(T.d?1:0)-(T.e?1:0);const aj=o.vol?1:0;g.vx+=(s*(aj?1.55:2.25)*(.35+.65*g.v)*(fora&&!aj?.7:1)-g.vx)*Math.min(1,dt*(aj?7:9));
+  const cen=k*g.v*g.v/(V.ab*g.ad)*(aj?.62:1.28);g.x+=(g.vx-cen)*dt;if(aj&&!s&&Math.abs(g.x)>.72)g.x-=Math.sign(g.x)*.5*dt;const da=aj?.45:1;g.inc+=(s*.62+k*9*g.v-g.inc)*Math.min(1,dt*7);g.gi+=k*g.v*V.vm*dt;
+  g.der=Math.abs(cen)>(aj?.73:1.5)&&g.v>.4;if(g.der&&Math.random()<dt*5)tocar('au_pneu');
+  const lim=muro?1.16:2.1;if(Math.abs(g.x)>lim){g.x=Math.sign(g.x)*(lim-.02);if(muro){const b=g.oval?5:9;if(!g.enc){g.dano+=b*g.v*da;g.v*=g.oval?.86:aj?.8:.62;g.sh=.5;tocar('ax_bate');vibrar(80);g.msg='No muro!';g.mt=1}g.enc=.7}else g.v*=1-1.6*dt}g.enc=Math.max(0,(g.enc||0)-dt);
+  if(fora&&!muro&&g.v>.45){g.sh=Math.max(g.sh,.12);if((o.v==='moto'||o.v==='cross')&&g.v>.62&&Math.random()<dt*(aj?.12:.35)&&!g.cai){g.cai=1.7;g.dano+=22;g.msg='Queda!';g.mt=1.4;tocar('ax_bate')}}
   if(g.cai>0){g.cai-=dt;g.v=Math.max(.06,g.v-1.5*dt);if(g.cai<=0){g.x*=.3;g.v=.25}}
   g.z+=g.v*V.vm*dt;g.sh=Math.max(0,g.sh-dt);g.mt-=dt;
   // os outros carros
   for(const c of g.car){const i=seg(c.z),d=c.z-g.z,vt=Math.min(c.r,g.vp[i]*c.r)*(d<-14?1.05:d>40?.93:1);c.v+=axCo(vt-c.v,-1.1*dt,.34*dt);if(Math.random()<dt*.4)c.al=axRd(-.62,.62);let al=c.al;
     if(d>1&&d<8&&Math.random()<.4)al=axCo(g.x,-.6,.6)*.5+c.al*.5;for(const e of g.car)if(e!==c&&e.z-c.z>0&&e.z-c.z<4&&Math.abs(e.x-c.x)<.4)al=e.x>0?e.x-.62:e.x+.62;if(d<0&&d>-6&&Math.abs(c.x-g.x)<.4)al=g.x>0?g.x-.6:g.x+.6;
     c.x+=axCo(al-c.x,-.55*dt,.55*dt);c.z+=c.v*V.vm*dt;
-    const nd=c.z-g.z,lw=V.lg*.86;if(Math.abs(nd)<1.35&&Math.abs(c.x-g.x)<lw&&!(c.b>0)&&!g.cai){c.b=.8;if(nd>.15&&g.v>c.v){const f=g.v-c.v;g.v=Math.max(.15,c.v*.9);g.dano+=4+f*50;c.v*=1.04;g.sh=.3;tocar('ax_bate');vibrar(50);g.msg='Toque!';g.mt=.9;if((o.v==='moto')&&f>.1){g.cai=1.7;g.dano+=20;g.msg='Queda!'}}else{const l=Math.sign(g.x-c.x)||1;g.x+=l*.14;c.x-=l*.12;g.dano+=2;tocar('ax_aco')}}c.b=Math.max(0,(c.b||0)-dt)}
+    const nd=c.z-g.z,lw=V.lg*.86;if(Math.abs(nd)<1.35&&Math.abs(c.x-g.x)<lw&&!(c.b>0)&&!g.cai){c.b=.8;if(nd>.15&&g.v>c.v){const f=g.v-c.v;g.v=Math.max(.15,c.v*.9);g.dano+=(4+f*50)*da;c.v*=1.04;g.sh=.3;tocar('ax_bate');vibrar(50);g.msg='Toque!';g.mt=.9;if((o.v==='moto')&&f>(aj?.22:.1)){g.cai=1.7;g.dano+=20;g.msg='Queda!'}}else{const l=Math.sign(g.x-c.x)||1;g.x+=l*.14;c.x-=l*.12;g.dano+=2*da;tocar('ax_aco')}}c.b=Math.max(0,(c.b||0)-dt)}
   const p=g.pos0-g.car.filter(c=>c.z<g.z&&c.ini!==0&&(c.fr??=c.z>g.z0)).length+g.car.filter(c=>!(c.fr??=c.z>g.z0)&&c.z>g.z).length;if(p!==g.pos){g.msg=p<g.pos?'Ultrapassou! P'+p:'Perdeu a posição: P'+p;g.mt=1.1;tocar(p<g.pos?'ax_ok':'ax_tic');g.pos=p}
   if(o.modo==='rali'){let j=null;for(let i=10;i<52;i++){const a=seg(g.z+i),kk=Math.abs(tr.k[a]);if(kk>V.ab*.9&&kk>=Math.abs(tr.k[seg(g.z+i+3)])&&kk>=Math.abs(tr.k[seg(g.z+i-3)])){j=[a,i,tr.k[a]];break}}if(j&&j[0]!==g.uj){g.uj=j[0];g.no=j;tocar('ax_tic')}}
   auSom(2,g);
@@ -28552,23 +28552,27 @@ function auFundo(g,W,H){
   const f=document.createElement('canvas');f.width=w*2;f.height=h;const d=f.getContext('2d');d.drawImage(e,0,0);d.translate(w*2,0);d.scale(-1,1);d.drawImage(e,0,0);return f;
 }
 const AU_DV=120;
+// quanto a pista entorta na tela: cresce com a força da curva, mas com teto, para a curva nunca sair pela lateral antes de chegar
+const auDobra=(k,V)=>Math.sign(k)*26*(1-Math.exp(-Math.abs(k)/V.ab/3.5));
 function auDesenha(c,g,W,H,T){
-  const {tr,M,V,o}=g,Tt=tr.T,cen=Tt[3],P2=AU_CEN[cen]||AU_CEN.campo,nt=cen==='noite'||o.nt,terra=['cross','rali'].includes(Tt[2])&&o.id!=='pikes',neve=cen==='neve',SL=200,PZ=4.3,CH=1050+(o.v==='truck'?350:0);
+  const {tr,M,V,o}=g,Tt=tr.T,cen=Tt[3],P2=AU_CEN[cen]||AU_CEN.campo,nt=cen==='noite'||o.nt,terra=['cross','rali'].includes(Tt[2])&&o.id!=='pikes',neve=cen==='neve',SL=200,PZ=5.4,CH=1350+(o.v==='truck'?300:0);
   if(!g.fu||g.fw!==W||g.fh!==H){g.fu=auFundo(g,W,H);g.fw=W;g.fh=H}
-  const hor=H*.42,B=Math.min(H*.5,W*.62),BX=Math.min(B*.8,W*.38),sh=g.sh>0?(Math.random()-.5)*8*g.sh*2:0;c.save();c.translate(sh,sh*.6);
+  const hor=H*.38,B=Math.min(H*.5,W*.66),BX=Math.min(B*.8,W*.38),sh=g.sh>0?(Math.random()-.5)*8*g.sh*2:0;c.save();c.translate(sh,sh*.6);
   const cz=(g.z-PZ),ib=Math.floor(cz),fr=cz-ib,sg=i=>((i%M)+M)%M,yA=i=>tr.y[sg(i)],ym=yA(ib)+(yA(ib+1)-yA(ib))*fr,yp=yA(Math.floor(g.z)),cy=ym*.35+yp*.65+CH,cx=g.x*V.rw*.8;
   const fx=((-g.gi*W*.55)%(W*3)+W*3)%(W*3);c.drawImage(g.fu,fx-W*3,0,W*3+1,hor+H*.08);c.drawImage(g.fu,fx,0,W*3,hor+H*.08);
   const g1=nt?'#17242a':neve?'#edf2f7':terra?axCor(P2[2],'#7a5a3a',.25):P2[2],g2=nt?'#142025':neve?'#e0e8f0':terra?axCor(P2[3],'#7a5a3a',.25):P2[3];c.fillStyle=g1;c.fillRect(-10,hor,W+20,H-hor+10);
   const r1=neve?'#d5dee8':terra?(cen==='deserto'?'#d2a566':'#a9774a'):nt?'#2b2f3a':o.ch?'#3a4048':'#5b5f68',r2=neve?'#cad5e1':terra?(cen==='deserto'?'#c99b5b':'#9d6c41'):nt?'#282c36':o.ch?'#373d45':'#575b64';
-  let x=0,dx=-tr.k[sg(ib)]*fr*68,my=H+20;const pr=[];
-  for(let n=0;n<=AU_DV;n++){const i=ib+n,z=(n-fr)*SL;x+=dx*200*.2;dx+=tr.k[sg(i)]*68;if(z<140){pr.push(null);continue}const s=1/z,yy=yA(i)-cy;pr.push({i,X:W/2+(x-cx)*s*BX,Y:hor-yy*s*B,w:V.rw*s*BX,s})}
+  let my=H+20;const pr=[],cv=[];{let x=0,dx=0;for(let n=0;n<=AU_DV;n++){x+=dx;cv.push([x,dx]);dx+=auDobra(tr.k[sg(ib+n)],V)}}
+  // a câmera aponta para onde o carro vai e olha um pouco para dentro da próxima curva
+  const ent=u=>{const a=Math.min(AU_DV-1,Math.floor(u)),b=u-a;return [cv[a][0]+(cv[a+1][0]-cv[a][0])*b,cv[a][1]+(cv[a+1][1]-cv[a][1])*b]},[xc,ic]=ent(PZ+fr),lon=PZ+V.vm*.8,lp=W*.17,pan=lp*Math.tanh((ent(lon+fr)[0]-xc-ic*(lon-PZ))/(lon*SL)*BX*.9/lp);
+  for(let n=0;n<=AU_DV;n++){const i=ib+n,z=(n-fr)*SL;const x=cv[n][0]-xc-ic*(n-fr-PZ);if(z<140){pr.push(null);continue}const s=1/z,yy=yA(i)-cy;pr.push({i,X:W/2-pan+(x-cx)*s*BX,Y:hor-yy*s*B,w:V.rw*s*BX,s})}
   const muro=['rua','oval','curto'].includes(Tt[2]);
   for(let n=1;n<=AU_DV;n++){const a=pr[n-1],b=pr[n];if(!a||!b)continue;b.my=my;a.my??=my;if(b.Y>=a.Y||b.Y>=my)continue;const y1=Math.min(a.Y,my+2),alt=Math.floor(a.i/4)%2,k=tr.k[sg(a.i)];
     c.fillStyle=alt?g1:g2;c.fillRect(-10,b.Y-.6,W+20,y1-b.Y+1.6);const q=(l,r,cor)=>{c.fillStyle=cor;c.beginPath();c.moveTo(a.X+a.w*l,a.Y+1);c.lineTo(a.X+a.w*r,a.Y+1);c.lineTo(b.X+b.w*r,b.Y-.6);c.lineTo(b.X+b.w*l,b.Y-.6);c.fill()};
     if(!terra&&!muro)q(-1.3,1.3,nt?'#1d3029':axCor(g1,'#8c8f86',.35));
     const zeb=Math.abs(k)>V.ab*.55&&!neve;if(!terra)q(-1.1,1.1,zeb?(Math.floor(a.i/2)%2?'#e6e6e6':'#d42a2a'):muro?'#3a3e47':alt?'#eceff3':r2);q(-1,1,alt?r1:r2);
     if(terra&&!neve){q(-.5,-.24,'#0000001c');q(.24,.5,'#0000001c')}if(!terra&&n<70){if(sg(a.i)<2){for(let j=0;j<10;j++)q(-1+j*.2,-.8+j*.2,(j+a.i)%2?'#fff':'#111')}else if(!neve&&alt){q(-.95,-.93,'#ffffffb0');q(.93,.95,'#ffffffb0')}}
-    if(o.linha!==0&&n>4&&n<46&&g.modoVis!==0){const ex=g.v-g.vp[sg(a.i)]-(a.i-g.z)*.012;if(alt&&!T.semLinha)q(-.035+axCo(k*9,-.55,.55),.035+axCo(k*9,-.55,.55),ex>.07?'#ff3b30c0':ex>0?'#ffd60aa8':'#34e07a80')}
+    if(o.linha!==0&&n>5&&n<64&&g.modoVis!==0){const ex=g.v-g.vp[sg(a.i)]-(a.i-g.z)*.012;if(alt&&!T.semLinha)q(-.035+axCo(k*9,-.55,.55),.035+axCo(k*9,-.55,.55),ex>.07?'#ff3b30c0':ex>0?'#ffd60aa8':'#34e07a80')}
     if(o.ch&&alt&&n<40)q(-.7,.3,'#ffffff0d');
     my=b.Y;
   }
@@ -28579,11 +28583,12 @@ function auDesenha(c,g,W,H,T){
   const mureta=(a,b,n)=>{if(!a&&b){const z=pr[n+1];if(!z)return;a={i:b.i-1,X:b.X+(b.X-z.X)*5,Y:b.Y+(b.Y-z.Y)*5,w:b.w+(b.w-z.w)*5,s:b.s+(b.s-z.s)*5}}if(!a||!b||b.Y>(b.my??H)+3&&a.Y>(a.my??H)+3)return;for(const l of [-1,1]){const h=Tt[2]==='rua'?520:640,x1=a.X+a.w*l*1.2,x2=b.X+b.w*l*1.2;c.fillStyle=Math.floor(a.i/8)%2?(nt?'#8b93a8':'#dfe4ea'):(nt?'#525c78':l<0?'#c8313a':'#2f5fc4');c.beginPath();c.moveTo(x1,a.Y+1);c.lineTo(x2,b.Y+1);c.lineTo(x2,b.Y-h*b.s*B);c.lineTo(x1,a.Y-h*a.s*B);c.fill();if(n<46){c.fillStyle=nt?'#aab6d018':'#47556922';c.beginPath();c.moveTo(x1,a.Y-h*a.s*B);c.lineTo(x2,b.Y-h*b.s*B);c.lineTo(x2,b.Y-h*2.7*b.s*B);c.lineTo(x1,a.Y-h*2.7*a.s*B);c.fill();if(sg(a.i)%3===0){c.strokeStyle='#64748b90';c.lineWidth=Math.max(.6,a.s*B*22);c.beginPath();c.moveTo(x1,a.Y-h*a.s*B);c.lineTo(x1,a.Y-h*2.7*a.s*B);c.stroke()}}}};
   for(let n=AU_DV-1;n>0;n--){while(vi<vis.length&&vis[vi].d>=n)carro(vis[vi++]);const p=pr[n];if(muro)mureta(pr[n-1],p,n);if(!p||p.Y>(p.my??H)+3)continue;const i=sg(p.i),q=(Math.imul(i+7,2654435761)>>>0)/4294967296,u=p.s*B*620;
     if(i%5===0){const l=(i/5)%2?1:-1,k0=enf[Math.floor(q*enf.length)],k=k0==='pre'&&Tt[2]==='kart'?'arv':k0;const gd=k==='pre'||k==='arq';if(gd)c.globalAlpha=axCo((n-3)/9,0,1);if(!gd||n>3)auEnfeite(c,k,p.X+p.w*l*(k==='pre'?4.4+q*2:k==='arq'?3.7:1.75+q*1.6),p.Y,u*(k==='pre'?1.15:.95),(q*97)%1,cen);c.globalAlpha=1}
+    const kc=tr.k[i],fc=Math.abs(kc)/(V.ab*g.ad);if(fc>1.25&&i%4===0&&n>3){const l=kc>0?-1:1,w=u*1.05,h=u*.8,X=p.X+p.w*l*1.42-w/2,Y=p.Y-(muro?(Tt[2]==='rua'?520:640)*p.s*B:u*.35)-h;if(w>3){c.fillStyle='#111827';c.fillRect(X-w*.05,Y-w*.05,w*1.1,h+w*.1);c.fillStyle=fc>4?'#ff3b30':'#ffd23f';c.fillRect(X,Y,w,h);c.fillStyle=fc>4?'#fff':'#111827';for(const q of [.12,.5]){const a=kc>0?X+w*q:X+w*(1-q),d=(kc>0?1:-1)*w;c.beginPath();c.moveTo(a,Y+h*.12);c.lineTo(a+d*.16,Y+h*.12);c.lineTo(a+d*.36,Y+h*.5);c.lineTo(a+d*.16,Y+h*.88);c.lineTo(a,Y+h*.88);c.lineTo(a+d*.2,Y+h*.5);c.fill()}if(!muro){c.fillStyle='#374151';c.fillRect(X+w*.45,Y+h,w*.1,u*.35)}}}
     if(!muro&&i%5===2&&cen!=='neve')auEnfeite(c,enf[(i*3)%2],p.X+p.w*((i%2)?-1:1)*(2.6+q*2.4),p.Y,u*.95,q,cen);
     if(i===0||i===1&&n<3){const h=u*3.6;c.fillStyle='#1f2937';c.fillRect(p.X-p.w*1.35,p.Y-h,p.w*.09,h);c.fillRect(p.X+p.w*1.26,p.Y-h,p.w*.09,h);c.fillStyle='#b91c1c';c.fillRect(p.X-p.w*1.35,p.Y-h,p.w*2.7,h*.25);if(p.w>40)axTxt(c,o.modo==='rali'?'LARGADA':'CHEGADA',p.X,p.Y-h*.81,h*.17,'#fff','center','900')}}
   while(vi<vis.length)carro(vis[vi++]);
   // o seu carro
-  const s0=1/(PZ*SL),Yp=hor+(cy-yp)*s0*B,wp=V.rw*s0*BX,dup=o.v==='moto'||o.v==='cross',lw=V.lg*wp*.94*(dup?1.5:1),X0=W/2+(g.x*V.rw-cx)*s0*BX+x*0,Y0=Math.min(H*.965,Yp)+(terra?Math.sin(g.t*31)*1.6*g.v:0);
+  const s0=1/(PZ*SL),Yp=hor+(cy-yp)*s0*B,wp=V.rw*s0*BX,dup=o.v==='moto'||o.v==='cross',lw=V.lg*wp*.94*(dup?1.5:1),X0=W/2-pan+(g.x*V.rw-cx)*s0*BX,Y0=Math.min(H*.965,Yp)+(terra?Math.sin(g.t*31)*1.6*g.v:0);
   if((o.ch||terra||g.der)&&g.v>.3){c.fillStyle=g.der&&!terra&&!o.ch?'#f1f5f966':o.ch?'#e6eef638':'#d9b98a55';for(let j=0;j<6;j++){c.beginPath();c.ellipse(X0+(j%2?-1:1)*lw*(.36+Math.random()*.2),Y0-lw*Math.random()*.12,lw*(.14+Math.random()*.16),lw*(.08+Math.random()*.08),0,0,7);c.fill()}}
   const gr=g.cai>0?1.35*Math.min(1,(1.7-g.cai)*4)*Math.min(1,g.cai*4):dup?axCo(g.inc,-1,1)*.72:axCo(g.inc,-1,1)*.075;auCarimba(c,o.v,o.c1||'#1d9a4a',o.c2||'#ffd23f',{ca:o.ca,cb:o.cb,nu:o.nu,fr:g.fre>.2,fe:o.fe},X0+(dup?0:g.inc*lw*.06),Y0,lw,gr);
   if(g.bo){c.fillStyle='#ffd98a';for(let j=0;j<3;j++){c.beginPath();c.ellipse(X0+(j-1)*lw*.12,Y0-lw*.16,lw*.05,lw*(.09+Math.random()*.08),0,0,7);c.fill()}}
@@ -28601,11 +28606,12 @@ function auPainel(c,g,W,H){
   axBar(c,12,o.modo==='briga'?76:74,Math.min(130,W*.3),g.en,g.vac?'#22d3ee':'#facc15',g.vac?'Vácuo':'');if(g.dano>1)axBar(c,12,o.modo==='briga'?94:92,Math.min(130,W*.3),1-g.dano/100,'#ff7a6a');
   axTxt(c,String(kmh),W-14,H-26,30,'#fff','right','900');axTxt(c,'km/h',W-14,H-11,12,'#fff','right');c.fillStyle='#0007';c.fillRect(0,0,W,4);c.fillStyle='#00ffa3';c.fillRect(0,0,W*pr,4);
   if(o.modo==='rali'&&g.no){const [z,,k]=g.no,d=((z-Math.floor(g.z))%g.M+g.M)%g.M;if(d<60){const f=Math.abs(k)/g.V.ab,n=f>7?1:f>4.4?2:f>2.9?3:f>1.9?4:5,cor=['','#ff5a4a','#ff8a3a','#ffd23f','#c9e265','#7dffb0'][n],x=W/2,y=H*.2;c.fillStyle='#000a';c.beginPath();c.roundRect(x-62,y-34,124,62,14);c.fill();axTxt(c,(k>0?'':'◀ ')+n+(k>0?' ▶':''),x,y+4,32,cor,'center','900');axTxt(c,n===1?'grampo!':d<9?'agora':d*5+' m',x,y+21,12,'#fff','center')}}
+  if(o.modo!=='rali'&&!(g.mt>0&&g.msg)){const s=z=>((Math.floor(z)%g.M)+g.M)%g.M,F=z=>Math.abs(tr.k[s(z)])/(g.V.ab*g.ad),dn=F(g.z)>1.1,L=Math.round(g.V.vm*2.2);let j=0;if(dn)j=1;else for(let i=2;i<L;i+=2)if(F(g.z+i)>1.25){j=i;break}if(j){let m=0,k=0;for(let i=0;i<14;i++){const a=tr.k[s(g.z+j+i)];if(Math.abs(a)>m){m=Math.abs(a);k=a}}const f=m/(g.V.ab*g.ad),x=W/2,y=Math.max(H*.2,122),cor=f>4?'#ff6a5c':'#ffd23f',tx=dn?(k>0?'▶ ▶':'◀ ◀'):k>0?'▶':'◀';c.save();c.globalAlpha=dn?.75:1;c.fillStyle='#000a';c.beginPath();c.roundRect(x-58,y-30,116,54,14);c.fill();axTxt(c,tx,x,y+2,28,cor,'center','900');axTxt(c,dn?'na curva':f>4?'curva fechada':'curva',x,y+17,12,'#fff','center');c.restore()}}
   if(g.t<0&&!o.semi)axTxt(c,'Prepare-se',W/2,H*.3,30,'#fff','center','900');else if(g.mt>0&&g.msg)axTxt(c,g.msg,W/2,H*.3,26,/Ultra/.test(g.msg)?'#7dffb0':'#ffb4a8','center','900');
 }
 // ----- as provas da carreira. Todas passam pelo axJogo, o mesmo palco dos voos -----
 const AU_BP=v=>[['e','◀',''],['b','Freio',''],['f',AU_VE[v].bo,'sep'],['d','▶','']];
-const auJPista=(o)=>({n:o.modo==='rali'?'Trecho cronometrado':o.modo==='volta'?'Volta rápida':'Disputa de posição',i:o.modo==='rali'?'🌲':o.modo==='volta'?'⏱️':'🏁',x:o.modo==='rali'?'O navegador canta as curvas: 1 é grampo, 5 é quase reta. Siga a linha: verde acelera, amarela alivia, vermelha freia.':o.modo==='volta'?'Uma volta contra o relógio. Siga a linha: verde acelera, amarela alivia, vermelha freia. Fora da pista, o tempo vai embora.':`Passe quem der e não bata. Cole atrás para pegar o vácuo e use "${AU_VE[o.v].bo}" para sair do lado.`,bot:AU_BP(o.v),ini:()=>auPista({...o,ass:P.au?.assist!==0}),passo:auPasso,des:auDesenha,limpa:()=>auSom(0)});
+const auJPista=(o)=>({n:o.modo==='rali'?'Trecho cronometrado':o.modo==='volta'?'Volta rápida':'Disputa de posição',i:o.modo==='rali'?'🌲':o.modo==='volta'?'⏱️':'🏁',x:o.modo==='rali'?'O navegador canta as curvas: 1 é grampo, 5 é quase reta. Siga a linha: verde acelera, amarela alivia, vermelha freia.':o.modo==='volta'?'Uma volta contra o relógio. As setas avisam a próxima curva: vire para o lado delas. Fora da pista, o tempo vai embora.':`As setas avisam a próxima curva: vire para o lado delas. Passe quem der e não bata. Cole atrás para pegar o vácuo e use "${AU_VE[o.v].bo}" para sair do lado.`,bot:AU_BP(o.v),ini:()=>auPista({...o,ass:P.au?.assist!==0,vol:P.au?.vol!==0}),passo:auPasso,des:auDesenha,limpa:()=>auSom(0)});
 // o começo do trecho mais reto da pista: é ali que fica o grid
 const auReta=id=>{const {k,M}=auTrac(id);let m=1e9,r=0;for(let i=0;i<M;i+=4){let s=0;for(let j=0;j<70;j+=5)s+=Math.abs(k[(i+j)%M]);if(s<m){m=s;r=i}}return r};
 // largada: giro na faixa verde e reação às cinco luzes
@@ -28806,7 +28812,7 @@ function auPatFecha(p,q){const a=P.au,v=Math.round(auPatV(p)*q/100)*100,n=1+rnd2
 const auBase=()=>{const a=P.au;return {ca:a.cap.a,cb:a.cap.b,nu:a.cap.n,hab:auCl(auMed()/90,1)}};
 // botões da apresentação: freio automático e deixar no automático
 function auExtra(C,o){
-  const b=C.querySelector('[data-j]');if(o.freio){const f=document.createElement('button');f.className='ax-casa';const t=()=>{f.textContent=P.au.assist?'🦶 Freio automático: ligado':'🦶 Freio automático: desligado (mais rápido, mais difícil)';f.setAttribute('aria-pressed',!!P.au.assist)};t();f.addEventListener('click',()=>{P.au.assist=P.au.assist?0:1;t()});b.after(f)}
+  const b=C.querySelector('[data-j]');if(o.freio){const f=document.createElement('button');f.className='ax-casa';const t=()=>{f.textContent=P.au.assist?'🦶 Freio automático: ligado':'🦶 Freio automático: desligado (mais rápido, mais difícil)';f.setAttribute('aria-pressed',!!P.au.assist)};t();f.addEventListener('click',()=>{P.au.assist=P.au.assist?0:1;t()});b.after(f);const v=document.createElement('button');v.className='ax-casa';const u=()=>{const l=P.au.vol!==0;v.textContent=l?'🛞 Ajuda no volante: ligada':'🛞 Ajuda no volante: desligada (só para quem já domina)';v.setAttribute('aria-pressed',l)};u();v.addEventListener('click',()=>{P.au.vol=P.au.vol===0?1:0;u()});b.after(v)}
   if(o.auto){const f=document.createElement('button');f.className='ax-casa';f.textContent='⏭️ Deixar a habilidade decidir';f.dataset.auto='';f.addEventListener('click',()=>o.auto());b.after(f)}
 }
 const auJoga=(px,D,o,fim)=>{let ja=false;const f=(q,g)=>{if(ja)return;ja=true;fim(q,g)};axJogo(px,'',{D,real:1,hab:o.hab,extra:C=>auExtra(C,{freio:o.freio,auto:o.auto?()=>f(o.auto(),{auto:1}):null})},f)};

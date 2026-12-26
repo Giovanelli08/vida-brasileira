@@ -126,3 +126,13 @@ test('minigames: sem tocar em nada, toda prova termina com nota válida', () => 
     const g = j.ev(`(()=>{const D=${f}({${o},${c}}),g=D.ini({hab:.6});let t=0;while(!g.fim&&t<400){D.passo(g,.016,{},375,600);t+=.016}return {fim:g.fim,q:g.q,t}})()`); assert.ok(g.fim, f + o); assert.ok(g.q >= 0 && g.q <= 1, f + o + g.q); assert.ok(g.t < 200, f + o + g.t);
   }
 });
+
+test('a curva aparece na tela com antecedência e o carro obedece com ajuda no volante', () => {
+  const j = jogo({ age: 26 }), p = piloto(j, 'f1'); assert.equal(p.au.vol, undefined, 'a ajuda vem ligada');
+  for (const [id, v] of [['interlagos', 'formula'], ['monaco', 'formula'], ['spa', 'formula'], ['granja', 'kart'], ['cascavel', 'stock'], ['bristol', 'nascar'], ['mugello', 'moto'], ['sertoes', 'rali']]) {
+    // tela de celular: em 90% da volta, o centro da pista fica visível por mais de 1,5 segundo
+    const s = j.ev(`(()=>{const tr=auTrac('${id}'),V=AU_VE['${v}'],vp=auPista({id:'${id}',v:'${v}',modo:'volta',hab:.55}).vp,M=tr.M,R=[];for(let z=0;z<M;z+=5){let x=0,dx=0,t=0;for(let n=1;n<110;n++){x+=dx;dx+=auDobra(tr.k[(z+n)%M],V);t+=1/(vp[(z+n)%M]*V.vm);if(Math.abs(x)/((n+5.4)*200)*142>375*.5)break}R.push(t)}R.sort((a,b)=>a-b);return R[Math.floor(R.length*.1)]})()`); assert.ok(s > 1.5, id + ' ' + s);
+    // reflexo de 0,35 s, uma tecla por vez: termina a volta sem sair da pista
+    const h = j.ev(`(()=>{const D=auJPista({id:'${id}',v:'${v}',modo:'${v === 'rali' ? 'rali' : 'volta'}',hab:.5,N:20,pos:8}),g=D.ini(),h=[],T={};let n=0,f=0;while(!g.fim&&n++<9000){h.push(g.x);const a=h[Math.max(0,h.length-22)];T.e=a>.22?1:0;T.d=a<-.22?1:0;D.passo(g,1/60,T,375,650);if(Math.abs(g.x)>1.04)f++}return {fim:g.fim,ab:g.ab,fora:f/n,q:g.q}})()`); assert.ok(h.fim && !h.ab && h.fora < .03 && h.q > .5, id + JSON.stringify(h));
+  }
+});
