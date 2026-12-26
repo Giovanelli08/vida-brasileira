@@ -6,6 +6,13 @@ No ar em: https://vida-brasileira-alpha.vercel.app
 
 O ícone da aba (`favicon.svg` e versões em PNG e ICO) é o botão de avançar o ano: losango amarelo no círculo verde, com o + no meio.
 
+## Versão 0.68 — Corridas mais fáceis de dirigir
+
+- **Curva visível antes:** a pista não sai mais pela lateral da tela. No celular, o jogador via cerca de 0,1 segundo de pista à frente; agora vê pelo menos 2 na maior parte do tempo.
+- **Avisos:** placas de seta do lado de fora da curva e uma seta no alto da tela com o lado da próxima curva.
+- **Câmera:** mais alta, mais recuada e virada para dentro da curva.
+- **Ajuda no volante:** ligada de início, segura o carro na curva, evita que ele saia da pista e reduz o dano das batidas. Dá para desligar antes de cada corrida.
+
 ## Versão 0.67 — Cyberpinga 2167
 
 Super update da herança genética: uma paródia brasileira de cyberpunk, com nomes, história e arte próprios.
